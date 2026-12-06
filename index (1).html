@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pollangu – Doğal Öğren</title>
+<meta name="description" content="Pollangu: Çiçek Yöntemi ile cümle kurmayı doğal yoldan öğren.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#4a8da0;--bg2:#3e7482;--teal:#379d9d;--mint:#6dcfb5;--pink:#fd7a9b;--pink2:#fe93ae;--yellow:#fdc444;--cream:#fff6be;--ink:#2c4a5e;--white:#fff;--bad:#d9607f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:600;color:#fff;background:linear-gradient(var(--bg1),var(--bg2));padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3,.btn,.big{font-family:'Bebas Neue','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+#app{max-width:480px;margin:0 auto;min-height:100%;padding:20px 20px 32px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.logo{width:150px;height:150px;border-radius:50%;background:#e2fbff;display:grid;place-items:center;font-size:84px}
+h1{font-size:3rem;line-height:1}
+h2{font-size:2.2rem;line-height:1.05}
+p{line-height:1.4}
+.tag{color:var(--pink2);font-family:'Bebas Neue',sans-serif;font-size:1.5rem}
+.btn{border:0;cursor:pointer;font-size:1.6rem;padding:12px 34px;background:var(--yellow);color:var(--ink);border-radius:36px 0 36px 36px;box-shadow:0 4px 0 rgba(0,0,0,.2);min-width:220px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.pink{background:var(--pink);color:#fff}.btn.mint{background:var(--mint)}.btn.ghost{background:transparent;color:#fff;box-shadow:none;min-width:0;font-size:1.3rem}
+.btn:focus-visible,.opt:focus-visible,.petal:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:0;cursor:pointer;background:#fff;color:var(--ink);border-radius:30px;padding:14px 20px;font:inherit;font-weight:800;font-size:1.15rem}
+.opt small{display:block;font-weight:600;opacity:.7}
+.opt .em{font-size:2rem}
+.opt[disabled]{opacity:.55;cursor:default}
+.list{width:100%;display:flex;flex-direction:column;gap:12px}
+.bar{width:100%;height:10px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:8px;transition:width .4s}
+.top{width:100%;display:flex;align-items:center;gap:12px}
+.top .btn.ghost{padding:0}
+.chip{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px;font-weight:800}
+.flower{container-type:inline-size;position:relative;width:100%;max-width:380px;aspect-ratio:1}
+.core{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--cream);color:#4a8da0;display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:9cqw;line-height:1;padding:4%;z-index:2}
+.petal{position:absolute;width:29%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--pink);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:7.5cqw;cursor:pointer;transition:transform .15s,background .2s}
+.petal:nth-child(even){background:var(--pink2)}
+.petal:hover{transform:translate(-50%,-50%) scale(1.06)}
+.petal.ok{background:var(--mint);color:var(--ink)}
+.petal.no{background:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translate(-56%,-50%)}75%{transform:translate(-44%,-50%)}}
+.big{font-size:2.4rem;line-height:1.05;min-height:2.6rem}
+.sub{opacity:.85}
+.fb{min-height:1.6rem;font-weight:800}
+.hide{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.in{width:100%;border:0;border-radius:30px;padding:14px 20px;font:inherit;font-weight:800;font-size:1.2rem;color:var(--ink);text-align:center}.in:focus-visible{outline:3px solid var(--yellow)}
+.row{display:flex;gap:12px;width:100%;justify-content:center;flex-wrap:wrap}.sm{min-width:0;flex:1;font-size:1.3rem;padding:10px}
+#app{padding-bottom:96px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;display:flex;justify-content:space-around;background:#3e7482;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;color:#fff;font:inherit;font-size:1.5rem;opacity:.65;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-width:72px}.nav .on{opacity:1}.nav span{font-size:.75rem}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--pink2);opacity:.45}.dots i.on{background:var(--pink);opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}.cell{background:#fff;color:var(--ink);border-radius:20px;padding:14px 6px;display:flex;flex-direction:column;gap:4px;font-size:2rem;align-items:center}.cell small{font-size:.8rem;font-weight:800}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+const D=[["Simple Present", "I", "know", "Biliyorum", "I know"], ["Simple Present", "I", "want", "İstiyorum", "I want"], ["Simple Present", "I", "speak English", "İngilizce konuşuyorum", "I speak English"], ["Simple Present", "I", "like music", "Müziği seviyorum", "I like music"], ["Simple Present", "I", "read books", "Kitap okurum", "I read books"], ["Simple Present", "I", "write emails", "E-posta yazarım", "I write emails"], ["Simple Present", "I", "eat breakfast", "Kahvaltı yaparım", "I eat breakfast"], ["Simple Present", "I", "drink water", "Su içerim", "I drink water"], ["Simple Present", "I need", "you", "Sana ihtiyacım var", "I need you"], ["Simple Present", "I need", "him", "Ona ihtiyacım var", "I need him"], ["Simple Present", "I need", "them", "Onlara ihtiyacım var", "I need them"], ["Simple Present", "I need", "money", "Paraya ihtiyacım var", "I need money"], ["Simple Present", "I need", "time", "Zamana ihtiyacım var", "I need time"], ["Simple Present", "I need", "help", "Yardıma ihtiyacım var", "I need help"], ["Simple Present", "I need", "support", "Desteğe ihtiyacım var", "I need support"], ["Simple Present", "I have", "money", "Param var", "I have money"], ["Simple Present", "I have", "time", "Zamanım var", "I have time"], ["Simple Present", "I have", "a car", "Bir arabam var", "I have a car"], ["Simple Present", "I have", "a house", "Bir evim var", "I have a house"], ["Simple Present", "I have", "a question", "Bir sorum var", "I have a question"], ["Simple Present", "I don't", "know", "Bilmiyorum", "I don't know"], ["Simple Present", "I don't", "understand", "Anlamıyorum", "I don't understand"], ["Simple Present", "I don't", "speak French", "Fransızca konuşmuyorum", "I don't speak French"], ["Simple Present", "Do you", "know?", "Biliyor musun?", "Do you know?"], ["Simple Present", "Do you", "want to come?", "Gelmek istiyor musun?", "Do you want to come?"], ["Simple Present", "Do you", "speak English?", "İngilizce konuşuyor musun?", "Do you speak English?"], ["Simple Past", "I", "went", "Gittim", "I went"], ["Simple Past", "I", "came", "Geldim", "I came"], ["Simple Past", "I", "ate", "Yedim", "I ate"], ["Simple Past", "I", "drank", "İçtim", "I drank"], ["Simple Past", "I", "saw", "Gördüm", "I saw"], ["Simple Past", "I", "read the book", "Kitabı okudum", "I read the book"], ["Simple Past", "I", "wrote a message", "Bir mesaj yazdım", "I wrote a message"], ["Simple Past", "I", "bought a car", "Bir araba aldım", "I bought a car"], ["Simple Past", "I", "sold my phone", "Telefonumu sattım", "I sold my phone"], ["Simple Past", "I", "forgot your name", "Adını unuttum", "I forgot your name"], ["Simple Past", "I was", "there", "Oradaydım", "I was there"], ["Simple Past", "I was", "sick", "Hastaydım", "I was sick"], ["Simple Past", "I was", "ready", "Hazırdım", "I was ready"], ["Simple Past", "I was", "tired", "Yorgundum", "I was tired"], ["Simple Past", "I was", "happy", "Mutluydum", "I was happy"], ["Simple Past", "I didn’t", "go", "Gitmedim", "I didn’t go"], ["Simple Past", "I didn’t", "see him", "Onu görmedim", "I didn’t see him"], ["Simple Past", "I didn’t", "understand", "Anlamadım", "I didn’t understand"], ["Simple Past", "I didn’t", "call you", "Seni aramadım", "I didn’t call you"], ["Simple Past", "I didn’t", "buy anything", "Hiçbir şey satın almadım", "I didn’t buy anything"], ["Simple Past", "Did you", "write?", "Yazdın mı?", "Did you write?"], ["Simple Past", "Did you", "understand?", "Anladın mı?", "Did you understand?"], ["Simple Past", "Did you", "see it?", "Onu gördün mü?", "Did you see it?"], ["Simple Past", "Did you", "meet him?", "Onunla tanıştın mı?", "Did you meet him?"], ["Simple Past", "Did you", "start?", "Başladın mı?", "Did you start?"], ["Simple Past", "It was", "sunny", "Güneşliydi", "It was sunny"], ["Simple Past", "It was", "cloudy", "Bulutluydu", "It was cloudy"], ["Simple Past", "It was", "great", "Harikaydı", "It was great"], ["Simple Past", "It was", "funny", "Komikti", "It was funny"], ["Simple Past", "It was", "cold", "Soğuktu", "It was cold"], ["Future Tense", "I will", "go", "Gideceğim", "I will go"], ["Future Tense", "I will", "drink water", "Su içeceğim", "I will drink water"], ["Future Tense", "I will", "start", "Başlayacağım", "I will start"], ["Future Tense", "I will", "finish", "Bitireceğim", "I will finish"], ["Future Tense", "I will", "send a message", "Bir mesaj göndereceğim", "I will send a message"], ["Future Tense", "I will", "call you", "Seni arayacağım", "I will call you"], ["Future Tense", "I will", "help you", "Sana yardım edeceğim", "I will help you"], ["Future Tense", "I will", "come tomorrow", "Yarın geleceğim", "I will come tomorrow"], ["Future Tense", "Will you", "come?", "Gelecek misin?", "Will you come?"], ["Future Tense", "Will you", "help me?", "Bana yardım edecek misin?", "Will you help me?"], ["Future Tense", "Will you", "join us?", "Bize katılacak mısın?", "Will you join us?"], ["Future Tense", "Will you", "call me?", "Beni arayacak mısın?", "Will you call me?"], ["Future Tense", "She won’t", "go", "Gitmeyecek", "She won’t go"], ["Future Tense", "She won’t", "help", "Yardım etmeyecek", "She won’t help"], ["Future Tense", "She won’t", "understand", "Anlamayacak", "She won’t understand"], ["Modal Verbs", "I can", "swim", "Yüzebilirim", "I can swim"], ["Modal Verbs", "I can", "help you", "Sana yardım edebilirim", "I can help you"], ["Modal Verbs", "I can", "speak English", "İngilizce konuşabilirim", "I can speak English"], ["Modal Verbs", "I can", "come today", "Bugün gelebilirim", "I can come today"], ["Modal Verbs", "I can", "do it", "Bunu yapabilirim", "I can do it"], ["Modal Verbs", "You should", "drink water", "Su içmelisin", "You should drink water"], ["Modal Verbs", "You should", "study every day", "Her gün ders çalışmalısın", "You should study every day"], ["Modal Verbs", "You should", "get some rest", "Biraz dinlenmelisin", "You should get some rest"], ["Modal Verbs", "You should", "ask for help", "Yardım istemelisin", "You should ask for help"], ["Modal Verbs", "You should", "be careful", "Dikkatli olmalısın", "You should be careful"], ["Modal Verbs", "I have to", "work today", "Bugün çalışmak zorundayım", "I have to work today"], ["Modal Verbs", "I have to", "leave now", "Şimdi ayrılmak zorundayım", "I have to leave now"], ["Modal Verbs", "I have to", "study", "Ders çalışmak zorundayım", "I have to study"], ["Modal Verbs", "I have to", "call him", "Onu aramak zorundayım", "I have to call him"], ["Modal Verbs", "I have to", "finish this", "Bunu bitirmek zorundayım", "I have to finish this"], ["Modal Verbs", "I could", "help you", "Sana yardım edebilirdim", "I could help you"], ["Modal Verbs", "I could", "not understand", "Anlayamadım", "I could not understand"], ["Modal Verbs", "I could", "come earlier", "Daha erken gelebilirdim", "I could come earlier"], ["Modal Verbs", "I could", "call you", "Seni arayabilirdim", "I could call you"]]; // [grup, kalıp, kelime, türkçe, tam cümle]
+const PATS=[],idx={};
+D.forEach(([g,c,w,t,f])=>{const id=g+'|'+c;if(!idx[id]){idx[id]={id,g,c:c.trim(),items:[]};PATS.push(idx[id])}idx[id].items.push({w,t,f})});
+const LANGS={en:{name:'İngilizce',em:'🇬🇧',voice:'en-US',on:1},es:{name:'İspanyolca',em:'🇪🇸',voice:'es-ES'},de:{name:'Almanca',em:'🇩🇪',voice:'de-DE'}};
+const STAGES=[['Tohum','🌱',0],['Filiz','🌿',100],['Çiçek','🌸',300],['Ağaç','🌳',600],['Orman','🌲',1000]];
+let save={xp:0,lang:'en',done:{}};
+try{save=Object.assign(save,JSON.parse(localStorage.getItem('pollangu')||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem('pollangu',JSON.stringify(save))}catch(e){}if(fb&&user)fb.d.doc('users/'+user.uid).set(save).catch(()=>{})};
+const stage=()=>[...STAGES].reverse().find(s=>save.xp>=s[2]);
+const $=s=>document.querySelector(s),app=$('#app');
+const set=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+const say=(t,lang)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cnt=p=>p.items.filter(i=>save.done[i.f]).length;
+const open=k=>k==0||cnt(PATS[k-1])>=Math.ceil(PATS[k-1].items.length/2);
+// Yazım/konuşma toleransı: büyük-küçük harf, noktalama, aksan ve küçük yazım hataları kabul
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+const same=(a,b,extra=0)=>{a=norm(a);b=norm(b);return a===b||a.replace(/'/g,'')===b.replace(/'/g,'')||lev(a,b)<=Math.max(1,Math.floor(b.length/8))+extra};
+
+function flower(p,mid){
+  const n=p.items.length,r=34;
+  return `<div class="flower"><div class="core" id="core">${mid||p.c}</div>`+p.items.map((it,k)=>{const a=-Math.PI/2+k*2*Math.PI/n,l=it.w.length;
+    return `<button class="petal" data-k="${k}" style="left:${50+r*Math.cos(a)}%;top:${50+r*Math.sin(a)}%;font-size:${l>12?4.2:l>7?5.4:7.5}cqw">${it.w}</button>`}).join('')+`</div>`;
+}
+const fill=(p,it)=>{const c=$('#core');c.innerHTML=`${p.c}<br>${it.w}`;c.style.fontSize='6cqw'};
+
+// ---------- Hesap (Firebase) ----------
+// Giriş için Firebase ayarını buraya yapıştır: {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."}
+const FB=null;
+let fb=null,user=null;
+const loadJS=s=>new Promise(r=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=r;document.head.appendChild(e)});
+async function loadFB(){
+  if(!FB)return;const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+  await loadJS(b+'app-compat.js');await Promise.all([loadJS(b+'auth-compat.js'),loadJS(b+'firestore-compat.js')]);
+  if(!window.firebase)return;firebase.initializeApp(FB);fb={a:firebase.auth(),d:firebase.firestore()};
+  await new Promise(r=>{let f=0;fb.a.onAuthStateChanged(async u=>{user=u;
+    if(u){try{const s=await fb.d.doc('users/'+u.uid).get();if(s.exists)Object.assign(save,s.data());else store()}catch(e){}}
+    if(!f){f=1;r()}else if(u)afterLogin()})});
+}
+const emsg=e=>({'auth/invalid-credential':'E-posta veya şifre hatalı.','auth/wrong-password':'E-posta veya şifre hatalı.','auth/user-not-found':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/invalid-email':'E-posta adresi geçersiz.','auth/popup-closed-by-user':''}[e.code]??'Bir sorun oldu. Tekrar dene.');
+const afterLogin=()=>save.profile?story():pickLang();
+const NAV=a=>`<nav class="nav">${[['story','🏠','Yol'],['garden','🌼','Bahçe'],['profile','🌸','Profil']].map(([k,e,t])=>`<button data-n="${k}" class="${a==k?'on':''}" aria-label="${t}">${e}<span>${t}</span></button>`).join('')}</nav>`;
+const wire=()=>document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({story,garden,profile})[b.dataset.n]());
+
+// ---------- Sayfalar ----------
+function splash(){set(`<div style="margin:auto 0"><div class="logo" style="margin:0 auto 16px">🌸</div><h1>pollangu</h1><div class="tag">Doğal öğren</div></div>`)}
+function welcome(){
+  set(`<div class="logo">🌸</div><p class="tag">hoş geldin</p><h1>en güzel ormanımız</h1>
+  <p>Merkezde bir kalıp, etrafında kelimeler. Çiçeği doldur, cümle kurmayı kendiliğinden öğren.</p><button class="btn" id="go">Hemen başla</button>`);
+  $('#go').onclick=()=>onb(0);
+}
+function onb(i){
+  const S=[['🎈','Keşfet','Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir.'],['📱','Öğren','Kısa derslerle cümle kurmayı doğal yoldan öğren.'],['🦋','Yarat','Yazarak ve konuşarak kendi cümlelerini kur.']],[e,t,d]=S[i];
+  set(`<div class="logo" style="margin-top:30px">${e}</div><h1>${t}</h1><p>${d}</p><div class="dots">${S.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</div>
+  <button class="btn" id="n">${i<2?'Devam':'Başla'}</button><button class="btn ghost" id="s">Atla</button>`);
+  $('#n').onclick=()=>i<2?onb(i+1):login();$('#s').onclick=login;
+}
+let reg=false;
+function login(){
+  set(`<div class="logo" style="width:110px;height:110px;font-size:60px">🌸</div>
+  <div class="row"><button class="btn sm pink" id="g">Google</button><button class="btn sm" id="ap">Apple</button></div><p class="sub">veya</p>
+  <input id="em" class="in" type="email" placeholder="E-posta" autocomplete="email"><input id="pw" class="in" type="password" placeholder="Şifre" autocomplete="${reg?'new-password':'current-password'}">
+  <div class="fb" id="fb"></div><button class="btn" id="ok">${reg?'Kayıt ol':'Giriş yap'}</button>${reg?'':'<button class="btn ghost" id="fg">Şifremi unuttum</button>'}
+  <button class="btn ghost" id="tg">${reg?'Hesabım var: Giriş yap':'Hesabın yok mu? Kayıt ol'}</button><button class="btn ghost" id="gu">Misafir olarak devam et</button>`);
+  const run=async f=>{if(!fb){$('#fb').textContent='Hesapla giriş henüz etkin değil. Misafir olarak devam edebilirsin.';return}
+    try{$('#fb').textContent='';await f()}catch(e){$('#fb').textContent=emsg(e)}};
+  const em=()=>$('#em').value.trim(),pw=()=>$('#pw').value;
+  $('#g').onclick=()=>run(()=>fb.a.signInWithPopup(new firebase.auth.GoogleAuthProvider()));
+  $('#ap').onclick=()=>run(()=>fb.a.signInWithPopup(new firebase.auth.OAuthProvider('apple.com')));
+  $('#ok').onclick=()=>run(()=>reg?fb.a.createUserWithEmailAndPassword(em(),pw()):fb.a.signInWithEmailAndPassword(em(),pw()));
+  if($('#fg'))$('#fg').onclick=()=>run(async()=>{await fb.a.sendPasswordResetEmail(em());$('#fb').textContent='Şifre sıfırlama bağlantısı gönderildi.'});
+  $('#tg').onclick=()=>{reg=!reg;login()};
+  $('#gu').onclick=()=>{save.guest=1;store();afterLogin()};
+}
+function pickLang(){
+  set(`<div class="logo" style="width:110px;height:110px;font-size:60px">🌸</div><h2>Dili seç</h2><p class="sub">Ana dilin: Türkçe 🇹🇷</p><div class="list">`+
+  Object.entries(LANGS).map(([k,l])=>`<button class="opt" data-l="${k}" ${l.on?'':'disabled'}><span class="em">${l.em}</span><span>${l.name}<small>${l.on?'Tohum seviyesi hazır':'Yakında'}</small></span></button>`).join('')+`</div>`);
+  document.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>{save.lang=b.dataset.l;store();save.profile||save.seeded?story():dive()});
+}
+function dive(){
+  set(`<h2 style="margin-top:20px">Hadi başlayalım!</h2><div class="list">
+  <button class="opt" id="sd"><span class="em">🫘</span><span>Tohum olarak başla<small>İlk kez mi öğreniyorsun? Sıfırdan başla!</small></span></button>
+  <button class="opt" disabled><span class="em">🌲</span><span>Ormana gir<small>Seviye testi yakında</small></span></button></div>`);
+  $('#sd').onclick=()=>{set(`<div class="logo" style="background:#fff">🫘</div><h2>Tohum olarak başla</h2><p>İlk kez mi öğreniyorsun? Sıfırdan başla!</p>
+  <div class="row"><button class="btn sm pink" id="c">İptal</button><button class="btn sm mint" id="b">Başla</button></div>`);
+    $('#c').onclick=dive;$('#b').onclick=()=>{const k=PATS.findIndex(p=>p.c==='I will');play(k<0?0:k,true)}};
+}
+function congrats(){
+  set(`<h2 style="margin-top:20px">Tebrikler!</h2><div class="logo" style="width:220px;height:220px;background:#fff;font-size:110px">🫘</div><h2>Sen bir tohumsun</h2>
+  <button class="btn" id="p">Profil oluştur</button><button class="btn mint" id="l">Sonra</button>`);
+  $('#p').onclick=()=>pform();$('#l').onclick=story;
+}
+function pform(edit){
+  const p=save.profile||{};
+  set(`<h2 style="margin-top:20px">${edit?'Profilini düzenle':'Tohumlarını sula'}</h2><div class="logo" style="width:110px;height:110px;font-size:60px">🌸</div><p>Merhaba! Ben Pollangu. Senin adın ne?</p>
+  <input id="u" class="in" placeholder="Kullanıcı adı" maxlength="24" value="${p.u||''}"><input id="a" class="in" type="number" inputmode="numeric" min="3" max="120" placeholder="Yaş" value="${p.a||''}"><input id="j" class="in" placeholder="Meslek" maxlength="40" value="${p.j||''}">
+  <div class="fb" id="fb"></div><button class="btn" id="ok">${edit?'Kaydet':'Hoş geldin!'}</button>`);
+  $('#ok').onclick=()=>{const u=$('#u').value.trim();if(!u){$('#fb').textContent='Kullanıcı adı yaz.';return}
+    save.profile={u,a:$('#a').value,j:$('#j').value.trim()};store();edit?profile():story()};
+}
+function story(){
+  const dn=D.filter(r=>save.done[r[4]]).length;
+  set(`<h2 style="margin-top:12px">Yolculuğun</h2><div class="list">`+STAGES.map((s,k)=>`<button class="opt" data-k="${k}" ${k?'disabled':''}><span class="em">${s[1]}</span><span>${s[0]}<small>${k?'Yakında':dn+'/'+D.length}</small></span><span style="margin-left:auto">${k?'🔒':'✓'}</span></button>`).join('')+`</div>`+NAV('story'));
+  $('.opt[data-k="0"]').onclick=home;wire();
+}
+function home(){
+  let h=`<div class="top"><button class="btn ghost" id="back" aria-label="Geri">‹</button><span class="chip" style="margin-left:auto">${stage()[1]} ${save.xp} XP</span></div><h2>Tohum</h2><div class="list">`,g='';
+  PATS.forEach((p,k)=>{if(p.g!==g){g=p.g;h+=`<h3 style="text-align:left;margin-top:8px">${g}</h3>`}
+    const ok=open(k);h+=`<button class="opt" data-k="${k}" ${ok?'':'disabled'}><span class="em">${ok?'🌼':'🔒'}</span><span>${p.c} …<small>${cnt(p)}/${p.items.length}</small></span></button>`});
+  set(h+'</div>'+NAV('story'));wire();$('#back').onclick=story;
+  document.querySelectorAll('.opt:not([disabled])').forEach(b=>b.onclick=()=>mode(+b.dataset.k));
+}
+function garden(){
+  set(`<h2 style="margin-top:12px">Bahçe</h2><p class="sub">Tamamladığın kalıplar çiçek açar</p><div class="grid">`+PATS.map(p=>{const c=cnt(p);return `<div class="cell"><span>${c==p.items.length?'🌸':c?'🌱':'🫘'}</span><small>${p.c}</small></div>`}).join('')+`</div>`+NAV('garden'));wire();
+}
+function profile(){
+  const p=save.profile,dn=D.filter(r=>save.done[r[4]]).length;
+  set(`<div class="logo">🌸</div><h2>${p?p.u:'Misafir'}</h2><p class="sub">${p&&(p.a||p.j)?[p.a&&p.a+' yaş',p.j].filter(Boolean).join(' · '):(user?user.email:'Profilini oluştur')}</p>
+  <div class="row"><span class="chip">${stage()[1]} ${stage()[0]}</span><span class="chip">${save.xp} XP</span><span class="chip">${dn}/${D.length}</span></div>
+  <button class="btn" id="ed">${p?'Profili düzenle':'Profil oluştur'}</button><button class="btn mint" id="lo">${user?'Çıkış yap':'Başa dön'}</button>`+NAV('profile'));wire();
+  $('#ed').onclick=()=>pform(!!p);
+  $('#lo').onclick=async()=>{if(fb&&user)await fb.a.signOut();user=null;save={xp:0,lang:'en',done:{}};try{localStorage.removeItem('pollangu')}catch(e){}welcome()};
+}
+async function boot(){splash();const t=new Promise(r=>setTimeout(r,1100));await loadFB();await t;(user||save.guest)?afterLogin():welcome()}
+function mode(k){
+  set(`<div class="logo" style="width:120px;height:120px;font-size:64px">🌸</div><h2>Merhaba!</h2><p>Benimle hem eğlenip hem de öğrenmek ister misin?</p>
+  <button class="btn pink" id="l">Öğren</button><button class="btn" id="p">Oyna</button><button class="btn ghost" id="b">‹ Geri</button>`);
+  $('#l').onclick=()=>learn(k);$('#p').onclick=()=>play(k);$('#b').onclick=home;
+}
+function learn(k){
+  const p=PATS[k],V=LANGS[save.lang].voice;let cur='';
+  set(`<div class="top"><button class="btn ghost" id="b">‹</button></div><h2>Çiçeği doldur</h2><p class="sub">Bir kelimeye dokun</p>${flower(p)}<div class="big" id="tr">&nbsp;</div><button class="btn hide" id="ls">Dinle 🔊</button>`);
+  $('#b').onclick=()=>mode(k);
+  document.querySelectorAll('.petal').forEach(b=>b.onclick=()=>{const it=p.items[+b.dataset.k];cur=it.f;fill(p,it);$('#tr').textContent=it.t;$('#ls').classList.remove('hide');say(cur,V)});
+  $('#ls').onclick=()=>say(cur,V);
+}
+function play(k,first){
+  const p=PATS[k],V=LANGS[save.lang].voice,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const T=['tap','write','speak'];
+  const qs=shuffle(shuffle(p.items).slice(0,6).map((it,i)=>({it,ty:(T[i%3]==='speak'&&!SR)?'write':T[i%3]}))),N=qs.length;
+  let n=0,score=0,locked=false;
+  const head=(t,s)=>`<div class="top"><button class="btn ghost" id="b">✕</button><div class="bar"><i style="width:${n/N*100}%"></i></div></div><h2>${t}</h2><p class="sub">${s}</p>`;
+  const good=it=>{score++;save.done[it.f]=1;save.xp+=10;store();say(it.f,V)};
+  const cont=()=>{n++;n<N?round():end()};
+  const nextBtn=()=>{const b=$('#ck')||$('#mic');b.id='nx';b.className='btn';b.textContent='Devam';b.onclick=cont;if($('#sk'))$('#sk').remove()};
+  function round(){
+    const {it,ty}=qs[n];locked=false;
+    if(ty==='tap'){
+      set(head('Çiçeği doldur','Doğru kelimeyi seç')+flower(p)+`<div class="big">${it.t}</div><div class="fb" id="fb"></div>`);
+      document.querySelectorAll('.petal').forEach(b=>b.onclick=()=>{if(locked)return;const g=p.items[+b.dataset.k];
+        if(g===it){locked=true;b.classList.add('ok');fill(p,g);$('#fb').textContent='Harika! +10 XP';good(it);setTimeout(cont,1500)}
+        else{b.classList.add('no');$('#fb').textContent='Tekrar dene'}});
+    }else if(ty==='write'){
+      set(head('Yaz','Hedef dilde yaz')+`<div class="big">${it.t}</div><input id="in" class="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${p.c} …"><div class="fb" id="fb"></div><button class="btn" id="ck">Kontrol et</button>`);
+      const chk=()=>{if(locked)return;locked=true;if(same($('#in').value,it.f)){$('#fb').textContent=`Harika! ${it.f} · +10 XP`;good(it)}else $('#fb').textContent='Doğrusu: '+it.f;nextBtn()};
+      $('#ck').onclick=chk;$('#in').onkeydown=e=>{if(e.key==='Enter')chk()};$('#in').focus();
+    }else{
+      let tries=0;
+      set(head('Konuş','Türkçesini duy, hedef dilde söyle')+`<div class="big">${it.t}</div><button class="btn ghost" id="hr">Türkçesini dinle 🔊</button><button class="btn pink" id="mic">🎤 Söyle</button><div class="fb" id="fb"></div><button class="btn ghost" id="sk">Atla</button>`);
+      $('#hr').onclick=()=>say(it.t,'tr-TR');say(it.t,'tr-TR');
+      $('#sk').onclick=()=>{$('#fb').textContent='Doğrusu: '+it.f;locked=true;nextBtn()};
+      $('#mic').onclick=()=>{if(locked)return;const r=new SR();r.lang=V;r.maxAlternatives=3;$('#fb').textContent='Dinliyorum…';
+        r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);
+          if(alts.some(a=>same(a,it.f,1))){locked=true;$('#fb').textContent=`Harika! ${it.f} · +10 XP`;good(it);nextBtn()}
+          else if(++tries>=2){locked=true;$('#fb').textContent=`Duyduğum: ${alts[0]}. Doğrusu: ${it.f}`;nextBtn()}
+          else $('#fb').textContent=`Duyduğum: ${alts[0]}. Tekrar dene`};
+        r.onerror=()=>{$('#fb').textContent='Mikrofon kullanılamadı. Atla\'yı dene.'};r.start()};
+    }
+    $('#b').onclick=()=>mode(k);
+  }
+  function end(){if(first){save.seeded=1;store();return congrats()}
+    set(`<h2>Tebrikler!</h2><div class="logo" style="background:#fff;font-size:90px">${stage()[1]}</div><h2>${stage()[0]}</h2><p>${score}/${N} doğru · +${score*10} XP</p>
+    <button class="btn" id="a">Tekrar oyna</button><button class="btn pink" id="h">Derslere dön</button>`);
+    $('#a').onclick=()=>play(k);$('#h').onclick=home;
+  }
+  round();
+}
+boot();
+</script>
+
+</body>
+</html>
