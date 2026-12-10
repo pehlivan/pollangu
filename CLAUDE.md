@@ -1,0 +1,37 @@
+# Pollangu — proje rehberi (Claude için)
+
+Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tarzı dil öğrenme sitesidir. Merkezde bir kelime/kalıp, etrafında 8 yaprak kelime; öğrenci cümle kurar. Kullanıcı Türkçe konuşur: **kullanıcıyla Türkçe yaz.**
+
+## Yayın
+- Statik site, GitHub Pages: repo `pehlivan/pollangu`, branch `main`, kök dizin, özel alan adı `pollangu.com` (`CNAME` dosyası kökte kalmalı).
+- Derleme adımı yok; `index.html` + `css/` + `js/` + `img/`. Yerelde test: `python3 -m http.server`.
+- DNS (GoDaddy): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
+
+## Dosyalar
+- `index.html` — iskelet; `css/style.css`; `js/data.js` (yalnızca `const LV=[...]` ders verisi); `js/app.js` (tüm mantık/UI); `img/` (WebP görseller).
+- `js/data.js` biçimi: `LV=[{n:"Tohum",cef:"A1",rows:[[Grup,Kalıp,Kelime,TürkçeCümle],…]}]`. Tam cümle = Kalıp + " " + Kelime. İlerleme anahtarı `k = li|Grup|tam cümle`.
+- Seviyeler: Tohum A1, Filiz A2, Çiçek B1, Ağaç B2, Orman C1. Tohum 17 kalıp/90 cümle; diğerleri 90 çiçek × 8 = 720 cümle.
+- Kilit kuralı: bir seviye önceki seviyenin %70'i bitince açılır (`lvOpen`); sonraki kalıp, öncekinin en az yarısı bitince açılır.
+- Şu an yalnızca Türkçe→İngilizce içerik var (`AVAIL={'tr>en':1}`); diğer çiftler "yakında".
+
+## Kesin kurallar
+- **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.
+- **Gizli anahtar yok:** Firebase web config herkese açıktır (güvenlik Firestore kurallarındadır). Başka hiçbir sır/servis anahtarı repoya girmez.
+- Misafir modu Firebase olmadan tam çalışmalı (localStorage). Giriş: Google, e-posta; Apple sonra (ücretli Apple Developer gerekir).
+- Firestore: `users/{uid}`; kural: yalnızca `request.auth.uid == uid` okur/yazar. Yazma 4 sn debounce + `visibilitychange`/`pagehide`'te `flush()`. Girişte bulut+yerel birleşir (done birleşir, xp = max).
+- Firebase projesi `pollangu-397ec`. `apiKey` konsoldaki değerle doğrulanmalı (O/0 karışmış olabilir). Authorized domains: pollangu.com, www.pollangu.com, pehlivan.github.io.
+- Cevap kontrolü toleranslı: `norm()`, `lev()`, `same()`. Tüm beceriler (dokunma, yazma, dinleme, konuşma) aynı XP verir.
+- Konuşma/dinleme Web Speech API (Chrome/Edge en iyi; Firefox yok).
+
+## Tasarım
+Renkler: teal #327585/#287677, krem #fff6be, pembe #F5829D/#fbb5c8, altın #FFCC4D. Fontlar: Fjalla One, Inter, Plus Jakarta Sans. Üstte HUD (seri 💧, XP ☀️), altta nav (Çiçek, Bahçe, Pollangu).
+
+## Bilinen eksikler / yapılacaklar
+- Seviye belirleme testi ("Ormana gir") hâlâ eski görünümde.
+- Yazma/konuşmada 2 yanlıştan sonra cümle gösterilir, yaprak XP'siz açılır.
+- Ağaç/Orman Türkçe çevirileri yer yer kalıp-vari; gözden geçirilmeli.
+- Gizlilik politikası sayfası yok; daha fazla dil çifti; oyunlaştırma (rozet, günlük hedef, lig, seviye ödülü).
+- Gerçek Firebase girişi, Safari konuşma ve HTTPS zorunluluğu canlıda test edilmedi.
+
+## Çalışma şekli
+Değişiklikten sonra `node --check js/app.js js/data.js`, veri tutarlılığı (Tam cümle = Kalıp+Kelime, tekrar eden çiçek yok) ve mümkünse jsdom/Playwright ile smoke test. Küçük, anlaşılır commit'ler; branch'te çalış, main'e PR ile.
