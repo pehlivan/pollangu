@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
-import type { DersPaketi } from "@/lib/icerik/sema";
+import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
@@ -33,7 +33,7 @@ const ALT_BASLIK: Record<Beceri, string> = {
 type Geri = { ok: boolean; s: string; m: string; xp?: number };
 
 type Props = {
-  paket: DersPaketi;
+  paket: PaketIskeleti;
   kayit: Kayit;
   sv: number;
   k: number;
@@ -44,8 +44,29 @@ type Props = {
   onSeviye: () => void;
 };
 
-export function Oyun({ paket, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye }: Props) {
-  const seviye = paket.seviyeler[sv]!;
+/** Seviye içeriği (çevirilerle) seviye başına bir kez indirilir ve saklanır. */
+const seviyeOnbellegi = new Map<string, Promise<Seviye>>();
+function seviyeYukle(paket: PaketIskeleti, sv: number): Promise<Seviye> {
+  const yol = `/icerik/${paket.kaynakDil}-${paket.hedefDil}/${sv}`;
+  let s = seviyeOnbellegi.get(yol);
+  if (!s) {
+    s = fetch(yol).then((r) => {
+      if (!r.ok) throw new Error(`İçerik yüklenemedi (${r.status})`);
+      return r.json() as Promise<Seviye>;
+    });
+    s.catch(() => seviyeOnbellegi.delete(yol));
+    seviyeOnbellegi.set(yol, s);
+  }
+  return s;
+}
+
+/** Seviye içeriğini bekler (Suspense), sonra oyunu açar. */
+export function OyunYukleyici(p: Props) {
+  const seviye = use(seviyeYukle(p.paket, p.sv));
+  return <Oyun {...p} seviye={seviye} />;
+}
+
+function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye }: Props & { seviye: Seviye }) {
   const kalip = seviye.kaliplar[k]!;
   const ogeler = kalip.ogeler;
   const dil = paket.hedefDil;

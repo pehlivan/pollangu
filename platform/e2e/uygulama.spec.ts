@@ -97,3 +97,34 @@ test("seviye testi sonunda seviyeler açılır", async ({ page }) => {
   await page.getByRole("button", { name: "Yolculuğuma başla →" }).click();
   await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
 });
+
+test("sayfa çevirileri taşımaz, seviye içeriği ayrıca yüklenir", async ({ request }) => {
+  const html = await (await request.get("/app")).text();
+  expect(html).not.toContain("Biliyorum");
+  const seviye = await (await request.get("/icerik/tr-en/0")).json();
+  expect(seviye.kaliplar[0].ogeler[0].ceviri).toBe("Biliyorum");
+  expect((await request.get("/icerik/tr-en/9")).status()).toBe(404);
+});
+
+test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Pollangu" }).click();
+  await page.getByRole("button", { name: "Profil oluştur" }).click();
+  await page.getByLabel("Kullanıcı adı").fill("A");
+  await page.getByLabel("Yaş").fill("12a");
+  await page.getByLabel("Meslek").fill("Dev3");
+  await page.getByRole("button", { name: "Hoş geldin!" }).click();
+  await expect(page.locator(".fb[role=alert]")).toHaveCount(3);
+  await page.getByLabel("Kullanıcı adı").fill("  Ayşe   Nur ");
+  await page.getByLabel("Yaş").fill("25");
+  await page.getByLabel("Meslek").fill("Öğretmen");
+  await page.getByRole("button", { name: "Hoş geldin!" }).click();
+  await expect(page.getByRole("heading", { name: /Merhaba, Ayşe Nur!/ })).toBeVisible();
+  await page.getByRole("button", { name: "Pollangu" }).click();
+  await expect(page.getByRole("heading", { name: "Ayşe Nur" })).toBeVisible();
+  await expect(page.getByText("25 yaş · Öğretmen")).toBeVisible();
+});

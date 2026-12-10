@@ -1,4 +1,4 @@
-import type { DersPaketi, Kalip } from "@/lib/icerik/sema";
+import type { KalipIskeleti as Kalip, PaketIskeleti as DersPaketi } from "@/lib/icerik/sema";
 import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
 
 /** Kullanıcının öğrenme durumu. Firestore'daki `users/{uid}` belgesiyle uyumludur. */

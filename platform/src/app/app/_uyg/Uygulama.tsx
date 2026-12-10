@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import type { DersPaketi } from "@/lib/icerik/sema";
+import { Suspense, useState, type ReactNode } from "react";
+import type { PaketIskeleti } from "@/lib/icerik/sema";
+import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
 import { grupBasligi } from "@/lib/icerik/yardimci";
 import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import {
@@ -18,7 +19,7 @@ import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
-import { Oyun } from "./Oyun";
+import { OyunYukleyici } from "./Oyun";
 import { dinle } from "./ses";
 
 /** Hazır dil çiftleri (kaynak>hedef). */
@@ -59,7 +60,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
 
 const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
 
-export function Uygulama({ paket }: { paket: DersPaketi }) {
+export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
   const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
   const [svSecimi, setSv] = useState<number | null>(null);
@@ -389,17 +390,18 @@ export function Uygulama({ paket }: { paket: DersPaketi }) {
         );
       case "oyun":
         return (
-          <Oyun
-            key={ekran.tur}
-            paket={paket}
-            kayit={kayit}
-            sv={sv}
-            k={ekran.k}
-            ilk={ekran.ilk}
-            onIlkBitti={() => git({ ad: "tebrik" })}
-            onCicek={(k) => oyna(k)}
-            onSeviye={() => git({ ad: "seviye" })}
-          />
+          <Suspense key={ekran.tur} fallback={<p className="sub">Çiçek hazırlanıyor…</p>}>
+            <OyunYukleyici
+              paket={paket}
+              kayit={kayit}
+              sv={sv}
+              k={ekran.k}
+              ilk={ekran.ilk}
+              onIlkBitti={() => git({ ad: "tebrik" })}
+              onCicek={(k) => oyna(k)}
+              onSeviye={() => git({ ad: "seviye" })}
+            />
+          </Suspense>
         );
       case "profil":
         return (
@@ -726,45 +728,43 @@ function ProfilFormu({ kayit, duzenle, onKaydet }: { kayit: Kayit; duzenle: bool
   const [u, setU] = useState(p?.u ?? "");
   const [a, setA] = useState(p?.a ?? "");
   const [j, setJ] = useState(p?.j ?? "");
-  const [hata, setHata] = useState("");
+  const [hatalar, setHatalar] = useState<ProfilHatalari>({});
+  const alan = (ad: keyof ProfilHatalari, etiket: string, deger: string, degis: (v: string) => void, ek: object) => (
+    <>
+      <input
+        className="in"
+        aria-label={etiket}
+        placeholder={etiket}
+        value={deger}
+        aria-invalid={!!hatalar[ad]}
+        aria-describedby={hatalar[ad] ? `hata-${ad}` : undefined}
+        onChange={(e) => {
+          degis(e.target.value);
+          if (hatalar[ad]) setHatalar((h) => ({ ...h, [ad]: undefined }));
+        }}
+        {...ek}
+      />
+      {hatalar[ad] && (
+        <div className="fb" id={`hata-${ad}`} role="alert">
+          {hatalar[ad]}
+        </div>
+      )}
+    </>
+  );
   return (
     <>
       <h2 style={{ marginTop: 20 }}>{duzenle ? "Profilini düzenle" : "Tohumlarını sula"}</h2>
       <Logo boyut={110} />
       <p>Merhaba! Ben Pollangu. Senin adın ne?</p>
-      <input
-        className="in"
-        aria-label="Kullanıcı adı"
-        placeholder="Kullanıcı adı"
-        maxLength={24}
-        value={u}
-        onChange={(e) => setU(e.target.value)}
-      />
-      <input
-        className="in"
-        aria-label="Yaş"
-        type="number"
-        inputMode="numeric"
-        min={3}
-        max={120}
-        placeholder="Yaş"
-        value={a}
-        onChange={(e) => setA(e.target.value)}
-      />
-      <input
-        className="in"
-        aria-label="Meslek"
-        placeholder="Meslek"
-        maxLength={40}
-        value={j}
-        onChange={(e) => setJ(e.target.value)}
-      />
-      <div className="fb">{hata}</div>
+      {alan("u", "Kullanıcı adı", u, setU, { maxLength: 24, autoComplete: "nickname" })}
+      {alan("a", "Yaş", a, setA, { type: "text", inputMode: "numeric", maxLength: 3 })}
+      {alan("j", "Meslek", j, setJ, { maxLength: 40 })}
       <button
         className="btn"
         onClick={() => {
-          if (!u.trim()) return setHata("Kullanıcı adı yaz.");
-          guncelle((k) => ({ ...k, profile: { u: u.trim(), a, j: j.trim() } }));
+          const s = profilKontrol({ u, a, j });
+          if (!s.tamam) return setHatalar(s.hatalar);
+          guncelle((k) => ({ ...k, profile: s.profil }));
           onKaydet();
         }}
       >
@@ -780,7 +780,7 @@ function Bahce({
   aktif,
   onSeviye,
 }: {
-  paket: DersPaketi;
+  paket: PaketIskeleti;
   kayit: Kayit;
   aktif: number;
   onSeviye: (k: number) => void;
@@ -868,7 +868,7 @@ function Profil({
   onDil,
   onSifirla,
 }: {
-  paket: DersPaketi;
+  paket: PaketIskeleti;
   kayit: Kayit;
   onDuzenle: () => void;
   onDil: () => void;
