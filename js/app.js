@@ -11,7 +11,10 @@ const STAGES=[['Tohum','🌱',0],['Filiz','🌿',100],['Çiçek','🌸',300],['A
 let save={xp:0,lang:'en',done:{}};
 try{save=Object.assign(save,JSON.parse(localStorage.getItem('pollangu')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('pollangu',JSON.stringify(save))}catch(e){}if(fb&&user){clearTimeout(_t);_t=setTimeout(flush,4000)}};
-let _t=null;const flush=()=>{clearTimeout(_t);_t=null;if(fb&&user)fb.d.doc('users/'+user.uid).set(save).catch(()=>{})};
+// Buluta yalnızca Firestore kuralının (platform/firestore.rules) tanıdığı alanlar gider.
+const CLOUD=['xp','done','lang','native','streak','profile','mode','last','placementLevel','placementScore','placementAt','guest','seeded','auto'];
+const cloud=()=>{const o={};CLOUD.forEach(k=>{if(save[k]!==undefined)o[k]=save[k]});o.xp=Math.max(0,Math.round(+o.xp||0));return o};
+let _t=null;const flush=()=>{clearTimeout(_t);_t=null;if(fb&&user)fb.d.doc('users/'+user.uid).set(cloud()).catch(()=>{})};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 const stage=()=>[...STAGES].reverse().find(s=>save.xp>=s[2]);
 const $=s=>document.querySelector(s),app=$('#app');
