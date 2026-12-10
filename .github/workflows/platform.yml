@@ -2,10 +2,10 @@ name: Platform
 
 on:
   pull_request:
-    paths: ["platform/**", "js/data.js", ".github/workflows/platform.yml"]
+    paths: ["platform/**", ".github/workflows/platform.yml"]
   push:
     branches: [main]
-    paths: ["platform/**", "js/data.js", ".github/workflows/platform.yml"]
+    paths: ["platform/**", ".github/workflows/platform.yml"]
 
 concurrency:
   group: platform-${{ github.ref }}

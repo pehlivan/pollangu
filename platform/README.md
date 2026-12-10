@@ -11,15 +11,15 @@ npm run dev          # http://localhost:3000
 
 ## Komutlar
 
-| Komut                   | Ne yapar                                                 |
-| ----------------------- | -------------------------------------------------------- |
-| `npm run kontrol`       | Tip denetimi + lint + biçim + birim testleri             |
-| `npm test`              | Birim testleri (Vitest)                                  |
-| `npm run test:kurallar` | Firestore kural testleri (emülatör, Java gerekir)        |
-| `npm run rol:ata`       | Kullanıcıya rol ver: `npm run rol:ata -- e@posta admin`  |
-| `npm run build`         | Üretim derlemesi                                         |
-| `npm run test:e2e`      | Tarayıcı testleri (Playwright, önce `npm run build`)     |
-| `npm run icerik:aktar`  | Kökteki eski `js/data.js` → `icerik/tr-en.json` dönüşümü |
+| Komut                   | Ne yapar                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `npm run kontrol`       | Tip denetimi + lint + biçim + birim testleri                                                |
+| `npm test`              | Birim testleri (Vitest)                                                                     |
+| `npm run test:kurallar` | Firestore kural testleri (emülatör, Java gerekir)                                           |
+| `npm run rol:ata`       | Kullanıcıya rol ver: `npm run rol:ata -- e@posta admin`                                     |
+| `npm run build`         | Üretim derlemesi                                                                            |
+| `npm run test:e2e`      | Tarayıcı testleri (Playwright, önce `npm run build`)                                        |
+| `npm run icerik:aktar`  | `icerik/kaynak/*.xlsx` (seviye başına bir Excel) → `icerik/tr-en.json` dönüşümü ve denetimi |
 
 ## Yapı
 

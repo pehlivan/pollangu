@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
 import { grupBasligi } from "@/lib/icerik/yardimci";
 import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import {
   asama,
+  eskiIlerlemeyiTemizle,
   kalipAcikMi,
   kalipBitenSayisi,
   seviyeAcikMi,
@@ -26,11 +27,11 @@ import { dinle } from "./ses";
 const HAZIR = new Set(["tr>en"]);
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 const SEVIYE_ACIKLAMA = [
-  "Temel kalıplar: I am, I can, I will ve günlük fiiller.",
-  "Günlük konuşma kalıpları: istek, gereklilik ve öneri.",
-  "Akıcı cümleler: bağlaçlar, zaman ve ilişki yapıları.",
-  "Koşul cümleleri ve daha karmaşık yapılar.",
-  "İleri düzey: ters çevrilmiş yapılar ve resmî anlatım.",
+  "Kendini tanıt, iste, yapabil: I am, I want, I can, will ve going to.",
+  "Geçmişi anlat, karşılaştır, plan yap: was/were, used to, could.",
+  "Deneyimler ve akıcı cümleler: have ever, edilgen yapı, aktarma, dilekler.",
+  "Geçmişe dönüp bakmak, keşke, ikna etmek ve iş hayatında uzun kalıplar.",
+  "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
 ];
 
 type Ekran =
@@ -66,6 +67,11 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const [svSecimi, setSv] = useState<number | null>(null);
   const [yardim, setYardim] = useState(false);
   const [tur, setTur] = useState(0);
+
+  // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
+  useEffect(() => {
+    if (kayit && eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
+  }, [kayit, paket]);
 
   if (!kayit)
     return (

@@ -69,11 +69,11 @@ const BECERILER: { ad: string; metin: string; ikon: React.ReactNode }[] = [
 ];
 
 const SEVIYELER = [
-  { ad: "Tohum", cef: "A1", gorsel: "seed", cicek: 17, cumle: 90, metin: "Temel kalıplar: I am, I can, I will" },
-  { ad: "Filiz", cef: "A2", gorsel: "sprout", cicek: 90, cumle: 720, metin: "İstek, gereklilik ve öneri" },
-  { ad: "Çiçek", cef: "B1", gorsel: "flower", cicek: 90, cumle: 720, metin: "Bağlaçlar, zaman ve ilişki" },
-  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Koşul cümleleri, karmaşık yapılar" },
-  { ad: "Orman", cef: "C1", gorsel: "forest", cicek: 90, cumle: 720, metin: "Ters yapılar ve resmî anlatım" },
+  { ad: "Tohum", cef: "A1", gorsel: "seed", cicek: 90, cumle: 720, metin: "Kendini tanıt: I am, I want, I can" },
+  { ad: "Filiz", cef: "A2", gorsel: "sprout", cicek: 90, cumle: 720, metin: "Geçmişi anlat, karşılaştır, plan yap" },
+  { ad: "Çiçek", cef: "B1", gorsel: "flower", cicek: 90, cumle: 720, metin: "Deneyimler, edilgen yapı, dilekler" },
+  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Keşke, ikna etmek, iş hayatı" },
+  { ad: "Orman", cef: "C1", gorsel: "forest", cicek: 90, cumle: 720, metin: "Devrik yapılar, deyimler, resmî anlatım" },
 ];
 const TOPLAM_CUMLE = SEVIYELER.reduce((t, s) => t + s.cumle, 0);
 const TOPLAM_CICEK = SEVIYELER.reduce((t, s) => t + s.cicek, 0);

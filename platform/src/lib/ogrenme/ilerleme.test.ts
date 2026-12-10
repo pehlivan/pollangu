@@ -4,6 +4,7 @@ import { ilerlemeAnahtari } from "@/lib/icerik/yardimci";
 import {
   asama,
   bosIlerleme,
+  eskiIlerlemeyiTemizle,
   ilerlemeBirlestir,
   kalipAcikMi,
   ogeBittiMi,
@@ -76,5 +77,27 @@ describe("birleştirme ve aşama", () => {
     expect(asama(0).ad).toBe("Tohum");
     expect(asama(299).ad).toBe("Filiz");
     expect(asama(1000).ad).toBe("Orman");
+  });
+});
+
+describe("eskiIlerlemeyiTemizle", () => {
+  const yeni = ilerlemeAnahtari(0, paket.seviyeler[0]!.kaliplar[0]!, paket.seviyeler[0]!.kaliplar[0]!.ogeler[0]!);
+  it("geçerli anahtarlar varsa aynı nesneyi döndürür", () => {
+    const il: Ilerleme = { xp: 5, done: { [yeni]: 1, "I w0": 1 } };
+    expect(eskiIlerlemeyiTemizle(il, paket)).toBe(il);
+  });
+  it("eski anahtarları siler, XP'yi korur, açılmış seviyeyi açık tutar", () => {
+    const done: Ilerleme["done"] = { [yeni]: 1 };
+    for (let i = 0; i < 63; i++) done[`0|Simple Present|eski cümle ${i}`] = 1;
+    const sonuc = eskiIlerlemeyiTemizle<Ilerleme>({ xp: 300, done, streak: { n: 2, last: "2026-12-01" } }, paket);
+    expect(sonuc.done).toEqual({ [yeni]: 1 });
+    expect(sonuc.xp).toBe(300);
+    expect(sonuc.streak).toEqual({ n: 2, last: "2026-12-01" });
+    expect(sonuc.placementLevel).toBe(1);
+    expect(seviyeAcikMi(paket, sonuc, 1)).toBe(true);
+  });
+  it("az ilerlemede seviye açmaz, var olan seviye testini düşürmez", () => {
+    expect(eskiIlerlemeyiTemizle<Ilerleme>({ xp: 0, done: { "0|X|eski": 1 } }, paket).placementLevel).toBeUndefined();
+    expect(eskiIlerlemeyiTemizle({ xp: 0, done: { "0|X|eski": 1 }, placementLevel: 1 }, paket).placementLevel).toBe(1);
   });
 });
