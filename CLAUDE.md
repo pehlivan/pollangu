@@ -3,7 +3,7 @@
 Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tarzı dil öğrenme sitesidir. Merkezde bir kelime/kalıp, etrafında 8 yaprak kelime; öğrenci cümle kurar. Kullanıcı Türkçe konuşur: **kullanıcıyla Türkçe yaz.**
 
 ## Yayın
-- Statik site, GitHub Pages: repo `pehlivan/pollangu`, branch `main`, kök dizin, özel alan adı `pollangu.com` (`CNAME` dosyası kökte kalmalı).
+- 2026-12-11'den beri pollangu.com (ve www → pollangu.com, 308) Vercel'deki yeni siteyi (`platform/`) gösterir. GoDaddy DNS: A @ 216.198.79.1, CNAME www → Vercel'in verdiği vercel-dns adresi. GitHub Pages kapatıldı, `CNAME` dosyası kaldırıldı. Kökteki eski statik dosyalar artık yayında değil (yol haritası 6. adımda silinecek).
 - Derleme adımı yok; `index.html` + `css/` + `js/` + `img/`. Yerelde test: `python3 -m http.server`.
 - DNS (GoDaddy): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
 
@@ -16,7 +16,7 @@ Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tar
 - Şu an yalnızca Türkçe→İngilizce içerik var (`AVAIL={'tr>en':1}`); diğer çiftler "yakında".
 
 ## Yeni platform (yapım aşamasında) — `platform/`
-Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. Eski statik site, yeni yapı hazır olana kadar kökte yayında kalır; sonra pollangu.com Vercel'e geçer (GoDaddy'de yalnız A/CNAME değişir, MX/TXT'ye dokunma).
+Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. pollangu.com Vercel'e geçti (GoDaddy'de yalnız A/CNAME değişti; MX/TXT'ye dokunma). Eski `#/…` adresleri `/` sayfasında `/app`'e yönlenir.
 Rotalar: `/` tanıtım, `/giris`, `/app` öğrenme, `/admin` yönetim. Ayrıntı: `platform/README.md`, `platform/CLAUDE.md`. CI: `.github/workflows/platform.yml`.
 Yol haritası:
 1. Temel: iskelet, içerik şeması, cevap/ilerleme çekirdeği, testler, CI ✅
@@ -24,7 +24,7 @@ Yol haritası:
 3. Öğrenme uygulaması: mevcut deneyimi (çiçek, 4 beceri, HUD, bahçe) taşıma; misafir modu localStorage
 4. Tanıtım + giriş sayfaları tasarımı
 5. Admin: içerik → kullanıcılar → istatistikler → oyunlaştırma ayarları
-6. Yayın: Vercel, alan adı geçişi, eski dosyaların kaldırılması
+6. Yayın: Vercel ✅, alan adı geçişi ✅, eski dosyaların kaldırılması
 
 ## Kesin kurallar
 - **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.
