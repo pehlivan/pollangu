@@ -19,7 +19,7 @@ Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) ar
 Rotalar: `/` tanıtım, `/giris`, `/app` öğrenme, `/admin` yönetim. Ayrıntı: `platform/README.md`, `platform/CLAUDE.md`. CI: `.github/workflows/platform.yml`.
 Yol haritası:
 1. Temel: iskelet, içerik şeması, cevap/ilerleme çekirdeği, testler, CI ✅
-2. Veri ve kimlik: Firebase Auth (sunucu oturumu), roller (admin/editör), içerik Firestore'da, güvenlik kuralları + testleri
+2. Veri ve kimlik: Firebase Auth (sunucu oturumu), roller (admin/editör), içerik Firestore'da, güvenlik kuralları + testleri (Auth + sunucu oturumu + roller + kural testleri yapıldı; içerik Firestore'a taşınmadı)
 3. Öğrenme uygulaması: mevcut deneyimi (çiçek, 4 beceri, HUD, bahçe) taşıma; misafir modu localStorage
 4. Tanıtım + giriş sayfaları tasarımı
 5. Admin: içerik → kullanıcılar → istatistikler → oyunlaştırma ayarları
