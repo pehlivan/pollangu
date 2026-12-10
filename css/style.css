@@ -296,3 +296,4 @@ body.chrome .grass{display:none}
 .gpcard{width:100%;display:grid;grid-template-columns:36px 1fr;gap:6px 10px;text-align:left;align-items:center;background:#fff;color:#334155;border:0;border-radius:18px;padding:12px 14px;font:inherit;cursor:pointer}
 .gpcard.lock{background:rgba(255,255,255,.55);cursor:default}.gpe{font-size:1.4rem;text-align:center}.gpt{font-weight:800;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.gpt small{display:block;color:#64748b;font-weight:600;font-size:.72rem}.gpbar{grid-column:1/3}
 @media(max-width:470px){.hud-brand i{display:none}.hchip{padding:5px 8px}.hud-r{gap:5px}}
+.in.bad{outline:2px solid #F5829D;outline-offset:1px}

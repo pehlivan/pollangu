@@ -51,3 +51,13 @@ export const cerezSecenekleri = (uretim: boolean) => ({
 });
 
 export type OturumKullanicisi = { uid: string; eposta: string | null; ad: string | null; rol: Rol | null };
+
+/**
+ * E-posta/şifre ile açılan hesap, e-postası doğrulanmadan oturum açamaz (sahte/yanlış adreslerle
+ * kayıt olmasın). Google gibi sağlayıcılar e-postayı zaten doğrulanmış verir.
+ */
+export function epostaDogrulanmisMi(talepler: Record<string, unknown>): boolean {
+  const fb = talepler.firebase as { sign_in_provider?: unknown } | undefined;
+  if (fb?.sign_in_provider !== "password") return true;
+  return talepler.email_verified === true;
+}
