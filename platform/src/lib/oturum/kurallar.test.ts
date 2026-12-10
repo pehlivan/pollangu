@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cerezSecenekleri, OTURUM_SURESI_MS, rolOku, tazeGirisMi, yetkiliMi } from "./kurallar";
+import { cerezSecenekleri, epostaListesi, OTURUM_SURESI_MS, rolOku, tazeGirisMi, yetkiliMi } from "./kurallar";
 import { adminAyariOku, istemciAyariOku, VARSAYILAN_ISTEMCI_AYARI } from "@/lib/firebase/ayarlar";
 
 describe("oturum kuralları", () => {
@@ -9,6 +9,17 @@ describe("oturum kuralları", () => {
     expect(rolOku({ rol: "Admin" })).toBeNull();
     expect(rolOku({ admin: true })).toBeNull();
     expect(rolOku({})).toBeNull();
+  });
+
+  it("doğrulanmış e-postası listede olanı admin sayar", () => {
+    const liste = epostaListesi(" Ali@Ornek.com , ,veli@ornek.com");
+    expect(liste).toEqual(["ali@ornek.com", "veli@ornek.com"]);
+    expect(rolOku({ email: "ALI@ornek.com", email_verified: true }, liste)).toBe("admin");
+    expect(rolOku({ email: "ali@ornek.com", email_verified: false }, liste)).toBeNull();
+    expect(rolOku({ email: "ali@ornek.com" }, liste)).toBeNull();
+    expect(rolOku({ email: "baska@ornek.com", email_verified: true }, liste)).toBeNull();
+    expect(rolOku({ email: "ali@ornek.com", email_verified: true, rol: "editor" }, liste)).toBe("editor");
+    expect(epostaListesi(undefined)).toEqual([]);
   });
 
   it("admin her yetkiyi taşır, editör yalnızca editörlüğü", () => {
