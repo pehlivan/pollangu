@@ -33,6 +33,24 @@ test("giriş sayfası Google ve e-posta seçeneklerini gösterir", async ({ page
   expect(hatalar).toEqual([]);
 });
 
+test("kayıt formu hatalı e-posta ve zayıf şifreyi Firebase'e göndermeden reddeder", async ({ page }) => {
+  await page.goto("/giris");
+  const uyari = page.getByRole("alert").filter({ hasText: /\S/ });
+  await page.getByRole("button", { name: "Hesabın yok mu? Kayıt ol" }).click();
+  await page.getByLabel("E-posta").fill("in@gm.com");
+  await page.getByLabel("Şifre", { exact: true }).fill("abc");
+  await page.getByRole("button", { name: "Hesap oluştur" }).click();
+  await expect(uyari).toContainText("in@gmail.com");
+  await page.getByRole("button", { name: "in@gmail.com adresini kullan" }).click();
+  await expect(page.getByLabel("E-posta")).toHaveValue("in@gmail.com");
+  await page.getByRole("button", { name: "Hesap oluştur" }).click();
+  await expect(uyari).toContainText("en az 8 karakter");
+  await page.getByLabel("Şifre", { exact: true }).fill("cicek2026");
+  await page.getByLabel("Şifre (tekrar)").fill("cicek2027");
+  await page.getByRole("button", { name: "Hesap oluştur" }).click();
+  await expect(uyari).toContainText("Şifreler aynı değil");
+});
+
 test("girişsiz admin isteği giriş sayfasına yönlenir", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/giris\?devam=\/admin$/);
