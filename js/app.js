@@ -26,7 +26,10 @@ function clean(o){const r={xp:0,lang:'en',done:{}};if(!o||typeof o!=='object')re
 let save={xp:0,lang:'en',done:{}};
 try{save=clean(JSON.parse(localStorage.getItem('pollangu')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('pollangu',JSON.stringify(save))}catch(e){}if(fb&&user){clearTimeout(_t);_t=setTimeout(flush,4000)}};
-let _t=null;const flush=()=>{clearTimeout(_t);_t=null;if(fb&&user)fb.d.doc('users/'+user.uid).set(save).catch(()=>{})};
+// Buluta yalnızca Firestore kuralının (platform/firestore.rules) tanıdığı alanlar gider.
+const CLOUD=['xp','done','lang','native','streak','profile','mode','last','placementLevel','placementScore','placementAt','guest','seeded','auto'];
+const cloud=()=>{const o={};CLOUD.forEach(k=>{if(save[k]!==undefined)o[k]=save[k]});o.xp=Math.max(0,Math.round(+o.xp||0));return o};
+let _t=null;const flush=()=>{clearTimeout(_t);_t=null;if(fb&&user)fb.d.doc('users/'+user.uid).set(cloud()).catch(()=>{})};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 const stage=()=>[...STAGES].reverse().find(s=>save.xp>=s[2]);
 const $=s=>document.querySelector(s),app=$('#app');
@@ -103,7 +106,7 @@ function onb(i){
   set(`<img class="onbimg" src="img/${im}.webp" alt=""><h1 style="color:${c}">${t}</h1><p>${d}</p><div class="dots">${S.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('')}</div>
   <button class="btn" id="n">${i<2?'Devam':'Başla'} →</button><button class="btn ghost" id="s">Atla</button>`);
   document.body.classList.add('light');
-  $('#n').onclick=()=>i<2?onb(i+1):login();$('#s').onclick=login;
+  $('#n').onclick=()=>i<2?onb(i+1):toLogin();$('#s').onclick=toLogin;
 }
 let reg=false;
 function login(){
@@ -224,7 +227,22 @@ function profile(){
   }
   $('#lo').onclick=async()=>{if(!user&&!confirm('Tüm ilerleme bu cihazdan silinecek. Emin misin?'))return;if(fb&&user)await fb.a.signOut();user=null;save={xp:0,lang:'en',done:{}};try{localStorage.removeItem('pollangu')}catch(e){}welcome()};
 }
-async function boot(){splash();const t=new Promise(r=>setTimeout(r,1100));await loadFB();await t;(user||save.guest)?afterLogin():welcome()}
+// Açılış: ekran Firebase'i beklemez. Kayıtlı ilerleme varsa bahçe hemen açılır, yoksa karşılama.
+// Firebase SDK'ları (~500 KB) boşta yüklenir; gelince bulut ilerlemesi birleşir ve ekran tazelenir.
+// Daha önce giriş yapmış ama yerelde ilerlemesi olmayan kullanıcı için (HINT) en çok 4 sn beklenir.
+async function boot(){
+  let hint=null;try{hint=localStorage.getItem(HINT)}catch(e){}
+  const was=inApp();
+  if(was)enter();
+  else if(hint){splash();await within(fbReady(),4000);user||inApp()?enter():welcome()}
+  else welcome();
+  if(!fbP)await new Promise(r=>window.requestIdleCallback?requestIdleCallback(r,{timeout:1500}):setTimeout(r,300));
+  const early=!!fb;await fbReady();if(!fb)return;
+  fb.a.onAuthStateChanged(()=>{try{user?localStorage.setItem(HINT,'1'):localStorage.removeItem(HINT)}catch(e){}});
+  if(early||!user)return;
+  if(!was)return afterLogin();
+  if(RT&&RT.f!==play&&app.contains(RT.n))RT.f(...RT.a);else{const x=$('#hud-xp');if(x)x.textContent=save.xp}
+}
 function mode(k){
   set(`<div class="logo" style="width:120px;height:120px">${flowerLogo()}</div><h2>Merhaba!</h2><p>Benimle hem eğlenip hem de öğrenmek ister misin?</p>
   <button class="btn pink" id="l">Öğren</button><button class="btn" id="p">Oyna</button><button class="btn ghost" id="b">‹ Geri</button>`);
@@ -343,5 +361,32 @@ $('#bnav').onclick=e=>{const b=e.target.closest('button');if(!b)return;({play:co
 $('.hud-brand').onclick=()=>story();
 $('#hud-audio').onclick=()=>{save.auto=save.auto===false;store();$('#hud-audio').textContent=save.auto===false?'🔇':'🔊'};
 $('#hud-help').onclick=()=>{$('#modal').hidden=false};$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-x]'))$('#modal').hidden=true};
+
+// ---------- Firebase'i gerektiğinde yükle ----------
+let fbP=null;const HINT='pollangu_giris';
+const fbReady=()=>fbP||(fbP=loadFB().catch(()=>{}));
+const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+const inApp=()=>!!(save.guest||save.profile||save.seeded);
+async function toLogin(){if(!fb){splash();await within(fbReady(),6000)}login()}
+
+// ---------- Adres (#) rotaları: geri tuşu ve yenileme siteden atmasın ----------
+// #/bahce, #/profil, #/seviye/<seviye>, #/cicek/<seviye>/<çiçek>. Kilitli ya da bozuk adres bahçeye düşer.
+let RT=null,_pop=false,_first=true;
+const _o={story,home,play,profile,welcome};
+const mark=(h,f,a)=>{RT={n:app.firstElementChild,f,a};if(location.hash!==h)history[_pop||_first?'replaceState':'pushState'](null,'',h);_first=false};
+story=function(){_o.story();mark('#/bahce',story,[])};
+home=function(l){_o.home(l);mark('#/seviye/'+CUR,home,[CUR])};
+play=function(k,first){_o.play(k,first);mark('#/cicek/'+CUR+'/'+k,play,[k])};
+profile=function(){_o.profile();mark('#/profil',profile,[])};
+welcome=function(){_o.welcome();RT=null;_first=true;if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+function go(h){
+  const m=/^#\/(?:(bahce)|(profil)|seviye\/(\d+)|cicek\/(\d+)\/(\d+))$/.exec(h||''),ok=l=>l!=null&&LVL[+l]&&lvOpen(+l);
+  _pop=true;
+  try{if(m&&m[2])profile();else if(m&&ok(m[3]))home(+m[3]);
+    else if(m&&ok(m[4])){setLv(+m[4]);const k=+m[5];PATS[k]&&open(k)?play(k):home()}
+    else story()}finally{_pop=false}
+}
+const enter=()=>save.profile||save.seeded?go(location.hash):afterLogin();
+addEventListener('popstate',()=>{if(!(save.profile||save.seeded))return;try{speechSynthesis.cancel()}catch(e){}go(location.hash)});
 
 boot();

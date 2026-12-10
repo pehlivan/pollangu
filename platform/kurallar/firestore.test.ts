@@ -54,6 +54,59 @@ describe("users/{uid}", () => {
   });
 });
 
+describe("users/{uid} alan doğrulaması", () => {
+  const yaz = (veri: Record<string, unknown>) => setDoc(doc(db("ayse"), "users/ayse"), veri);
+  // Eski sitenin (js/app.js) yazdığı tam bir belge.
+  const tam = {
+    xp: 120,
+    done: { "0|Başlangıç|I am happy": 1, "I can swim": 1 },
+    lang: "en",
+    native: "tr",
+    streak: { n: 3, last: "2026-12-10" },
+    profile: { u: "Ayşe", a: "25", j: "Öğretmen" },
+    mode: "writing",
+    last: { lv: 1, k: 12 },
+    placementLevel: 2,
+    placementScore: 7,
+    placementAt: "2026-12-10T20:00:00.000Z",
+    guest: 1,
+    seeded: 1,
+    auto: false,
+  };
+
+  it("eski sitenin ve platformun yazdığı belgeler geçer", async () => {
+    await assertSucceeds(yaz(tam));
+    await assertSucceeds(yaz({ xp: 0, done: {} }));
+    await assertSucceeds(yaz({ ...tam, guest: true, seeded: true, auto: true }));
+    await assertSucceeds(setDoc(doc(db("yeni"), "users/yeni"), { xp: 0, lang: "en", done: {} }));
+  });
+
+  it("XP tam sayı, eksi olmayan ve sınır içinde olmalı", async () => {
+    await assertFails(yaz({ ...tam, xp: -10 }));
+    await assertFails(yaz({ ...tam, xp: 1.5 }));
+    await assertFails(yaz({ ...tam, xp: "9999" }));
+    await assertFails(yaz({ ...tam, xp: 99_999_999 }));
+    await assertFails(yaz({ done: {} }));
+  });
+
+  it("bilinmeyen alan ve bozuk türler reddedilir", async () => {
+    await assertFails(yaz({ ...tam, rol: "admin" }));
+    await assertFails(yaz({ ...tam, done: [] }));
+    await assertFails(yaz({ ...tam, mode: "hile" }));
+    await assertFails(yaz({ ...tam, placementLevel: 9 }));
+    await assertFails(yaz({ ...tam, streak: { n: -1, last: "2026-12-10" } }));
+    await assertFails(yaz({ ...tam, last: { lv: 1, k: 2, x: 1 } }));
+    await assertFails(yaz({ ...tam, profile: { u: "x".repeat(41) } }));
+    await assertFails(yaz({ ...tam, guest: "evet" }));
+  });
+
+  it("çok büyük done listesi reddedilir", async () => {
+    const done: Record<string, number> = {};
+    for (let i = 0; i < 5001; i++) done["k" + i] = 1;
+    await assertFails(yaz({ ...tam, done }));
+  });
+});
+
 describe("diğer koleksiyonlar", () => {
   it("girişli kullanıcı için bile kapalı", async () => {
     await assertFails(getDoc(doc(db("ayse"), "icerik/tr-en")));

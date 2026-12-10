@@ -4,10 +4,53 @@ rules_version = '2';
 // Değiştirirsen: `npm run test:kurallar` geçmeli, sonra konsola aynısını yapıştır.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Her kullanıcı yalnızca kendi ilerleme belgesini okur ve yazar.
+    // Her kullanıcı yalnızca kendi ilerleme belgesini okur ve yazar; yazılan belge
+    // `gecerliIlerleme` biçimine uymalı (eski site js/app.js ve platform Kayit tipi).
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if sahip(uid);
+      allow create, update: if sahip(uid) && gecerliIlerleme(request.resource.data);
     }
     // Geri kalan her şey kapalı. İçerik ve admin verisi sunucudan (firebase-admin) yönetilir.
+  }
+
+  function sahip(uid) {
+    return request.auth != null && request.auth.uid == uid;
+  }
+
+  function yok(d, k) {
+    return !(k in d);
+  }
+
+  function metin(d, k, enCok) {
+    return yok(d, k) || (d[k] is string && d[k].size() <= enCok);
+  }
+
+  function tamsayi(d, k, enAz, enCok) {
+    return yok(d, k) || (d[k] is int && d[k] >= enAz && d[k] <= enCok);
+  }
+
+  // Eski site 0/1, yeni platform true/false yazabilir.
+  function bayrak(d, k) {
+    return yok(d, k) || d[k] is bool || d[k] == 0 || d[k] == 1;
+  }
+
+  function gecerliIlerleme(d) {
+    return d.keys().hasOnly(['xp', 'done', 'lang', 'native', 'streak', 'profile', 'mode', 'last',
+                             'placementLevel', 'placementScore', 'placementAt', 'guest', 'seeded', 'auto'])
+      // XP: tam sayı, eksi değil, makul bir üst sınırın altında. Tüm içerik ~3.000 cümle × 10 XP;
+      // tekrar oynamak da XP verdiği için sınır geniş tutuldu.
+      && d.xp is int && d.xp >= 0 && d.xp <= 1000000
+      // Tamamlanan cümleler: anahtar → 1. Toplam ~3.060 anahtar (Tohum'un eski anahtarları dahil).
+      && d.done is map && d.done.size() <= 5000
+      && metin(d, 'lang', 8) && metin(d, 'native', 8) && metin(d, 'placementAt', 40)
+      && (yok(d, 'mode') || d.mode in ['reading', 'listening', 'writing', 'speaking'])
+      && tamsayi(d, 'placementLevel', 0, 4) && tamsayi(d, 'placementScore', 0, 100)
+      && bayrak(d, 'guest') && bayrak(d, 'seeded') && bayrak(d, 'auto')
+      && (yok(d, 'streak') || (d.streak is map && d.streak.keys().hasOnly(['n', 'last'])
+            && tamsayi(d.streak, 'n', 0, 100000) && metin(d.streak, 'last', 10)))
+      && (yok(d, 'last') || (d.last is map && d.last.keys().hasOnly(['lv', 'k'])
+            && tamsayi(d.last, 'lv', 0, 4) && tamsayi(d.last, 'k', 0, 1000)))
+      && (yok(d, 'profile') || (d.profile is map && d.profile.keys().hasOnly(['u', 'a', 'j'])
+            && metin(d.profile, 'u', 40) && metin(d.profile, 'a', 10) && metin(d.profile, 'j', 60)));
   }
 }
