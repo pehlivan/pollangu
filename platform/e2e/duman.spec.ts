@@ -14,10 +14,42 @@ test("tanıtım sayfası açılır ve uygulamaya geçilir", async ({ page }) => 
   const hatalar = hataTopla(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("img", { name: /pollangu/i })).toBeVisible();
-  await page.getByRole("link", { name: "Hemen başla →" }).click();
+  await expect(page.getByRole("link", { name: "Pollangu ana sayfa" }).first()).toBeVisible();
+  await page.getByRole("link", { name: "Hemen başla" }).first().click();
   await expect(page).toHaveURL(/\/app$/);
   await expect(page.getByRole("button", { name: "Misafir olarak keşfet" })).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("tanıtım sayfasındaki mini oyun yanlışı reddeder, doğruyla çiçeği doldurur", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  // Yapraklar sürekli sallanır; hareketi azaltınca tıklamalar beklemeden çalışır.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const yapraklar = page.getByRole("group", { name: "Yapraklar" });
+  await yapraklar.scrollIntoViewIfNeeded();
+  const cevap: Record<string, string> = {
+    Gideceğim: "go",
+    "Su içeceğim": "drink water",
+    Başlayacağım: "start",
+    Bitireceğim: "finish",
+    "Bir mesaj göndereceğim": "send a message",
+    "Seni arayacağım": "call you",
+    "Sana yardım edeceğim": "help you",
+    "Yarın geleceğim": "come tomorrow",
+  };
+  const hedef = page.locator(".oyun-hedef");
+  // Yanlış yaprak: ilerleme değişmez.
+  const ilk = (await hedef.textContent())!.trim();
+  const yanlis = Object.values(cevap).find((k) => k !== cevap[ilk])!;
+  await yapraklar.getByRole("button", { name: yanlis, exact: true }).click();
+  await expect(page.locator(".oyun-xp")).toContainText("0 XP");
+  for (let i = 0; i < 8; i++) {
+    const t = (await hedef.textContent())!.trim();
+    await yapraklar.getByRole("button", { name: cevap[t]!, exact: true }).click();
+  }
+  await expect(page.getByText("Çiçeğin açtı!")).toBeVisible();
+  await expect(page.locator(".oyun-xp")).toContainText("80 XP");
   expect(hatalar).toEqual([]);
 });
 

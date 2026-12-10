@@ -1,86 +1,82 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Belir } from "./_tanitim/Belir";
+import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
+import { MiniOyun } from "./_tanitim/MiniOyun";
+import { YaprakDugme } from "./_tanitim/YaprakDugme";
 import "./tanitim.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Örnek çiçek: Tohum seviyesindeki "I" kalıbı ve sekiz yaprağı (içerikten birebir). */
-const ORNEK_KALIP = "I";
-const ORNEK_YAPRAKLAR = [
-  "know",
-  "want",
-  "speak English",
-  "like music",
-  "read books",
-  "write emails",
-  "eat breakfast",
-  "drink water",
+/* Örnekler içerikten birebir alınmıştır (Tohum seviyesi). */
+const KAHRAMAN_KALIP = "I";
+const KAHRAMAN_YAPRAKLAR: Yaprak[] = [
+  { kelime: "know", ceviri: "Biliyorum" },
+  { kelime: "want", ceviri: "İstiyorum" },
+  { kelime: "speak English", ceviri: "İngilizce konuşuyorum" },
+  { kelime: "like music", ceviri: "Müziği seviyorum" },
+  { kelime: "read books", ceviri: "Kitap okurum" },
+  { kelime: "write emails", ceviri: "E-posta yazarım" },
+  { kelime: "eat breakfast", ceviri: "Kahvaltı yaparım" },
+  { kelime: "drink water", ceviri: "Su içerim" },
 ];
-const SECILI = 2; // "speak English"
-
-const ADIMLAR = [
-  {
-    no: "1",
-    baslik: "Kalıbı al",
-    metin: "Çiçeğin ortasında bir cümle kalıbı var: I, I can, I need… Her ders tek bir kalıba odaklanır.",
-  },
-  {
-    no: "2",
-    baslik: "Yaprakları ekle",
-    metin: "Etrafındaki sekiz yaprak, kalıbı tamamlayan kelimeler. Her yaprak yeni ve anlamlı bir cümle demek.",
-  },
-  {
-    no: "3",
-    baslik: "Cümleyi kur",
-    metin: "Türkçesini görürsün, İngilizcesini sen kurarsın. Doğru cevapta yaprak açılır, çiçeğin büyür.",
-  },
+const OYUN_KALIP = "I will";
+const OYUN_YAPRAKLAR: Yaprak[] = [
+  { kelime: "go", ceviri: "Gideceğim" },
+  { kelime: "drink water", ceviri: "Su içeceğim" },
+  { kelime: "start", ceviri: "Başlayacağım" },
+  { kelime: "finish", ceviri: "Bitireceğim" },
+  { kelime: "send a message", ceviri: "Bir mesaj göndereceğim" },
+  { kelime: "call you", ceviri: "Seni arayacağım" },
+  { kelime: "help you", ceviri: "Sana yardım edeceğim" },
+  { kelime: "come tomorrow", ceviri: "Yarın geleceğim" },
 ];
 
-const BECERILER = [
-  { ikon: "👆", ad: "Okuma", metin: "Yaprağı sürükleyip çiçeğe bırak ya da dokunarak seç." },
-  { ikon: "🎧", ad: "Dinleme", metin: "Cümleyi dinle, doğru kelimeyi seç." },
-  { ikon: "✍️", ad: "Yazma", metin: "Türkçesini gör, İngilizce cümleyi kendin yaz." },
-  { ikon: "🎙️", ad: "Konuşma", metin: "Türkçesini gör, cümleyi sesli söyle." },
+const KOY = [
+  { gorsel: "onb-1", w: 372, ad: "Keşfet", metin: "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir." },
+  { gorsel: "onb-2", w: 570, ad: "Öğren", metin: "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren." },
+  { gorsel: "onb-3", w: 362, ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
+];
+
+const BECERILER: { ad: string; metin: string; ikon: React.ReactNode }[] = [
+  {
+    ad: "Okuma",
+    metin: "Yaprağı sürükleyip çiçeğe bırak ya da dokunarak seç.",
+    ikon: (
+      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5" />
+    ),
+  },
+  {
+    ad: "Dinleme",
+    metin: "Cümleyi dinle, doğru kelimeyi seç.",
+    ikon: (
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3Zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z" />
+    ),
+  },
+  {
+    ad: "Yazma",
+    metin: "Türkçesini gör, İngilizce cümleyi kendin yaz.",
+    ikon: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Zm9.5-13.5 4 4" />,
+  },
+  {
+    ad: "Konuşma",
+    metin: "Türkçesini gör, cümleyi sesli söyle.",
+    ikon: <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a7 7 0 0 0 14 0M12 19v3" />,
+  },
 ];
 
 const SEVIYELER = [
-  {
-    ad: "Tohum",
-    cef: "A1",
-    gorsel: "seed",
-    cicek: 17,
-    cumle: 90,
-    metin: "Temel kalıplar: I am, I can, I will ve günlük fiiller.",
-  },
-  {
-    ad: "Filiz",
-    cef: "A2",
-    gorsel: "sprout",
-    cicek: 90,
-    cumle: 720,
-    metin: "Günlük konuşma kalıpları: istek, gereklilik ve öneri.",
-  },
-  {
-    ad: "Çiçek",
-    cef: "B1",
-    gorsel: "flower",
-    cicek: 90,
-    cumle: 720,
-    metin: "Akıcı cümleler: bağlaçlar, zaman ve ilişki yapıları.",
-  },
-  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Koşul cümleleri ve daha karmaşık yapılar." },
-  {
-    ad: "Orman",
-    cef: "C1",
-    gorsel: "forest",
-    cicek: 90,
-    cumle: 720,
-    metin: "İleri düzey: ters çevrilmiş yapılar ve resmî anlatım.",
-  },
+  { ad: "Tohum", cef: "A1", gorsel: "seed", cicek: 17, cumle: 90, metin: "Temel kalıplar: I am, I can, I will" },
+  { ad: "Filiz", cef: "A2", gorsel: "sprout", cicek: 90, cumle: 720, metin: "İstek, gereklilik ve öneri" },
+  { ad: "Çiçek", cef: "B1", gorsel: "flower", cicek: 90, cumle: 720, metin: "Bağlaçlar, zaman ve ilişki" },
+  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Koşul cümleleri, karmaşık yapılar" },
+  { ad: "Orman", cef: "C1", gorsel: "forest", cicek: 90, cumle: 720, metin: "Ters yapılar ve resmî anlatım" },
 ];
+const TOPLAM_CUMLE = SEVIYELER.reduce((t, s) => t + s.cumle, 0);
+const TOPLAM_CICEK = SEVIYELER.reduce((t, s) => t + s.cicek, 0);
 
 const SSS = [
   {
@@ -93,11 +89,11 @@ const SSS = [
   },
   {
     s: "Hangi dilleri öğretiyor?",
-    c: "Şu an Türkçe konuşanlar için İngilizce var. İspanyolca, Fransızca, Almanca ve başka diller yolda.",
+    c: "Şu an Türkçe konuşanlar için İngilizce var. İspanyolca, Fransızca, Arapça ve Rusça yolda.",
   },
   {
     s: "Hiç İngilizce bilmiyorum, nereden başlamalıyım?",
-    c: "“Tohum olarak başla” seçeneğiyle A1 seviyesinden, en temel kalıplardan başlarsın. Biraz biliyorsan “Ormana gir” ile 10 soruluk seviye testini çözebilir, uygun seviyeden devam edebilirsin.",
+    c: "“Tohum olarak başla” ile A1 seviyesinden, en temel kalıplardan başlarsın. Biraz biliyorsan “Ormana gir” ile 10 soruluk seviye testini çöz, sana uygun seviyeden devam et.",
   },
   {
     s: "Yazarken küçük bir hata yaparsam ne olur?",
@@ -105,7 +101,7 @@ const SSS = [
   },
   {
     s: "Konuşma ve dinleme hangi tarayıcıda çalışır?",
-    c: "Tarayıcının ses tanıma özelliğini kullanır; en iyi Chrome ve Edge'de çalışır. Firefox konuşmayı desteklemiyor, orada okuma ve yazma ile devam edebilirsin.",
+    c: "Tarayıcının ses özelliklerini kullanır; en iyi Chrome ve Edge'de çalışır. Firefox konuşmayı desteklemiyor, orada okuma ve yazma ile devam edebilirsin.",
   },
   {
     s: "Seviyeler nasıl açılıyor?",
@@ -115,23 +111,31 @@ const SSS = [
 
 const ESKI_ADRES_BETIGI = "if(location.hash.indexOf('#/')===0)location.replace('/app')";
 
+/** Kahraman arka planında süzülen polen ve yapraklar (sabit konumlar: sunucu ve istemci aynı). */
+const POLEN = Array.from({ length: 16 }, (_, i) => ({
+  x: (i * 37 + 11) % 100,
+  g: 8 + ((i * 53) % 14),
+  b: (i * 1.7) % 12,
+  s: 6 + ((i * 7) % 10),
+  y: i % 3 === 0,
+}));
+
 export default function TanitimSayfasi() {
   return (
     <div className="tanitim">
       {/* Eski sitenin adresleri (#/bahce, #/cicek/2/5…) uygulamaya gider. Hash sunucuya gelmediği
           için bu yönlendirme tarayıcıda, sayfa boyanmadan önce yapılır. */}
       <script dangerouslySetInnerHTML={{ __html: ESKI_ADRES_BETIGI }} />
+      <Belir />
       <UstBar />
       <main>
         <Kahraman />
-        <DilSerit />
-        <Yontem />
+        <Koy />
+        <Dene />
         <Beceriler />
-        <Bahce />
-        <Seviyeler />
-        <Hesap />
+        <Hikaye />
         <Sorular />
-        <SonCagri />
+        <Davet />
       </main>
       <AltBilgi />
     </div>
@@ -141,411 +145,320 @@ export default function TanitimSayfasi() {
 function Marka() {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label="Pollangu ana sayfa">
-      <Image src="/img/nv-flower.webp" alt="" width={20} height={35} className="h-8 w-auto" />
-      <span className="font-marka text-3xl leading-none text-teal">pollangu</span>
+      <Image src="/img/nv-flower.webp" alt="" width={23} height={40} className="h-9 w-auto" />
+      <span className="font-marka text-[2rem] leading-none text-white">pollangu</span>
     </Link>
   );
 }
 
 function UstBar() {
   return (
-    <header className="ustbar sticky top-0 z-30">
+    <header className="ustbar">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Marka />
-        <div className="hidden items-center gap-7 text-sm font-semibold md:flex">
-          <a href="#yontem" className="hover:text-teal">
-            Çiçek Yöntemi
-          </a>
-          <a href="#beceriler" className="hover:text-teal">
-            Beceriler
-          </a>
-          <a href="#seviyeler" className="hover:text-teal">
-            Seviyeler
-          </a>
-          <a href="#sss" className="hover:text-teal">
-            SSS
-          </a>
+        <div className="hidden items-center gap-8 font-marka text-lg tracking-wide text-white/85 md:flex">
+          <a href="#dene">Dene</a>
+          <a href="#beceriler">Beceriler</a>
+          <a href="#hikaye">Seviyeler</a>
+          <a href="#sss">SSS</a>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/giris"
-            className="hidden rounded-full px-4 py-2 text-sm font-bold text-teal hover:bg-teal/10 sm:block"
-          >
+        <div className="flex items-center gap-4">
+          <Link href="/giris" className="hidden font-marka text-lg text-white/90 hover:text-white sm:block">
             Giriş yap
           </Link>
-          <Link href="/app" className="dugme dugme-kucuk">
+          <YaprakDugme href="/app" kucuk>
             Başla
-          </Link>
+          </YaprakDugme>
         </div>
       </nav>
     </header>
   );
 }
 
-function Kahraman() {
+function Cimen() {
   return (
-    <section className="kahraman relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 md:grid-cols-[1.05fr_1fr] md:pt-16 md:pb-28">
-        <div className="text-center md:text-left">
-          <p className="etiket">Ücretsiz · Kayıt gerekmez</p>
-          <h1 className="mt-4 font-baslik text-4xl leading-[1.08] font-extrabold text-teal sm:text-5xl lg:text-6xl">
-            Dili ezberleme,
-            <br />
-            <span className="vurgu">çiçek gibi</span> büyüt.
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-teal-koyu/85 md:mx-0">
-            Pollangu, Çiçek Yöntemi ile İngilizce öğretir: ortada bir cümle kalıbı, etrafında sekiz yaprak. Her yaprakta
-            yeni bir cümle kurar, günde birkaç dakikada konuşmaya başlarsın.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row md:items-start">
-            <Link href="/app" className="dugme">
-              Hemen başla →
-            </Link>
-            <Link href="/giris" className="dugme-ikincil">
-              Hesabım var
-            </Link>
-          </div>
-          <p className="mt-5 text-sm text-teal-koyu/70">
-            Türkçe → İngilizce · A1&apos;den C1&apos;e 5 seviye · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
-          </p>
-        </div>
-        <OrnekCicek />
-      </div>
-      <Image src="/img/grass.webp" alt="" width={900} height={256} className="cimen" aria-hidden />
-    </section>
-  );
-}
-
-/** Dil şeridi: şu an yalnız Türkçe → İngilizce açık, diğerleri yakında. */
-function DilSerit() {
-  return (
-    <div className="dil-serit">
-      <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-2 px-5 py-4">
-        <li className="dil-cip aktif">
-          <Image src="/img/flag-usa.webp" alt="" width={24} height={16} className="h-4 w-auto rounded-sm" />
-          İngilizce
-        </li>
-        {YAKINDA.map(([b, ad]) => (
-          <li key={b} className="dil-cip opacity-70">
-            <Image src={`/img/flag-${b}.webp`} alt="" width={24} height={16} className="h-4 w-auto rounded-sm" />
-            {ad} <small>yakında</small>
-          </li>
-        ))}
-      </ul>
+    <div className="cimen" aria-hidden>
+      <div className="cimen-arka" />
+      <div className="cimen-on" />
     </div>
   );
 }
 
-const TOPLAM_CUMLE = SEVIYELER.reduce((t, s) => t + s.cumle, 0);
-
-/** Kahramandaki çiçek: kalıp ortada, yapraklar çevrede; seçili yaprak cümleyi gösterir. */
-function OrnekCicek() {
+function Kahraman() {
   return (
-    <figure className="cicek-sahne" aria-label="Çiçek Yöntemi örneği: I kalıbı ve sekiz yaprak">
-      <div className="cicek">
-        {ORNEK_YAPRAKLAR.map((y, i) => (
-          <span
-            key={y}
-            lang="en"
-            className={`yaprak${i === SECILI ? " secili" : ""}`}
-            style={{ "--a": `${(360 / ORNEK_YAPRAKLAR.length) * i - 90}deg`, "--i": i } as React.CSSProperties}
-          >
-            {y}
-          </span>
+    <section className="kahraman">
+      <div className="polen" aria-hidden>
+        {POLEN.map((p, i) => (
+          <i
+            key={i}
+            className={p.y ? "polen-yaprak" : ""}
+            style={{ left: `${p.x}%`, "--g": `${p.g}s`, "--b": `-${p.b}s`, "--s": `${p.s}px` } as React.CSSProperties}
+          />
         ))}
-        <span className="cekirdek" lang="en">
-          {ORNEK_KALIP}
-        </span>
       </div>
-      <figcaption className="cumle-kart">
-        <span className="text-xs font-bold tracking-wider text-pembe uppercase">Cümlen</span>
-        <span className="block font-baslik text-xl font-extrabold text-teal" lang="en">
-          {ORNEK_KALIP} {ORNEK_YAPRAKLAR[SECILI]}
-        </span>
-        <span className="block text-sm text-teal-koyu/75">İngilizce konuşuyorum</span>
-        <span className="xp-rozet">+10 XP ☀️</span>
-      </figcaption>
-      <Image src="/img/pp.webp" alt="Pollangu çiçeği" width={160} height={160} className="maskot" />
-    </figure>
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pt-28 pb-44 md:grid-cols-[1.1fr_1fr] md:pt-36 md:pb-52">
+        <div className="text-center md:text-left">
+          <p className="rozet">Ücretsiz · Kayıt gerekmez</p>
+          <h1 className="mt-5 font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[5.2rem]">
+            Dili ezberleme,
+            <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-lg text-lg text-white/85 md:mx-0">
+            Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile
+            İngilizceyi ezberlemeden, kullanarak öğrenirsin.
+          </p>
+          <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row md:items-center">
+            <YaprakDugme href="/app">Hemen başla</YaprakDugme>
+            <Link href="/giris" className="dugme-cizgi">
+              Hesabım var
+            </Link>
+          </div>
+          <p className="mt-6 font-marka text-base tracking-wide text-white/65">
+            A1 → C1 · 5 seviye · {TOPLAM_CICEK} çiçek · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
+          </p>
+        </div>
+        <CicekDemo kalip={KAHRAMAN_KALIP} yapraklar={KAHRAMAN_YAPRAKLAR} />
+      </div>
+      <Image src="/img/pp.webp" alt="" width={320} height={320} className="kahraman-maskot" priority />
+      <Cimen />
+    </section>
   );
 }
 
-function Bolum({
-  id,
-  ust,
-  baslik,
-  alt,
-  children,
-  className = "",
-}: {
-  id?: string;
-  ust: string;
-  baslik: string;
-  alt?: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
+function Koy() {
   return (
-    <section id={id} className={`bolum ${className}`}>
+    <section className="koy">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="etiket">{ust}</p>
-          <h2 className="mt-3 font-baslik text-3xl font-extrabold text-teal sm:text-4xl">{baslik}</h2>
-          {alt && <p className="mt-4 text-lg text-teal-koyu/80">{alt}</p>}
+        <div className="grid gap-14 md:grid-cols-3 md:gap-8">
+          {KOY.map((k, i) => (
+            <div key={k.ad} className="koy-kart" data-belir style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+              <div className="koy-gorsel">
+                <Image
+                  src={`/img/${k.gorsel}.webp`}
+                  alt=""
+                  width={k.w}
+                  height={720}
+                  className="h-full w-auto"
+                  style={{ animationDelay: `${i * -1.3}s` }}
+                />
+              </div>
+              <h2 className="mt-6 font-marka text-5xl text-pembe">{k.ad}</h2>
+              <p className="mx-auto mt-3 max-w-xs text-teal-koyu/80">{k.metin}</p>
+            </div>
+          ))}
         </div>
-        {children}
       </div>
     </section>
   );
 }
 
-function Yontem() {
+function Baslik({ ust, baslik, alt, koyu = false }: { ust: string; baslik: string; alt?: string; koyu?: boolean }) {
   return (
-    <Bolum
-      id="yontem"
-      ust="Çiçek Yöntemi"
-      baslik="Bir kalıp, sekiz yeni cümle"
-      alt="Kelime listesi ezberlemek yerine, dilin en çok kullanılan kalıplarını gerçek cümlelerde tekrar edersin. Kalıp oturdukça cümle kurmak kendiliğinden gelir."
-    >
-      <ol className="mt-12 grid gap-5 md:grid-cols-3">
-        {ADIMLAR.map((a) => (
-          <li key={a.no} className="kart">
-            <span className="adim-no">{a.no}</span>
-            <h3 className="mt-4 font-baslik text-xl font-extrabold text-teal">{a.baslik}</h3>
-            <p className="mt-2 text-teal-koyu/80">{a.metin}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="denklem mt-8" aria-label="Örnek: I can artı help you eşittir I can help you">
-        <span className="d-kalip" lang="en">
-          I can
-        </span>
-        <span className="d-isaret">+</span>
-        <span className="d-yaprak" lang="en">
-          help you
-        </span>
-        <span className="d-isaret">=</span>
-        <span className="d-sonuc">
-          <b lang="en">I can help you</b>
-          <small>Sana yardım edebilirim</small>
-        </span>
+    <div className="mx-auto max-w-2xl text-center" data-belir>
+      <p className={`font-marka text-xl tracking-wide ${koyu ? "text-pembe" : "text-krem"}`}>{ust}</p>
+      <h2 className={`mt-1 font-marka text-5xl leading-none sm:text-6xl ${koyu ? "text-teal" : "text-white"}`}>
+        {baslik}
+      </h2>
+      {alt && <p className={`mt-4 text-lg ${koyu ? "text-teal-koyu/80" : "text-white/80"}`}>{alt}</p>}
+    </div>
+  );
+}
+
+function Dene() {
+  return (
+    <section id="dene" className="bolum-teal relative overflow-hidden pt-24 pb-20">
+      <div className="mx-auto max-w-6xl px-5">
+        <Baslik
+          ust="Hemen dene"
+          baslik="Çiçeği doldur"
+          alt="Türkçesini gördüğün cümleyi kur, doğru yaprağı çiçeğe yerleştir. Sekiz yaprak dolunca çiçeğin açar."
+        />
+        <div className="mt-12" data-belir>
+          <MiniOyun kalip={OYUN_KALIP} yapraklar={OYUN_YAPRAKLAR} />
+        </div>
       </div>
-    </Bolum>
+    </section>
   );
 }
 
 function Beceriler() {
   return (
-    <Bolum
-      id="beceriler"
-      ust="Dört beceri"
-      baslik="Aynı çiçek, dört farklı yoldan"
-      alt="Her çiçeği istediğin beceriyle çalışabilirsin. Hangisini seçersen seç, her doğru cevap aynı XP'yi kazandırır."
-      className="bolum-beyaz"
-    >
-      <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {BECERILER.map((b) => (
-          <li key={b.ad} className="kart text-center">
-            <span className="beceri-ikon" aria-hidden>
-              {b.ikon}
-            </span>
-            <h3 className="mt-4 font-baslik text-xl font-extrabold text-teal">{b.ad}</h3>
-            <p className="mt-2 text-teal-koyu/80">{b.metin}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 text-center text-sm text-teal-koyu/65">
-        Küçük yazım hataları, büyük-küçük harf ve noktalama seni yanlış saymaz.
-      </p>
-    </Bolum>
-  );
-}
-
-function Bahce() {
-  return (
-    <section className="bolum">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-        <div className="bahce-gorsel" aria-hidden>
-          <Image src="/img/scene-top.webp" alt="" width={800} height={403} className="w-full" />
-          <div className="hud">
-            <span>
-              💧 <b>7</b> gün seri
-            </span>
-            <span>
-              ☀️ <b>340</b> XP
-            </span>
-          </div>
-        </div>
-        <div>
-          <p className="etiket">Bahçen</p>
-          <h2 className="mt-3 font-baslik text-3xl font-extrabold text-teal sm:text-4xl">
-            Her gün biraz sula, bahçen büyüsün
-          </h2>
-          <ul className="mt-6 space-y-4 text-lg">
-            <li className="madde">
-              <span aria-hidden>🌸</span>
-              <span>
-                <b>Çiçek:</b> sekiz yaprağın hepsini doğru kurduğunda çiçeğin tamamen açar ve bahçene eklenir.
+    <section id="beceriler" className="bolum-acik py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <Baslik
+          koyu
+          ust="Dört beceri"
+          baslik="Aynı çiçek, dört yol"
+          alt="Her çiçeği istediğin beceriyle çalış. Hangisini seçersen seç, her doğru cevap aynı XP'yi kazandırır."
+        />
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {BECERILER.map((b, i) => (
+            <li key={b.ad} className="beceri" data-belir style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+              <span className="beceri-ikon">
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  {b.ikon}
+                </svg>
               </span>
+              <h3 className="mt-5 font-marka text-3xl text-teal">{b.ad}</h3>
+              <p className="mt-2 text-teal-koyu/75">{b.metin}</p>
             </li>
-            <li className="madde">
-              <span aria-hidden>☀️</span>
-              <span>
-                <b>XP:</b> her doğru cümle +10 XP. Güneş ışığını topla, ne kadar ilerlediğini gör.
-              </span>
-            </li>
-            <li className="madde">
-              <span aria-hidden>💧</span>
-              <span>
-                <b>Seri:</b> her gün çalıştıkça serin uzar. Küçük ama düzenli adımlar, dili kalıcı yapar.
-              </span>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
+        <p className="mt-8 text-center text-teal-koyu/65">
+          Küçük yazım hataları, büyük-küçük harf ve noktalama seni yanlış saymaz.
+        </p>
       </div>
     </section>
   );
 }
 
-function Seviyeler() {
+function Hikaye() {
   return (
-    <Bolum
-      id="seviyeler"
-      ust="Tohumdan ormana"
-      baslik="5 seviye, A1'den C1'e"
-      alt="Her seviye bir büyüme aşaması. Bir seviyenin %70'ini bitirdiğinde sıradaki açılır."
-      className="bolum-beyaz"
-    >
-      <ol className="seviye-yol mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {SEVIYELER.map((s, i) => (
-          <li key={s.ad} className="kart seviye-kart">
-            <div className="flex h-24 items-end justify-center">
-              <Image
-                src={`/img/stage-${s.gorsel}-3.webp`}
-                alt=""
-                width={120}
-                height={96}
-                className="h-full w-auto object-contain"
-              />
-            </div>
-            <div className="mt-4 flex items-center justify-between">
-              <h3 className="font-baslik text-xl font-extrabold text-teal">
-                {i + 1}. {s.ad}
-              </h3>
-              <span className="cef">{s.cef}</span>
-            </div>
-            <p className="mt-2 text-sm text-teal-koyu/80">{s.metin}</p>
-            <p className="mt-3 text-xs font-semibold text-teal-koyu/60">
-              {s.cicek} çiçek · {s.cumle} cümle
-            </p>
-          </li>
-        ))}
-      </ol>
-      <div className="test-serit mt-8">
-        <Image src="/img/stage-forest-3.webp" alt="" width={90} height={70} className="h-14 w-auto" />
-        <p>
-          <b>Biraz İngilizce biliyor musun?</b> “Ormana gir” ile 10 soruluk seviye testini çöz, sana uygun seviyeden
-          başla.
-        </p>
-        <Link href="/app" className="dugme dugme-kucuk whitespace-nowrap">
-          Seviyemi bul
-        </Link>
-      </div>
-    </Bolum>
-  );
-}
+    <section id="hikaye" className="bolum-teal relative overflow-hidden py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <Baslik
+          ust="Senin hikâyen"
+          baslik="Tohumdan ormana"
+          alt="Beş seviye, beş büyüme aşaması. Bir seviyenin %70'ini bitirdiğinde sıradaki açılır."
+        />
+        <ol className="yol mt-14">
+          {SEVIYELER.map((s, i) => (
+            <li key={s.ad} className="asama" data-belir style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
+              <div className="asama-gorsel">
+                {[1, 2, 3].map((v) => (
+                  <Image
+                    key={v}
+                    src={`/img/stage-${s.gorsel}-${v}.webp`}
+                    alt=""
+                    width={120}
+                    height={96}
+                    className={`buyume b${v}`}
+                    style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
+                  />
+                ))}
+              </div>
+              <div className="asama-govde">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-marka text-3xl text-teal">{s.ad}</h3>
+                  <span className="cef">{s.cef}</span>
+                </div>
+                <p className="mt-1 text-sm text-teal-koyu/75">{s.metin}</p>
+                <p className="mt-2 font-marka tracking-wide text-pembe">
+                  {s.cicek} çiçek · {s.cumle} cümle
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-function Hesap() {
-  return (
-    <Bolum
-      ust="Nasıl başlarsın?"
-      baslik="Misafir ol ya da hesap aç"
-      alt="İkisi de ücretsiz. İstersen misafir başla, sonra hesap aç."
-    >
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        <div className="kart">
-          <span className="text-3xl" aria-hidden>
-            🌱
-          </span>
-          <h3 className="mt-3 font-baslik text-2xl font-extrabold text-teal">Misafir olarak</h3>
-          <ul className="tik-liste mt-4">
-            <li>Kayıt yok, e-posta yok, hemen başla</li>
-            <li>Tüm seviyeler ve dört beceri açık</li>
-            <li>İlerlemen bu tarayıcıda saklanır</li>
-          </ul>
-          <Link href="/app" className="dugme mt-6 inline-block">
-            Misafir başla
-          </Link>
+        <div className="mt-14 grid gap-5 md:grid-cols-3" data-belir>
+          {[
+            ["☀️", "XP", "Her doğru cümle +10 XP. Güneşi topla, büyümeni izle."],
+            ["💧", "Seri", "Her gün sula, serin uzasın. Az ama her gün."],
+            ["🌸", "Bahçe", "Sekiz yaprağı dolan her çiçek bahçende açar."],
+          ].map(([ikon, ad, metin]) => (
+            <div key={ad} className="hud-kart">
+              <span className="hud-ikon" aria-hidden>
+                {ikon}
+              </span>
+              <div>
+                <b>{ad}</b>
+                <p>{metin}</p>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="kart kart-vurgu">
-          <span className="text-3xl" aria-hidden>
-            🌳
-          </span>
-          <h3 className="mt-3 font-baslik text-2xl font-extrabold text-teal">Hesapla</h3>
-          <ul className="tik-liste mt-4">
-            <li>Google ya da e-posta ile giriş</li>
-            <li>İlerlemen hesabına bağlı kalır</li>
-            <li>Başka cihazdan kaldığın yerden devam et</li>
-          </ul>
-          <Link href="/giris" className="dugme-ikincil mt-6 inline-block">
-            Giriş yap / Kayıt ol
-          </Link>
+
+        <div className="giris-serit mt-8" data-belir>
+          <Image src="/img/stage-forest-3.webp" alt="" width={194} height={150} className="h-16 w-auto" />
+          <p>
+            <b className="font-marka text-2xl font-normal text-teal">Biraz İngilizce biliyor musun?</b>
+            <br />
+            “Ormana gir” ile 10 soruluk seviye testini çöz, uygun seviyeden başla.
+          </p>
+          <YaprakDugme href="/app" kucuk>
+            Seviyemi bul
+          </YaprakDugme>
         </div>
       </div>
-    </Bolum>
+    </section>
   );
 }
 
 function Sorular() {
   return (
-    <Bolum id="sss" ust="Sık sorulanlar" baslik="Aklına takılanlar" className="bolum-beyaz">
-      <div className="mx-auto mt-10 max-w-3xl space-y-3">
-        {SSS.map((x) => (
-          <details key={x.s} className="sss">
-            <summary>{x.s}</summary>
-            <p>{x.c}</p>
-          </details>
-        ))}
-      </div>
-    </Bolum>
-  );
-}
-
-function SonCagri() {
-  return (
-    <section className="son-cagri">
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-5 py-20 text-center">
-        <Image src="/img/pp.webp" alt="" width={320} height={320} className="h-36 w-36 rounded-full shadow-lg" />
-        <h2 className="font-baslik text-3xl font-extrabold text-krem sm:text-4xl">İlk tohumunu bugün ek.</h2>
-        <p className="max-w-xl text-lg text-krem/85">İlk çiçeğini açmak birkaç dakika sürer. Kayıt gerekmez.</p>
-        <Link href="/app" className="dugme dugme-altin">
-          Ücretsiz başla →
-        </Link>
+    <section id="sss" className="bolum-acik py-24">
+      <div className="mx-auto max-w-3xl px-5">
+        <Baslik koyu ust="Sık sorulanlar" baslik="Aklına takılanlar" />
+        <div className="mt-12 space-y-3" data-belir>
+          {SSS.map((x) => (
+            <details key={x.s} className="sss">
+              <summary>{x.s}</summary>
+              <p>{x.c}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-const YAKINDA = [
-  ["spain", "İspanyolca"],
-  ["fr", "Fransızca"],
-  ["arb", "Arapça"],
-  ["rs", "Rusça"],
+/** Rehberdeki "our best forest" ekranı: tabelalar ve sırt çantası arasında kâğıt bir davet. */
+function Davet() {
+  return (
+    <section className="bolum-teal davet relative overflow-hidden pt-24 pb-48">
+      <div className="relative mx-auto max-w-xl px-5" data-belir>
+        <Image src="/img/scene-top.webp" alt="" width={800} height={403} className="davet-ust" />
+        <div className="kagit">
+          <p className="font-marka text-2xl text-[#7b4198]">hoş geldin</p>
+          <h2 className="font-marka text-6xl leading-none text-teal sm:text-7xl">ormanın seni bekliyor</h2>
+          <div className="mt-6 grid gap-4 text-left sm:grid-cols-2">
+            <div>
+              <p className="font-marka text-2xl text-pembe">Misafir olarak</p>
+              <p className="text-sm text-teal-koyu/80">
+                Kayıt yok. İlerlemen bu tarayıcıda saklanır, tüm seviyeler açık.
+              </p>
+            </div>
+            <div>
+              <p className="font-marka text-2xl text-pembe">Hesapla</p>
+              <p className="text-sm text-teal-koyu/80">
+                Google ya da e-posta ile giriş. İlerlemen hesabına bağlı kalır.
+              </p>
+            </div>
+          </div>
+        </div>
+        <Image src="/img/scene-bot.webp" alt="" width={800} height={337} className="davet-alt" />
+        <div className="relative z-10 -mt-2 flex flex-col items-center gap-4">
+          <YaprakDugme href="/app">Hemen başla</YaprakDugme>
+          <Link href="/giris" className="font-marka text-lg text-white/85 underline-offset-4 hover:underline">
+            Giriş yap / Kayıt ol
+          </Link>
+        </div>
+      </div>
+      <Cimen />
+    </section>
+  );
+}
+
+const DILLER = [
+  ["usa", "İngilizce", true],
+  ["spain", "İspanyolca", false],
+  ["fr", "Fransızca", false],
+  ["arb", "Arapça", false],
+  ["rs", "Rusça", false],
 ] as const;
 
 function AltBilgi() {
   return (
     <footer className="altbilgi">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Marka />
-          <p className="mt-3 max-w-sm text-sm text-teal-koyu/75">
-            Çiçek Yöntemi ile ücretsiz dil öğren. Learn Naturally.
-          </p>
+          <p className="mt-3 max-w-sm text-white/70">Çiçek Yöntemi ile ücretsiz dil öğren. Learn Naturally.</p>
         </div>
         <div>
-          <h3 className="text-sm font-bold text-teal">Pollangu</h3>
-          <ul className="mt-3 space-y-2 text-sm">
+          <h3 className="font-marka text-xl text-krem">Pollangu</h3>
+          <ul className="mt-3 space-y-2 text-white/80">
             <li>
               <Link href="/app">Öğrenmeye başla</Link>
             </li>
@@ -558,18 +471,19 @@ function AltBilgi() {
           </ul>
         </div>
         <div>
-          <h3 className="text-sm font-bold text-teal">Yakında</h3>
+          <h3 className="font-marka text-xl text-krem">Diller</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {YAKINDA.map(([b, ad]) => (
-              <li key={b} className="dil-cip">
+            {DILLER.map(([b, ad, acik]) => (
+              <li key={b} className={`dil-cip${acik ? "" : " yakinda"}`}>
                 <Image src={`/img/flag-${b}.webp`} alt="" width={24} height={16} className="h-4 w-auto rounded-sm" />
                 {ad}
+                {!acik && <small>yakında</small>}
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <p className="border-t border-teal/15 py-5 text-center text-xs text-teal-koyu/60">
+      <p className="border-t border-white/10 py-5 text-center text-sm text-white/50">
         © 2026 Pollangu · Learn Naturally
       </p>
     </footer>
