@@ -17,7 +17,7 @@ test("tanıtım sayfası açılır ve uygulamaya geçilir", async ({ page }) => 
   await expect(page.getByRole("img", { name: /pollangu/i })).toBeVisible();
   await page.getByRole("link", { name: "Uygulamaya gir →" }).click();
   await expect(page).toHaveURL(/\/app$/);
-  await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("button", { name: "Misafir olarak keşfet" })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
 
