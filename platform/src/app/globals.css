@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource/fjalla-one";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Pollangu marka renkleri ve fontları */
+@theme {
+  --color-teal: #327585;
+  --color-teal-koyu: #287677;
+  --color-krem: #fff6be;
+  --color-pembe: #f5829d;
+  --color-pembe-acik: #fbb5c8;
+  --color-altin: #ffcc4d;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-baslik: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-marka: "Fjalla One", "Plus Jakarta Sans Variable", sans-serif;
+}
+
+/*
+ * İ/I kuralı: sayfa lang="tr" iken hedef dil metni Türkçe kurallarla büyütülmemeli.
+ * Hedef dil öğelerine lang="en" (vb.) verilir; Türkçe yerel glif değişimi de kapatılır.
+ */
+[lang]:not([lang="tr"]) {
+  font-feature-settings: "locl" 0;
+}
+
+body {
+  @apply bg-krem text-teal-koyu font-sans antialiased;
+}
