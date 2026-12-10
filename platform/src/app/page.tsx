@@ -109,6 +109,8 @@ const SSS = [
   },
 ];
 
+const ESKI_ADRES_BETIGI = "if(location.hash.indexOf('#/')===0)location.replace('/app')";
+
 /** Kahraman arka planında süzülen polen ve yapraklar (sabit konumlar: sunucu ve istemci aynı). */
 const POLEN = Array.from({ length: 16 }, (_, i) => ({
   x: (i * 37 + 11) % 100,
@@ -121,6 +123,9 @@ const POLEN = Array.from({ length: 16 }, (_, i) => ({
 export default function TanitimSayfasi() {
   return (
     <div className="tanitim">
+      {/* Eski sitenin adresleri (#/bahce, #/cicek/2/5…) uygulamaya gider. Hash sunucuya gelmediği
+          için bu yönlendirme tarayıcıda, sayfa boyanmadan önce yapılır. */}
+      <script dangerouslySetInnerHTML={{ __html: ESKI_ADRES_BETIGI }} />
       <Belir />
       <UstBar />
       <main>
