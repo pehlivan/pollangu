@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { FirebaseError } from "firebase/app";
 import {
@@ -33,6 +33,12 @@ export function GirisFormu({ devam }: { devam: string }) {
   const [sifre, setSifre] = useState("");
   const [hata, setHata] = useState<string | null>(null);
   const [bekliyor, basla] = useTransition();
+
+  // Auth'u sayfa açılırken hazırla: tıklamada ilk kez kurulursa signInWithPopup pencereyi
+  // bir await'ten sonra açar ve tarayıcı bunu kullanıcı tıklaması saymayıp engeller.
+  useEffect(() => {
+    firebaseAuth();
+  }, []);
 
   function calistir(giris: () => Promise<UserCredential>) {
     setHata(null);
