@@ -113,9 +113,14 @@ const SSS = [
   },
 ];
 
+const ESKI_ADRES_BETIGI = "if(location.hash.indexOf('#/')===0)location.replace('/app')";
+
 export default function TanitimSayfasi() {
   return (
     <div className="tanitim">
+      {/* Eski sitenin adresleri (#/bahce, #/cicek/2/5…) uygulamaya gider. Hash sunucuya gelmediği
+          için bu yönlendirme tarayıcıda, sayfa boyanmadan önce yapılır. */}
+      <script dangerouslySetInnerHTML={{ __html: ESKI_ADRES_BETIGI }} />
       <UstBar />
       <main>
         <Kahraman />

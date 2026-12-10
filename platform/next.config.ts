@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   // require() ile yüklenemiyor (ERR_REQUIRE_ESM). Paketi derlemeye dahil ederek bundan kaçınıyoruz.
   transpilePackages: ["firebase-admin"],
   partialPrefetching: true,
+  // Eski statik sitenin adresleri (pollangu.com yeni siteye geçince).
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: true }];
+  },
   turbopack: {
     rules: {
       "*.css": {

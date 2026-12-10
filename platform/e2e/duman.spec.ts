@@ -68,3 +68,10 @@ test("olmayan sayfa 404 verir", async ({ page }) => {
   expect(yanit?.status()).toBe(404);
   await expect(page.getByText("Bu sayfa bulunamadı")).toBeVisible();
 });
+
+test("eski sitenin hash adresleri uygulamaya yönlenir", async ({ page }) => {
+  await page.goto("/#/cicek/1/3");
+  await expect(page).toHaveURL(/\/app$/);
+  await page.goto("/index.html");
+  await expect(page).toHaveURL(/\/$/);
+});
