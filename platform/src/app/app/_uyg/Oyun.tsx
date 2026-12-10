@@ -7,7 +7,7 @@ import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
-import { karistir, satirlaraBol, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
+import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import { dogruCevap, guncelle } from "./depo";
 import { dinle, soyle, tanimaSinifi } from "./ses";
 
@@ -242,68 +242,80 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
     e.preventDefault();
     sec(+e.dataTransfer.getData("text/plain"));
   };
+  const uzunKalip = kalip.kalip.length > UZUN_KALIP;
 
   return (
-    <div className="gp">
-      <div className="rbadge">
-        {seviye.ad} • Çiçek {k + 1} / {seviye.kaliplar.length} <i>•</i> {acilan.length} / {N} Yaprak Doldu
-      </div>
-      <h1 className="gtitle">Fill the flower</h1>
-      <p className="gsub">{ALT_BASLIK[mod]}</p>
-      <div className="tcard">
-        <div>
-          <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
-          <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
-            {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
-          </p>
+    <div className="oyun2">
+      <div className="o2-ust">
+        <div className="rbadge">
+          {seviye.ad} • Çiçek {k + 1} / {seviye.kaliplar.length} <i>•</i> {acilan.length} / {N} Yaprak Doldu
         </div>
-        <button className="lbtn" onClick={dinlet} aria-label="Dinle">
-          <span className="bars">
-            <i />
-            <i />
-            <i />
-          </span>
-          Listen
-        </button>
-      </div>
-      <div className="segm" role="tablist">
-        {BECERI_ADLARI.map(([m, ad]) => (
-          <button
-            key={m}
-            className={m === mod ? "on" : ""}
-            role="tab"
-            aria-selected={m === mod}
-            onClick={() => modSec(m)}
-          >
-            {ad}
-          </button>
-        ))}
-      </div>
-      <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
-        <CicekSvg
-          kalip={kalip.kalip}
-          konu={grupBasligi(kalip.grup)}
-          dil={dil}
-          n={N}
-          hedef={bitmedi ? slot[idx]! : -1}
-          yapraklar={acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))}
-        />
-      </div>
-      <div className="fcard" aria-live="polite">
-        {geri && (
-          <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
-            <div>
-              <p className="ft" lang={dil}>
-                {geri.s}
-              </p>
-              <p className="fs">{geri.m}</p>
-            </div>
-            {geri.xp ? <span className="xpp">+{geri.xp} XP</span> : null}
+        <h1 className="gtitle">Fill the flower</h1>
+        <p className="gsub">{ALT_BASLIK[mod]}</p>
+        <div className="tcard">
+          <div>
+            <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
+            <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
+              {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
+            </p>
           </div>
-        )}
+          <button className="lbtn" onClick={dinlet} aria-label="Dinle">
+            <span className="bars">
+              <i />
+              <i />
+              <i />
+            </span>
+            Listen
+          </button>
+        </div>
+        <div className="segm" role="tablist">
+          {BECERI_ADLARI.map(([m, ad]) => (
+            <button
+              key={m}
+              className={m === mod ? "on" : ""}
+              role="tab"
+              aria-selected={m === mod}
+              onClick={() => modSec(m)}
+            >
+              {ad}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="meadow">
-        <Image className="gedge" src="/img/grass.webp" alt="" width={760} height={60} />
+
+      <div className="o2-cicek">
+        {uzunKalip && (
+          <p className="kalip-serit" lang={dil}>
+            <small>KALIP</small>
+            {kalip.kalip} <span className="bosluk">…</span>
+          </p>
+        )}
+        <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
+          <Cicek
+            kalip={kalip.kalip}
+            konu={grupBasligi(kalip.grup)}
+            dil={dil}
+            n={N}
+            hedef={bitmedi ? slot[idx]! : -1}
+            yapraklar={acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))}
+          />
+        </div>
+        <div className="fcard" aria-live="polite">
+          {geri && (
+            <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
+              <div>
+                <p className="ft" lang={dil}>
+                  {geri.s}
+                </p>
+                <p className="fs">{geri.m}</p>
+              </div>
+              {geri.xp ? <span className="xpp">+{geri.xp} XP</span> : null}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="o2-alt meadow">
         {bitmedi && mod === "writing" && (
           <div className="wpanel">
             <small>YAZMA BECERİSİ • CÜMLENİ YAZ</small>
@@ -321,7 +333,7 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
               spellCheck={false}
               autoFocus
               aria-label="Cümleni yaz"
-              placeholder={`${kalip.kalip} …`}
+              placeholder={uzunKalip ? "…" : `${kalip.kalip} …`}
               onKeyDown={(e) => e.key === "Enter" && kontrol()}
             />
             <button className="btn" onClick={kontrol}>
@@ -345,34 +357,18 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
           <div className={uzun ? "ccards" : "crowns"}>
             {ogeler.map((o, i) => {
               const kullanildi = acilan.includes(i);
-              const w = o.kelime.length;
-              const ortak = {
-                key: i,
-                disabled: kullanildi,
-                lang: dil,
-                draggable: !kullanildi,
-                onClick: () => sec(i),
-                onDragStart: (e: DragEvent) => e.dataTransfer.setData("text/plain", String(i)),
-              };
-              return uzun ? (
+              return (
                 <button
-                  {...ortak}
                   key={i}
-                  className={`ccard${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
+                  disabled={kullanildi}
+                  lang={dil}
+                  draggable={!kullanildi}
+                  onClick={() => sec(i)}
+                  onDragStart={(e: DragEvent) => e.dataTransfer.setData("text/plain", String(i))}
+                  className={`${uzun ? "ccard" : "crown-pin"}${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
                 >
-                  <b>{i + 1}</b>
-                  {o.kelime}
-                </button>
-              ) : (
-                <button
-                  {...ortak}
-                  key={i}
-                  className={`crown-pin${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
-                >
-                  <span className="cw" style={{ fontSize: w > 8 ? ".85rem" : w > 5 ? "1.1rem" : "1.35rem" }}>
-                    {o.kelime}
-                  </span>
                   <span className="cn">{i + 1}</span>
+                  <span className="cw">{o.kelime}</span>
                 </button>
               );
             })}
@@ -383,9 +379,18 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
   );
 }
 
-const YAPRAK = "M 180 180 C 135 125, 132 34, 180 34 C 228 34, 225 125, 180 180 Z";
+/** Bu uzunluğun üstündeki kalıp çiçeğin göbeğine sığmaz: tamamı çiçeğin üstünde şerit olarak yazılır. */
+const UZUN_KALIP = 22;
 
-function CicekSvg(p: {
+/** Göbeğe sığacak kısa biçim: ilk kelimeler + "…". */
+function kisalt(metin: string, sinir: number) {
+  if (metin.length <= sinir) return metin;
+  const kes = metin.slice(0, sinir);
+  return `${kes.slice(0, Math.max(kes.lastIndexOf(" "), 8)).trim()}…`;
+}
+
+/** Marka rehberindeki çiçek: üst üste binen pembe taç yapraklar, krem göbek. */
+function Cicek(p: {
   kalip: string;
   konu: string;
   dil: string;
@@ -393,59 +398,45 @@ function CicekSvg(p: {
   hedef: number;
   yapraklar: { yer: number; etiket: string }[];
 }) {
-  const konu = (p.konu.length > 22 ? `${p.konu.slice(0, 21)}…` : p.konu).toLocaleUpperCase(p.dil);
-  const c = p.kalip;
-  const sz = c.length <= 8 ? 36 : c.length <= 14 ? 28 : c.length <= 24 ? 21 : c.length <= 36 ? 16 : 13;
-  const satirlar = satirlaraBol(c, Math.floor(118 / (sz * 0.5)));
-  const lh = sz * 1.08;
-  const y0 = 172 - ((satirlar.length - 1) * lh) / 2;
   const yerde = new Map(p.yapraklar.map((y) => [y.yer, y.etiket]));
+  const goster = kisalt(p.kalip, UZUN_KALIP);
+  const boy = goster.length <= 6 ? 13 : goster.length <= 10 ? 10 : goster.length <= 15 ? 8 : 6.4;
+  const aci = (s: number) => (360 / p.n) * s - 90;
   return (
-    <svg viewBox="0 0 360 360" role="img" aria-label={c}>
+    <div className="cicek2" role="img" aria-label={p.kalip}>
       {Array.from({ length: p.n }, (_, s) => {
-        const a = (360 / p.n) * s;
         const etiket = yerde.get(s);
-        const t = s === p.hedef;
-        const rad = ((a - 90) * Math.PI) / 180;
-        const lx = 180 + 112 * Math.cos(rad);
-        const ly = 180 + 112 * Math.sin(rad);
+        const durum = etiket !== undefined ? "dolu" : s === p.hedef ? "hedef" : "bos";
         return (
-          <g key={s} className={`${etiket !== undefined ? "bloomed" : ""}${t ? " tg" : ""}`}>
-            <path
-              d={YAPRAK}
-              transform={`rotate(${a} 180 180)`}
-              fill={etiket !== undefined ? "#F5829D" : t ? "#fbb5c8" : s % 2 ? "#fce5e9" : "#FBD4DE"}
-              {...(t ? { stroke: "#fff6be", strokeWidth: 3 } : {})}
-            />
-            {etiket !== undefined ? (
-              <text lang={p.dil} x={lx} y={ly} className="pt-t" fontSize={etiket.length > 7 ? 15 : 20}>
-                {etiket}
-              </text>
-            ) : t ? (
-              <text x={lx} y={ly} className="pt-q">
-                ?
-              </text>
-            ) : null}
-          </g>
+          <span
+            key={s}
+            className={`tac2 ${durum}${s % 2 ? " cift" : ""}`}
+            style={{ "--a": `${aci(s)}deg` } as React.CSSProperties}
+          />
         );
       })}
-      <circle cx="180" cy="180" r="76" fill="#fff6be" stroke="#FDF0AA" strokeWidth="4" />
-      <text lang={p.dil} textAnchor="middle" className="core-t" fontSize={sz}>
-        {satirlar.map((l, i) => (
-          <tspan key={i} x="180" y={(y0 + i * lh).toFixed(1)}>
-            {l}
-          </tspan>
-        ))}
-      </text>
-      <text
-        lang={p.dil}
-        x="180"
-        y={Math.max(y0 + satirlar.length * lh + 4, 208).toFixed(1)}
-        textAnchor="middle"
-        className="core-s"
-      >
-        {konu}
-      </text>
-    </svg>
+      {Array.from({ length: p.n }, (_, s) => {
+        const etiket = yerde.get(s);
+        if (etiket === undefined && s !== p.hedef) return null;
+        return (
+          <span
+            key={s}
+            lang={p.dil}
+            className={`tac2-yazi${etiket === undefined ? " soru" : ""}${etiket && etiket.length > 9 ? " kucuk" : ""}`}
+            style={{ "--a": `${aci(s)}deg` } as React.CSSProperties}
+          >
+            <span>{etiket ?? "?"}</span>
+          </span>
+        );
+      })}
+      <span className="gobek2">
+        <span lang={p.dil} className="core-t" style={{ fontSize: `${boy}cqw` }}>
+          {goster}
+        </span>
+        <span lang={p.dil} className="core-s">
+          {p.konu.length > 22 ? `${p.konu.slice(0, 21)}…` : p.konu}
+        </span>
+      </span>
+    </div>
   );
 }

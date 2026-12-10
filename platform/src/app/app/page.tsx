@@ -3,6 +3,7 @@ import { paketIskeleti } from "@/lib/icerik/ozet";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { Uygulama } from "./_uyg/Uygulama";
 import "./uygulama.css";
+import "./tasarim.css";
 
 export const metadata: Metadata = { title: "Öğren" };
 

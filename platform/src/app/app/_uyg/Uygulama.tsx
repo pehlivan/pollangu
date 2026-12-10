@@ -430,6 +430,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const acikZemin = ekran.ad === "tanitim";
   return (
     <div className={`pl-uyg${sekme ? " chrome" : ""}${acikZemin ? " light" : ""}`}>
+      <Dekor />
       {sekme && (
         <header className="uyg-hud">
           <div className="hud-in">
@@ -506,6 +507,30 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Arka planda süzülen polen ve rüzgârda sallanan çimen (sabit konumlar: sunucu ve istemci aynı). */
+const POLEN = Array.from({ length: 12 }, (_, i) => ({
+  x: (i * 41 + 7) % 100,
+  g: 10 + ((i * 53) % 14),
+  b: (i * 2.3) % 14,
+  s: 5 + ((i * 7) % 9),
+  y: i % 3 === 0,
+}));
+function Dekor() {
+  return (
+    <div className="uyg-dekor" aria-hidden>
+      {POLEN.map((p, i) => (
+        <i
+          key={i}
+          className={`u-polen${p.y ? " y" : ""}`}
+          style={{ left: `${p.x}%`, "--g": `${p.g}s`, "--b": `-${p.b}s`, "--s": `${p.s}px` } as React.CSSProperties}
+        />
+      ))}
+      <div className="u-cimen arka" />
+      <div className="u-cimen on" />
     </div>
   );
 }

@@ -10,6 +10,11 @@ function hataTopla(page: Page) {
   return hatalar;
 }
 
+// Yapraklar çimende sürekli sallanır; hareketi azaltınca tıklamalar sabit öğeye gider.
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+});
+
 /** Kalıp + Türkçe anlam → tam İngilizce cümle (ilk seviye). */
 const cevaplar = new Map(
   trEn.seviyeler[0]!.kaliplar.flatMap((k) => k.ogeler.map((o) => [`${k.kalip}|${o.ceviri}`, `${k.kalip} ${o.kelime}`])),
