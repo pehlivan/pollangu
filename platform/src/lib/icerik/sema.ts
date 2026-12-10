@@ -1,0 +1,37 @@
+import { z } from "zod";
+
+/** Bir yaprak: kalıba eklenen kelime/ifade ve Türkçe karşılığı olan cümle. */
+export const OgeSema = z.object({
+  kelime: z.string().trim().min(1),
+  ceviri: z.string().trim().min(1),
+});
+
+/** Bir çiçek: merkezdeki kalıp ve etrafındaki yapraklar. */
+export const KalipSema = z.object({
+  /** Kaynak verideki grup adı ("Flower 01 | Daily routines"). İlerleme anahtarında kullanılır, değiştirilmemeli. */
+  grup: z.string().trim().min(1),
+  kalip: z.string().trim().min(1),
+  ogeler: z.array(OgeSema).min(1),
+});
+
+export const CefSema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
+
+export const SeviyeSema = z.object({
+  ad: z.string().trim().min(1),
+  cef: CefSema,
+  kaliplar: z.array(KalipSema).min(1),
+});
+
+export const DilKoduSema = z.string().regex(/^[a-z]{2,3}$/);
+
+export const DersPaketiSema = z.object({
+  surum: z.literal(1),
+  kaynakDil: DilKoduSema,
+  hedefDil: DilKoduSema,
+  seviyeler: z.array(SeviyeSema).min(1),
+});
+
+export type Oge = z.infer<typeof OgeSema>;
+export type Kalip = z.infer<typeof KalipSema>;
+export type Seviye = z.infer<typeof SeviyeSema>;
+export type DersPaketi = z.infer<typeof DersPaketiSema>;

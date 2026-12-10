@@ -1,0 +1,83 @@
+import type { DersPaketi, Kalip } from "@/lib/icerik/sema";
+import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
+
+/** Kullanıcının öğrenme durumu. Firestore'daki `users/{uid}` belgesiyle uyumludur. */
+export type Ilerleme = {
+  xp: number;
+  /** Tamamlanan cümleler: ilerleme anahtarı → 1 */
+  done: Record<string, 1 | true | number>;
+  streak?: { n: number; last: string };
+  /** Seviye belirleme testinin açtığı en yüksek seviye. */
+  placementLevel?: number;
+};
+
+export const bosIlerleme = (): Ilerleme => ({ xp: 0, done: {} });
+
+/** Bitirilen seviyenin bu oranı tamamlanınca sonraki seviye açılır. */
+export const SEVIYE_ACMA_ORANI = 0.7;
+
+export const ASAMALAR = [
+  { ad: "Tohum", simge: "🌱", xp: 0 },
+  { ad: "Filiz", simge: "🌿", xp: 100 },
+  { ad: "Çiçek", simge: "🌸", xp: 300 },
+  { ad: "Ağaç", simge: "🌳", xp: 600 },
+  { ad: "Orman", simge: "🌲", xp: 1000 },
+] as const;
+
+export const asama = (xp: number) => [...ASAMALAR].reverse().find((a) => xp >= a.xp) ?? ASAMALAR[0];
+
+/** Cümle bitti mi? İlk seviyede eski sürümün anahtarı (yalnızca tam cümle) da sayılır. */
+export function ogeBittiMi(ilerleme: Ilerleme, seviye: number, kalip: Kalip, ogeIndeksi: number): boolean {
+  const oge = kalip.ogeler[ogeIndeksi]!;
+  return Boolean(
+    ilerleme.done[ilerlemeAnahtari(seviye, kalip, oge)] || (seviye === 0 && ilerleme.done[tamCumle(kalip, oge)]),
+  );
+}
+
+export const kalipBitenSayisi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip): number =>
+  kalip.ogeler.filter((_, i) => ogeBittiMi(ilerleme, seviye, kalip, i)).length;
+
+export function seviyeBitenSayisi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number): number {
+  return paket.seviyeler[seviye]!.kaliplar.reduce((t, k) => t + kalipBitenSayisi(ilerleme, seviye, k), 0);
+}
+
+export const seviyeToplami = (paket: DersPaketi, seviye: number): number =>
+  paket.seviyeler[seviye]!.kaliplar.reduce((t, k) => t + k.ogeler.length, 0);
+
+/** Seviye açık mı: ilk seviye, seviye testiyle açılmış ya da önceki seviyenin %70'i bitmiş. */
+export function seviyeAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number): boolean {
+  if (seviye === 0) return true;
+  if (Number.isInteger(ilerleme.placementLevel) && seviye <= ilerleme.placementLevel!) return true;
+  return (
+    seviyeBitenSayisi(paket, ilerleme, seviye - 1) >= Math.ceil(seviyeToplami(paket, seviye - 1) * SEVIYE_ACMA_ORANI)
+  );
+}
+
+/** Kalıp açık mı: ilk kalıp ya da önceki kalıbın en az yarısı bitmiş. */
+export function kalipAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number, kalipIndeksi: number): boolean {
+  if (kalipIndeksi === 0) return true;
+  const onceki = paket.seviyeler[seviye]!.kaliplar[kalipIndeksi - 1]!;
+  return kalipBitenSayisi(ilerleme, seviye, onceki) >= Math.ceil(onceki.ogeler.length / 2);
+}
+
+/** Yerel tarih (YYYY-AA-GG). */
+export const gunDizesi = (d: Date): string => d.toLocaleDateString("sv-SE");
+
+/** Günlük seriyi günceller: dün çalıştıysa +1, bugün zaten sayıldıysa aynı, aksi halde 1. */
+export function seriGuncelle(seri: Ilerleme["streak"], simdi: Date): NonNullable<Ilerleme["streak"]> {
+  const bugun = gunDizesi(simdi);
+  const dun = gunDizesi(new Date(simdi.getTime() - 864e5));
+  const s = seri ?? { n: 0, last: "" };
+  if (s.last === bugun) return s;
+  return { n: s.last === dun ? s.n + 1 : 1, last: bugun };
+}
+
+/** Bulut ve yerel ilerlemeyi birleştirir: tamamlananlar birleşir, XP en yükseği alınır. */
+export function ilerlemeBirlestir(bulut: Ilerleme, yerel: Ilerleme): Ilerleme {
+  return {
+    ...bulut,
+    ...yerel,
+    done: { ...bulut.done, ...yerel.done },
+    xp: Math.max(bulut.xp || 0, yerel.xp || 0),
+  };
+}

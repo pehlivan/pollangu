@@ -14,6 +14,17 @@ Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tar
 - Kilit kuralı: bir seviye önceki seviyenin %70'i bitince açılır (`lvOpen`); sonraki kalıp, öncekinin en az yarısı bitince açılır.
 - Şu an yalnızca Türkçe→İngilizce içerik var (`AVAIL={'tr>en':1}`); diğer çiftler "yakında".
 
+## Yeni platform (yapım aşamasında) — `platform/`
+Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. Eski statik site, yeni yapı hazır olana kadar kökte yayında kalır; sonra pollangu.com Vercel'e geçer (GoDaddy'de yalnız A/CNAME değişir, MX/TXT'ye dokunma).
+Rotalar: `/` tanıtım, `/giris`, `/app` öğrenme, `/admin` yönetim. Ayrıntı: `platform/README.md`, `platform/CLAUDE.md`. CI: `.github/workflows/platform.yml`.
+Yol haritası:
+1. Temel: iskelet, içerik şeması, cevap/ilerleme çekirdeği, testler, CI ✅
+2. Veri ve kimlik: Firebase Auth (sunucu oturumu), roller (admin/editör), içerik Firestore'da, güvenlik kuralları + testleri
+3. Öğrenme uygulaması: mevcut deneyimi (çiçek, 4 beceri, HUD, bahçe) taşıma; misafir modu localStorage
+4. Tanıtım + giriş sayfaları tasarımı
+5. Admin: içerik → kullanıcılar → istatistikler → oyunlaştırma ayarları
+6. Yayın: Vercel, alan adı geçişi, eski dosyaların kaldırılması
+
 ## Kesin kurallar
 - **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.
 - **Gizli anahtar yok:** Firebase web config herkese açıktır (güvenlik Firestore kurallarındadır). Başka hiçbir sır/servis anahtarı repoya girmez.
