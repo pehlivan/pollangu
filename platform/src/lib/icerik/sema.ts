@@ -35,3 +35,10 @@ export type Oge = z.infer<typeof OgeSema>;
 export type Kalip = z.infer<typeof KalipSema>;
 export type Seviye = z.infer<typeof SeviyeSema>;
 export type DersPaketi = z.infer<typeof DersPaketiSema>;
+
+/** Çevirisiz iskelet: ilerleme ve kilit hesapları yalnızca kalıp ve kelimeye bakar. */
+export type OgeIskeleti = Pick<Oge, "kelime">;
+export type KalipIskeleti = Pick<Kalip, "grup" | "kalip"> & { ogeler: OgeIskeleti[] };
+export type PaketIskeleti = Pick<DersPaketi, "kaynakDil" | "hedefDil"> & {
+  seviyeler: (Pick<Seviye, "ad" | "cef"> & { kaliplar: KalipIskeleti[] })[];
+};

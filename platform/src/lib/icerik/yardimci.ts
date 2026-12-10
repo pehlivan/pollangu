@@ -1,14 +1,18 @@
-import type { DersPaketi, Kalip, Oge } from "./sema";
+import type { DersPaketi, KalipIskeleti, OgeIskeleti } from "./sema";
 
 /** Tam cümle = Kalıp + " " + Kelime */
-export const tamCumle = (kalip: Kalip, oge: Oge): string => `${kalip.kalip} ${oge.kelime}`;
+export const tamCumle = (kalip: Pick<KalipIskeleti, "kalip">, oge: OgeIskeleti): string =>
+  `${kalip.kalip} ${oge.kelime}`;
 
 /**
  * İlerleme anahtarı: `seviyeIndeksi|Grup|tam cümle`.
  * Eski sitedeki (`js/app.js`) anahtarla birebir aynıdır; kullanıcı ilerlemesi bu sayede taşınır.
  */
-export const ilerlemeAnahtari = (seviye: number, kalip: Kalip, oge: Oge): string =>
-  `${seviye}|${kalip.grup}|${tamCumle(kalip, oge)}`;
+export const ilerlemeAnahtari = (
+  seviye: number,
+  kalip: Pick<KalipIskeleti, "grup" | "kalip">,
+  oge: OgeIskeleti,
+): string => `${seviye}|${kalip.grup}|${tamCumle(kalip, oge)}`;
 
 /** Ekranda gösterilecek grup başlığı: "Flower 01 | Daily routines" → "Daily routines". */
 export const grupBasligi = (grup: string): string => (grup.includes("|") ? grup.split("|")[1]!.trim() : grup);

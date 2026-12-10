@@ -1,0 +1,130 @@
+import { expect, test, type Page } from "@playwright/test";
+import trEn from "../icerik/tr-en.json" with { type: "json" };
+
+function hataTopla(page: Page) {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(`JS: ${e.message}`));
+  page.on("response", (r) => {
+    if (r.url().startsWith("http://localhost") && r.status() >= 400) hatalar.push(`${r.status()} ${r.url()}`);
+  });
+  return hatalar;
+}
+
+/** Kalıp + Türkçe anlam → tam İngilizce cümle (ilk seviye). */
+const cevaplar = new Map(
+  trEn.seviyeler[0]!.kaliplar.flatMap((k) => k.ogeler.map((o) => [`${k.kalip}|${o.ceviri}`, `${k.kalip} ${o.kelime}`])),
+);
+
+test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  const yaprak = await page.locator(".crown-pin, .ccard").count();
+  expect(yaprak).toBeGreaterThan(0);
+  await expect(page.getByTestId("xp")).toHaveText("0");
+
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  for (let i = 0; i < yaprak; i++) {
+    const kalip = (await page.locator(".wpanel b").textContent())!;
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    const cumle = cevaplar.get(`${kalip}|${tr}`);
+    expect(cumle, `${kalip} / ${tr}`).toBeTruthy();
+    // Küçük harf ve noktalama farkı tolere edilir
+    await page.getByLabel("Cümleni yaz").fill(`${cumle!.toLowerCase()}.`);
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 10));
+  }
+  await expect(page.getByRole("heading", { name: "Sen bir tohumsun" })).toBeVisible();
+  await page.getByRole("button", { name: "Sonra" }).click();
+  await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
+
+  await page.reload();
+  await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 10));
+  await expect(page.getByTestId("seri")).toHaveText("1");
+  expect(hatalar).toEqual([]);
+});
+
+test("okuma: yanlış yaprak XP vermez, İngilizce I büyük harfle İ olmaz", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const kalip = trEn.seviyeler[0]!.kaliplar[0]!;
+  const dogru = kalip.ogeler.findIndex((o) => o.ceviri === tr);
+  const yanlis = dogru === 0 ? 1 : 0;
+  await page.locator(".crown-pin, .ccard").nth(yanlis).click();
+  await expect(page.getByText("Bu değil, tekrar dene.")).toBeVisible();
+  await expect(page.getByTestId("xp")).toHaveText("0");
+  await page.locator(".crown-pin, .ccard").nth(dogru).click();
+  await expect(page.getByTestId("xp")).toHaveText("10");
+  // Hedef dil öğeleri lang="en" taşır (İ/I kuralı)
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "en");
+  const metin = await page.locator(".core-t").textContent();
+  expect(metin).not.toContain("İ");
+});
+
+test("seviye testi sonunda seviyeler açılır", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1 }));
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Ormana gir/ }).click();
+  await page.getByRole("button", { name: "Teste başla →" }).click();
+  for (let n = 0; n < 8; n++) {
+    await expect(page.locator(".chip")).toHaveText(`${n + 1}/10`);
+    await page.locator(".petal").first().click();
+  }
+  await expect(page.locator(".chip")).toHaveText("9/10");
+  await page.getByLabel("Cümlen").fill("I want to stay at home tonight");
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.locator(".chip")).toHaveText("10/10");
+  await page.getByLabel("Cümlen").fill("I am going to wake up early tomorrow");
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByText("Test tamamlandı")).toBeVisible();
+  await page.getByRole("button", { name: "Yolculuğuma başla →" }).click();
+  await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
+});
+
+test("sayfa çevirileri taşımaz, seviye içeriği ayrıca yüklenir", async ({ request }) => {
+  const html = await (await request.get("/app")).text();
+  expect(html).not.toContain("Biliyorum");
+  const seviye = await (await request.get("/icerik/tr-en/0")).json();
+  expect(seviye.kaliplar[0].ogeler[0].ceviri).toBe("Biliyorum");
+  expect((await request.get("/icerik/tr-en/9")).status()).toBe(404);
+});
+
+test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Pollangu" }).click();
+  await page.getByRole("button", { name: "Profil oluştur" }).click();
+  await page.getByLabel("Kullanıcı adı").fill("A");
+  await page.getByLabel("Yaş").fill("12a");
+  await page.getByLabel("Meslek").fill("Dev3");
+  await page.getByRole("button", { name: "Hoş geldin!" }).click();
+  await expect(page.locator(".fb[role=alert]")).toHaveCount(3);
+  await page.getByLabel("Kullanıcı adı").fill("  Ayşe   Nur ");
+  await page.getByLabel("Yaş").fill("25");
+  await page.getByLabel("Meslek").fill("Öğretmen");
+  await page.getByRole("button", { name: "Hoş geldin!" }).click();
+  await expect(page.getByRole("heading", { name: /Merhaba, Ayşe Nur!/ })).toBeVisible();
+  await page.getByRole("button", { name: "Pollangu" }).click();
+  await expect(page.getByRole("heading", { name: "Ayşe Nur" })).toBeVisible();
+  await expect(page.getByText("25 yaş · Öğretmen")).toBeVisible();
+});

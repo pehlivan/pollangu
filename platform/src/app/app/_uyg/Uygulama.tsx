@@ -1,0 +1,972 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense, useState, type ReactNode } from "react";
+import type { PaketIskeleti } from "@/lib/icerik/sema";
+import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
+import { grupBasligi } from "@/lib/icerik/yardimci";
+import { cevapDogruMu } from "@/lib/ogrenme/cevap";
+import {
+  asama,
+  kalipAcikMi,
+  kalipBitenSayisi,
+  seviyeAcikMi,
+  seviyeBitenSayisi,
+  seviyeToplami,
+} from "@/lib/ogrenme/ilerleme";
+import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
+import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
+import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
+import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
+import { OyunYukleyici } from "./Oyun";
+import { dinle } from "./ses";
+
+/** Hazır dil çiftleri (kaynak>hedef). */
+const HAZIR = new Set(["tr>en"]);
+const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
+const SEVIYE_ACIKLAMA = [
+  "Temel kalıplar: I am, I can, I will ve günlük fiiller.",
+  "Günlük konuşma kalıpları: istek, gereklilik ve öneri.",
+  "Akıcı cümleler: bağlaçlar, zaman ve ilişki yapıları.",
+  "Koşul cümleleri ve daha karmaşık yapılar.",
+  "İleri düzey: ters çevrilmiş yapılar ve resmî anlatım.",
+];
+
+type Ekran =
+  | { ad: "karsilama" }
+  | { ad: "tanitim"; i: number }
+  | { ad: "girisSecimi" }
+  | { ad: "dil" }
+  | { ad: "dal" }
+  | { ad: "tohum" }
+  | { ad: "testGiris" }
+  | { ad: "test"; n: number; puan: number }
+  | { ad: "testSonuc"; puan: number }
+  | { ad: "tebrik" }
+  | { ad: "profilForm"; duzenle: boolean }
+  | { ad: "bahce" }
+  | { ad: "seviye" }
+  | { ad: "oyun"; k: number; ilk?: boolean; tur: number }
+  | { ad: "profil" };
+
+type Sekme = "play" | "story" | "profile";
+const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
+  bahce: "story",
+  seviye: "story",
+  oyun: "play",
+  profil: "profile",
+};
+
+const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
+
+export function Uygulama({ paket }: { paket: PaketIskeleti }) {
+  const kayit = useKayit();
+  const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
+  const [svSecimi, setSv] = useState<number | null>(null);
+  const [yardim, setYardim] = useState(false);
+  const [tur, setTur] = useState(0);
+
+  if (!kayit)
+    return (
+      <div className="pl-uyg light" data-testid="acilis">
+        <main className="uyg-ana">
+          <div style={{ margin: "auto 0", display: "grid", placeItems: "center" }}>
+            <Image
+              className="wordmark"
+              src="/img/logo.webp"
+              alt="pollangu — Learn Naturally"
+              width={300}
+              height={113}
+              priority
+            />
+          </div>
+        </main>
+      </div>
+    );
+
+  const ekran: Ekran = ekranSecimi ?? (kayit.guest ? girisSonrasi(kayit) : { ad: "karsilama" });
+  const sv = svSecimi ?? (kayit.last && paket.seviyeler[kayit.last.lv] ? kayit.last.lv : 0);
+  const git = (e: Ekran) => {
+    setEkran(e);
+    window.scrollTo(0, 0);
+  };
+  const oyna = (k: number, ilk?: boolean) => {
+    setTur((t) => t + 1);
+    git({ ad: "oyun", k, ilk, tur: tur + 1 });
+  };
+  const misafir = () => {
+    guncelle((k) => ({ ...k, guest: 1 }));
+    git(girisSonrasi(kayit));
+  };
+  /** "Çiçek" sekmesi: son çiçeğe ya da ilk bitmemiş açık çiçeğe devam. */
+  const devamEt = () => {
+    const l = kayit.last;
+    const seviye = l && paket.seviyeler[l.lv];
+    if (l && seviye?.kaliplar[l.k] && seviyeAcikMi(paket, kayit, l.lv)) {
+      setSv(l.lv);
+      return oyna(l.k);
+    }
+    const ks = paket.seviyeler[0]!.kaliplar;
+    const k = ks.findIndex(
+      (p, i) => kalipAcikMi(paket, kayit, 0, i) && kalipBitenSayisi(kayit, 0, p) < p.ogeler.length,
+    );
+    setSv(0);
+    oyna(Math.max(0, k));
+  };
+
+  const sekme = SEKMELER[ekran.ad];
+  const toplam = seviyeToplami(paket, sv);
+  const seviye = paket.seviyeler[sv]!;
+  const hedef = paket.hedefDil;
+  const icerik = (() => {
+    switch (ekran.ad) {
+      case "karsilama":
+        return (
+          <>
+            <div className="scene">
+              <Image className="sc-top" src="/img/scene-top.webp" alt="" width={920} height={460} priority />
+              <div className="paper">
+                <div className="tag2">hoş geldin</div>
+                <h1>en güzel ormanımız</h1>
+                <p>Bir cümle kalıbı, sekiz yeni kullanım. Çiçek Yöntemi ile dili ezberlemeden, kullanarak öğren.</p>
+              </div>
+              <Image className="sc-bot" src="/img/scene-bot.webp" alt="" width={920} height={460} />
+              <Image className="pine" src="/img/pine.webp" alt="" width={120} height={240} />
+            </div>
+            <button className="btn" onClick={() => git({ ad: "tanitim", i: 0 })}>
+              Hemen başla →
+            </button>
+            <button className="btn ghost" onClick={misafir}>
+              Misafir olarak keşfet
+            </button>
+          </>
+        );
+      case "tanitim": {
+        const S = [
+          ["onb-1", "Keşfet", "#c8509b", "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir."],
+          ["onb-2", "Öğren", "#fd7a9b", "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren."],
+          ["onb-3", "Yarat", "#5aaeae", "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur."],
+        ] as const;
+        const [img, baslik, renk, metin] = S[ekran.i]!;
+        return (
+          <>
+            <Image className="onbimg" src={`/img/${img}.webp`} alt="" width={360} height={360} priority />
+            <h1 style={{ color: renk }}>{baslik}</h1>
+            <p>{metin}</p>
+            <div className="dots">
+              {S.map((_, k) => (
+                <i key={k} className={k === ekran.i ? "on" : ""} />
+              ))}
+            </div>
+            <button
+              className="btn"
+              onClick={() => git(ekran.i < 2 ? { ad: "tanitim", i: ekran.i + 1 } : { ad: "girisSecimi" })}
+            >
+              {ekran.i < 2 ? "Devam" : "Başla"} →
+            </button>
+            <button className="btn ghost" onClick={() => git({ ad: "girisSecimi" })}>
+              Atla
+            </button>
+          </>
+        );
+      }
+      case "girisSecimi":
+        return (
+          <>
+            <Logo boyut={110} />
+            <h2>Nasıl devam edelim?</h2>
+            <p className="sub">Hesapla girersen ilerlemen her cihazda seninle olur.</p>
+            <Link className="btn" href="/giris?devam=/app">
+              Giriş yap
+            </Link>
+            <button className="btn mint" onClick={misafir}>
+              Misafir olarak devam et
+            </button>
+          </>
+        );
+      case "dil":
+        return (
+          <DilSecimi
+            kayit={kayit}
+            onDevam={() => git(kayit.profile || kayit.seeded ? { ad: "bahce" } : { ad: "dal" })}
+          />
+        );
+      case "dal":
+        return (
+          <>
+            <Logo />
+            <div className="tag">Kendi yolunu seç</div>
+            <h2>Ormana dalmaya hazır mısın?</h2>
+            <div className="list">
+              <button className="opt" onClick={() => git({ ad: "tohum" })}>
+                <Image className="stg" src="/img/stage-seed-3.webp" alt="" width={64} height={64} />
+                <span>
+                  Tohum olarak başla<small>İlk kez mi öğreniyorsun? Sıfırdan başla.</small>
+                </span>
+              </button>
+              <button className="opt" onClick={() => git({ ad: "testGiris" })}>
+                <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
+                <span>
+                  Ormana gir<small>10 soruluk testle seviyeni keşfet.</small>
+                </span>
+              </button>
+            </div>
+            <button className="btn ghost" onClick={() => git({ ad: "dil" })}>
+              Geri
+            </button>
+          </>
+        );
+      case "tohum":
+        return (
+          <>
+            <div className="bigcircle">
+              <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
+            </div>
+            <h2>Tohum olarak başla</h2>
+            <p>İlk kez öğreniyorsan en baştan başlayalım.</p>
+            <div className="row">
+              <button className="btn sm pink" onClick={() => git({ ad: "dal" })}>
+                İptal
+              </button>
+              <button
+                className="btn sm mint"
+                onClick={() => {
+                  setSv(0);
+                  const k = paket.seviyeler[0]!.kaliplar.findIndex((p) => p.kalip === "I will");
+                  oyna(k < 0 ? 0 : k, true);
+                }}
+              >
+                Başla
+              </button>
+            </div>
+          </>
+        );
+      case "testGiris":
+        return (
+          <>
+            <Logo />
+            <div className="tag">Seviye testi</div>
+            <h2>Seviyeni keşfet</h2>
+            <p>10 soruda kalıp bilgini, gramerini ve cümle kurma becerini ölçelim.</p>
+            <div className="list">
+              {[
+                ["🌸", "Flower Method", "Merkezde bir kalıp, çevresinde farklı kullanımlar."],
+                ["✍️", "Cümle kurma", "Son iki soruda kendi cümleni oluştur."],
+                ["🎙️", "Konuşma denemesi", "Son soruda sesli söyle veya yaz."],
+              ].map(([em, b, a]) => (
+                <div key={b} className="opt">
+                  <span className="em">{em}</span>
+                  <span>
+                    {b}
+                    <small>{a}</small>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="sub">Süre sınırı yok. Elinden geleni yap.</p>
+            <button className="btn" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+              Teste başla →
+            </button>
+            <button className="btn ghost" onClick={() => git({ ad: "dal" })}>
+              Geri
+            </button>
+          </>
+        );
+      case "test":
+        return (
+          <TestSorusu
+            key={ekran.n}
+            n={ekran.n}
+            dil={hedef}
+            onCik={() => git({ ad: "testGiris" })}
+            onSonraki={(dogru) => {
+              const puan = ekran.puan + (dogru ? 1 : 0);
+              if (ekran.n + 1 < SEVIYE_TESTI.length) git({ ad: "test", n: ekran.n + 1, puan });
+              else {
+                const lv = testSeviyesi(puan);
+                guncelle((k) => ({
+                  ...k,
+                  placementScore: puan,
+                  placementLevel: Math.max(Number.isInteger(k.placementLevel) ? k.placementLevel! : 0, lv),
+                  placementAt: new Date().toISOString(),
+                }));
+                git({ ad: "testSonuc", puan });
+              }
+            }}
+          />
+        );
+      case "testSonuc": {
+        const lv = testSeviyesi(ekran.puan);
+        const ad = paket.seviyeler.map((s) => s.ad);
+        return (
+          <>
+            <Logo />
+            <div className="tag">Test tamamlandı</div>
+            <h1>{ekran.puan}/10</h1>
+            <h2>
+              {["🌱", "🌿", "🌸", "🌳", "🌲"][lv]} {ad[lv]} seviyesindesin!
+            </h2>
+            <p>{TEST_YORUMLARI[lv]}</p>
+            <div className="opt">
+              <span className="em">🔓</span>
+              <span>
+                Açılan seviyeler<small>{ad.slice(0, lv + 1).join(" · ")}</small>
+              </span>
+            </div>
+            <p className="sub">Seviyen kaydedildi. İlerledikçe diğer seviyeleri de açabilirsin.</p>
+            <button className="btn" onClick={() => git({ ad: "bahce" })}>
+              Yolculuğuma başla →
+            </button>
+            <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+              Testi tekrar çöz
+            </button>
+          </>
+        );
+      }
+      case "tebrik":
+        return (
+          <>
+            <h2 style={{ marginTop: 20 }}>Tebrikler!</h2>
+            <div className="bigcircle">
+              <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
+            </div>
+            <h2>Sen bir tohumsun</h2>
+            <button className="btn" onClick={() => git({ ad: "profilForm", duzenle: false })}>
+              Profil oluştur
+            </button>
+            <button className="btn mint" onClick={() => git({ ad: "bahce" })}>
+              Sonra
+            </button>
+          </>
+        );
+      case "profilForm":
+        return (
+          <ProfilFormu
+            kayit={kayit}
+            duzenle={ekran.duzenle}
+            onKaydet={() => git(ekran.duzenle ? { ad: "profil" } : { ad: "bahce" })}
+          />
+        );
+      case "bahce":
+        return <Bahce paket={paket} kayit={kayit} aktif={sv} onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))} />;
+      case "seviye":
+        return (
+          <div className="gwrap">
+            <button className="gback" onClick={() => git({ ad: "bahce" })}>
+              ‹ Bahçe
+            </button>
+            <h2 className="lvh">
+              {seviye.ad} • {seviye.cef}
+            </h2>
+            {seviye.kaliplar.map((p, k) => {
+              const acik = kalipAcikMi(paket, kayit, sv, k);
+              const c = kalipBitenSayisi(kayit, sv, p);
+              const g = grupBasligi(p.grup);
+              const yeniGrup = k === 0 || grupBasligi(seviye.kaliplar[k - 1]!.grup) !== g;
+              return (
+                <div key={`${p.grup}¦${p.kalip}`} style={{ display: "contents" }}>
+                  {yeniGrup && (
+                    <h3 className="grp" lang={hedef}>
+                      {g}
+                    </h3>
+                  )}
+                  <button className={`gpcard${acik ? "" : " lock"}`} disabled={!acik} onClick={() => oyna(k)}>
+                    <span className="gpe">{acik ? c === p.ogeler.length ? "🌸" : "🌼" : <Kilit />}</span>
+                    <span className="gpt" lang={hedef}>
+                      {p.kalip} …
+                      <small lang="tr">
+                        {c}/{p.ogeler.length} yaprak
+                      </small>
+                    </span>
+                    <span className="gpbar">
+                      <i style={{ width: `${(c / p.ogeler.length) * 100}%` }} />
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        );
+      case "oyun":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Çiçek hazırlanıyor…</p>}>
+            <OyunYukleyici
+              paket={paket}
+              kayit={kayit}
+              sv={sv}
+              k={ekran.k}
+              ilk={ekran.ilk}
+              onIlkBitti={() => git({ ad: "tebrik" })}
+              onCicek={(k) => oyna(k)}
+              onSeviye={() => git({ ad: "seviye" })}
+            />
+          </Suspense>
+        );
+      case "profil":
+        return (
+          <Profil
+            paket={paket}
+            kayit={kayit}
+            onDuzenle={() => git({ ad: "profilForm", duzenle: !!kayit.profile })}
+            onDil={() => git({ ad: "dil" })}
+            onSifirla={() => {
+              sifirla();
+              setSv(null);
+              git({ ad: "karsilama" });
+            }}
+          />
+        );
+    }
+  })();
+
+  const cicekli = ekran.ad === "test" && !sekme;
+  const acikZemin = ekran.ad === "tanitim";
+  return (
+    <div className={`pl-uyg${sekme ? " chrome" : ""}${acikZemin ? " light" : ""}`}>
+      {sekme && (
+        <header className="uyg-hud">
+          <div className="hud-in">
+            <button className="hud-brand" aria-label="Bahçe" onClick={() => git({ ad: "bahce" })}>
+              <Image src="/img/pp.webp" alt="" width={40} height={40} />
+              <div>
+                <b>pollangu</b>
+                <i>LEARN NATURALLY</i>
+                <small>
+                  {seviye.ad} • {seviye.cef}
+                </small>
+              </div>
+            </button>
+            <div className="hud-r">
+              <span className="hchip gold" title="Sulama serisi">
+                💧<b data-testid="seri">{kayit.streak?.n ?? 0}</b>
+              </span>
+              <span className="hchip" title="Bahçe puanı">
+                ☀️<b data-testid="xp">{kayit.xp}</b>
+              </span>
+              <button
+                className="hbtn"
+                title="Otomatik sesli okuma"
+                onClick={() => guncelle((k) => ({ ...k, auto: k.auto === false }))}
+              >
+                {kayit.auto === false ? "🔇" : "🔊"}
+              </button>
+              <button className="hbtn" title="Rehber" onClick={() => setYardim(true)}>
+                ?
+              </button>
+            </div>
+          </div>
+          <div className="hbar">
+            <i style={{ width: `${(seviyeBitenSayisi(paket, kayit, sv) / toplam) * 100}%` }} />
+          </div>
+        </header>
+      )}
+      <main className="uyg-ana" aria-live="polite">
+        {icerik}
+        {cicekli && <Image className="grass" src="/img/grass.webp" alt="" width={760} height={60} />}
+      </main>
+      {sekme && (
+        <nav className="uyg-nav">
+          {(
+            [
+              ["play", "/img/nv-flower.webp", "Çiçek", devamEt],
+              ["story", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
+              ["profile", "/img/pp.webp", "Pollangu", () => git({ ad: "profil" })],
+            ] as const
+          ).map(([s, img, ad, f]) => (
+            <button key={s} className={s === sekme ? "on" : ""} onClick={f}>
+              <Image src={img} alt="" width={26} height={26} />
+              {ad}
+            </button>
+          ))}
+        </nav>
+      )}
+      {yardim && (
+        <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
+          <div className="mc" role="dialog" aria-modal="true" aria-label="Pollangu Rehberi">
+            <Image src="/img/pp.webp" alt="" width={80} height={80} style={{ margin: "0 auto" }} />
+            <h2>Pollangu Rehberi</h2>
+            <p>
+              Merkezdeki kalıbın etrafındaki yaprakları doldur: Türkçe anlamı gör, doğru kelimeyi seç, sonra yaz ve
+              söyle. Her doğru cevap +10 XP kazandırır.
+            </p>
+            <p>
+              <b>Okuma</b>: kelimeyi seç. <b>Dinleme</b>: duyduğunu seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
+              cümleyi söyle. Klavyede 1-8 kelime seçer, R cümleyi tekrar dinletir.
+            </p>
+            <button className="btn" onClick={() => setYardim(false)}>
+              Anladım
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Logo({ boyut }: { boyut?: number }) {
+  return (
+    <div className="logo" style={boyut ? { width: boyut, height: boyut } : undefined}>
+      <Image className="brand-flower" src="/img/pp.webp" alt="Pollangu" width={150} height={150} />
+    </div>
+  );
+}
+
+const Kilit = () => <Image className="ico dk" src="/img/i_l.webp" alt="Kilitli" width={22} height={22} />;
+
+function Bayrak({ k }: { k: string }) {
+  const b = DILLER[k]?.bayrak;
+  return b ? (
+    <Image className="flag" src={`/img/flag-${b}.webp`} alt="" width={46} height={30} />
+  ) : (
+    <span className={`flag fl-${k}`} />
+  );
+}
+
+function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
+  const [ana, setAna] = useState(kayit.native ?? "tr");
+  const [hedef, setHedef] = useState(kayit.lang || "en");
+  const [acik, setAcik] = useState<"n" | "t" | null>(null);
+  const hazir = HAZIR.has(`${ana}>${hedef}`);
+  const sec = (k: string) => {
+    if (acik === "n") {
+      setAna(k);
+      if (hedef === k) setHedef(Object.keys(DILLER).find((x) => x !== k)!);
+    } else setHedef(k);
+    setAcik(null);
+  };
+  const hap = (r: "n" | "t", k: string, etiket: string) => (
+    <>
+      <div className="lbl">{etiket}</div>
+      <button className="pill" aria-expanded={acik === r} onClick={() => setAcik(acik === r ? null : r)}>
+        <span className="chev">{acik === r ? "⌃" : "⌄"}</span>
+        <Bayrak k={k} />
+        <span>{DILLER[k]?.ad}</span>
+        <Image className="ico dk" src="/img/i_o.webp" alt="" width={22} height={22} />
+      </button>
+      {acik === r && (
+        <div className="llist">
+          {Object.keys(DILLER)
+            .filter((x) => r === "n" || x !== ana)
+            .map((x) => (
+              <button key={x} className={`lrow${x === (r === "n" ? ana : hedef) ? " sel" : ""}`} onClick={() => sec(x)}>
+                <Bayrak k={x} />
+                <span>{DILLER[x]!.ad}</span>
+              </button>
+            ))}
+        </div>
+      )}
+    </>
+  );
+  return (
+    <>
+      <Image className="pp" src="/img/pp.webp" alt="" width={130} height={130} />
+      <h2>Dilini seç</h2>
+      {hap("n", ana, "Ana dilim")}
+      {hap("t", hedef, "Öğrenmek istediğim dil")}
+      {!hazir && <p className="sub">Bu dil çifti yakında geliyor. Şimdilik Türkçe → İngilizce hazır.</p>}
+      <button
+        className="btn"
+        disabled={!hazir}
+        onClick={() => {
+          guncelle((k) => ({ ...k, native: ana, lang: hedef }));
+          onDevam();
+        }}
+      >
+        Devam et
+      </button>
+    </>
+  );
+}
+
+function TestSorusu({
+  n,
+  dil,
+  onSonraki,
+  onCik,
+}: {
+  n: number;
+  dil: string;
+  onSonraki: (dogru: boolean) => void;
+  onCik: () => void;
+}) {
+  const s = SEVIYE_TESTI[n]!;
+  const [sira] = useState(() => (s.tur === "secim" ? karistir(s.secenekler.map((_, i) => i)) : []));
+  const [secilen, setSecilen] = useState<number | null>(null);
+  const [cevap, setCevap] = useState("");
+  const [geri, setGeri] = useState("");
+  const [bitti, setBitti] = useState(false);
+  const bitir = (dogru: boolean, ms: number) => {
+    setBitti(true);
+    window.setTimeout(() => onSonraki(dogru), ms);
+  };
+  const yaprakYeri = (k: number) => ({
+    left: `${50 + 34 * Math.cos(-Math.PI / 2 + (k * Math.PI) / 4)}%`,
+    top: `${50 + 34 * Math.sin(-Math.PI / 2 + (k * Math.PI) / 4)}%`,
+  });
+  const ust = (
+    <div className="top">
+      <button className="btn ghost" onClick={onCik} aria-label="Testten çık">
+        ✕
+      </button>
+      <div className="bar">
+        <i style={{ width: `${n * 10}%` }} />
+      </div>
+      <span className="chip">{n + 1}/10</span>
+    </div>
+  );
+  let govde: ReactNode;
+  if (s.tur === "secim") {
+    govde = (
+      <>
+        <h2>Çiçeği doldur</h2>
+        <p className="sub">Merkezdeki kalıba uygun ifadeyi seç.</p>
+        <div className="flower">
+          <div className="core" lang={dil}>
+            {s.kalip}
+          </div>
+          {sira.map((i, yer) => {
+            const v = s.secenekler[i]!;
+            return (
+              <button
+                key={i}
+                className={`petal${secilen === i ? (i === s.cevap ? " ok" : " no") : ""}`}
+                lang={dil}
+                disabled={bitti}
+                style={{ ...yaprakYeri(yer), fontSize: `${v.length > 16 ? 3.5 : v.length > 10 ? 4.5 : 6}cqw` }}
+                onClick={() => {
+                  const ok = i === s.cevap;
+                  setSecilen(i);
+                  setGeri(ok ? "Doğru! +1 puan." : `Doğru cevap: ${s.secenekler[s.cevap]}`);
+                  bitir(ok, 1100);
+                }}
+              >
+                {v}
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  } else {
+    govde = (
+      <>
+        <h2>{s.tur === "konusma" ? "Sesli cümle kur" : "Cümle kur"}</h2>
+        <div className="flower">
+          <div className="core" lang={dil}>
+            {s.kalip}
+          </div>
+          {TEST_YAPRAKLARI.map((_, k) => (
+            <div
+              key={k}
+              className="petal"
+              style={{ ...yaprakYeri(k), fontSize: "5cqw", display: "grid", placeItems: "center" }}
+            >
+              {k + 1}
+            </div>
+          ))}
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      {ust}
+      <div className="tag">Flower {String(n + 1).padStart(2, "0")}</div>
+      {govde}
+      <h2 className="big sm">{s.tr}</h2>
+      {s.tur !== "secim" && (
+        <>
+          <p className="sub">İngilizce cümleyi yaz veya mikrofonla söyle.</p>
+          <input
+            className="in"
+            id="answer"
+            lang={dil}
+            aria-label="Cümlen"
+            placeholder="Write your sentence…"
+            value={cevap}
+            onChange={(e) => setCevap(e.target.value)}
+          />
+          <div className="row">
+            <button
+              className="btn sm pink"
+              onClick={() => {
+                const basladi = dinle(
+                  SES_DILLERI[dil] ?? dil,
+                  (alt) => setCevap(alt[0] ?? ""),
+                  () => setGeri("Ses alınamadı. Cümleni yazabilirsin."),
+                );
+                setGeri(basladi ? "Dinliyorum…" : "Tarayıcı ses tanımayı desteklemiyor; cümleni yazabilirsin.");
+              }}
+            >
+              🎙️ Söyle
+            </button>
+            <button
+              className="btn sm"
+              disabled={bitti}
+              onClick={() => {
+                if (!cevap.trim()) return setGeri("Cümleni yaz veya söyle.");
+                const ok = cevapDogruMu(cevap, s.cevap, 2);
+                setGeri(ok ? "Güzel cümle! +1 puan." : `Örnek cevap: ${s.cevap}`);
+                bitir(ok, 1400);
+              }}
+            >
+              Kontrol et
+            </button>
+          </div>
+        </>
+      )}
+      <div className="fb" aria-live="polite">
+        {geri}
+      </div>
+    </>
+  );
+}
+
+function ProfilFormu({ kayit, duzenle, onKaydet }: { kayit: Kayit; duzenle: boolean; onKaydet: () => void }) {
+  const p = kayit.profile;
+  const [u, setU] = useState(p?.u ?? "");
+  const [a, setA] = useState(p?.a ?? "");
+  const [j, setJ] = useState(p?.j ?? "");
+  const [hatalar, setHatalar] = useState<ProfilHatalari>({});
+  const alan = (ad: keyof ProfilHatalari, etiket: string, deger: string, degis: (v: string) => void, ek: object) => (
+    <>
+      <input
+        className="in"
+        aria-label={etiket}
+        placeholder={etiket}
+        value={deger}
+        aria-invalid={!!hatalar[ad]}
+        aria-describedby={hatalar[ad] ? `hata-${ad}` : undefined}
+        onChange={(e) => {
+          degis(e.target.value);
+          if (hatalar[ad]) setHatalar((h) => ({ ...h, [ad]: undefined }));
+        }}
+        {...ek}
+      />
+      {hatalar[ad] && (
+        <div className="fb" id={`hata-${ad}`} role="alert">
+          {hatalar[ad]}
+        </div>
+      )}
+    </>
+  );
+  return (
+    <>
+      <h2 style={{ marginTop: 20 }}>{duzenle ? "Profilini düzenle" : "Tohumlarını sula"}</h2>
+      <Logo boyut={110} />
+      <p>Merhaba! Ben Pollangu. Senin adın ne?</p>
+      {alan("u", "Kullanıcı adı", u, setU, { maxLength: 24, autoComplete: "nickname" })}
+      {alan("a", "Yaş", a, setA, { type: "text", inputMode: "numeric", maxLength: 3 })}
+      {alan("j", "Meslek", j, setJ, { maxLength: 40 })}
+      <button
+        className="btn"
+        onClick={() => {
+          const s = profilKontrol({ u, a, j });
+          if (!s.tamam) return setHatalar(s.hatalar);
+          guncelle((k) => ({ ...k, profile: s.profil }));
+          onKaydet();
+        }}
+      >
+        {duzenle ? "Kaydet" : "Hoş geldin!"}
+      </button>
+    </>
+  );
+}
+
+function Bahce({
+  paket,
+  kayit,
+  aktif,
+  onSeviye,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  aktif: number;
+  onSeviye: (k: number) => void;
+}) {
+  const tamCicek = (sv: number) =>
+    paket.seviyeler[sv]!.kaliplar.filter((p) => kalipBitenSayisi(kayit, sv, p) === p.ogeler.length).length;
+  const cicek = paket.seviyeler.reduce((t, _, i) => t + tamCicek(i), 0);
+  const cicekToplam = paket.seviyeler.reduce((t, s) => t + s.kaliplar.length, 0);
+  return (
+    <div className="gwrap">
+      <div className="scard">
+        <Image className="spp" src="/img/pp.webp" alt="" width={92} height={92} />
+        <div className="eyebrow">YOUR STORY • SENİN BAHÇEN</div>
+        <h2>Merhaba{kayit.profile ? `, ${kayit.profile.u}` : ""}! Tohumlarını sulamaya hazır mısın?</h2>
+        <p>Her doğru seçim çiçeğinin yapraklarını açar ve seni Tohum aşamasından Orman seviyesine taşır.</p>
+        <div className="stats">
+          <div className="st t1">
+            <small>TOPLAM XP</small>
+            <b>{kayit.xp}</b>
+          </div>
+          <div className="st t2">
+            <small>SULAMA SERİSİ</small>
+            <b>{kayit.streak?.n ?? 0}</b>
+          </div>
+          <div className="st t3">
+            <small>AÇILAN ÇİÇEK</small>
+            <b>
+              {cicek} / {cicekToplam}
+            </b>
+          </div>
+        </div>
+      </div>
+      <div className="gwrap" data-testid="seviyeler" role="list">
+        {paket.seviyeler.map((s, k) => {
+          const acik = seviyeAcikMi(paket, kayit, k);
+          const r = seviyeBitenSayisi(paket, kayit, k) / seviyeToplami(paket, k);
+          const v = r < 0.34 ? 1 : r < 0.67 ? 2 : 3;
+          const etkin = k === aktif && acik;
+          return (
+            <button
+              key={s.ad}
+              role="listitem"
+              className={`stcard${etkin ? " act" : ""}${acik ? "" : " lock"}`}
+              disabled={!acik}
+              onClick={() => onSeviye(k)}
+            >
+              <Image
+                className="stg"
+                src={`/img/stage-${ASAMA_GORSEL[k] ?? "forest"}-${acik ? v : 1}.webp`}
+                alt=""
+                width={62}
+                height={62}
+              />
+              <div className="sbody">
+                <div className="sname">
+                  {s.ad}
+                  <small> • {s.cef}</small>
+                  {etkin && <span className="badge">AKTİF</span>}
+                </div>
+                <p>{acik ? SEVIYE_ACIKLAMA[k] : "Önceki seviyenin %70'i bitince açılır"}</p>
+                {acik && (
+                  <>
+                    <div className="sbar">
+                      <i style={{ width: `${r * 100}%` }} />
+                    </div>
+                    <span className="scnt">
+                      {tamCicek(k)}/{s.kaliplar.length} Çiçek
+                    </span>
+                  </>
+                )}
+              </div>
+              {!acik && <Kilit />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Profil({
+  paket,
+  kayit,
+  onDuzenle,
+  onDil,
+  onSifirla,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  onDuzenle: () => void;
+  onDil: () => void;
+  onSifirla: () => void;
+}) {
+  const p = kayit.profile;
+  const [kod, setKod] = useState<string | null>(null);
+  const [geri, setGeri] = useState("");
+  const biten = paket.seviyeler.reduce((t, _, i) => t + seviyeBitenSayisi(paket, kayit, i), 0);
+  const toplam = paket.seviyeler.reduce((t, _, i) => t + seviyeToplami(paket, i), 0);
+  const a = asama(kayit.xp);
+  return (
+    <>
+      <Logo />
+      <h2>{p ? p.u : "Misafir"}</h2>
+      <p className="sub">
+        {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
+      </p>
+      <div className="row">
+        <span className="chip">
+          {a.simge} {a.ad}
+        </span>
+        <span className="chip">{kayit.xp} XP</span>
+        <span className="chip">
+          {biten}/{toplam}
+        </span>
+        {kayit.streak?.n ? <span className="chip">🔥 {kayit.streak.n} gün</span> : null}
+      </div>
+      <div className="row">
+        <button className="btn sm" onClick={onDuzenle}>
+          {p ? "Profili düzenle" : "Profil oluştur"}
+        </button>
+        <button className="btn sm pink" onClick={onDil}>
+          Dil değiştir
+        </button>
+      </div>
+      <div className="opt note">
+        <span>
+          <b>Misafir modundasın</b>
+          <small>
+            İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
+            taşıyabilirsin.
+          </small>
+        </span>
+      </div>
+      <div className="row">
+        <button
+          className="btn sm mint"
+          onClick={() => {
+            const c = yedekKodu(kayit);
+            setKod(c);
+            navigator.clipboard?.writeText(c).then(
+              () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
+              () => setGeri("Kodu seçip kopyala."),
+            );
+          }}
+        >
+          Yedek kodu al
+        </button>
+        <button
+          className="btn sm"
+          onClick={() => {
+            if (kod === null) {
+              setKod("");
+              return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+            }
+            const k = yedektenYukle(kod);
+            if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+            kayitYaz(k);
+            setKod(null);
+            setGeri("Yedek yüklendi.");
+          }}
+        >
+          Yedekten yükle
+        </button>
+      </div>
+      {kod !== null && (
+        <textarea
+          className="in"
+          rows={3}
+          aria-label="Yedek kodu"
+          placeholder="Yedek kodunu buraya yapıştır"
+          value={kod}
+          onChange={(e) => setKod(e.target.value)}
+          onFocus={(e) => e.target.select()}
+          autoFocus
+        />
+      )}
+      <div className="fb">{geri}</div>
+      <Link className="btn mint" href="/giris?devam=/app">
+        Hesapla giriş yap
+      </Link>
+      <button
+        className="btn ghost"
+        onClick={() => confirm("Tüm ilerleme bu cihazdan silinecek. Emin misin?") && onSifirla()}
+      >
+        İlerlemeyi sıfırla
+      </button>
+    </>
+  );
+}
