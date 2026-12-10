@@ -9,10 +9,12 @@ export const metadata: Metadata = { title: "Yönetim", robots: { index: false } 
 /** Admin paneli. Yalnızca `admin` ya da `editor` rolü girebilir; modüller 5. aşamada gelecek. */
 export default function AdminSayfasi() {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-10">
-      <Suspense fallback={<p className="text-teal-koyu/60">Yükleniyor…</p>}>
-        <AdminIcerigi />
-      </Suspense>
+    <main className="marka-zemin flex-1">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pt-14 pb-32">
+        <Suspense fallback={<p className="text-white/70">Yükleniyor…</p>}>
+          <AdminIcerigi />
+        </Suspense>
+      </div>
     </main>
   );
 }
@@ -23,15 +25,15 @@ async function AdminIcerigi() {
   if (!yetkiliMi(kullanici.rol, "editor")) {
     return (
       <>
-        <h1 className="font-baslik text-3xl font-extrabold text-teal">Yetkin yok</h1>
-        <p className="mt-2 text-teal-koyu/80">Bu sayfa yalnızca yöneticiler ve editörler içindir.</p>
+        <h1 className="marka-baslik text-5xl">Yetkin yok</h1>
+        <p className="mt-3 text-lg text-white/85">Bu sayfa yalnızca yöneticiler ve editörler içindir.</p>
       </>
     );
   }
   return (
     <>
-      <h1 className="font-baslik text-3xl font-extrabold text-teal">Yönetim paneli</h1>
-      <p className="mt-2 text-teal-koyu/80">
+      <h1 className="marka-baslik text-5xl">Yönetim paneli</h1>
+      <p className="mt-3 text-lg text-white/85">
         Hoş geldin {kullanici.ad ?? kullanici.eposta} ({kullanici.rol}). İçerik, kullanıcılar, istatistikler ve
         oyunlaştırma burada yönetilecek.
       </p>

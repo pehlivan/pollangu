@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { oturumKullanicisi } from "@/lib/oturum/sunucu";
@@ -11,15 +12,36 @@ const guvenliYol = (y: unknown) => (typeof y === "string" && /^\/(?![/\\])/.test
 
 export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-6 py-16">
-      <h1 className="font-baslik text-3xl font-extrabold text-teal">Giriş yap</h1>
-      <p className="text-teal-koyu/80">İlerlemen hesabına kaydedilsin, her cihazda kaldığın yerden devam et.</p>
-      <Suspense fallback={<p className="text-sm text-teal-koyu/60">Yükleniyor…</p>}>
-        <GirisAlani devamSoz={searchParams.then((s) => guvenliYol(s.devam))} />
-      </Suspense>
-      <Link href="/app" className="text-center text-sm text-teal underline">
-        Misafir olarak devam et
-      </Link>
+    <main className="marka-zemin flex flex-1 items-center">
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-10 px-5 pt-12 pb-32 md:grid-cols-[1fr_440px]">
+        <div className="text-center md:text-left">
+          <Link href="/" aria-label="Pollangu ana sayfa" className="inline-flex items-center gap-2">
+            <Image src="/img/nv-flower.webp" alt="" width={23} height={40} className="h-9 w-auto" />
+            <span className="marka-baslik text-[2rem]">pollangu</span>
+          </Link>
+          <Image
+            src="/img/pp.webp"
+            alt=""
+            width={320}
+            height={320}
+            priority
+            className="mx-auto mt-8 hidden h-40 w-40 rounded-full shadow-xl md:mx-0 md:block"
+          />
+          <p className="marka-baslik mt-6 text-2xl text-[#fff6be]">Merhaba!</p>
+          <h1 className="marka-baslik mt-1 text-5xl sm:text-6xl">Giriş yap</h1>
+          <p className="mx-auto mt-4 max-w-sm text-lg text-white/85 md:mx-0">
+            İlerlemen hesabına kaydedilsin, her cihazda kaldığın yerden devam et.
+          </p>
+        </div>
+        <div className="marka-kart flex flex-col gap-5 p-6 sm:p-8">
+          <Suspense fallback={<p className="text-sm text-teal-koyu/60">Yükleniyor…</p>}>
+            <GirisAlani devamSoz={searchParams.then((s) => guvenliYol(s.devam))} />
+          </Suspense>
+          <Link href="/app" className="text-center font-marka text-lg text-teal hover:text-pembe">
+            Misafir olarak devam et
+          </Link>
+        </div>
+      </div>
     </main>
   );
 }
@@ -28,11 +50,11 @@ async function GirisAlani({ devamSoz }: { devamSoz: Promise<string> }) {
   const [devam, kullanici] = await Promise.all([devamSoz, oturumKullanicisi()]);
   if (kullanici) {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl bg-white/70 p-5 shadow-sm">
+      <div className="flex flex-col gap-3">
         <p>
           <span className="font-semibold">{kullanici.ad ?? kullanici.eposta ?? "Hesabın"}</span> ile giriş yaptın.
         </p>
-        <Link href={devam} className="rounded-full bg-teal px-6 py-2 text-center font-baslik font-bold text-krem">
+        <Link href={devam} className="marka-dugme">
           Devam et
         </Link>
         <CikisDugmesi />

@@ -168,7 +168,7 @@ export function GirisFormu({ devam }: { devam: string }) {
         type="button"
         disabled={bekliyor}
         onClick={() => calistir(() => signInWithPopup(auth(), new GoogleAuthProvider()))}
-        className="rounded-full border-2 border-teal bg-white px-6 py-3 font-baslik font-bold text-teal hover:bg-teal/10 disabled:opacity-60"
+        className="flex items-center justify-center gap-3 rounded-full border-2 border-teal/25 bg-white px-6 py-3 font-marka text-xl text-teal shadow-[0_4px_0_rgb(50_117_133/0.2)] hover:bg-teal/5 disabled:opacity-60"
       >
         Google ile devam et
       </button>
@@ -194,7 +194,7 @@ export function GirisFormu({ devam }: { devam: string }) {
             autoComplete="email"
             value={eposta}
             onChange={(e) => setEposta(e.target.value)}
-            className="rounded-xl border border-teal/30 bg-white px-4 py-2 font-normal"
+            className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-semibold text-teal-koyu">
@@ -206,7 +206,7 @@ export function GirisFormu({ devam }: { devam: string }) {
             aria-describedby={kip === "kayit" ? "sifre-kurali" : undefined}
             value={sifre}
             onChange={(e) => setSifre(e.target.value)}
-            className="rounded-xl border border-teal/30 bg-white px-4 py-2 font-normal"
+            className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
           />
         </label>
         {kip === "kayit" && (
@@ -223,15 +223,11 @@ export function GirisFormu({ devam }: { devam: string }) {
               autoComplete="new-password"
               value={sifre2}
               onChange={(e) => setSifre2(e.target.value)}
-              className="rounded-xl border border-teal/30 bg-white px-4 py-2 font-normal"
+              className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
             />
           </label>
         )}
-        <button
-          type="submit"
-          disabled={bekliyor}
-          className="rounded-full bg-teal px-6 py-3 font-baslik font-bold text-krem hover:bg-teal-koyu disabled:opacity-60"
-        >
+        <button type="submit" disabled={bekliyor} className="marka-dugme mt-1 w-full">
           {kip === "giris" ? "Giriş yap" : "Hesap oluştur"}
         </button>
       </form>

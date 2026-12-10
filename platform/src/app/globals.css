@@ -28,3 +28,73 @@
 body {
   @apply bg-krem text-teal-koyu font-sans antialiased;
 }
+
+/* Marka rehberine göre ortak sayfa zemini ve düğmeler (giriş, yönetim, 404). */
+.marka-zemin {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(45% 55% at 75% 40%, rgb(251 145 172 / 0.22), transparent 70%),
+    linear-gradient(180deg, #4c8fa1 0%, #458b9e 55%, #428092 100%);
+}
+.marka-zemin::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% 0;
+  height: 80px;
+  background: url("/img/grass.webp") repeat-x bottom / auto 100%;
+  transform-origin: bottom;
+  animation: marka-ruzgar 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes marka-ruzgar {
+  50% {
+    transform: skewX(-4deg);
+  }
+}
+.marka-baslik {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  line-height: 1;
+}
+.marka-kart {
+  position: relative;
+  z-index: 1;
+  border-radius: 1.75rem;
+  background: white;
+  color: var(--color-teal-koyu);
+  box-shadow: 0 30px 50px -25px rgb(0 0 0 / 0.55);
+}
+.marka-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px 2rem 0.75rem 999px;
+  background: #fdc444;
+  padding: 0.75rem 1.6rem;
+  font-family: var(--font-marka);
+  font-size: 1.3rem;
+  line-height: 1.1;
+  color: #35546a;
+  box-shadow: 0 5px 0 #d99f1c;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.marka-dugme:hover {
+  transform: translateY(-2px);
+}
+.marka-dugme:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #d99f1c;
+}
+.marka-dugme:disabled {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marka-zemin::after {
+    animation: none;
+  }
+}
