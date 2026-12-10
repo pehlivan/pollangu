@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { cerezSecenekleri, epostaListesi, OTURUM_SURESI_MS, rolOku, tazeGirisMi, yetkiliMi } from "./kurallar";
+import {
+  cerezSecenekleri,
+  epostaDogrulanmisMi,
+  epostaListesi,
+  OTURUM_SURESI_MS,
+  rolOku,
+  tazeGirisMi,
+  yetkiliMi,
+} from "./kurallar";
 import { adminAyariOku, istemciAyariOku, VARSAYILAN_ISTEMCI_AYARI } from "@/lib/firebase/ayarlar";
 
 describe("oturum kuralları", () => {
+  it("şifreyle girişte e-posta doğrulaması ister", () => {
+    expect(epostaDogrulanmisMi({ firebase: { sign_in_provider: "password" }, email_verified: false })).toBe(false);
+    expect(epostaDogrulanmisMi({ firebase: { sign_in_provider: "password" } })).toBe(false);
+    expect(epostaDogrulanmisMi({ firebase: { sign_in_provider: "password" }, email_verified: true })).toBe(true);
+    expect(epostaDogrulanmisMi({ firebase: { sign_in_provider: "google.com" }, email_verified: true })).toBe(true);
+  });
+
   it("rolü yalnızca bilinen değerlerden okur", () => {
     expect(rolOku({ rol: "admin" })).toBe("admin");
     expect(rolOku({ rol: "editor" })).toBe("editor");

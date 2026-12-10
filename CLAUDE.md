@@ -31,6 +31,7 @@ Yol haritası:
 - Misafir modu Firebase olmadan tam çalışmalı (localStorage). Giriş: Google, e-posta; Apple sonra (ücretli Apple Developer gerekir).
 - Firestore: `users/{uid}`; kural: yalnızca `request.auth.uid == uid` okur/yazar. Yazma 4 sn debounce + `visibilitychange`/`pagehide`'te `flush()`. Girişte bulut+yerel birleşir (done birleşir, xp = max).
 - Firebase projesi `pollangu-397ec`. `apiKey` konsoldaki değerle doğrulanmalı (O/0 karışmış olabilir). Authorized domains: pollangu.com, www.pollangu.com, pehlivan.github.io.
+- Form doğrulama: kayıt (e-posta biçimi + yazım önerisi, şifre ≥8 harf+rakam, tekrar), e-posta/şifre hesabı doğrulanmadan giriş yok (sunucu da reddeder), profil (ad 2–24, yaş 5–120 rakam, meslek harf). Kurallar `platform/src/lib/dogrulama/dogrulama.ts` ve `js/app.js` (Doğrulama bölümü) içinde aynı tutulmalı. Eski sitede dışarıdan gelen kayıt `clean()` ile süzülür, sayfaya yazılan kullanıcı metni `escH()` ile kaçırılır.
 - Cevap kontrolü toleranslı: `norm()`, `lev()`, `same()`. Tüm beceriler (dokunma, yazma, dinleme, konuşma) aynı XP verir.
 - Konuşma/dinleme Web Speech API (Chrome/Edge en iyi; Firefox yok).
 

@@ -8,8 +8,23 @@ const SN=['seed','sprout','flower','tree','forest'];
 const dstr=d=>d.toLocaleDateString('sv-SE');
 function bump(){const t=dstr(new Date()),y=dstr(new Date(Date.now()-864e5)),s=save.streak||{n:0,last:''};if(s.last!==t){s.n=s.last===y?s.n+1:1;s.last=t}save.streak=s}
 const STAGES=[['Tohum','🌱',0],['Filiz','🌿',100],['Çiçek','🌸',300],['Ağaç','🌳',600],['Orman','🌲',1000]];
+// Dışarıdan gelen kaydı (localStorage, yedek kodu, bulut) yalnızca bilinen alan ve türlerle kabul et:
+// sayfaya yazılan değerler bu yüzden güvenli kalır.
+function clean(o){const r={xp:0,lang:'en',done:{}};if(!o||typeof o!=='object')return r;
+  const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+  if(typeof o.xp==='number'&&isFinite(o.xp)&&o.xp>=0)r.xp=Math.floor(o.xp);
+  if(o.done&&typeof o.done==='object')for(const k in o.done)if(Object.prototype.hasOwnProperty.call(o.done,k)&&o.done[k])r.done[k]=1;
+  if(LANGS.hasOwnProperty(o.lang))r.lang=o.lang;if(LANGS.hasOwnProperty(o.native))r.native=o.native;
+  if(o.streak&&int(o.streak.n,0,1e5)&&/^\d{4}-\d{2}-\d{2}$/.test(o.streak.last))r.streak={n:o.streak.n,last:o.streak.last};
+  if(o.profile){const c=checkProfile(o.profile);if(c.p)r.profile=c.p}
+  if(['reading','writing','listening','speaking'].includes(o.mode))r.mode=o.mode;
+  if(o.last&&int(o.last.lv,0,LVL.length-1)&&typeof o.last.k==='number'&&int(o.last.k,0,1e4))r.last={lv:o.last.lv,k:o.last.k};
+  if(int(o.placementLevel,0,4))r.placementLevel=o.placementLevel;if(int(o.placementScore,0,10))r.placementScore=o.placementScore;
+  if(typeof o.placementAt==='string'&&!isNaN(Date.parse(o.placementAt)))r.placementAt=o.placementAt;
+  for(const k of ['guest','seeded','auto'])if(typeof o[k]==='boolean'||o[k]===0||o[k]===1)r[k]=o[k];
+  return r}
 let save={xp:0,lang:'en',done:{}};
-try{save=Object.assign(save,JSON.parse(localStorage.getItem('pollangu')||'{}'))}catch(e){}
+try{save=clean(JSON.parse(localStorage.getItem('pollangu')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('pollangu',JSON.stringify(save))}catch(e){}if(fb&&user){clearTimeout(_t);_t=setTimeout(flush,4000)}};
 let _t=null;const flush=()=>{clearTimeout(_t);_t=null;if(fb&&user)fb.d.doc('users/'+user.uid).set(save).catch(()=>{})};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
@@ -44,11 +59,33 @@ async function loadFB(){
   if(!FB)return;const b='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
   await loadJS(b+'app-compat.js');await Promise.all([loadJS(b+'auth-compat.js'),loadJS(b+'firestore-compat.js')]);
   if(!window.firebase)return;firebase.initializeApp(FB);fb={a:firebase.auth(),d:firebase.firestore()};
-  await new Promise(r=>{let f=0;fb.a.onAuthStateChanged(async u=>{user=u;
-    if(u){try{const s=await fb.d.doc('users/'+u.uid).get();if(s.exists){const c=s.data();save=Object.assign({},save,c,{done:Object.assign({},c.done||{},save.done||{}),xp:Math.max(save.xp||0,c.xp||0)});store()}else store()}catch(e){}}
+  await new Promise(r=>{let f=0;fb.a.onAuthStateChanged(async u=>{
+    // Şifreyle açılan hesap e-postası doğrulanmadan giriş sayılmaz (bulut senkronu da yapılmaz).
+    if(u&&unverified(u))u=null;
+    user=u;
+    if(u){try{const s=await fb.d.doc('users/'+u.uid).get();if(s.exists){const c=clean(s.data());save=Object.assign({},save,c,{done:Object.assign({},c.done||{},save.done||{}),xp:Math.max(save.xp||0,c.xp||0)});store()}else store()}catch(e){}}
     if(!f){f=1;r()}else if(u)afterLogin()})});
 }
-const emsg=e=>({'auth/invalid-credential':'E-posta veya şifre hatalı.','auth/wrong-password':'E-posta veya şifre hatalı.','auth/user-not-found':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/weak-password':'Şifre en az 6 karakter olmalı.','auth/invalid-email':'E-posta adresi geçersiz.','auth/popup-closed-by-user':''}[e.code]??'Bir sorun oldu. Tekrar dene.');
+// ---------- Doğrulama (platform/src/lib/dogrulama/dogrulama.ts ile aynı kurallar) ----------
+const unverified=u=>u.providerData.some(p=>p.providerId==='password')&&!u.emailVerified;
+const TYPO={'gm.com':'gmail.com','gmal.com':'gmail.com','gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmaill.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmail.com.tr':'gmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.con':'hotmail.com','hotmail.com.tr':'hotmail.com','outlok.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','yaho.com':'yahoo.com','yahoo.co':'yahoo.com','yahoo.con':'yahoo.com','icloud.co':'icloud.com','icloud.con':'icloud.com','yandex.co':'yandex.com'};
+function checkEmail(raw){const e=raw.trim();if(!e)return{err:'E-posta adresini yaz.'};if(e.length>254)return{err:'E-posta adresi çok uzun.'};
+  const at=e.lastIndexOf('@'),l=e.slice(0,at),d=e.slice(at+1).toLowerCase();
+  if(at<1||l.includes('@')||l.length>64||!/^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*$/i.test(l)||!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i.test(d))return{err:'Geçerli bir e-posta adresi yaz (ör. ad@gmail.com).'};
+  if(TYPO[d]){const s=l+'@'+TYPO[d];return{err:'Bunu mu demek istedin: '+s+'?',sug:s}}return{ok:l+'@'+d}}
+function checkPw(pw,em){if(pw.length<8)return'Şifre en az 8 karakter olmalı.';if(pw.length>128)return'Şifre en fazla 128 karakter olabilir.';
+  if(!/\p{L}/u.test(pw)||!/\p{N}/u.test(pw))return'Şifrede en az bir harf ve bir rakam olmalı.';if(/^\s|\s$/.test(pw))return'Şifre boşlukla başlayamaz ya da bitemez.';
+  const l=(em||'').split('@')[0].toLowerCase();if(l.length>=3&&pw.toLowerCase().includes(l))return'Şifre e-posta adını içermesin.';return''}
+function sp(s){return String(s||'').trim().replace(/\s+/g,' ')}
+function cl(s){return [...s].length}
+function checkProfile(r){const u=sp(r.u),a=String(r.a||'').trim(),j=sp(r.j),e={};
+  if(!u)e.u='Kullanıcı adını yaz.';else if(cl(u)<2)e.u='Kullanıcı adı en az 2 karakter olmalı.';else if(cl(u)>24)e.u='Kullanıcı adı en fazla 24 karakter olabilir.';
+  else if(!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._-]*$/u.test(u))e.u='Kullanıcı adında yalnızca harf, rakam, boşluk ve . _ - olabilir.';else if(!/\p{L}/u.test(u))e.u='Kullanıcı adında en az bir harf olmalı.';
+  if(a){if(!/^\d{1,3}$/.test(a))e.a='Yaş yalnızca rakamla yazılmalı (ör. 25).';else if(+a<5||+a>120)e.a='Yaş 5 ile 120 arasında olmalı.'}
+  if(j){if(cl(j)<2)e.j='Meslek en az 2 harf olmalı.';else if(cl(j)>40)e.j='Meslek en fazla 40 karakter olabilir.';else if(/\p{N}/u.test(j))e.j='Meslekte rakam olamaz.';
+    else if(!/^\p{L}[\p{L}\p{M} .'’&/-]*$/u.test(j))e.j="Meslekte yalnızca harf, boşluk ve . ' - / & olabilir."}
+  if(Object.keys(e).length)return{e};const p={u};if(a)p.a=String(+a);if(j)p.j=j;return{p}}
+const emsg=e=>({'auth/invalid-credential':'E-posta veya şifre hatalı.','auth/wrong-password':'E-posta veya şifre hatalı.','auth/user-not-found':'E-posta veya şifre hatalı.','auth/email-already-in-use':'Bu e-posta zaten kayıtlı.','auth/weak-password':'Şifre çok zayıf. En az 8 karakter, harf ve rakam kullan.','auth/password-does-not-meet-requirements':'Şifre çok zayıf. En az 8 karakter, harf ve rakam kullan.','auth/too-many-requests':'Çok fazla deneme oldu. Biraz sonra tekrar dene.','auth/missing-password':'Şifreni yaz.','auth/invalid-email':'E-posta adresi geçersiz.','auth/popup-closed-by-user':''}[e.code]??'Bir sorun oldu. Tekrar dene.');
 const afterLogin=()=>save.profile||save.seeded?story():pickLang();
 const wire=()=>document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>({story,garden,profile})[b.dataset.n]());
 
@@ -72,16 +109,29 @@ let reg=false;
 function login(){
   set(`<div class="logo" style="width:110px;height:110px">${flowerLogo(105)}</div>
   <div class="row"><button class="btn sm pink" id="g">Google</button><button class="btn sm" id="ap">Apple</button></div><p class="sub">veya</p>
-  <input id="em" class="in" type="email" placeholder="E-posta" autocomplete="email"><input id="pw" class="in" type="password" placeholder="Şifre" autocomplete="${reg?'new-password':'current-password'}">
+  <input id="em" class="in" type="email" placeholder="E-posta" autocomplete="email"><input id="pw" class="in" type="password" placeholder="Şifre" autocomplete="${reg?'new-password':'current-password'}">${reg?'<input id="pw2" class="in" type="password" placeholder="Şifre (tekrar)" autocomplete="new-password"><p class="sub">En az 8 karakter; en az bir harf ve bir rakam.</p>':''}
   <div class="fb" id="fb"></div><button class="btn" id="ok">${reg?'Kayıt ol':'Giriş yap'}</button>${reg?'':'<button class="btn ghost" id="fg">Şifremi unuttum</button>'}
   <button class="btn ghost" id="tg">${reg?'Hesabım var: Giriş yap':'Hesabın yok mu? Kayıt ol'}</button><button class="btn ghost" id="gu">Misafir olarak devam et</button>`);
   const run=async f=>{if(!fb){$('#fb').textContent='Hesapla giriş henüz etkin değil. Misafir olarak devam edebilirsin.';return}
-    try{$('#fb').textContent='';await f()}catch(e){$('#fb').textContent=emsg(e)}};
-  const em=()=>$('#em').value.trim(),pw=()=>$('#pw').value;
+    try{$('#fb').textContent='';await f()}catch(e){if(e&&e.msg){$('#fb').innerHTML=e.msg;wireFb();return}$('#fb').textContent=emsg(e)}};
+  const em=()=>$('#em').value.trim(),pw=()=>$('#pw').value,vurl={url:location.origin+location.pathname};
+  const fail=m=>{throw{msg:m}};
+  const wireFb=()=>{const s=$('#sug');if(s)s.onclick=()=>{$('#em').value=s.dataset.v;$('#fb').textContent=''};const r=$('#rv');if(r)r.onclick=()=>run(resend)};
+  const notVerified=()=>fail(escH('E-postan henüz doğrulanmadı. Gelen kutundaki bağlantıya tıkla, sonra tekrar giriş yap.')+'<br><button class="btn ghost" id="rv">Doğrulama e-postasını tekrar gönder</button>');
+  async function signup(){const c=checkEmail(em());if(!c.ok)fail(escH(c.err)+(c.sug?`<br><button class="btn ghost" id="sug" data-v="${escH(c.sug)}">${escH(c.sug)} adresini kullan</button>`:''));
+    const pe=checkPw(pw(),c.ok);if(pe)fail(escH(pe));if(pw()!==$('#pw2').value)fail('Şifreler aynı değil.');
+    const r=await fb.a.createUserWithEmailAndPassword(c.ok,pw());await r.user.sendEmailVerification(vurl);await fb.a.signOut();
+    reg=false;login();$('#em').value=c.ok;$('#fb').textContent=c.ok+' adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra buradan giriş yap. Gelmezse gereksiz (spam) klasörüne bak.'}
+  async function signin(){const c=checkEmail(em());if(!c.ok&&!c.sug)fail(escH(c.err));if(!pw())fail('Şifreni yaz.');
+    const r=await fb.a.signInWithEmailAndPassword(em(),pw());if(unverified(r.user)){await fb.a.signOut();notVerified()}}
+  async function resend(){const r=await fb.a.signInWithEmailAndPassword(em(),pw());const v=r.user.emailVerified;if(!v)await r.user.sendEmailVerification(vurl);await fb.a.signOut();
+    $('#fb').textContent=v?'E-postan zaten doğrulanmış. Giriş yapabilirsin.':'Doğrulama bağlantısını yeniden gönderdik.'}
+  fb&&(fb.a.languageCode='tr');
   $('#g').onclick=()=>run(()=>fb.a.signInWithPopup(new firebase.auth.GoogleAuthProvider()));
   $('#ap').onclick=()=>run(()=>fb.a.signInWithPopup(new firebase.auth.OAuthProvider('apple.com')));
-  $('#ok').onclick=()=>run(()=>reg?fb.a.createUserWithEmailAndPassword(em(),pw()):fb.a.signInWithEmailAndPassword(em(),pw()));
-  if($('#fg'))$('#fg').onclick=()=>run(async()=>{await fb.a.sendPasswordResetEmail(em());$('#fb').textContent='Şifre sıfırlama bağlantısı gönderildi.'});
+  $('#ok').onclick=()=>run(reg?signup:signin);
+  if($('#fg'))$('#fg').onclick=()=>run(async()=>{const c=checkEmail(em());if(!c.ok&&!c.sug)fail('Şifre sıfırlama için önce e-posta adresini yaz.');
+    try{await fb.a.sendPasswordResetEmail(em(),vurl)}catch(e){if(e.code!=='auth/user-not-found')throw e}$('#fb').textContent='Bu adresle bir hesap varsa şifre sıfırlama bağlantısı gönderildi.'});
   $('#tg').onclick=()=>{reg=!reg;login()};
   $('#gu').onclick=()=>{save.guest=1;store();afterLogin()};
 }
@@ -151,14 +201,17 @@ function congrats(){
 function pform(edit){
   const p=save.profile||{};
   set(`<h2 style="margin-top:20px">${edit?'Profilini düzenle':'Tohumlarını sula'}</h2><div class="logo" style="width:110px;height:110px">${flowerLogo(105)}</div><p>Merhaba! Ben Pollangu. Senin adın ne?</p>
-  <input id="u" class="in" placeholder="Kullanıcı adı" maxlength="24" value="${p.u||''}"><input id="a" class="in" type="number" inputmode="numeric" min="3" max="120" placeholder="Yaş" value="${p.a||''}"><input id="j" class="in" placeholder="Meslek" maxlength="40" value="${p.j||''}">
+  <input id="u" class="in" placeholder="Kullanıcı adı" maxlength="24" autocomplete="nickname" value="${escH(p.u||'')}"><input id="a" class="in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="Yaş (isteğe bağlı)" value="${escH(p.a||'')}"><input id="j" class="in" placeholder="Meslek (isteğe bağlı)" maxlength="40" value="${escH(p.j||'')}">
   <div class="fb" id="fb"></div><button class="btn" id="ok">${edit?'Kaydet':'Hoş geldin!'}</button>`);
-  $('#ok').onclick=()=>{const u=$('#u').value.trim();if(!u){$('#fb').textContent='Kullanıcı adı yaz.';return}
-    save.profile={u,a:$('#a').value,j:$('#j').value.trim()};store();edit?profile():story()};
+  $('#a').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
+  $('#ok').onclick=()=>{const r=checkProfile({u:$('#u').value,a:$('#a').value,j:$('#j').value});
+    ['u','a','j'].forEach(k=>$('#'+k).classList.toggle('bad',!!(r.e&&r.e[k])));
+    if(r.e){$('#fb').textContent=Object.values(r.e).join(' ');return}
+    save.profile=r.p;store();edit?profile():story()};
 }
 function profile(){
   const p=save.profile,dn=LVL.reduce((s,_,k)=>s+lvDone(k),0),tot=LVL.reduce((s,L)=>s+L.total,0);
-  set(`<div class="logo">${flowerLogo()}</div><h2>${p?p.u:'Misafir'}</h2><p class="sub">${p&&(p.a||p.j)?[p.a&&p.a+' yaş',p.j].filter(Boolean).join(' · '):(user?user.email:'Profilini oluştur')}</p>
+  set(`<div class="logo">${flowerLogo()}</div><h2>${p?escH(p.u):'Misafir'}</h2><p class="sub">${escH(p&&(p.a||p.j)?[p.a&&p.a+' yaş',p.j].filter(Boolean).join(' · '):(user?user.email:'Profilini oluştur'))}</p>
   <div class="row"><span class="chip">${stage()[1]} ${stage()[0]}</span><span class="chip">${save.xp} XP</span><span class="chip">${dn}/${tot}</span>${save.streak&&save.streak.n?`<span class="chip">🔥 ${save.streak.n} gün</span>`:''}</div>
   <div class="row"><button class="btn sm" id="ed">${p?'Profili düzenle':'Profil oluştur'}</button><button class="btn sm pink" id="lg">Dil değiştir</button></div>
   ${user?'':`<div class="opt note"><span><b>Misafir modundasın</b><small>İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza taşıyabilirsin.</small></span></div><div class="row"><button class="btn sm mint" id="bk">Yedek kodu al</button><button class="btn sm" id="rs">Yedekten yükle</button></div><textarea id="code" class="in" rows="3" hidden placeholder="Yedek kodunu buraya yapıştır"></textarea><div class="fb" id="fb"></div>`}
@@ -167,7 +220,7 @@ function profile(){
   if(!user){
     $('#bk').onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(save))));const t=$('#code');t.hidden=false;t.value=c;t.select();try{navigator.clipboard.writeText(c);$('#fb').textContent='Kod kopyalandı. Güvenli bir yere kaydet.'}catch(e){$('#fb').textContent='Kodu seçip kopyala.'}};
     $('#rs').onclick=()=>{const t=$('#code');if(t.hidden){t.hidden=false;t.value='';t.focus();$('#fb').textContent='Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.';return}
-      try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim()))));if(typeof o.xp!=='number'||typeof o.done!=='object')throw 0;save=Object.assign({xp:0,lang:'en',done:{}},o);store();profile()}catch(e){$('#fb').textContent='Kod geçersiz. Eksiksiz yapıştırdığından emin ol.'}};
+      try{const o=JSON.parse(decodeURIComponent(escape(atob(t.value.trim()))));if(!o||typeof o!=='object'||typeof o.xp!=='number'||!isFinite(o.xp)||!o.done||typeof o.done!=='object')throw 0;save=clean(o);store();profile()}catch(e){$('#fb').textContent='Kod geçersiz. Eksiksiz yapıştırdığından emin ol.'}};
   }
   $('#lo').onclick=async()=>{if(!user&&!confirm('Tüm ilerleme bu cihazdan silinecek. Emin misin?'))return;if(fb&&user)await fb.a.signOut();user=null;save={xp:0,lang:'en',done:{}};try{localStorage.removeItem('pollangu')}catch(e){}welcome()};
 }
