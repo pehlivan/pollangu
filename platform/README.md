@@ -39,7 +39,7 @@ e2e/                  Playwright testleri
 1. İstemci Firebase ile giriş yapar (Google ya da e-posta/şifre).
 2. ID token `oturumAc` Server Action'ına gider; sunucu doğrular (son 5 dk içinde giriş şartı) ve 14 günlük httpOnly `__session` çerezi üretir.
 3. Sunucu bileşenleri `oturumKullanicisi()` ile çerezi doğrular (iptal kontrolü dahil). `cookies()` okuduğu için `<Suspense>` içinde çağrılmalı.
-4. Roller Firebase custom claim `rol` alanındadır: `admin` ya da `editor`. `/admin` yalnızca bunlara açıktır.
+4. Roller Firebase custom claim `rol` alanındadır: `admin` ya da `editor`. `/admin` yalnızca bunlara açıktır. Ayrıca `ADMIN_EPOSTALARI` env'indeki (virgülle ayrılmış) doğrulanmış e-postalar admin sayılır.
 
 Servis hesabı env'leri (`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`) yoksa sunucu oturumu kapalı kalır, site misafir modunda çalışır. Değerler yalnızca Vercel'de ve yerel `.env.local`'de durur; bkz. `.env.example`.
 

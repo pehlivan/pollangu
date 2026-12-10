@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { adminAuth } from "@/lib/firebase/admin";
-import { OTURUM_CEREZI, rolOku, type OturumKullanicisi } from "./kurallar";
+import { epostaListesi, OTURUM_CEREZI, rolOku, type OturumKullanicisi } from "./kurallar";
 
 /**
  * İstekteki oturum çerezini doğrular. Giriş yoksa, çerez geçersizse/iptal edildiyse
@@ -19,7 +19,7 @@ export async function oturumKullanicisi(): Promise<OturumKullanicisi | null> {
       uid: t.uid,
       eposta: t.email ?? null,
       ad: typeof t.name === "string" ? t.name : null,
-      rol: rolOku(t),
+      rol: rolOku(t, epostaListesi(process.env.ADMIN_EPOSTALARI)),
     };
   } catch {
     return null;

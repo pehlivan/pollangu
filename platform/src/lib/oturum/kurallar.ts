@@ -14,10 +14,26 @@ export const tazeGirisMi = (authTimeSn: number, simdiMs: number) => simdiMs / 10
 export const ROLLER = ["admin", "editor"] as const;
 export type Rol = (typeof ROLLER)[number];
 
-/** Rol, Firebase özel talebi (custom claim) `rol` içinde durur. Bilinmeyen değer → rol yok. */
-export function rolOku(talepler: Record<string, unknown>): Rol | null {
+/** `ADMIN_EPOSTALARI` env değeri: virgülle ayrılmış e-postalar (büyük/küçük harf ve boşluk önemsiz). */
+export const epostaListesi = (ham: string | undefined) =>
+  (ham ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+
+/**
+ * Rol önce Firebase özel talebinden (custom claim) `rol` okunur. Yoksa, e-postası doğrulanmış
+ * ve `adminEpostalari` listesinde olan kullanıcı admin sayılır (ilk yöneticiyi Vercel env'inden
+ * tanımlamak için; listeden çıkarınca rol de gider). Bilinmeyen değer → rol yok.
+ */
+export function rolOku(talepler: Record<string, unknown>, adminEpostalari: string[] = []): Rol | null {
   const r = talepler.rol;
-  return typeof r === "string" && (ROLLER as readonly string[]).includes(r) ? (r as Rol) : null;
+  if (typeof r === "string" && (ROLLER as readonly string[]).includes(r)) return r as Rol;
+  const e = talepler.email;
+  if (talepler.email_verified === true && typeof e === "string" && adminEpostalari.includes(e.toLowerCase())) {
+    return "admin";
+  }
+  return null;
 }
 
 /** Admin her şeyi, editör yalnızca içeriği yönetir. */
