@@ -21,13 +21,28 @@ test("tanıtım sayfası açılır ve uygulamaya geçilir", async ({ page }) => 
   expect(hatalar).toEqual([]);
 });
 
-test("giriş ve admin sayfaları açılır", async ({ page }) => {
+test("giriş sayfası Google ve e-posta seçeneklerini gösterir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/giris");
   await expect(page.getByRole("heading", { name: "Giriş yap" })).toBeVisible();
-  await page.goto("/admin");
-  await expect(page.getByRole("heading", { name: "Yönetim paneli" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Google ile devam et" })).toBeVisible();
+  await expect(page.getByLabel("E-posta")).toBeVisible();
+  await expect(page.getByLabel("Şifre")).toBeVisible();
+  await page.getByRole("button", { name: "Hesabın yok mu? Kayıt ol" }).click();
+  await expect(page.getByRole("button", { name: "Hesap oluştur" })).toBeVisible();
   expect(hatalar).toEqual([]);
+});
+
+test("girişsiz admin isteği giriş sayfasına yönlenir", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/giris\?devam=\/admin$/);
+  await expect(page.getByRole("heading", { name: "Giriş yap" })).toBeVisible();
+});
+
+test("sahte oturum çereziyle admin açılmaz", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "__session", value: "sahte", url: baseURL! }]);
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/giris/);
 });
 
 test("olmayan sayfa 404 verir", async ({ page }) => {
