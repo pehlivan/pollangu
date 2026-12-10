@@ -81,3 +81,46 @@ export function ilerlemeBirlestir(bulut: Ilerleme, yerel: Ilerleme): Ilerleme {
     xp: Math.max(bulut.xp || 0, yerel.xp || 0),
   };
 }
+
+/**
+ * 2026-12 içerik yenilemesinden önceki seviye büyüklükleri (Tohum 90, diğerleri 720 cümle).
+ * Eski ilerlemeden hangi seviyelerin açık olduğunu hesaplamak için kullanılır.
+ */
+const ESKI_SEVIYE_TOPLAMLARI = [90, 720, 720, 720, 720];
+
+/**
+ * İçerik değişince eski cümlelerin anahtarları artık hiçbir yaprağa denk gelmez. Bu işlev:
+ * - eski ilerlemenin açtığı seviyeleri `placementLevel` ile açık tutar (kullanıcı geri kilitlenmez),
+ * - artık var olmayan cümlelerin anahtarlarını siler (Firestore'daki 5000 kayıt sınırını korur).
+ * XP ve seri aynen kalır. Silinecek anahtar yoksa aynı nesneyi döndürür.
+ */
+export function eskiIlerlemeyiTemizle<T extends Ilerleme>(ilerleme: T, paket: DersPaketi): T {
+  const gecerli = new Set<string>();
+  paket.seviyeler.forEach((sv, si) =>
+    sv.kaliplar.forEach((k) =>
+      k.ogeler.forEach((o) => {
+        gecerli.add(ilerlemeAnahtari(si, k, o));
+        if (si === 0) gecerli.add(tamCumle(k, o));
+      }),
+    ),
+  );
+  const eskiler = Object.keys(ilerleme.done).filter((a) => !gecerli.has(a));
+  if (!eskiler.length) return ilerleme;
+
+  const sayac = ESKI_SEVIYE_TOPLAMLARI.map(() => 0);
+  for (const a of eskiler) {
+    const m = /^(\d+)\|/.exec(a);
+    const si = m ? Number(m[1]) : 0;
+    if (si < sayac.length) sayac[si]!++;
+  }
+  let acik = Number.isInteger(ilerleme.placementLevel) ? ilerleme.placementLevel! : 0;
+  sayac.forEach((n, si) => {
+    const sonraki = si + 1;
+    if (sonraki < paket.seviyeler.length && n >= Math.ceil(ESKI_SEVIYE_TOPLAMLARI[si]! * SEVIYE_ACMA_ORANI))
+      acik = Math.max(acik, sonraki);
+  });
+
+  const done = { ...ilerleme.done };
+  for (const a of eskiler) delete done[a];
+  return { ...ilerleme, done, ...(acik > 0 ? { placementLevel: acik } : {}) };
+}

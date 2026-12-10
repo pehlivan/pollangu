@@ -14,7 +14,7 @@
     "test:watch": "vitest",
     "test:kurallar": "firebase emulators:exec --only firestore --project demo-pollangu \"vitest run --config vitest.kurallar.config.ts\"",
     "test:e2e": "playwright test",
-    "icerik:aktar": "tsx scripts/eski-veriyi-aktar.ts",
+    "icerik:aktar": "tsx scripts/excelden-aktar.ts",
     "rol:ata": "tsx --env-file=.env.local scripts/rol-ata.ts",
     "kontrol": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
@@ -42,6 +42,7 @@
     "eslint-config-next": "16.5.1",
     "firebase-tools": "^15.39.0",
     "prettier": "^3.10.2",
+    "read-excel-file": "^9.3.25",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",

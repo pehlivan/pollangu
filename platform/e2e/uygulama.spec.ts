@@ -100,9 +100,9 @@ test("seviye testi sonunda seviyeler açılır", async ({ page }) => {
 
 test("sayfa çevirileri taşımaz, seviye içeriği ayrıca yüklenir", async ({ request }) => {
   const html = await (await request.get("/app")).text();
-  expect(html).not.toContain("Biliyorum");
+  expect(html).not.toContain("Ben bir öğrenciyim");
   const seviye = await (await request.get("/icerik/tr-en/0")).json();
-  expect(seviye.kaliplar[0].ogeler[0].ceviri).toBe("Biliyorum");
+  expect(seviye.kaliplar[0].ogeler[0].ceviri).toBe("Ben bir öğrenciyim");
   expect((await request.get("/icerik/tr-en/9")).status()).toBe(404);
 });
 

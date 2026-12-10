@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { PAKETLER } from "./paketler";
 import { grupBasligi, icerikSorunlari, ilerlemeAnahtari } from "./yardimci";
@@ -11,7 +8,7 @@ describe("tr>en içerik paketi", () => {
   it("içerik kurallarına uyar (tekrar eden çiçek/cümle yok)", () => {
     expect(icerikSorunlari(paket)).toEqual([]);
   });
-  it("seviye yapısı CLAUDE.md'deki gibi", () => {
+  it("her seviye 90 çiçek × 8 yaprak", () => {
     expect(paket.seviyeler.map((s) => `${s.ad}/${s.cef}`)).toEqual([
       "Tohum/A1",
       "Filiz/A2",
@@ -19,10 +16,12 @@ describe("tr>en içerik paketi", () => {
       "Ağaç/B2",
       "Orman/C1",
     ]);
-    expect(paket.seviyeler[0]!.kaliplar).toHaveLength(17);
-    for (const sv of paket.seviyeler.slice(1)) {
+    for (const sv of paket.seviyeler) {
       expect(sv.kaliplar).toHaveLength(90);
-      for (const k of sv.kaliplar) expect(k.ogeler).toHaveLength(8);
+      sv.kaliplar.forEach((k, i) => {
+        expect(k.grup).toMatch(new RegExp(`^Flower ${String(i + 1).padStart(2, "0")} \\| `));
+        expect(k.ogeler).toHaveLength(8);
+      });
     }
   });
   it("Türkçe büyük İ İngilizce cümlelere sızmamış", () => {
@@ -33,17 +32,10 @@ describe("tr>en içerik paketi", () => {
   });
 });
 
-describe("eski siteyle uyumluluk", () => {
-  const eskiYol = resolve(import.meta.dirname, "../../../../js/data.js");
-  const ctx: { LV?: { rows: [string, string, string, string][] }[] } = {};
-  vm.runInNewContext(readFileSync(eskiYol, "utf8").replace(/^const LV\s*=/m, "LV="), ctx);
-
-  it("ilerleme anahtarları eski app.js ile birebir aynı", () => {
-    const eski = ctx.LV!.flatMap((L, li) => L.rows.map(([g, c, w]) => `${li}|${g}|${c} ${w}`)).sort();
-    const yeni = paket.seviyeler
-      .flatMap((s, si) => s.kaliplar.flatMap((k) => k.ogeler.map((o) => ilerlemeAnahtari(si, k, o))))
-      .sort();
-    expect(yeni).toEqual(eski);
+describe("ilerleme anahtarı", () => {
+  it("eski siteyle aynı biçim: seviye|Grup|tam cümle", () => {
+    const k = paket.seviyeler[0]!.kaliplar[0]!;
+    expect(ilerlemeAnahtari(0, k, k.ogeler[0]!)).toBe("0|Flower 01 | Kendini tanıt|I am a student");
   });
   it("grup başlığı", () => {
     expect(grupBasligi("Flower 01 | Daily routines")).toBe("Daily routines");

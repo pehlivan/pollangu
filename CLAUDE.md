@@ -10,7 +10,7 @@ Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tar
 ## Dosyalar
 - `index.html` — iskelet; `css/style.css`; `js/data.js` (yalnızca `const LV=[...]` ders verisi); `js/app.js` (tüm mantık/UI); `img/` (WebP görseller).
 - `js/data.js` biçimi: `LV=[{n:"Tohum",cef:"A1",rows:[[Grup,Kalıp,Kelime,TürkçeCümle],…]}]`. Tam cümle = Kalıp + " " + Kelime. İlerleme anahtarı `k = li|Grup|tam cümle`.
-- Seviyeler: Tohum A1, Filiz A2, Çiçek B1, Ağaç B2, Orman C1. Tohum 17 kalıp/90 cümle; diğerleri 90 çiçek × 8 = 720 cümle.
+- Seviyeler: Tohum A1, Filiz A2, Çiçek B1, Ağaç B2, Orman C1. Her seviye 90 çiçek × 8 = 720 cümle (2026-12 içerik yenilemesi). Yeni platformda içerik kaynağı `platform/icerik/kaynak/<seviye>.xlsx`; `npm run icerik:aktar` ile `platform/icerik/tr-en.json` üretilir. Eski `js/data.js` artık güncel değil.
 - Adres rotaları (eski site): `#/bahce`, `#/profil`, `#/seviye/N`, `#/cicek/N/K`; geri tuşu ve yenileme bunlarla çalışır. Firebase açılışı beklemez, arka planda yüklenir.
 - Kilit kuralı: bir seviye önceki seviyenin %70'i bitince açılır (`lvOpen`); sonraki kalıp, öncekinin en az yarısı bitince açılır.
 - Şu an yalnızca Türkçe→İngilizce içerik var (`AVAIL={'tr>en':1}`); diğer çiftler "yakında".
