@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
 import { grupBasligi } from "@/lib/icerik/yardimci";
@@ -20,7 +20,7 @@ import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
-import { OyunYukleyici } from "./Oyun";
+import { Cicek, OyunYukleyici } from "./Oyun";
 import { dinle } from "./ses";
 
 /** Hazır dil çiftleri (kaynak>hedef). */
@@ -250,34 +250,51 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
         );
       case "testGiris":
         return (
-          <>
-            <Logo />
-            <div className="tag">Seviye testi</div>
-            <h2>Seviyeni keşfet</h2>
-            <p>10 soruda kalıp bilgini, gramerini ve cümle kurma becerini ölçelim.</p>
-            <div className="list">
-              {[
-                ["🌸", "Flower Method", "Merkezde bir kalıp, çevresinde farklı kullanımlar."],
-                ["✍️", "Cümle kurma", "Son iki soruda kendi cümleni oluştur."],
-                ["🎙️", "Konuşma denemesi", "Son soruda sesli söyle veya yaz."],
-              ].map(([em, b, a]) => (
-                <div key={b} className="opt">
-                  <span className="em">{em}</span>
-                  <span>
-                    {b}
-                    <small>{a}</small>
-                  </span>
-                </div>
-              ))}
+          <div className="iki">
+            <div className="iki-g">
+              <div className="bigcircle orman">
+                <Image src="/img/stage-forest-3.webp" alt="" width={180} height={180} priority />
+              </div>
             </div>
-            <p className="sub">Süre sınırı yok. Elinden geleni yap.</p>
-            <button className="btn" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
-              Teste başla →
-            </button>
-            <button className="btn ghost" onClick={() => git({ ad: "dal" })}>
-              Geri
-            </button>
-          </>
+            <div className="iki-m">
+              <div className="tag">Seviye testi</div>
+              <h2>Seviyeni keşfet</h2>
+              <p>10 soruda kalıp bilgini, gramerini ve cümle kurma becerini ölçelim.</p>
+              <ul className="test-ozet">
+                <li>
+                  <b>10</b>soru
+                </li>
+                <li>
+                  <b>5</b>seviye
+                </li>
+                <li>
+                  <b>~3</b>dakika
+                </li>
+              </ul>
+              <div className="list">
+                {[
+                  ["🌸", "Flower Method", "Merkezde bir kalıp, çevresinde farklı kullanımlar."],
+                  ["✍️", "Cümle kurma", "Son iki soruda kendi cümleni oluştur."],
+                  ["🎙️", "Konuşma denemesi", "Son soruda sesli söyle veya yaz."],
+                ].map(([em, b, a]) => (
+                  <div key={b} className="opt">
+                    <span className="em">{em}</span>
+                    <span>
+                      {b}
+                      <small>{a}</small>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="sub">Süre sınırı yok. Elinden geleni yap.</p>
+              <button className="btn" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+                Teste başla →
+              </button>
+              <button className="btn ghost" onClick={() => git({ ad: "dal" })}>
+                Geri
+              </button>
+            </div>
+          </div>
         );
       case "test":
         return (
@@ -306,28 +323,50 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
         const lv = testSeviyesi(ekran.puan);
         const ad = paket.seviyeler.map((s) => s.ad);
         return (
-          <>
-            <Logo />
-            <div className="tag">Test tamamlandı</div>
-            <h1>{ekran.puan}/10</h1>
-            <h2>
-              {["🌱", "🌿", "🌸", "🌳", "🌲"][lv]} {ad[lv]} seviyesindesin!
-            </h2>
-            <p>{TEST_YORUMLARI[lv]}</p>
-            <div className="opt">
-              <span className="em">🔓</span>
-              <span>
-                Açılan seviyeler<small>{ad.slice(0, lv + 1).join(" · ")}</small>
-              </span>
+          <div className="iki sonuc">
+            <div className="iki-g">
+              <div className="sonuc-sahne">
+                <span className="sonuc-hale" aria-hidden />
+                <Image
+                  className="sonuc-gorsel"
+                  src={`/img/stage-${ASAMA_GORSEL[lv]}-3.webp`}
+                  alt=""
+                  width={220}
+                  height={220}
+                  priority
+                />
+                <div className="sonuc-puan">
+                  <b>{ekran.puan}</b>/10
+                </div>
+              </div>
             </div>
-            <p className="sub">Seviyen kaydedildi. İlerledikçe diğer seviyeleri de açabilirsin.</p>
-            <button className="btn" onClick={() => git({ ad: "bahce" })}>
-              Yolculuğuma başla →
-            </button>
-            <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
-              Testi tekrar çöz
-            </button>
-          </>
+            <div className="iki-m">
+              <div className="tag">Test tamamlandı</div>
+              <h2>{ad[lv]} seviyesindesin!</h2>
+              <p>{TEST_YORUMLARI[lv]}</p>
+              <ol className="sonuc-yol" aria-label="Seviyeler">
+                {paket.seviyeler.map((s, i) => (
+                  <li key={s.ad} className={i <= lv ? "acik" : ""}>
+                    <Image
+                      src={`/img/stage-${ASAMA_GORSEL[i]}-${i <= lv ? 3 : 1}.webp`}
+                      alt=""
+                      width={64}
+                      height={64}
+                    />
+                    <b>{s.ad}</b>
+                    <small>{i <= lv ? s.cef : "🔒 Kilitli"}</small>
+                  </li>
+                ))}
+              </ol>
+              <p className="sub">Seviyen kaydedildi. İlerledikçe diğer seviyeleri de açabilirsin.</p>
+              <button className="btn" onClick={() => git({ ad: "bahce" })}>
+                Yolculuğuma başla →
+              </button>
+              <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+                Testi tekrar çöz
+              </button>
+            </div>
+          </div>
         );
       }
       case "tebrik":
@@ -426,7 +465,6 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
     }
   })();
 
-  const cicekli = ekran.ad === "test" && !sekme;
   const acikZemin = ekran.ad === "tanitim";
   return (
     <div className={`pl-uyg${sekme ? " chrome" : ""}${acikZemin ? " light" : ""}`}>
@@ -468,9 +506,8 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
           </div>
         </header>
       )}
-      <main className="uyg-ana" aria-live="polite">
+      <main className={`uyg-ana${GENIS.has(ekran.ad) ? " genis" : ""}`} aria-live="polite">
         {icerik}
-        {cicekli && <Image className="grass" src="/img/grass.webp" alt="" width={760} height={60} />}
       </main>
       {sekme && (
         <nav className="uyg-nav">
@@ -510,6 +547,9 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
     </div>
   );
 }
+
+/** Masaüstünde geniş (iki sütunlu) açılan ekranlar. */
+const GENIS = new Set(["test", "testGiris", "testSonuc"]);
 
 /** Arka planda süzülen polen ve rüzgârda sallanan çimen (sabit konumlar: sunucu ve istemci aynı). */
 const POLEN = Array.from({ length: 12 }, (_, i) => ({
@@ -625,132 +665,155 @@ function TestSorusu({
   const [sira] = useState(() => (s.tur === "secim" ? karistir(s.secenekler.map((_, i) => i)) : []));
   const [secilen, setSecilen] = useState<number | null>(null);
   const [cevap, setCevap] = useState("");
-  const [geri, setGeri] = useState("");
+  const [geri, setGeri] = useState<{ ok?: boolean; t: string; m?: string } | null>(null);
   const [bitti, setBitti] = useState(false);
   const bitir = (dogru: boolean, ms: number) => {
     setBitti(true);
     window.setTimeout(() => onSonraki(dogru), ms);
   };
-  const yaprakYeri = (k: number) => ({
-    left: `${50 + 34 * Math.cos(-Math.PI / 2 + (k * Math.PI) / 4)}%`,
-    top: `${50 + 34 * Math.sin(-Math.PI / 2 + (k * Math.PI) / 4)}%`,
-  });
-  const ust = (
-    <div className="top">
-      <button className="btn ghost" onClick={onCik} aria-label="Testten çık">
-        ✕
-      </button>
-      <div className="bar">
-        <i style={{ width: `${n * 10}%` }} />
-      </div>
-      <span className="chip">{n + 1}/10</span>
-    </div>
-  );
-  let govde: ReactNode;
-  if (s.tur === "secim") {
-    govde = (
-      <>
-        <h2>Çiçeği doldur</h2>
-        <p className="sub">Merkezdeki kalıba uygun ifadeyi seç.</p>
-        <div className="flower">
-          <div className="core" lang={dil}>
-            {s.kalip}
-          </div>
-          {sira.map((i, yer) => {
-            const v = s.secenekler[i]!;
-            return (
-              <button
-                key={i}
-                className={`petal${secilen === i ? (i === s.cevap ? " ok" : " no") : ""}`}
-                lang={dil}
-                disabled={bitti}
-                style={{ ...yaprakYeri(yer), fontSize: `${v.length > 16 ? 3.5 : v.length > 10 ? 4.5 : 6}cqw` }}
-                onClick={() => {
-                  const ok = i === s.cevap;
-                  setSecilen(i);
-                  setGeri(ok ? "Doğru! +1 puan." : `Doğru cevap: ${s.secenekler[s.cevap]}`);
-                  bitir(ok, 1100);
-                }}
-              >
-                {v}
-              </button>
-            );
-          })}
-        </div>
-      </>
-    );
-  } else {
-    govde = (
-      <>
-        <h2>{s.tur === "konusma" ? "Sesli cümle kur" : "Cümle kur"}</h2>
-        <div className="flower">
-          <div className="core" lang={dil}>
-            {s.kalip}
-          </div>
-          {TEST_YAPRAKLARI.map((_, k) => (
-            <div
-              key={k}
-              className="petal"
-              style={{ ...yaprakYeri(k), fontSize: "5cqw", display: "grid", placeItems: "center" }}
-            >
-              {k + 1}
-            </div>
-          ))}
-        </div>
-      </>
-    );
-  }
+  const kalip = s.kalip.replace(/\s*…$/, "");
+  const secim = s.tur === "secim";
+  const uzun = secim && s.secenekler.some((v) => v.length > 12);
+  const yapraklar = secim
+    ? secilen === null
+      ? []
+      : [{ yer: 0, etiket: s.secenekler[secilen]! }]
+    : TEST_YAPRAKLARI.map((etiket, yer) => ({ yer, etiket }));
+  const kontrol = () => {
+    if (bitti || s.tur === "secim") return;
+    if (!cevap.trim()) return setGeri({ t: "Cümleni yaz veya söyle." });
+    const ok = cevapDogruMu(cevap, s.cevap, 2);
+    setGeri(ok ? { ok, t: cevap.trim(), m: "Güzel cümle! +1 puan." } : { ok, t: s.cevap, m: "Örnek cevap" });
+    bitir(ok, 1400);
+  };
+
   return (
-    <>
-      {ust}
-      <div className="tag">Flower {String(n + 1).padStart(2, "0")}</div>
-      {govde}
-      <h2 className="big sm">{s.tr}</h2>
-      {s.tur !== "secim" && (
-        <>
-          <p className="sub">İngilizce cümleyi yaz veya mikrofonla söyle.</p>
-          <input
-            className="in"
-            id="answer"
-            lang={dil}
-            aria-label="Cümlen"
-            placeholder="Write your sentence…"
-            value={cevap}
-            onChange={(e) => setCevap(e.target.value)}
-          />
-          <div className="row">
-            <button
-              className="btn sm pink"
-              onClick={() => {
-                const basladi = dinle(
-                  SES_DILLERI[dil] ?? dil,
-                  (alt) => setCevap(alt[0] ?? ""),
-                  () => setGeri("Ses alınamadı. Cümleni yazabilirsin."),
-                );
-                setGeri(basladi ? "Dinliyorum…" : "Tarayıcı ses tanımayı desteklemiyor; cümleni yazabilirsin.");
-              }}
-            >
-              🎙️ Söyle
-            </button>
-            <button
-              className="btn sm"
-              disabled={bitti}
-              onClick={() => {
-                if (!cevap.trim()) return setGeri("Cümleni yaz veya söyle.");
-                const ok = cevapDogruMu(cevap, s.cevap, 2);
-                setGeri(ok ? "Güzel cümle! +1 puan." : `Örnek cevap: ${s.cevap}`);
-                bitir(ok, 1400);
-              }}
-            >
-              Kontrol et
-            </button>
-          </div>
-        </>
-      )}
-      <div className="fb" aria-live="polite">
-        {geri}
+    <div className="testo">
+      <div className="top">
+        <button className="btn ghost" onClick={onCik} aria-label="Testten çık">
+          ✕
+        </button>
+        <div className="bar">
+          <i style={{ width: `${n * 10}%` }} />
+        </div>
+        <span className="chip">{n + 1}/10</span>
       </div>
-    </>
+      <div className="oyun2">
+        <div className="o2-ust">
+          <div className="rbadge">
+            Seviye testi <i>•</i> Flower {String(n + 1).padStart(2, "0")}
+          </div>
+          <h2 className="gtitle">{secim ? "Çiçeği doldur" : s.tur === "konusma" ? "Sesli cümle kur" : "Cümle kur"}</h2>
+          <p className="gsub">
+            {secim ? "Merkezdeki kalıba uygun ifadeyi seç." : "Kalıbı kullanarak İngilizce cümleyi yaz ya da söyle."}
+          </p>
+          <div className="tcard">
+            <div>
+              <small>HEDEF ANLAM (TÜRKÇE)</small>
+              <p data-testid="test-hedef">{s.tr}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="o2-cicek">
+          <div className="flwr">
+            <Cicek
+              kalip={kalip}
+              konu="Seviye testi"
+              dil={dil}
+              n={8}
+              hedef={secim && secilen === null ? 0 : -1}
+              yapraklar={yapraklar}
+            />
+          </div>
+          <div className="fcard" aria-live="polite">
+            {geri && (
+              <div className={`fbox ${geri.ok ? "ok" : geri.ok === false ? "no" : ""}`}>
+                <div>
+                  <p className="ft" lang={geri.ok === undefined ? undefined : dil}>
+                    {geri.t}
+                  </p>
+                  {geri.m && <p className="fs">{geri.m}</p>}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="o2-alt meadow">
+          {s.tur === "secim" ? (
+            <div className={uzun ? "ccards" : "crowns"} role="group" aria-label="Seçenekler">
+              {sira.map((i, yer) => {
+                const v = s.secenekler[i]!;
+                const durum = secilen === null ? "" : i === s.cevap ? " dogru" : secilen === i ? " wrong" : " soluk";
+                return (
+                  <button
+                    key={i}
+                    lang={dil}
+                    disabled={bitti}
+                    className={`${uzun ? "ccard" : "crown-pin"}${durum}`}
+                    onClick={() => {
+                      const ok = i === s.cevap;
+                      setSecilen(i);
+                      setGeri(
+                        ok
+                          ? { ok, t: `${kalip} ${v}`, m: "Doğru! +1 puan." }
+                          : { ok, t: `${kalip} ${s.secenekler[s.cevap]}`, m: "Doğru cevap" },
+                      );
+                      bitir(ok, 1300);
+                    }}
+                  >
+                    <span className="cn">{yer + 1}</span>
+                    <span className="cw">{v}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="wpanel">
+              <small>{s.tur === "konusma" ? "KONUŞMA • CÜMLENİ SÖYLE" : "YAZMA • CÜMLENİ YAZ"}</small>
+              <p>
+                Kalıp: <b lang={dil}>{kalip}</b>
+              </p>
+              <input
+                className="in"
+                id="answer"
+                lang={dil}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                aria-label="Cümlen"
+                placeholder={`${kalip} …`}
+                value={cevap}
+                onChange={(e) => setCevap(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && kontrol()}
+              />
+              <div className="row">
+                <button
+                  className="btn pink"
+                  disabled={bitti}
+                  onClick={() => {
+                    const basladi = dinle(
+                      SES_DILLERI[dil] ?? dil,
+                      (alt) => setCevap(alt[0] ?? ""),
+                      () => setGeri({ t: "Ses alınamadı. Cümleni yazabilirsin." }),
+                    );
+                    setGeri({
+                      t: basladi ? "Dinliyorum…" : "Tarayıcı ses tanımayı desteklemiyor; cümleni yazabilirsin.",
+                    });
+                  }}
+                >
+                  🎙️ Söyle
+                </button>
+                <button className="btn" disabled={bitti} onClick={kontrol}>
+                  Kontrol et
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -912,92 +975,96 @@ function Profil({
   const toplam = paket.seviyeler.reduce((t, _, i) => t + seviyeToplami(paket, i), 0);
   const a = asama(kayit.xp);
   return (
-    <>
-      <Logo />
-      <h2>{p ? p.u : "Misafir"}</h2>
-      <p className="sub">
-        {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
-      </p>
-      <div className="row">
-        <span className="chip">
-          {a.simge} {a.ad}
-        </span>
-        <span className="chip">{kayit.xp} XP</span>
-        <span className="chip">
-          {biten}/{toplam}
-        </span>
-        {kayit.streak?.n ? <span className="chip">🔥 {kayit.streak.n} gün</span> : null}
+    <div className="iki profil">
+      <div className="iki-g">
+        <Logo />
+        <h2>{p ? p.u : "Misafir"}</h2>
+        <p className="sub">
+          {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
+        </p>
+        <div className="row">
+          <span className="chip">
+            {a.simge} {a.ad}
+          </span>
+          <span className="chip">{kayit.xp} XP</span>
+          <span className="chip">
+            {biten}/{toplam}
+          </span>
+          {kayit.streak?.n ? <span className="chip">🔥 {kayit.streak.n} gün</span> : null}
+        </div>
+        <div className="row">
+          <button className="btn sm" onClick={onDuzenle}>
+            {p ? "Profili düzenle" : "Profil oluştur"}
+          </button>
+          <button className="btn sm pink" onClick={onDil}>
+            Dil değiştir
+          </button>
+        </div>
       </div>
-      <div className="row">
-        <button className="btn sm" onClick={onDuzenle}>
-          {p ? "Profili düzenle" : "Profil oluştur"}
-        </button>
-        <button className="btn sm pink" onClick={onDil}>
-          Dil değiştir
-        </button>
-      </div>
-      <div className="opt note">
-        <span>
-          <b>Misafir modundasın</b>
-          <small>
-            İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
-            taşıyabilirsin.
-          </small>
-        </span>
-      </div>
-      <div className="row">
+      <div className="iki-m">
+        <div className="opt note">
+          <span>
+            <b>Misafir modundasın</b>
+            <small>
+              İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
+              taşıyabilirsin.
+            </small>
+          </span>
+        </div>
+        <div className="row">
+          <button
+            className="btn sm mint"
+            onClick={() => {
+              const c = yedekKodu(kayit);
+              setKod(c);
+              navigator.clipboard?.writeText(c).then(
+                () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
+                () => setGeri("Kodu seçip kopyala."),
+              );
+            }}
+          >
+            Yedek kodu al
+          </button>
+          <button
+            className="btn sm"
+            onClick={() => {
+              if (kod === null) {
+                setKod("");
+                return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+              }
+              const k = yedektenYukle(kod);
+              if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+              kayitYaz(k);
+              setKod(null);
+              setGeri("Yedek yüklendi.");
+            }}
+          >
+            Yedekten yükle
+          </button>
+        </div>
+        {kod !== null && (
+          <textarea
+            className="in"
+            rows={3}
+            aria-label="Yedek kodu"
+            placeholder="Yedek kodunu buraya yapıştır"
+            value={kod}
+            onChange={(e) => setKod(e.target.value)}
+            onFocus={(e) => e.target.select()}
+            autoFocus
+          />
+        )}
+        <div className="fb">{geri}</div>
+        <Link className="btn mint" href="/giris?devam=/app">
+          Hesapla giriş yap
+        </Link>
         <button
-          className="btn sm mint"
-          onClick={() => {
-            const c = yedekKodu(kayit);
-            setKod(c);
-            navigator.clipboard?.writeText(c).then(
-              () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
-              () => setGeri("Kodu seçip kopyala."),
-            );
-          }}
+          className="btn ghost"
+          onClick={() => confirm("Tüm ilerleme bu cihazdan silinecek. Emin misin?") && onSifirla()}
         >
-          Yedek kodu al
-        </button>
-        <button
-          className="btn sm"
-          onClick={() => {
-            if (kod === null) {
-              setKod("");
-              return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
-            }
-            const k = yedektenYukle(kod);
-            if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
-            kayitYaz(k);
-            setKod(null);
-            setGeri("Yedek yüklendi.");
-          }}
-        >
-          Yedekten yükle
+          İlerlemeyi sıfırla
         </button>
       </div>
-      {kod !== null && (
-        <textarea
-          className="in"
-          rows={3}
-          aria-label="Yedek kodu"
-          placeholder="Yedek kodunu buraya yapıştır"
-          value={kod}
-          onChange={(e) => setKod(e.target.value)}
-          onFocus={(e) => e.target.select()}
-          autoFocus
-        />
-      )}
-      <div className="fb">{geri}</div>
-      <Link className="btn mint" href="/giris?devam=/app">
-        Hesapla giriş yap
-      </Link>
-      <button
-        className="btn ghost"
-        onClick={() => confirm("Tüm ilerleme bu cihazdan silinecek. Emin misin?") && onSifirla()}
-      >
-        İlerlemeyi sıfırla
-      </button>
-    </>
+    </div>
   );
 }

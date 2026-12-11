@@ -13,7 +13,7 @@ const guvenliYol = (y: unknown) => (typeof y === "string" && /^\/(?![/\\])/.test
 export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
   return (
     <main className="marka-zemin flex flex-1 items-center">
-      <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-10 px-5 pt-12 pb-32 md:grid-cols-[1fr_440px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-6 px-5 pt-6 pb-24 md:gap-10 md:pt-12 md:pb-32 md:grid-cols-[1fr_440px]">
         <div className="text-center md:text-left">
           <Link href="/" aria-label="Pollangu ana sayfa" className="inline-flex items-center gap-2">
             <Image src="/img/nv-flower.webp" alt="" width={23} height={40} className="h-9 w-auto" />
@@ -27,13 +27,13 @@ export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
             priority
             className="mx-auto mt-8 hidden h-40 w-40 rounded-full shadow-xl md:mx-0 md:block"
           />
-          <p className="marka-baslik mt-6 text-2xl text-[#fff6be]">Merhaba!</p>
+          <p className="marka-baslik mt-3 text-2xl text-[#fff6be] md:mt-6">Merhaba!</p>
           <h1 className="marka-baslik mt-1 text-5xl sm:text-6xl">Giriş yap</h1>
-          <p className="mx-auto mt-4 max-w-sm text-lg text-white/85 md:mx-0">
+          <p className="mx-auto mt-4 hidden max-w-sm text-lg text-white/85 md:mx-0 md:block">
             İlerlemen hesabına kaydedilsin, her cihazda kaldığın yerden devam et.
           </p>
         </div>
-        <div className="marka-kart flex flex-col gap-5 p-6 sm:p-8">
+        <div className="marka-kart flex flex-col gap-4 p-5 sm:gap-5 sm:p-8">
           <Suspense fallback={<p className="text-sm text-teal-koyu/60">Yükleniyor…</p>}>
             <GirisAlani devamSoz={searchParams.then((s) => guvenliYol(s.devam))} />
           </Suspense>

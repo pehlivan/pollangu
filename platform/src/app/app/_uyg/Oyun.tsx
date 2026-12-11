@@ -24,7 +24,7 @@ const BECERI_ADLARI: [Beceri, string][] = [
 ];
 
 const ALT_BASLIK: Record<Beceri, string> = {
-  reading: "Yaprağı sürükleyip çiçeğe bırak veya dokunarak seç",
+  reading: "Yaprağı çiçeğe sürükle ya da dokun",
   listening: "Cümleyi dinle, doğru kelimeyi seç",
   writing: "Türkçesini görüp cümleyi kendin yaz",
   speaking: "Türkçesini görüp cümleyi sesli söyle",
@@ -390,7 +390,7 @@ function kisalt(metin: string, sinir: number) {
 }
 
 /** Marka rehberindeki çiçek: üst üste binen pembe taç yapraklar, krem göbek. */
-function Cicek(p: {
+export function Cicek(p: {
   kalip: string;
   konu: string;
   dil: string;
