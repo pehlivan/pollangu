@@ -10,6 +10,7 @@ import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import { BECERI_ADI, BECERI_SIRASI, BECERI_XP, ILK_BECERI } from "@/lib/uygulama/beceri";
 import { dogruCevap, guncelle } from "./depo";
+import { odagiKoru } from "./klavye";
 import { dinle, soyle, tanimaSinifi } from "./ses";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
@@ -141,7 +142,11 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
     if (cevapDogruMu(girdi.current?.value ?? "", cumle)) {
       kilit.current = true;
       yaprakAc(true);
-    } else yanlisCevap();
+    } else {
+      yanlisCevap();
+      // Yanlışta klavye açık kalsın: dokunuş odağı düğmeye aldıysa kutuya geri ver.
+      girdi.current?.focus();
+    }
   };
 
   const konus = () => {
@@ -331,7 +336,7 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
               placeholder={uzunKalip ? "…" : `${kalip.kalip} …`}
               onKeyDown={(e) => e.key === "Enter" && kontrol()}
             />
-            <button className="btn" onClick={kontrol}>
+            <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
               Kontrol et
             </button>
           </div>

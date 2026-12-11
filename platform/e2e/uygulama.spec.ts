@@ -155,3 +155,34 @@ test("menü Bahçe · Bugün · Profil; Bugün günlük hedefi gösterir ve kald
   await expect(page.getByTestId("hedef")).toBeVisible();
   expect(hatalar).toEqual([]);
 });
+
+test.describe("telefon klavyesi", () => {
+  test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+
+  test("yazarken hedef cümle, kutu ve düğme klavyenin üstünde birlikte görünür", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    });
+    await page.goto("/app");
+    await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+    await page.locator(".gpcard").first().click();
+    await page.getByRole("tab", { name: "Yazma" }).click();
+    const kutu = page.getByRole("textbox", { name: "Cümleni yaz" });
+    await kutu.tap();
+    await expect(page.locator("html")).toHaveClass(/klavye-acik/);
+    // Klavye görünür alanı yarıya indirir
+    await page.setViewportSize({ width: 390, height: 360 });
+    await expect(page.locator(".uyg-nav")).toBeHidden();
+    for (const o of [page.getByTestId("hedef"), kutu, page.getByRole("button", { name: "Kontrol et" })])
+      await expect(o).toBeInViewport({ ratio: 1 });
+    // Yanlış cevapta klavye açık kalır, geri bildirim de görünür
+    await kutu.fill("I am wrong");
+    await page.getByRole("button", { name: "Kontrol et" }).tap();
+    await expect(page.getByText("Neredeyse! Bir kez daha dene.")).toBeInViewport();
+    await expect(kutu).toBeFocused();
+    // Kutudan çıkınca normal düzen döner
+    await kutu.blur();
+    await expect(page.locator("html")).not.toHaveClass(/klavye-acik/);
+  });
+});
