@@ -16,6 +16,9 @@ import {
 } from "@/lib/uygulama/kayit";
 import { istatBirlestir, istatCoz, istatEkle, type SayacAdi } from "@/lib/uygulama/istat";
 import type { Beceri } from "@/lib/uygulama/kayit";
+import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } from "@/lib/kelime/bahce";
+import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
+import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -88,6 +91,32 @@ export function beceriSay(seviye: number, beceri: Beceri, degisim: Partial<Recor
   }
 }
 
+/** Tamamlanan çiçeklerin kelimelerini Kelime Bahçem'e ekler (kopya oluşmaz); değişiklik yoksa yazmaz. */
+export function kelimeleriEkle(sozluk: Pick<KelimeSozlugu, "cicekler">, tamamlanan: { id: string; gun: number }[]) {
+  const k = oku();
+  const { bahce } = cicekleriEkle(k.kelime ?? {}, sozluk, tamamlanan);
+  if (bahce !== k.kelime && bahce !== (k.kelime ?? null)) yaz({ ...k, kelime: bahce });
+}
+
+/** Favori ya da durum (Öğreniyorum / Öğrendim / Tekrar etmeliyim) değişikliği. */
+export function kelimeIsaretle(id: string, degisim: { f?: boolean; d?: Durum }) {
+  guncelle((k) => {
+    const bahce = girisGuncelle(k.kelime ?? {}, id, degisim);
+    const g = bahce[id];
+    if (g && degisim.d) bahce[id] = durumaGoreZamanla(g, gunNo(new Date()));
+    return { ...k, kelime: bahce };
+  });
+}
+
+/** Tekrar cevabı: aralıklı tekrar zamanlamasını günceller. XP ve çiçek ilerlemesi değişmez. */
+export function kelimeCevapla(id: string, dogru: boolean) {
+  guncelle((k) => {
+    const g = k.kelime?.[id];
+    if (!g) return k;
+    return { ...k, kelime: { ...k.kelime, [id]: cevapla(g, dogru, gunNo(new Date())) } };
+  });
+}
+
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
 
@@ -110,6 +139,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let yazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let istatYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonIstat = "";
+  let kelimeYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonKelime = "";
 
   const gonder = () => {
     if (zamanlayici) clearTimeout(zamanlayici);
@@ -122,6 +153,14 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
       sonIstat = istat;
       istatYazici({ g: JSON.parse(istat) }).catch(() => {
         sonIstat = "";
+      });
+    }
+    // Kelime Bahçem de ayrı belgede; kural yayında değilse yerelde kalır, ilerleme etkilenmez.
+    const kelime = JSON.stringify(oku().kelime ?? {});
+    if (kelimeYazici && kelime !== sonKelime && kelime !== "{}") {
+      sonKelime = kelime;
+      kelimeYazici({ k: JSON.parse(kelime) }).catch(() => {
+        sonKelime = "";
       });
     }
   };
@@ -158,10 +197,17 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const bulutIstat = await getDoc(istatBelge)
       .then((a) => (a.exists() ? istatCoz(a.data().g) : {}))
       .catch(() => null);
+    const kelimeBelge = doc(firebaseDb(), "users", uid, "kelime", "bahce");
+    const bulutKelime = await getDoc(kelimeBelge)
+      .then((a) => (a.exists() ? bahceCoz(a.data().k) : {}))
+      .catch(() => null);
     if (bitti) return;
     if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
+    if (bulutKelime) kelimeYazici = (veri) => setDoc(kelimeBelge, veri);
     const birlesik = kayitBirlestir(oku(), bulut);
     if (bulutIstat) birlesik.istat = istatBirlestir(oku().istat, bulutIstat);
+    // Misafirken toplanan kelimeler hesaptakilerle birleşir; hiçbir kelime kaybolmaz.
+    if (bulutKelime) birlesik.kelime = bahceBirlestir(oku().kelime, bulutKelime);
     yaz(birlesik);
     hazir = true;
     gonder();

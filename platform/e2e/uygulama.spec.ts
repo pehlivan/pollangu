@@ -243,3 +243,61 @@ test.describe("telefon klavyesi", () => {
     await expect(page.locator("html")).not.toHaveClass(/klavye-acik/);
   });
 });
+
+test("Kelime Bahçem: tamamlanan çiçeğin kelimeleri profilde, kart, favori ve tekrar XP'yi değiştirmez", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const kelimeler = (await import("../icerik/kelimeler-tr-en.json", { with: { type: "json" } })).default;
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  const done = Object.fromEntries(ilk.ogeler.map((o) => [`0|${ilk.grup}|${ilk.kalip} ${o.kelime}`, 20400]));
+  await page.goto("/app");
+  await page.evaluate((k) => localStorage.setItem("pollangu", JSON.stringify(k)), {
+    xp: 120,
+    lang: "en",
+    native: "tr",
+    guest: 1,
+    seeded: 1,
+    profile: { u: "Ayşe" },
+    done,
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  const beklenen = kelimeler.cicekler["0-0"]!.length;
+  await expect(page.getByTestId("kelime-bahcem-ac")).toContainText(String(beklenen));
+  await page.getByTestId("kelime-bahcem-ac").click();
+  await expect(page.getByTestId("kelime-toplam")).toHaveText(String(beklenen));
+  await expect(page.getByTestId("say-phrase")).toHaveText("1");
+
+  await page.getByLabel("Kelime ara").fill("student");
+  await expect(page.locator(".kb-kart")).toHaveCount(1);
+  await page.locator(".kb-kart").click();
+  const kart = page.getByRole("dialog");
+  await expect(kart).toContainText("Noun — İsim");
+  await expect(kart).toContainText("I am a student");
+  await expect(kart).toContainText("Ben bir öğrenciyim");
+  await expect(kart).toContainText("/ˈstudənt/");
+  // Anlam, kelimeler.xlsx kaynağından gelir.
+  await expect(kart).toContainText("öğrenci");
+  await kart.getByRole("button", { name: "☆ Favorilere ekle" }).click();
+  await kart.getByRole("radio", { name: /Öğrendim/ }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("say-favorite")).toHaveText("1");
+
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await page.getByTestId("kelime-bahcem-ac").click();
+  await expect(page.getByTestId("say-favorite")).toHaveText("1");
+
+  await page.getByRole("button", { name: /Tekrar et/ }).click();
+  await page.getByRole("radio", { name: /Tüm kelimelerim/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  await page.getByRole("button", { name: "Kartı çevir" }).click();
+  await page.getByRole("button", { name: "Bildim" }).click();
+  await page.getByRole("button", { name: /Devam/ }).click();
+  await expect(page.getByTestId("xp")).toHaveText("120");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(Object.values(kayit.kelime).some((g) => (g as { r?: { d: number } }).r?.d === 1)).toBe(true);
+  expect(kayit.kelime.student).toMatchObject({ f: 1, d: "b" });
+  expect(hatalar).toEqual([]);
+});

@@ -28,7 +28,11 @@ import {
   testSeviyesi,
 } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
-import { bulutaBaglan, guncelle, kayitYaz, sifirla, useKayit, type BulutDurumu } from "./depo";
+import { bulutaBaglan, guncelle, kayitYaz, kelimeleriEkle, sifirla, useKayit, type BulutDurumu } from "./depo";
+import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
+import { sozlukYukle } from "./icerik";
+import { islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
+import { gunNo } from "@/lib/ogrenme/gunluk";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
@@ -63,7 +67,9 @@ type Ekran =
   | { ad: "seviye" }
   | { ad: "oyun"; k: number; ilk?: boolean; tur: number }
   | { ad: "bugun" }
-  | { ad: "profil" };
+  | { ad: "profil" }
+  | { ad: "kelimeler" }
+  | { ad: "kelimeTekrar" };
 
 type Sekme = "bahce" | "bugun" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
@@ -72,6 +78,8 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   oyun: "bahce",
   bugun: "bugun",
   profil: "profil",
+  kelimeler: "profil",
+  kelimeTekrar: "profil",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
@@ -101,6 +109,19 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
   useEffect(() => {
     if (kayit && eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
+  }, [kayit, paket]);
+
+  // Kelime Bahçem: tamamlanan (8 yaprağı da açılmış) her çiçeğin kelimeleri bahçeye bir kez eklenir.
+  // Daha önce tamamlanmış çiçekler de ilk açılışta eklenir. Sözlük yalnız eksik çiçek varsa indirilir.
+  useEffect(() => {
+    if (!kayit) return;
+    const islenen = islenenCicekler(kayit.kelime ?? {});
+    const eksik = tamamlananCicekler(paket, kayit.done, gunNo(new Date())).filter((c) => !islenen.has(c.id));
+    if (!eksik.length) return;
+    sozlukYukle(paket).then(
+      (s) => kelimeleriEkle(s, eksik),
+      () => {},
+    );
   }, [kayit, paket]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
@@ -478,6 +499,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
               onIlkBitti={() => git({ ad: "tebrik" })}
               onCicek={(k) => oyna(k)}
               onSeviye={() => git({ ad: "seviye" })}
+              onKelimeBahcem={() => git({ ad: "kelimeler" })}
             />
           </Suspense>
         );
@@ -494,9 +516,22 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             onBahce={() => git({ ad: "bahce" })}
           />
         );
+      case "kelimeler":
+        return (
+          <KelimeBahcem
+            paket={paket}
+            kayit={kayit}
+            onTekrar={() => git({ ad: "kelimeTekrar" })}
+            onGeri={() => git({ ad: "profil" })}
+            onBahce={() => git({ ad: "bahce" })}
+          />
+        );
+      case "kelimeTekrar":
+        return <KelimeTekrar paket={paket} kayit={kayit} onBitti={() => git({ ad: "kelimeler" })} />;
       case "profil":
         return (
           <Profil
+            onKelimeler={() => git({ ad: "kelimeler" })}
             paket={paket}
             kayit={kayit}
             hesap={hesap ?? null}
@@ -1060,7 +1095,9 @@ function Profil({
   onDuzenle,
   onDil,
   onSifirla,
+  onKelimeler,
 }: {
+  onKelimeler: () => void;
   paket: PaketIskeleti;
   kayit: Kayit;
   hesap: OturumOzeti;
@@ -1102,6 +1139,19 @@ function Profil({
             Dil değiştir
           </button>
         </div>
+        <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
+          <span className="kb-profil-ikon" aria-hidden>
+            🌱
+          </span>
+          <span>
+            <small>MY VOCABULARY GARDEN</small>
+            <b>Kelime Bahçem</b>
+          </span>
+          <span className="kb-profil-say">
+            <b>{Object.keys(kayit.kelime ?? {}).length}</b>
+            <small>kelime</small>
+          </span>
+        </button>
       </div>
       <div className="iki-m">
         <div className="opt note">

@@ -5,7 +5,7 @@ import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu } from "@/lib/ogrenme/cevap";
-import { kalipAcikMi } from "@/lib/ogrenme/ilerleme";
+import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import { BECERI_ADI, BECERI_SIRASI, BECERI_XP, ILK_BECERI } from "@/lib/uygulama/beceri";
@@ -13,6 +13,8 @@ import { beceriSay, dogruCevap, guncelle } from "./depo";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import { dinle, soyle, tanimaSinifi } from "./ses";
+import { seviyeYukle } from "./icerik";
+import { CicekKelimeleri } from "./KelimeBahcem";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
@@ -38,23 +40,8 @@ type Props = {
   onIlkBitti: () => void;
   onCicek: (k: number) => void;
   onSeviye: () => void;
+  onKelimeBahcem: () => void;
 };
-
-/** Seviye içeriği (çevirilerle) seviye başına bir kez indirilir ve saklanır. */
-const seviyeOnbellegi = new Map<string, Promise<Seviye>>();
-function seviyeYukle(paket: PaketIskeleti, sv: number): Promise<Seviye> {
-  const yol = `/icerik/${paket.kaynakDil}-${paket.hedefDil}/${sv}`;
-  let s = seviyeOnbellegi.get(yol);
-  if (!s) {
-    s = fetch(yol).then((r) => {
-      if (!r.ok) throw new Error(`İçerik yüklenemedi (${r.status})`);
-      return r.json() as Promise<Seviye>;
-    });
-    s.catch(() => seviyeOnbellegi.delete(yol));
-    seviyeOnbellegi.set(yol, s);
-  }
-  return s;
-}
 
 /** Seviye içeriğini bekler (Suspense), sonra oyunu açar. */
 export function OyunYukleyici(p: Props) {
@@ -62,7 +49,18 @@ export function OyunYukleyici(p: Props) {
   return <Oyun {...p} seviye={seviye} />;
 }
 
-function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye }: Props & { seviye: Seviye }) {
+function Oyun({
+  paket,
+  seviye,
+  kayit,
+  sv,
+  k,
+  ilk,
+  onIlkBitti,
+  onCicek,
+  onSeviye,
+  onKelimeBahcem,
+}: Props & { seviye: Seviye }) {
   const kalip = seviye.kaliplar[k]!;
   const ogeler = kalip.ogeler;
   const dil = paket.hedefDil;
@@ -82,6 +80,8 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
   const [kazanc, setKazanc] = useState(0);
   const [bitti, setBitti] = useState(false);
   const [yanlis, setYanlis] = useState<number | null>(null);
+  // Kelime Bahçem özeti için: çiçeğe başlarken bahçede olan kelimeler.
+  const [oncekiKelimeler] = useState(() => new Set(Object.keys(kayit.kelime ?? {})));
   const kilit = useRef(false);
   const girdi = useRef<HTMLInputElement>(null);
   const zamanlayicilar = useRef<number[]>([]);
@@ -227,14 +227,15 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
 
   if (bitti) {
     const sonraki = k + 1 < seviye.kaliplar.length && kalipAcikMi(paket, kayit, sv, k + 1);
+    const tamam = kalipBitenSayisi(kayit, sv, kalip) === N;
     return (
-      <div className="gwrap">
+      <div className="gwrap kb-bitti">
         <div className="scard">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
             <Image src="/img/stage-flower-3.webp" alt="" width={180} height={180} />
           </div>
-          <div className="eyebrow">TEBRİKLER</div>
-          <h2>Çiçek açtı!</h2>
+          <div className="eyebrow">{tamam ? "CONGRATULATIONS! 🌸" : "TEBRİKLER"}</div>
+          <h2>{tamam ? "You've completed this flower!" : "Çiçek açtı!"}</h2>
           <p>
             <b lang={dil}>{kalip.kalip} …</b> kalıbındaki {N} yaprağı tamamladın.
           </p>
@@ -260,6 +261,16 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
             Bahçeye dön
           </button>
         </div>
+        <CicekKelimeleri
+          paket={paket}
+          kayit={kayit}
+          seviye={seviye}
+          sv={sv}
+          k={k}
+          onceki={oncekiKelimeler}
+          tamam={tamam}
+          onKelimeBahcem={onKelimeBahcem}
+        />
       </div>
     );
   }

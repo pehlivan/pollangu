@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { Istat } from "@/lib/uygulama/istat";
+import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -32,6 +33,11 @@ export type Kayit = Ilerleme & {
    * girişliyse ayrı `users/{uid}/istat/gunluk` belgesiyle eşitlenir.
    */
   istat?: Istat;
+  /**
+   * Kelime Bahçem (bkz. `lib/kelime/bahce.ts`). Ana belgeye yazılmaz; girişliyse ayrı
+   * `users/{uid}/kelime/bahce` belgesiyle eşitlenir. Yedek koduyla birlikte taşınır.
+   */
+  kelime?: KelimeBahcesi;
 };
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;
@@ -55,6 +61,7 @@ export function kayitCoz(ham: unknown): Kayit | null {
   if (!s.success) return null;
   const k = { ...bosKayit(), ...(s.data as Partial<Kayit>) } as Kayit;
   if (k.mode && !BECERILER.includes(k.mode)) delete k.mode;
+  if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
   return k;
 }
 
