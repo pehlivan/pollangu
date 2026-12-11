@@ -6,7 +6,6 @@ import { Suspense, useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
 import { grupBasligi } from "@/lib/icerik/yardimci";
-import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import {
   asama,
   eskiIlerlemeyiTemizle,
