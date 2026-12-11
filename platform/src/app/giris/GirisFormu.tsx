@@ -19,7 +19,7 @@ import {
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
 import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
-import { girisHatasiBildir, oturumAc, oturumKapat } from "./eylemler";
+import { girisHatasiBildir, oturumAc, oturumKapat, type EylemSonucu } from "./eylemler";
 
 const HATALAR: Record<string, string> = {
   "auth/invalid-credential":
@@ -47,6 +47,7 @@ const HATALAR: Record<string, string> = {
     "Google girişi bu tarayıcıda tamamlanamadı. Tekrar dene; olmazsa Chrome ya da Safari'de aç veya e-postayla giriş yap.",
   "eski-giris": "Giriş zaman aşımına uğradı. Tekrar dene.",
   gecersiz: "Giriş doğrulanamadı. Sayfayı yenileyip tekrar dene.",
+  "sunucu-ulasilamadi": "Sunucuya ulaşılamadı ya da site güncellendi. Sayfayı yenileyip tekrar dene.",
   "sunucu-hazir-degil": "Hesap girişi henüz açılmadı. Şimdilik misafir olarak devam edebilirsin.",
 };
 const hataMetni = (kod: string) => HATALAR[kod] ?? "Giriş yapılamadı. Tekrar dene; olmazsa e-postayla giriş yap.";
@@ -148,9 +149,13 @@ export function GirisFormu({ devam }: { devam: string }) {
       return;
     }
     setBilgi("Giriş yapılıyor…");
-    let sonuc = await oturumAc(await user.getIdToken());
+    // Sunucu eylemi atabilir (ağ kesildi ya da site bu arada güncellendi): hata ekranı yerine mesaj.
+    const ac = (belirtec: string) =>
+      oturumAc(belirtec).catch((): EylemSonucu => ({ tamam: false, hata: "sunucu-ulasilamadi" }));
+    let sonuc = await ac(await user.getIdToken());
     // Geçici bir sunucu/ağ sorununda kullanıcıyı uğraştırmadan bir kez daha dene.
-    if (!sonuc.tamam && sonuc.hata === "gecersiz") sonuc = await oturumAc(await user.getIdToken(true));
+    if (!sonuc.tamam && (sonuc.hata === "gecersiz" || sonuc.hata === "sunucu-ulasilamadi"))
+      sonuc = await ac(await user.getIdToken(true));
     if (!sonuc.tamam) {
       bildir(`sunucu:${sonuc.hata}`);
       await signOut(firebaseAuth());
@@ -438,7 +443,16 @@ function UygulamaIciUyarisi({ ui }: { ui: UygulamaIci }) {
   );
 }
 
-export function CikisDugmesi({ className, onCikti }: { className?: string; onCikti?: () => void } = {}) {
+export function CikisDugmesi({
+  className,
+  onCikti,
+  hazirla,
+}: {
+  className?: string;
+  onCikti?: () => void;
+  /** Çıkıştan önce (hâlâ girişliyken) yapılacak iş, ör. bekleyen ilerlemeyi hesaba yazmak. */
+  hazirla?: () => Promise<void>;
+} = {}) {
   const router = useRouter();
   const [bekliyor, basla] = useTransition();
   return (
@@ -447,17 +461,24 @@ export function CikisDugmesi({ className, onCikti }: { className?: string; onCik
       disabled={bekliyor}
       onClick={() =>
         basla(async () => {
-          await signOut(firebaseAuth());
-          await oturumKapat();
-          onCikti?.();
-          router.refresh();
+          try {
+            await hazirla?.();
+            await signOut(firebaseAuth());
+            await oturumKapat();
+            onCikti?.();
+            router.refresh();
+          } catch {
+            // Sunucuya ulaşılamadı ya da site bu arada güncellendi (eski sayfadaki eylem bulunamaz).
+            // Hata ekranı yerine sayfayı baştan yükle; çerez silinemediyse çıkış tekrar denenebilir.
+            window.location.reload();
+          }
         })
       }
       className={
         className ?? "rounded-full border-2 border-teal px-6 py-2 font-baslik font-bold text-teal hover:bg-teal/10"
       }
     >
-      Çıkış yap
+      {bekliyor ? "Çıkış yapılıyor…" : "Çıkış yap"}
     </button>
   );
 }

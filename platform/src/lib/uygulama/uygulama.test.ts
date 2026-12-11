@@ -8,6 +8,7 @@ import {
   yedekKodu,
   yedektenYukle,
   type Kayit,
+  birlesecekYerel,
 } from "./kayit";
 import trEn from "../../../icerik/tr-en.json";
 import {
@@ -159,5 +160,18 @@ describe("bulut eşitleme", () => {
     const d = bulutBelgesi(k);
     expect(d).toEqual({ xp: 13, done: { a: 1 }, lang: "en" });
     expect(BULUT_ALANLARI).toContain("profile");
+  });
+});
+
+describe("birlesecekYerel", () => {
+  const yerel = { xp: 500, lang: "en", done: {} };
+  it("misafir kaydı (sahipsiz) hesaba taşınır", () => {
+    expect(birlesecekYerel(yerel, null, "u1")).toBe(yerel);
+  });
+  it("aynı hesabın kaydı birleşir", () => {
+    expect(birlesecekYerel(yerel, "u1", "u1")).toBe(yerel);
+  });
+  it("başka hesabın kaydı yeni hesaba karışmaz", () => {
+    expect(birlesecekYerel(yerel, "u1", "u2")).toBeNull();
   });
 });
