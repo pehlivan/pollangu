@@ -16,7 +16,7 @@ export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
       <div className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-6 px-5 pt-6 pb-24 md:gap-10 md:pt-12 md:pb-32 md:grid-cols-[1fr_440px]">
         <div className="text-center md:text-left">
           <Link href="/" aria-label="Pollangu ana sayfa" className="inline-flex items-center gap-2">
-            <Image src="/img/nv-flower.webp" alt="" width={23} height={40} className="h-9 w-auto" />
+            <Image src="/img/cicek-logo.webp" alt="" width={30} height={48} className="h-10 w-auto" />
             <span className="marka-baslik text-[2rem]">pollangu</span>
           </Link>
           <Image

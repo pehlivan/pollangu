@@ -145,7 +145,7 @@ export default function TanitimSayfasi() {
 function Marka() {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label="Pollangu ana sayfa">
-      <Image src="/img/nv-flower.webp" alt="" width={23} height={40} className="h-9 w-auto" />
+      <Image src="/img/cicek-logo.webp" alt="" width={30} height={48} className="h-10 w-auto" />
       <span className="font-marka text-[2rem] leading-none text-white">pollangu</span>
     </Link>
   );
