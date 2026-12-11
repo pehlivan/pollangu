@@ -21,6 +21,11 @@ export type Kayit = Ilerleme & {
   auto?: boolean;
   placementScore?: number;
   placementAt?: string;
+  /**
+   * Bugün kazanılan XP (yalnız bu cihazda; buluta yazılmaz, Firestore kuralında yok).
+   * `d` yerel tarih (YYYY-AA-GG); başka güne aitse bugün 0 sayılır.
+   */
+  bugun?: { d: string; xp: number };
 };
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;

@@ -20,6 +20,7 @@ import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
+import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { dinle } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
@@ -51,14 +52,16 @@ type Ekran =
   | { ad: "bahce" }
   | { ad: "seviye" }
   | { ad: "oyun"; k: number; ilk?: boolean; tur: number }
+  | { ad: "bugun" }
   | { ad: "profil" };
 
-type Sekme = "play" | "story" | "profile";
+type Sekme = "bahce" | "bugun" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
-  bahce: "story",
-  seviye: "story",
-  oyun: "play",
-  profil: "profile",
+  bahce: "bahce",
+  seviye: "bahce",
+  oyun: "bahce",
+  bugun: "bugun",
+  profil: "profil",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
@@ -115,22 +118,6 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
     guncelle((k) => ({ ...k, guest: 1 }));
     git(girisSonrasi(kayit));
   };
-  /** "Çiçek" sekmesi: son çiçeğe ya da ilk bitmemiş açık çiçeğe devam. */
-  const devamEt = () => {
-    const l = kayit.last;
-    const seviye = l && paket.seviyeler[l.lv];
-    if (l && seviye?.kaliplar[l.k] && seviyeAcikMi(paket, kayit, l.lv)) {
-      setSv(l.lv);
-      return oyna(l.k);
-    }
-    const ks = paket.seviyeler[0]!.kaliplar;
-    const k = ks.findIndex(
-      (p, i) => kalipAcikMi(paket, kayit, 0, i) && kalipBitenSayisi(kayit, 0, p) < p.ogeler.length,
-    );
-    setSv(0);
-    oyna(Math.max(0, k));
-  };
-
   const sekme = SEKMELER[ekran.ad];
   const toplam = seviyeToplami(paket, sv);
   const seviye = paket.seviyeler[sv]!;
@@ -458,6 +445,19 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             />
           </Suspense>
         );
+      case "bugun":
+        return (
+          <Bugun
+            paket={paket}
+            kayit={kayit}
+            dil={hedef}
+            onDevam={(lv, k) => {
+              setSv(lv);
+              oyna(k);
+            }}
+            onBahce={() => git({ ad: "bahce" })}
+          />
+        );
       case "profil":
         return (
           <Profil
@@ -524,9 +524,9 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
         <nav className="uyg-nav">
           {(
             [
-              ["play", "/img/nv-flower.webp", "Çiçek", devamEt],
-              ["story", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
-              ["profile", "/img/pp.webp", "Pollangu", () => git({ ad: "profil" })],
+              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
+              ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
+              ["profil", "/img/pp.webp", "Profil", () => git({ ad: "profil" })],
             ] as const
           ).map(([s, img, ad, f]) => (
             <button key={s} className={s === sekme ? "on" : ""} onClick={f}>
@@ -542,11 +542,11 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             <Image src="/img/pp.webp" alt="" width={80} height={80} style={{ margin: "0 auto" }} />
             <h2>Pollangu Rehberi</h2>
             <p>
-              Merkezdeki kalıbın etrafındaki yaprakları doldur: Türkçe anlamı gör, doğru kelimeyi seç, sonra yaz ve
-              söyle. Her doğru cevap +10 XP kazandırır.
+              Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru
+              cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır.
             </p>
             <p>
-              <b>Okuma</b>: kelimeyi seç. <b>Dinleme</b>: duyduğunu seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
+              <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
               cümleyi söyle. Klavyede 1-8 kelime seçer, R cümleyi tekrar dinletir.
             </p>
             <button className="btn" onClick={() => setYardim(false)}>

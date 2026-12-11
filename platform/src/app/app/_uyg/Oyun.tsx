@@ -8,20 +8,14 @@ import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
+import { BECERI_ADI, BECERI_SIRASI, BECERI_XP, ILK_BECERI } from "@/lib/uygulama/beceri";
 import { dogruCevap, guncelle } from "./depo";
 import { dinle, soyle, tanimaSinifi } from "./ses";
 
-/** Her doğru cevap, beceriden bağımsız olarak aynı XP'yi verir. */
-export const CEVAP_XP = 10;
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
 
-const BECERI_ADLARI: [Beceri, string][] = [
-  ["reading", "Okuma"],
-  ["listening", "Dinleme"],
-  ["writing", "Yazma"],
-  ["speaking", "Konuşma"],
-];
+const BECERI_ADLARI: [Beceri, string][] = BECERI_SIRASI.map((b) => [b, BECERI_ADI[b]]);
 
 const ALT_BASLIK: Record<Beceri, string> = {
   reading: "Yaprağı çiçeğe sürükle ya da dokun",
@@ -79,7 +73,7 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
   const [idx, setIdx] = useState(0);
   const [acilan, setAcilan] = useState<number[]>([]);
   const [mod, setMod] = useState<Beceri>(() =>
-    kayit.mode === "speaking" && !tanimaSinifi() ? "reading" : (kayit.mode ?? "reading"),
+    kayit.mode === "speaking" && !tanimaSinifi() ? ILK_BECERI : (kayit.mode ?? ILK_BECERI),
   );
   const [geri, setGeri] = useState<Geri | null>(null);
   const [deneme, setDeneme] = useState(0);
@@ -110,10 +104,11 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
     setDeneme(0);
     kilit.current = false;
     if (dogru) {
-      dogruCevap(ilerlemeAnahtari(sv, kalip, o), CEVAP_XP);
-      setKazanc((g) => g + CEVAP_XP);
+      const xp = BECERI_XP[mod];
+      dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp);
+      setKazanc((g) => g + xp);
       if (kayit.auto !== false) soyle(tam, ses);
-      setGeri({ ok: true, s: tam, m: o.ceviri, xp: CEVAP_XP });
+      setGeri({ ok: true, s: tam, m: o.ceviri, xp });
     } else setGeri({ ok: false, s: tam, m: "Doğrusu bu. Bir sonraki yaprağa geçelim." });
     if (idx + 1 >= N)
       sonra(() => {
