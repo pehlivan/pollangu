@@ -9,7 +9,15 @@ import {
   yedektenYukle,
   type Kayit,
 } from "./kayit";
-import { SEVIYE_TESTI, testSeviyesi } from "./seviyeTesti";
+import trEn from "../../../icerik/tr-en.json";
+import {
+  kanitlananSeviye,
+  SEVIYE_TESTI,
+  seviyeSonuclari,
+  TEST_SEVIYELERI,
+  testCevabiDogruMu,
+  testSeviyesi,
+} from "./seviyeTesti";
 import { karistir, satirlaraBol, yaprakSirasi } from "./yardimci";
 
 describe("kayıt", () => {
@@ -43,18 +51,66 @@ describe("yedek kodu", () => {
 });
 
 describe("seviye testi", () => {
-  it("10 soru, seçimli soruların cevabı geçerli", () => {
-    expect(SEVIYE_TESTI).toHaveLength(10);
-    for (const s of SEVIYE_TESTI) if (s.tur === "secim") expect(s.secenekler[s.cevap]).toBeDefined();
+  const icerik = trEn.seviyeler;
+  const hepsi = (ok: boolean) => SEVIYE_TESTI.map(() => ok);
+  /** İlk `n` seviyenin bütün soruları doğru. */
+  const ilk = (n: number) => SEVIYE_TESTI.map((s) => s.seviye < n);
+
+  it("15 soru: her seviyeden 3, sıra kolaydan zora, tam 3 konuşma", () => {
+    expect(SEVIYE_TESTI).toHaveLength(15);
+    expect(SEVIYE_TESTI.map((s) => s.seviye)).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4]);
+    expect(SEVIYE_TESTI.filter((s) => s.tur === "konusma")).toHaveLength(3);
+    expect(TEST_SEVIYELERI).toEqual(icerik.map((s) => s.ad));
   });
-  it.each([
-    [0, 0],
-    [2, 0],
-    [3, 1],
-    [6, 2],
-    [8, 3],
-    [10, 4],
-  ])("%i puan → seviye %i", (p, s) => expect(testSeviyesi(p)).toBe(s));
+  it("her soru ders içeriğindeki bir çiçekten gelir ve cevabı o cümledir", () => {
+    for (const s of SEVIYE_TESTI) {
+      const cicek = icerik[s.seviye]!.kaliplar.find((k) => k.kalip === s.kaynak.kalip);
+      expect(cicek, s.kaynak.kalip).toBeDefined();
+      const oge = cicek!.ogeler.find((o) => o.kelime === s.kaynak.kelime);
+      expect(oge, s.kaynak.kelime).toBeDefined();
+      const tam = `${s.kaynak.kalip} ${s.kaynak.kelime}`;
+      expect(tam.startsWith(s.kalip.replace(/\s*…$/, ""))).toBe(true);
+      if (s.tur === "secim") {
+        expect(new Set(s.secenekler).size).toBe(8);
+        expect(`${s.kalip.replace(/\s*…$/, "")} ${s.secenekler[s.cevap]}`).toBe(tam);
+      } else {
+        expect(s.cevaplar[0]).toBe(tam);
+        expect(testCevabiDogruMu(s, [tam])).toBe(true);
+      }
+    }
+  });
+  it("yazım payı var ama sınanan dilbilgisi esnemez", () => {
+    const s = (i: number) => SEVIYE_TESTI[i]!;
+    expect(testCevabiDogruMu(s(2), ["i dont have a car"])).toBe(true);
+    expect(testCevabiDogruMu(s(2), ["I have a car"])).toBe(false);
+    expect(testCevabiDogruMu(s(7), ["I have known her since ten years"])).toBe(false);
+    expect(testCevabiDogruMu(s(13), ["Under no circumstances you should share your password"])).toBe(false);
+    expect(testCevabiDogruMu(s(13), ["Under no circumstances should you share your pasword"])).toBe(true);
+    expect(testCevabiDogruMu(s(8), ["I wish I can speak French"], true)).toBe(false);
+    expect(testCevabiDogruMu(s(8), ["I wish I can speak French", "I wish I could speak French"], true)).toBe(true);
+  });
+  it("seviye, arka arkaya kanıtlanan seviyelerin bir üstüdür", () => {
+    expect(testSeviyesi(hepsi(false))).toBe(0);
+    expect(testSeviyesi(ilk(1))).toBe(1);
+    expect(testSeviyesi(ilk(3))).toBe(3);
+    expect(testSeviyesi(ilk(4))).toBe(4);
+    expect(testSeviyesi(hepsi(true))).toBe(4);
+    expect(kanitlananSeviye(hepsi(true))).toBe(5);
+  });
+  it("bir seviyeyi geçmek için 2/3 doğru ve en az biri yazma/konuşma olmalı", () => {
+    // Tohum: iki seçim doğru, yazma yanlış → tahminle geçilmez.
+    const yalnizSecim = SEVIYE_TESTI.map((s) => s.tur === "secim");
+    expect(seviyeSonuclari(yalnizSecim)[0]).toEqual({ gecti: false, dogru: 2 });
+    expect(testSeviyesi(yalnizSecim)).toBe(0);
+    // Tohum: bir seçim + yazma → geçer.
+    const d = hepsi(false);
+    d[0] = d[2] = true;
+    expect(seviyeSonuclari(d)[0]!.gecti).toBe(true);
+  });
+  it("aradaki bir seviye kanıtlanamazsa üstteki doğrular sayılmaz", () => {
+    const d = SEVIYE_TESTI.map((s) => s.seviye !== 1);
+    expect(testSeviyesi(d)).toBe(1);
+  });
 });
 
 describe("yardımcılar", () => {

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
+import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 
 function hataTopla(page: Page) {
   const hatalar: string[] = [];
@@ -84,28 +85,84 @@ test("okuma: yanlış yaprak XP vermez, İngilizce I büyük harfle İ olmaz", a
   expect(metin).not.toContain("İ");
 });
 
-test("seviye testi sonunda seviyeler açılır", async ({ page }) => {
+test("seviye testi: 15 soru kolaydan zora, 3 konuşma; doğru cevaplar Orman'ı açar", async ({ page }) => {
+  // Mikrofon yerine sahte ses tanıyıcı: söylenecek cümleyi window.__soyle'den alır.
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
       localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1 }));
+    const w = window as unknown as { __soyle: string; webkitSpeechRecognition: unknown; SpeechRecognition: unknown };
+    class SahteTanima {
+      lang = "";
+      maxAlternatives = 1;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: (() => void) | null = null;
+      start() {
+        setTimeout(() => this.onresult?.({ results: [[{ transcript: w.__soyle }]] }), 50);
+      }
+    }
+    w.SpeechRecognition = SahteTanima;
+    w.webkitSpeechRecognition = SahteTanima;
   });
   await page.goto("/app");
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Ormana gir/ }).click();
   await page.getByRole("button", { name: "Teste başla →" }).click();
-  for (let n = 0; n < 8; n++) {
-    await expect(page.locator(".chip")).toHaveText(`${n + 1}/10`);
-    await page.getByRole("group", { name: "Seçenekler" }).getByRole("button").first().click();
+  const turler: string[] = [];
+  for (let n = 0; n < SEVIYE_TESTI.length; n++) {
+    const s = SEVIYE_TESTI[n]!;
+    await expect(page.locator(".chip")).toHaveText(`${n + 1}/15`);
+    turler.push(s.tur);
+    if (s.tur === "secim") {
+      await page.locator(".cw").getByText(s.secenekler[s.cevap]!, { exact: true }).click();
+    } else if (s.tur === "yazma") {
+      await page.getByLabel("Cümlen").fill(s.cevaplar[0]!);
+      await page.getByRole("button", { name: "Kontrol et" }).click();
+    } else {
+      // Konuşma sorusunda kutuya yazılamaz; cümle ses tanımadan gelir.
+      await expect(page.getByLabel("Cümlen")).toHaveAttribute("readonly", "");
+      await page.evaluate((c) => ((window as unknown as { __soyle: string }).__soyle = c), s.cevaplar[0]!);
+      await page.getByRole("button", { name: /Söyle/ }).click();
+      await expect(page.getByLabel("Cümlen")).toHaveValue(s.cevaplar[0]!);
+      await page.getByRole("button", { name: "Kontrol et" }).click();
+    }
+    await expect(page.locator(".fbox.ok")).toBeVisible();
   }
-  await expect(page.locator(".chip")).toHaveText("9/10");
-  await page.getByLabel("Cümlen").fill("I want to stay at home tonight");
-  await page.getByRole("button", { name: "Kontrol et" }).click();
-  await expect(page.locator(".chip")).toHaveText("10/10");
-  await page.getByLabel("Cümlen").fill("I am going to wake up early tomorrow");
-  await page.getByRole("button", { name: "Kontrol et" }).click();
+  expect(turler.filter((t) => t === "konusma")).toHaveLength(3);
   await expect(page.getByText("Test tamamlandı")).toBeVisible();
+  await expect(page.locator(".sonuc-puan")).toHaveText("15/15");
+  await expect(page.getByRole("heading", { name: "Orman seviyesindesin!" })).toBeVisible();
   await page.getByRole("button", { name: "Yolculuğuma başla →" }).click();
   await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.placementLevel).toBe(4);
+  expect(kayit.placementScore).toBe(15);
+});
+
+test("seviye testi: yalnız seçim soruları doğruysa hiçbir seviye açılmaz", async ({ page }) => {
+  test.setTimeout(60_000); // yanlış cevaplarda doğru cümle daha uzun gösterilir
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1 }));
+    // Ses tanıma yokmuş gibi: konuşma sorusunda yazmaya izin verilir.
+    Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Ormana gir/ }).click();
+  await page.getByRole("button", { name: "Teste başla →" }).click();
+  for (let n = 0; n < SEVIYE_TESTI.length; n++) {
+    const s = SEVIYE_TESTI[n]!;
+    await expect(page.locator(".chip")).toHaveText(`${n + 1}/15`);
+    if (s.tur === "secim") {
+      await page.locator(".cw").getByText(s.secenekler[s.cevap]!, { exact: true }).click();
+    } else {
+      // Yazılabiliyorsa yanlış yaz; konuşmada ses tanıma yoksa kutu yazmaya açıktır.
+      await page.getByLabel("Cümlen").fill("I do not know");
+      await page.getByRole("button", { name: "Kontrol et" }).click();
+    }
+    await expect(page.locator(".fbox.ok, .fbox.no")).toBeVisible();
+  }
+  await expect(page.getByRole("heading", { name: "Tohum seviyesindesin!" })).toBeVisible();
 });
 
 test("sayfa çevirileri taşımaz, seviye içeriği ayrıca yüklenir", async ({ request }) => {

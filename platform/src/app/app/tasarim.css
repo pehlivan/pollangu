@@ -1130,6 +1130,18 @@
 .pl-uyg .sonuc-yol li.acik small {
   color: #fa7598;
 }
+/* Seviyedeki 3 sorudan kaç doğru; geçilen seviyede yeşil. */
+.pl-uyg .sonuc-yol li .sonuc-skor {
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.12);
+  color: inherit;
+}
+.pl-uyg .sonuc-yol li .sonuc-skor.gecti {
+  background: #5db0b0;
+  color: #fff;
+}
 @media (max-width: 520px) {
   .pl-uyg .testo {
     gap: 12px;

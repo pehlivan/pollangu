@@ -97,7 +97,7 @@ const SSS = [
   },
   {
     s: "Hiç İngilizce bilmiyorum, nereden başlamalıyım?",
-    c: "“Tohum olarak başla” ile A1 seviyesinden, en temel kalıplardan başlarsın. Biraz biliyorsan “Ormana gir” ile 10 soruluk seviye testini çöz, sana uygun seviyeden devam et.",
+    c: "“Tohum olarak başla” ile A1 seviyesinden, en temel kalıplardan başlarsın. Biraz biliyorsan “Ormana gir” ile 15 soruluk seviye testini çöz, sana uygun seviyeden devam et.",
   },
   {
     s: "Yazarken küçük bir hata yaparsam ne olur?",
@@ -379,7 +379,7 @@ function Hikaye() {
           <p>
             <b className="font-marka text-2xl font-normal text-teal">Biraz İngilizce biliyor musun?</b>
             <br />
-            “Ormana gir” ile 10 soruluk seviye testini çöz, uygun seviyeden başla.
+            “Ormana gir” ile 15 soruluk seviye testini çöz, uygun seviyeden başla.
           </p>
           <YaprakDugme href="/app" kucuk>
             Seviyemi bul
