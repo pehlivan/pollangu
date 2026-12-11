@@ -1,162 +1,292 @@
-/** "Ormana gir" seviye belirleme testi: 8 çoktan seçmeli + 1 yazma + 1 konuşma sorusu. */
+import { cevapDogruMu, normalize } from "@/lib/ogrenme/cevap";
+
+/**
+ * "Ormana gir" seviye belirleme testi: 15 soru, kolaydan zora.
+ * Her seviyeden (Tohum → Orman) 3 soru; tam 3 konuşma sorusu (Çiçek, Ağaç ve Orman'ın son sorusu).
+ * Bütün cümleler ders içeriğinden (icerik/tr-en.json) alınmıştır; `kaynak` hangi çiçekten geldiğini söyler.
+ */
+type Ortak = {
+  /** 0 Tohum … 4 Orman. */
+  seviye: number;
+  /** Çiçeğin merkezinde görünen ipucu (kalıbın tamamı ya da başı). */
+  kalip: string;
+  tr: string;
+  /** Cümlenin alındığı çiçek: seviyedeki kalıp ve yaprak. */
+  kaynak: { kalip: string; kelime: string };
+};
+
 export type TestSorusu =
-  | { tur: "secim"; kalip: string; tr: string; secenekler: string[]; cevap: number }
-  | { tur: "yazma" | "konusma"; kalip: string; tr: string; cevap: string };
+  | (Ortak & { tur: "secim"; secenekler: string[]; cevap: number })
+  | (Ortak & {
+      tur: "yazma" | "konusma";
+      /** Kabul edilen cümleler (ilki örnek cevap olarak gösterilir). */
+      cevaplar: string[];
+      /** Cevapta aynen geçmesi gereken dilbilgisi parçaları: yazım payı bunları esnetmez. */
+      anahtar?: string[];
+    });
+
+export const TEST_SEVIYELERI = ["Tohum", "Filiz", "Çiçek", "Ağaç", "Orman"];
 
 export const SEVIYE_TESTI: TestSorusu[] = [
+  // ---------- Tohum (A1) ----------
   {
+    seviye: 0,
     tur: "secim",
-    kalip: "I usually …",
-    tr: "Genellikle erken uyanırım.",
+    kalip: "I …",
+    tr: "Ben bir öğrenciyim.",
+    kaynak: { kalip: "I am", kelime: "a student" },
     secenekler: [
-      "wake up early",
-      "wakes up early",
-      "waking up early",
-      "am wake up early",
-      "wake early up",
-      "to wake up early",
-      "woke up early",
-      "is waking up early",
+      "am a student",
+      "is a student",
+      "are a student",
+      "a student",
+      "be a student",
+      "am student",
+      "have a student",
+      "am a students",
     ],
     cevap: 0,
   },
   {
+    seviye: 0,
     tur: "secim",
-    kalip: "She doesn’t …",
-    tr: "O kahve içmez.",
+    kalip: "She …",
+    tr: "O çikolatayı sever.",
+    kaynak: { kalip: "She likes", kelime: "chocolate" },
     secenekler: [
-      "drinks coffee",
-      "drink coffee",
-      "drinking coffee",
-      "drank coffee",
-      "to drink coffee",
-      "is drink coffee",
-      "drinks coffees",
-      "drunk coffee",
+      "like chocolate",
+      "likes chocolate",
+      "liking chocolate",
+      "is like chocolate",
+      "to like chocolate",
+      "do like chocolate",
+      "is liking chocolate",
+      "likes to chocolate",
     ],
     cevap: 1,
   },
   {
+    seviye: 0,
+    tur: "yazma",
+    kalip: "I don't have",
+    tr: "Arabam yok.",
+    kaynak: { kalip: "I don't have", kelime: "a car" },
+    cevaplar: ["I don't have a car", "I do not have a car", "I haven't got a car"],
+  },
+  // ---------- Filiz (A2) ----------
+  {
+    seviye: 1,
     tur: "secim",
-    kalip: "Yesterday, we …",
-    tr: "Dün arkadaşlarımızı ziyaret ettik.",
+    kalip: "I …",
+    tr: "Dün gece uyuyamadım.",
+    kaynak: { kalip: "I couldn't", kelime: "sleep last night" },
     secenekler: [
-      "visit our friends",
-      "visits our friends",
-      "visited our friends",
-      "are visiting our friends",
-      "will visit our friends",
-      "visiting our friends",
-      "has visit our friends",
-      "did visited our friends",
+      "can't sleep last night",
+      "couldn't sleep last night",
+      "couldn't slept last night",
+      "didn't could sleep last night",
+      "wasn't sleep last night",
+      "couldn't to sleep last night",
+      "not could sleep last night",
+      "won't sleep last night",
     ],
-    cevap: 2,
+    cevap: 1,
   },
   {
+    seviye: 1,
     tur: "secim",
-    kalip: "I have to …",
-    tr: "Bu raporu bitirmek zorundayım.",
+    kalip: "My brother is …",
+    tr: "Erkek kardeşim benden büyük.",
+    kaynak: { kalip: "My brother is older than", kelime: "me" },
     secenekler: [
-      "finishes this report",
-      "finished this report",
-      "finishing this report",
-      "finish this report",
-      "to finishing this report",
-      "am finish this report",
-      "finished the reports",
-      "finish to this report",
+      "old than me",
+      "more old than me",
+      "older then me",
+      "older than me",
+      "oldest than me",
+      "older from me",
+      "the older me",
+      "as older as me",
     ],
     cevap: 3,
   },
   {
+    seviye: 1,
+    tur: "yazma",
+    kalip: "I used to",
+    tr: "Eskiden sigara içerdim.",
+    kaynak: { kalip: "I used to", kelime: "smoke" },
+    cevaplar: ["I used to smoke"],
+    anahtar: ["used to smoke"],
+  },
+  // ---------- Çiçek (B1) ----------
+  {
+    seviye: 2,
     tur: "secim",
-    kalip: "If I have time, …",
-    tr: "Vaktim olursa seni arayacağım.",
+    kalip: "Have you ever …",
+    tr: "Hiç Londra'ya gittin mi?",
+    kaynak: { kalip: "Have you ever", kelime: "been to London" },
     secenekler: [
-      "I called you",
-      "I call you yesterday",
-      "I will call you",
-      "I am call you",
-      "I calling you",
-      "I calls you",
-      "I would called you",
-      "I have call you",
+      "went to London",
+      "go to London",
+      "been to London",
+      "gone in London",
+      "be to London",
+      "going to London",
+      "was to London",
+      "been London",
     ],
     cevap: 2,
   },
   {
-    tur: "secim",
-    kalip: "Could you …?",
-    tr: "Bana yardım edebilir misin?",
-    secenekler: [
-      "help me",
-      "helps me",
-      "helping me",
-      "helped me",
-      "to help me",
-      "are help me",
-      "helped to me",
-      "help me to",
-    ],
-    cevap: 0,
+    seviye: 2,
+    tur: "yazma",
+    kalip: "I have known her",
+    tr: "Onu on yıldır tanıyorum.",
+    kaynak: { kalip: "I have known her for", kelime: "ten years" },
+    cevaplar: ["I have known her for ten years", "I've known her for ten years"],
+    anahtar: ["known her for"],
   },
   {
+    seviye: 2,
+    tur: "konusma",
+    kalip: "I wish",
+    tr: "Keşke Fransızca konuşabilsem.",
+    kaynak: { kalip: "I wish I could", kelime: "speak French" },
+    cevaplar: ["I wish I could speak French"],
+    anahtar: ["wish i could speak"],
+  },
+  // ---------- Ağaç (B2) ----------
+  {
+    seviye: 3,
     tur: "secim",
-    kalip: "I’m interested …",
-    tr: "Sanatla ilgileniyorum.",
-    secenekler: ["on art", "at art", "for art", "about art", "in art", "with art", "by art", "to art"],
+    kalip: "By this time next year, I will …",
+    tr: "Gelecek yıl bu zamana kadar mezun olmuş olacağım.",
+    kaynak: { kalip: "By this time next year, I will have", kelime: "graduated" },
+    secenekler: [
+      "graduate",
+      "graduated",
+      "be graduate",
+      "have graduate",
+      "have graduated",
+      "had graduated",
+      "having graduated",
+      "be graduating ago",
+    ],
     cevap: 4,
   },
   {
-    tur: "secim",
-    kalip: "They have lived here …",
-    tr: "Beş yıldır burada yaşıyorlar.",
-    secenekler: [
-      "since five years",
-      "for five years",
-      "during five years ago",
-      "from five years",
-      "five years last",
-      "at five years",
-      "in five years ago",
-      "by five years",
-    ],
-    cevap: 1,
-  },
-  {
+    seviye: 3,
     tur: "yazma",
-    kalip: "I want to …",
-    tr: "Bu akşam evde kalmak istiyorum.",
-    cevap: "I want to stay at home tonight",
+    kalip: "Looking back now, I really …",
+    tr: "Şimdi geriye bakınca seni gerçekten dinlemeliydim.",
+    kaynak: { kalip: "Looking back now, I really should have", kelime: "listened to you" },
+    cevaplar: ["Looking back now, I really should have listened to you"],
+    anahtar: ["should have listened"],
   },
   {
+    seviye: 3,
     tur: "konusma",
-    kalip: "I’m going to …",
-    tr: "Yarın erken kalkacağım.",
-    cevap: "I am going to wake up early tomorrow",
+    kalip: "If I had known about the problem earlier, …",
+    tr: "Sorunu daha önce bilseydim seni arardım.",
+    kaynak: { kalip: "If I had known about the problem earlier, I would have", kelime: "called you" },
+    cevaplar: [
+      "If I had known about the problem earlier, I would have called you",
+      "If I had known about the problem earlier, I'd have called you",
+    ],
+    anahtar: ["had known", "have called you"],
+  },
+  // ---------- Orman (C1) ----------
+  {
+    seviye: 4,
+    tur: "secim",
+    kalip: "No sooner had we sat down at the table …",
+    tr: "Masaya oturur oturmaz telefon çaldı.",
+    kaynak: { kalip: "No sooner had we sat down at the table than", kelime: "the phone rang" },
+    secenekler: [
+      "when the phone rang",
+      "then the phone rang",
+      "that the phone rang",
+      "than the phone rings",
+      "as the phone rang",
+      "than the phone rang",
+      "than rang the phone",
+      "before the phone rang",
+    ],
+    cevap: 5,
+  },
+  {
+    seviye: 4,
+    tur: "yazma",
+    kalip: "Under no circumstances …",
+    tr: "Hiçbir koşulda şifreni paylaşmamalısın.",
+    kaynak: { kalip: "Under no circumstances should you", kelime: "share your password" },
+    cevaplar: ["Under no circumstances should you share your password"],
+    anahtar: ["circumstances should you share"],
+  },
+  {
+    seviye: 4,
+    tur: "konusma",
+    kalip: "Had I known …",
+    tr: "Bu işin ne kadar zor olacağını bilseydim asla başvurmazdım.",
+    kaynak: {
+      kalip: "Had I known how difficult this job would be, I would never have",
+      kelime: "applied",
+    },
+    cevaplar: [
+      "Had I known how difficult this job would be, I would never have applied",
+      "Had I known how difficult this job would be, I'd never have applied",
+    ],
+    anahtar: ["had i known", "never have applied"],
   },
 ];
 
-/** Yazma/konuşma sorularındaki süs yaprakları. */
-export const TEST_YAPRAKLARI = [
-  "tonight",
-  "tomorrow",
-  "at home",
-  "early",
-  "with you",
-  "every day",
-  "after work",
-  "this week",
-];
+/** Bir seviyeyi geçmek için gereken doğru sayısı (3 sorudan). */
+export const GECME_SINIRI = 2;
 
-/** Test puanından (0-10) açılacak en yüksek seviye indeksi. */
-export const testSeviyesi = (puan: number): number =>
-  puan <= 2 ? 0 : puan <= 4 ? 1 : puan <= 6 ? 2 : puan <= 8 ? 3 : 4;
+const icerir = (metin: string, parca: string) => ` ${normalize(metin)} `.includes(` ${normalize(parca)} `);
+
+/**
+ * Yazma/konuşma cevabı doğru mu? Küçük yazım hataları kabul edilir, ama `anahtar` parçaları
+ * (sınanan dilbilgisi) aynen geçmelidir: "you should" ↔ "should you" gibi farklar affedilmez.
+ * Konuşmada tanıyıcının verdiği tüm olası metinler denenir.
+ */
+export function testCevabiDogruMu(soru: TestSorusu, verilenler: string[], konusma = false): boolean {
+  if (soru.tur === "secim") return false;
+  return verilenler.some(
+    (v) =>
+      (soru.anahtar ?? []).every((a) => icerir(v, a)) && soru.cevaplar.some((c) => cevapDogruMu(v, c, konusma ? 1 : 0)),
+  );
+}
+
+/**
+ * Seviye seviye sonuç. Bir seviye, 3 sorusundan en az 2'si doğruysa ve bunlardan en az biri
+ * yazma ya da konuşma sorusuysa (yani tahminle geçilemez) "kanıtlanmış" sayılır.
+ */
+export function seviyeSonuclari(dogrular: boolean[]): { gecti: boolean; dogru: number }[] {
+  return TEST_SEVIYELERI.map((_, lv) => {
+    const sorular = SEVIYE_TESTI.map((s, i) => ({ s, ok: dogrular[i] === true })).filter((x) => x.s.seviye === lv);
+    const dogru = sorular.filter((x) => x.ok).length;
+    const uretim = sorular.some((x) => x.ok && x.s.tur !== "secim");
+    return { gecti: dogru >= GECME_SINIRI && uretim, dogru };
+  });
+}
+
+/** Tohum'dan başlayarak arka arkaya kanıtlanan seviye sayısı (0–5); ilk kanıtlanamayan seviyede durulur. */
+export function kanitlananSeviye(dogrular: boolean[]): number {
+  const s = seviyeSonuclari(dogrular);
+  const i = s.findIndex((x) => !x.gecti);
+  return i < 0 ? s.length : i;
+}
+
+/** Testten sonra açılacak en yüksek seviye: kanıtlanan seviyelerin bir üstü (en çok Orman). */
+export const testSeviyesi = (dogrular: boolean[]): number => Math.min(kanitlananSeviye(dogrular), 4);
 
 export const TEST_YORUMLARI = [
-  "Temelleri birlikte sağlamlaştıralım.",
-  "Güzel başlangıç! Temel kalıpları pekiştirelim.",
-  "İyi gidiyorsun! Daha çeşitli kalıplara hazırsın.",
-  "Çok iyi! Daha karmaşık yapıları keşfedebilirsin.",
-  "Harika! İleri düzey kalıplara hazırsın.",
+  "Temelleri birlikte sağlamlaştıralım. Tohum'dan başlıyorsun.",
+  "Tohum'u geçtin! Filiz seviyesinde geçmişi anlatmayı ve karşılaştırmayı öğreneceksin.",
+  "Tohum ve Filiz senin için tamam. Çiçek seviyesinde deneyimler ve akıcı cümleler seni bekliyor.",
+  "Çok iyi! Üç seviyeyi kanıtladın. Ağaç seviyesinde uzun ve karmaşık kalıplara geçiyorsun.",
+  "Harika! Dört seviyeyi kanıtladın. Orman seviyesi açıldı.",
 ];
+export const ORMAN_USTASI = "Muhteşem! Beş seviyenin hepsini kanıtladın. Bütün orman senin.";

@@ -53,9 +53,13 @@ export function seviyeAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: numb
   );
 }
 
-/** Kalıp açık mı: ilk kalıp ya da önceki kalıbın en az yarısı bitmiş. */
+/**
+ * Kalıp açık mı: ilk kalıp, seviye testinde geçilmiş (placementLevel'in altındaki) bir seviye
+ * ya da önceki kalıbın en az yarısı bitmiş.
+ */
 export function kalipAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number, kalipIndeksi: number): boolean {
   if (kalipIndeksi === 0) return true;
+  if (Number.isInteger(ilerleme.placementLevel) && seviye < ilerleme.placementLevel!) return true;
   const onceki = paket.seviyeler[seviye]!.kaliplar[kalipIndeksi - 1]!;
   return kalipBitenSayisi(ilerleme, seviye, onceki) >= Math.ceil(onceki.ogeler.length / 2);
 }

@@ -17,13 +17,23 @@ import {
   seviyeToplami,
 } from "@/lib/ogrenme/ilerleme";
 import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
-import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
+import {
+  GECME_SINIRI,
+  kanitlananSeviye,
+  ORMAN_USTASI,
+  SEVIYE_TESTI,
+  seviyeSonuclari,
+  TEST_SEVIYELERI,
+  TEST_YORUMLARI,
+  testCevabiDogruMu,
+  testSeviyesi,
+} from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { bulutaBaglan, guncelle, kayitYaz, sifirla, useKayit, type BulutDurumu } from "./depo";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle } from "./ses";
+import { dinle, tanimaSinifi } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 
@@ -46,8 +56,8 @@ type Ekran =
   | { ad: "dal" }
   | { ad: "tohum" }
   | { ad: "testGiris" }
-  | { ad: "test"; n: number; puan: number }
-  | { ad: "testSonuc"; puan: number }
+  | { ad: "test"; n: number; dogrular: boolean[] }
+  | { ad: "testSonuc"; dogrular: boolean[] }
   | { ad: "tebrik" }
   | { ad: "profilForm"; duzenle: boolean }
   | { ad: "bahce" }
@@ -220,7 +230,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
               <button className="opt" onClick={() => git({ ad: "testGiris" })}>
                 <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
                 <span>
-                  Ormana gir<small>10 soruluk testle seviyeni keşfet.</small>
+                  Ormana gir<small>15 soruluk testle seviyeni kanıtla.</small>
                 </span>
               </button>
             </div>
@@ -265,23 +275,28 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             <div className="iki-m">
               <div className="tag">Seviye testi</div>
               <h2>Seviyeni keşfet</h2>
-              <p>10 soruda kalıp bilgini, gramerini ve cümle kurma becerini ölçelim.</p>
+              <p>Kolaydan zora 15 soru: her seviyeden 3. Bildiğin seviyeler açılır.</p>
               <ul className="test-ozet">
                 <li>
-                  <b>10</b>soru
+                  <b>15</b>soru
                 </li>
                 <li>
-                  <b>5</b>seviye
+                  <b>3</b>konuşma
                 </li>
                 <li>
-                  <b>~3</b>dakika
+                  <b>~6</b>dakika
                 </li>
               </ul>
               <div className="list">
                 {[
-                  ["🌸", "Flower Method", "Merkezde bir kalıp, çevresinde farklı kullanımlar."],
-                  ["✍️", "Cümle kurma", "Son iki soruda kendi cümleni oluştur."],
-                  ["🎙️", "Konuşma denemesi", "Son soruda sesli söyle veya yaz."],
+                  ["🌱", "Tohum'dan Orman'a", "Her seviyeden 3 soru; sorular giderek zorlaşır."],
+                  ["✍️", "Cümle kurma", "Seçmenin yanında cümleyi kendin yazarsın."],
+                  ["🎙️", "3 konuşma sorusu", "Cümleyi mikrofona sesli söylersin."],
+                  [
+                    "🔓",
+                    "Seviye nasıl açılır?",
+                    `Bir seviyenin 3 sorusundan en az ${GECME_SINIRI}'sini, en az biri yazma ya da konuşma olmak üzere doğru yap.`,
+                  ],
                 ].map(([em, b, a]) => (
                   <div key={b} className="opt">
                     <span className="em">{em}</span>
@@ -293,7 +308,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
                 ))}
               </div>
               <p className="sub">Süre sınırı yok. Elinden geleni yap.</p>
-              <button className="btn" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+              <button className="btn" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
                 Teste başla →
               </button>
               <button className="btn ghost" onClick={() => git({ ad: "dal" })}>
@@ -308,25 +323,29 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             key={ekran.n}
             n={ekran.n}
             dil={hedef}
+            paket={paket}
             onCik={() => git({ ad: "testGiris" })}
             onSonraki={(dogru) => {
-              const puan = ekran.puan + (dogru ? 1 : 0);
-              if (ekran.n + 1 < SEVIYE_TESTI.length) git({ ad: "test", n: ekran.n + 1, puan });
+              const dogrular = [...ekran.dogrular, dogru];
+              if (ekran.n + 1 < SEVIYE_TESTI.length) git({ ad: "test", n: ekran.n + 1, dogrular });
               else {
-                const lv = testSeviyesi(puan);
+                const lv = testSeviyesi(dogrular);
                 guncelle((k) => ({
                   ...k,
-                  placementScore: puan,
+                  placementScore: dogrular.filter(Boolean).length,
                   placementLevel: Math.max(Number.isInteger(k.placementLevel) ? k.placementLevel! : 0, lv),
                   placementAt: new Date().toISOString(),
                 }));
-                git({ ad: "testSonuc", puan });
+                git({ ad: "testSonuc", dogrular });
               }
             }}
           />
         );
       case "testSonuc": {
-        const lv = testSeviyesi(ekran.puan);
+        const lv = testSeviyesi(ekran.dogrular);
+        const usta = kanitlananSeviye(ekran.dogrular) === TEST_SEVIYELERI.length;
+        const sonuclar = seviyeSonuclari(ekran.dogrular);
+        const puan = ekran.dogrular.filter(Boolean).length;
         const ad = paket.seviyeler.map((s) => s.ad);
         return (
           <div className="iki sonuc">
@@ -342,14 +361,14 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
                   priority
                 />
                 <div className="sonuc-puan">
-                  <b>{ekran.puan}</b>/10
+                  <b>{puan}</b>/{SEVIYE_TESTI.length}
                 </div>
               </div>
             </div>
             <div className="iki-m">
               <div className="tag">Test tamamlandı</div>
               <h2>{ad[lv]} seviyesindesin!</h2>
-              <p>{TEST_YORUMLARI[lv]}</p>
+              <p>{usta ? ORMAN_USTASI : TEST_YORUMLARI[lv]}</p>
               <ol className="sonuc-yol" aria-label="Seviyeler">
                 {paket.seviyeler.map((s, i) => (
                   <li key={s.ad} className={i <= lv ? "acik" : ""}>
@@ -361,14 +380,23 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
                     />
                     <b>{s.ad}</b>
                     <small>{i <= lv ? s.cef : "🔒 Kilitli"}</small>
+                    {sonuclar[i] && (
+                      <small className={`sonuc-skor${sonuclar[i].gecti ? " gecti" : ""}`}>
+                        {sonuclar[i].gecti ? "✓ " : ""}
+                        {sonuclar[i].dogru}/3
+                      </small>
+                    )}
                   </li>
                 ))}
               </ol>
-              <p className="sub">Seviyen kaydedildi. İlerledikçe diğer seviyeleri de açabilirsin.</p>
+              <p className="sub">
+                Seviyen kaydedildi. Geçtiğin seviyelerin bütün çiçekleri açık; kilitli seviyeler, bir önceki seviyenin
+                %70&apos;ini bitirince açılır.
+              </p>
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
                 Yolculuğuma başla →
               </button>
-              <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, puan: 0 })}>
+              <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
                 Testi tekrar çöz
               </button>
             </div>
@@ -675,18 +703,26 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
 function TestSorusu({
   n,
   dil,
+  paket,
   onSonraki,
   onCik,
 }: {
   n: number;
   dil: string;
+  paket: PaketIskeleti;
   onSonraki: (dogru: boolean) => void;
   onCik: () => void;
 }) {
   const s = SEVIYE_TESTI[n]!;
+  const toplam = SEVIYE_TESTI.length;
   const [sira] = useState(() => (s.tur === "secim" ? karistir(s.secenekler.map((_, i) => i)) : []));
   const [secilen, setSecilen] = useState<number | null>(null);
   const [cevap, setCevap] = useState("");
+  /** Konuşmada tanıyıcının verdiği olası metinler; hepsi denenir. */
+  const [duyulan, setDuyulan] = useState<string[]>([]);
+  /** Konuşma sorusunda yazmaya yalnız ses tanıma yoksa ya da iki kez ses alınamazsa izin verilir. */
+  const [sesHatasi, setSesHatasi] = useState(0);
+  const [sesVar] = useState(() => tanimaSinifi() !== null);
   const [geri, setGeri] = useState<{ ok?: boolean; t: string; m?: string } | null>(null);
   const [bitti, setBitti] = useState(false);
   const bitir = (dogru: boolean, ms: number) => {
@@ -695,18 +731,52 @@ function TestSorusu({
   };
   const kalip = s.kalip.replace(/\s*…$/, "");
   const secim = s.tur === "secim";
+  const konusma = s.tur === "konusma";
+  const yazilabilir = !konusma || !sesVar || sesHatasi >= 2;
   const uzun = secim && s.secenekler.some((v) => v.length > 12);
+  const seviyeAdi = TEST_SEVIYELERI[s.seviye]!;
+  const sorununSirasi = SEVIYE_TESTI.slice(0, n).filter((x) => x.seviye === s.seviye).length + 1;
+  // Yazma/konuşmada çiçeğin öbür yaprakları (cevap hariç) ipucu olarak çevrede durur; hedef yaprak boştur.
+  const digerleri =
+    paket.seviyeler[s.seviye]?.kaliplar
+      .find((k) => k.kalip === s.kaynak.kalip)
+      ?.ogeler.map((o) => o.kelime)
+      .filter((k) => k !== s.kaynak.kelime)
+      .slice(0, 7) ?? [];
   const yapraklar = secim
     ? secilen === null
       ? []
       : [{ yer: 0, etiket: s.secenekler[secilen]! }]
-    : TEST_YAPRAKLARI.map((etiket, yer) => ({ yer, etiket }));
+    : [
+        ...digerleri.map((etiket, i) => ({ yer: i + 1, etiket })),
+        ...(geri?.ok ? [{ yer: 0, etiket: s.kaynak.kelime }] : []),
+      ];
   const kontrol = () => {
     if (bitti || s.tur === "secim") return;
-    if (!cevap.trim()) return setGeri({ t: "Cümleni yaz veya söyle." });
-    const ok = cevapDogruMu(cevap, s.cevap, 2);
-    setGeri(ok ? { ok, t: cevap.trim(), m: "Güzel cümle! +1 puan." } : { ok, t: s.cevap, m: "Örnek cevap" });
-    bitir(ok, 1400);
+    if (!cevap.trim()) return setGeri({ t: konusma && !yazilabilir ? "Önce 🎙️ Söyle'ye bas." : "Cümleni yaz." });
+    const ok = testCevabiDogruMu(s, [cevap, ...duyulan], konusma);
+    setGeri(ok ? { ok, t: s.cevaplar[0]!, m: "Doğru! +1 puan." } : { ok, t: s.cevaplar[0]!, m: "Doğru cevap" });
+    bitir(ok, ok ? 1400 : 2600);
+  };
+  const soyleBasla = () => {
+    const basladi = dinle(
+      SES_DILLERI[dil] ?? dil,
+      (alt) => {
+        setDuyulan(alt);
+        setCevap(alt[0] ?? "");
+        setGeri({ t: "Duyduğum cümle kutuda. Doğruysa Kontrol et'e bas, değilse tekrar söyle." });
+      },
+      () => {
+        setSesHatasi((h) => h + 1);
+        setGeri({
+          t:
+            sesHatasi + 1 >= 2
+              ? "Ses yine alınamadı. Bu soruda cümleni yazabilirsin."
+              : "Ses alınamadı. Mikrofon iznini kontrol edip tekrar söyle.",
+        });
+      },
+    );
+    setGeri({ t: basladi ? "Dinliyorum…" : "Tarayıcın ses tanımayı desteklemiyor; cümleni yazabilirsin." });
   };
 
   return (
@@ -716,18 +786,24 @@ function TestSorusu({
           ✕
         </button>
         <div className="bar">
-          <i style={{ width: `${n * 10}%` }} />
+          <i style={{ width: `${(n / toplam) * 100}%` }} />
         </div>
-        <span className="chip">{n + 1}/10</span>
+        <span className="chip">
+          {n + 1}/{toplam}
+        </span>
       </div>
       <div className="oyun2">
         <div className="o2-ust">
           <div className="rbadge">
-            Seviye testi <i>•</i> Flower {String(n + 1).padStart(2, "0")}
+            {seviyeAdi} <i>•</i> Soru {sorununSirasi}/3
           </div>
-          <h2 className="gtitle">{secim ? "Çiçeği doldur" : s.tur === "konusma" ? "Sesli cümle kur" : "Cümle kur"}</h2>
+          <h2 className="gtitle">{secim ? "Çiçeği doldur" : konusma ? "Sesli cümle kur" : "Cümle kur"}</h2>
           <p className="gsub">
-            {secim ? "Merkezdeki kalıba uygun ifadeyi seç." : "Kalıbı kullanarak İngilizce cümleyi yaz ya da söyle."}
+            {secim
+              ? "Merkezdeki kalıba uygun ifadeyi seç."
+              : konusma
+                ? "Merkezdeki ipucuyla başlayan İngilizce cümleyi sesli söyle."
+                : "Merkezdeki ipucuyla başlayan İngilizce cümlenin tamamını yaz."}
           </p>
           <div className="tcard">
             <div>
@@ -738,13 +814,19 @@ function TestSorusu({
         </div>
 
         <div className="o2-cicek">
+          {kalip.length > 22 && (
+            <p className="kalip-serit" lang={dil}>
+              <small>KALIP</small>
+              {kalip} <span className="bosluk">…</span>
+            </p>
+          )}
           <div className="flwr">
             <Cicek
               kalip={kalip}
-              konu="Seviye testi"
+              konu={`Seviye testi • ${seviyeAdi}`}
               dil={dil}
               n={8}
-              hedef={secim && secilen === null ? 0 : -1}
+              hedef={(secim && secilen === null) || (!secim && !geri?.ok) ? 0 : -1}
               yapraklar={yapraklar}
             />
           </div>
@@ -782,7 +864,7 @@ function TestSorusu({
                           ? { ok, t: `${kalip} ${v}`, m: "Doğru! +1 puan." }
                           : { ok, t: `${kalip} ${s.secenekler[s.cevap]}`, m: "Doğru cevap" },
                       );
-                      bitir(ok, 1300);
+                      bitir(ok, ok ? 1300 : 2200);
                     }}
                   >
                     <span className="cn">{yer + 1}</span>
@@ -793,9 +875,9 @@ function TestSorusu({
             </div>
           ) : (
             <div className="wpanel">
-              <small>{s.tur === "konusma" ? "KONUŞMA • CÜMLENİ SÖYLE" : "YAZMA • CÜMLENİ YAZ"}</small>
+              <small>{konusma ? "KONUŞMA • CÜMLENİ SÖYLE" : "YAZMA • CÜMLENİ YAZ"}</small>
               <p>
-                Kalıp: <b lang={dil}>{kalip}</b>
+                Başlangıç: <b lang={dil}>{kalip} …</b>
               </p>
               <input
                 className="in"
@@ -805,28 +887,21 @@ function TestSorusu({
                 autoCapitalize="off"
                 spellCheck={false}
                 aria-label="Cümlen"
-                placeholder={`${kalip} …`}
+                readOnly={!yazilabilir}
+                placeholder={yazilabilir ? `${kalip} …` : "🎙️ Söyle'ye bas"}
                 value={cevap}
-                onChange={(e) => setCevap(e.target.value)}
+                onChange={(e) => {
+                  setCevap(e.target.value);
+                  setDuyulan([]);
+                }}
                 onKeyDown={(e) => e.key === "Enter" && kontrol()}
               />
               <div className="row">
-                <button
-                  className="btn pink"
-                  disabled={bitti}
-                  onClick={() => {
-                    const basladi = dinle(
-                      SES_DILLERI[dil] ?? dil,
-                      (alt) => setCevap(alt[0] ?? ""),
-                      () => setGeri({ t: "Ses alınamadı. Cümleni yazabilirsin." }),
-                    );
-                    setGeri({
-                      t: basladi ? "Dinliyorum…" : "Tarayıcı ses tanımayı desteklemiyor; cümleni yazabilirsin.",
-                    });
-                  }}
-                >
-                  🎙️ Söyle
-                </button>
+                {konusma && (
+                  <button className="btn pink" disabled={bitti} onClick={soyleBasla}>
+                    🎙️ {cevap ? "Tekrar söyle" : "Söyle"}
+                  </button>
+                )}
                 <button className="btn" disabled={bitti} onMouseDown={odagiKoru} onClick={kontrol}>
                   Kontrol et
                 </button>

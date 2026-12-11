@@ -53,6 +53,11 @@ describe("kilit kuralları", () => {
   it("seviye testi seviyeleri açar", () => {
     expect(seviyeAcikMi(paket, { ...bosIlerleme(), placementLevel: 1 }, 1)).toBe(true);
   });
+  it("testte geçilen seviyenin bütün çiçekleri açılır; yerleşilen seviye sırayla açılır", () => {
+    const il = { ...bosIlerleme(), placementLevel: 1 };
+    expect(kalipAcikMi(paket, il, 0, 1)).toBe(true);
+    expect(kalipAcikMi(paket, il, 1, 1)).toBe(false);
+  });
   it("ilk seviyede eski anahtar (yalnız tam cümle) da tamamlanmış sayılır", () => {
     expect(ogeBittiMi({ xp: 0, done: { "I w0": 1 } }, 0, paket.seviyeler[0]!.kaliplar[0]!, 0)).toBe(true);
     expect(ogeBittiMi({ xp: 0, done: { "We w0": 1 } }, 1, paket.seviyeler[1]!.kaliplar[0]!, 0)).toBe(false);
