@@ -1,6 +1,7 @@
 import "server-only";
 import { cert, getApp, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth, type Auth } from "firebase-admin/auth";
+import { getFirestore, type Firestore } from "firebase-admin/firestore";
 import { adminAyariOku } from "./ayarlar";
 
 const AD = "pollangu-sunucu";
@@ -16,4 +17,10 @@ function uygulama(): App | null {
 export function adminAuth(): Auth | null {
   const u = uygulama();
   return u ? getAuth(u) : null;
+}
+
+/** Sunucu Firestore'u (güvenlik kurallarını atlar): yalnızca yetkisi doğrulanmış sunucu kodu kullanır. */
+export function adminDb(): Firestore | null {
+  const u = uygulama();
+  return u ? getFirestore(u) : null;
 }

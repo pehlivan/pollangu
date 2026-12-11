@@ -9,8 +9,18 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, delete: if sahip(uid);
       allow create, update: if sahip(uid) && gecerliIlerleme(request.resource.data);
+
+      // Beceri istatistikleri (yönetici paneli için): yalnızca tek belge, yalnızca sahibi.
+      // Gün → sayaçlar haritası; en fazla 120 gün (src/lib/uygulama/istat.ts).
+      match /istat/{belge} {
+        allow read, delete: if sahip(uid) && belge == 'gunluk';
+        allow create, update: if sahip(uid) && belge == 'gunluk'
+          && request.resource.data.keys().hasOnly(['g'])
+          && request.resource.data.g is map && request.resource.data.g.size() <= 120;
+      }
     }
-    // Geri kalan her şey kapalı. İçerik ve admin verisi sunucudan (firebase-admin) yönetilir.
+    // Geri kalan her şey kapalı. İçerik ve admin verisi (adminNotlar, adminSegmentler,
+    // adminKampanyalar, adminKayit) yalnızca sunucudan (firebase-admin) okunur/yazılır.
   }
 
   function sahip(uid) {

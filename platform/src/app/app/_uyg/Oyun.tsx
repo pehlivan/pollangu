@@ -9,7 +9,8 @@ import { kalipAcikMi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import { BECERI_ADI, BECERI_SIRASI, BECERI_XP, ILK_BECERI } from "@/lib/uygulama/beceri";
-import { dogruCevap, guncelle } from "./depo";
+import { beceriSay, dogruCevap, guncelle } from "./depo";
+import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import { dinle, soyle, tanimaSinifi } from "./ses";
 
@@ -84,6 +85,18 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
   const kilit = useRef(false);
   const girdi = useRef<HTMLInputElement>(null);
   const zamanlayicilar = useRef<number[]>([]);
+  // Yönetici istatistiği için: son etkileşim anı ve bu çiçekte ilk cevabın sayılıp sayılmadığı.
+  const sonAn = useRef(0);
+  const basladi = useRef(false);
+  const adimSn = () => {
+    const simdi = Date.now();
+    const sn = sonAn.current ? Math.min((simdi - sonAn.current) / 1000, AZAMI_ADIM_SN) : 0;
+    sonAn.current = simdi;
+    return sn;
+  };
+  useEffect(() => {
+    sonAn.current = Date.now();
+  }, []);
 
   const sonra = (f: () => void, ms: number) => zamanlayicilar.current.push(window.setTimeout(f, ms));
   useEffect(() => () => zamanlayicilar.current.forEach(clearTimeout), []);
@@ -104,6 +117,18 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
     setIdx(idx + 1);
     setDeneme(0);
     kilit.current = false;
+    beceriSay(
+      sv,
+      mod,
+      {
+        [dogru ? "dogru" : "atlanan"]: 1,
+        saniye: adimSn(),
+        baslanan: basladi.current ? 0 : 1,
+        biten: idx + 1 >= N ? 1 : 0,
+      },
+      dogru ? BECERI_XP[mod] : 0,
+    );
+    basladi.current = true;
     if (dogru) {
       const xp = BECERI_XP[mod];
       dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp);
@@ -125,6 +150,7 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
     if (acilan.includes(i)) return;
     if (i === sira[idx]) yaprakAc(true);
     else {
+      beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() });
       setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene." });
       setYanlis(i);
       sonra(() => setYanlis(null), 400);
@@ -132,6 +158,7 @@ function Oyun({ paket, seviye, kayit, sv, k, ilk, onIlkBitti, onCicek, onSeviye 
   };
 
   const yanlisCevap = () => {
+    beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() });
     if (deneme + 1 >= DENEME_HAKKI) return yaprakAc(false);
     setDeneme(deneme + 1);
     setGeri({ ok: false, s: "", m: "Neredeyse! Bir kez daha dene." });

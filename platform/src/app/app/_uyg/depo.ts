@@ -14,6 +14,8 @@ import {
   kayitOku,
   type Kayit,
 } from "@/lib/uygulama/kayit";
+import { istatBirlestir, istatCoz, istatEkle, type SayacAdi } from "@/lib/uygulama/istat";
+import type { Beceri } from "@/lib/uygulama/kayit";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -74,6 +76,18 @@ export const dogruCevap = (anahtar: string, xp: number) =>
     streak: seriGuncelle(k.streak, new Date()),
   }));
 
+/**
+ * Beceri istatistiğini sayar (yönetici paneli için). Öğrenciye hiçbir şey göstermez,
+ * öğrenme akışını değiştirmez; bozulursa sessizce geçer.
+ */
+export function beceriSay(seviye: number, beceri: Beceri, degisim: Partial<Record<SayacAdi, number>>, xp = 0) {
+  try {
+    guncelle((k) => ({ ...k, istat: istatEkle(k.istat, gunNo(new Date()), seviye, beceri, degisim, xp) }));
+  } catch {
+    /* istatistik hiçbir zaman öğrenmeyi bozmamalı */
+  }
+}
+
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
 
@@ -94,12 +108,22 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let zamanlayici: ReturnType<typeof setTimeout> | null = null;
   let hazir = false;
   let yazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let istatYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonIstat = "";
 
   const gonder = () => {
     if (zamanlayici) clearTimeout(zamanlayici);
     zamanlayici = null;
     if (!hazir || !yazici) return;
     yazici(bulutBelgesi(oku())).catch(() => durum("hata"));
+    // İstatistik ayrı belgede: yazılamazsa (ör. kural henüz yayında değil) ilerleme etkilenmez.
+    const istat = JSON.stringify(oku().istat ?? {});
+    if (istatYazici && istat !== sonIstat && istat !== "{}") {
+      sonIstat = istat;
+      istatYazici({ g: JSON.parse(istat) }).catch(() => {
+        sonIstat = "";
+      });
+    }
   };
   const degisti = () => {
     if (!hazir || bitti) return;
@@ -130,7 +154,15 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const anlik = await getDoc(belge);
     if (bitti) return;
     const bulut = anlik.exists() ? kayitCoz(anlik.data()) : null;
-    yaz(kayitBirlestir(oku(), bulut));
+    const istatBelge = doc(firebaseDb(), "users", uid, "istat", "gunluk");
+    const bulutIstat = await getDoc(istatBelge)
+      .then((a) => (a.exists() ? istatCoz(a.data().g) : {}))
+      .catch(() => null);
+    if (bitti) return;
+    if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
+    const birlesik = kayitBirlestir(oku(), bulut);
+    if (bulutIstat) birlesik.istat = istatBirlestir(oku().istat, bulutIstat);
+    yaz(birlesik);
     hazir = true;
     gonder();
     durum("hazir");

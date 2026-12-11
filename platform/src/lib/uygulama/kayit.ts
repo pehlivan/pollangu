@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
+import type { Istat } from "@/lib/uygulama/istat";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -26,6 +27,11 @@ export type Kayit = Ilerleme & {
    * `d` yerel tarih (YYYY-AA-GG); başka güne aitse bugün 0 sayılır.
    */
   bugun?: { d: string; xp: number };
+  /**
+   * Beceri istatistikleri (yönetici paneli için, bkz. `istat.ts`). Ana belgeye yazılmaz;
+   * girişliyse ayrı `users/{uid}/istat/gunluk` belgesiyle eşitlenir.
+   */
+  istat?: Istat;
 };
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;

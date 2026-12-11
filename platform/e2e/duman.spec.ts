@@ -107,3 +107,11 @@ test("eski sitenin hash adresleri uygulamaya yönlenir", async ({ page }) => {
   await page.goto("/index.html");
   await expect(page).toHaveURL(/\/$/);
 });
+
+test("yönetim alt sayfaları ve CSV girişsiz açılmaz", async ({ page, request }) => {
+  for (const yol of ["/admin/kullanicilar", "/admin/beceriler", "/admin/kampanyalar", "/admin/kullanicilar/abc"]) {
+    await page.goto(yol);
+    await expect(page).toHaveURL(/\/giris\?devam=\/admin/);
+  }
+  expect((await request.get("/admin/kullanicilar/csv")).status()).toBe(401);
+});
