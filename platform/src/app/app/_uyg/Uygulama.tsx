@@ -19,7 +19,7 @@ import {
 import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import { SEVIYE_TESTI, TEST_YAPRAKLARI, TEST_YORUMLARI, testSeviyesi } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
-import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
+import { bulutaBaglan, guncelle, kayitYaz, sifirla, useKayit, type BulutDurumu } from "./depo";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { dinle } from "./ses";
@@ -79,6 +79,13 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
       .then(setHesap)
       .catch(() => setHesap(null));
   }, []);
+  // Girişliyse ilerleme Firestore'daki hesapla eşitlenir.
+  const [bulut, setBulut] = useState<BulutDurumu | null>(null);
+  const uid = hesap?.uid;
+  useEffect(() => {
+    if (!uid) return;
+    return bulutaBaglan(uid, setBulut);
+  }, [uid]);
 
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
   useEffect(() => {
@@ -464,6 +471,8 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             paket={paket}
             kayit={kayit}
             hesap={hesap ?? null}
+            bulut={bulut}
+            onCikti={() => setHesap(null)}
             onDuzenle={() => git({ ad: "profilForm", duzenle: !!kayit.profile })}
             onDil={() => git({ ad: "dil" })}
             onSifirla={() => {
@@ -970,6 +979,8 @@ function Profil({
   paket,
   kayit,
   hesap,
+  bulut,
+  onCikti,
   onDuzenle,
   onDil,
   onSifirla,
@@ -977,6 +988,8 @@ function Profil({
   paket: PaketIskeleti;
   kayit: Kayit;
   hesap: OturumOzeti;
+  bulut: BulutDurumu | null;
+  onCikti: () => void;
   onDuzenle: () => void;
   onDil: () => void;
   onSifirla: () => void;
@@ -1016,13 +1029,26 @@ function Profil({
       </div>
       <div className="iki-m">
         <div className="opt note">
-          <span>
-            <b>Misafir modundasın</b>
-            <small>
-              İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
-              taşıyabilirsin.
-            </small>
-          </span>
+          {hesap ? (
+            <span>
+              <b>{hesap.eposta ?? hesap.ad} ile giriş yaptın</b>
+              <small>
+                {bulut === "hata"
+                  ? "İlerlemen şu an hesabına kaydedilemiyor; bu tarayıcıda saklanıyor. Sayfayı yenileyip tekrar dene."
+                  : bulut === "hazir"
+                    ? "İlerlemen hesabına kaydediliyor. Başka bir cihazda giriş yapınca kaldığın yerden devam edersin."
+                    : "Hesabındaki ilerleme yükleniyor…"}
+              </small>
+            </span>
+          ) : (
+            <span>
+              <b>Misafir modundasın</b>
+              <small>
+                İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
+                taşıyabilirsin.
+              </small>
+            </span>
+          )}
         </div>
         <div className="row">
           <button
@@ -1069,10 +1095,7 @@ function Profil({
         )}
         <div className="fb">{geri}</div>
         {hesap ? (
-          <>
-            <p className="sub">{hesap.eposta ?? hesap.ad} ile giriş yaptın.</p>
-            <CikisDugmesi />
-          </>
+          <CikisDugmesi className="btn mint" onCikti={onCikti} />
         ) : (
           <Link className="btn mint" href="/giris?devam=/app">
             Hesapla giriş yap

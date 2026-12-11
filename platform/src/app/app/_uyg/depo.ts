@@ -3,7 +3,17 @@
 import { useSyncExternalStore } from "react";
 import { gunDizesi, seriGuncelle } from "@/lib/ogrenme/ilerleme";
 import { bugunkuXpEkle, gunNo } from "@/lib/ogrenme/gunluk";
-import { DEPO_ANAHTARI, bosKayit, kayitOku, type Kayit } from "@/lib/uygulama/kayit";
+import type { DocumentReference } from "firebase/firestore";
+import { istemciBelirteci } from "@/app/giris/eylemler";
+import {
+  DEPO_ANAHTARI,
+  bosKayit,
+  bulutBelgesi,
+  kayitBirlestir,
+  kayitCoz,
+  kayitOku,
+  type Kayit,
+} from "@/lib/uygulama/kayit";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -69,3 +79,71 @@ export const sifirla = () => yaz(null);
 
 /** Yedekten yüklenen kaydı olduğu gibi yazar. */
 export const kayitYaz = (k: Kayit) => yaz(k);
+
+/** Bulut eşitlemesinin durumu (profilde gösterilir). */
+export type BulutDurumu = "baglaniyor" | "hazir" | "hata";
+
+/**
+ * Girişli kullanıcının ilerlemesini Firestore `users/{uid}` ile eşitler:
+ * açılışta bulut + yerel birleşir ve hemen yazılır (misafir ilerlemesi hesaba taşınır),
+ * sonra her değişiklik 4 sn sonra, sekme gizlenince/kapanınca hemen yazılır.
+ * Döndürdüğü işlev eşitlemeyi durdurur (bekleyen yazmayı da gönderir).
+ */
+export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () => void {
+  let bitti = false;
+  let zamanlayici: ReturnType<typeof setTimeout> | null = null;
+  let hazir = false;
+  let yazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+
+  const gonder = () => {
+    if (zamanlayici) clearTimeout(zamanlayici);
+    zamanlayici = null;
+    if (!hazir || !yazici) return;
+    yazici(bulutBelgesi(oku())).catch(() => durum("hata"));
+  };
+  const degisti = () => {
+    if (!hazir || bitti) return;
+    if (zamanlayici) clearTimeout(zamanlayici);
+    zamanlayici = setTimeout(gonder, 4000);
+  };
+  const gizlendi = () => {
+    if (document.visibilityState === "hidden") gonder();
+  };
+
+  durum("baglaniyor");
+  (async () => {
+    // Firebase yalnızca girişli kullanıcıda yüklenir; misafir modu onsuz açılır.
+    const [{ doc, getDoc, setDoc }, { signInWithCustomToken }, { firebaseAuth, firebaseDb }] = await Promise.all([
+      import("firebase/firestore"),
+      import("firebase/auth"),
+      import("@/lib/firebase/istemci"),
+    ]);
+    const belge: DocumentReference = doc(firebaseDb(), "users", uid);
+    yazici = (veri) => setDoc(belge, veri);
+    const auth = firebaseAuth();
+    await auth.authStateReady();
+    if (auth.currentUser?.uid !== uid) {
+      const belirtec = await istemciBelirteci();
+      if (!belirtec) throw new Error("belirtec-yok");
+      await signInWithCustomToken(auth, belirtec);
+    }
+    const anlik = await getDoc(belge);
+    if (bitti) return;
+    const bulut = anlik.exists() ? kayitCoz(anlik.data()) : null;
+    yaz(kayitBirlestir(oku(), bulut));
+    hazir = true;
+    gonder();
+    durum("hazir");
+  })().catch(() => !bitti && durum("hata"));
+
+  dinleyiciler.add(degisti);
+  document.addEventListener("visibilitychange", gizlendi);
+  addEventListener("pagehide", gonder);
+  return () => {
+    gonder();
+    bitti = true;
+    dinleyiciler.delete(degisti);
+    document.removeEventListener("visibilitychange", gizlendi);
+    removeEventListener("pagehide", gonder);
+  };
+}

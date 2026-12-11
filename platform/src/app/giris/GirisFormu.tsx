@@ -284,7 +284,7 @@ export function GirisFormu({ devam }: { devam: string }) {
   );
 }
 
-export function CikisDugmesi() {
+export function CikisDugmesi({ className, onCikti }: { className?: string; onCikti?: () => void } = {}) {
   const router = useRouter();
   const [bekliyor, basla] = useTransition();
   return (
@@ -295,10 +295,13 @@ export function CikisDugmesi() {
         basla(async () => {
           await signOut(firebaseAuth());
           await oturumKapat();
+          onCikti?.();
           router.refresh();
         })
       }
-      className="rounded-full border-2 border-teal px-6 py-2 font-baslik font-bold text-teal hover:bg-teal/10"
+      className={
+        className ?? "rounded-full border-2 border-teal px-6 py-2 font-baslik font-bold text-teal hover:bg-teal/10"
+      }
     >
       Çıkış yap
     </button>

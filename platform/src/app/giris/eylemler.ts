@@ -49,10 +49,25 @@ export async function oturumKapat(): Promise<void> {
   }
 }
 
-export type OturumOzeti = { ad: string | null; eposta: string | null } | null;
+export type OturumOzeti = { uid: string; ad: string | null; eposta: string | null } | null;
 
 /** Öğrenme uygulaması (statik sayfa) girişli olup olmadığını buradan öğrenir. */
 export async function oturumOzeti(): Promise<OturumOzeti> {
   const k = await oturumKullanicisi();
-  return k ? { ad: k.ad, eposta: k.eposta } : null;
+  return k ? { uid: k.uid, ad: k.ad, eposta: k.eposta } : null;
+}
+
+/**
+ * Sunucu oturumu var ama tarayıcıdaki Firebase girişi yoksa (ör. tarayıcı verisi silindi),
+ * istemcinin aynı hesapla Firestore'a erişebilmesi için kısa ömürlü özel belirteç üretir.
+ */
+export async function istemciBelirteci(): Promise<string | null> {
+  const k = await oturumKullanicisi();
+  const auth = adminAuth();
+  if (!k || !auth) return null;
+  try {
+    return await auth.createCustomToken(k.uid);
+  } catch {
+    return null;
+  }
 }

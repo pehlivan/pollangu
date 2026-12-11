@@ -79,3 +79,15 @@ describe("kaldığın yerden devam", () => {
     expect(devamHedefi(paket, { xp: 0, done }, { lv: 0, k: 2 })).toEqual({ lv: 1, k: 0 });
   });
 });
+
+describe("done birleştirme", () => {
+  it("daha yeni sulama günü kalır, tarihsiz değer tarihi silmez", async () => {
+    const { doneBirlestir } = await import("./ilerleme");
+    expect(doneBirlestir({ a: 20430, b: 20433, c: 1 }, { a: 20433, b: 1, d: true })).toEqual({
+      a: 20433,
+      b: 20433,
+      c: 1,
+      d: true,
+    });
+  });
+});

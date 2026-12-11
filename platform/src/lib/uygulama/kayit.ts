@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Ilerleme } from "@/lib/ogrenme/ilerleme";
+import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -84,4 +84,59 @@ export function yedektenYukle(kod: string): Kayit | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Buluta (Firestore `users/{uid}`) yazılan alanlar. Eski sitedeki `CLOUD` listesi ve
+ * `firestore.rules` içindeki `gecerliIlerleme` ile aynı tutulmalı.
+ */
+export const BULUT_ALANLARI = [
+  "xp",
+  "done",
+  "lang",
+  "native",
+  "streak",
+  "profile",
+  "mode",
+  "last",
+  "placementLevel",
+  "placementScore",
+  "placementAt",
+  "guest",
+  "seeded",
+  "auto",
+] as const;
+
+/** Kaydı Firestore kuralına uyan bir belgeye çevirir (bilinmeyen ve boş alanlar düşer, xp tam sayı). */
+export function bulutBelgesi(k: Kayit): Record<string, unknown> {
+  const o: Record<string, unknown> = {};
+  for (const a of BULUT_ALANLARI) {
+    const v = (k as Record<string, unknown>)[a];
+    if (v !== undefined && v !== null) o[a] = v;
+  }
+  o.xp = Math.max(0, Math.round(Number(k.xp) || 0));
+  return JSON.parse(JSON.stringify(o)) as Record<string, unknown>;
+}
+
+/**
+ * Girişte bulut ve yerel kayıt birleşir (eski siteyle aynı kural): tamamlanan cümleler birleşir,
+ * XP büyük olan, seri daha yeni/uzun olan; diğer alanlarda bulut önceliklidir, bulutta yoksa yerel kalır.
+ * Böylece misafirken yapılan ilerleme hesaba taşınır, hiçbir taraf kaybolmaz.
+ */
+export function kayitBirlestir(yerel: Kayit, bulut: Kayit | null): Kayit {
+  if (!bulut) return yerel;
+  const tanimli = Object.fromEntries(Object.entries(bulut).filter(([, v]) => v !== undefined)) as Partial<Kayit>;
+  const seri = [yerel.streak, bulut.streak]
+    .filter((s): s is NonNullable<Kayit["streak"]> => !!s)
+    .sort((a, b) => (a.last === b.last ? b.n - a.n : a.last < b.last ? 1 : -1))[0];
+  const sonuc: Kayit = {
+    ...yerel,
+    ...tanimli,
+    done: doneBirlestir(bulut.done, yerel.done),
+    xp: Math.max(yerel.xp || 0, bulut.xp || 0),
+  };
+  if (seri) sonuc.streak = seri;
+  if (yerel.placementLevel !== undefined || bulut.placementLevel !== undefined)
+    sonuc.placementLevel = Math.max(yerel.placementLevel ?? 0, bulut.placementLevel ?? 0);
+  return sonuc;
 }
