@@ -162,6 +162,44 @@ describe("users/{uid}/istat/gunluk (beceri istatistiği)", () => {
   });
 });
 
+describe("users/{uid}/kelime/bahce (Kelime Bahçem)", () => {
+  const bahce = { k: { know: { i: 20433, c: { "0-0": 20433 }, f: 1, r: { k: 1, s: 20434, d: 1, y: 0 } } } };
+
+  it("sahibi yazar, okur ve siler", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/kelime/bahce"), bahce));
+    await assertSucceeds(getDoc(doc(db("ayse"), "users/ayse/kelime/bahce")));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), "users/ayse/kelime/bahce")));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/kelime/bahce"), bahce));
+    await assertFails(getDoc(doc(db("mehmet"), "users/ayse/kelime/bahce")));
+    await assertFails(setDoc(doc(db("mehmet"), "users/ayse/kelime/bahce"), bahce));
+    await assertFails(deleteDoc(doc(db("mehmet"), "users/ayse/kelime/bahce")));
+    await assertFails(getDoc(doc(db(), "users/ayse/kelime/bahce")));
+    await assertFails(getDocs(collection(db("mehmet"), "users/ayse/kelime")));
+  });
+
+  it("başka belge adı, bilinmeyen alan, harita olmayan k ve 5000'den fazla kelime reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/kelime/baska"), bahce));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/kelime/bahce"), { ...bahce, xp: 1 }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/kelime/bahce"), { k: "know" }));
+    const k: Record<string, unknown> = {};
+    for (let i = 0; i < 5001; i++) k[`w${i}`] = { i: 1, c: {} };
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/kelime/bahce"), { k }));
+  });
+
+  it("ana ilerleme belgesine kelime alanı eklenemez (kural gevşemedi)", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, kelime: bahce.k }));
+  });
+});
+
+describe("tanımsız alt koleksiyonlar", () => {
+  it("users/{uid} altında başka alt koleksiyon açılamaz", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/baska/x"), { a: 1 }));
+  });
+});
+
 describe("yönetici koleksiyonları", () => {
   it("istemciden hiç kimseye açık değil (yalnızca sunucu)", async () => {
     for (const yol of ["adminNotlar/ayse", "adminSegmentler/s1", "adminKampanyalar/k1", "adminKayit/x"]) {

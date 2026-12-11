@@ -18,8 +18,17 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['g'])
           && request.resource.data.g is map && request.resource.data.g.size() <= 120;
       }
+
+      // Kelime Bahçem: yalnızca tek belge, yalnızca sahibi. Kelime → kayıt haritası;
+      // en fazla 5000 kelime (src/lib/kelime/bahce.ts AZAMI_KELIME). Belge 1 MB sınırının altında kalır.
+      match /kelime/{belge} {
+        allow read, delete: if sahip(uid) && belge == 'bahce';
+        allow create, update: if sahip(uid) && belge == 'bahce'
+          && request.resource.data.keys().hasOnly(['k'])
+          && request.resource.data.k is map && request.resource.data.k.size() <= 5000;
+      }
     }
-    // Geri kalan her şey kapalı. İçerik ve admin verisi (adminNotlar, adminSegmentler,
+    // Geri kalan her şey kapalı (users/{uid} altındaki başka alt koleksiyonlar dahil). İçerik ve admin verisi (adminNotlar, adminSegmentler,
     // adminKampanyalar, adminKayit) yalnızca sunucudan (firebase-admin) okunur/yazılır.
   }
 

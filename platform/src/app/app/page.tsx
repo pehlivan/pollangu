@@ -4,6 +4,7 @@ import { PAKETLER } from "@/lib/icerik/paketler";
 import { Uygulama } from "./_uyg/Uygulama";
 import "./uygulama.css";
 import "./tasarim.css";
+import "./kelime.css";
 
 export const metadata: Metadata = { title: "Öğren" };
 
