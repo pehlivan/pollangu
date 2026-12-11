@@ -194,6 +194,30 @@ describe("users/{uid}/kelime/bahce (Kelime Bahçem)", () => {
   });
 });
 
+describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
+  it("sahibi yazar, okur ve siler", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "doktor", g: false }));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { g: true }));
+    await assertSucceeds(getDoc(doc(db("ayse"), "users/ayse/lig/ayar")));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), "users/ayse/lig/ayar")));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "asci" }));
+    await assertFails(getDoc(doc(db("mehmet"), "users/ayse/lig/ayar")));
+    await assertFails(setDoc(doc(db("mehmet"), "users/ayse/lig/ayar"), { a: "asci" }));
+    await assertFails(getDoc(doc(db(), "users/ayse/lig/ayar")));
+    await assertFails(getDocs(collection(db("mehmet"), "users/ayse/lig")));
+  });
+
+  it("başka belge, bilinmeyen alan, uzun avatar adı ve metin g reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/baska"), { a: "asci" }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "asci", xp: 999 }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "x".repeat(25) }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { g: "evet" }));
+  });
+});
+
 describe("tanımsız alt koleksiyonlar", () => {
   it("users/{uid} altında başka alt koleksiyon açılamaz", async () => {
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/baska/x"), { a: 1 }));

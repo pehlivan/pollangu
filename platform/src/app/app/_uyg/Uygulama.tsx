@@ -48,6 +48,8 @@ import { odagiKoru, useKlavyeDuzeni } from "./klavye";
 import { dinle, tanimaSinifi } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
+import { Avatar } from "./Avatar";
+import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
 /** Hazır dil çiftleri (kaynak>hedef). */
 const HAZIR = new Set(["tr>en"]);
@@ -77,15 +79,17 @@ type Ekran =
   | { ad: "oyun"; k: number; ilk?: boolean; tur: number }
   | { ad: "bugun" }
   | { ad: "profil" }
+  | { ad: "lig" }
   | { ad: "kelimeler" }
   | { ad: "kelimeTekrar" };
 
-type Sekme = "bahce" | "bugun" | "profil";
+type Sekme = "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   bahce: "bahce",
   seviye: "bahce",
   oyun: "bahce",
   bugun: "bugun",
+  lig: "lig",
   profil: "profil",
   kelimeler: "profil",
   kelimeTekrar: "profil",
@@ -99,6 +103,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
   const [svSecimi, setSv] = useState<number | null>(null);
   const [yardim, setYardim] = useState(false);
+  const [avatarSec, setAvatarSec] = useState(false);
   const [tur, setTur] = useState(0);
   // undefined: henüz bilinmiyor; null: girişsiz (misafir); nesne: hesapla giriş yapılmış.
   const [hesap, setHesap] = useState<OturumOzeti | undefined>(undefined);
@@ -535,12 +540,16 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             onBahce={() => git({ ad: "bahce" })}
           />
         );
+      case "lig":
+        return <Lig paket={paket} kayit={kayit} hesap={hesap ?? null} onAvatar={() => setAvatarSec(true)} />;
       case "kelimeTekrar":
         return <KelimeTekrar paket={paket} kayit={kayit} onBitti={() => git({ ad: "kelimeler" })} />;
       case "profil":
         return (
           <Profil
             onKelimeler={() => git({ ad: "kelimeler" })}
+            onAvatar={() => setAvatarSec(true)}
+            onLig={() => git({ ad: "lig" })}
             paket={paket}
             kayit={kayit}
             hesap={hesap ?? null}
@@ -612,16 +621,18 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             [
               ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
               ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
+              ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
               ["profil", "/img/pp.webp", "Profil", () => git({ ad: "profil" })],
             ] as const
           ).map(([s, img, ad, f]) => (
-            <button key={s} className={s === sekme ? "on" : ""} onClick={f}>
-              <Image src={img} alt="" width={26} height={26} />
+            <button key={s} className={s === sekme ? "on" : ""} onClick={f} data-testid={`nav-${s}`}>
+              <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
               {ad}
             </button>
           ))}
         </nav>
       )}
+      {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
           <div className="mc" role="dialog" aria-modal="true" aria-label="Pollangu Rehberi">
@@ -1109,8 +1120,12 @@ function Profil({
   onDil,
   onSifirla,
   onKelimeler,
+  onAvatar,
+  onLig,
 }: {
   onKelimeler: () => void;
+  onAvatar: () => void;
+  onLig: () => void;
   paket: PaketIskeleti;
   kayit: Kayit;
   hesap: OturumOzeti;
@@ -1129,7 +1144,10 @@ function Profil({
   return (
     <div className="iki profil">
       <div className="iki-g">
-        <Logo />
+        <button className="profil-avatar" onClick={onAvatar} data-testid="avatar-sec">
+          <Avatar id={benimAvatarim(kayit)} boyut={120} etiket="Avatarın" />
+          <span>Değiştir</span>
+        </button>
         <h2>{p ? p.u : (hesap?.ad ?? "Misafir")}</h2>
         <p className="sub">
           {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
@@ -1152,6 +1170,19 @@ function Profil({
             Dil değiştir
           </button>
         </div>
+        <button className="kb-profil" onClick={onLig}>
+          <span className="kb-profil-ikon" aria-hidden>
+            🏔️
+          </span>
+          <span>
+            <small>LEADERBOARD</small>
+            <b>Lig ve sıralama</b>
+          </span>
+          <span className="kb-profil-say">
+            <b>{kayit.lig?.g ? "Gizli" : "Açık"}</b>
+            <small>görünürlük</small>
+          </span>
+        </button>
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
           <span className="kb-profil-ikon" aria-hidden>
             🌱

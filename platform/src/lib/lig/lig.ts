@@ -1,0 +1,151 @@
+/**
+ * Lider tablosu (Lig) kuralları. Saf ve testlidir; sunucu (`sunucu.ts`) ve uygulama aynı kuralı kullanır.
+ *
+ * Üç sıralama:
+ * - `hafta`: bu haftanın XP'si. Hafta pazartesi başlar (Türkiye saati), her pazartesi sıfırlanır.
+ *   Kaynak: `users/{uid}/istat/gunluk` günlük XP sayacı (`x`).
+ * - `seri`: güncel sulama serisi (son çalışma bugün ya da dünse; yoksa 0).
+ * - `cicek`: tüm zamanlarda 8 yaprağı da açılmış çiçek sayısı.
+ *
+ * Gizlilik: listede yalnız kullanıcı adı (ilk ad + soyadın baş harfi) ve avatar görünür; e-posta asla.
+ * Profilde "Sıralamada görünme" seçilirse kullanıcı hiçbir listede yer almaz.
+ */
+import type { Istat } from "@/lib/uygulama/istat";
+import { avatarGecerliMi, VARSAYILAN_AVATAR } from "./avatarlar";
+
+export const LIG_TURLERI = ["hafta", "seri", "cicek"] as const;
+export type LigTuru = (typeof LIG_TURLERI)[number];
+
+/** Dağda gösterilen kişi sayısı. */
+export const ZIRVE_SAYISI = 10;
+
+export type LigSatiri = { uid: string; ad: string; avatar: string; deger: number };
+/** `ilk`: ilk 10; `degerler`: listede olan herkesin değeri, büyükten küçüğe (kimlik yok, yalnız sıra hesabı için). */
+export type LigTablosu = { ilk: LigSatiri[]; degerler: number[] };
+export type LigVerisi = Record<LigTuru, LigTablosu> & { haftaBasi: number; zaman: number };
+
+/** Kullanıcının lig ayarı (`users/{uid}/lig/ayar` belgesi ve yerel kayıttaki `lig` alanı). */
+export type LigAyari = { a?: string; g?: boolean };
+
+export function ligAyarCoz(ham: unknown): LigAyari {
+  if (!ham || typeof ham !== "object") return {};
+  const h = ham as Record<string, unknown>;
+  const o: LigAyari = {};
+  if (avatarGecerliMi(h.a)) o.a = h.a;
+  if (typeof h.g === "boolean") o.g = h.g;
+  return o;
+}
+
+const GUN_MS = 864e5;
+/** Gün numarasının haftanın günü (0 = Pazartesi … 6 = Pazar). */
+const haftaGunu = (gun: number) => (new Date(gun * GUN_MS).getUTCDay() + 6) % 7;
+/** Bu haftanın pazartesisinin gün numarası. */
+export const haftaBasi = (gun: number) => gun - haftaGunu(gun);
+/** Ligin yenilenmesine kalan gün (pazartesi 00:00'a kadar; pazar günü 1). */
+export const yenilenmeyeKalan = (gun: number) => 7 - haftaGunu(gun);
+
+/** Bu hafta (pazartesiden bugüne) kazanılan XP. */
+export function haftalikXp(istat: Istat | undefined, bugun: number): number {
+  const bas = haftaBasi(bugun);
+  let t = 0;
+  for (const [g, v] of Object.entries(istat ?? {})) {
+    const n = Number(g);
+    if (n >= bas && n <= bugun) t += Math.max(0, Math.round(v?.x ?? 0));
+  }
+  return t;
+}
+
+/** "YYYY-AA-GG" gün dizesi. */
+const tarih = (gun: number) => new Date(gun * GUN_MS).toISOString().slice(0, 10);
+
+/** Güncel seri: son sulama bugün ya da dünse kayıtlı seri, değilse kırılmıştır (0). */
+export function guncelSeri(seri: { n?: unknown; last?: unknown } | undefined | null, bugun: number): number {
+  if (!seri || typeof seri.last !== "string" || typeof seri.n !== "number") return 0;
+  return seri.last >= tarih(bugun - 1) && seri.last <= tarih(bugun) ? Math.max(0, Math.round(seri.n)) : 0;
+}
+
+/**
+ * Listede görünen ad: kullanıcı adı ya da hesap adı. Birden çok kelimeyse ilk ad + soyadının
+ * baş harfi ("Ayşe Yılmaz" → "Ayşe Y."). Ad yoksa uid'den sabit bir takma ad.
+ */
+export function gorunenAd(ad: string | null | undefined, uid: string): string {
+  const k = (ad ?? "").replace(/\s+/g, " ").trim();
+  if (!k || k.includes("@")) return `Çiçekçi ${uid.slice(0, 4).toUpperCase()}`;
+  const p = k.split(" ");
+  const ilk = p[0]!.slice(0, 16);
+  return p.length > 1 ? `${ilk} ${p[p.length - 1]!.charAt(0).toLocaleUpperCase("tr")}.` : ilk;
+}
+
+export type LigGirdisi = {
+  uid: string;
+  ad: string | null;
+  ayar: LigAyari;
+  deger: Record<LigTuru, number>;
+};
+
+/** Girdilerden üç tabloyu kurar. Gizli olanlar ve değeri 0 olanlar listeye girmez. */
+export function siralamaKur(girdiler: LigGirdisi[], haftaBasiGun: number, zaman: number): LigVerisi {
+  const kur = (tur: LigTuru): LigTablosu => {
+    const satirlar = girdiler
+      .filter((g) => !g.ayar.g && g.deger[tur] > 0)
+      .map((g) => ({
+        uid: g.uid,
+        ad: gorunenAd(g.ad, g.uid),
+        avatar: g.ayar.a ?? VARSAYILAN_AVATAR,
+        deger: g.deger[tur],
+      }))
+      .sort((a, b) => b.deger - a.deger || a.ad.localeCompare(b.ad, "tr") || a.uid.localeCompare(b.uid));
+    return { ilk: satirlar.slice(0, ZIRVE_SAYISI), degerler: satirlar.map((s) => s.deger) };
+  };
+  return { hafta: kur("hafta"), seri: kur("seri"), cicek: kur("cicek"), haftaBasi: haftaBasiGun, zaman };
+}
+
+export type Yerlesim = {
+  /** Kullanıcı eklenmiş ilk 10 (kullanıcı ilk 10'daysa içinde `ben: true` ile). */
+  ilk: (LigSatiri & { ben?: boolean })[];
+  /** Kullanıcının sırası; değeri 0 ise (henüz listede değil) `null`. */
+  sira: number | null;
+  toplam: number;
+  /** Bir üst sıraya çıkmak için gereken fark (birinciyse ya da listede değilse `null`). */
+  ustSirayaFark: number | null;
+  /** İlk 10'a girmek için gereken fark (zaten içindeyse `null`). */
+  zirveyeFark: number | null;
+};
+
+/**
+ * Kullanıcıyı (yerel, en güncel değeriyle) tabloya yerleştirir. Sunucudaki değeri birkaç dakika
+ * eski olabilir; `sunucudakiDeger` verilirse o eski değer çıkarılıp yenisi konur. Misafir için de
+ * çalışır: "giriş yapsan burada olurdun" gösterilir.
+ */
+export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDeger?: number | null): Yerlesim {
+  const degerler = [...tablo.degerler];
+  if (sunucudakiDeger) {
+    const i = degerler.indexOf(sunucudakiDeger);
+    if (i >= 0) degerler.splice(i, 1);
+  }
+  const digerleri = tablo.ilk.filter((s) => s.uid !== ben.uid);
+  if (ben.deger <= 0) {
+    return {
+      ilk: digerleri.slice(0, ZIRVE_SAYISI),
+      sira: null,
+      toplam: degerler.length,
+      ustSirayaFark: null,
+      zirveyeFark: degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! + 1 : 1,
+    };
+  }
+  const ustte = degerler.filter((v) => v > ben.deger);
+  const sira = ustte.length + 1;
+  // Eşitlikte diğerleri önde kalır (sıra numarası yine aynıdır).
+  const ilk: Yerlesim["ilk"] = [...digerleri];
+  const yer = ilk.findIndex((s) => s.deger < ben.deger);
+  ilk.splice(yer < 0 ? ilk.length : yer, 0, { ...ben, ben: true });
+  const ustDeger = ustte.length ? Math.min(...ustte) : null;
+  const onuncu = degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! : null;
+  return {
+    ilk: ilk.slice(0, ZIRVE_SAYISI),
+    sira,
+    toplam: degerler.length + 1,
+    ustSirayaFark: ustDeger === null ? null : ustDeger - ben.deger + 1,
+    zirveyeFark: sira <= ZIRVE_SAYISI || onuncu === null ? null : onuncu - ben.deger + 1,
+  };
+}
