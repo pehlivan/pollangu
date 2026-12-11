@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { bosKayit, kayitOku, yedekKodu, yedektenYukle, type Kayit } from "./kayit";
+import {
+  BULUT_ALANLARI,
+  bosKayit,
+  bulutBelgesi,
+  kayitBirlestir,
+  kayitOku,
+  yedekKodu,
+  yedektenYukle,
+  type Kayit,
+} from "./kayit";
 import { SEVIYE_TESTI, testSeviyesi } from "./seviyeTesti";
 import { karistir, satirlaraBol, yaprakSirasi } from "./yardimci";
 
@@ -60,5 +69,39 @@ describe("yardımcılar", () => {
   it("satırlara böler", () => {
     expect(satirlaraBol("I would like to", 8)).toEqual(["I would", "like to"]);
     expect(satirlaraBol("I", 8)).toEqual(["I"]);
+  });
+});
+
+describe("bulut eşitleme", () => {
+  it("birleştirmede tamamlananlar birleşir, xp büyük olan, bulut alanları öncelikli", () => {
+    const yerel = { ...bosKayit(), xp: 50, done: { a: 1 }, guest: 1 as const, profile: { u: "Misafir" } };
+    const bulut = { ...bosKayit(), xp: 30, done: { b: 1 }, profile: { u: "Mustafa" }, last: { lv: 1, k: 2 } };
+    const s = kayitBirlestir(yerel, bulut);
+    expect(s.done).toEqual({ a: 1, b: 1 });
+    expect(s.xp).toBe(50);
+    expect(s.profile).toEqual({ u: "Mustafa" });
+    expect(s.last).toEqual({ lv: 1, k: 2 });
+    expect(s.guest).toBe(1);
+  });
+
+  it("bulut boşsa yerel kayıt olduğu gibi kalır", () => {
+    const yerel = { ...bosKayit(), xp: 5, done: { a: 1 } };
+    expect(kayitBirlestir(yerel, null)).toBe(yerel);
+  });
+
+  it("seri: daha yeni olan, aynı günse uzun olan; seviye testi en yüksek olan", () => {
+    const a = { ...bosKayit(), streak: { n: 9, last: "2026-12-01" }, placementLevel: 3 };
+    const b = { ...bosKayit(), streak: { n: 2, last: "2026-12-10" }, placementLevel: 1 };
+    expect(kayitBirlestir(a, b).streak).toEqual({ n: 2, last: "2026-12-10" });
+    expect(kayitBirlestir(a, b).placementLevel).toBe(3);
+    const c = { ...bosKayit(), streak: { n: 5, last: "2026-12-10" } };
+    expect(kayitBirlestir(b, c).streak).toEqual({ n: 5, last: "2026-12-10" });
+  });
+
+  it("bulut belgesi yalnız izinli alanları taşır, xp tam sayı olur", () => {
+    const k = { ...bosKayit(), xp: 12.6, done: { a: 1 }, mode: undefined, bilinmeyen: 1 } as never;
+    const d = bulutBelgesi(k);
+    expect(d).toEqual({ xp: 13, done: { a: 1 }, lang: "en" });
+    expect(BULUT_ALANLARI).toContain("profile");
   });
 });
