@@ -62,6 +62,9 @@ const SEVIYE_ACIKLAMA = [
   "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
 ];
 
+/** Yalnız girişsiz kullanıcının gördüğü açılış ekranları. */
+const GIRIS_ONCESI = new Set(["karsilama", "tanitim", "girisSecimi"]);
+
 type Ekran =
   | { ad: "karsilama" }
   | { ad: "tanitim"; i: number }
@@ -157,7 +160,10 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
       </div>
     );
 
-  const ekran: Ekran = ekranSecimi ?? (kayit.guest || hesap ? girisSonrasi(kayit) : { ad: "karsilama" });
+  // Next.js sayfa durumunu gezinmeler arasında korur: /giris'e gidip girişle dönülünce eski
+  // "Nasıl devam edelim?" seçimi kalmasın. Girişliyken giriş öncesi ekranlar hiç gösterilmez.
+  const secim = hesap && ekranSecimi && GIRIS_ONCESI.has(ekranSecimi.ad) ? null : ekranSecimi;
+  const ekran: Ekran = secim ?? (kayit.guest || hesap ? girisSonrasi(kayit) : { ad: "karsilama" });
   const sv = svSecimi ?? (kayit.last && paket.seviyeler[kayit.last.lv] ? kayit.last.lv : 0);
   const git = (e: Ekran) => {
     setEkran(e);
