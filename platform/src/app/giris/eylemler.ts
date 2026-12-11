@@ -24,14 +24,28 @@ export async function oturumAc(idToken: string): Promise<EylemSonucu> {
   if (typeof idToken !== "string" || idToken.length > 4096) return { tamam: false, hata: "gecersiz" };
   try {
     const t = await auth.verifyIdToken(idToken, true);
-    if (!tazeGirisMi(t.auth_time, Date.now())) return { tamam: false, hata: "eski-giris" };
+    if (!tazeGirisMi(t.auth_time, Date.now())) {
+      console.warn("[giris] oturumAc: eski giriş", { saglayici: t.firebase?.sign_in_provider });
+      return { tamam: false, hata: "eski-giris" };
+    }
     if (!epostaDogrulanmisMi(t)) return { tamam: false, hata: "eposta-dogrulanmadi" };
     const cerez = await auth.createSessionCookie(idToken, { expiresIn: OTURUM_SURESI_MS });
     (await cookies()).set(OTURUM_CEREZI, cerez, cerezSecenekleri(process.env.NODE_ENV === "production"));
     return { tamam: true };
-  } catch {
+  } catch (e) {
+    // Vercel günlüğünde nedeni görülsün (belirteç ya da kişisel veri yazılmaz).
+    console.error("[giris] oturumAc başarısız:", (e as { code?: string }).code ?? (e as Error).message);
     return { tamam: false, hata: "gecersiz" };
   }
+}
+
+/**
+ * İstemcide giriş başarısız olunca kodu Vercel günlüğüne düşürür; "giremedim" şikâyetlerinin
+ * nedenini görebilmek için. Yalnız hata kodu ve kaba tarayıcı türü yazılır.
+ */
+export async function girisHatasiBildir(kod: string, tarayici: string): Promise<void> {
+  const temiz = (s: unknown, n: number) => (typeof s === "string" ? s.replace(/[^\w/.:() -]/g, "").slice(0, n) : "?");
+  console.warn("[giris] istemci hatası:", temiz(kod, 80), "|", temiz(tarayici, 40));
 }
 
 /** Çerezi siler ve kullanıcının tüm oturumlarını (diğer cihazlar dahil) iptal eder. */

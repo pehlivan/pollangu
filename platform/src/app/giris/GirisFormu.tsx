@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { FirebaseError } from "firebase/app";
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   GoogleAuthProvider,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
+  type User,
   type UserCredential,
 } from "firebase/auth";
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
-import { oturumAc, oturumKapat } from "./eylemler";
+import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
+import { girisHatasiBildir, oturumAc, oturumKapat } from "./eylemler";
 
 const HATALAR: Record<string, string> = {
-  "auth/invalid-credential": "E-posta ya da şifre hatalı.",
+  "auth/invalid-credential":
+    "E-posta ya da şifre hatalı. Hesabını Google ile açtıysan yukarıdaki “Google ile devam et” düğmesini kullan.",
   "auth/invalid-email": "Geçerli bir e-posta yaz.",
   "auth/email-already-in-use": "Bu e-postayla zaten bir hesap var. Giriş yapmayı dene.",
   "auth/weak-password": "Şifre çok zayıf. En az 8 karakter, harf ve rakam kullan.",
@@ -28,10 +33,59 @@ const HATALAR: Record<string, string> = {
   "eposta-dogrulanmadi": "E-postan henüz doğrulanmadı. Gelen kutundaki bağlantıya tıkla, sonra tekrar giriş yap.",
   "auth/too-many-requests": "Çok fazla deneme oldu. Biraz sonra tekrar dene.",
   "auth/popup-blocked": "Tarayıcı açılır pencereyi engelledi. İzin verip tekrar dene.",
+  "auth/popup-closed-by-user": "Google penceresi kapandı, giriş tamamlanmadı. Tekrar dene.",
   "auth/network-request-failed": "Bağlantı sorunu. İnternetini kontrol et.",
+  "auth/unauthorized-domain": "Bu adresten giriş açık değil. pollangu.com adresinden dene.",
+  "auth/web-storage-unsupported":
+    "Tarayıcın girişin çalışması için gereken depolamayı kapatmış (gizli sekme ya da çerez engeli olabilir). Normal bir sekmede dene.",
+  "auth/operation-not-supported-in-this-environment":
+    "Bu tarayıcı Google girişini desteklemiyor. Sayfayı Chrome ya da Safari'de aç veya e-postayla giriş yap.",
+  "auth/user-cancelled": "Google girişi iptal edildi.",
+  "auth/internal-error":
+    "Google girişi şu an tamamlanamadı (bağlantı ya da tarayıcı engeli olabilir). Tekrar dene; olmazsa e-postayla giriş yap.",
+  "yonlendirme-sonucsuz":
+    "Google girişi bu tarayıcıda tamamlanamadı. Tekrar dene; olmazsa Chrome ya da Safari'de aç veya e-postayla giriş yap.",
+  "eski-giris": "Giriş zaman aşımına uğradı. Tekrar dene.",
+  gecersiz: "Giriş doğrulanamadı. Sayfayı yenileyip tekrar dene.",
   "sunucu-hazir-degil": "Hesap girişi henüz açılmadı. Şimdilik misafir olarak devam edebilirsin.",
 };
-const hataMetni = (kod: string) => HATALAR[kod] ?? "Giriş yapılamadı. Tekrar dene.";
+const hataMetni = (kod: string) => HATALAR[kod] ?? "Giriş yapılamadı. Tekrar dene; olmazsa e-postayla giriş yap.";
+
+/** Bu kodlarda açılır pencere hiç çalışamaz; aynı sekmede Google'a gidip dönmeyi deneriz. */
+const YONLENDIRMEYE_GEC = new Set(["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"]);
+/** Google'a yönlendirdiğimizi hatırlamak için: dönüşte sonuç gelmezse sessiz kalmayalım. */
+const YONLENDIRME_ISARETI = "pollangu-google-yonlendirme";
+
+/** Hata günlüğü için kaba tarayıcı türü (kişisel veri değil). */
+function tarayiciTuru(): string {
+  const ua = navigator.userAgent;
+  const ui = uygulamaIciTarayici(ua);
+  if (ui) return `uygulama-ici:${ui.ad}`;
+  const cihaz = /iPhone|iPad/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : "masaustu";
+  const ad = /Edg\//.test(ua)
+    ? "edge"
+    : /CriOS|Chrome\//.test(ua)
+      ? "chrome"
+      : /FxiOS|Firefox\//.test(ua)
+        ? "firefox"
+        : /Safari\//.test(ua)
+          ? "safari"
+          : "diger";
+  return `${cihaz}:${ad}`;
+}
+// Tarayıcı türü oturum boyunca değişmez: tek kez hesaplanır (useSyncExternalStore aynı nesneyi ister).
+let uygulamaIciOnbellek: UygulamaIci | null | undefined;
+function uygulamaIciOku() {
+  if (uygulamaIciOnbellek !== undefined) return uygulamaIciOnbellek;
+  // Ana ekrana eklenmiş site (PWA) iOS'ta da "Safari/" taşımaz ama uygulama içi tarayıcı değildir.
+  const ekranda =
+    window.matchMedia?.("(display-mode: standalone)").matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  return (uygulamaIciOnbellek = ekranda ? null : uygulamaIciTarayici(navigator.userAgent));
+}
+const abonelikYok = () => () => {};
+
+const bildir = (kod: string) => void girisHatasiBildir(kod, tarayiciTuru()).catch(() => {});
 
 /** Doğrulama bağlantısı tıklanınca kullanıcı giriş sayfasına döner. */
 const dogrulamaAyari = () => ({ url: `${window.location.origin}/giris` });
@@ -47,11 +101,34 @@ export function GirisFormu({ devam }: { devam: string }) {
   const [bilgi, setBilgi] = useState<string | null>(null);
   const [dogrulanmadi, setDogrulanmadi] = useState(false);
   const [bekliyor, basla] = useTransition();
+  const uygulamaIci = useSyncExternalStore(abonelikYok, uygulamaIciOku, () => null);
 
   // Auth'u sayfa açılırken hazırla: tıklamada ilk kez kurulursa signInWithPopup pencereyi
   // bir await'ten sonra açar ve tarayıcı bunu kullanıcı tıklaması saymayıp engeller.
   useEffect(() => {
     firebaseAuth().languageCode = "tr"; // doğrulama ve şifre e-postaları Türkçe gitsin
+    // Açılır pencere çalışmadığı için Google'a yönlendirildiysek dönüşte girişi burada tamamla.
+    let isaretli = false;
+    try {
+      isaretli = sessionStorage.getItem(YONLENDIRME_ISARETI) === "1";
+      sessionStorage.removeItem(YONLENDIRME_ISARETI);
+    } catch {
+      // depolama kapalı: işaret yok sayılır
+    }
+    if (!isaretli) return;
+    basla(async () => {
+      try {
+        const sonuc = await getRedirectResult(firebaseAuth());
+        if (sonuc) return tamamla(sonuc.user);
+        bildir("yonlendirme-sonucsuz");
+        setHata(hataMetni("yonlendirme-sonucsuz"));
+      } catch (e) {
+        const kod = (e as FirebaseError).code ?? "bilinmeyen";
+        bildir(kod);
+        setHata(hataMetni(kod));
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- yalnız ilk açılışta
   }, []);
 
   function temizle() {
@@ -61,33 +138,64 @@ export function GirisFormu({ devam }: { devam: string }) {
     setDogrulanmadi(false);
   }
 
-  function calistir(giris: () => Promise<UserCredential>) {
+  /** Firebase girişi olduktan sonra sunucu oturumunu açar ve uygulamaya geçer. */
+  async function tamamla(user: User) {
+    // Şifreyle açılan hesap, e-postası doğrulanmadan oturum açamaz (sunucu da ayrıca reddeder).
+    if (user.providerData.some((p) => p.providerId === "password") && !user.emailVerified) {
+      await signOut(firebaseAuth());
+      setHata(hataMetni("eposta-dogrulanmadi"));
+      setDogrulanmadi(true);
+      return;
+    }
+    setBilgi("Giriş yapılıyor…");
+    let sonuc = await oturumAc(await user.getIdToken());
+    // Geçici bir sunucu/ağ sorununda kullanıcıyı uğraştırmadan bir kez daha dene.
+    if (!sonuc.tamam && sonuc.hata === "gecersiz") sonuc = await oturumAc(await user.getIdToken(true));
+    if (!sonuc.tamam) {
+      bildir(`sunucu:${sonuc.hata}`);
+      await signOut(firebaseAuth());
+      setBilgi(null);
+      setHata(hataMetni(sonuc.hata));
+      setDogrulanmadi(sonuc.hata === "eposta-dogrulanmadi");
+      return;
+    }
+    router.replace(devam);
+    router.refresh();
+  }
+
+  function calistir(giris: () => Promise<UserCredential>, google = false) {
     temizle();
+    if (google) setBilgi("Açılan Google penceresinde hesabını seç…");
     basla(async () => {
       try {
         const { user } = await giris();
-        // Şifreyle açılan hesap, e-postası doğrulanmadan oturum açamaz (sunucu da ayrıca reddeder).
-        if (user.providerData.some((p) => p.providerId === "password") && !user.emailVerified) {
-          await signOut(firebaseAuth());
-          setHata(hataMetni("eposta-dogrulanmadi"));
-          setDogrulanmadi(true);
-          return;
-        }
-        const sonuc = await oturumAc(await user.getIdToken());
-        if (!sonuc.tamam) {
-          await signOut(firebaseAuth());
-          setHata(hataMetni(sonuc.hata));
-          setDogrulanmadi(sonuc.hata === "eposta-dogrulanmadi");
-          return;
-        }
-        router.replace(devam);
-        router.refresh();
+        await tamamla(user);
       } catch (e) {
-        const kod = (e as FirebaseError).code;
-        if (kod === "auth/popup-closed-by-user" || kod === "auth/cancelled-popup-request") return;
+        const kod = (e as FirebaseError).code ?? "bilinmeyen";
+        setBilgi(null);
+        // Art arda tıklamada önceki pencere iptal edilir: kullanıcıya hata değil.
+        if (kod === "auth/cancelled-popup-request") return;
+        if (google && YONLENDIRMEYE_GEC.has(kod)) {
+          bildir(`${kod}>yonlendirme`);
+          try {
+            sessionStorage.setItem(YONLENDIRME_ISARETI, "1");
+          } catch {
+            // depolama kapalı: dönüşte yine getRedirectResult denenmez, hata mesajı gösterilir
+          }
+          setBilgi("Google'a yönlendiriliyorsun…");
+          await signInWithRedirect(firebaseAuth(), googleSaglayici());
+          return;
+        }
+        if (kod !== "auth/popup-closed-by-user") bildir(kod);
         setHata(hataMetni(kod));
       }
     });
+  }
+
+  function googleIleGir() {
+    // Uyarı zaten görünüyor; Google'ın hata sayfasına göndermeyelim.
+    if (uygulamaIci) return;
+    calistir(() => signInWithPopup(auth(), googleSaglayici()), true);
   }
 
   /** Yeni hesap: kuralları denetle, hesabı aç, doğrulama e-postası gönder, oturumu kapat. */
@@ -167,11 +275,13 @@ export function GirisFormu({ devam }: { devam: string }) {
       <button
         type="button"
         disabled={bekliyor}
-        onClick={() => calistir(() => signInWithPopup(auth(), new GoogleAuthProvider()))}
+        onClick={googleIleGir}
         className="flex items-center justify-center gap-3 rounded-full border-2 border-teal/25 bg-white px-6 py-3 font-marka text-xl text-teal shadow-[0_4px_0_rgb(50_117_133/0.2)] hover:bg-teal/5 disabled:opacity-60"
       >
         Google ile devam et
       </button>
+
+      {uygulamaIci && <UygulamaIciUyarisi ui={uygulamaIci} />}
 
       <div className="flex items-center gap-3 text-sm text-teal-koyu/60">
         <span className="h-px flex-1 bg-teal/20" /> ya da <span className="h-px flex-1 bg-teal/20" />
@@ -280,6 +390,50 @@ export function GirisFormu({ devam }: { devam: string }) {
       >
         {kip === "giris" ? "Hesabın yok mu? Kayıt ol" : "Zaten hesabın var mı? Giriş yap"}
       </button>
+    </div>
+  );
+}
+
+/** Hesap seçimini her seferinde sor: telefonda birden çok Google hesabı olanlar yanlışına takılmasın. */
+function googleSaglayici() {
+  const s = new GoogleAuthProvider();
+  s.setCustomParameters({ prompt: "select_account" });
+  return s;
+}
+
+/** Instagram/WhatsApp gibi uygulamaların içindeki tarayıcıda Google girişi engellidir. */
+function UygulamaIciUyarisi({ ui }: { ui: UygulamaIci }) {
+  const [kopyalandi, setKopyalandi] = useState(false);
+  const adres = typeof window === "undefined" ? "" : window.location.href;
+  const chrome = ui.android ? chromeBaglantisi(adres) : null;
+  const uygulama = ui.ad === "uygulama" ? "Bu uygulamanın" : `${ui.ad} uygulamasının`;
+  return (
+    <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
+      <p className="font-semibold">Google ile giriş burada çalışmaz</p>
+      <p>
+        {uygulama} içindeki tarayıcıda Google girişe izin vermiyor. Sayfayı {ui.ios ? "Safari’de" : "Chrome’da"} aç,
+        Google ile oradan gir. E-posta ile giriş burada da çalışır.
+      </p>
+      {ui.ios && <p>Sağ üstteki ya da alttaki ••• menüsünden “Tarayıcıda aç” / “Safari’de aç” seç.</p>}
+      <div className="flex flex-wrap gap-2">
+        {chrome && (
+          <a href={chrome} className="rounded-full bg-teal px-4 py-2 font-semibold text-white">
+            Chrome’da aç
+          </a>
+        )}
+        <button
+          type="button"
+          className="rounded-full border-2 border-teal/30 px-4 py-2 font-semibold text-teal"
+          onClick={() => {
+            navigator.clipboard?.writeText(adres).then(
+              () => setKopyalandi(true),
+              () => setKopyalandi(false),
+            );
+          }}
+        >
+          {kopyalandi ? "Bağlantı kopyalandı" : "Bağlantıyı kopyala"}
+        </button>
+      </div>
     </div>
   );
 }
