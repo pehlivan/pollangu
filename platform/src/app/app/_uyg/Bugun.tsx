@@ -1,0 +1,145 @@
+"use client";
+
+import Image from "next/image";
+import type { PaketIskeleti } from "@/lib/icerik/sema";
+import { grupBasligi } from "@/lib/icerik/yardimci";
+import { bugunkuXp, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_CICEK } from "@/lib/ogrenme/gunluk";
+import { kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
+import type { Kayit } from "@/lib/uygulama/kayit";
+
+const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
+
+function selam(saat: number) {
+  if (saat >= 5 && saat < 12) return "Günaydın";
+  if (saat >= 12 && saat < 18) return "İyi günler";
+  return "İyi akşamlar";
+}
+
+/** "Bugün" sekmesi: günlük hedef halkası, seri, bugünkü XP ve kaldığın yerden devam. */
+export function Bugun({
+  paket,
+  kayit,
+  dil,
+  onDevam,
+  onBahce,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  dil: string;
+  onDevam: (lv: number, k: number) => void;
+  onBahce: () => void;
+}) {
+  const simdi = new Date();
+  const o = gunlukOzet(kayit, gunNo(simdi));
+  const hedef = devamHedefi(paket, kayit, kayit.last);
+  const seviye = paket.seviyeler[hedef.lv]!;
+  const kalip = seviye.kaliplar[hedef.k]!;
+  const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);
+  const kalan = o.hedef - o.yaprak;
+  const bugunStr = simdi.toLocaleDateString("sv-SE");
+  const seriBugun = kayit.streak?.last === bugunStr;
+  const xpBugun = bugunkuXp(kayit.bugun, bugunStr);
+  const seri = kayit.streak?.n ?? 0;
+  const ad = kayit.profile?.u;
+  // Halka: r=52 → çevre ≈ 326,7
+  const cevre = 2 * Math.PI * 52;
+
+  return (
+    <div className="bugun">
+      <div className="bg-sol">
+        <div
+          className={`bg-halka${o.tamam ? " tamam" : ""}`}
+          role="img"
+          aria-label={`Günlük hedef: ${o.yaprak} / ${o.hedef} yaprak`}
+        >
+          <svg viewBox="0 0 120 120" aria-hidden>
+            <circle className="iz" cx="60" cy="60" r="52" />
+            <circle
+              className="dolu"
+              cx="60"
+              cy="60"
+              r="52"
+              strokeDasharray={cevre}
+              strokeDashoffset={cevre * (1 - o.oran)}
+            />
+          </svg>
+          <Image className="bg-maskot" src="/img/pp.webp" alt="" width={160} height={160} priority />
+        </div>
+        <div className="bg-sayilar">
+          <p className="bg-sayi" data-testid="gunluk">
+            <b>{o.yaprak}</b> / {o.hedef} yaprak
+          </p>
+          <p className="bg-hedef">Günlük hedef: {GUNLUK_HEDEF_CICEK} çiçek</p>
+        </div>
+      </div>
+
+      <div className="bg-sag">
+        <div className="eyebrow">
+          BUGÜN • {simdi.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}
+        </div>
+        <h2>
+          {selam(simdi.getHours())}
+          {ad ? `, ${ad}` : ""}!
+        </h2>
+        <p className="bg-mesaj">
+          {o.tamam
+            ? "Bugünkü hedef tamam! Bahçen pırıl pırıl. Devam etmek istersen en çok XP konuşmada: yaprak başına +20."
+            : o.yaprak === 0
+              ? seri && !seriBugun
+                ? `Serin ${seri} gün. Bugün bir yaprak aç, seri devam etsin.`
+                : "Bugün ilk yaprağını aç, bahçeni sula."
+              : `Harika gidiyorsun! Hedefe ${kalan} yaprak kaldı.`}
+        </p>
+
+        <div className="bg-kartlar">
+          <div className="bg-kart seri">
+            <span aria-hidden>💧</span>
+            <b data-testid="bugun-seri">{seri}</b>
+            <small>günlük seri</small>
+          </div>
+          <div className="bg-kart xp">
+            <span aria-hidden>☀️</span>
+            <b>+{xpBugun}</b>
+            <small>bugünkü XP</small>
+          </div>
+          <div className="bg-kart cicek">
+            <span aria-hidden>🌸</span>
+            <b>
+              {Math.min(o.cicek, GUNLUK_HEDEF_CICEK)}/{GUNLUK_HEDEF_CICEK}
+            </b>
+            <small>bugünkü çiçek</small>
+          </div>
+        </div>
+
+        <div className="bg-devam">
+          <Image
+            className="stg"
+            src={`/img/stage-${EVRE[hedef.lv] ?? "forest"}-3.webp`}
+            alt=""
+            width={64}
+            height={64}
+          />
+          <div className="bg-devam-yazi">
+            <small>KALDIĞIN YER • {seviye.ad.toLocaleUpperCase("tr")}</small>
+            <b lang={dil}>{kalip.kalip}</b>
+            <span>
+              {grupBasligi(kalip.grup)} • Çiçek {hedef.k + 1}/{seviye.kaliplar.length} • {biten}/{kalip.ogeler.length}{" "}
+              yaprak
+            </span>
+            <i className="bg-bar">
+              <i style={{ width: `${(biten / kalip.ogeler.length) * 100}%` }} />
+            </i>
+          </div>
+        </div>
+        <div className="bg-dugmeler">
+          <button className="btn" onClick={() => onDevam(hedef.lv, hedef.k)}>
+            {biten ? "Kaldığın yerden devam et" : "Çiçeğe başla"}
+          </button>
+          <button className="btn ghost" onClick={onBahce}>
+            Bahçeye git
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

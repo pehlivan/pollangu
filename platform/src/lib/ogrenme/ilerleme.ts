@@ -72,12 +72,30 @@ export function seriGuncelle(seri: Ilerleme["streak"], simdi: Date): NonNullable
   return { n: s.last === dun ? s.n + 1 : 1, last: bugun };
 }
 
+/**
+ * Tamamlanan cümleleri birleştirir. Değer sulama günü (sayı) ise daha yeni olan kalır;
+ * böylece tarihsiz eski değer (1/true) yeni tarihin üstüne yazılmaz.
+ */
+export function doneBirlestir(a: Ilerleme["done"], b: Ilerleme["done"]): Ilerleme["done"] {
+  const o: Ilerleme["done"] = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const eski = o[k];
+    o[k] =
+      typeof eski === "number" && typeof v === "number"
+        ? Math.max(eski, v)
+        : typeof eski === "number" && eski > 1
+          ? eski
+          : v;
+  }
+  return o;
+}
+
 /** Bulut ve yerel ilerlemeyi birleştirir: tamamlananlar birleşir, XP en yükseği alınır. */
 export function ilerlemeBirlestir(bulut: Ilerleme, yerel: Ilerleme): Ilerleme {
   return {
     ...bulut,
     ...yerel,
-    done: { ...bulut.done, ...yerel.done },
+    done: doneBirlestir(bulut.done, yerel.done),
     xp: Math.max(bulut.xp || 0, yerel.xp || 0),
   };
 }

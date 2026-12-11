@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { seriGuncelle } from "@/lib/ogrenme/ilerleme";
+import { gunDizesi, seriGuncelle } from "@/lib/ogrenme/ilerleme";
+import { bugunkuXpEkle, gunNo } from "@/lib/ogrenme/gunluk";
 import type { DocumentReference } from "firebase/firestore";
 import { istemciBelirteci } from "@/app/giris/eylemler";
 import {
@@ -63,12 +64,13 @@ export const useKayit = (): Kayit | null => useSyncExternalStore(abone, oku, () 
 /** Kaydı değiştirir ve saklar. */
 export const guncelle = (f: (k: Kayit) => Kayit) => yaz(f(oku()));
 
-/** Doğru cevap: cümleyi tamamlandı say, +XP, günlük seri. */
+/** Doğru cevap: cümleyi tamamlandı say (değer: sulandığı gün), +XP, günlük seri. */
 export const dogruCevap = (anahtar: string, xp: number) =>
   guncelle((k) => ({
     ...k,
     xp: k.xp + xp,
-    done: { ...k.done, [anahtar]: 1 },
+    done: { ...k.done, [anahtar]: gunNo(new Date()) },
+    bugun: bugunkuXpEkle(k.bugun, xp, gunDizesi(new Date())),
     streak: seriGuncelle(k.streak, new Date()),
   }));
 

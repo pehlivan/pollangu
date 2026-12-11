@@ -43,14 +43,15 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
     // Küçük harf ve noktalama farkı tolere edilir
     await page.getByLabel("Cümleni yaz").fill(`${cumle!.toLowerCase()}.`);
     await page.getByRole("button", { name: "Kontrol et" }).click();
-    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 10));
+    // Yazma: yaprak başına 15 XP
+    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15));
   }
   await expect(page.getByRole("heading", { name: "Sen bir tohumsun" })).toBeVisible();
   await page.getByRole("button", { name: "Sonra" }).click();
   await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
 
   await page.reload();
-  await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 10));
+  await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 15));
   await expect(page.getByTestId("seri")).toHaveText("1");
   expect(hatalar).toEqual([]);
 });
@@ -64,6 +65,10 @@ test("okuma: yanlış yaprak XP vermez, İngilizce I büyük harfle İ olmaz", a
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await page.locator(".gpcard").first().click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  // Sekmeler öğrenme sırasında; çiçek dinlemeyle açılır
+  await expect(page.getByRole("tab")).toHaveText(["Dinleme", "Okuma", "Yazma", "Konuşma"]);
+  await expect(page.getByRole("tab", { name: "Dinleme" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("tab", { name: "Okuma" }).click();
   const tr = (await page.getByTestId("hedef").textContent())!.trim();
   const kalip = trEn.seviyeler[0]!.kaliplar[0]!;
   const dogru = kalip.ogeler.findIndex((o) => o.ceviri === tr);
@@ -117,7 +122,7 @@ test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", asyn
       localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
   });
   await page.goto("/app");
-  await page.getByRole("button", { name: "Pollangu" }).click();
+  await page.getByRole("button", { name: "Profil", exact: true }).click();
   await page.getByRole("button", { name: "Profil oluştur" }).click();
   await page.getByLabel("Kullanıcı adı").fill("A");
   await page.getByLabel("Yaş").fill("12a");
@@ -129,7 +134,24 @@ test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", asyn
   await page.getByLabel("Meslek").fill("Öğretmen");
   await page.getByRole("button", { name: "Hoş geldin!" }).click();
   await expect(page.getByRole("heading", { name: /Merhaba, Ayşe Nur!/ })).toBeVisible();
-  await page.getByRole("button", { name: "Pollangu" }).click();
+  await page.getByRole("button", { name: "Profil", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ayşe Nur" })).toBeVisible();
   await expect(page.getByText("25 yaş · Öğretmen")).toBeVisible();
+});
+
+test("menü Bahçe · Bugün · Profil; Bugün günlük hedefi gösterir ve kaldığın yere götürür", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  const menu = page.locator(".uyg-nav");
+  await expect(menu.getByRole("button")).toHaveText(["Bahçe", "Bugün", "Profil"]);
+  await expect(page.getByTestId("seviyeler")).toBeVisible();
+  await menu.getByRole("button", { name: "Bugün" }).click();
+  await expect(page.getByTestId("gunluk")).toHaveText("0 / 24 yaprak");
+  await page.getByRole("button", { name: "Çiçeğe başla" }).click();
+  await expect(page.getByTestId("hedef")).toBeVisible();
+  expect(hatalar).toEqual([]);
 });

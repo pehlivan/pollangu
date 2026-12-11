@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Ilerleme } from "@/lib/ogrenme/ilerleme";
+import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -21,6 +21,11 @@ export type Kayit = Ilerleme & {
   auto?: boolean;
   placementScore?: number;
   placementAt?: string;
+  /**
+   * Bugün kazanılan XP (yalnız bu cihazda; buluta yazılmaz, Firestore kuralında yok).
+   * `d` yerel tarih (YYYY-AA-GG); başka güne aitse bugün 0 sayılır.
+   */
+  bugun?: { d: string; xp: number };
 };
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;
@@ -127,7 +132,7 @@ export function kayitBirlestir(yerel: Kayit, bulut: Kayit | null): Kayit {
   const sonuc: Kayit = {
     ...yerel,
     ...tanimli,
-    done: { ...bulut.done, ...yerel.done },
+    done: doneBirlestir(bulut.done, yerel.done),
     xp: Math.max(yerel.xp || 0, bulut.xp || 0),
   };
   if (seri) sonuc.streak = seri;

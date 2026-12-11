@@ -41,28 +41,32 @@ const KOY = [
   { gorsel: "onb-3", w: 362, ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
 ];
 
-const BECERILER: { ad: string; metin: string; ikon: React.ReactNode }[] = [
-  {
-    ad: "Okuma",
-    metin: "Yaprağı sürükleyip çiçeğe bırak ya da dokunarak seç.",
-    ikon: (
-      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5" />
-    ),
-  },
+const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode }[] = [
   {
     ad: "Dinleme",
+    xp: 5,
     metin: "Cümleyi dinle, doğru kelimeyi seç.",
     ikon: (
       <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2v-3Zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z" />
     ),
   },
   {
+    ad: "Okuma",
+    xp: 10,
+    metin: "Yaprağı sürükleyip çiçeğe bırak ya da dokunarak seç.",
+    ikon: (
+      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15.5" />
+    ),
+  },
+  {
     ad: "Yazma",
+    xp: 15,
     metin: "Türkçesini gör, İngilizce cümleyi kendin yaz.",
     ikon: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Zm9.5-13.5 4 4" />,
   },
   {
     ad: "Konuşma",
+    xp: 20,
     metin: "Türkçesini gör, cümleyi sesli söyle.",
     ikon: <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 9a7 7 0 0 0 14 0M12 19v3" />,
   },
@@ -289,7 +293,7 @@ function Beceriler() {
           koyu
           ust="Dört beceri"
           baslik="Aynı çiçek, dört yol"
-          alt="Her çiçeği istediğin beceriyle çalış. Hangisini seçersen seç, her doğru cevap aynı XP'yi kazandırır."
+          alt="Önce dinle, sonra oku, yaz ve söyle. Amaç konuşmak: en çok XP konuşmadan gelir."
         />
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BECERILER.map((b, i) => (
@@ -300,6 +304,7 @@ function Beceriler() {
                 </svg>
               </span>
               <h3 className="mt-5 font-marka text-3xl text-teal">{b.ad}</h3>
+              <span className="beceri-xp">+{b.xp} XP</span>
               <p className="mt-2 text-teal-koyu/75">{b.metin}</p>
             </li>
           ))}
@@ -353,7 +358,7 @@ function Hikaye() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-3" data-belir>
           {[
-            ["☀️", "XP", "Her doğru cümle +10 XP. Güneşi topla, büyümeni izle."],
+            ["☀️", "XP", "Doğru cümle başına 5 ile 20 XP; en çoğu konuşmada. Güneşi topla, büyümeni izle."],
             ["💧", "Seri", "Her gün sula, serin uzasın. Az ama her gün."],
             ["🌸", "Bahçe", "Sekiz yaprağı dolan her çiçek bahçende açar."],
           ].map(([ikon, ad, metin]) => (
