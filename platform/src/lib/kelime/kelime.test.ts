@@ -84,6 +84,14 @@ describe("kelime sözlüğü (içerikten üretilen)", () => {
     expect(sozluk.kelimeler.student?.ipa).toBe("ˈstudənt");
   });
 
+  it("Mustafa'nın kaynağındaki anlamlar sözlüğe geçti", () => {
+    expect(sozluk.kelimeler.know?.a?.tr).toBe("bilmek, tanımak");
+    expect(sozluk.kelimeler.like?.a?.tr).toBe("sevmek, gibi");
+    // "hated" yanlışlıkla "hat"a inmez.
+    expect(sozluk.kelimeler.hat).toBeUndefined();
+    expect(sozluk.kelimeler.hate?.t).toEqual(["verb"]);
+  });
+
   it("anlamlar uydurulmaz: yalnız kaynak dosyadan, bilinen ana dil kodlarıyla", () => {
     for (const k of Object.values(sozluk.kelimeler))
       for (const [dil, m] of Object.entries(k.a ?? {})) {
@@ -306,7 +314,9 @@ describe("tekrar soruları", () => {
   const student = liste.find((k) => k.id === "student")!;
 
   it("anlam yoksa İngilizce → anlam sorusu gerçek cümle çevirilerinden seçtirir", () => {
-    const s = soruUret("anlam", student, liste, ornekler, "tr", () => 0.3);
+    const anlamsiz = liste.map((k) => ({ ...k, s: { ...k.s, a: undefined } }));
+    const k = anlamsiz.find((x) => x.id === "student")!;
+    const s = soruUret("anlam", k, anlamsiz, ornekler, "tr", () => 0.3);
     expect(s.tur).toBe("anlam");
     if (s.tur !== "anlam") return;
     expect(s.ipucu).toBe("cumle");

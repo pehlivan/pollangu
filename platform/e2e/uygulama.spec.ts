@@ -277,8 +277,8 @@ test("Kelime Bahçem: tamamlanan çiçeğin kelimeleri profilde, kart, favori ve
   await expect(kart).toContainText("I am a student");
   await expect(kart).toContainText("Ben bir öğrenciyim");
   await expect(kart).toContainText("/ˈstudənt/");
-  // Anlam kaynağı henüz boş: tahmin gösterilmez.
-  await expect(kart).toContainText("Anlam henüz eklenmedi");
+  // Anlam, kelimeler.xlsx kaynağından gelir.
+  await expect(kart).toContainText("öğrenci");
   await kart.getByRole("button", { name: "☆ Favorilere ekle" }).click();
   await kart.getByRole("radio", { name: /Öğrendim/ }).click();
   await page.keyboard.press("Escape");

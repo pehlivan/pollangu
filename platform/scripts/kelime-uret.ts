@@ -60,10 +60,27 @@ function temelBicim(j: Jeton, tur: Tur): string {
   if (j.normal === "i") return "I";
   if (j.normal === "n't") return "not";
   if (j.pos === "MD") return j.normal.replace(/^wo$/, "will").replace(/^ca$/, "can");
-  if (tur === "verb") return lemmatizer.verb(j.normal);
+  if (tur === "verb") return fiilKoku(j.normal);
   if (tur === "noun") return lemmatizer.noun(j.normal);
   if (tur === "adjective" && /^JJ[RS]$/.test(j.pos)) return lemmatizer.adjective(j.normal);
   return j.normal;
+}
+
+/**
+ * Fiilin temel biçimi. Lemmatizer bazen sözlükte fiil olmayan bir köke iner ("hated" → "hat"):
+ * o zaman sözlükte fiil olan bir aday aranır ("hate").
+ */
+function fiilKoku(sozcuk: string): string {
+  const fiilMi = (s: string) => (lexicon[s] ?? []).some((t) => t.startsWith("VB"));
+  const kok = lemmatizer.verb(sozcuk);
+  if (kok === sozcuk || fiilMi(kok) || Object.hasOwn(duzensizFiil, sozcuk)) return kok;
+  const aday = [
+    sozcuk.replace(/d$/, ""),
+    sozcuk.replace(/ed$/, ""),
+    sozcuk.replace(/ing$/, "e"),
+    sozcuk.replace(/ing$/, ""),
+  ];
+  return aday.find((a) => a !== sozcuk && fiilMi(a)) ?? kok;
 }
 
 function ipa(metin: string): string | undefined {
@@ -141,7 +158,16 @@ async function main() {
       if (!kelime) continue;
       const turler = hucre("Tür")
         .split(/[,;/]/)
-        .map((t) => turAdindan.get(t.trim().toLocaleLowerCase("tr")))
+        // "verb (modal)", "ordinal number" gibi açıklamalı yazımlar da kabul edilir.
+        .map((t) =>
+          turAdindan.get(
+            t
+              .replace(/\(.*?\)/g, "")
+              .replace(/^\s*ordinal\s+/i, "")
+              .trim()
+              .toLocaleLowerCase("tr"),
+          ),
+        )
         .filter((t): t is Tur => !!t);
       const anlam: Record<string, string> = {};
       for (const h of anlamBasliklari) if (hucre(h)) anlam[ANLAM_SUTUNLARI[h]!] = hucre(h);
