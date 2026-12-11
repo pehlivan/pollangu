@@ -2,6 +2,7 @@ import { z } from "zod";
 import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { Istat } from "@/lib/uygulama/istat";
 import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
+import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -38,6 +39,11 @@ export type Kayit = Ilerleme & {
    * `users/{uid}/kelime/bahce` belgesiyle eşitlenir. Yedek koduyla birlikte taşınır.
    */
   kelime?: KelimeBahcesi;
+  /**
+   * Lig ayarı: seçilen çiçek avatarı (`a`) ve "Sıralamada görünme" (`g`). Ana belgeye yazılmaz;
+   * girişliyse ayrı `users/{uid}/lig/ayar` belgesiyle eşitlenir (bkz. `lib/lig/lig.ts`).
+   */
+  lig?: LigAyari;
 };
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;
@@ -62,6 +68,7 @@ export function kayitCoz(ham: unknown): Kayit | null {
   const k = { ...bosKayit(), ...(s.data as Partial<Kayit>) } as Kayit;
   if (k.mode && !BECERILER.includes(k.mode)) delete k.mode;
   if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
+  if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
   return k;
 }
 

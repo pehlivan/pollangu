@@ -24,12 +24,17 @@ export async function oturumAc(idToken: string): Promise<EylemSonucu> {
   if (typeof idToken !== "string" || idToken.length > 4096) return { tamam: false, hata: "gecersiz" };
   try {
     const t = await auth.verifyIdToken(idToken, true);
-    if (!tazeGirisMi(t.auth_time, Date.now())) return { tamam: false, hata: "eski-giris" };
+    if (!tazeGirisMi(t.auth_time, Date.now())) {
+      console.warn("oturumAc eski-giris", Math.round(Date.now() / 1000 - t.auth_time));
+      return { tamam: false, hata: "eski-giris" };
+    }
     if (!epostaDogrulanmisMi(t)) return { tamam: false, hata: "eposta-dogrulanmadi" };
     const cerez = await auth.createSessionCookie(idToken, { expiresIn: OTURUM_SURESI_MS });
     (await cookies()).set(OTURUM_CEREZI, cerez, cerezSecenekleri(process.env.NODE_ENV === "production"));
     return { tamam: true };
-  } catch {
+  } catch (e) {
+    // Belirteç yazılmaz; yalnız hata kodu (Vercel günlüğünde giriş sorunlarını görebilmek için).
+    console.error("oturumAc", (e as { code?: string }).code ?? (e as Error).message);
     return { tamam: false, hata: "gecersiz" };
   }
 }

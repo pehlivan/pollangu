@@ -196,7 +196,7 @@ test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", asyn
   await expect(page.getByText("25 yaş · Öğretmen")).toBeVisible();
 });
 
-test("menü Bahçe · Bugün · Profil; Bugün günlük hedefi gösterir ve kaldığın yere götürür", async ({ page }) => {
+test("menü Bahçe · Bugün · Lig · Profil; Bugün günlük hedefi gösterir ve kaldığın yere götürür", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
@@ -204,12 +204,39 @@ test("menü Bahçe · Bugün · Profil; Bugün günlük hedefi gösterir ve kald
   });
   await page.goto("/app");
   const menu = page.locator(".uyg-nav");
-  await expect(menu.getByRole("button")).toHaveText(["Bahçe", "Bugün", "Profil"]);
+  await expect(menu.getByRole("button")).toHaveText(["Bahçe", "Bugün", "Lig", "Profil"]);
   await expect(page.getByTestId("seviyeler")).toBeVisible();
   await menu.getByRole("button", { name: "Bugün" }).click();
   await expect(page.getByTestId("gunluk")).toHaveText("0 / 24 yaprak");
   await page.getByRole("button", { name: "Çiçeğe başla" }).click();
   await expect(page.getByTestId("hedef")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("Lig: misafir dağı ve kendi yerini görür, avatar seçer; giriş çağrısı var", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1, profile: { u: "Ayşe", j: "Doktor" } }),
+      );
+  });
+  await page.goto("/app");
+  await page.getByTestId("nav-lig").click();
+  await expect(page.getByRole("heading", { name: "Zirvedeki çiçekler" })).toBeVisible();
+  // Servis hesabı yok: liste boş, kullanıcı henüz listede değil ama giriş çağrısını görür.
+  await expect(page.getByTestId("lig-durum")).toContainText("Henüz listede değilsin");
+  await expect(page.getByRole("link", { name: /lige katıl/ })).toHaveAttribute("href", "/giris?devam=/app");
+  await page.getByRole("tab", { name: /Seri/ }).click();
+  await expect(page.getByRole("tab", { name: /Seri/ })).toHaveAttribute("aria-selected", "true");
+  // Meslekten önerilen avatar (Doktor); başka biri seçilince kalıcı olur.
+  await page.getByRole("button", { name: "Avatarını değiştir" }).click();
+  await expect(page.getByRole("dialog", { name: "Avatarını seç" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Doktor" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Aşçı" }).click();
+  await page.getByRole("button", { name: "Tamam" }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!).lig)).toEqual({ a: "asci" });
   expect(hatalar).toEqual([]);
 });
 

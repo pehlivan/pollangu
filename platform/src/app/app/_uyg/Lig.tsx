@@ -1,0 +1,391 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { PaketIskeleti } from "@/lib/icerik/sema";
+import type { Kayit } from "@/lib/uygulama/kayit";
+import { gunNo } from "@/lib/ogrenme/gunluk";
+import { tamamlananCicekler } from "@/lib/kelime/bahce";
+import { AVATARLAR, avatarBul, avatarOner } from "@/lib/lig/avatarlar";
+import {
+  gorunenAd,
+  guncelSeri,
+  haftalikXp,
+  kendiniYerlestir,
+  yenilenmeyeKalan,
+  ZIRVE_SAYISI,
+  type LigTuru,
+  type LigSatiri,
+} from "@/lib/lig/lig";
+import type { OturumOzeti } from "@/app/giris/eylemler";
+import { Avatar, AvatarGovde } from "./Avatar";
+import { ligAyarla } from "./depo";
+import { ligGetir, type LigCevabi } from "./ligEylem";
+
+const TURLER: { tur: LigTuru; ad: string; simge: string; birim: string }[] = [
+  { tur: "hafta", ad: "Bu hafta", simge: "☀️", birim: "XP" },
+  { tur: "seri", ad: "Seri", simge: "💧", birim: "gün" },
+  { tur: "cicek", ad: "Çiçek", simge: "🌸", birim: "çiçek" },
+];
+
+/** Dağdaki 10 durak: zirvede 1., aşağı indikçe sıra büyür (viewBox 360×300). */
+const DURAK: [number, number][] = [
+  [180, 50],
+  [134, 96],
+  [226, 96],
+  [100, 146],
+  [180, 150],
+  [260, 146],
+  [66, 200],
+  [140, 206],
+  [220, 206],
+  [294, 200],
+];
+const MADALYA = ["#ffcc4d", "#cfd8dc", "#e9a46a"];
+
+/** Kullanıcının kendi (yerel, en güncel) değerleri. */
+export function benimDegerlerim(paket: PaketIskeleti, kayit: Kayit): Record<LigTuru, number> {
+  const bugun = gunNo(new Date());
+  return {
+    hafta: haftalikXp(kayit.istat, bugun),
+    seri: guncelSeri(kayit.streak, bugun),
+    cicek: tamamlananCicekler(paket, kayit.done, bugun).length,
+  };
+}
+
+export const benimAvatarim = (kayit: Kayit) => kayit.lig?.a ?? avatarOner(kayit.profile);
+
+export function Lig({
+  paket,
+  kayit,
+  hesap,
+  onAvatar,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  hesap: OturumOzeti;
+  onAvatar: () => void;
+}) {
+  const [tur, setTur] = useState<LigTuru>("hafta");
+  const [cevap, setCevap] = useState<LigCevabi | undefined>(undefined);
+  const [liste, setListe] = useState(false);
+  useEffect(() => {
+    let iptal = false;
+    ligGetir()
+      .then((c) => !iptal && setCevap(c))
+      .catch(() => !iptal && setCevap(null));
+    return () => {
+      iptal = true;
+    };
+  }, []);
+
+  const t = TURLER.find((x) => x.tur === tur)!;
+  const gizli = kayit.lig?.g === true;
+  const degerim = benimDegerlerim(paket, kayit)[tur];
+  const uid = hesap?.uid ?? "misafir";
+  const ben: LigSatiri = {
+    uid,
+    ad: kayit.profile?.u || hesap?.ad ? gorunenAd(kayit.profile?.u || hesap?.ad, uid) : "Sen",
+    avatar: benimAvatarim(kayit),
+    deger: gizli ? 0 : degerim,
+  };
+  const tablo = cevap?.veri[tur] ?? { ilk: [], degerler: [] };
+  const y = kendiniYerlestir(tablo, ben, cevap?.ben?.deger?.[tur]);
+  const kalan = yenilenmeyeKalan(gunNo(new Date()));
+
+  return (
+    <div className="lig">
+      <div className="lig-ust">
+        <div>
+          <div className="eyebrow">LEADERBOARD • LİG</div>
+          <h2>Zirvedeki çiçekler</h2>
+        </div>
+        <button className="lig-ben-avatar" onClick={onAvatar} aria-label="Avatarını değiştir">
+          <Avatar id={ben.avatar} boyut={40} />
+          <small>Değiştir</small>
+        </button>
+      </div>
+      <div className="lig-sekme" role="tablist">
+        {TURLER.map((x) => (
+          <button
+            key={x.tur}
+            role="tab"
+            aria-selected={x.tur === tur}
+            className={x.tur === tur ? "on" : ""}
+            onClick={() => setTur(x.tur)}
+          >
+            {x.simge} {x.ad}
+          </button>
+        ))}
+      </div>
+      <p className="lig-not">
+        {tur === "hafta"
+          ? `Her pazartesi sıfırlanır · yenilenmeye ${kalan} gün`
+          : tur === "seri"
+            ? "Her gün bir yaprak sula, serin bozulmasın."
+            : "Sekiz yaprağı da açılan her çiçek sayılır."}
+      </p>
+
+      <div className={`lig-govde${liste ? " liste-acik" : ""}`}>
+        <Dag satirlar={y.ilk} birim={t.birim} yukleniyor={cevap === undefined} />
+        <div className="lig-sag">
+          <ol className="lig-liste" data-testid="lig-liste">
+            {y.ilk.map((s, i) => (
+              <li key={s.uid} className={s.ben ? "ben" : ""}>
+                <span className="sira" style={i < 3 ? { background: MADALYA[i] } : undefined}>
+                  {i + 1}
+                </span>
+                <Avatar id={s.avatar} boyut={34} hareketli={false} />
+                <span className="ad">{s.ben ? `${s.ad} (sen)` : s.ad}</span>
+                <b>
+                  {s.deger} <small>{t.birim}</small>
+                </b>
+              </li>
+            ))}
+            {!y.ilk.length && cevap !== undefined && <li className="bos">Henüz kimse yok. İlk sen ol!</li>}
+          </ol>
+          <div className="lig-durum" data-testid="lig-durum">
+            <Avatar id={ben.avatar} boyut={44} hareketli={false} />
+            <div>
+              {gizli ? (
+                <>
+                  <b>Sıralamada gizlisin</b>
+                  <small>Profilden &quot;Sıralamada görün&quot;ü açabilirsin.</small>
+                </>
+              ) : y.sira ? (
+                <>
+                  <b>
+                    {hesap ? "Sıran" : "Giriş yapsan sıran"}: {y.sira}. / {y.toplam}
+                  </b>
+                  {!hesap && (
+                    <Link className="lig-katil" href="/giris?devam=/app">
+                      Giriş yap, lige katıl →
+                    </Link>
+                  )}
+                  <small>
+                    {y.zirveyeFark
+                      ? `İlk ${ZIRVE_SAYISI}'a girmek için ${y.zirveyeFark} ${t.birim} daha.`
+                      : y.ustSirayaFark
+                        ? `Bir üst sıraya ${y.ustSirayaFark} ${t.birim} kaldı.`
+                        : "Zirvedesin! 🏔️"}
+                  </small>
+                </>
+              ) : (
+                <>
+                  <b>Henüz listede değilsin</b>
+                  <small>
+                    {tur === "seri" ? "Bugün bir yaprak sula, listeye gir." : "Bir yaprak aç, listeye gir."}
+                  </small>
+                  {!hesap && (
+                    <Link className="lig-katil" href="/giris?devam=/app">
+                      Giriş yap, lige katıl →
+                    </Link>
+                  )}
+                </>
+              )}
+            </div>
+            <button className="btn sm ghost lig-liste-dugme" onClick={() => setListe((l) => !l)}>
+              {liste ? "Dağ" : "Liste"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {cevap === null && <p className="lig-not">Sıralama şu an yüklenemedi; biraz sonra tekrar dene.</p>}
+    </div>
+  );
+}
+
+function Dag({
+  satirlar,
+  birim,
+  yukleniyor,
+}: {
+  satirlar: (LigSatiri & { ben?: boolean })[];
+  birim: string;
+  yukleniyor: boolean;
+}) {
+  return (
+    <svg className="lig-dag" viewBox="0 0 360 300" role="img" aria-label="Lig dağı: zirvede birinci">
+      <defs>
+        <linearGradient id="lig-gok" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4c8fa1" />
+          <stop offset="1" stopColor="#7cc3c4" />
+        </linearGradient>
+        <linearGradient id="lig-dag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6cbcb6" />
+          <stop offset="1" stopColor="#3f8f8f" />
+        </linearGradient>
+      </defs>
+      <rect width="360" height="300" rx="22" fill="url(#lig-gok)" />
+      <g className="lig-gunes">
+        <circle cx="312" cy="44" r="18" fill="#ffcc4d" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <rect
+            key={i}
+            x="310"
+            y="14"
+            width="4"
+            height="8"
+            rx="2"
+            fill="#ffe08a"
+            transform={`rotate(${i * 45} 312 44)`}
+          />
+        ))}
+      </g>
+      <g className="lig-bulut" fill="#fff" opacity=".75">
+        <ellipse cx="60" cy="40" rx="24" ry="8" />
+        <ellipse cx="76" cy="34" rx="14" ry="8" />
+      </g>
+      {/* uzak tepeler */}
+      <path d="M0 210 Q60 150 120 196 T240 186 T360 200 V300 H0z" fill="#35546a" opacity=".35" />
+      {/* ana dağ */}
+      <path d="M10 268 L150 46 Q180 18 210 46 L350 268z" fill="url(#lig-dag)" />
+      <path d="M150 46 Q180 18 210 46 L196 62 L182 52 L168 64z" fill="#fff6be" opacity=".9" />
+      {/* zirveye kıvrılan patika */}
+      <path
+        d="M180 272 C120 252 70 236 96 214 C122 194 250 206 262 176 C274 146 120 160 118 132 C116 104 230 116 214 84 C204 64 186 62 180 54"
+        fill="none"
+        stroke="#fff6be"
+        strokeWidth="3"
+        strokeDasharray="2 7"
+        strokeLinecap="round"
+        opacity=".85"
+      />
+      {/* dağdaki çiçekler */}
+      {CICEKLER.map(([x, y, r], i) => (
+        <g key={i} className="lig-cicek" style={{ animationDelay: `${(i % 5) * 0.4}s` }}>
+          {[0, 1, 2, 3, 4].map((k) => (
+            <circle
+              key={k}
+              cx={x + Math.cos((k * 2 * Math.PI) / 5) * r}
+              cy={y + Math.sin((k * 2 * Math.PI) / 5) * r}
+              r={r * 0.75}
+              fill={i % 3 ? "#f57a9b" : "#fba5bf"}
+            />
+          ))}
+          <circle cx={x} cy={y} r={r * 0.7} fill="#ffe066" />
+        </g>
+      ))}
+      {/* orman */}
+      {CAMLAR.map(([x, s], i) => (
+        <g key={i} transform={`translate(${x} ${300 - 14 * s}) scale(${s})`}>
+          <rect x="-1.5" y="10" width="3" height="5" fill="#5a4636" />
+          <path d="M0 -18 L10 2 H4 L12 12 H-12 L-4 2 H-10z" fill={i % 2 ? "#2f6f6a" : "#28605c"} />
+        </g>
+      ))}
+      {/* duraklar */}
+      {DURAK.map(([x, yy], i) => {
+        const s = satirlar[i];
+        const r = i === 0 ? 24 : 19;
+        return (
+          <g key={i} className={`lig-durak${s?.ben ? " ben" : ""}`} transform={`translate(${x} ${yy})`}>
+            <ellipse cx="0" cy={r - 2} rx={r + 4} ry="5" fill="#2f6f6a" opacity=".35" />
+            {s ? (
+              <>
+                {s.ben && <circle r={r + 4} fill="none" stroke="#ffcc4d" strokeWidth="3" className="lig-halka" />}
+                <g className="lig-zipla" style={{ animationDelay: `${i * 0.25}s` }}>
+                  <svg x={-r} y={-r} width={r * 2} height={r * 2} viewBox="0 0 100 100" className="avatar av-canli">
+                    <AvatarGovde id={s.avatar} />
+                  </svg>
+                </g>
+                <circle cx={r - 3} cy={-r + 3} r="7.5" fill={MADALYA[i] ?? "#fff"} stroke="#fff" strokeWidth="1.5" />
+                <text x={r - 3} y={-r + 6} textAnchor="middle" className="lig-no">
+                  {i + 1}
+                </text>
+              </>
+            ) : (
+              <g opacity={yukleniyor ? 0.5 : 0.35}>
+                <circle r={r - 4} fill="#fff6be" />
+                <text y="4" textAnchor="middle" className="lig-no bos">
+                  {i + 1}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {/* adlar en üstte: komşu durakların altında kalmasın */}
+      {DURAK.map(([x, yy], i) => {
+        const s = satirlar[i];
+        if (!s) return null;
+        const r = i === 0 ? 24 : 19;
+        return (
+          <g key={i} className={`lig-etiket${s.ben ? " ben" : ""}`} transform={`translate(${x} ${yy})`}>
+            <text y={r + 12} textAnchor="middle" className="lig-ad">
+              {s.ben ? "Sen" : s.ad.length > 10 ? s.ad.slice(0, 9) + "…" : s.ad}
+            </text>
+            <text y={r + 22} textAnchor="middle" className="lig-deger">
+              {s.deger} {birim}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const CICEKLER: [number, number, number][] = [
+  [164, 40, 2.6],
+  [198, 38, 2.4],
+  [172, 70, 2.2],
+  [120, 120, 2.4],
+  [246, 118, 2.6],
+  [70, 176, 2.4],
+  [300, 172, 2.2],
+  [160, 178, 2.2],
+  [40, 236, 2.8],
+  [320, 236, 2.8],
+  [208, 236, 2.4],
+  [110, 240, 2.6],
+];
+const CAMLAR: [number, number][] = [
+  [8, 1.6],
+  [26, 1.2],
+  [46, 1.5],
+  [314, 1.4],
+  [336, 1.7],
+  [354, 1.2],
+  [150, 1],
+  [214, 1.1],
+];
+
+/** Avatar seçici: yaşa ve mesleğe göre iki grup; "Sıralamada görün" anahtarı. */
+export function AvatarSecici({ kayit, onKapat }: { kayit: Kayit; onKapat: () => void }) {
+  const secili = benimAvatarim(kayit);
+  const gorunur = kayit.lig?.g !== true;
+  return (
+    <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && onKapat()}>
+      <div className="mc av-secici" role="dialog" aria-modal="true" aria-label="Avatarını seç">
+        <Avatar id={secili} boyut={96} />
+        <h2>{avatarBul(secili).ad}</h2>
+        {(["yas", "meslek"] as const).map((g) => (
+          <section key={g}>
+            <h3>{g === "yas" ? "Yaşa göre" : "Mesleğe göre"}</h3>
+            <div className="av-izgara">
+              {AVATARLAR.filter((a) => a.grup === g).map((a) => (
+                <button
+                  key={a.id}
+                  className={a.id === secili ? "on" : ""}
+                  aria-pressed={a.id === secili}
+                  onClick={() => ligAyarla({ a: a.id })}
+                  title={a.aciklama}
+                >
+                  <Avatar id={a.id} boyut={56} hareketli={a.id === secili} />
+                  <span>{a.ad}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+        <label className="av-gorun">
+          <input type="checkbox" checked={gorunur} onChange={(e) => ligAyarla({ g: !e.target.checked })} />
+          Sıralamada görün (yalnız adın ve avatarın görünür, e-postan asla)
+        </label>
+        <button className="btn" onClick={onKapat}>
+          Tamam
+        </button>
+      </div>
+    </div>
+  );
+}

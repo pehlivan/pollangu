@@ -27,6 +27,16 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['k'])
           && request.resource.data.k is map && request.resource.data.k.size() <= 5000;
       }
+
+      // Lig ayarı: seçilen çiçek avatarı (a) ve "Sıralamada görünme" (g). Yalnızca sahibi okur/yazar;
+      // sıralama sunucuda (firebase-admin) kurulur, başkasının belgesi istemciden okunamaz.
+      match /lig/{belge} {
+        allow read, delete: if sahip(uid) && belge == 'ayar';
+        allow create, update: if sahip(uid) && belge == 'ayar'
+          && request.resource.data.keys().hasOnly(['a', 'g'])
+          && metin(request.resource.data, 'a', 24)
+          && (yok(request.resource.data, 'g') || request.resource.data.g is bool);
+      }
     }
     // Geri kalan her şey kapalı (users/{uid} altındaki başka alt koleksiyonlar dahil). İçerik ve admin verisi (adminNotlar, adminSegmentler,
     // adminKampanyalar, adminKayit) yalnızca sunucudan (firebase-admin) okunur/yazılır.

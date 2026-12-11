@@ -19,6 +19,7 @@ import type { Beceri } from "@/lib/uygulama/kayit";
 import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } from "@/lib/kelime/bahce";
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
+import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -117,6 +118,12 @@ export function kelimeCevapla(id: string, dogru: boolean) {
   });
 }
 
+/** Avatar seçimi ya da "Sıralamada görünme" değişikliği. */
+export function ligAyarla(degisim: LigAyari) {
+  // g: false açıkça yazılır ki buluttaki eski "gizli" kalksın.
+  guncelle((k) => ({ ...k, lig: { ...k.lig, ...degisim } }));
+}
+
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
 
@@ -141,6 +148,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sonIstat = "";
   let kelimeYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonKelime = "";
+  let ligYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonLig = "";
 
   const gonder = () => {
     if (zamanlayici) clearTimeout(zamanlayici);
@@ -161,6 +170,14 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
       sonKelime = kelime;
       kelimeYazici({ k: JSON.parse(kelime) }).catch(() => {
         sonKelime = "";
+      });
+    }
+    // Lig ayarı (avatar, gizlilik) da ayrı belgede; kural yayında değilse yalnız yerelde kalır.
+    const lig = JSON.stringify(oku().lig ?? {});
+    if (ligYazici && lig !== sonLig && lig !== "{}") {
+      sonLig = lig;
+      ligYazici(JSON.parse(lig)).catch(() => {
+        sonLig = "";
       });
     }
   };
@@ -201,13 +218,20 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const bulutKelime = await getDoc(kelimeBelge)
       .then((a) => (a.exists() ? bahceCoz(a.data().k) : {}))
       .catch(() => null);
+    const ligBelge = doc(firebaseDb(), "users", uid, "lig", "ayar");
+    const bulutLig = await getDoc(ligBelge)
+      .then((a) => (a.exists() ? ligAyarCoz(a.data()) : {}))
+      .catch(() => null);
     if (bitti) return;
+    if (bulutLig) ligYazici = (veri) => setDoc(ligBelge, veri);
     if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
     if (bulutKelime) kelimeYazici = (veri) => setDoc(kelimeBelge, veri);
     const birlesik = kayitBirlestir(oku(), bulut);
     if (bulutIstat) birlesik.istat = istatBirlestir(oku().istat, bulutIstat);
     // Misafirken toplanan kelimeler hesaptakilerle birleşir; hiçbir kelime kaybolmaz.
     if (bulutKelime) birlesik.kelime = bahceBirlestir(oku().kelime, bulutKelime);
+    // Bu cihazda seçim yapılmadıysa hesaptaki avatar/gizlilik gelir; yapıldıysa bu cihazınki yazılır.
+    if (bulutLig && !oku().lig?.a && Object.keys(bulutLig).length) birlesik.lig = { ...bulutLig, ...oku().lig };
     yaz(birlesik);
     hazir = true;
     gonder();
