@@ -136,6 +136,17 @@ export function bulutBelgesi(k: Kayit): Record<string, unknown> {
  * XP büyük olan, seri daha yeni/uzun olan; diğer alanlarda bulut önceliklidir, bulutta yoksa yerel kalır.
  * Böylece misafirken yapılan ilerleme hesaba taşınır, hiçbir taraf kaybolmaz.
  */
+/** Yerel kaydın hangi hesaba ait olduğunu tutan localStorage anahtarı (misafir kaydında yok). */
+export const SAHIP_ANAHTARI = "pollangu-sahip";
+
+/**
+ * Girişte buluta birleştirilecek yerel kayıt. Sahipsiz (misafir) kayıt hesaba taşınır;
+ * başka bir hesaba ait kayıt ise bu hesaba asla karışmaz (aynı cihazda hesap değiştirme).
+ */
+export function birlesecekYerel<T>(yerel: T, sahip: string | null, uid: string): T | null {
+  return !sahip || sahip === uid ? yerel : null;
+}
+
 export function kayitBirlestir(yerel: Kayit, bulut: Kayit | null): Kayit {
   if (!bulut) return yerel;
   const tanimli = Object.fromEntries(Object.entries(bulut).filter(([, v]) => v !== undefined)) as Partial<Kayit>;
