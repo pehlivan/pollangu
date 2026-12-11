@@ -22,6 +22,8 @@ import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { guncelle, kayitYaz, sifirla, useKayit } from "./depo";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { dinle } from "./ses";
+import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
+import { CikisDugmesi } from "@/app/giris/GirisFormu";
 
 /** Hazır dil çiftleri (kaynak>hedef). */
 const HAZIR = new Set(["tr>en"]);
@@ -67,13 +69,21 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const [svSecimi, setSv] = useState<number | null>(null);
   const [yardim, setYardim] = useState(false);
   const [tur, setTur] = useState(0);
+  // undefined: henüz bilinmiyor; null: girişsiz (misafir); nesne: hesapla giriş yapılmış.
+  const [hesap, setHesap] = useState<OturumOzeti | undefined>(undefined);
+  useEffect(() => {
+    oturumOzeti()
+      .then(setHesap)
+      .catch(() => setHesap(null));
+  }, []);
 
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
   useEffect(() => {
     if (kayit && eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
   }, [kayit, paket]);
 
-  if (!kayit)
+  // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
+  if (!kayit || (hesap === undefined && !kayit.guest))
     return (
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">
@@ -91,7 +101,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
       </div>
     );
 
-  const ekran: Ekran = ekranSecimi ?? (kayit.guest ? girisSonrasi(kayit) : { ad: "karsilama" });
+  const ekran: Ekran = ekranSecimi ?? (kayit.guest || hesap ? girisSonrasi(kayit) : { ad: "karsilama" });
   const sv = svSecimi ?? (kayit.last && paket.seviyeler[kayit.last.lv] ? kayit.last.lv : 0);
   const git = (e: Ekran) => {
     setEkran(e);
@@ -453,6 +463,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
           <Profil
             paket={paket}
             kayit={kayit}
+            hesap={hesap ?? null}
             onDuzenle={() => git({ ad: "profilForm", duzenle: !!kayit.profile })}
             onDil={() => git({ ad: "dil" })}
             onSifirla={() => {
@@ -958,12 +969,14 @@ function Bahce({
 function Profil({
   paket,
   kayit,
+  hesap,
   onDuzenle,
   onDil,
   onSifirla,
 }: {
   paket: PaketIskeleti;
   kayit: Kayit;
+  hesap: OturumOzeti;
   onDuzenle: () => void;
   onDil: () => void;
   onSifirla: () => void;
@@ -978,7 +991,7 @@ function Profil({
     <div className="iki profil">
       <div className="iki-g">
         <Logo />
-        <h2>{p ? p.u : "Misafir"}</h2>
+        <h2>{p ? p.u : (hesap?.ad ?? "Misafir")}</h2>
         <p className="sub">
           {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
         </p>
@@ -1055,9 +1068,16 @@ function Profil({
           />
         )}
         <div className="fb">{geri}</div>
-        <Link className="btn mint" href="/giris?devam=/app">
-          Hesapla giriş yap
-        </Link>
+        {hesap ? (
+          <>
+            <p className="sub">{hesap.eposta ?? hesap.ad} ile giriş yaptın.</p>
+            <CikisDugmesi />
+          </>
+        ) : (
+          <Link className="btn mint" href="/giris?devam=/app">
+            Hesapla giriş yap
+          </Link>
+        )}
         <button
           className="btn ghost"
           onClick={() => confirm("Tüm ilerleme bu cihazdan silinecek. Emin misin?") && onSifirla()}

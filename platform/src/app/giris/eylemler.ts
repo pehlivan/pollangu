@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { adminAuth } from "@/lib/firebase/admin";
+import { oturumKullanicisi } from "@/lib/oturum/sunucu";
 import {
   cerezSecenekleri,
   epostaDogrulanmisMi,
@@ -46,4 +47,12 @@ export async function oturumKapat(): Promise<void> {
   } catch {
     // Çerez zaten geçersiz: silinmesi yeterli.
   }
+}
+
+export type OturumOzeti = { ad: string | null; eposta: string | null } | null;
+
+/** Öğrenme uygulaması (statik sayfa) girişli olup olmadığını buradan öğrenir. */
+export async function oturumOzeti(): Promise<OturumOzeti> {
+  const k = await oturumKullanicisi();
+  return k ? { ad: k.ad, eposta: k.eposta } : null;
 }
