@@ -25,8 +25,16 @@
   font-feature-settings: "locl" 0;
 }
 
+/*
+ * İlk boyama marka zemini (teal) olsun: sayfaya özel CSS ve içerik gelmeden önce
+ * ya da telefonda sayfa sınırından taşınca krem/sarı bir an görünmesin.
+ */
+html {
+  background: #458b9e;
+}
 body {
-  @apply bg-krem text-teal-koyu font-sans antialiased;
+  @apply text-teal-koyu font-sans antialiased;
+  background: #458b9e;
 }
 
 /* Marka rehberine göre ortak sayfa zemini ve düğmeler (giriş, yönetim, 404). */
