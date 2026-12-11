@@ -6,6 +6,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
+import { bulutBelgesi, kayitBirlestir, bosKayit, type Kayit } from "../src/lib/uygulama/kayit";
 import { deleteDoc, doc, getDoc, getDocs, collection, setDoc, setLogLevel } from "firebase/firestore";
 
 let ortam: RulesTestEnvironment;
@@ -104,6 +105,29 @@ describe("users/{uid} alan doğrulaması", () => {
     const done: Record<string, number> = {};
     for (let i = 0; i < 5001; i++) done["k" + i] = 1;
     await assertFails(yaz({ ...tam, done }));
+  });
+});
+
+describe("platformun bulut eşitlemesi", () => {
+  it("birleştirilmiş kayıttan üretilen belge kurala uyar", async () => {
+    const yerel: Kayit = {
+      ...bosKayit(),
+      xp: 120.4,
+      done: { "0|A|I am happy": 1 },
+      guest: 1,
+      seeded: 1,
+      profile: { u: "Mustafa", a: "30" },
+      last: { lv: 0, k: 3 },
+      mode: "writing",
+      auto: false,
+      streak: { n: 3, last: "2026-12-11" },
+      placementLevel: 2,
+      placementScore: 80,
+      placementAt: "2026-12-11T00:00:00.000Z",
+    };
+    const bulut: Kayit = { ...bosKayit(), xp: 40, done: { "1|B|I was here": 1 } };
+    const belge = bulutBelgesi({ ...kayitBirlestir(yerel, bulut), bilinmeyen: "x" } as Kayit);
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse"), belge));
   });
 });
 

@@ -2,6 +2,7 @@
 
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 import { istemciAyariOku } from "./ayarlar";
 
 // NEXT_PUBLIC_* değişkenleri derlemede gömülür; bu yüzden tek tek yazılmaları gerekir.
@@ -15,3 +16,4 @@ const ayar = istemciAyariOku({
 
 export const firebaseUygulamasi = () => (getApps().length ? getApp() : initializeApp(ayar));
 export const firebaseAuth = () => getAuth(firebaseUygulamasi());
+export const firebaseDb = () => getFirestore(firebaseUygulamasi());
