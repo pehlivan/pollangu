@@ -23,14 +23,14 @@ Yol haritası:
 2. Veri ve kimlik: Firebase Auth (sunucu oturumu), roller (admin/editör), içerik Firestore'da, güvenlik kuralları + testleri (Auth + sunucu oturumu + roller + kural testleri yapıldı; içerik Firestore'a taşınmadı)
 3. Öğrenme uygulaması: mevcut deneyimi (çiçek, 4 beceri, HUD, bahçe) taşıma; misafir modu localStorage
 4. Tanıtım + giriş sayfaları tasarımı
-5. Admin: içerik → kullanıcılar → istatistikler → oyunlaştırma ayarları
+5. Admin: kullanıcılar + istatistikler + beceri analitiği + segment/kampanya (PR'da) → içerik → oyunlaştırma ayarları
 6. Yayın: Vercel ✅, alan adı geçişi ✅, eski dosyaların kaldırılması
 
 ## Kesin kurallar
 - **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.
 - **Gizli anahtar yok:** Firebase web config herkese açıktır (güvenlik Firestore kurallarındadır). Başka hiçbir sır/servis anahtarı repoya girmez.
 - Misafir modu Firebase olmadan tam çalışmalı (localStorage). Giriş: Google, e-posta; Apple sonra (ücretli Apple Developer gerekir).
-- Firestore: `users/{uid}`; kural (`platform/firestore.rules`): yalnızca `request.auth.uid == uid` okur/yazar ve belge alanları doğrulanır (bilinen alanlar, xp tam sayı 0–1.000.000, done ≤5000). Eski site buluta yalnızca `CLOUD` listesindeki alanları yazar; yeni alan eklersen ikisini birlikte güncelle, kuralı konsola da yapıştır. Yazma 4 sn debounce + `visibilitychange`/`pagehide`'te `flush()`. Girişte bulut+yerel birleşir (done birleşir, xp = max).
+- Firestore: `users/{uid}` (+ `users/{uid}/istat/gunluk` beceri sayaçları, yalnız sahibi); kural (`platform/firestore.rules`): yalnızca `request.auth.uid == uid` okur/yazar ve belge alanları doğrulanır (bilinen alanlar, xp tam sayı 0–1.000.000, done ≤5000). Eski site buluta yalnızca `CLOUD` listesindeki alanları yazar; yeni alan eklersen ikisini birlikte güncelle, kuralı konsola da yapıştır. Yazma 4 sn debounce + `visibilitychange`/`pagehide`'te `flush()`. Girişte bulut+yerel birleşir (done birleşir, xp = max).
 - Firebase projesi `pollangu-397ec`. `apiKey` konsoldaki değerle doğrulanmalı (O/0 karışmış olabilir). Authorized domains: pollangu.com, www.pollangu.com, pehlivan.github.io.
 - Form doğrulama: kayıt (e-posta biçimi + yazım önerisi, şifre ≥8 harf+rakam, tekrar), e-posta/şifre hesabı doğrulanmadan giriş yok (sunucu da reddeder), profil (ad 2–24, yaş 5–120 rakam, meslek harf). Kurallar `platform/src/lib/dogrulama/dogrulama.ts` ve `js/app.js` (Doğrulama bölümü) içinde aynı tutulmalı. Eski sitede dışarıdan gelen kayıt `clean()` ile süzülür, sayfaya yazılan kullanıcı metni `escH()` ile kaçırılır.
 - Cevap kontrolü toleranslı: `norm()`, `lev()`, `same()`. Beceri sırası Dinleme, Okuma, Yazma, Konuşma; doğru cevap sırasıyla 5, 10, 15, 20 XP (`platform/src/lib/uygulama/beceri.ts`). Menü: Bahçe · Bugün · Profil.

@@ -138,3 +138,36 @@ describe("diğer koleksiyonlar", () => {
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/gizli/x"), { x: 1 }));
   });
 });
+
+describe("users/{uid}/istat/gunluk (beceri istatistiği)", () => {
+  const istat = { g: { "20433": { x: 15, b: { "0w": [1, 2, 0, 1, 0, 40] } } } };
+
+  it("sahibi yazar ve okur", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/istat/gunluk"), istat));
+    await assertSucceeds(getDoc(doc(db("ayse"), "users/ayse/istat/gunluk")));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertFails(getDoc(doc(db("mehmet"), "users/ayse/istat/gunluk")));
+    await assertFails(setDoc(doc(db("mehmet"), "users/ayse/istat/gunluk"), istat));
+    await assertFails(getDoc(doc(db(), "users/ayse/istat/gunluk")));
+  });
+
+  it("başka belge adı, bilinmeyen alan ve 120 günden fazlası reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/istat/baska"), istat));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/istat/gunluk"), { ...istat, xp: 1 }));
+    const g: Record<string, unknown> = {};
+    for (let i = 0; i < 121; i++) g[String(20000 + i)] = {};
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/istat/gunluk"), { g }));
+  });
+});
+
+describe("yönetici koleksiyonları", () => {
+  it("istemciden hiç kimseye açık değil (yalnızca sunucu)", async () => {
+    for (const yol of ["adminNotlar/ayse", "adminSegmentler/s1", "adminKampanyalar/k1", "adminKayit/x"]) {
+      await assertFails(getDoc(doc(db("ayse"), yol)));
+      await assertFails(setDoc(doc(db("ayse"), yol), { x: 1 }));
+    }
+    await assertFails(getDocs(collection(db("ayse"), "adminKayit")));
+  });
+});
