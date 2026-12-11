@@ -22,6 +22,7 @@ import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
 import { bulutaBaglan, guncelle, kayitYaz, sifirla, useKayit, type BulutDurumu } from "./depo";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
+import { odagiKoru, useKlavyeDuzeni } from "./klavye";
 import { dinle } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
@@ -68,6 +69,7 @@ const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce"
 
 export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
+  useKlavyeDuzeni();
   const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
   const [svSecimi, setSv] = useState<number | null>(null);
   const [yardim, setYardim] = useState(false);
@@ -825,7 +827,7 @@ function TestSorusu({
                 >
                   🎙️ Söyle
                 </button>
-                <button className="btn" disabled={bitti} onClick={kontrol}>
+                <button className="btn" disabled={bitti} onMouseDown={odagiKoru} onClick={kontrol}>
                   Kontrol et
                 </button>
               </div>

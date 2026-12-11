@@ -1752,3 +1752,64 @@
     gap: 6px;
   }
 }
+
+/* ---------- Klavye açıkken (telefon/tablet, yazı kutusuna odaklanınca) ----------
+   Görünür alan klavyeyle yarıya iner: üst bar, alt menü ve büyük çiçek gizlenir;
+   hedef cümle, geri bildirim ve yazı kutusu klavyenin üstünde tek sütunda kalır.
+   Sınıfı _uyg/klavye.ts ekler. */
+html.klavye-acik .pl-uyg .uyg-hud,
+html.klavye-acik .pl-uyg .uyg-nav,
+html.klavye-acik .pl-uyg .uyg-dekor,
+html.klavye-acik .pl-uyg .oyun2 .rbadge,
+html.klavye-acik .pl-uyg .oyun2 .gtitle,
+html.klavye-acik .pl-uyg .oyun2 .gsub,
+html.klavye-acik .pl-uyg .oyun2 .segm,
+html.klavye-acik .pl-uyg .oyun2 .flwr,
+html.klavye-acik .pl-uyg .oyun2 .kalip-serit,
+html.klavye-acik .pl-uyg .oyun2 .wpanel > small {
+  display: none !important;
+}
+html.klavye-acik .pl-uyg,
+html.klavye-acik .pl-uyg .uyg-ana {
+  min-height: 0 !important;
+}
+html.klavye-acik .pl-uyg .uyg-ana,
+html.klavye-acik .pl-uyg.chrome .uyg-ana {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  gap: 8px !important;
+}
+html.klavye-acik .pl-uyg .oyun2 {
+  display: flex !important;
+  flex-direction: column;
+  gap: 8px !important;
+}
+html.klavye-acik .pl-uyg .oyun2 .o2-ust,
+html.klavye-acik .pl-uyg .oyun2 .o2-cicek {
+  position: static;
+  gap: 8px;
+}
+html.klavye-acik .pl-uyg .oyun2 .o2-cicek:not(:has(.fbox)) {
+  display: none;
+}
+html.klavye-acik .pl-uyg .oyun2 .tcard {
+  padding-block: 0.55rem;
+}
+html.klavye-acik .pl-uyg .oyun2 .fbox {
+  padding-block: 0.5rem;
+}
+html.klavye-acik .pl-uyg .oyun2 .meadow {
+  padding: 0 !important;
+  background: none !important;
+}
+html.klavye-acik .pl-uyg .oyun2 .wpanel {
+  padding: 0.7rem 0.85rem;
+  gap: 8px;
+}
+html.klavye-acik .pl-uyg .oyun2 .tcard,
+html.klavye-acik .pl-uyg .oyun2 .fcard,
+html.klavye-acik .pl-uyg .oyun2 .wpanel {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
