@@ -90,7 +90,7 @@ test("seviye testi sonunda seviyeler açılır", async ({ page }) => {
   await page.getByRole("button", { name: "Teste başla →" }).click();
   for (let n = 0; n < 8; n++) {
     await expect(page.locator(".chip")).toHaveText(`${n + 1}/10`);
-    await page.locator(".petal").first().click();
+    await page.getByRole("group", { name: "Seçenekler" }).getByRole("button").first().click();
   }
   await expect(page.locator(".chip")).toHaveText("9/10");
   await page.getByLabel("Cümlen").fill("I want to stay at home tonight");
