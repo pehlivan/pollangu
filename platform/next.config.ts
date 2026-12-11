@@ -11,15 +11,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/index.html", destination: "/", permanent: true }];
   },
-  // Firebase giriş yardımcısını kendi alan adımızdan sun: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=pollangu.com
-  // verilince Google girişi (özellikle Safari ve yönlendirmeli giriş) üçüncü taraf çerez engeline takılmaz.
-  // Bunun için Google Cloud OAuth istemcisine https://pollangu.com/__/auth/handler eklenmelidir.
-  async rewrites() {
-    return [
-      { source: "/__/auth/:yol*", destination: "https://pollangu-397ec.firebaseapp.com/__/auth/:yol*" },
-      { source: "/__/firebase/:yol*", destination: "https://pollangu-397ec.firebaseapp.com/__/firebase/:yol*" },
-    ];
-  },
   turbopack: {
     rules: {
       "*.css": {

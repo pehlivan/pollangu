@@ -7,6 +7,8 @@ import type { DocumentReference } from "firebase/firestore";
 import { istemciBelirteci } from "@/app/giris/eylemler";
 import {
   DEPO_ANAHTARI,
+  SAHIP_ANAHTARI,
+  birlesecekYerel,
   bosKayit,
   bulutBelgesi,
   kayitBirlestir,
@@ -130,6 +132,40 @@ export const sifirla = () => yaz(null);
 /** Yedekten yüklenen kaydı olduğu gibi yazar. */
 export const kayitYaz = (k: Kayit) => yaz(k);
 
+/** Açık bulut bağlantısının bekleyen yazmalarını bitiren işlev (çıkıştan önce çağrılır). */
+let aktifBosalt: (() => Promise<void>) | null = null;
+
+const sahipOku = () => {
+  try {
+    return localStorage.getItem(SAHIP_ANAHTARI);
+  } catch {
+    return null;
+  }
+};
+const sahipYaz = (uid: string | null) => {
+  try {
+    if (uid) localStorage.setItem(SAHIP_ANAHTARI, uid);
+    else localStorage.removeItem(SAHIP_ANAHTARI);
+  } catch {
+    /* depolama kapalı */
+  }
+};
+
+/**
+ * Çıkıştan önce: bekleyen ilerlemeyi hesaba yazar (en çok 4 sn bekler), sonra bu cihazdaki
+ * hesap verisini siler. Böylece çıkıştan sonra misafir ya da başka bir hesap önceki
+ * kullanıcının profilini/ilerlemesini görmez; ilerleme hesapta durur, girişte geri gelir.
+ */
+export async function cikisaHazirla(): Promise<void> {
+  const bosalt = aktifBosalt;
+  if (bosalt) await Promise.race([bosalt().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
+  aktifBosalt = null;
+  if (sahipOku()) {
+    sahipYaz(null);
+    yaz(null);
+  }
+}
+
 /** Bulut eşitlemesinin durumu (profilde gösterilir). */
 export type BulutDurumu = "baglaniyor" | "hazir" | "hata";
 
@@ -151,35 +187,43 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let ligYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonLig = "";
 
-  const gonder = () => {
+  /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
+  const gonder = (): Promise<void> => {
     if (zamanlayici) clearTimeout(zamanlayici);
     zamanlayici = null;
-    if (!hazir || !yazici) return;
-    yazici(bulutBelgesi(oku())).catch(() => durum("hata"));
+    if (!hazir || !yazici) return Promise.resolve();
+    const yazmalar: Promise<unknown>[] = [yazici(bulutBelgesi(oku())).catch(() => durum("hata"))];
     // İstatistik ayrı belgede: yazılamazsa (ör. kural henüz yayında değil) ilerleme etkilenmez.
     const istat = JSON.stringify(oku().istat ?? {});
     if (istatYazici && istat !== sonIstat && istat !== "{}") {
       sonIstat = istat;
-      istatYazici({ g: JSON.parse(istat) }).catch(() => {
-        sonIstat = "";
-      });
+      yazmalar.push(
+        istatYazici({ g: JSON.parse(istat) }).catch(() => {
+          sonIstat = "";
+        }),
+      );
     }
     // Kelime Bahçem de ayrı belgede; kural yayında değilse yerelde kalır, ilerleme etkilenmez.
     const kelime = JSON.stringify(oku().kelime ?? {});
     if (kelimeYazici && kelime !== sonKelime && kelime !== "{}") {
       sonKelime = kelime;
-      kelimeYazici({ k: JSON.parse(kelime) }).catch(() => {
-        sonKelime = "";
-      });
+      yazmalar.push(
+        kelimeYazici({ k: JSON.parse(kelime) }).catch(() => {
+          sonKelime = "";
+        }),
+      );
     }
     // Lig ayarı (avatar, gizlilik) da ayrı belgede; kural yayında değilse yalnız yerelde kalır.
     const lig = JSON.stringify(oku().lig ?? {});
     if (ligYazici && lig !== sonLig && lig !== "{}") {
       sonLig = lig;
-      ligYazici(JSON.parse(lig)).catch(() => {
-        sonLig = "";
-      });
+      yazmalar.push(
+        ligYazici(JSON.parse(lig)).catch(() => {
+          sonLig = "";
+        }),
+      );
     }
+    return Promise.all(yazmalar).then(() => {});
   };
   const degisti = () => {
     if (!hazir || bitti) return;
@@ -187,7 +231,7 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     zamanlayici = setTimeout(gonder, 4000);
   };
   const gizlendi = () => {
-    if (document.visibilityState === "hidden") gonder();
+    if (document.visibilityState === "hidden") void gonder();
   };
 
   durum("baglaniyor");
@@ -226,26 +270,32 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     if (bulutLig) ligYazici = (veri) => setDoc(ligBelge, veri);
     if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
     if (bulutKelime) kelimeYazici = (veri) => setDoc(kelimeBelge, veri);
-    const birlesik = kayitBirlestir(oku(), bulut);
-    if (bulutIstat) birlesik.istat = istatBirlestir(oku().istat, bulutIstat);
+    // Bu cihazdaki kayıt başka bir hesaba aitse hiç karıştırılmaz: yalnız bu hesabın bulut kaydı gelir.
+    const yerel = birlesecekYerel(oku(), sahipOku(), uid) ?? bosKayit();
+    const birlesik = kayitBirlestir(yerel, bulut);
+    if (bulutIstat) birlesik.istat = istatBirlestir(yerel.istat, bulutIstat);
     // Misafirken toplanan kelimeler hesaptakilerle birleşir; hiçbir kelime kaybolmaz.
-    if (bulutKelime) birlesik.kelime = bahceBirlestir(oku().kelime, bulutKelime);
-    // Bu cihazda seçim yapılmadıysa hesaptaki avatar/gizlilik gelir; yapıldıysa bu cihazınki yazılır.
-    if (bulutLig && !oku().lig?.a && Object.keys(bulutLig).length) birlesik.lig = { ...bulutLig, ...oku().lig };
+    if (bulutKelime) birlesik.kelime = bahceBirlestir(yerel.kelime, bulutKelime);
+    // Bu cihazda avatar seçilmediyse hesaptaki avatar/gizlilik gelir; seçildiyse bu cihazınki yazılır.
+    if (bulutLig && Object.keys(bulutLig).length && !yerel.lig?.a) birlesik.lig = { ...yerel.lig, ...bulutLig };
+    sahipYaz(uid);
     yaz(birlesik);
     hazir = true;
-    gonder();
+    void gonder();
     durum("hazir");
   })().catch(() => !bitti && durum("hata"));
 
+  const sayfaKapandi = () => void gonder();
   dinleyiciler.add(degisti);
   document.addEventListener("visibilitychange", gizlendi);
-  addEventListener("pagehide", gonder);
+  addEventListener("pagehide", sayfaKapandi);
+  aktifBosalt = gonder;
   return () => {
-    gonder();
+    void gonder();
+    if (aktifBosalt === gonder) aktifBosalt = null;
     bitti = true;
     dinleyiciler.delete(degisti);
     document.removeEventListener("visibilitychange", gizlendi);
-    removeEventListener("pagehide", gonder);
+    removeEventListener("pagehide", sayfaKapandi);
   };
 }

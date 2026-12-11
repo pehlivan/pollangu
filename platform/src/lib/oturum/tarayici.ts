@@ -1,40 +1,42 @@
 /**
- * Uygulama içi tarayıcı (Instagram, Facebook, TikTok, LinkedIn, Telegram… içinde açılan bağlantı)
- * tespiti. Google bu gömülü tarayıcılarda hesap girişine izin vermez ("disallowed_useragent")
- * ve açılır pencere çoğu zaman hiç dönmez: kullanıcı tekrar dener, sonunda misafir olarak devam eder.
- * Böyle bir tarayıcıda giriş sayfası, siteyi gerçek tarayıcıda açmayı önerir.
+ * Uygulama içi tarayıcı tespiti (saf, testli).
+ *
+ * Instagram, Facebook, TikTok gibi uygulamaların kendi içinde açtığı sayfalarda (WebView) Google,
+ * güvenlik gereği girişe izin vermez ("403: disallowed_useragent"). Kullanıcı Google penceresinde
+ * hata görür ya da hiçbir şey olmaz. Bu yüzden böyle bir tarayıcıda Google'ı denemeden önce
+ * sayfayı gerçek tarayıcıda açmasını söyleriz. E-posta ile giriş orada da çalışır.
  */
 
-export type UygulamaIci = { ad: string; android: boolean; ios: boolean } | null;
+export type UygulamaIci = { ad: string; android: boolean; ios: boolean };
 
-const KALIPLAR: [RegExp, string][] = [
+const BILINEN: [RegExp, string][] = [
   [/Instagram/i, "Instagram"],
-  [/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i, "Facebook"],
-  [/Messenger|MessengerForiOS|Orca-Android/i, "Messenger"],
-  [/musical_ly|BytedanceWebview|TikTok|trill/i, "TikTok"],
+  [/FBAN|FBAV|FB_IAB|FBIOS/i, "Facebook"],
+  [/Messenger/i, "Messenger"],
+  [/musical_ly|BytedanceWebview|TikTok/i, "TikTok"],
   [/LinkedInApp/i, "LinkedIn"],
   [/Snapchat/i, "Snapchat"],
-  [/Twitter|TwitterAndroid/i, "X (Twitter)"],
-  [/Line\//i, "LINE"],
+  [/Twitter/i, "X (Twitter)"],
+  [/\bLine\//, "LINE"],
   [/Telegram/i, "Telegram"],
-  [/Pinterest/i, "Pinterest"],
-  [/GSA\//i, "Google uygulaması"],
+  [/WhatsApp/i, "WhatsApp"],
 ];
 
-export function uygulamaIciTarayici(ua: string): UygulamaIci {
+export function uygulamaIciTarayici(ua: string | undefined | null): UygulamaIci | null {
+  if (!ua) return null;
   const android = /Android/i.test(ua);
   const ios = /iPhone|iPad|iPod/i.test(ua);
-  for (const [k, ad] of KALIPLAR) if (k.test(ua)) return { ad, android, ios };
-  // Android WebView: "; wv)" işareti taşır (Chrome Custom Tabs taşımaz, onlar sorunsuz).
-  if (android && /; wv\)/.test(ua)) return { ad: "uygulama", android, ios };
-  // iOS'ta Safari olmayan WebKit görünümü: "Safari/" yok, "Mobile/" var (Chrome/Firefox/Edge iOS hariç).
-  if (ios && /Mobile\//.test(ua) && !/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua))
-    return { ad: "uygulama", android, ios };
+  for (const [desen, ad] of BILINEN) if (desen.test(ua)) return { ad, android, ios };
+  // Android'in çıplak WebView'i UA'ya "; wv)" ekler.
+  if (android && /;\s*wv\)/.test(ua)) return { ad: "uygulama", android, ios };
+  // iOS'ta Safari ve diğer tarayıcılar (CriOS, FxiOS, EdgiOS) "Safari/" taşır; WKWebView taşımaz.
+  if (ios && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua)) return { ad: "uygulama", android, ios };
   return null;
 }
 
-/** Android'de bağlantıyı Chrome'da açan intent adresi. */
-export const chromedaAc = (adres: string) => {
-  const u = new URL(adres);
-  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(":", "")};package=com.android.chrome;end`;
-};
+/** Android'de sayfayı Chrome'da açan bağlantı (Chrome yoksa varsayılan tarayıcıya düşer). */
+export function chromeBaglantisi(url: string): string | null {
+  const m = /^https:\/\/(.+)$/.exec(url);
+  if (!m) return null;
+  return `intent://${m[1]}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+}

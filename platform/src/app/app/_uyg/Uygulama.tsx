@@ -28,7 +28,16 @@ import {
   testSeviyesi,
 } from "@/lib/uygulama/seviyeTesti";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
-import { bulutaBaglan, guncelle, kayitYaz, kelimeleriEkle, sifirla, useKayit, type BulutDurumu } from "./depo";
+import {
+  bulutaBaglan,
+  cikisaHazirla,
+  guncelle,
+  kayitYaz,
+  kelimeleriEkle,
+  sifirla,
+  useKayit,
+  type BulutDurumu,
+} from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
 import { sozlukYukle } from "./icerik";
 import { islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
@@ -545,7 +554,11 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             kayit={kayit}
             hesap={hesap ?? null}
             bulut={bulut}
-            onCikti={() => setHesap(null)}
+            onCikti={() => {
+              setHesap(null);
+              setSv(null);
+              git({ ad: "karsilama" });
+            }}
             onDuzenle={() => git({ ad: "profilForm", duzenle: !!kayit.profile })}
             onDil={() => git({ ad: "dil" })}
             onSifirla={() => {
@@ -1252,7 +1265,7 @@ function Profil({
         )}
         <div className="fb">{geri}</div>
         {hesap ? (
-          <CikisDugmesi className="btn mint" onCikti={onCikti} />
+          <CikisDugmesi className="btn mint" hazirla={cikisaHazirla} onCikti={onCikti} />
         ) : (
           <Link className="btn mint" href="/giris?devam=/app">
             Hesapla giriş yap
