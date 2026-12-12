@@ -39,4 +39,14 @@ describe("beceri istatistiği", () => {
     expect(gunler).toHaveLength(ISTAT_GUN_SINIRI);
     expect(Math.min(...gunler)).toBe(20005);
   });
+
+  it("yanlış cevapta günlük XP düşer ama sıfırın altına inmez", () => {
+    let s = istatEkle(undefined, 20433, 0, "reading", { dogru: 1 }, 10);
+    s = istatEkle(s, 20433, 0, "reading", { yanlis: 1 }, -5);
+    expect(s["20433"]!.x).toBe(5);
+    s = istatEkle(s, 20433, 0, "reading", { yanlis: 1 }, -5);
+    s = istatEkle(s, 20433, 0, "reading", { yanlis: 1 }, -5);
+    expect(s["20433"]!.x).toBeUndefined();
+    expect(s["20433"]!.b!["0r"]).toEqual([1, 3, 0, 0, 0, 0]);
+  });
 });

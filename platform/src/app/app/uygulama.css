@@ -1613,6 +1613,20 @@
     border-radius: 999px;
     white-space: nowrap;
   }
+  .xpp.eksi {
+    background: #ffe4e6;
+    color: #be123c;
+  }
+  .xpp.bonus {
+    background: #fff3c4;
+    color: #92400e;
+  }
+  .xp-rozetler {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
   .meadow {
     position: relative;
     width: calc(100% + 40px);

@@ -646,7 +646,8 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
             <h2>Pollangu Rehberi</h2>
             <p>
               Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru
-              cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır.
+              cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır. Yanlış cevap bunun yarısını
+              götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!
             </p>
             <p>
               <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:

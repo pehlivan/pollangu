@@ -37,7 +37,7 @@ export const bugunkuXpEkle = (
   sayac: { d: string; xp: number } | undefined,
   xp: number,
   bugun: string,
-): { d: string; xp: number } => ({ d: bugun, xp: (sayac?.d === bugun ? sayac.xp : 0) + xp });
+): { d: string; xp: number } => ({ d: bugun, xp: Math.max(0, (sayac?.d === bugun ? sayac.xp : 0) + xp) });
 
 /** Sayacın bugünkü değeri (başka güne aitse 0). */
 export const bugunkuXp = (sayac: { d: string; xp: number } | undefined, bugun: string) =>

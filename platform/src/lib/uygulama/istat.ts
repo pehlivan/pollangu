@@ -35,7 +35,7 @@ export function istatKirp(istat: Istat): Istat {
   return Object.fromEntries(gunler.map((g) => [g, istat[g]!]));
 }
 
-/** Bir sayacı artırır (yeni nesne döner). */
+/** Bir sayacı artırır, günlük XP'yi `xp` kadar değiştirir (eksi olabilir; yeni nesne döner). */
 export function istatEkle(
   istat: Istat | undefined,
   gun: number,
@@ -50,7 +50,12 @@ export function istatEkle(
   const s = [...(eski.b?.[anahtar] ?? bos())] as Sayaclar;
   for (const [ad, n] of Object.entries(degisim) as [SayacAdi, number][]) s[SAYAC[ad]] += Math.max(0, Math.round(n));
   const yeniGun: GunIstat = { ...eski, b: { ...eski.b, [anahtar]: s } };
-  if (xp > 0) yeniGun.x = (eski.x ?? 0) + Math.round(xp);
+  // Yanlış cevapta xp eksidir (lig puanı da düşer); günlük toplam sıfırın altına inmez.
+  if (xp) {
+    const x = Math.max(0, (eski.x ?? 0) + Math.round(xp));
+    if (x > 0) yeniGun.x = x;
+    else delete yeniGun.x;
+  }
   return istatKirp({ ...istat, [g]: yeniGun });
 }
 
