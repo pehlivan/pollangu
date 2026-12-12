@@ -35,6 +35,7 @@ const DILLER: Record<string, string> = {
   de: "Almanca",
   fr: "Fransızca",
   it: "İtalyanca",
+  ar: "Arapça",
 };
 const hedefDil = process.argv[2] ?? "en";
 const dilAdi = DILLER[hedefDil];
@@ -49,7 +50,7 @@ const sorunlar: string[] = [];
  * Kalıp + kelimeden kurulamayan cümleler (Almanca söz dizimi: "Hör auf" + "mich anzustarren" →
  * "Hör auf, mich anzustarren") yaprağa `tam` olarak yazılır. İngilizce/İspanyolca'da bu bir hatadır.
  */
-const izinliOzel = hedefDil === "de";
+const izinliOzel = hedefDil === "de" || hedefDil === "ar";
 let ozelSayisi = 0;
 const metin = (v: unknown) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 
@@ -62,6 +63,8 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
       sorunlar.push(`${dosya}.xlsx: ${i + 1}. sütun "${b}" olmalı, "${metin(baslik[i])}" bulundu`);
   });
 
+  // Arapça (ve Rusça): "Okunuş" sütunu, tam cümlenin Türk harfleriyle okunuşu; yaprağa yazılır.
+  const iOkunus = baslik.map(metin).indexOf("Okunuş");
   const kaliplar: Kalip[] = [];
   const kapanan = new Set<string>();
   veri.forEach((satir, i) => {
@@ -76,7 +79,7 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
     const isaret = tam.startsWith(kurulan) ? tam.slice(kurulan.length) : null;
     let ozel: string | undefined;
     // Fransızca yazımda işaretten önce boşluk olur ("continuer ?").
-    if (isaret && /^ ?[?!]$/.test(isaret) && (!kalip.includes("…") || kalip.endsWith("…"))) kelime += isaret;
+    if (isaret && /^ ?[?!؟]$/.test(isaret) && (!kalip.includes("…") || kalip.endsWith("…"))) kelime += isaret;
     else if (tam !== kurulan) {
       if (!izinliOzel) sorunlar.push(`${yer(i)}: tam cümle "${tam}" ≠ kalıp + kelime "${kurulan}"`);
       else {
@@ -94,7 +97,9 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
       son = { grup, kalip, ogeler: [] };
       kaliplar.push(son);
     } else if (son.kalip !== kalip) sorunlar.push(`${yer(i)}: aynı çiçekte farklı kalıp ("${son.kalip}" / "${kalip}")`);
-    son.ogeler.push(ozel ? { kelime, ceviri, tam: ozel } : { kelime, ceviri });
+    const okunus = iOkunus >= 0 ? metin(satir[iOkunus]) : "";
+    if (iOkunus >= 0 && !okunus) sorunlar.push(`${yer(i)}: okunuş boş`);
+    son.ogeler.push({ kelime, ceviri, ...(ozel ? { tam: ozel } : {}), ...(okunus ? { okunus } : {}) });
   });
 
   kaliplar.forEach((k, ki) => {

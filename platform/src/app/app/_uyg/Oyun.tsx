@@ -37,7 +37,8 @@ const ALT_BASLIK: Record<Beceri, string> = {
 };
 
 /** xp: kazanılan (+) ya da kaybedilen (−) XP; bonus: 3'lü seri bonusu. */
-type Geri = { ok: boolean; s: string; m: string; xp?: number; bonus?: number };
+/** okunus: tam cümlenin Türk harfleriyle okunuşu (Arapça), cümlenin altında gösterilir. */
+type Geri = { ok: boolean; s: string; m: string; xp?: number; bonus?: number; okunus?: string };
 
 /**
  * Arka arkaya ilk denemede doğru sayısı. Çiçekten çiçeğe geçerken korunur (sayfa açık kaldıkça);
@@ -163,8 +164,15 @@ function Oyun({
         setOnayOkunuyor(true);
         soyle(tam, ses, () => setOnayOkunuyor(false));
       }
-      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus });
-    } else setGeri({ ok: false, s: tam, m: "Doğrusu bu. Bir sonraki yaprağa geçelim.", xp: ceza ? -ceza : undefined });
+      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus });
+    } else
+      setGeri({
+        ok: false,
+        s: tam,
+        m: "Doğrusu bu. Bir sonraki yaprağa geçelim.",
+        xp: ceza ? -ceza : undefined,
+        okunus: o.okunus,
+      });
     if (idx + 1 >= N)
       sonra(() => {
         if (ilk) {
@@ -334,6 +342,8 @@ function Oyun({
     sec(+e.dataTransfer.getData("text/plain"));
   };
   const uzunKalip = kalip.kalip.length > UZUN_KALIP;
+  // Arapça sağdan sola: cümle, yazma kutusu (kalıp sağda, yazılan solunda) ve yapraklar.
+  const yon = dil === "ar" ? "rtl" : undefined;
 
   return (
     <div className="oyun2">
@@ -401,9 +411,14 @@ function Oyun({
           {geri && (
             <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
               <div>
-                <p className="ft" lang={dil}>
+                <p className="ft" lang={dil} dir={yon}>
                   {geri.s}
                 </p>
+                {geri.s && geri.okunus && (
+                  <p className="fo" lang="tr" data-testid="okunus">
+                    {geri.okunus}
+                  </p>
+                )}
                 <p className="fs">{geri.m}</p>
               </div>
               <div className="xp-rozetler">
@@ -433,7 +448,7 @@ function Oyun({
                 : "Kalıp hazır, yalnız devamını yaz."}
             </p>
             {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
-            <label className="yaz-kutu">
+            <label className="yaz-kutu" dir={yon}>
               <span className="yaz-kalip" lang={dil}>
                 {kalip.kalip}
               </span>
@@ -516,7 +531,9 @@ export function Cicek(p: {
 }) {
   const yerde = new Map(p.yapraklar.map((y) => [y.yer, y.etiket]));
   const goster = kisalt(p.kalip, UZUN_KALIP);
-  const boy = goster.length <= 6 ? 13 : goster.length <= 10 ? 10 : goster.length <= 15 ? 8 : 6.4;
+  // Harekeler (Arapça) yer kaplamaz: boyut harf sayısına göre.
+  const uz = goster.replace(/\p{M}/gu, "").length;
+  const boy = uz <= 6 ? 13 : uz <= 10 ? 10 : uz <= 15 ? 8 : 6.4;
   const aci = (s: number) => (360 / p.n) * s - 90;
   return (
     <div className="cicek2" role="img" aria-label={p.kalip}>

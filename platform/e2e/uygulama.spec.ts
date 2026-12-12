@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
+import trAr from "../icerik/tr-ar.json" with { type: "json" };
 import trDe from "../icerik/tr-de.json" with { type: "json" };
 import trEs from "../icerik/tr-es.json" with { type: "json" };
 import trFr from "../icerik/tr-fr.json" with { type: "json" };
@@ -601,6 +602,41 @@ test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviy
   await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
   expect(kayit.lang).toBe("it");
+  expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
+  expect(hatalar).toEqual([]);
+});
+
+test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında, seviye testi önerilmez", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /Arapça/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "ar");
+  await expect(page.locator(".core-t")).toHaveCSS("direction", "rtl");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.locator(".yaz-kalip")).toHaveText(kalip.kalip);
+  await expect(page.locator(".yaz-kutu")).toHaveAttribute("dir", "rtl");
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = kalip.ogeler.find((o) => o.ceviri === tr)!;
+  expect(oge).toBeTruthy();
+  // Harekesiz yazım da doğru (klavyede hareke yazmak zor).
+  const harekesiz = oge.kelime.normalize("NFD").replace(/[\u064B-\u065F\u0670]/g, "");
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(harekesiz);
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  // Harekeler ekranda silinmez; okunuş cümlenin altında.
+  await expect(page.locator(".fbox .ft")).toHaveText(`${kalip.kalip} ${oge.kelime}`);
+  await expect(page.getByTestId("okunus")).toHaveText(oge.okunus!);
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.lang).toBe("ar");
   expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
   expect(hatalar).toEqual([]);
 });

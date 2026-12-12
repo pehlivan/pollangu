@@ -79,3 +79,17 @@ describe("yaprakCevabiDogruMu (Almanca boşluklu kalıp)", () => {
   });
   it("ß yerine ss yazılabilir", () => expect(normalize("Straße")).toBe(normalize("Strasse")));
 });
+
+describe("Arapça karşılaştırma", () => {
+  it("harekesiz yazım ve hemze/tâ merbûta farkı doğru sayılır", () => {
+    expect(normalize("أَنَا طَالِبٌ")).toBe("انا طالب");
+    expect(cevapDogruMu("انا طالب", "أَنَا طَالِبٌ")).toBe(true);
+    expect(cevapDogruMu("مدرسه", "مَدْرَسَةٌ")).toBe(true);
+    expect(cevapDogruMu("انا معلم", "أَنَا طَالِبٌ")).toBe(false);
+  });
+  it("bitişik yazımda yaprak ya da tam cümle kabul", () => {
+    const d = (v: string) => yaprakCevabiDogruMu(v, "لَمْ أَعْرِفْ", "ـهَا", "لَمْ أَعْرِفْهَا");
+    expect(d("ها")).toBe(true);
+    expect(d("لم اعرفها")).toBe(true);
+  });
+});
