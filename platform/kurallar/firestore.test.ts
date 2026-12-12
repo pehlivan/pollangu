@@ -129,6 +129,21 @@ describe("platformun bulut eşitlemesi", () => {
     const belge = bulutBelgesi({ ...kayitBirlestir(yerel, bulut), bilinmeyen: "x" } as Kayit);
     await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse"), belge));
   });
+
+  it("öbür dillerin ilerlemesi (kurslar) yazılır; harita olmayan ya da 8'den fazla dil reddedilir", async () => {
+    const yerel: Kayit = {
+      ...bosKayit(),
+      lang: "es",
+      xp: 30,
+      done: { "0|Flower 01 | Kendini tanıt: ser / estar|Soy estudiante": 1 },
+      kurslar: { en: { done: { "0|A|I am happy": 1 }, last: { lv: 0, k: 2 }, placementLevel: 1 } },
+    };
+    const belge = bulutBelgesi(kayitBirlestir(yerel, { ...bosKayit(), xp: 10, done: { "1|B|I was here": 1 } }));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse"), belge));
+    const yaz = (kurslar: unknown) => setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, kurslar });
+    await assertFails(yaz("es"));
+    await assertFails(yaz(Object.fromEntries(["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((d) => [d, {}]))));
+  });
 });
 
 describe("diğer koleksiyonlar", () => {

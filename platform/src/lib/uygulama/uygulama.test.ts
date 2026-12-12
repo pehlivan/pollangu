@@ -9,6 +9,8 @@ import {
   yedektenYukle,
   type Kayit,
   birlesecekYerel,
+  kayitCoz,
+  kursDegistir,
 } from "./kayit";
 import trEn from "../../../icerik/tr-en.json";
 import {
@@ -173,5 +175,60 @@ describe("birlesecekYerel", () => {
   });
   it("başka hesabın kaydı yeni hesaba karışmaz", () => {
     expect(birlesecekYerel(yerel, "u1", "u2")).toBeNull();
+  });
+});
+
+describe("dil başına ilerleme (kursDegistir)", () => {
+  const en: Kayit = {
+    ...bosKayit(),
+    xp: 50,
+    seeded: 1,
+    done: { "0|A|I am happy": 1 },
+    last: { lv: 0, k: 3 },
+    placementLevel: 2,
+  };
+
+  it("dil değişince öbür dilin ilerlemesi saklanır, geri dönünce aynen gelir; XP ve ayarlar ortak", () => {
+    const es = kursDegistir(en, "es");
+    expect(es).toMatchObject({ lang: "es", done: {}, xp: 50, seeded: 1 });
+    expect(es.last).toBeUndefined();
+    expect(es.placementLevel).toBeUndefined();
+    expect(es.kurslar).toEqual({ en: { done: { "0|A|I am happy": 1 }, last: { lv: 0, k: 3 }, placementLevel: 2 } });
+    const geri = kursDegistir({ ...es, done: { "0|F|Soy estudiante": 1 } }, "en");
+    expect(geri).toMatchObject({ lang: "en", done: en.done, last: en.last, placementLevel: 2 });
+    expect(geri.kurslar).toEqual({ es: { done: { "0|F|Soy estudiante": 1 } } });
+    expect(kursDegistir(geri, "en")).toBe(geri);
+  });
+
+  it("boş kurs saklanmaz", () => {
+    const k = kursDegistir(kursDegistir(bosKayit(), "es"), "fr");
+    expect(k.kurslar).toBeUndefined();
+  });
+
+  it("birleştirme: farklı dillerdeki cihaz ve hesap ilerlemesi kaybolmaz", () => {
+    // Cihaz İspanyolca'da ilerlemiş, hesap İngilizce'de.
+    const yerel = { ...kursDegistir(en, "es"), done: { "0|F|Soy estudiante": 1 } } as Kayit;
+    const bulut: Kayit = { ...bosKayit(), xp: 80, done: { "0|A|I am sad": 1 }, placementLevel: 3 };
+    const s = kayitBirlestir(yerel, bulut);
+    expect(s.lang).toBe("es");
+    expect(s.done).toEqual({ "0|F|Soy estudiante": 1 });
+    expect(s.xp).toBe(80);
+    expect(s.kurslar?.en?.done).toEqual({ "0|A|I am happy": 1, "0|A|I am sad": 1 });
+    expect(s.kurslar?.en?.placementLevel).toBe(3);
+    expect(bulutBelgesi(s).kurslar).toEqual(s.kurslar);
+  });
+
+  it("birleştirme: yeni cihazda (ilerleme yok) hesabın dili etkin olur", () => {
+    const bulut = { ...kursDegistir(en, "es"), done: { "0|F|Soy estudiante": 1 } } as Kayit;
+    const s = kayitBirlestir(bosKayit(), bulut);
+    expect(s.lang).toBe("es");
+    expect(s.done).toEqual({ "0|F|Soy estudiante": 1 });
+    expect(s.kurslar?.en?.done).toEqual(en.done);
+  });
+
+  it("bozuk kurs kaydı süzülür", () => {
+    const k = kayitCoz({ xp: 1, done: {}, kurslar: { es: { done: { a: 1 }, x: 5 }, "bozuk dil": {}, fr: "x" } });
+    expect(k?.kurslar).toEqual({ es: { done: { a: 1 } } });
+    expect(kayitCoz({ xp: 1, done: {}, kurslar: 5 })?.kurslar).toBeUndefined();
   });
 });

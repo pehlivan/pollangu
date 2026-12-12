@@ -44,7 +44,47 @@ export type Kayit = Ilerleme & {
    * girişliyse ayrı `users/{uid}/lig/ayar` belgesiyle eşitlenir (bkz. `lib/lig/lig.ts`).
    */
   lig?: LigAyari;
+  /**
+   * Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → o dilin kurs alanları). Üst düzeydeki
+   * `done`, `last`, `placement*` her zaman etkin dilin (`lang`) kursudur; dil değişince
+   * `kursDegistir` ile yer değiştirirler. XP, seri, profil ve ayarlar bütün diller için ortaktır.
+   */
+  kurslar?: Record<string, KursKaydi>;
 };
+
+/** Dile özgü ilerleme alanları. */
+export const KURS_ALANLARI = ["done", "last", "placementLevel", "placementScore", "placementAt"] as const;
+export type KursKaydi = Partial<Pick<Kayit, (typeof KURS_ALANLARI)[number]>>;
+
+/**
+ * Etkin dili değiştirir: şimdiki dilin kursu `kurslar`'a kaldırılır, yeni dilinki (yoksa boş) üste gelir.
+ * Hiçbir dilin ilerlemesi kaybolmaz; aynı dile geçmek kaydı değiştirmez.
+ */
+export function kursDegistir(k: Kayit, lang: string): Kayit {
+  const eski = k.lang || "en";
+  if (eski === lang) return k;
+  const kurslar = { ...k.kurslar };
+  const kaldirilan: KursKaydi = {};
+  for (const a of KURS_ALANLARI) if (k[a] !== undefined) (kaldirilan as Record<string, unknown>)[a] = k[a];
+  if (Object.keys(kaldirilan.done ?? {}).length || Object.keys(kaldirilan).some((a) => a !== "done"))
+    kurslar[eski] = kaldirilan;
+  const gelen = kurslar[lang] ?? {};
+  delete kurslar[lang];
+  const sonuc: Kayit = { ...k, lang, done: {} };
+  for (const a of KURS_ALANLARI) delete (sonuc as Record<string, unknown>)[a];
+  Object.assign(sonuc, { done: {}, ...gelen });
+  if (Object.keys(kurslar).length) sonuc.kurslar = kurslar;
+  else delete sonuc.kurslar;
+  return sonuc;
+}
+
+/** İki kursun birleşimi: tamamlananlar birleşir, seviye testi düzeyi büyük olan; öbür alanlarda `b` önceliklidir. */
+function kursBirlestir(a: KursKaydi, b: KursKaydi): KursKaydi {
+  const o: KursKaydi = { ...a, ...b, done: doneBirlestir(b.done ?? {}, a.done ?? {}) };
+  if (a.placementLevel !== undefined || b.placementLevel !== undefined)
+    o.placementLevel = Math.max(a.placementLevel ?? 0, b.placementLevel ?? 0);
+  return o;
+}
 
 export const BECERILER = ["reading", "listening", "writing", "speaking"] as const;
 export type Beceri = (typeof BECERILER)[number];
@@ -69,7 +109,33 @@ export function kayitCoz(ham: unknown): Kayit | null {
   if (k.mode && !BECERILER.includes(k.mode)) delete k.mode;
   if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
   if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
+  if (k.kurslar !== undefined) {
+    const kurslar = kurslarCoz(k.kurslar);
+    if (kurslar) k.kurslar = kurslar;
+    else delete k.kurslar;
+  }
   return k;
+}
+
+const KursSema = z
+  .object({
+    done: z.record(z.string(), z.union([z.literal(true), z.number()])).optional(),
+    last: z.object({ lv: z.number().int().min(0), k: z.number().int().min(0) }).optional(),
+    placementLevel: z.number().int().min(0).optional(),
+    placementScore: z.number().optional(),
+    placementAt: z.string().optional(),
+  })
+  .strip();
+
+/** Saklanan kursları süzer: bozuk dil kayıtları atılır; hiç kalmazsa `undefined`. */
+function kurslarCoz(ham: unknown): Record<string, KursKaydi> | undefined {
+  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return undefined;
+  const o: Record<string, KursKaydi> = {};
+  for (const [dil, v] of Object.entries(ham)) {
+    const s = KursSema.safeParse(v);
+    if (/^[a-z]{2,3}$/.test(dil) && s.success) o[dil] = s.data as KursKaydi;
+  }
+  return Object.keys(o).length ? o : undefined;
 }
 
 /** localStorage içeriğini okur; boş ya da bozuksa boş kayıt döner. */
@@ -125,6 +191,7 @@ export const BULUT_ALANLARI = [
   "guest",
   "seeded",
   "auto",
+  "kurslar",
 ] as const;
 
 /** Kaydı Firestore kuralına uyan bir belgeye çevirir (bilinmeyen ve boş alanlar düşer, xp tam sayı). */
@@ -154,8 +221,13 @@ export function birlesecekYerel<T>(yerel: T, sahip: string | null, uid: string):
   return !sahip || sahip === uid ? yerel : null;
 }
 
-export function kayitBirlestir(yerel: Kayit, bulut: Kayit | null): Kayit {
-  if (!bulut) return yerel;
+export function kayitBirlestir(yerelHam: Kayit, bulutHam: Kayit | null): Kayit {
+  if (!bulutHam) return yerelHam;
+  // İki taraf farklı dillerdeyse önce ortak etkin dile çevrilir: bu cihazda o dilde ilerleme varsa
+  // bu cihazın dili, yoksa hesabın dili. Kurslar sonra dil dil birleşir; hiçbir dilin ilerlemesi kaybolmaz.
+  const aktif = Object.keys(yerelHam.done).length || !bulutHam.lang ? yerelHam.lang || "en" : bulutHam.lang;
+  const yerel = kursDegistir(yerelHam, aktif);
+  const bulut = kursDegistir(bulutHam, aktif);
   const tanimli = Object.fromEntries(Object.entries(bulut).filter(([, v]) => v !== undefined)) as Partial<Kayit>;
   const seri = [yerel.streak, bulut.streak]
     .filter((s): s is NonNullable<Kayit["streak"]> => !!s)
@@ -163,11 +235,17 @@ export function kayitBirlestir(yerel: Kayit, bulut: Kayit | null): Kayit {
   const sonuc: Kayit = {
     ...yerel,
     ...tanimli,
+    lang: aktif,
     done: doneBirlestir(bulut.done, yerel.done),
     xp: Math.max(yerel.xp || 0, bulut.xp || 0),
   };
   if (seri) sonuc.streak = seri;
   if (yerel.placementLevel !== undefined || bulut.placementLevel !== undefined)
     sonuc.placementLevel = Math.max(yerel.placementLevel ?? 0, bulut.placementLevel ?? 0);
+  const diller = new Set([...Object.keys(yerel.kurslar ?? {}), ...Object.keys(bulut.kurslar ?? {})]);
+  if (diller.size) {
+    sonuc.kurslar = {};
+    for (const d of diller) sonuc.kurslar[d] = kursBirlestir(yerel.kurslar?.[d] ?? {}, bulut.kurslar?.[d] ?? {});
+  } else delete sonuc.kurslar;
   return sonuc;
 }
