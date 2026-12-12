@@ -49,6 +49,7 @@ import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
 import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
@@ -528,7 +529,20 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     </h3>
                   )}
                   <button className={`gpcard${acik ? "" : " lock"}`} disabled={!acik} onClick={() => oyna(k)}>
-                    <span className="gpe">{acik ? d.acti ? "🌸" : "🌼" : <Kilit />}</span>
+                    <span className="gpe">
+                      {acik ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG
+                        <img
+                          src={dersSimgesi(sv, kalipBitenSayisi(kayit, sv, p))}
+                          alt=""
+                          width={34}
+                          height={34}
+                          data-testid="ders-simgesi"
+                        />
+                      ) : (
+                        <Kilit />
+                      )}
+                    </span>
                     <span className="gpt" lang={hedef}>
                       {kalipGosterimi(p.kalip)}
                       <small lang="tr" className="gp-yaprak">

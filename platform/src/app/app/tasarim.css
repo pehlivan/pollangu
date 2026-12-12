@@ -311,6 +311,13 @@
 .pl-uyg .gpcard.lock {
   background: rgb(255 255 255 / 0.55);
 }
+/* Ders kartı simgesi: seviyenin bitkisi, açılan yaprağa göre büyür (lib/uygulama/dersSimgesi.ts) */
+.pl-uyg .gpe img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+}
 .pl-uyg .sbar i,
 .pl-uyg .gpbar i {
   background: linear-gradient(90deg, var(--yellow), var(--p1));
