@@ -46,7 +46,7 @@ import { gunNo } from "@/lib/ogrenme/gunluk";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, tanimaSinifi } from "./ses";
+import { dinle, tanimaHataMesaji, tanimaSinifi } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
@@ -864,17 +864,15 @@ function TestSorusu({
         setCevap(alt[0] ?? "");
         setGeri({ t: "Duyduğum cümle kutuda. Doğruysa Kontrol et'e bas, değilse tekrar söyle." });
       },
-      () => {
+      (kod) => {
         setSesHatasi((h) => h + 1);
         setGeri({
-          t:
-            sesHatasi + 1 >= 2
-              ? "Ses yine alınamadı. Bu soruda cümleni yazabilirsin."
-              : "Ses alınamadı. Mikrofon iznini kontrol edip tekrar söyle.",
+          t: sesHatasi + 1 >= 2 ? "Ses yine alınamadı. Bu soruda cümleni yazabilirsin." : tanimaHataMesaji(kod),
         });
       },
+      () => setGeri({ t: "🎙️ Dinliyorum… şimdi söyle." }),
     );
-    setGeri({ t: basladi ? "Dinliyorum…" : "Tarayıcın ses tanımayı desteklemiyor; cümleni yazabilirsin." });
+    setGeri({ t: basladi ? "Mikrofon açılıyor…" : "Tarayıcın ses tanımayı desteklemiyor; cümleni yazabilirsin." });
   };
 
   return (

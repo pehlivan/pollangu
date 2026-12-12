@@ -10,7 +10,9 @@ export type Tanima = {
   lang: string;
   maxAlternatives: number;
   onresult: ((e: TanimaOlayi) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
+  onstart: (() => void) | null;
+  onend: (() => void) | null;
   start(): void;
 };
 type TanimaSinifi = new () => Tanima;
@@ -22,6 +24,57 @@ export function tanimaSinifi(): TanimaSinifi | null {
 }
 
 const HIZ = 0.9;
+
+/** Tarayıcının ses listesi (Chrome'da sonradan yüklenir: `voiceschanged`). */
+function sesler(): SpeechSynthesisVoice[] {
+  try {
+    return speechSynthesis.getVoices();
+  } catch {
+    return [];
+  }
+}
+
+/** Dile uyan ses: önce tam eşleşme (ar-SA), sonra aynı dil (ar-EG); yerel sesler önce. */
+export function sesSec(dil: string): SpeechSynthesisVoice | undefined {
+  const tum = sesler();
+  const kod = dil.toLowerCase().replace("_", "-");
+  const kok = kod.split("-")[0]!;
+  const uyan = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace("_", "-");
+  const sirala = (l: SpeechSynthesisVoice[]) => [...l].sort((a, b) => Number(b.localService) - Number(a.localService));
+  return sirala(tum.filter((v) => uyan(v) === kod))[0] ?? sirala(tum.filter((v) => uyan(v).split("-")[0] === kok))[0];
+}
+
+/**
+ * Bu dilde okuma sesi var mı? Ses listesi henüz yüklenmediyse (ya da tarayıcı hiç listelemiyorsa)
+ * `true` sayılır: tarayıcıya bırakılır.
+ */
+export function sesVarMi(dil: string): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  return sesler().length === 0 || sesSec(dil) !== undefined;
+}
+
+const DIL_ADI: Record<string, string> = {
+  en: "İngilizce",
+  es: "İspanyolca",
+  fr: "Fransızca",
+  de: "Almanca",
+  it: "İtalyanca",
+  ru: "Rusça",
+  ar: "Arapça",
+  tr: "Türkçe",
+};
+
+/** Cihazda bu dilin okuma sesi yoksa gösterilecek açıklama. */
+export function sesYokMesaji(dil: string): string {
+  const ad = DIL_ADI[dil.split("-")[0]!] ?? "Bu dilin";
+  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  const yer = /Windows/.test(ua)
+    ? " Windows'ta Ayarlar › Saat ve dil › Konuşma › Ses ekle'den yükleyebilirsin."
+    : /Mac OS X/.test(ua) && !/Mobile/.test(ua)
+      ? " Mac'te Sistem Ayarları › Erişilebilirlik › Seslendirilen İçerik › Sistem sesi'nden ekleyebilirsin."
+      : "";
+  return `Bu cihazda ${ad} okuma sesi yüklü değil, o yüzden ses çıkmıyor.${yer}`;
+}
 // Süren okumanın bitiş işlevi: yeni okuma başlarken öncekini kapatır (asla üst üste okunmaz).
 let oncekiniBitir: (() => void) | null = null;
 // Chrome, referansı tutulmayan konuşmanın `onend`ini bazen hiç göndermez; o yüzden saklanır.
@@ -44,8 +97,12 @@ export function sesiDurdur() {
  * Metni sesli okur; önceki okumayı keser, asla üst üste okumaz.
  * `bitince`: okuma bittiğinde (ya da kesildiğinde/okunamadığında) yalnız bir kez çağrılır.
  */
-export function soyle(metin: string, dil: string, bitince?: () => void) {
+export function soyle(metin: string, dil: string, bitince?: () => void): boolean {
   sesiDurdur();
+  if (!sesVarMi(dil)) {
+    bitince?.();
+    return false;
+  }
   let bitti = false;
   let baslat = 0;
   // Tarayıcı bitişi bildirmezse akış takılmasın.
@@ -65,6 +122,10 @@ export function soyle(metin: string, dil: string, bitince?: () => void) {
   try {
     const u = new SpeechSynthesisUtterance(metin);
     u.lang = dil;
+    // Ses açıkça seçilmezse bazı masaüstü tarayıcılar varsayılan (ör. İngilizce) sesle okur;
+    // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
+    const v = sesSec(dil);
+    if (v) u.voice = v;
     u.rate = HIZ;
     u.onend = bitir;
     u.onerror = bitir;
@@ -72,22 +133,84 @@ export function soyle(metin: string, dil: string, bitince?: () => void) {
     // cancel() ardından hemen speak() bazı tarayıcılarda eski sesi kesemeden yenisini başlatır
     // (üst üste binme); kısa bir ara bunu önler.
     baslat = window.setTimeout(() => {
-      if (!bitti && aktif === u) speechSynthesis.speak(u);
+      if (!bitti && aktif === u) {
+        // Chrome masaüstünde sentezleyici bazen "duraklatılmış" kalır; speak() o zaman sessizdir.
+        speechSynthesis.resume();
+        speechSynthesis.speak(u);
+      }
     }, 60);
   } catch {
     bitir();
   }
+  return true;
 }
 
-/** Mikrofonu dinler; olası tüm metinleri döner. */
-export function dinle(dil: string, sonuc: (alternatifler: string[]) => void, hata: () => void): boolean {
+// Chrome ses listesini sonradan yükler; ilk sorgu boş dönmesin diye erkenden istenir.
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  try {
+    speechSynthesis.getVoices();
+    speechSynthesis.addEventListener?.("voiceschanged", () => speechSynthesis.getVoices());
+  } catch {
+    /* ses desteklenmiyor */
+  }
+}
+
+/** Konuşma tanıma hata kodunu kullanıcıya anlaşılır bir cümleye çevirir. */
+export function tanimaHataMesaji(kod?: string): string {
+  const ios = typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+  switch (kod) {
+    case "not-allowed":
+      return "Mikrofon izni verilmedi. Adres çubuğundaki simgeden (🔒) mikrofona izin verip tekrar dene.";
+    case "service-not-allowed":
+      return ios
+        ? "Konuşma tanıma kapalı. iPhone'da Ayarlar › Genel › Klavye › Dikte'yi açıp Safari'de tekrar dene."
+        : "Bu tarayıcıda konuşma tanıma kullanılamıyor. Chrome ile tekrar dene.";
+    case "no-speech":
+      return "Ses duyulmadı. Mikrofona dokunduktan sonra cümleyi söyle.";
+    case "audio-capture":
+      return "Mikrofon bulunamadı ya da başka bir uygulama kullanıyor.";
+    case "network":
+      return "Konuşma tanıma için internet bağlantısı gerekiyor.";
+    case "language-not-supported":
+      return "Bu tarayıcı bu dilde konuşma tanımayı desteklemiyor. Chrome ile dene ya da Atla'ya bas.";
+    case "aborted":
+      return "Dinleme durdu. Tekrar dene.";
+    default:
+      return "Mikrofon açılamadı. Tekrar dene ya da Atla'ya bas.";
+  }
+}
+
+/**
+ * Mikrofonu dinler; olası tüm metinleri döner. `hata` hata koduyla (ör. "not-allowed", "no-speech")
+ * yalnız bir kez çağrılır; sonuç gelmeden biten dinleme de "no-speech" sayılır.
+ * `basladi`: mikrofon gerçekten açılınca.
+ */
+export function dinle(
+  dil: string,
+  sonuc: (alternatifler: string[]) => void,
+  hata: (kod?: string) => void,
+  basladi?: () => void,
+): boolean {
   const SR = tanimaSinifi();
   if (!SR) return false;
-  const r = new SR();
-  r.lang = dil;
-  r.maxAlternatives = 3;
-  r.onresult = (e) => sonuc(Array.from(e.results[0] ?? [], (a) => a.transcript));
-  r.onerror = hata;
-  r.start();
+  let bitti = false;
+  const kapat = (f: () => void) => {
+    if (bitti) return;
+    bitti = true;
+    f();
+  };
+  try {
+    sesiDurdur(); // okuma sürerken mikrofon kendi sesini duymasın
+    const r = new SR();
+    r.lang = dil;
+    r.maxAlternatives = 3;
+    r.onstart = () => basladi?.();
+    r.onresult = (e) => kapat(() => sonuc(Array.from(e.results[0] ?? [], (a) => a.transcript)));
+    r.onerror = (e) => kapat(() => hata(e?.error));
+    r.onend = () => kapat(() => hata("no-speech"));
+    r.start();
+  } catch {
+    kapat(() => hata());
+  }
   return true;
 }
