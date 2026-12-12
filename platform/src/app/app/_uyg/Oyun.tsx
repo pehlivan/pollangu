@@ -459,7 +459,7 @@ function Oyun({
             >
               {ad}
               {durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam && (
-                <span className="segm-tik" aria-label="eşik tamam">
+                <span className="segm-tik" aria-label="yaprak dolu">
                   ✓
                 </span>
               )}
@@ -689,20 +689,16 @@ export function Cicek(p: {
   );
 }
 
-/** Eksik yaprağı anlatan kısa mesaj: "Konuşma yaprağın 50/80, 30 XP daha." */
+/** Çiçeğin açması için kalan puanı anlatan kısa mesaj: "Çiçeğin 90/280 XP: açması için 190 XP daha." */
 function eksikMesaji(d: CicekDurumu, sonrakiVar: boolean, konusmaYok: boolean): string {
   const sonu = sonrakiVar ? " Sonra sıradaki çiçek açılır." : "";
-  const e = d.eksikBeceri;
-  if (e) {
-    // Konuşma çalışmıyorsa Konuşma yaprağı Yazma ile dolar: öğrenciye Yazma'yı söyle.
-    if (e.beceri === "speaking" && konusmaYok)
-      return `Konuşma yaprağın yerine Yazma sayılıyor: ${e.puan}/${e.esik}. Yazmada biraz daha puan topla.${sonu} Konuşmayı Chrome ya da Edge'de açabilirsin.`;
-    return `${BECERI_ADI[e.beceri]} yaprağın ${e.puan}/${e.esik}: ${e.esik - e.puan} XP daha.${sonu}`;
-  }
-  return `Çiçeğin ${d.toplam}/${d.esik} XP: açması için ${d.esik - d.toplam} XP daha.${sonu}`;
+  const konusma = konusmaYok
+    ? " Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin."
+    : "";
+  return `Çiçeğin ${d.toplam}/${d.esik} XP: açması için ${d.esik - d.toplam} XP daha. Hangi beceriden topladığın fark etmez.${sonu}${konusma}`;
 }
 
-/** Dört beceri yaprağı: her biri puan / en fazla, eşik çizgisiyle; altta çiçeğin toplamı. */
+/** Dört beceri yaprağı: her biri puan / en fazla; altta çiçeğin toplamı, açma ve tam açma çizgileriyle. */
 export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolean }) {
   return (
     <div className={`yapraklar${kucuk ? " kucuk" : ""}`} data-testid="yapraklar">
@@ -720,7 +716,6 @@ export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolea
           </span>
           <span className="yp-cubuk" aria-hidden>
             <i style={{ width: `${(b.puan / b.enFazla) * 100}%` }} />
-            <em style={{ left: `${(b.esik / b.enFazla) * 100}%` }} />
           </span>
           <span className="yp-sayi">
             {b.puan}/{b.enFazla}
