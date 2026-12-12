@@ -334,3 +334,27 @@ test("Kelime Bahçem: tamamlanan çiçeğin kelimeleri profilde, kart, favori ve
   expect(kayit.kelime.student).toMatchObject({ f: 1, d: "b" });
   expect(hatalar).toEqual([]);
 });
+
+test("açılış: karşılama → Keşfet · Öğren · Yarat (tuş, geri, atla) → Nasıl devam edelim? → misafir", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { name: /en güzel ormanımız/ })).toBeVisible();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
+  await expect(page.getByRole("heading", { name: "Keşfet" })).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("heading", { name: "Öğren" })).toBeVisible();
+  await page.getByRole("button", { name: "← Geri" }).click();
+  await expect(page.getByRole("heading", { name: "Keşfet" })).toBeVisible();
+  await page.getByRole("tab", { name: /3\. adım/ }).click();
+  await expect(page.getByRole("heading", { name: "Yarat" })).toBeVisible();
+  await page.getByRole("button", { name: "Başla" }).click();
+  await expect(page.getByRole("heading", { name: "Nasıl devam edelim?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Giriş yap" })).toHaveAttribute("href", "/giris?devam=/app");
+  await page.getByRole("button", { name: "← Tanıtıma dön" }).click();
+  await page.getByRole("button", { name: "Atla" }).click();
+  await page.getByRole("button", { name: "Misafir olarak devam et" }).click();
+  await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

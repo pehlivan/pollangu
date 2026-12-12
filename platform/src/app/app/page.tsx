@@ -6,6 +6,7 @@ import "./uygulama.css";
 import "./tasarim.css";
 import "./kelime.css";
 import "./lig.css";
+import "./karsilama.css";
 
 export const metadata: Metadata = { title: "Öğren" };
 

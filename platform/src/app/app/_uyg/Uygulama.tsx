@@ -1,5 +1,6 @@
 "use client";
 
+import { GirisSecimi, Karsilama, Tanitim } from "./Karsilama";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
@@ -184,69 +185,17 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   const icerik = (() => {
     switch (ekran.ad) {
       case "karsilama":
+        return <Karsilama onBasla={() => git({ ad: "tanitim", i: 0 })} onMisafir={misafir} />;
+      case "tanitim":
         return (
-          <>
-            <div className="scene">
-              <Image className="sc-top" src="/img/scene-top.webp" alt="" width={920} height={460} priority />
-              <div className="paper">
-                <div className="tag2">hoş geldin</div>
-                <h1>en güzel ormanımız</h1>
-                <p>Bir cümle kalıbı, sekiz yeni kullanım. Çiçek Yöntemi ile dili ezberlemeden, kullanarak öğren.</p>
-              </div>
-              <Image className="sc-bot" src="/img/scene-bot.webp" alt="" width={920} height={460} />
-              <Image className="pine" src="/img/pine.webp" alt="" width={120} height={240} />
-            </div>
-            <button className="btn" onClick={() => git({ ad: "tanitim", i: 0 })}>
-              Hemen başla →
-            </button>
-            <button className="btn ghost" onClick={misafir}>
-              Misafir olarak keşfet
-            </button>
-          </>
+          <Tanitim
+            i={ekran.i}
+            onAdim={(i) => setEkran({ ad: "tanitim", i })}
+            onBitir={() => git({ ad: "girisSecimi" })}
+          />
         );
-      case "tanitim": {
-        const S = [
-          ["onb-1", "Keşfet", "#c8509b", "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir."],
-          ["onb-2", "Öğren", "#fd7a9b", "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren."],
-          ["onb-3", "Yarat", "#5aaeae", "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur."],
-        ] as const;
-        const [img, baslik, renk, metin] = S[ekran.i]!;
-        return (
-          <>
-            <Image className="onbimg" src={`/img/${img}.webp`} alt="" width={360} height={360} priority />
-            <h1 style={{ color: renk }}>{baslik}</h1>
-            <p>{metin}</p>
-            <div className="dots">
-              {S.map((_, k) => (
-                <i key={k} className={k === ekran.i ? "on" : ""} />
-              ))}
-            </div>
-            <button
-              className="btn"
-              onClick={() => git(ekran.i < 2 ? { ad: "tanitim", i: ekran.i + 1 } : { ad: "girisSecimi" })}
-            >
-              {ekran.i < 2 ? "Devam" : "Başla"} →
-            </button>
-            <button className="btn ghost" onClick={() => git({ ad: "girisSecimi" })}>
-              Atla
-            </button>
-          </>
-        );
-      }
       case "girisSecimi":
-        return (
-          <>
-            <Logo boyut={110} />
-            <h2>Nasıl devam edelim?</h2>
-            <p className="sub">Hesapla girersen ilerlemen her cihazda seninle olur.</p>
-            <Link className="btn" href="/giris?devam=/app">
-              Giriş yap
-            </Link>
-            <button className="btn mint" onClick={misafir}>
-              Misafir olarak devam et
-            </button>
-          </>
-        );
+        return <GirisSecimi onMisafir={misafir} onGeri={() => git({ ad: "tanitim", i: 0 })} />;
       case "dil":
         return (
           <DilSecimi
@@ -577,9 +526,8 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
     }
   })();
 
-  const acikZemin = ekran.ad === "tanitim";
   return (
-    <div className={`pl-uyg${sekme ? " chrome" : ""}${acikZemin ? " light" : ""}`}>
+    <div className={`pl-uyg${sekme ? " chrome" : ""}`}>
       <Dekor />
       {sekme && (
         <header className="uyg-hud">
@@ -664,7 +612,7 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
 }
 
 /** Masaüstünde geniş (iki sütunlu) açılan ekranlar. */
-const GENIS = new Set(["test", "testGiris", "testSonuc"]);
+const GENIS = new Set(["test", "testGiris", "testSonuc", "karsilama", "tanitim", "girisSecimi"]);
 
 /** Arka planda süzülen polen ve rüzgârda sallanan çimen (sabit konumlar: sunucu ve istemci aynı). */
 const POLEN = Array.from({ length: 12 }, (_, i) => ({
