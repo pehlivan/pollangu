@@ -81,6 +81,21 @@ export const SORU_ADI: Record<SoruTuru, [string, string]> = {
   secmeli: ["Çoktan seçmeli", "Cümledeki boşluğa doğru kelimeyi seç"],
 };
 
+/** Hedef dilin adı ve "-sini" hâli (sesli uyumu dile göre). */
+const HEDEF_ADI: Record<string, [string, string]> = {
+  en: ["İngilizce", "İngilizcesini"],
+  es: ["İspanyolca", "İspanyolcasını"],
+};
+
+/** Soru türünün adı ve açıklaması, öğrenilen dile göre ("Anlam → İspanyolca"). */
+export function soruAdi(t: SoruTuru, hedefDil: string): [string, string] {
+  const [ad, belirtme] = HEDEF_ADI[hedefDil] ?? HEDEF_ADI.en!;
+  return SORU_ADI[t].map((x) => x.replace("İngilizcesini", belirtme).replaceAll("İngilizce", ad)) as [string, string];
+}
+
+/** "İngilizcesini yaz" gibi kısa yönergeler için dilin "-sini" hâli. */
+export const hedefBelirtme = (hedefDil: string): string => (HEDEF_ADI[hedefDil] ?? HEDEF_ADI.en!)[1];
+
 export type Soru =
   | { tur: "kart"; k: BahceKelimesi; ornek?: Ornek }
   /** Anlam seçimi: seçenekler ana dildeki anlamlar ya da (anlam yoksa) cümle çevirileri. */
@@ -224,7 +239,9 @@ export function soruUret(
   }
 
   if (tur === "ingilizce") {
-    const kabul = [k.s.w, ...(yuzey ? [yuzey] : [])];
+    // "quedar(se)": dönüşlü yazımlı fiilde "quedar" da "quedarse" de doğru.
+    const donuslu = /^(.+)\(se\)$/.exec(k.s.w)?.[1];
+    const kabul = [k.s.w, ...(donuslu ? [donuslu, `${donuslu}se`] : []), ...(yuzey ? [yuzey] : [])];
     if (m) return { tur, k, ornek, anlam: m, kabul };
     if (ornek?.tr && yuzey) return { tur, k, ornek, bosluklu: boslukla(ornek.en, yuzey), kabul };
     return { tur: "kart", k, ornek };

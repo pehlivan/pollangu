@@ -65,7 +65,8 @@ service cloud.firestore {
 
   function gecerliIlerleme(d) {
     return d.keys().hasOnly(['xp', 'done', 'lang', 'native', 'streak', 'profile', 'mode', 'last',
-                             'placementLevel', 'placementScore', 'placementAt', 'guest', 'seeded', 'auto'])
+                             'placementLevel', 'placementScore', 'placementAt', 'guest', 'seeded', 'auto',
+                             'kurslar'])
       // XP: tam sayı, eksi değil, makul bir üst sınırın altında. Tüm içerik ~3.000 cümle × 10 XP;
       // tekrar oynamak da XP verdiği için sınır geniş tutuldu.
       && d.xp is int && d.xp >= 0 && d.xp <= 1000000
@@ -75,6 +76,8 @@ service cloud.firestore {
       && (yok(d, 'mode') || d.mode in ['reading', 'listening', 'writing', 'speaking'])
       && tamsayi(d, 'placementLevel', 0, 4) && tamsayi(d, 'placementScore', 0, 100)
       && bayrak(d, 'guest') && bayrak(d, 'seeded') && bayrak(d, 'auto')
+      // Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → kurs); en fazla 8 dil (src/lib/uygulama/kayit.ts).
+      && (yok(d, 'kurslar') || (d.kurslar is map && d.kurslar.size() <= 8))
       && (yok(d, 'streak') || (d.streak is map && d.streak.keys().hasOnly(['n', 'last'])
             && tamsayi(d.streak, 'n', 0, 100000) && metin(d.streak, 'last', 10)))
       && (yok(d, 'last') || (d.last is map && d.last.keys().hasOnly(['lv', 'k'])

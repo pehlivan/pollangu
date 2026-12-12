@@ -1,3 +1,5 @@
+import { dilBahcesi } from "./bahce";
+import { soruAdi } from "./tekrar";
 import { describe, expect, it } from "vitest";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
@@ -373,5 +375,29 @@ describe("kayıt ile birlikte", () => {
     expect(kayitCoz(JSON.parse(JSON.stringify(k)))?.kelime).toEqual(k.kelime);
     expect(yedektenYukle(yedekKodu(k))?.kelime).toEqual(k.kelime);
     expect(bulutBelgesi(k)).not.toHaveProperty("kelime");
+  });
+});
+
+describe("dil başına Kelime Bahçem", () => {
+  it("İngilizce kimlikler öneksiz, öbür diller önekli; çiçek hesapları dile göre ayrılır", () => {
+    const g = { i: 1, c: { "0-0": 1 } };
+    const bahce = { know: g, "es:quedar(se)": { i: 2, c: { "0-5": 2 } }, "fr:savoir": g };
+    expect(Object.keys(dilBahcesi(bahce, "en"))).toEqual(["know"]);
+    expect(Object.keys(dilBahcesi(bahce, "es"))).toEqual(["es:quedar(se)"]);
+    expect([...islenenCicekler(dilBahcesi(bahce, "es"))]).toEqual(["0-5"]);
+  });
+
+  it("İspanyolca sözlük: her kelimenin anlamı ve ilk çiçeği var, kimlikler önekli", () => {
+    const s = KELIME_SOZLUKLERI["tr>es"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1500);
+    expect(kelimeler.every(([id, k]) => id.startsWith("es:") && k.a?.tr)).toBe(true);
+    const bagli = new Set(Object.values(s.cicekler).flatMap((l) => l.map(([id]) => id)));
+    expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
+  });
+
+  it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "es")).toEqual(["Anlam → İspanyolca", "Anlamını görüp İspanyolcasını yaz"]);
+    expect(soruAdi("anlam", "en")[0]).toBe("İngilizce → anlam");
   });
 });

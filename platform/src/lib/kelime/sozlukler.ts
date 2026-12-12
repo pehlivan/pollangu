@@ -1,7 +1,9 @@
 import trEn from "../../../icerik/kelimeler-tr-en.json";
+import trEs from "../../../icerik/kelimeler-tr-es.json";
 import { KelimeSozluguSema, type KelimeSozlugu } from "./sozluk";
 
-/** Dil çifti → kelime sözlüğü (scripts/kelime-uret.ts üretir). */
+/** Dil çifti → kelime sözlüğü (İngilizce: scripts/kelime-uret.ts, öbürleri: scripts/kelime-liste.ts). */
 export const KELIME_SOZLUKLERI: Record<string, KelimeSozlugu> = {
   "tr>en": KelimeSozluguSema.parse(trEn),
+  "tr>es": KelimeSozluguSema.parse(trEs),
 };

@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "icerik:aktar": "tsx scripts/excelden-aktar.ts && tsx scripts/kelime-uret.ts",
     "kelime:aktar": "tsx scripts/kelime-uret.ts",
+    "kelime:liste": "tsx scripts/kelime-liste.ts",
+    "icerik:dil": "sh -c 'tsx scripts/excelden-aktar.ts \"$0\" && tsx scripts/kelime-liste.ts \"$0\"'",
     "rol:ata": "tsx --env-file=.env.local scripts/rol-ata.ts",
     "kontrol": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },

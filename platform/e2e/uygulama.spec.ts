@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
+import trEs from "../icerik/tr-es.json" with { type: "json" };
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 
 function hataTopla(page: Page) {
@@ -430,4 +431,74 @@ test("dinleme: doğru cevabın okunuşu bitmeden sıradaki cümle başlamaz, ses
   await page.waitForTimeout(1500);
   expect((await kayit()).length).toBe(once + 1);
   expect(hatalar).toEqual([]);
+});
+
+test("İspanyolca: dil seç, İspanyolca çiçeği yaz; dil değişince İngilizce ilerleme korunur", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  // Gerçek bir İngilizce ilerleme anahtarı (geçersiz anahtarlar açılışta temizlenir).
+  const enAnahtar = `0|${trEn.seviyeler[0]!.kaliplar[0]!.grup}|${trEn.seviyeler[0]!.kaliplar[0]!.kalip} ${trEn.seviyeler[0]!.kaliplar[0]!.ogeler[0]!.kelime}`;
+  await page.addInitScript((a) => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 30, lang: "en", done: { [a]: 1 }, guest: 1, seeded: 1 }));
+  }, enAnahtar);
+  await page.goto("/app");
+  await expect(page.getByTestId("seviyeler")).toBeVisible();
+  // Profil → Dil değiştir → İspanyolca
+  await page
+    .getByRole("button", { name: /Profil/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Dil değiştir" }).click();
+  await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /İspanyolca/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+
+  // İspanyolca bahçe: ilk çiçek İspanyolca kalıpla açılır, ilerleme sıfırdan
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await expect(page.locator(".gpcard").first()).toContainText("Soy");
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "es");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.locator(".yaz-kalip")).toHaveText("Soy");
+  const kalip = trEs.seviyeler[0]!.kaliplar[0]!;
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = kalip.ogeler.find((o) => o.ceviri === tr)!;
+  expect(oge).toBeTruthy();
+  // Aksansız yazım da kabul (Turquía → turquia)
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(oge.kelime.normalize("NFD").replace(/[̀-ͯ]/g, ""));
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.lang).toBe("es");
+  expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
+  expect(kayit.kurslar.en.done).toEqual({ [enAnahtar]: 1 });
+
+  // Geri İngilizce: İngilizce ilerleme geri gelir, İspanyolca saklanır
+  await page.reload();
+  await page
+    .getByRole("button", { name: /Profil/ })
+    .first()
+    .click();
+  await page.getByRole("button", { name: "Dil değiştir" }).click();
+  await page.getByRole("button", { name: /İspanyolca/ }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByTestId("seviyeler")).toBeVisible();
+  const geri = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(geri.lang).toBe("en");
+  expect(geri.done).toEqual({ [enAnahtar]: 1 });
+  expect(Object.keys(geri.kurslar.es.done)).toHaveLength(1);
+  expect(hatalar).toEqual([]);
+});
+
+test("İspanyolca yeni öğrenci: seviye testi (yalnız İngilizce) önerilmez", async ({ page }) => {
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /İspanyolca/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("button", { name: /Tohum olarak başla/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
 });
