@@ -80,6 +80,21 @@ describe("yaprakCevabiDogruMu (Almanca boşluklu kalıp)", () => {
   it("ß yerine ss yazılabilir", () => expect(normalize("Straße")).toBe(normalize("Strasse")));
 });
 
+describe("Rusça karşılaştırma", () => {
+  it("vurgu işareti (´) ve ё/е farkı yok sayılır, й korunur", () => {
+    expect(normalize("Я студе́нт")).toBe("я студент");
+    expect(cevapDogruMu("я студент", "Я студе́нт")).toBe(true);
+    expect(cevapDogruMu("он живет", "он живёт")).toBe(true);
+    expect(normalize("Мой")).toBe("мой");
+    expect(normalize("мой")).not.toBe(normalize("мои"));
+  });
+  it("virgülle başlayan yaprak: virgülsüz yazım da kabul", () => {
+    const d = (v: string) => yaprakCevabiDogruMu(v, "Я не зна́ю", ", где он живёт", "Я не зна́ю, где он живёт");
+    expect(d("где он живет")).toBe(true);
+    expect(d("я не знаю где он живёт")).toBe(true);
+  });
+});
+
 describe("Arapça karşılaştırma", () => {
   it("harekesiz yazım ve hemze/tâ merbûta farkı doğru sayılır", () => {
     expect(normalize("أَنَا طَالِبٌ")).toBe("انا طالب");

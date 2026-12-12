@@ -459,7 +459,22 @@ describe("dil başına Kelime Bahçem", () => {
     expect(yuzeyler.some((y) => y?.includes("كِتَاب"))).toBe(false);
   });
 
+  it("Rusça sözlük: vurgulu yazım, vurgusuz kimlik, Türk harfleriyle okunuş; isim ve fiil çekimleri karışmaz", () => {
+    const s = KELIME_SOZLUKLERI["tr>ru"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1800);
+    expect(kelimeler.every(([id]) => id.startsWith("ru:") && !id.includes("\u0301"))).toBe(true);
+    expect(s.kelimeler["ru:работа"]).toMatchObject({ w: "рабо́та", ipa: "rabOta", a: { tr: "iş" } });
+    const yuzeyler = (id: string) =>
+      new Set(Object.values(s.cicekler).flatMap((l) => l.filter(([x]) => x === id).map((x) => x[2])));
+    // "рабо́ту" (işi) isme, "рабо́таю" (çalışıyorum) fiile bağlanır.
+    expect(yuzeyler("ru:работа").has("рабо́ту")).toBe(true);
+    expect(yuzeyler("ru:работать").has("рабо́таю")).toBe(true);
+    expect(yuzeyler("ru:работать").has("рабо́ту")).toBe(false);
+  });
+
   it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "ru")[0]).toBe("Anlam → Rusça");
     expect(soruAdi("ingilizce", "ar")[0]).toBe("Anlam → Arapça");
     expect(soruAdi("ingilizce", "it")[0]).toBe("Anlam → İtalyanca");
     expect(soruAdi("ingilizce", "fr")[0]).toBe("Anlam → Fransızca");

@@ -84,6 +84,17 @@ describe("boşluklu kalıp (Almanca)", () => {
     expect(tamCumle(bitisik.k, bitisik.o)).not.toContain("ـ ");
     expect(icerikSorunlari(p)).toEqual([]);
   });
+  it("tr>ru paketi: okunuş her yaprakta, vurgu işaretleri korunur, virgülle başlayan yaprak kalıba bitişir", () => {
+    const p = PAKETLER["tr>ru"]!;
+    expect(p.seviyeler.map((s) => s.kaliplar.length)).toEqual([90, 90, 90, 90, 90]);
+    const ogeler = p.seviyeler.flatMap((s) => s.kaliplar.flatMap((k) => k.ogeler.map((o) => ({ k, o }))));
+    expect(ogeler.every(({ o }) => o.okunus && !o.tam)).toBe(true);
+    expect(ogeler.some(({ o }) => o.kelime.includes("\u0301"))).toBe(true);
+    const virgullu = ogeler.find(({ o }) => o.kelime.startsWith(","))!;
+    expect(tamCumle(virgullu.k, virgullu.o)).toBe(`${virgullu.k.kalip}${virgullu.o.kelime}`);
+    expect(tamCumle(virgullu.k, virgullu.o)).not.toContain(" ,");
+    expect(icerikSorunlari(p)).toEqual([]);
+  });
   it("tr>de paketi: 5 seviye × 90 çiçek × 8 yaprak, sorunsuz", () => {
     const p = PAKETLER["tr>de"]!;
     expect(p.seviyeler.map((s) => s.kaliplar.length)).toEqual([90, 90, 90, 90, 90]);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import trAr from "../../../icerik/tr-ar.json";
+import trRu from "../../../icerik/tr-ru.json";
 import { fizikselHarf, klavyeDuzeni } from "./ekranKlavyesi";
 
 const tus = (code: string, key: string, shiftKey = false) => ({
@@ -40,6 +41,21 @@ describe("ekran klavyesi", () => {
           for (const metin of [o.kelime, o.tam ?? ""])
             for (const h of metin.normalize("NFC").replace(/[ً-ْٰـ]/g, ""))
               if (/\p{L}/u.test(h) && !ekran.has(h)) eksik.add(h);
+    expect([...eksik]).toEqual([]);
+  });
+
+  it("Rusça: kurstaki her cümlenin harfleri (vurgusuz) ekran klavyesinde var", () => {
+    const ekran = new Set(klavyeDuzeni("ru")!.satirlar.flat());
+    const eksik = new Set<string>();
+    for (const sv of trRu.seviyeler)
+      for (const k of sv.kaliplar)
+        for (const o of k.ogeler)
+          for (const h of `${k.kalip} ${o.kelime}`
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/\u0301/g, "")
+            .normalize("NFC"))
+            if (/\p{L}/u.test(h) && !ekran.has(h)) eksik.add(h);
     expect([...eksik]).toEqual([]);
   });
 

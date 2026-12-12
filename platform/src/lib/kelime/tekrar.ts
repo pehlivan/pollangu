@@ -89,6 +89,7 @@ const HEDEF_ADI: Record<string, [string, string]> = {
   fr: ["Fransızca", "Fransızcasını"],
   it: ["İtalyanca", "İtalyancasını"],
   ar: ["Arapça", "Arapçasını"],
+  ru: ["Rusça", "Rusçasını"],
 };
 
 /** Soru türünün adı ve açıklaması, öğrenilen dile göre ("Anlam → İspanyolca"). */

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
 import trAr from "../icerik/tr-ar.json" with { type: "json" };
+import trRu from "../icerik/tr-ru.json" with { type: "json" };
 import trDe from "../icerik/tr-de.json" with { type: "json" };
 import trEs from "../icerik/tr-es.json" with { type: "json" };
 import trFr from "../icerik/tr-fr.json" with { type: "json" };
@@ -807,4 +808,48 @@ test("ses: dilin sesi varsa o ses açıkça seçilir", async ({ page }) => {
   await page.locator(".gpcard").first().click();
   await page.getByRole("button", { name: "Dinle" }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual(["ar-EG"]);
+});
+
+test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri ekranda, okunuş cümlenin altında", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /Rusça/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  const kalip = trRu.seviyeler[0]!.kaliplar[0]!;
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "ru");
+  await expect(page.locator(".core-t")).toHaveCSS("direction", "ltr");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.locator(".yaz-kalip")).toHaveText(kalip.kalip);
+  const klavye = page.getByTestId("ekran-klavyesi");
+  await expect(klavye).toBeVisible();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = kalip.ogeler.find((o) => o.ceviri === tr)!;
+  expect(oge).toBeTruthy();
+  // Ekrandaki ЙЦУКЕН tuşlarıyla, vurgu işareti olmadan.
+  const harfler = oge.kelime.toLowerCase().normalize("NFD").replace(/́/g, "").normalize("NFC");
+  for (const h of harfler) {
+    if (h === " ") await klavye.getByRole("button", { name: "boşluk" }).click();
+    else if (/\p{L}/u.test(h)) await klavye.getByRole("button", { name: h, exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  // Vurgu işaretleri ekranda silinmez; okunuş cümlenin altında.
+  await expect(page.locator(".fbox .ft")).toHaveText(`${kalip.kalip} ${oge.kelime}`);
+  await expect(page.getByTestId("okunus")).toHaveText(oge.okunus!);
+  // Bilgisayar klavyesi ЙЦУКЕН: F → а.
+  const kutu = page.getByLabel(/Cümlenin devamını yaz/);
+  await kutu.focus();
+  await page.keyboard.press("KeyF");
+  await expect(kutu).toHaveValue("а");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.lang).toBe("ru");
+  expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
+  expect(hatalar).toEqual([]);
 });

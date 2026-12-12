@@ -5,7 +5,8 @@ import type { DersPaketi, KalipIskeleti, OgeIskeleti } from "./sema";
  * boşluklara sırayla girer ("lese … Bücher" → "Ich lese gern Bücher"); yoksa Kalıp + " " + Kelime.
  */
 export function birlestir(kalip: string, kelime: string): string {
-  if (!kalip.includes("…")) return `${kalip} ${kelime}`;
+  // Yaprak virgülle başlıyorsa ("Я не зна́ю" + ", где он живёт") virgül kalıba bitişir.
+  if (!kalip.includes("…")) return /^[,،]/.test(kelime) ? `${kalip}${kelime}` : `${kalip} ${kelime}`;
   const k = kalip.split("…").map((x) => x.trim());
   const w = kelime.split("…").map((x) => x.trim());
   const o: string[] = [];

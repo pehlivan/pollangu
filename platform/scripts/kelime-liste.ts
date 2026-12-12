@@ -40,8 +40,14 @@ const harekesiz = (s: string) =>
  */
 const iskelet = (s: string) =>
   s.normalize("NFD").replace(/[\u0610-\u061A\u064B-\u0650\u0652\u0656-\u065F\u0670\u06D6-\u06ED\u0640]/g, "");
+/** Rusça: vurgu işareti (´, U+0301) karşılaştırmada atılır; й ve ё korunur. */
+const vurgusuz = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/\u0301/g, "")
+    .normalize("NFC");
 const sade = (s: string) =>
-  (dil === "ar" ? harekesiz(s) : s)
+  (dil === "ar" ? harekesiz(s) : dil === "ru" ? vurgusuz(s) : s)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}' ]/gu, " ")
     .replace(/\s+/g, " ")
@@ -49,6 +55,8 @@ const sade = (s: string) =>
 const sozcukler = (s: string) => {
   // Arapça: harekeler (\p{M}) sözcüğün parçasıdır; yüzey biçimi harekeli kalır.
   if (dil === "ar") return s.match(/[\p{L}\p{M}]+/gu) ?? [];
+  // Rusça: vurgu işareti sözcüğün parçası; "что-то", "по-русски" bölünmez.
+  if (dil === "ru") return s.match(/\p{L}[\p{L}\p{M}-]*/gu)?.map((w) => w.replace(/-+$/, "")) ?? [];
   const ham = s.match(/[\p{L}][\p{L}'’-]*/gu) ?? [];
   if (dil === "it")
     // İtalyanca: "l'acqua", "dell'anno", "un'amica" → "acqua", "anno", "amica".
@@ -97,7 +105,7 @@ function tur(ham: string): Tur | undefined {
 
 /** Cümlede aranacak sözlük biçimi: İspanyolca "quedar(se)" → "quedar", Almanca "der Abend" → "abend", "sich ärgern" → "ärgern". */
 const lemmaOf = (yazim: string) =>
-  (dil === "ar" ? iskelet(yazim) : yazim)
+  (dil === "ar" ? iskelet(yazim) : dil === "ru" ? vurgusuz(yazim) : yazim)
     .replace(/\(se\)$/, "")
     .replace(/^(?:der|die|das|sich) /i, "")
     .toLowerCase();
@@ -128,7 +136,7 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
     const buyuk = /^\p{Lu}/u.test(sozcuk);
     if (!bas && buyuk !== (t === "noun")) return false;
   }
-  const s = dil === "ar" ? iskelet(sozcuk) : sozcuk.toLowerCase();
+  const s = dil === "ar" ? iskelet(sozcuk) : dil === "ru" ? vurgusuz(sozcuk).toLowerCase() : sozcuk.toLowerCase();
   if (s === lemma) return true;
   // Listede kendisi de bir kelime olan biçim ("para", "nada", "esta") yalnız o kelimeye bağlanır.
   if (lemmalar.has(s)) return false;
@@ -140,6 +148,7 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
   if (dil === "it" && t === "verb" && /[ie]$/.test(s) && ["o", "a", "e"].some((v) => lemmalar.has(s.slice(0, -1) + v)))
     return false;
   if (dil === "ar") return arapcaEslesir(lemma, s, yazim);
+  if (dil === "ru") return ruscaEslesir(lemma, t, s);
   const eslestirici =
     dil === "de"
       ? almancaEslesir
@@ -316,6 +325,54 @@ function ispanyolcaEslesir(lemma: string, t: Tur, s: string): boolean {
   return false;
 }
 
+/**
+ * Rusça: isim/sıfat hâl ve çoğul ekleri, fiilde mastar gövdesi + şimdiki/geçmiş zaman ve emir ekleri
+ * (dönüşlü -ся/-сь dahil). Düzensiz biçimler (пишу́, иду́, меня́) yalnız listedeki hâliyle eşleşir.
+ */
+const RU_ISIM = "а я е ы и у ю ой ей ою ею ом ем ём ам ям ами ями ах ях ов ев ь ью".split(" ");
+const RU_SIFAT = "ый ий ой ая яя ое ее ые ие ого его ому ему ым им ом ем ую юю ых их ыми ими ей а о ы и".split(" ");
+const RU_FIIL_A = "ть л ла ло ли й йте ю ет ешь ем ете ют ёт ёшь ём ёте в вши ющий ющая ющие вший".split(" ");
+const RU_FIIL_B = "ю ешь ет ем ете ют ёшь ёт ём ёте ишь ит им ите ят я и ащий ящий ящая".split(" ");
+/**
+ * Listedeki isim ve sıfatların çekimli biçimleri: fiile ("рабо́ту" ≠ "рабо́тать") ve öbür türe
+ * ("дру́га" isim ≠ "друго́й" sıfat) bağlanmaz.
+ */
+const ruIsimBicimleri = new Set<string>();
+const ruSifatBicimleri = new Set<string>();
+const ruGovde = (lemma: string, t: Tur): string | undefined => {
+  if (t === "adjective") return /(ый|ий|ой)$/.test(lemma) ? lemma.slice(0, -2) : undefined;
+  if (t === "noun") return /[аяоеьйы]$/.test(lemma) ? lemma.slice(0, -1) : lemma;
+  return undefined;
+};
+
+function ruscaEslesir(lemma: string, t: Tur, s: string): boolean {
+  if (lemma.length < 3) return false;
+  if (t === "noun" || t === "adjective") {
+    const g = ruGovde(lemma, t);
+    if (!g || g.length < 2) return false;
+    if ((t === "noun" ? ruSifatBicimleri : ruIsimBicimleri).has(s)) return false;
+    return s.startsWith(g) && (t === "noun" ? RU_ISIM : RU_SIFAT).includes(s.slice(g.length));
+  }
+  if (t === "verb") {
+    if (ruIsimBicimleri.has(s) || ruSifatBicimleri.has(s)) return false;
+    // Dönüşlü: "занима́ться" → "занима́ть" + "ся"; cümlede "занима́юсь".
+    const donuslu = /(ся|сь)$/.test(lemma);
+    const l = donuslu ? lemma.slice(0, -2) : lemma;
+    let w = s;
+    if (donuslu) {
+      if (!/(ся|сь)$/.test(s)) return false;
+      w = s.slice(0, -2);
+    }
+    const m = /^(.{2,})(ть|ти|чь)$/.exec(l);
+    if (!m) return false;
+    const a = m[1]!; // чита / говори
+    const b = /[аеиоуяыэю]$/.test(a) ? a.slice(0, -1) : a; // чит / говор
+    if (w.startsWith(a) && RU_FIIL_A.includes(w.slice(a.length))) return true;
+    return b.length >= 3 && w.startsWith(b) && RU_FIIL_B.includes(w.slice(b.length));
+  }
+  return false;
+}
+
 /** Almanca: isim çoğul/hâl ekleri, sıfat çekim ve derece ekleri, düzenli fiil çekimi (ayrılan ön ekli ortaç dahil). */
 const DE_ISIM = ["e", "en", "n", "er", "ern", "s", "es", "nen"];
 const DE_SIFAT = [
@@ -426,6 +483,14 @@ async function main() {
         ek.push(...["ي", "ت", "\u0627\u0654", "ن"].map((o) => o + muz.slice(1)));
       arapcaBicimler.set(metin(s[iK!]), ek);
     }
+    if (dil === "ru")
+      for (const t of ["noun", "adjective"] as const)
+        if (metin(s[iT!]).includes(t)) {
+          const g = ruGovde(l, t);
+          if (g && g.length >= 2)
+            for (const ek of t === "noun" ? RU_ISIM : RU_SIFAT)
+              (t === "noun" ? ruIsimBicimleri : ruSifatBicimleri).add(g + ek);
+        }
     if (/determiner|pronoun|article/.test(metin(s[iT!]))) {
       const g = l.replace(/(er|es|e)$/, "");
       if (g.length >= 2) for (const ek of ["", "e", "en", "er", "es", "em"]) belirleyiciBicimleri.add(g + ek);
@@ -444,7 +509,8 @@ async function main() {
     if (!yazim) return;
     const lemma = lemmaOf(yazim);
     // Almanca büyük harf ayırt eder ("Sie" siz, "sie" o); öbür dillerde kimlik küçük harfle.
-    const id = `${dil}:${dil === "de" ? yazim : yazim.toLowerCase()}`;
+    // Rusça kimlik vurgusuz: "ru:работа" (vurgu işareti yalnız görünen biçimde).
+    const id = `${dil}:${dil === "de" ? yazim : dil === "ru" ? vurgusuz(yazim).toLowerCase() : yazim.toLowerCase()}`;
     const turler = metin(s[iT!])
       .replace(/\(.*?\)/g, "")
       .split(/[,;/]/)

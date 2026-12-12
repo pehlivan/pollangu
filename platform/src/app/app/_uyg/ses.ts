@@ -124,7 +124,8 @@ export function soyle(metin: string, dil: string, bitince?: () => void): boolean
   };
   oncekiniBitir = bitir;
   try {
-    const u = new SpeechSynthesisUtterance(metin);
+    // Rusça vurgu işareti (´) bazı seslerde ayrı bir ses gibi okunur; okumada atılır.
+    const u = new SpeechSynthesisUtterance(metin.replace(/\u0301/g, ""));
     u.lang = dil;
     // Ses açıkça seçilmezse bazı masaüstü tarayıcılar varsayılan (ör. İngilizce) sesle okur;
     // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
