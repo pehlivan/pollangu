@@ -38,6 +38,9 @@ const sade = (s: string) =>
     .trim();
 const sozcukler = (s: string) => {
   const ham = s.match(/[\p{L}][\p{L}'’-]*/gu) ?? [];
+  if (dil === "it")
+    // İtalyanca: "l'acqua", "dell'anno", "un'amica" → "acqua", "anno", "amica".
+    return ham.map((w) => (lemmalar.has(w.toLowerCase()) ? w : w.replace(/^\p{L}+['’]/u, ""))).filter(Boolean);
   if (dil !== "fr") return ham;
   // Fransızca: "l'homme" → "homme", "pouvez-vous" → "pouvez", "vous"; listedeki biçimler
   // ("aujourd'hui", "grands-parents") bölünmez.
@@ -118,7 +121,18 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
   if (dil === "de" && t !== "determiner" && t !== "pronoun" && belirleyiciBicimleri.has(s)) return false;
   // Fransızca: listedeki bir ismin çoğulu ("téléphones", "excuses") fiile bağlanmaz.
   if (dil === "fr" && t === "verb" && /[sx]$/.test(s) && lemmalar.has(s.slice(0, -1))) return false;
-  return (dil === "de" ? almancaEslesir : dil === "fr" ? fransizcaEslesir : ispanyolcaEslesir)(lemma, t, s);
+  // İtalyanca: listedeki bir isim/sıfatın çoğulu ("voli", "tratti") fiile bağlanmaz.
+  if (dil === "it" && t === "verb" && /[ie]$/.test(s) && ["o", "a", "e"].some((v) => lemmalar.has(s.slice(0, -1) + v)))
+    return false;
+  const eslestirici =
+    dil === "de"
+      ? almancaEslesir
+      : dil === "fr"
+        ? fransizcaEslesir
+        : dil === "it"
+          ? italyancaEslesir
+          : ispanyolcaEslesir;
+  return eslestirici(lemma, t, s);
 }
 
 /** Fransızca: isim/sıfat çoğul ve dişil biçimleri, üç fiil grubunun düzenli çekimi. */
@@ -163,6 +177,49 @@ function fransizcaEslesir(lemma: string, t: Tur, s: string): boolean {
     if (!m) return false;
     const [, govde, grup] = m as unknown as [string, string, string];
     return s.startsWith(govde) && FR_FIIL[grup]!.includes(s.slice(govde.length));
+  }
+  return false;
+}
+
+/** İtalyanca: isim/sıfat çoğul ve dişil biçimleri, üç fiil grubunun düzenli çekimi, zamir ekli mastar. */
+const IT_FIIL: Record<string, string[]> = {
+  are: "o i a iamo ate ano ato ata ati ate avo avi ava avamo avate avano ai asti ò ammo aste arono erò erai erà eremo erete eranno erei eresti erebbe eremmo ereste erebbero ino iate assi asse assimo assero are ando ante".split(
+    " ",
+  ),
+  ere: "o i e iamo ete ono uto uta uti ute evo evi eva evamo evate evano ei esti é emmo este erono erò erai erà eremo erete eranno erei eresti erebbe eremmo ereste erebbero a ano iate essi esse essimo essero ere endo ente".split(
+    " ",
+  ),
+  ire: "o i e iamo ite ono ito ita iti ite ivo ivi iva ivamo ivate ivano ii isti ì immo iste irono irò irai irà iremo irete iranno irei iresti irebbe iremmo ireste irebbero a ano iate issi isse issimo issero ire endo ente isco isci isce iscono isca iscano".split(
+    " ",
+  ),
+};
+const IT_ZAMIR = /^(?:mi|ti|si|ci|vi|lo|la|li|le|ne|gli|glie)+$/;
+
+function italyancaEslesir(lemma: string, t: Tur, s: string): boolean {
+  if (lemma.length < 3) return false;
+  if (t === "noun" || t === "adjective") {
+    const b: string[] = [];
+    const kok = lemma.slice(0, -1);
+    if (/[cg]o$/.test(lemma)) b.push(`${kok}hi`, `${kok}i`);
+    if (/[cg]a$/.test(lemma)) b.push(`${kok}he`);
+    if (lemma.endsWith("io")) b.push(kok);
+    if (lemma.endsWith("o")) b.push(`${kok}i`, ...(t === "adjective" ? [`${kok}a`, `${kok}e`] : []));
+    if (lemma.endsWith("a")) b.push(`${kok}e`, ...(t === "adjective" ? [`${kok}i`] : []));
+    if (lemma.endsWith("e")) b.push(`${kok}i`);
+    if (/[cg]o$/.test(lemma) && t === "adjective") b.push(`${kok}a`, `${kok}he`);
+    return b.includes(s);
+  }
+  if (t === "verb") {
+    // Dönüşlü fiil: "abituarsi" → "abituare".
+    const m = /^(.{3,})(are|ere|ire)$/.exec(lemma.replace(/rsi$/, "re"));
+    if (!m) return false;
+    const [, govde, grup] = m as unknown as [string, string, string];
+    if (!s.startsWith(govde)) return false;
+    const ek = s.slice(govde.length);
+    if (IT_FIIL[grup]!.includes(ek)) return true;
+    // Zamir ekli mastar/ulaç: "abituarmi", "dicendolo".
+    const z = new RegExp(`^(${grup.slice(0, -1)}|ando|endo)(.+)$`).exec(ek);
+    return !!z && IT_ZAMIR.test(z[2]!);
   }
   return false;
 }
@@ -279,6 +336,8 @@ async function main() {
     return i;
   };
   const [iK, iT, iA, iP, iO, iC] = ["Kelime", "Tür", "Türkçe anlam", "Telaffuz", "Örnek cümle", "İlk çiçek"].map(sutun);
+  // İtalyanca ve İspanyolca listede isimlerin artikelli hâli ayrı sütunda ("il libro", "il cugino / la cugina"); kartta o görünür.
+  const iArt = dil === "it" || dil === "es" ? b.indexOf("Artikelli hâli") : -1;
   if (sorunlar.length) return bitir();
   for (const s of satirlar) {
     if (!metin(s[iK!])) continue;
@@ -304,6 +363,7 @@ async function main() {
     // Almanca büyük harf ayırt eder ("Sie" siz, "sie" o); öbür dillerde kimlik küçük harfle.
     const id = `${dil}:${dil === "de" ? yazim : yazim.toLowerCase()}`;
     const turler = metin(s[iT!])
+      .replace(/\(.*?\)/g, "")
       .split(/[,;/]/)
       .map((x) => tur(x))
       .filter((x): x is Tur => !!x);
@@ -318,7 +378,12 @@ async function main() {
       const a = [onceki.a?.tr, anlam].filter((x) => x && x !== "-").join("; ");
       if (a) onceki.a = { tr: a };
     } else
-      sozluk.kelimeler[id] = { w: yazim, t: turler, ...(ipa ? { ipa } : {}), ...(anlam ? { a: { tr: anlam } } : {}) };
+      sozluk.kelimeler[id] = {
+        w: (iArt >= 0 && metin(s[iArt])) || yazim,
+        t: turler,
+        ...(ipa ? { ipa } : {}),
+        ...(anlam ? { a: { tr: anlam } } : {}),
+      };
 
     // İlk çiçek: kesin bağ. Örnek cümle o çiçekte değilse (Fransızca listede örnek başka bir çiçekten
     // seçilmiş olabilir) bütün içerikte aranır; kelime örneğin çiçeğine kesin bağlanır.

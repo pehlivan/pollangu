@@ -1,5 +1,5 @@
 import { dilBahcesi } from "./bahce";
-import { soruAdi } from "./tekrar";
+import { soruAdi, yalinBicimler } from "./tekrar";
 import { describe, expect, it } from "vitest";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
@@ -429,7 +429,25 @@ describe("dil başına Kelime Bahçem", () => {
     expect(yuzeyler).not.toContain("téléphones");
   });
 
+  it("İtalyanca sözlük: kartta artikelli hâl, yazmada yalın hâl de doğru", () => {
+    const s = KELIME_SOZLUKLERI["tr>it"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1600);
+    expect(kelimeler.every(([id, k]) => id.startsWith("it:") && k.a?.tr)).toBe(true);
+    expect(s.kelimeler["it:acqua"]?.w).toBe("l'acqua");
+    expect(s.kelimeler["it:cugino"]?.w).toBe("il cugino / la cugina");
+    const bagli = new Set(Object.values(s.cicekler).flatMap((l) => l.map(([id]) => id)));
+    expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
+    expect(yalinBicimler("l'acqua")).toEqual(["acqua"]);
+    expect(yalinBicimler("il cugino / la cugina")).toEqual(["il cugino", "la cugina", "cugino", "cugina"]);
+    expect(yalinBicimler("der Abend")).toEqual(["Abend"]);
+    expect(yalinBicimler("know")).toEqual([]);
+    expect(yalinBicimler("el abogado")).toEqual(["abogado"]);
+    expect(KELIME_SOZLUKLERI["tr>es"]!.kelimeler["es:casa"]?.w).toBe("la casa");
+  });
+
   it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "it")[0]).toBe("Anlam → İtalyanca");
     expect(soruAdi("ingilizce", "fr")[0]).toBe("Anlam → Fransızca");
     expect(soruAdi("ingilizce", "de")[0]).toBe("Anlam → Almanca");
     expect(soruAdi("ingilizce", "es")).toEqual(["Anlam → İspanyolca", "Anlamını görüp İspanyolcasını yaz"]);

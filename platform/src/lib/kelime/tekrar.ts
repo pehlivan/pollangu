@@ -87,6 +87,7 @@ const HEDEF_ADI: Record<string, [string, string]> = {
   es: ["İspanyolca", "İspanyolcasını"],
   de: ["Almanca", "Almancasını"],
   fr: ["Fransızca", "Fransızcasını"],
+  it: ["İtalyanca", "İtalyancasını"],
 };
 
 /** Soru türünün adı ve açıklaması, öğrenilen dile göre ("Anlam → İspanyolca"). */
@@ -198,6 +199,23 @@ export function kelimeDogruMu(verilen: string, kabul: string[]): boolean {
 }
 
 /**
+ * Artikelli ya da iki biçimli yazımın yalın hâlleri, yazmada bunlar da doğru sayılır:
+ * Almanca "der Abend" → "Abend", "sich ärgern" → "ärgern"; İtalyanca "l'acqua" → "acqua",
+ * "il cugino / la cugina" → "il cugino", "cugino", "la cugina", "cugina".
+ */
+export function yalinBicimler(w: string): string[] {
+  const parcalar = w.split(" / ");
+  const o = parcalar.length > 1 ? [...parcalar] : [];
+  for (const p of parcalar) {
+    const y =
+      /^(?:der|die|das|sich|il|lo|la|i|gli|le|un|uno|una|el|los|las) (.+)$/.exec(p)?.[1] ??
+      /^(?:l|un)['’](.+)$/.exec(p)?.[1];
+    if (y) o.push(y);
+  }
+  return o;
+}
+
+/**
  * Bir kelime için istenen türde soru üretir. Gerekli veri yoksa (anlam bilinmiyor, cümlede
  * kelime bulunamadı) uygun bir türe düşer; tahmini anlam asla gösterilmez.
  */
@@ -243,12 +261,10 @@ export function soruUret(
   if (tur === "ingilizce") {
     // "quedar(se)": dönüşlü yazımlı fiilde "quedar" da "quedarse" de doğru.
     const donuslu = /^(.+)\(se\)$/.exec(k.s.w)?.[1];
-    // Almanca: "der Abend" artikelsiz ("Abend"), "sich ärgern" de "sich" olmadan ("ärgern") doğru.
-    const yalin = /^(?:der|die|das|sich) (.+)$/.exec(k.s.w)?.[1];
     const kabul = [
       k.s.w,
       ...(donuslu ? [donuslu, `${donuslu}se`] : []),
-      ...(yalin ? [yalin] : []),
+      ...yalinBicimler(k.s.w),
       ...(yuzey ? [yuzey] : []),
     ];
     if (m) return { tur, k, ornek, anlam: m, kabul };

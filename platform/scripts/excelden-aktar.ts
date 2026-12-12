@@ -29,7 +29,13 @@ const BASLIK = ["Dil", "Seviye", "Grup", "Kalıp", "Kelime", "Türkçe cümle", 
 const CICEK_YAPRAK = 8;
 
 /** Hedef dil kodu → Excel'deki "Dil" değeri. Kaynak dosyalar İngilizce dışında `icerik/kaynak/<kod>/` altında. */
-const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca", de: "Almanca", fr: "Fransızca" };
+const DILLER: Record<string, string> = {
+  en: "İngilizce",
+  es: "İspanyolca",
+  de: "Almanca",
+  fr: "Fransızca",
+  it: "İtalyanca",
+};
 const hedefDil = process.argv[2] ?? "en";
 const dilAdi = DILLER[hedefDil];
 if (!dilAdi) {
