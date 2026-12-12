@@ -23,6 +23,8 @@ import { odagiKoru } from "./klavye";
 import { dinle, soyle, tanimaSinifi } from "./ses";
 import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
+import { EkranKlavyesi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
+import { klavyeDuzeni } from "@/lib/uygulama/ekranKlavyesi";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
@@ -95,6 +97,7 @@ function Oyun({
   const [deneme, setDeneme] = useState(0);
   const [kazanc, setKazanc] = useState(0);
   const [bitti, setBitti] = useState(false);
+  const [ekKlavyeAcik, ekKlavyeSec] = useEkranKlavyesiTercihi();
   const [yanlis, setYanlis] = useState<number | null>(null);
   // Doğru cevaptan sonra cümle okunurken sıradaki cümle beklesin (üst üste binmesin).
   const [onayOkunuyor, setOnayOkunuyor] = useState(false);
@@ -344,6 +347,17 @@ function Oyun({
   const uzunKalip = kalip.kalip.length > UZUN_KALIP;
   // Arapça sağdan sola: cümle, yazma kutusu (kalıp sağda, yazılan solunda) ve yapraklar.
   const yon = dil === "ar" ? "rtl" : undefined;
+  // Latin dışı alfabe (Arapça, Rusça): yazma kutusunun altında ekran klavyesi.
+  const duzen = klavyeDuzeni(dil);
+  const ekranKlavyesi = !!duzen && ekKlavyeAcik;
+  const ekKlavyeDegistir = () => {
+    ekKlavyeSec(!ekKlavyeAcik);
+    // Telefonda sistem klavyesi ancak odak yeniden verilince açılır/kapanır.
+    requestAnimationFrame(() => {
+      girdi.current?.blur();
+      girdi.current?.focus();
+    });
+  };
 
   return (
     <div className="oyun2">
@@ -442,11 +456,24 @@ function Oyun({
         {bitmedi && mod === "writing" && (
           <div className="wpanel">
             <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
-            <p>
-              {kalip.kalip.includes("…")
-                ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
-                : "Kalıp hazır, yalnız devamını yaz."}
-            </p>
+            <div className="wpanel-ust">
+              <p>
+                {kalip.kalip.includes("…")
+                  ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
+                  : "Kalıp hazır, yalnız devamını yaz."}
+              </p>
+              {duzen && (
+                <button
+                  type="button"
+                  className={`ek-ac${ekranKlavyesi ? " secili" : ""}`}
+                  aria-pressed={ekranKlavyesi}
+                  onMouseDown={odagiKoru}
+                  onClick={ekKlavyeDegistir}
+                >
+                  ⌨ Klavye
+                </button>
+              )}
+            </div>
             {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
             <label className="yaz-kutu" dir={yon}>
               <span className="yaz-kalip" lang={dil}>
@@ -464,9 +491,12 @@ function Oyun({
                 autoFocus
                 aria-label={`Cümlenin devamını yaz: ${kalipGosterimi(kalip.kalip)}`}
                 placeholder="…"
+                // Ekran klavyesi açıkken telefonun kendi klavyesi açılmasın.
+                inputMode={ekranKlavyesi ? "none" : undefined}
                 onKeyDown={(e) => e.key === "Enter" && kontrol()}
               />
             </label>
+            {ekranKlavyesi && duzen && <EkranKlavyesi duzen={duzen} dil={dil} girdi={girdi} />}
             <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
               Kontrol et
             </button>
@@ -512,6 +542,9 @@ function Oyun({
 
 /** Bu uzunluğun üstündeki kalıp çiçeğin göbeğine sığmaz: tamamı çiçeğin üstünde şerit olarak yazılır. */
 const UZUN_KALIP = 22;
+
+/** Göbekteki konu başlığı en çok iki satır: daha uzunu kelime sınırında kısaltılır. */
+const KONU_SINIRI = 34;
 
 /** Göbeğe sığacak kısa biçim: ilk kelimeler + "…". */
 function kisalt(metin: string, sinir: number) {
@@ -566,8 +599,9 @@ export function Cicek(p: {
         <span lang={p.dil} className="core-t" style={{ fontSize: `${boy}cqw` }}>
           {goster}
         </span>
-        <span lang={p.dil} className="core-s">
-          {p.konu.length > 22 ? `${p.konu.slice(0, 21)}…` : p.konu}
+        {/* Konu başlığı Türkçedir: büyük harf Türkçe kuralıyla (i → İ) ve soldan sağa. */}
+        <span lang="tr" className="core-s">
+          {kisalt(p.konu, KONU_SINIRI)}
         </span>
       </span>
     </div>
