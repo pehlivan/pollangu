@@ -1,5 +1,7 @@
 "use client";
 
+import { okumaSuresiMs } from "@/lib/uygulama/okuma";
+
 /** Web Speech API sarmalayıcıları (Chrome/Edge en iyi; Firefox'ta tanıma yok). */
 
 type TanimaSonucu = { transcript: string };
@@ -19,16 +21,61 @@ export function tanimaSinifi(): TanimaSinifi | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/** Metni sesli okur. */
-export function soyle(metin: string, dil: string) {
+const HIZ = 0.9;
+// Süren okumanın bitiş işlevi: yeni okuma başlarken öncekini kapatır (asla üst üste okunmaz).
+let oncekiniBitir: (() => void) | null = null;
+// Chrome, referansı tutulmayan konuşmanın `onend`ini bazen hiç göndermez; o yüzden saklanır.
+let aktif: SpeechSynthesisUtterance | null = null;
+
+/** Süren okumayı durdurur. */
+export function sesiDurdur() {
+  const f = oncekiniBitir;
+  oncekiniBitir = null;
+  aktif = null;
+  f?.();
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(metin);
-    u.lang = dil;
-    u.rate = 0.9;
-    speechSynthesis.speak(u);
   } catch {
     /* ses desteklenmiyor */
+  }
+}
+
+/**
+ * Metni sesli okur; önceki okumayı keser, asla üst üste okumaz.
+ * `bitince`: okuma bittiğinde (ya da kesildiğinde/okunamadığında) yalnız bir kez çağrılır.
+ */
+export function soyle(metin: string, dil: string, bitince?: () => void) {
+  sesiDurdur();
+  let bitti = false;
+  let baslat = 0;
+  // Tarayıcı bitişi bildirmezse akış takılmasın.
+  const yedek = window.setTimeout(() => bitir(), okumaSuresiMs(metin, HIZ) + 1500);
+  const bitir = () => {
+    if (bitti) return;
+    bitti = true;
+    clearTimeout(yedek);
+    clearTimeout(baslat);
+    if (oncekiniBitir === bitir) {
+      oncekiniBitir = null;
+      aktif = null;
+    }
+    bitince?.();
+  };
+  oncekiniBitir = bitir;
+  try {
+    const u = new SpeechSynthesisUtterance(metin);
+    u.lang = dil;
+    u.rate = HIZ;
+    u.onend = bitir;
+    u.onerror = bitir;
+    aktif = u;
+    // cancel() ardından hemen speak() bazı tarayıcılarda eski sesi kesemeden yenisini başlatır
+    // (üst üste binme); kısa bir ara bunu önler.
+    baslat = window.setTimeout(() => {
+      if (!bitti && aktif === u) speechSynthesis.speak(u);
+    }, 60);
+  } catch {
+    bitir();
   }
 }
 

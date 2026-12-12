@@ -95,6 +95,8 @@ function Oyun({
   const [kazanc, setKazanc] = useState(0);
   const [bitti, setBitti] = useState(false);
   const [yanlis, setYanlis] = useState<number | null>(null);
+  // Doğru cevaptan sonra cümle okunurken sıradaki cümle beklesin (üst üste binmesin).
+  const [onayOkunuyor, setOnayOkunuyor] = useState(false);
   // Kelime Bahçem özeti için: çiçeğe başlarken bahçede olan kelimeler.
   const [oncekiKelimeler] = useState(() => new Set(Object.keys(kayit.kelime ?? {})));
   const kilit = useRef(false);
@@ -122,7 +124,12 @@ function Oyun({
   const bitmedi = idx < N;
   const simdiki = ogeler[sira[Math.min(idx, N - 1)]!]!;
   const cumle = tamCumle(kalip, simdiki);
-  const dinlet = () => soyle(cumle, ses);
+  // Bu yaprağın cümlesi okundu mu (elle dinletildiyse kendiliğinden bir daha okunmaz).
+  const okunanIdx = useRef(-1);
+  const dinlet = () => {
+    okunanIdx.current = idx;
+    soyle(cumle, ses);
+  };
 
   /** Yaprağı açar. `ceza`: bu açılışa yol açan son yanlışta düşen XP (gösterilir). */
   const yaprakAc = (dogru: boolean, ceza = 0) => {
@@ -152,7 +159,10 @@ function Oyun({
     if (dogru) {
       dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
       setKazanc((g) => g + xp + bonus);
-      if (kayit.auto !== false) soyle(tam, ses);
+      if (kayit.auto !== false) {
+        setOnayOkunuyor(true);
+        soyle(tam, ses, () => setOnayOkunuyor(false));
+      }
       setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus });
     } else setGeri({ ok: false, s: tam, m: "Doğrusu bu. Bir sonraki yaprağa geçelim.", xp: ceza ? -ceza : undefined });
     if (idx + 1 >= N)
@@ -237,16 +247,21 @@ function Oyun({
       setGeri({ ok: false, s: "", m: "Bu tarayıcı konuşma tanımayı desteklemiyor. Chrome veya Edge dene." });
       return;
     }
+    okunanIdx.current = -1;
     setMod(m);
     guncelle((x) => ({ ...x, mode: m }));
   };
 
-  // Dinleme modunda her yeni yaprakta cümle kendiliğinden okunur.
+  // Dinleme modunda her yeni yaprakta cümle kendiliğinden okunur; önceki doğru cevabın
+  // okunuşu bitmeden başlamaz.
   useEffect(() => {
-    if (mod !== "listening" || !bitmedi || bitti) return;
-    const t = window.setTimeout(() => soyle(cumle, ses), 350);
+    if (mod !== "listening" || !bitmedi || bitti || onayOkunuyor || okunanIdx.current === idx) return;
+    const t = window.setTimeout(() => {
+      okunanIdx.current = idx;
+      soyle(cumle, ses);
+    }, 350);
     return () => clearTimeout(t);
-  }, [mod, idx, bitmedi, bitti, cumle, ses]);
+  }, [mod, idx, bitmedi, bitti, cumle, ses, onayOkunuyor]);
 
   // Klavye: 1-9 yaprak seçer, R cümleyi tekrar dinletir.
   const klavye = useRef<(e: KeyboardEvent) => void>(() => {});

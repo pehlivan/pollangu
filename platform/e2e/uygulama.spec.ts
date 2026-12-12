@@ -358,3 +358,74 @@ test("açılış: karşılama → Keşfet · Öğren · Yarat (tuş, geri, atla)
   await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
+
+test("dinleme: doğru cevabın okunuşu bitmeden sıradaki cümle başlamaz, sesler üst üste binmez", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    // Sahte ses: her cümle 700 ms sürer; cancel() süreni "kesildi" diye bitirir.
+    type Kayit = { metin: string; bas: number; son?: number; nasil?: "bitti" | "kesildi" };
+    const kayitlar: Kayit[] = [];
+    (window as unknown as { sesKaydi: Kayit[] }).sesKaydi = kayitlar;
+    let suren: { u: SpeechSynthesisUtterance; k: Kayit; t: number } | null = null;
+    const kapat = (nasil: "bitti" | "kesildi") => {
+      if (!suren) return;
+      const { u, k, t } = suren;
+      suren = null;
+      clearTimeout(t);
+      k.son = performance.now();
+      k.nasil = nasil;
+      (nasil === "bitti" ? u.onend : u.onerror)?.call(u, new Event(nasil) as never);
+    };
+    const sahte = {
+      get speaking() {
+        return suren !== null;
+      },
+      pending: false,
+      paused: false,
+      speak(u: SpeechSynthesisUtterance) {
+        if (suren) throw new Error("üst üste okuma: " + suren.k.metin + " + " + u.text);
+        const k: Kayit = { metin: u.text, bas: performance.now() };
+        kayitlar.push(k);
+        suren = { u, k, t: window.setTimeout(() => kapat("bitti"), 700) };
+      },
+      cancel() {
+        kapat("kesildi");
+      },
+      pause() {},
+      resume() {},
+      getVoices: () => [],
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: sahte, configurable: true });
+  });
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByRole("tab", { name: "Dinleme" })).toHaveAttribute("aria-selected", "true");
+  const kalip = trEn.seviyeler[0]!.kaliplar[0]!;
+  const kayit = () =>
+    page.evaluate(() => (window as unknown as { sesKaydi: { metin: string; nasil?: string }[] }).sesKaydi);
+
+  for (let tur = 0; tur < 3; tur++) {
+    // Sıradaki cümle kendiliğinden okunur
+    await expect.poll(async () => (await kayit()).length).toBe(tur * 2 + 1);
+    const okunan = (await kayit()).at(-1)!.metin;
+    const i = kalip.ogeler.findIndex((o) => `${kalip.kalip} ${o.kelime}` === okunan);
+    expect(i).toBeGreaterThanOrEqual(0);
+    await page.locator(".crown-pin, .ccard").nth(i).click();
+    // Doğru cevap okunur ve sonuna kadar biter; sonra sıradaki başlar
+    await expect.poll(async () => (await kayit()).length).toBe(tur * 2 + 3);
+    const k = await kayit();
+    expect(k[tur * 2 + 1]).toMatchObject({ metin: okunan, nasil: "bitti" });
+  }
+  // Elle "Dinle": aynı cümle bir kez okunur, ardından kendiliğinden tekrar başlamaz
+  const once = (await kayit()).length;
+  await page.waitForTimeout(800);
+  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.waitForTimeout(1500);
+  expect((await kayit()).length).toBe(once + 1);
+  expect(hatalar).toEqual([]);
+});
