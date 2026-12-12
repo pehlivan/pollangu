@@ -44,23 +44,25 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
     // Küçük harf ve noktalama farkı tolere edilir
     await page.getByLabel("Cümleni yaz").fill(`${cumle!.toLowerCase()}.`);
     await page.getByRole("button", { name: "Kontrol et" }).click();
-    // Yazma: yaprak başına 15 XP
-    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15));
+    // Yazma: yaprak başına 15 XP, arka arkaya her 3 doğruda +5 seri bonusu
+    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15 + Math.floor((i + 1) / 3) * 5));
   }
   await expect(page.getByRole("heading", { name: "Sen bir tohumsun" })).toBeVisible();
   await page.getByRole("button", { name: "Sonra" }).click();
   await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
 
   await page.reload();
-  await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 15));
+  await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 15 + Math.floor(yaprak / 3) * 5));
   await expect(page.getByTestId("seri")).toHaveText("1");
   expect(hatalar).toEqual([]);
 });
 
-test("okuma: yanlış yaprak XP vermez, İngilizce I büyük harfle İ olmaz", async ({ page }) => {
+test("okuma: yanlış yaprak XP götürür, sonra doğru yarım XP verir; İngilizce I büyük harfle İ olmaz", async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
-      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
   });
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
@@ -76,9 +78,13 @@ test("okuma: yanlış yaprak XP vermez, İngilizce I büyük harfle İ olmaz", a
   const yanlis = dogru === 0 ? 1 : 0;
   await page.locator(".crown-pin, .ccard").nth(yanlis).click();
   await expect(page.getByText("Bu değil, tekrar dene.")).toBeVisible();
-  await expect(page.getByTestId("xp")).toHaveText("0");
+  // Okuma 10 XP: yanlışta yarısı (5) düşer
+  await expect(page.getByTestId("geri-xp")).toHaveText("−5 XP");
+  await expect(page.getByTestId("xp")).toHaveText("15");
+  // İkinci denemede doğru: yarım XP
   await page.locator(".crown-pin, .ccard").nth(dogru).click();
-  await expect(page.getByTestId("xp")).toHaveText("10");
+  await expect(page.getByTestId("geri-xp")).toHaveText("+5 XP");
+  await expect(page.getByTestId("xp")).toHaveText("20");
   // Hedef dil öğeleri lang="en" taşır (İ/I kuralı)
   await expect(page.locator(".core-t")).toHaveAttribute("lang", "en");
   const metin = await page.locator(".core-t").textContent();

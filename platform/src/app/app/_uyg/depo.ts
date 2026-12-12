@@ -18,6 +18,7 @@ import {
 } from "@/lib/uygulama/kayit";
 import { istatBirlestir, istatCoz, istatEkle, type SayacAdi } from "@/lib/uygulama/istat";
 import type { Beceri } from "@/lib/uygulama/kayit";
+import { xpUygula } from "@/lib/uygulama/beceri";
 import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } from "@/lib/kelime/bahce";
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
@@ -76,10 +77,21 @@ export const guncelle = (f: (k: Kayit) => Kayit) => yaz(f(oku()));
 export const dogruCevap = (anahtar: string, xp: number) =>
   guncelle((k) => ({
     ...k,
-    xp: k.xp + xp,
+    xp: xpUygula(k.xp, xp),
     done: { ...k.done, [anahtar]: gunNo(new Date()) },
     bugun: bugunkuXpEkle(k.bugun, xp, gunDizesi(new Date())),
     streak: seriGuncelle(k.streak, new Date()),
+  }));
+
+/**
+ * Yanlış cevap cezası: toplam XP ve bugünkü XP düşer (sıfırın altına inmez).
+ * Günlük sulama serisine ve tamamlanan yapraklara dokunmaz.
+ */
+export const xpDus = (ceza: number) =>
+  guncelle((k) => ({
+    ...k,
+    xp: xpUygula(k.xp, -ceza),
+    bugun: bugunkuXpEkle(k.bugun, -ceza, gunDizesi(new Date())),
   }));
 
 /**

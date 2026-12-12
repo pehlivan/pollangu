@@ -8,8 +8,16 @@ import { cevapDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
-import { BECERI_ADI, BECERI_SIRASI, BECERI_XP, ILK_BECERI } from "@/lib/uygulama/beceri";
-import { beceriSay, dogruCevap, guncelle } from "./depo";
+import {
+  BECERI_ADI,
+  BECERI_SIRASI,
+  ILK_BECERI,
+  SERI_UZUNLUGU,
+  YANLIS_CEZASI,
+  dogruXp,
+  seriIlerlet,
+} from "@/lib/uygulama/beceri";
+import { beceriSay, dogruCevap, guncelle, xpDus } from "./depo";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import { dinle, soyle, tanimaSinifi } from "./ses";
@@ -28,7 +36,14 @@ const ALT_BASLIK: Record<Beceri, string> = {
   speaking: "Türkçesini görüp cümleyi sesli söyle",
 };
 
-type Geri = { ok: boolean; s: string; m: string; xp?: number };
+/** xp: kazanılan (+) ya da kaybedilen (−) XP; bonus: 3'lü seri bonusu. */
+type Geri = { ok: boolean; s: string; m: string; xp?: number; bonus?: number };
+
+/**
+ * Arka arkaya ilk denemede doğru sayısı. Çiçekten çiçeğe geçerken korunur (sayfa açık kaldıkça);
+ * yanlış cevap sıfırlar. Günlük sulama serisinden (💧) ayrıdır.
+ */
+let cevapSerisi = 0;
 
 type Props = {
   paket: PaketIskeleti;
@@ -109,7 +124,8 @@ function Oyun({
   const cumle = tamCumle(kalip, simdiki);
   const dinlet = () => soyle(cumle, ses);
 
-  const yaprakAc = (dogru: boolean) => {
+  /** Yaprağı açar. `ceza`: bu açılışa yol açan son yanlışta düşen XP (gösterilir). */
+  const yaprakAc = (dogru: boolean, ceza = 0) => {
     const i = sira[idx]!;
     const o = ogeler[i]!;
     const tam = tamCumle(kalip, o);
@@ -117,6 +133,10 @@ function Oyun({
     setIdx(idx + 1);
     setDeneme(0);
     kilit.current = false;
+    // İlk denemede doğru: tam XP ve seri büyür; sonraki denemede doğru: yarım XP.
+    const xp = dogru ? dogruXp(mod, deneme) : 0;
+    const { seri, bonus } = seriIlerlet(cevapSerisi, dogru && deneme === 0);
+    cevapSerisi = seri;
     beceriSay(
       sv,
       mod,
@@ -126,16 +146,15 @@ function Oyun({
         baslanan: basladi.current ? 0 : 1,
         biten: idx + 1 >= N ? 1 : 0,
       },
-      dogru ? BECERI_XP[mod] : 0,
+      xp + bonus,
     );
     basladi.current = true;
     if (dogru) {
-      const xp = BECERI_XP[mod];
-      dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp);
-      setKazanc((g) => g + xp);
+      dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
+      setKazanc((g) => g + xp + bonus);
       if (kayit.auto !== false) soyle(tam, ses);
-      setGeri({ ok: true, s: tam, m: o.ceviri, xp });
-    } else setGeri({ ok: false, s: tam, m: "Doğrusu bu. Bir sonraki yaprağa geçelim." });
+      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus });
+    } else setGeri({ ok: false, s: tam, m: "Doğrusu bu. Bir sonraki yaprağa geçelim.", xp: ceza ? -ceza : undefined });
     if (idx + 1 >= N)
       sonra(() => {
         if (ilk) {
@@ -150,18 +169,38 @@ function Oyun({
     if (acilan.includes(i)) return;
     if (i === sira[idx]) yaprakAc(true);
     else {
-      beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() });
-      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene." });
+      const ceza = yanlisCeza();
+      setDeneme(deneme + 1);
+      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: -ceza });
       setYanlis(i);
       sonra(() => setYanlis(null), 400);
     }
   };
 
-  const yanlisCevap = () => {
-    beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() });
-    if (deneme + 1 >= DENEME_HAKKI) return yaprakAc(false);
+  /** Yanlış cevap: becerinin yarısı kadar XP düşer (lig puanı da), cevap serisi sıfırlanır. */
+  const yanlisCeza = () => {
+    const ceza = YANLIS_CEZASI[mod];
+    xpDus(ceza);
+    beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() }, -ceza);
+    setKazanc((g) => g - ceza);
+    cevapSerisi = 0;
+    return ceza;
+  };
+
+  /** Yazma/konuşmada yanlış: ceza düşer; ikinci yanlışta doğru cümle gösterilir. */
+  const yanlisCevap = (duyulan?: string) => {
+    const ceza = yanlisCeza();
+    if (deneme + 1 >= DENEME_HAKKI) {
+      yaprakAc(false, ceza);
+      return;
+    }
     setDeneme(deneme + 1);
-    setGeri({ ok: false, s: "", m: "Neredeyse! Bir kez daha dene." });
+    setGeri({
+      ok: false,
+      s: "",
+      m: duyulan !== undefined ? `Duyduğum: ${duyulan}` : "Neredeyse! Bir kez daha dene.",
+      xp: -ceza,
+    });
   };
 
   const kontrol = () => {
@@ -186,8 +225,7 @@ function Oyun({
           kilit.current = true;
           yaprakAc(true);
         } else {
-          setGeri({ ok: false, s: "", m: `Duyduğum: ${alt[0] ?? ""}` });
-          yanlisCevap();
+          yanlisCevap(alt[0] ?? "");
         }
       },
       () => setGeri({ ok: false, s: "", m: "Mikrofon kullanılamadı. Atla'yı dene." }),
@@ -242,7 +280,7 @@ function Oyun({
           <div className="stats" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="st t1">
               <small>KAZANILAN XP</small>
-              <b>+{kazanc}</b>
+              <b>{kazanc < 0 ? `−${-kazanc}` : `+${kazanc}`}</b>
             </div>
             <div className="st t2">
               <small>TOPLAM XP</small>
@@ -347,7 +385,18 @@ function Oyun({
                 </p>
                 <p className="fs">{geri.m}</p>
               </div>
-              {geri.xp ? <span className="xpp">+{geri.xp} XP</span> : null}
+              <div className="xp-rozetler">
+                {geri.xp ? (
+                  <span className={`xpp${geri.xp < 0 ? " eksi" : ""}`} data-testid="geri-xp">
+                    {geri.xp > 0 ? `+${geri.xp}` : `−${-geri.xp}`} XP
+                  </span>
+                ) : null}
+                {geri.bonus ? (
+                  <span className="xpp bonus" title={`Arka arkaya ${SERI_UZUNLUGU} doğru`}>
+                    🔥 Seri +{geri.bonus}
+                  </span>
+                ) : null}
+              </div>
             </div>
           )}
         </div>
