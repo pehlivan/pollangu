@@ -236,7 +236,7 @@
      ]
     },
     {
-     "grup": "Flower 07 | There is / There are",
+     "grup": "Flower 07 | Var / yok",
      "kalip": "Es gibt",
      "ogeler": [
       {
@@ -274,7 +274,7 @@
      ]
     },
     {
-     "grup": "Flower 08 | There is / There are",
+     "grup": "Flower 08 | Var / yok",
      "kalip": "Gibt es",
      "ogeler": [
       {
@@ -4033,7 +4033,7 @@
      ]
     },
     {
-     "grup": "Flower 15 | Was / were",
+     "grup": "Flower 15 | Geçmişte durum",
      "kalip": "Es war",
      "ogeler": [
       {
@@ -4071,7 +4071,7 @@
      ]
     },
     {
-     "grup": "Flower 16 | Was / were",
+     "grup": "Flower 16 | Geçmişte durum",
      "kalip": "Das Hotel war nicht",
      "ogeler": [
       {
@@ -4109,7 +4109,7 @@
      ]
     },
     {
-     "grup": "Flower 17 | Could",
+     "grup": "Flower 17 | Geçmişte yapabilmek ve rica",
      "kalip": "Ich konnte … nicht",
      "ogeler": [
       {
@@ -4147,7 +4147,7 @@
      ]
     },
     {
-     "grup": "Flower 18 | Could",
+     "grup": "Flower 18 | Geçmişte yapabilmek ve rica",
      "kalip": "Als ich jung war, konnte ich",
      "ogeler": [
       {
@@ -4185,7 +4185,7 @@
      ]
     },
     {
-     "grup": "Flower 19 | Could",
+     "grup": "Flower 19 | Geçmişte yapabilmek ve rica",
      "kalip": "Könnten Sie",
      "ogeler": [
       {
@@ -6961,9 +6961,8 @@
      "kalip": "Ich habe noch nie",
      "ogeler": [
       {
-       "kelime": "in Japan",
-       "ceviri": "Japonya'ya hiç gitmedim",
-       "tam": "Ich war noch nie in Japan"
+       "kelime": "Japan besucht",
+       "ceviri": "Japonya'yı hiç ziyaret etmedim"
       },
       {
        "kelime": "Sushi gegessen",
@@ -6990,9 +6989,8 @@
        "ceviri": "Pasaportumu hiç kaybetmedim"
       },
       {
-       "kelime": "mich so glücklich gefühlt",
-       "ceviri": "Hiç bu kadar mutlu hissetmemiştim",
-       "tam": "Ich habe mich noch nie so glücklich gefühlt"
+       "kelime": "so viel gelacht",
+       "ceviri": "Hiç bu kadar çok gülmedim"
       }
      ]
     },
@@ -7001,9 +6999,8 @@
      "kalip": "Hast du schon mal",
      "ogeler": [
       {
-       "kelime": "in London",
-       "ceviri": "Hiç Londra'ya gittin mi",
-       "tam": "Warst du schon mal in London?"
+       "kelime": "London besucht?",
+       "ceviri": "Hiç Londra'yı ziyaret ettin mi"
       },
       {
        "kelime": "indisches Essen probiert?",
@@ -7018,9 +7015,8 @@
        "ceviri": "Hiç uçak kaçırdın mı"
       },
       {
-       "kelime": "dir etwas gebrochen",
-       "ceviri": "Hiç bir yerin kırıldı mı",
-       "tam": "Hast du dir schon mal etwas gebrochen?"
+       "kelime": "einen Unfall gehabt?",
+       "ceviri": "Hiç kaza geçirdin mi"
       },
       {
        "kelime": "vor Publikum gesungen?",
@@ -7057,9 +7053,8 @@
        "ceviri": "Bu filmi zaten izledim"
       },
       {
-       "kelime": "es ihm gesagt",
-       "ceviri": "Ona zaten söyledim",
-       "tam": "Ich habe es ihm schon gesagt"
+       "kelime": "mit ihm gesprochen",
+       "ceviri": "Onunla zaten konuştum"
       },
       {
        "kelime": "das Hotel gebucht",
@@ -7070,9 +7065,8 @@
        "ceviri": "Öğle yemeğini zaten yedim"
       },
       {
-       "kelime": "mich entschieden",
-       "ceviri": "Kararımı çoktan verdim",
-       "tam": "Ich habe mich schon entschieden"
+       "kelime": "eine Entscheidung getroffen",
+       "ceviri": "Kararımı çoktan verdim"
       }
      ]
     },
@@ -7085,18 +7079,16 @@
        "ceviri": "Henüz karar vermedim"
       },
       {
-       "kelime": "den Bericht … fertig",
-       "ceviri": "Raporu henüz bitirmedim",
-       "tam": "Ich bin mit dem Bericht noch nicht fertig"
+       "kelime": "den Bericht … fertig geschrieben",
+       "ceviri": "Raporu henüz bitirmedim"
       },
       {
        "kelime": "ihn heute … gesehen",
        "ceviri": "Bugün onu henüz görmedim"
       },
       {
-       "kelime": "noch nichts von ihnen gehört",
-       "ceviri": "Henüz onlardan haber almadım",
-       "tam": "Ich habe noch nichts von ihnen gehört"
+       "kelime": "ihre Antwort … bekommen",
+       "ceviri": "Henüz onların cevabını almadım"
       },
       {
        "kelime": "meine Tasche … gepackt",
@@ -7321,9 +7313,8 @@
        "ceviri": "Onu uzun zamandır tanıyorum"
       },
       {
-       "kelime": "nur einer Woche",
-       "ceviri": "Onu sadece bir haftadır tanıyorum",
-       "tam": "Ich kenne sie erst seit einer Woche"
+       "kelime": "einer Woche",
+       "ceviri": "Onu bir haftadır tanıyorum"
       },
       {
        "kelime": "meiner Kindheit",
@@ -7402,9 +7393,8 @@
        "ceviri": "Yeni bir kitap üzerinde çalışıyor"
       },
       {
-       "kelime": "schon den ganzen Morgen … dem Bericht",
-       "ceviri": "Bütün sabahtır rapor üzerinde çalışıyor",
-       "tam": "Sie arbeitet schon den ganzen Morgen am Bericht"
+       "kelime": "schon den ganzen Morgen … ihrem Bericht",
+       "ceviri": "Bütün sabahtır raporu üzerinde çalışıyor"
       },
       {
        "kelime": "… ihrer Präsentation",
@@ -7913,9 +7903,8 @@
        "ceviri": "Ödemene gerek yok"
       },
       {
-       "kelime": "dir keine Sorgen zu machen",
-       "ceviri": "Endişelenmene gerek yok",
-       "tam": "Du brauchst dir keine Sorgen zu machen"
+       "kelime": "dich … aufzuregen",
+       "ceviri": "Sinirlenmene gerek yok"
       }
      ]
     },
@@ -8130,23 +8119,20 @@
        "ceviri": "Bir şey söylemesen iyi olur"
       },
       {
-       "kelime": "dich beeilen",
-       "ceviri": "Acele etsen iyi olur",
-       "tam": "Du solltest dich lieber beeilen"
+       "kelime": "ein Taxi nehmen",
+       "ceviri": "Taksiye binsen iyi olur"
       },
       {
-       "kelime": "das noch mal prüfen",
-       "ceviri": "Bunu bir daha kontrol etsen iyi olur",
-       "tam": "Du solltest das lieber noch mal prüfen"
+       "kelime": "die Zahlen noch mal prüfen",
+       "ceviri": "Rakamları bir daha kontrol etsen iyi olur"
       },
       {
        "kelime": "früh ins Bett gehen",
        "ceviri": "Erken yatsan iyi olur"
       },
       {
-       "kelime": "ihn anrufen",
-       "ceviri": "Onu arasan iyi olur",
-       "tam": "Du solltest ihn lieber anrufen"
+       "kelime": "deinen Vater anrufen",
+       "ceviri": "Babanı arasan iyi olur"
       }
      ]
     },
@@ -8543,9 +8529,8 @@
        "ceviri": "Tam yemek yemek üzereydik"
       },
       {
-       "kelime": "dich anrufen",
-       "ceviri": "Tam seni aramak üzereydik",
-       "tam": "Wir wollten dich gerade anrufen Wir waren gerade dabei, dich anzurufen"
+       "kelime": "deine Mutter anrufen",
+       "ceviri": "Tam anneni aramak üzereydik"
       },
       {
        "kelime": "ins Bett gehen",
@@ -9068,9 +9053,8 @@
      "kalip": "Ich habe genug von",
      "ogeler": [
       {
-       "kelime": "dem Regen",
-       "ceviri": "Yağmurdan bıktım",
-       "tam": "Ich habe genug vom Regen"
+       "kelime": "diesem Regen",
+       "ceviri": "Bu yağmurdan bıktım"
       },
       {
        "kelime": "deinen Ausreden",
@@ -9081,18 +9065,16 @@
        "ceviri": "Bu işten bıktım"
       },
       {
-       "kelime": "dem Warten",
-       "ceviri": "Beklemekten bıktım",
-       "tam": "Ich habe genug vom Warten"
+       "kelime": "der Warterei",
+       "ceviri": "Beklemekten bıktım"
       },
       {
        "kelime": "der Hitze",
        "ceviri": "Sıcaktan bıktım"
       },
       {
-       "kelime": "dem ganzen Stress",
-       "ceviri": "Bütün bu stresten bıktım",
-       "tam": "Ich habe genug vom ganzen Stress"
+       "kelime": "all dem Stress",
+       "ceviri": "Bütün bu stresten bıktım"
       },
       {
        "kelime": "Fast Food",
@@ -10189,18 +10171,16 @@
        "ceviri": "Fiyat kaliteye bağlı"
       },
       {
-       "kelime": "dem Material",
-       "ceviri": "Fiyat malzemeye bağlı",
-       "tam": "Der Preis hängt vom Material ab"
+       "kelime": "der Marke",
+       "ceviri": "Fiyat markaya bağlı"
       },
       {
        "kelime": "der Entfernung",
        "ceviri": "Fiyat mesafeye bağlı"
       },
       {
-       "kelime": "dem Wochentag",
-       "ceviri": "Fiyat haftanın gününe bağlı",
-       "tam": "Der Preis hängt vom Wochentag ab"
+       "kelime": "der Uhrzeit",
+       "ceviri": "Fiyat saate bağlı"
       },
       {
        "kelime": "Ihren Wünschen",
@@ -10425,9 +10405,8 @@
        "ceviri": "Bunu daha önce bilseydim geziyi iptal ederdim"
       },
       {
-       "kelime": "zu Hause geblieben",
-       "ceviri": "Bunu daha önce bilseydim evde kalırdım",
-       "tam": "Wenn ich das früher gewusst hätte, wäre ich zu Hause geblieben"
+       "kelime": "den Vertrag nicht unterschrieben",
+       "ceviri": "Bunu daha önce bilseydim sözleşmeyi imzalamazdım"
       },
       {
        "kelime": "schneller gehandelt",
@@ -10506,14 +10485,12 @@
        "ceviri": "On yıl önce Londra'ya taşınmasaydım asla bu kadar iyi arkadaşlar edinmezdim"
       },
       {
-       "kelime": "Lehrer geworden",
-       "ceviri": "On yıl önce Londra'ya taşınmasaydım asla öğretmen olmazdım",
-       "tam": "Wenn ich vor zehn Jahren nicht nach London gezogen wäre, wäre ich nie Lehrer geworden"
+       "kelime": "als Lehrer gearbeitet",
+       "ceviri": "On yıl önce Londra'ya taşınmasaydım asla öğretmen olarak çalışmazdım"
       },
       {
-       "kelime": "mich so sehr verändert",
-       "ceviri": "On yıl önce Londra'ya taşınmasaydım asla bu kadar değişmezdim",
-       "tam": "Wenn ich vor zehn Jahren nicht nach London gezogen wäre, hätte ich mich nie so sehr verändert"
+       "kelime": "so viel erlebt",
+       "ceviri": "On yıl önce Londra'ya taşınmasaydım asla bu kadar çok şey yaşamazdım"
       },
       {
        "kelime": "so viel von der Welt gesehen",
@@ -10584,9 +10561,8 @@
        "ceviri": "Şimdi geriye bakınca gerçekten yardım istemeliydim"
       },
       {
-       "kelime": "sie anrufen sollen",
-       "ceviri": "Şimdi geriye bakınca onu gerçekten aramalıydım",
-       "tam": "Rückblickend hätte ich sie wirklich anrufen sollen"
+       "kelime": "meine Eltern öfter besuchen sollen",
+       "ceviri": "Şimdi geriye bakınca annemle babamı gerçekten daha sık ziyaret etmeliydim"
       },
       {
        "kelime": "diesen Job annehmen sollen",
@@ -11007,9 +10983,8 @@
        "ceviri": "Cumartesi günkü kız kardeşinin düğünü için saçını kıvırttırıyor"
       },
       {
-       "kelime": "die Spitzen schneiden",
-       "ceviri": "Cumartesi günkü kız kardeşinin düğünü için saçının uçlarını aldırıyor",
-       "tam": "Für die Hochzeit ihrer Schwester am Samstag lässt sie sich die Spitzen schneiden"
+       "kelime": "kürzer schneiden",
+       "ceviri": "Cumartesi günkü kız kardeşinin düğünü için saçını kısalttırıyor"
       },
       {
        "kelime": "flechten",
@@ -11274,9 +11249,8 @@
        "ceviri": "Odaya girdiğimde bana sanki ona yalan söylemişim gibi baktı"
       },
       {
-       "kelime": "von einem anderen Planeten",
-       "ceviri": "Odaya girdiğimde bana sanki başka bir gezegenden gelmişim gibi baktı",
-       "tam": "Als ich ins Zimmer kam, sah sie mich an, als wäre ich von einem anderen Planeten gekommen"
+       "kelime": "ein Verbrechen begangen",
+       "ceviri": "Odaya girdiğimde bana sanki bir suç işlemişim gibi baktı"
       },
       {
        "kelime": "ihren Geburtstag vergessen",
@@ -12035,9 +12009,8 @@
        "ceviri": "Birbirimizi o kadar uzun yıllardır görmemiştik ki ilk anda evi tanıyamadım"
       },
       {
-       "kelime": "ihn überhaupt",
-       "ceviri": "Birbirimizi o kadar uzun yıllardır görmemiştik ki ilk anda onu hiç tanıyamadım",
-       "tam": "Wir hatten uns so viele Jahre nicht gesehen, dass ich ihn im ersten Moment überhaupt nicht erkannt habe"
+       "kelime": "meinen besten Freund",
+       "ceviri": "Birbirimizi o kadar uzun yıllardır görmemiştik ki ilk anda en yakın arkadaşımı tanıyamadım"
       },
       {
        "kelime": "meinen eigenen Nachbarn",
@@ -12058,18 +12031,16 @@
        "ceviri": "İkizler o kadar benziyor ki seslerini ayırt etmek neredeyse imkânsız"
       },
       {
-       "kelime": "den einen vom anderen",
-       "ceviri": "İkizler o kadar benziyor ki birini diğerinden ayırt etmek neredeyse imkânsız",
-       "tam": "Die Zwillinge sehen sich so ähnlich, dass man den einen kaum vom anderen unterscheiden kann"
+       "kelime": "sie von hinten",
+       "ceviri": "İkizler o kadar benziyor ki onları arkadan ayırt etmek neredeyse imkânsız"
       },
       {
        "kelime": "ihre Handschrift",
        "ceviri": "İkizler o kadar benziyor ki el yazılarını ayırt etmek neredeyse imkânsız"
       },
       {
-       "kelime": "wer wer ist",
-       "ceviri": "İkizler o kadar benziyor ki kimin kim olduğunu ayırt etmek neredeyse imkânsız",
-       "tam": "Die Zwillinge sehen sich so ähnlich, dass man kaum unterscheiden kann, wer wer ist"
+       "kelime": "ihr Lachen",
+       "ceviri": "İkizler o kadar benziyor ki gülüşlerini ayırt etmek neredeyse imkânsız"
       },
       {
        "kelime": "sie auf Fotos",
@@ -12190,9 +12161,8 @@
        "ceviri": "Bu hafta sonu arabayla mı trenle mi gideceğimiz tren tarifesine bağlı"
       },
       {
-       "kelime": "davon … wie viel Gepäck",
-       "ceviri": "Bu hafta sonu arabayla mı trenle mi gideceğimiz ne kadar bagajımız olduğuna bağlı",
-       "tam": "Ob wir am Wochenende mit dem Auto oder mit dem Zug fahren, hängt davon ab, wie viel Gepäck wir haben"
+       "kelime": "vom Gepäck",
+       "ceviri": "Bu hafta sonu arabayla mı trenle mi gideceğimiz bagaja bağlı"
       },
       {
        "kelime": "von meinem Chef",
@@ -12593,14 +12563,14 @@
      "kalip": "Wir müssen uns eine bessere Lösung einfallen lassen",
      "ogeler": [
       {
-       "kelime": "bis Freitag",
-       "ceviri": "Cuma gününe kadar daha iyi bir çözüm bulmamız gerekiyor",
-       "tam": "Wir müssen uns bis Freitag eine bessere Lösung einfallen lassen"
+       "kelime": ", bevor die Woche vorbei ist",
+       "ceviri": "Hafta bitmeden önce daha iyi bir çözüm bulmamız gerekiyor",
+       "tam": "Wir müssen uns eine bessere Lösung einfallen lassen, bevor die Woche vorbei ist"
       },
       {
-       "kelime": "vor dem nächsten Meeting",
-       "ceviri": "Bir sonraki toplantıdan önce daha iyi bir çözüm bulmamız gerekiyor",
-       "tam": "Wir müssen uns vor dem nächsten Meeting eine bessere Lösung einfallen lassen"
+       "kelime": ", bevor das nächste Meeting beginnt",
+       "ceviri": "Bir sonraki toplantı başlamadan önce daha iyi bir çözüm bulmamız gerekiyor",
+       "tam": "Wir müssen uns eine bessere Lösung einfallen lassen, bevor das nächste Meeting beginnt"
       },
       {
        "kelime": ", bevor es zu spät ist",
@@ -12613,9 +12583,9 @@
        "tam": "Wir müssen uns eine bessere Lösung einfallen lassen, bevor sich die Kunden beschweren"
       },
       {
-       "kelime": "bis zum Abgabetermin",
-       "ceviri": "Son teslim tarihine kadar daha iyi bir çözüm bulmamız gerekiyor",
-       "tam": "Wir müssen uns bis zum Abgabetermin eine bessere Lösung einfallen lassen"
+       "kelime": ", bevor die Frist abläuft",
+       "ceviri": "Süre dolmadan önce daha iyi bir çözüm bulmamız gerekiyor",
+       "tam": "Wir müssen uns eine bessere Lösung einfallen lassen, bevor die Frist abläuft"
       },
       {
        "kelime": ", bevor uns das Geld ausgeht",
@@ -12667,9 +12637,8 @@
        "ceviri": "Yeni kurallara göre her çalışanın şifresini değiştirmesi şart"
       },
       {
-       "kelime": "sich an die Kleiderordnung halten",
-       "ceviri": "Yeni kurallara göre her çalışanın kıyafet kuralına uyması şart",
-       "tam": "Laut den neuen Regeln muss sich jeder Mitarbeiter unbedingt an die Kleiderordnung halten"
+       "kelime": "die Kleiderordnung einhalten",
+       "ceviri": "Yeni kurallara göre her çalışanın kıyafet kuralına uyması şart"
       }
      ]
     },
@@ -12812,9 +12781,8 @@
        "ceviri": "Bildiğim kadarıyla gelecek hafta için planlanan konferans onaylandı"
       },
       {
-       "kelime": "ausgebucht",
-       "ceviri": "Bildiğim kadarıyla gelecek hafta için planlanan konferansın tüm yerleri doldu",
-       "tam": "Soweit ich weiß, ist die Konferenz, die für nächste Woche geplant war, schon ausgebucht"
+       "kelime": "in einen größeren Saal verlegt",
+       "ceviri": "Bildiğim kadarıyla gelecek hafta için planlanan konferans daha büyük bir salona taşındı"
       },
       {
        "kelime": "nach Ankara verlegt",
@@ -12859,9 +12827,8 @@
        "ceviri": "Bana göre bu şehirdeki en büyük sorun toplu taşıma"
       },
       {
-       "kelime": "die vielen Touristen",
-       "ceviri": "Bana göre bu şehirdeki en büyük sorun turist kalabalığı",
-       "tam": "Aus meiner Sicht sind die vielen Touristen das größte Problem in dieser Stadt"
+       "kelime": "die Kriminalität",
+       "ceviri": "Bana göre bu şehirdeki en büyük sorun suç oranı"
       }
      ]
     },
@@ -12878,14 +12845,12 @@
        "ceviri": "Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey yemeklerdi"
       },
       {
-       "kelime": "die Preise",
-       "ceviri": "Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey fiyatlardı",
-       "tam": "Was mich am Leben im Ausland am meisten überrascht hat, waren die Preise"
+       "kelime": "die hohe Miete",
+       "ceviri": "Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey yüksek kiraydı"
       },
       {
-       "kelime": "die Menschen",
-       "ceviri": "Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey insanlardı",
-       "tam": "Was mich am Leben im Ausland am meisten überrascht hat, waren die Menschen"
+       "kelime": "die Freundlichkeit der Menschen",
+       "ceviri": "Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey insanların güler yüzlülüğüydü"
       },
       {
        "kelime": "die Ruhe",
@@ -13032,9 +12997,8 @@
        "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey sürekli dedikodu yapmaları"
       },
       {
-       "kelime": "ihre Ausreden",
-       "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey bahaneleri",
-       "tam": "Was mich an manchen Kollegen wirklich stört, sind ihre Ausreden"
+       "kelime": "ihr ständiges Jammern",
+       "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey sürekli sızlanmaları"
       },
       {
        "kelime": "ihre Arroganz",
@@ -13049,9 +13013,8 @@
        "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey tembellikleri"
       },
       {
-       "kelime": "ihre lauten Telefonate",
-       "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey yüksek sesle telefonda konuşmaları",
-       "tam": "Was mich an manchen Kollegen wirklich stört, sind ihre lauten Telefonate"
+       "kelime": "das laute Telefonieren",
+       "ceviri": "Bazı iş arkadaşlarımla ilgili beni asıl rahatsız eden şey yüksek sesle telefonda konuşmaları"
       },
       {
        "kelime": "ihre negative Einstellung",
@@ -13118,9 +13081,8 @@
        "ceviri": "Son bir karar vermeden önce rakamları kontrol etmemiz gerektiği konusunda sana tamamen katılıyorum"
       },
       {
-       "kelime": "uns den Ort ansehen",
-       "ceviri": "Son bir karar vermeden önce yeri gidip görmemiz gerektiği konusunda sana tamamen katılıyorum",
-       "tam": "Ich stimme dir völlig zu, dass wir uns vor einer endgültigen Entscheidung den Ort ansehen sollten"
+       "kelime": "den Ort besichtigen",
+       "ceviri": "Son bir karar vermeden önce yeri gidip görmemiz gerektiği konusunda sana tamamen katılıyorum"
       },
       {
        "kelime": "den Vertrag genau lesen",
@@ -13999,24 +13961,20 @@
        "ceviri": "Masaya oturur oturmaz yağmur başladı"
       },
       {
-       "kelime": "der Wecker klingelte",
-       "ceviri": "Gözlerimi kapatır kapatmaz alarm çaldı",
-       "tam": "Kaum hatte ich die Augen geschlossen, als der Wecker klingelte"
+       "kelime": "der Kellner kam",
+       "ceviri": "Masaya oturur oturmaz garson geldi"
       },
       {
        "kelime": "jemand an die Tür klopfte",
-       "ceviri": "Gözlerimi kapatır kapatmaz biri kapıyı çaldı",
-       "tam": "Kaum hatte ich die Augen geschlossen, als jemand an die Tür klopfte"
+       "ceviri": "Masaya oturur oturmaz biri kapıyı çaldı"
       },
       {
        "kelime": "der Hund zu bellen anfing",
-       "ceviri": "Gözlerimi kapatır kapatmaz köpek havlamaya başladı",
-       "tam": "Kaum hatte ich die Augen geschlossen, als der Hund zu bellen anfing"
+       "ceviri": "Masaya oturur oturmaz köpek havlamaya başladı"
       },
       {
        "kelime": "mein Handy vibrierte",
-       "ceviri": "Gözlerimi kapatır kapatmaz telefonum titredi",
-       "tam": "Kaum hatte ich die Augen geschlossen, als mein Handy vibrierte"
+       "ceviri": "Masaya oturur oturmaz telefonum titredi"
       }
      ]
     },
@@ -14155,24 +14113,20 @@
        "ceviri": "Senin sürekli desteğin olmasaydı bu kitabı asla yazamazdım"
       },
       {
-       "kelime": "pünktlich angekommen",
-       "ceviri": "Köprüdeki yoğun trafik olmasaydı zamanında varırdık",
-       "tam": "Ohne den dichten Verkehr auf der Brücke wären wir pünktlich angekommen"
+       "kelime": "die Prüfung nie bestanden",
+       "ceviri": "Senin sürekli desteğin olmasaydı sınavı asla geçemezdim"
       },
       {
-       "kelime": "den Flug noch erreicht",
-       "ceviri": "Köprüdeki yoğun trafik olmasaydı uçağa yetişirdik",
-       "tam": "Ohne den dichten Verkehr auf der Brücke hätten wir den Flug noch erreicht"
+       "kelime": "diese schwere Zeit nie überstanden",
+       "ceviri": "Senin sürekli desteğin olmasaydı bu zor dönemi asla atlatamazdım"
       },
       {
-       "kelime": "den Kunden noch getroffen",
-       "ceviri": "Köprüdeki yoğun trafik olmasaydı müşteriyle görüşürdük",
-       "tam": "Ohne den dichten Verkehr auf der Brücke hätten wir den Kunden noch getroffen"
+       "kelime": "meinen Traum nie verwirklicht",
+       "ceviri": "Senin sürekli desteğin olmasaydı hayalimi asla gerçekleştiremezdim"
       },
       {
-       "kelime": "rechtzeitig zur Zeremonie gekommen",
-       "ceviri": "Köprüdeki yoğun trafik olmasaydı törene yetişirdik",
-       "tam": "Ohne den dichten Verkehr auf der Brücke wären wir rechtzeitig zur Zeremonie gekommen"
+       "kelime": "nie den Mut gefunden",
+       "ceviri": "Senin sürekli desteğin olmasaydı asla cesaret bulamazdım"
       }
      ]
     },
@@ -14361,9 +14315,8 @@
        "ceviri": "Bütün bu durumla ilgili beni en çok bezdiren şey adaletsizlik"
       },
       {
-       "kelime": "die ständigen Verzögerungen",
-       "ceviri": "Bütün bu durumla ilgili beni en çok bezdiren şey sürekli gecikmeler",
-       "tam": "Was mich an dieser ganzen Situation am meisten frustriert, sind die ständigen Verzögerungen"
+       "kelime": "der Zeitdruck",
+       "ceviri": "Bütün bu durumla ilgili beni en çok bezdiren şey zaman baskısı"
       }
      ]
     },
@@ -14388,24 +14341,20 @@
        "ceviri": "Ancak kendim ebeveyn olduğumda onların fedakârlıklarını gerçekten anladım"
       },
       {
-       "kelime": "was wahre Liebe ist",
-       "ceviri": "Ancak kendim ebeveyn olduğumda gerçek sevgiyi gerçekten anladım",
-       "tam": "Erst als ich selbst Kinder bekommen habe, habe ich wirklich verstanden, was wahre Liebe ist"
+       "kelime": "…, was wahre Liebe ist",
+       "ceviri": "Ancak kendim ebeveyn olduğumda gerçek sevgiyi gerçekten anladım"
       },
       {
-       "kelime": "was Verantwortung bedeutet",
-       "ceviri": "Ancak kendim ebeveyn olduğumda sorumluluğu gerçekten anladım",
-       "tam": "Erst als ich selbst Kinder bekommen habe, habe ich wirklich verstanden, was Verantwortung bedeutet"
+       "kelime": "…, was Verantwortung bedeutet",
+       "ceviri": "Ancak kendim ebeveyn olduğumda sorumluluğu gerçekten anladım"
       },
       {
-       "kelime": "was schlaflose Nächte sind",
-       "ceviri": "Ancak kendim ebeveyn olduğumda uykusuz geceleri gerçekten anladım",
-       "tam": "Erst als ich selbst Kinder bekommen habe, habe ich wirklich verstanden, was schlaflose Nächte sind"
+       "kelime": "…, was schlaflose Nächte sind",
+       "ceviri": "Ancak kendim ebeveyn olduğumda uykusuz geceleri gerçekten anladım"
       },
       {
-       "kelime": "wie schwer das ist",
-       "ceviri": "Ancak kendim ebeveyn olduğumda bunun ne kadar zor olduğunu gerçekten anladım",
-       "tam": "Erst als ich selbst Kinder bekommen habe, habe ich wirklich verstanden, wie schwer das ist"
+       "kelime": "…, wie schwer das ist",
+       "ceviri": "Ancak kendim ebeveyn olduğumda bunun ne kadar zor olduğunu gerçekten anladım"
       }
      ]
     },
@@ -14571,8 +14520,7 @@
       },
       {
        "kelime": "dort zu Hause",
-       "ceviri": "On yıl önce New York'taki o işi kabul etseydim muhtemelen bugün orada yaşıyor olurdum",
-       "tam": "Wenn ich vor zehn Jahren den Job in New York angenommen hätte, würde ich heute wahrscheinlich dort leben"
+       "ceviri": "On yıl önce New York'taki o işi kabul etseydim muhtemelen şimdi kendimi orada evimde hissederdim"
       },
       {
        "kelime": "viel glücklicher",
@@ -14591,9 +14539,8 @@
        "ceviri": "On yıl önce New York'taki o işi kabul etseydim muhtemelen boşanmış olurdum"
       },
       {
-       "kelime": "perfekt Englisch",
-       "ceviri": "On yıl önce New York'taki o işi kabul etseydim muhtemelen mükemmel İngilizce konuşuyor olurdum",
-       "tam": "Wenn ich vor zehn Jahren den Job in New York angenommen hätte, würde ich jetzt wahrscheinlich perfekt Englisch sprechen"
+       "kelime": "zweisprachig",
+       "ceviri": "On yıl önce New York'taki o işi kabul etseydim muhtemelen şimdi iki dilli olurdum"
       },
       {
        "kelime": "ein ganz anderer Mensch",
@@ -14634,9 +14581,8 @@
        "ceviri": "O inanılmaz derecede inatçı olmasaydı fikrini değiştirirdi"
       },
       {
-       "kelime": "zum Arzt gegangen",
-       "ceviri": "O inanılmaz derecede inatçı olmasaydı doktora giderdi",
-       "tam": "Wenn sie nicht so unglaublich stur wäre, wäre sie zum Arzt gegangen"
+       "kelime": "einen Arzt aufgesucht",
+       "ceviri": "O inanılmaz derecede inatçı olmasaydı doktora giderdi"
       }
      ]
     },
@@ -14995,9 +14941,8 @@
        "ceviri": "Çoğu insanın inandığının aksine, yetişkinken yeni bir dil öğrenmek beklenenden kolaydır"
       },
       {
-       "kelime": "großer Spaß",
-       "ceviri": "Çoğu insanın inandığının aksine, yetişkinken yeni bir dil öğrenmek çok eğlencelidir",
-       "tam": "Anders als die meisten Menschen glauben, macht es großen Spaß, als Erwachsener eine neue Sprache zu lernen"
+       "kelime": "ein großes Vergnügen",
+       "ceviri": "Çoğu insanın inandığının aksine, yetişkinken yeni bir dil öğrenmek çok eğlencelidir"
       },
       {
        "kelime": "sehr lohnend",
@@ -16460,9 +16405,8 @@
        "ceviri": "Ne yazık ki yeni şubenin açılışı eksik izinler nedeniyle süresiz olarak ertelendi"
       },
       {
-       "kelime": "aus politischen Gründen",
-       "ceviri": "Ne yazık ki yeni şubenin açılışı siyasi nedenlerle süresiz olarak ertelendi",
-       "tam": "Leider wurde die Eröffnung der neuen Filiale aus politischen Gründen auf unbestimmte Zeit verschoben"
+       "kelime": "politischer Gründe",
+       "ceviri": "Ne yazık ki yeni şubenin açılışı siyasi nedenlerle süresiz olarak ertelendi"
       }
      ]
     },
@@ -16643,9 +16587,8 @@
        "ceviri": "Ne zaman çocukluğumdan eski fotoğraflara baksam gurur duymadan edemiyorum"
       },
       {
-       "kelime": "Heimweh",
-       "ceviri": "Ne zaman çocukluğumdan eski fotoğraflara baksam memleket hasreti çekmeden edemiyorum",
-       "tam": "Immer wenn ich mir alte Fotos aus meiner Kindheit ansehe, bekomme ich unwillkürlich Heimweh"
+       "kelime": "geborgen",
+       "ceviri": "Ne zaman çocukluğumdan eski fotoğraflara baksam kendimi güvende hissetmeden edemiyorum"
       },
       {
        "kelime": "alt",
@@ -16982,24 +16925,20 @@
        "ceviri": "Ne kadar uğraşırsam uğraşayım bu fiilleri bir türlü öğrenemiyorum"
       },
       {
-       "kelime": "er scheint es nie zu verstehen",
-       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç anlamıyor gibi",
-       "tam": "Wie sehr ich mich auch bemühe, ihm die Lage zu erklären, er scheint es nie zu verstehen"
+       "kelime": "ihm die Lage zu erklären, er scheint es nie zu verstehen",
+       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç anlamıyor gibi"
       },
       {
-       "kelime": "er scheint mir nie zuzuhören",
-       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç dinlemiyor gibi",
-       "tam": "Wie sehr ich mich auch bemühe, ihm die Lage zu erklären, er scheint mir nie zuzuhören"
+       "kelime": "ihm die Lage zu erklären, er scheint mir nie zuzuhören",
+       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç dinlemiyor gibi"
       },
       {
-       "kelime": "er scheint mir nie zu glauben",
-       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da bana hiç inanmıyor gibi",
-       "tam": "Wie sehr ich mich auch bemühe, ihm die Lage zu erklären, er scheint mir nie zu glauben"
+       "kelime": "ihm die Lage zu erklären, er scheint mir nie zu glauben",
+       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da bana hiç inanmıyor gibi"
       },
       {
-       "kelime": "es scheint ihm völlig egal zu sein",
-       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç umursamıyor gibi",
-       "tam": "Wie sehr ich mich auch bemühe, ihm die Lage zu erklären, es scheint ihm völlig egal zu sein"
+       "kelime": "ihm die Lage zu erklären, es scheint ihm völlig egal zu sein",
+       "ceviri": "Durumu ona ne kadar açıklamaya çalışsam da hiç umursamıyor gibi"
       }
      ]
     },
@@ -17256,9 +17195,8 @@
        "ceviri": "Nerede kaldı bilmiyorum. Herhalde telefonunu evde unutmuştur"
       },
       {
-       "kelime": "sich verlaufen haben",
-       "ceviri": "Nerede kaldı bilmiyorum. Herhalde yolunu kaybetmiştir",
-       "tam": "Ich weiß nicht, wo er bleibt. Er wird sich wohl verlaufen haben"
+       "kelime": "den Weg nicht gefunden haben",
+       "ceviri": "Nerede kaldı bilmiyorum. Herhalde yolu bulamamıştır"
       },
       {
        "kelime": "die falsche Straßenbahn genommen haben",
@@ -17295,9 +17233,8 @@
        "ceviri": "Bana sorarsan gerçekten fark yarattın"
       },
       {
-       "kelime": "uns alle stolz gemacht",
-       "ceviri": "Bana sorarsan gerçekten hepimizi gururlandırdın",
-       "tam": "Wenn du mich fragst, hast du uns alle wirklich stolz gemacht"
+       "kelime": "deine Familie stolz gemacht",
+       "ceviri": "Bana sorarsan gerçekten aileni gururlandırdın"
       },
       {
        "kelime": "das Beste daraus gemacht",
