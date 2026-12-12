@@ -144,6 +144,15 @@ describe("platformun bulut eşitlemesi", () => {
     await assertFails(yaz("es"));
     await assertFails(yaz(Object.fromEntries(["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((d) => [d, {}]))));
   });
+
+  it("çiçek beceri puanları (puan) yazılır; harita değilse reddedilir", async () => {
+    const belge = bulutBelgesi({
+      ...bosKayit(),
+      puan: { "0|A|I am": "22222222.22222222.22221111.22220000!" },
+    });
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse"), belge));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, puan: "x" }));
+  });
 });
 
 describe("diğer koleksiyonlar", () => {

@@ -2004,3 +2004,116 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   max-width: 520px;
   margin-inline: auto;
 }
+
+/* ---------- "4 yaprak" kuralı: çiçek bitiş ekranındaki beceri yaprakları ---------- */
+.pl-uyg .yapraklar {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 6px;
+  text-align: left;
+}
+.pl-uyg .yp {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr 4.6rem;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3b4a5a;
+}
+.pl-uyg .yp.tamam .yp-ad {
+  color: var(--teal-k, #287677);
+}
+.pl-uyg .yp-cubuk {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: #e9edf1;
+}
+.pl-uyg .yp-cubuk i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fbb5c8, #f5829d);
+  transition: width 0.6s ease;
+}
+.pl-uyg .yp.tamam .yp-cubuk i {
+  background: linear-gradient(90deg, #ffcc4d, #f5829d);
+}
+.pl-uyg .yp-cubuk em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: #327585;
+  border-radius: 2px;
+}
+.pl-uyg .yp-cubuk em.tam {
+  background: #ffcc4d;
+}
+.pl-uyg .yp-sayi {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pl-uyg .yp-toplam {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #d6dde3;
+}
+.pl-uyg .yp-mesaj {
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff6be;
+  color: #5b4a00;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pl-uyg .yp-mesaj.ok {
+  background: #e3f6ee;
+  color: #1f6b4f;
+}
+.pl-uyg .btn.kilitli {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+.pl-uyg .segm-tik {
+  margin-left: 4px;
+  font-size: 0.8em;
+  color: #2f9e6e;
+}
+.pl-uyg .segm button.on .segm-tik {
+  color: inherit;
+}
+/* Seviye listesinde çiçek kartı: dört becerinin noktaları */
+.pl-uyg .gp-noktalar {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.pl-uyg .gp-noktalar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e2e7ec;
+}
+.pl-uyg .gp-noktalar i.yarim {
+  background: #fbb5c8;
+}
+.pl-uyg .gp-noktalar i.on {
+  background: #ffcc4d;
+}
+@media (max-width: 640px) {
+  .pl-uyg .yp {
+    grid-template-columns: 5.2rem 1fr 4.2rem;
+    font-size: 0.8rem;
+    gap: 8px;
+  }
+}
+.pl-uyg .yp-yerine {
+  font-weight: 600;
+  color: #7a8a99;
+}

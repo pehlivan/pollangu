@@ -3,6 +3,7 @@ import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { ilerlemeAnahtari } from "@/lib/icerik/yardimci";
 import { bugunkuXp, bugunkuXpEkle, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_YAPRAK, sulamaGunu } from "./gunluk";
 import type { Ilerleme } from "./ilerleme";
+import { cicekAnahtari, type CicekPuanlari } from "./cicekPuani";
 
 const kalip = (ad: string) => ({
   grup: "G",
@@ -20,6 +21,11 @@ const paket = {
 const bitir = (done: Ilerleme["done"], lv: number, k: number, kac = 8, deger: number | 1 = 1) => {
   const p = paket.seviyeler[lv]!.kaliplar[k]!;
   p.ogeler.slice(0, kac).forEach((o) => (done[ilerlemeAnahtari(lv, p, o)] = deger));
+};
+
+/** Çiçeği dört beceriyle tam açtırır ("4 yaprak" kuralı). */
+const actir = (puan: CicekPuanlari, lv: number, k: number) => {
+  puan[cicekAnahtari(lv, paket.seviyeler[lv]!.kaliplar[k]!)] = "22222222.22222222.22222222.22222222";
 };
 
 describe("günlük hedef", () => {
@@ -63,20 +69,27 @@ describe("kaldığın yerden devam", () => {
     expect(devamHedefi(paket, { xp: 0, done }, { lv: 0, k: 0 })).toEqual({ lv: 0, k: 0 });
   });
 
-  it("son çiçek bittiyse sıradaki açık çiçeğe geçer", () => {
+  it("son çiçek açtıysa sıradaki açık çiçeğe geçer; yalnız bitirmek yetmez", () => {
     const done: Ilerleme["done"] = {};
+    const puan: CicekPuanlari = {};
     bitir(done, 0, 0);
-    expect(devamHedefi(paket, { xp: 0, done }, { lv: 0, k: 0 })).toEqual({ lv: 0, k: 1 });
+    expect(devamHedefi(paket, { xp: 0, done, puan }, { lv: 0, k: 0 })).toEqual({ lv: 0, k: 0 });
+    actir(puan, 0, 0);
+    expect(devamHedefi(paket, { xp: 0, done, puan }, { lv: 0, k: 0 })).toEqual({ lv: 0, k: 1 });
   });
 
   it("kayıt yoksa ilk çiçekten başlar; kilitli seviyeye geçmez", () => {
     const done: Ilerleme["done"] = {};
+    const puan: CicekPuanlari = {};
     bitir(done, 0, 0);
     bitir(done, 0, 1);
     bitir(done, 0, 2, 4);
-    expect(devamHedefi(paket, { xp: 0, done })).toEqual({ lv: 0, k: 2 });
+    actir(puan, 0, 0);
+    actir(puan, 0, 1);
+    expect(devamHedefi(paket, { xp: 0, done, puan })).toEqual({ lv: 0, k: 2 });
     bitir(done, 0, 2);
-    expect(devamHedefi(paket, { xp: 0, done }, { lv: 0, k: 2 })).toEqual({ lv: 1, k: 0 });
+    actir(puan, 0, 2);
+    expect(devamHedefi(paket, { xp: 0, done, puan }, { lv: 0, k: 2 })).toEqual({ lv: 1, k: 0 });
   });
 });
 

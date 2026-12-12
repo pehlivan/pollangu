@@ -233,3 +233,48 @@ export function dinle(
   }
   return true;
 }
+
+/** Bu hatalar konuşmanın bu cihazda/oturumda çalışmadığını gösterir (izin yok, mikrofon yok, dil yok). */
+const KALICI_HATALAR = new Set(["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"]);
+/** Arka arkaya bu kadar "ses duyulmadı" da bozuk mikrofon sayılır. */
+const SESSIZ_SINIRI = 3;
+const OTURUM_ANAHTARI = "pl-konusma-yok";
+let sessizSayisi = 0;
+
+/**
+ * Konuşma hatasını kaydeder. Kalıcı bir hata ya da arka arkaya 3 sessiz deneme, bu oturum için
+ * "konuşma kullanılamıyor" sayılır: "4 yaprak" kuralında Konuşma yerine Yazma sayılır.
+ * Döndürdüğü değer: konuşma artık kullanılamıyor mu.
+ */
+export function konusmaHatasiKaydet(kod?: string): boolean {
+  sessizSayisi = kod === "no-speech" ? sessizSayisi + 1 : 0;
+  if ((kod && KALICI_HATALAR.has(kod)) || sessizSayisi >= SESSIZ_SINIRI) {
+    try {
+      sessionStorage.setItem(OTURUM_ANAHTARI, "1");
+    } catch {
+      /* gizli sekme */
+    }
+  }
+  return konusmaKullanilamaz();
+}
+
+/** Başarılı bir tanıma sessiz sayacını ve oturum işaretini sıfırlar (mikrofon düzelmiş). */
+export function konusmaCalisti() {
+  sessizSayisi = 0;
+  try {
+    sessionStorage.removeItem(OTURUM_ANAHTARI);
+  } catch {
+    /* gizli sekme */
+  }
+}
+
+/** Konuşma bu tarayıcıda yok ya da bu oturumda mikrofon çalışmadı. */
+export function konusmaKullanilamaz(): boolean {
+  if (typeof window === "undefined") return false;
+  if (!tanimaSinifi()) return true;
+  try {
+    return sessionStorage.getItem(OTURUM_ANAHTARI) === "1";
+  } catch {
+    return false;
+  }
+}

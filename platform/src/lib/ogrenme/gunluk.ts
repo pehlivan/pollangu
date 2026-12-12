@@ -1,5 +1,6 @@
 import type { PaketIskeleti as DersPaketi } from "@/lib/icerik/sema";
-import { gunDizesi, kalipAcikMi, kalipBitenSayisi, seviyeAcikMi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
+import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
+import { cicekActiMi, gunDizesi, kalipAcikMi, seviyeAcikMi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 
 /**
  * Günlük hedef ve "Bugün" ekranının saf kuralları.
@@ -65,17 +66,18 @@ export function gunlukOzet(ilerleme: Ilerleme, gun: number, hedef = GUNLUK_HEDEF
 }
 
 /**
- * "Kaldığın yerden devam et": son çiçek bitmediyse o; bittiyse aynı seviyede sıradaki açık ve
- * bitmemiş çiçek; seviye bittiyse sonraki açık seviyelerde ilk bitmemiş çiçek.
+ * "Kaldığın yerden devam et": son çiçek açmadıysa ("4 yaprak" kuralı) o; açtıysa aynı seviyede sıradaki
+ * açık ve açmamış çiçek; seviye bittiyse sonraki açık seviyelerde ilk bitmemiş çiçek.
  */
 export function devamHedefi(
   paket: DersPaketi,
   ilerleme: Ilerleme,
   son?: { lv: number; k: number },
+  secenek?: PuanSecenegi,
 ): { lv: number; k: number } {
   const bitmedi = (lv: number, k: number) => {
     const p = paket.seviyeler[lv]?.kaliplar[k];
-    return !!p && kalipAcikMi(paket, ilerleme, lv, k) && kalipBitenSayisi(ilerleme, lv, p) < p.ogeler.length;
+    return !!p && kalipAcikMi(paket, ilerleme, lv, k, secenek) && !cicekActiMi(ilerleme, lv, p, secenek);
   };
   const baslangic = son && paket.seviyeler[son.lv] && seviyeAcikMi(paket, ilerleme, son.lv) ? son : { lv: 0, k: 0 };
   for (let lv = baslangic.lv; lv < paket.seviyeler.length; lv++) {

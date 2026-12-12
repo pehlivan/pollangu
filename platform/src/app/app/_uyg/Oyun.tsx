@@ -6,6 +6,7 @@ import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/i
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
+import { cicekDurumu, onerilenBeceri, TAM_BONUSU, type CicekDurumu } from "@/lib/ogrenme/cicekPuani";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import {
@@ -17,10 +18,19 @@ import {
   dogruXp,
   seriIlerlet,
 } from "@/lib/uygulama/beceri";
-import { beceriSay, dogruCevap, guncelle, xpDus } from "./depo";
+import { beceriSay, cicekSonucu, dogruCevap, guncelle, xpDus } from "./depo";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
-import { dinle, sesYokMesaji, soyle, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import {
+  dinle,
+  konusmaCalisti,
+  konusmaHatasiKaydet,
+  konusmaKullanilamaz,
+  sesYokMesaji,
+  soyle,
+  tanimaHataMesaji,
+  tanimaSinifi,
+} from "./ses";
 import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
 import { EkranKlavyesi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
@@ -90,9 +100,16 @@ function Oyun({
   const [slot] = useState(() => yaprakSirasi(N));
   const [idx, setIdx] = useState(0);
   const [acilan, setAcilan] = useState<number[]>([]);
-  const [mod, setMod] = useState<Beceri>(() =>
-    kayit.mode === "speaking" && !tanimaSinifi() ? ILK_BECERI : (kayit.mode ?? ILK_BECERI),
-  );
+  // "4 yaprak" kuralı: çiçeğe girerken eşiğe ulaşmamış ilk beceri seçili gelir (Dinleme → Konuşma).
+  // Konuşma bu cihazda çalışmıyorsa Konuşma yaprağı yerine Yazma sayılır (bkz. cicekPuani.ts).
+  const [konusmaYok, setKonusmaYok] = useState(konusmaKullanilamaz);
+  const secenek = { konusmaYok };
+  const [mod, setMod] = useState<Beceri>(() => {
+    const m = onerilenBeceri(cicekDurumu(kayit.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
+    return m === "speaking" && konusmaYok ? "writing" : m;
+  });
+  // Bu turda verilen "tam açtı" bonusu (bitiş ekranında gösterilir).
+  const [tamBonus, setTamBonus] = useState(0);
   const [geri, setGeri] = useState<Geri | null>(null);
   const [deneme, setDeneme] = useState(0);
   const [kazanc, setKazanc] = useState(0);
@@ -166,7 +183,13 @@ function Oyun({
     basladi.current = true;
     if (dogru) {
       dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
-      setKazanc((g) => g + xp + bonus);
+      // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez.
+      const tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek);
+      if (tb) {
+        beceriSay(sv, mod, {}, tb);
+        setTamBonus(tb);
+      }
+      setKazanc((g) => g + xp + bonus + tb);
       if (kayit.auto !== false) {
         setOnayOkunuyor(true);
         soyle(tam, ses, () => setOnayOkunuyor(false));
@@ -246,6 +269,7 @@ function Oyun({
     dinle(
       ses,
       (alt) => {
+        konusmaCalisti();
         if (alt.some((a) => cevapDogruMu(a, cumle, 1))) {
           kilit.current = true;
           yaprakAc(true);
@@ -253,14 +277,21 @@ function Oyun({
           yanlisCevap(alt[0] ?? "");
         }
       },
-      (kod) => setGeri({ ok: false, s: "", m: tanimaHataMesaji(kod) }),
+      (kod) => {
+        if (konusmaHatasiKaydet(kod)) setKonusmaYok(true);
+        setGeri({ ok: false, s: "", m: tanimaHataMesaji(kod) });
+      },
       () => setGeri({ ok: true, s: "", m: "🎙️ Dinliyorum… şimdi söyle." }),
     );
   };
 
   const modSec = (m: Beceri) => {
     if (m === "speaking" && !tanimaSinifi()) {
-      setGeri({ ok: false, s: "", m: "Bu tarayıcı konuşma tanımayı desteklemiyor. Chrome veya Edge dene." });
+      setGeri({
+        ok: false,
+        s: "",
+        m: "Bu tarayıcı konuşma tanımayı desteklemiyor. Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.",
+      });
       return;
     }
     okunanIdx.current = -1;
@@ -295,18 +326,23 @@ function Oyun({
   }, []);
 
   if (bitti) {
-    const sonraki = k + 1 < seviye.kaliplar.length && kalipAcikMi(paket, kayit, sv, k + 1);
+    const durum = cicekDurumu(kayit.puan, sv, kalip, secenek);
+    const sonrakiVar = k + 1 < seviye.kaliplar.length;
+    const sonraki = sonrakiVar && kalipAcikMi(paket, kayit, sv, k + 1, secenek);
     const tamam = kalipBitenSayisi(kayit, sv, kalip) === N;
+    const oneriHam = onerilenBeceri(durum);
+    const oneri = oneriHam === "speaking" && konusmaYok ? "writing" : oneriHam;
     return (
       <div className="gwrap kb-bitti">
         <div className="scard">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src="/img/stage-flower-3.webp" alt="" width={180} height={180} />
+            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
           </div>
-          <div className="eyebrow">{tamam ? "CONGRATULATIONS! 🌸" : "TEBRİKLER"}</div>
-          <h2>{tamam ? "You've completed this flower!" : "Çiçek açtı!"}</h2>
+          <div className="eyebrow">{durum.tam ? "TAM AÇTI! 🌸✨" : durum.acti ? "ÇİÇEK AÇTI! 🌸" : "TUR BİTTİ"}</div>
+          <h2>{durum.acti ? "You've completed this flower!" : `${BECERI_ADI[mod]} turunu bitirdin!`}</h2>
           <p>
-            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı tamamladın.
+            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı {BECERI_ADI[mod].toLowerCase()} ile
+            geçtin.
           </p>
           <div className="stats" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="st t1">
@@ -318,14 +354,37 @@ function Oyun({
               <b>{kayit.xp}</b>
             </div>
           </div>
+          <Yapraklar durum={durum} />
+          {tamBonus > 0 && (
+            <div className="yp-mesaj ok" data-testid="tam-bonus">
+              ✨ Çiçek tam açtı: +{tamBonus} bonus XP!
+            </div>
+          )}
+          {!durum.acti && <div className="yp-mesaj">{eksikMesaji(durum, sonrakiVar, konusmaYok)}</div>}
+          {durum.acti && !durum.tam && (
+            <div className="yp-mesaj">
+              {durum.tamEsik - durum.toplam} XP daha toplarsan çiçek tam açar: +{TAM_BONUSU} bonus.
+            </div>
+          )}
           {sonraki && (
             <button className="btn" onClick={() => onCicek(k + 1)}>
               Sonraki çiçek →
             </button>
           )}
-          <button className="btn pink" onClick={() => onCicek(k)}>
-            Tekrar oyna
-          </button>
+          {!sonraki && sonrakiVar && (
+            <button className="btn kilitli" disabled data-testid="sonraki-kilitli">
+              🔒 Sonraki çiçek
+            </button>
+          )}
+          {oneri ? (
+            <button className="btn pink" onClick={() => onCicek(k)} data-testid="beceri-devam">
+              {BECERI_ADI[oneri]} ile devam et
+            </button>
+          ) : (
+            <button className="btn pink" onClick={() => onCicek(k)}>
+              Tekrar oyna
+            </button>
+          )}
           <button className="btn ghost" onClick={onSeviye}>
             Bahçeye dön
           </button>
@@ -344,6 +403,7 @@ function Oyun({
     );
   }
 
+  const durumSimdi = cicekDurumu(kayit.puan, sv, kalip, secenek);
   const gizli = mod === "listening" && bitmedi;
   const birak = (e: DragEvent) => {
     e.preventDefault();
@@ -398,6 +458,11 @@ function Oyun({
               onClick={() => modSec(m)}
             >
               {ad}
+              {durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam && (
+                <span className="segm-tik" aria-label="eşik tamam">
+                  ✓
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -511,9 +576,20 @@ function Oyun({
           <div className="wpanel">
             <small>KONUŞMA BECERİSİ • CÜMLENİ SÖYLE</small>
             <p>Mikrofona dokun ve cümleyi sesli söyle.</p>
+            {konusmaYok && (
+              <div className="yp-mesaj" data-testid="konusma-yok">
+                Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da
+                Edge&apos;de açabilirsin.
+              </div>
+            )}
             <button className="btn pink" onClick={konus}>
               🎤 Söyle
             </button>
+            {konusmaYok && (
+              <button className="btn mint" onClick={() => modSec("writing")}>
+                Yazma ile devam et
+              </button>
+            )}
             <button className="btn ghost" onClick={() => yaprakAc(false)}>
               Atla
             </button>
@@ -609,6 +685,59 @@ export function Cicek(p: {
           {kisalt(p.konu, KONU_SINIRI)}
         </span>
       </span>
+    </div>
+  );
+}
+
+/** Eksik yaprağı anlatan kısa mesaj: "Konuşma yaprağın 50/80, 30 XP daha." */
+function eksikMesaji(d: CicekDurumu, sonrakiVar: boolean, konusmaYok: boolean): string {
+  const sonu = sonrakiVar ? " Sonra sıradaki çiçek açılır." : "";
+  const e = d.eksikBeceri;
+  if (e) {
+    // Konuşma çalışmıyorsa Konuşma yaprağı Yazma ile dolar: öğrenciye Yazma'yı söyle.
+    if (e.beceri === "speaking" && konusmaYok)
+      return `Konuşma yaprağın yerine Yazma sayılıyor: ${e.puan}/${e.esik}. Yazmada biraz daha puan topla.${sonu} Konuşmayı Chrome ya da Edge'de açabilirsin.`;
+    return `${BECERI_ADI[e.beceri]} yaprağın ${e.puan}/${e.esik}: ${e.esik - e.puan} XP daha.${sonu}`;
+  }
+  return `Çiçeğin ${d.toplam}/${d.esik} XP: açması için ${d.esik - d.toplam} XP daha.${sonu}`;
+}
+
+/** Dört beceri yaprağı: her biri puan / en fazla, eşik çizgisiyle; altta çiçeğin toplamı. */
+export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolean }) {
+  return (
+    <div className={`yapraklar${kucuk ? " kucuk" : ""}`} data-testid="yapraklar">
+      {durum.beceriler.map((b) => (
+        <div key={b.beceri} className={`yp${b.tamam ? " tamam" : ""}`}>
+          <span className="yp-ad">
+            {b.tamam ? "✓ " : ""}
+            {BECERI_ADI[b.beceri]}
+            {b.yerine && (
+              <small className="yp-yerine" title="Mikrofon çalışmadığı için Yazma sayıldı">
+                {" "}
+                (Yazma)
+              </small>
+            )}
+          </span>
+          <span className="yp-cubuk" aria-hidden>
+            <i style={{ width: `${(b.puan / b.enFazla) * 100}%` }} />
+            <em style={{ left: `${(b.esik / b.enFazla) * 100}%` }} />
+          </span>
+          <span className="yp-sayi">
+            {b.puan}/{b.enFazla}
+          </span>
+        </div>
+      ))}
+      <div className={`yp yp-toplam${durum.acti ? " tamam" : ""}`}>
+        <span className="yp-ad">Çiçek</span>
+        <span className="yp-cubuk" aria-hidden>
+          <i style={{ width: `${(durum.toplam / durum.enFazla) * 100}%` }} />
+          <em style={{ left: `${(durum.esik / durum.enFazla) * 100}%` }} />
+          <em className="tam" style={{ left: `${(durum.tamEsik / durum.enFazla) * 100}%` }} />
+        </span>
+        <span className="yp-sayi">
+          {durum.toplam}/{durum.enFazla}
+        </span>
+      </div>
     </div>
   );
 }

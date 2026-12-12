@@ -43,10 +43,12 @@ import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
 import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
+import { cicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
@@ -464,8 +466,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 ))}
               </ol>
               <p className="sub">
-                Seviyen kaydedildi. Geçtiğin seviyelerin bütün çiçekleri açık; kilitli seviyeler, bir önceki seviyenin
-                %70&apos;ini bitirince açılır.
+                Seviyen kaydedildi. Seviyene kadar her bölümün ilk çiçeği açık; bölümdeki sıradaki çiçek, öncekini dört
+                beceriyle açtırınca açılır.
               </p>
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
                 Yolculuğuma başla →
@@ -513,8 +515,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               {seviye.ad} • {seviye.cef}
             </h2>
             {seviye.kaliplar.map((p, k) => {
-              const acik = kalipAcikMi(paket, kayit, sv, k);
-              const c = kalipBitenSayisi(kayit, sv, p);
+              const secenek = { konusmaYok: konusmaKullanilamaz() };
+              const acik = kalipAcikMi(paket, kayit, sv, k, secenek);
+              const d = cicekDurumu(kayit.puan, sv, p, secenek);
               const g = grupBasligi(p.grup);
               const yeniGrup = k === 0 || grupBasligi(seviye.kaliplar[k - 1]!.grup) !== g;
               return (
@@ -525,15 +528,25 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     </h3>
                   )}
                   <button className={`gpcard${acik ? "" : " lock"}`} disabled={!acik} onClick={() => oyna(k)}>
-                    <span className="gpe">{acik ? c === p.ogeler.length ? "🌸" : "🌼" : <Kilit />}</span>
+                    <span className="gpe">{acik ? d.acti ? "🌸" : "🌼" : <Kilit />}</span>
                     <span className="gpt" lang={hedef}>
                       {kalipGosterimi(p.kalip)}
-                      <small lang="tr">
-                        {c}/{p.ogeler.length} yaprak
+                      <small lang="tr" className="gp-yaprak">
+                        {d.tam ? "Tam açtı ✨ " : d.acti ? "Açtı · " : ""}
+                        {d.toplam}/{d.enFazla} XP
+                        <span className="gp-noktalar" aria-hidden>
+                          {d.beceriler.map((b) => (
+                            <i
+                              key={b.beceri}
+                              className={b.tamam ? "on" : b.puan ? "yarim" : ""}
+                              title={BECERI_ADI[b.beceri]}
+                            />
+                          ))}
+                        </span>
                       </small>
                     </span>
                     <span className="gpbar">
-                      <i style={{ width: `${(c / p.ogeler.length) * 100}%` }} />
+                      <i style={{ width: `${(d.toplam / d.enFazla) * 100}%` }} />
                     </span>
                   </button>
                 </div>
@@ -681,6 +694,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru
               cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır. Yanlış cevap bunun yarısını
               götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!
+            </p>
+            <p>
+              <b>Çiçeği açtır:</b> sonraki çiçeğe geçmek için dört becerinin her biri en az yarısına dolmalı ve çiçek
+              400 XP&apos;nin en az 280&apos;ine ulaşmalı. 360&apos;ı geçersen çiçek tam açar: +20 bonus!
             </p>
             <p>
               <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
