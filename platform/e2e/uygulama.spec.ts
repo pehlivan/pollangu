@@ -993,3 +993,25 @@ test("4 yaprak: konuşma tanıma yoksa Konuşma yerine Yazma sayılır, çiçek 
   await expect(page.getByRole("button", { name: "Sonraki çiçek →" })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
+
+test("ders kartı simgesi: seviyenin bitkisi, açılan yaprak sayısına göre aşama", async ({ page }) => {
+  const k0 = trEn.seviyeler[0]!.kaliplar[0]!;
+  const k1 = trEn.seviyeler[0]!.kaliplar[1]!;
+  const done: Record<string, number> = {};
+  // 1. çiçekte 8 yaprak (4. aşama), 2. çiçekte 5 yaprak (3. aşama).
+  k0.ogeler.forEach((o) => (done[ilerlemeAnahtari(0, k0, o)] = 1));
+  k1.ogeler.slice(0, 5).forEach((o) => (done[ilerlemeAnahtari(0, k1, o)] = 1));
+  await page.addInitScript((d) => {
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 100, lang: "en", done: d, guest: 1, seeded: 1 }));
+  }, done);
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  const simgeler = page.getByTestId("ders-simgesi");
+  await expect(simgeler.nth(0)).toHaveAttribute("src", "/img/ders/tohum-4.svg");
+  await expect(simgeler.nth(1)).toHaveAttribute("src", "/img/ders/tohum-3.svg");
+  // Kilitli kartta simge yerine kilit kalır.
+  await expect(page.locator(".gpcard.lock").first().getByTestId("ders-simgesi")).toHaveCount(0);
+  const kutu = await simgeler.nth(0).boundingBox();
+  expect(kutu?.width).toBe(34);
+  expect(await simgeler.nth(0).evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+});
