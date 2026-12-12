@@ -586,6 +586,13 @@
   overflow-wrap: anywhere;
 }
 .pl-uyg .gobek2 .core-s {
+  max-width: 88%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.25;
   font-size: 2.6cqw;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -794,7 +801,8 @@
   border-radius: 0;
   padding: 15px 0;
   background: transparent;
-  text-align: left;
+  /* Arapçada (dir=rtl) yazı kalıbın hemen solundan başlar */
+  text-align: start;
   font-size: inherit;
 }
 .pl-uyg .yaz-kutu .in:focus-visible {
@@ -1814,6 +1822,125 @@
   }
   .pl-uyg .bg-kartlar {
     gap: 6px;
+  }
+}
+
+/* ---------- Ekran klavyesi (Arapça, Rusça yazma) ---------- */
+.pl-uyg .wpanel-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pl-uyg .ek-ac {
+  flex: none;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid #cfe7ea;
+  border-radius: 999px;
+  background: #fff;
+  color: #287677;
+  font: 700 0.8rem var(--font-govde, inherit);
+  cursor: pointer;
+}
+.pl-uyg .ek-ac.secili {
+  border-color: #327585;
+  background: #e7f6f6;
+}
+.pl-uyg .ek-klavye {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 6px 6px;
+  border-radius: 16px;
+  background: #e7f3f4;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.pl-uyg .ek-harfler {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pl-uyg .ek-satir {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.pl-uyg .ek-tus {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 2.9rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 0 #b9d6da;
+  color: #1f3f4a;
+  font-family: var(--font-marka);
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition:
+    transform 0.06s,
+    background 0.12s;
+}
+.pl-uyg .ek-tus:active,
+.pl-uyg .ek-tus.yanan {
+  transform: translateY(2px);
+  box-shadow: none;
+  background: var(--yellow);
+}
+.pl-uyg .ek-tus.isaret {
+  font-size: 1.5rem;
+}
+.pl-uyg .ek-alt {
+  margin-top: 2px;
+}
+.pl-uyg .ek-alt .ek-tus {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #35546a;
+}
+.pl-uyg .ek-tus.ek-bosluk {
+  flex: 4 1 0;
+  max-width: 16rem;
+}
+.pl-uyg .ek-tus.ek-yan {
+  flex: 1.6 1 0;
+  max-width: 6.5rem;
+  background: #d3e8eb;
+}
+.pl-uyg .ek-alt .ek-tus.ek-yan[aria-label="Sil"] {
+  font-size: 1.25rem;
+}
+.pl-uyg .ek-tus.ek-yan.secili {
+  background: #327585;
+  color: #fff;
+}
+.pl-uyg .ek-ipucu {
+  margin: 2px 4px 0;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  color: #5b7480 !important;
+  text-align: center;
+}
+/* Dokunmatik ekranda bilgisayar klavyesi ipucu gereksiz */
+@media (hover: none) {
+  .pl-uyg .ek-ipucu {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .pl-uyg .ek-satir {
+    gap: 3px;
+  }
+  .pl-uyg .ek-tus {
+    height: 2.5rem;
+    font-size: 1.1rem;
   }
 }
 

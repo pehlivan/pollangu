@@ -640,3 +640,64 @@ test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında,
   expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
   expect(hatalar).toEqual([]);
 });
+
+test("Arapça ekran klavyesi: tuşlarla ve bilgisayar klavyesiyle yazım, kapatma tercihi saklanır", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /Arapça/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
+  // Göbekteki konu başlığı Türkçe (büyük harfte i → İ).
+  await expect(page.locator(".core-s")).toHaveAttribute("lang", "tr");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  const klavye = page.getByTestId("ekran-klavyesi");
+  await expect(klavye).toBeVisible();
+  const kutu = page.getByLabel(/Cümlenin devamını yaz/);
+  await expect(kutu).toHaveAttribute("inputmode", "none");
+
+  // Ekrandaki tuşlarla harekesiz yaz.
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = kalip.ogeler.find((o) => o.ceviri === tr)!;
+  const harfler = oge.kelime.normalize("NFC").replace(/[ً-ْٰـ]/g, "");
+  for (const h of harfler) {
+    if (h === " ") await klavye.getByRole("button", { name: "boşluk" }).click();
+    else if (/\p{L}/u.test(h)) await klavye.getByRole("button", { name: h, exact: true }).click();
+  }
+  await expect(kutu).toBeFocused();
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+
+  // Bilgisayar klavyesi: F → ب, Shift+H → أ; silme tuşu son harfi siler.
+  await expect(kutu).toHaveValue("");
+  await kutu.focus();
+  await page.keyboard.press("KeyF");
+  await page.keyboard.press("Shift+KeyH");
+  await expect(kutu).toHaveValue("بأ");
+  await klavye.getByRole("button", { name: "Sil" }).click();
+  await expect(kutu).toHaveValue("ب");
+
+  // Kapatınca telefon klavyesi kullanılabilir; tercih yeniden yüklemede korunur.
+  await page.getByRole("button", { name: "⌨ Klavye" }).click();
+  await expect(klavye).toHaveCount(0);
+  await expect(kutu).not.toHaveAttribute("inputmode", "none");
+  expect(await page.evaluate(() => localStorage.getItem("pl-ekran-klavyesi"))).toBe("0");
+  await page.getByRole("button", { name: "⌨ Klavye" }).click();
+  await expect(klavye).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("Latin alfabeli dillerde ekran klavyesi yok", async ({ page }) => {
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  await expect(page.getByTestId("ekran-klavyesi")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "⌨ Klavye" })).toHaveCount(0);
+});
