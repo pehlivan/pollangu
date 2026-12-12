@@ -18,6 +18,10 @@ function getir<T>(yol: string, coz: (v: unknown) => T): Promise<T> {
   return s;
 }
 
+/** Bir dil çiftinin çevirisiz iskeleti ("tr-es"); dil değişince istenir. */
+export const paketIskeletiYukle = (cift: string): Promise<PaketIskeleti> =>
+  getir(`/icerik/${cift}/iskelet`, (v) => v as PaketIskeleti);
+
 /** Seviye içeriği (çevirilerle). */
 export const seviyeYukle = (paket: PaketIskeleti, sv: number): Promise<Seviye> =>
   getir(`/icerik/${paket.kaynakDil}-${paket.hedefDil}/${sv}`, (v) => v as Seviye);

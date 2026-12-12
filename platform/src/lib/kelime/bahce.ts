@@ -61,6 +61,17 @@ export function bahceCoz(ham: unknown): KelimeBahcesi {
 /** Firestore belgesindeki giriş sınırı (kuralda da aynı). */
 export const AZAMI_KELIME = 5000;
 
+/**
+ * Bahçenin bir dile ait kısmı. Kelime Bahçem tek koleksiyondur: İngilizce kimlikler öneksizdir ("know"),
+ * öbür dillerinkiler dil önekiyle başlar ("es:quedar"; bkz. scripts/kelime-liste.ts). Çiçek kimlikleri
+ * ("0-12") dile göre değişmediği için çiçek hesapları her zaman tek dilin bahçesiyle yapılmalı.
+ */
+export function dilBahcesi(bahce: KelimeBahcesi, dil: string): KelimeBahcesi {
+  const onek = `${dil}:`;
+  const ait = (id: string) => (dil === "en" ? !/^[a-z]{2,3}:/.test(id) : id.startsWith(onek));
+  return Object.fromEntries(Object.entries(bahce).filter(([id]) => ait(id)));
+}
+
 /** Bahçede kaydı olan çiçekler. */
 export function islenenCicekler(bahce: KelimeBahcesi): Set<string> {
   const s = new Set<string>();

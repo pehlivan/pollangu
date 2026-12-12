@@ -16,7 +16,7 @@ import {
   seviyeBitenSayisi,
   seviyeToplami,
 } from "@/lib/ogrenme/ilerleme";
-import { yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
+import { kursDegistir, yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import {
   GECME_SINIRI,
   kanitlananSeviye,
@@ -40,8 +40,8 @@ import {
   type BulutDurumu,
 } from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
-import { sozlukYukle } from "./icerik";
-import { islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
+import { paketIskeletiYukle, sozlukYukle } from "./icerik";
+import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
@@ -52,16 +52,26 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
-/** Hazır dil çiftleri (kaynak>hedef). */
-const HAZIR = new Set(["tr>en"]);
+/** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
+const HAZIR = new Set(["tr>en", "tr>es"]);
+const hazirMi = (dil: string) => HAZIR.has(`tr>${dil}`);
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
-const SEVIYE_ACIKLAMA = [
-  "Kendini tanıt, iste, yapabil: I am, I want, I can, will ve going to.",
-  "Geçmişi anlat, karşılaştır, plan yap: was/were, used to, could.",
-  "Deneyimler ve akıcı cümleler: have ever, edilgen yapı, aktarma, dilekler.",
-  "Geçmişe dönüp bakmak, keşke, ikna etmek ve iş hayatında uzun kalıplar.",
-  "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
-];
+const SEVIYE_ACIKLAMA: Record<string, string[]> = {
+  en: [
+    "Kendini tanıt, iste, yapabil: I am, I want, I can, will ve going to.",
+    "Geçmişi anlat, karşılaştır, plan yap: was/were, used to, could.",
+    "Deneyimler ve akıcı cümleler: have ever, edilgen yapı, aktarma, dilekler.",
+    "Geçmişe dönüp bakmak, keşke, ikna etmek ve iş hayatında uzun kalıplar.",
+    "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
+  ],
+  es: [
+    "Kendini tanıt, iste, yapabil: ser / estar, hay, gustar, tener, ir a.",
+    "Geçmişi anlat, karşılaştır, plan yap: pretérito indefinido ve imperfecto.",
+    "Deneyimler ve akıcı cümleler: pretérito perfecto, edilgen se, subjuntivo, aktarma.",
+    "Geçmişe dönüp bakmak, keşke, ikna etmek ve iş hayatında uzun kalıplar.",
+    "İleri düzey: vurgulu yapılar, deyimler, resmî bağlaçlar ve profesyonel iletişim.",
+  ],
+};
 
 /** Yalnız girişsiz kullanıcının gördüğü açılış ekranları. */
 const GIRIS_ONCESI = new Set(["karsilama", "tanitim", "girisSecimi"]);
@@ -101,8 +111,29 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
 
 const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
 
-export function Uygulama({ paket }: { paket: PaketIskeleti }) {
+export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
+  // Etkin dilin paketi: varsayılan (İngilizce) sayfayla gelir, öbürleri dil seçilince bir kez indirilir.
+  const [paketler, setPaketler] = useState<Record<string, PaketIskeleti>>(() => ({
+    [varsayilan.hedefDil]: varsayilan,
+  }));
+  const [paketHatasi, setPaketHatasi] = useState(false);
+  const dil = kayit?.lang || varsayilan.hedefDil;
+  const paket: PaketIskeleti | undefined = paketler[dil];
+  useEffect(() => {
+    if (!kayit) return;
+    // Hazır olmayan bir dil kayıtlıysa varsayılana geçilir; o dilin ilerlemesi saklı kalır.
+    if (!hazirMi(dil)) return void guncelle((k) => kursDegistir(k, varsayilan.hedefDil));
+    if (paket) return;
+    let iptal = false;
+    paketIskeletiYukle(`tr-${dil}`).then(
+      (p) => !iptal && setPaketler((x) => ({ ...x, [dil]: p })),
+      () => !iptal && setPaketHatasi(true),
+    );
+    return () => {
+      iptal = true;
+    };
+  }, [kayit, dil, paket, varsayilan.hedefDil]);
   useKlavyeDuzeni();
   const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
   const [svSecimi, setSv] = useState<number | null>(null);
@@ -125,15 +156,17 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   }, [uid]);
 
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
+  // Yalnız etkin dilin paketiyle: başka dilin cümleleri "eski" sayılıp silinmesin.
   useEffect(() => {
-    if (kayit && eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
+    if (!kayit || !paket || paket.hedefDil !== (kayit.lang || "en")) return;
+    if (eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
   }, [kayit, paket]);
 
   // Kelime Bahçem: tamamlanan (8 yaprağı da açılmış) her çiçeğin kelimeleri bahçeye bir kez eklenir.
   // Daha önce tamamlanmış çiçekler de ilk açılışta eklenir. Sözlük yalnız eksik çiçek varsa indirilir.
   useEffect(() => {
-    if (!kayit) return;
-    const islenen = islenenCicekler(kayit.kelime ?? {});
+    if (!kayit || !paket || paket.hedefDil !== (kayit.lang || "en")) return;
+    const islenen = islenenCicekler(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil));
     const eksik = tamamlananCicekler(paket, kayit.done, gunNo(new Date())).filter((c) => !islenen.has(c.id));
     if (!eksik.length) return;
     sozlukYukle(paket).then(
@@ -143,11 +176,11 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
   }, [kayit, paket]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
-  if (!kayit || (hesap === undefined && !kayit.guest))
+  if (!kayit || !paket || (hesap === undefined && !kayit.guest))
     return (
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">
-          <div style={{ margin: "auto 0", display: "grid", placeItems: "center" }}>
+          <div style={{ margin: "auto 0", display: "grid", placeItems: "center", gap: 16 }}>
             <Image
               className="wordmark"
               src="/img/logo.webp"
@@ -156,6 +189,17 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
               height={113}
               priority
             />
+            {paketHatasi && (
+              <>
+                <p role="alert">Dersler yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</p>
+                <button className="btn" onClick={() => location.reload()}>
+                  Tekrar dene
+                </button>
+                <button className="btn ghost" onClick={() => guncelle((k) => kursDegistir(k, varsayilan.hedefDil))}>
+                  {"İngilizce'ye dön"}
+                </button>
+              </>
+            )}
           </div>
         </main>
       </div>
@@ -200,7 +244,10 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
         return (
           <DilSecimi
             kayit={kayit}
-            onDevam={() => git(kayit.profile || kayit.seeded ? { ad: "bahce" } : { ad: "dal" })}
+            onDevam={() => {
+              setSv(null);
+              git(kayit.profile || kayit.seeded ? { ad: "bahce" } : { ad: "dal" });
+            }}
           />
         );
       case "dal":
@@ -216,12 +263,15 @@ export function Uygulama({ paket }: { paket: PaketIskeleti }) {
                   Tohum olarak başla<small>İlk kez mi öğreniyorsun? Sıfırdan başla.</small>
                 </span>
               </button>
-              <button className="opt" onClick={() => git({ ad: "testGiris" })}>
-                <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
-                <span>
-                  Ormana gir<small>15 soruluk testle seviyeni kanıtla.</small>
-                </span>
-              </button>
+              {/* Seviye testi şimdilik yalnız İngilizce. */}
+              {hedef === "en" && (
+                <button className="opt" onClick={() => git({ ad: "testGiris" })}>
+                  <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
+                  <span>
+                    Ormana gir<small>15 soruluk testle seviyeni kanıtla.</small>
+                  </span>
+                </button>
+              )}
             </div>
             <button className="btn ghost" onClick={() => git({ ad: "dil" })}>
               Geri
@@ -662,6 +712,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
   const [hedef, setHedef] = useState(kayit.lang || "en");
   const [acik, setAcik] = useState<"n" | "t" | null>(null);
   const hazir = HAZIR.has(`${ana}>${hedef}`);
+  const hazirlar = [...HAZIR].filter((c) => c.startsWith(`${ana}>`)).map((c) => DILLER[c.split(">")[1]!]?.ad);
   const sec = (k: string) => {
     if (acik === "n") {
       setAna(k);
@@ -698,12 +749,18 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
       <h2>Dilini seç</h2>
       {hap("n", ana, "Ana dilim")}
       {hap("t", hedef, "Öğrenmek istediğim dil")}
-      {!hazir && <p className="sub">Bu dil çifti yakında geliyor. Şimdilik Türkçe → İngilizce hazır.</p>}
+      {!hazir && (
+        <p className="sub">
+          Bu dil çifti yakında geliyor.{" "}
+          {hazirlar.length ? `Şimdilik ${DILLER[ana]?.ad} → ${hazirlar.join(", ")} hazır.` : ""}
+        </p>
+      )}
       <button
         className="btn"
         disabled={!hazir}
         onClick={() => {
-          guncelle((k) => ({ ...k, native: ana, lang: hedef }));
+          // Dil değişince öbür dilin ilerlemesi saklanır, geri dönünce aynen gelir.
+          guncelle((k) => ({ ...kursDegistir(k, hedef), native: ana }));
           onDevam();
         }}
       >
@@ -1044,7 +1101,11 @@ function Bahce({
                   <small> • {s.cef}</small>
                   {etkin && <span className="badge">AKTİF</span>}
                 </div>
-                <p>{acik ? SEVIYE_ACIKLAMA[k] : "Önceki seviyenin %70'i bitince açılır"}</p>
+                <p>
+                  {acik
+                    ? (SEVIYE_ACIKLAMA[paket.hedefDil] ?? SEVIYE_ACIKLAMA.en!)[k]
+                    : "Önceki seviyenin %70'i bitince açılır"}
+                </p>
                 {acik && (
                   <>
                     <div className="sbar">
@@ -1147,7 +1208,7 @@ function Profil({
             <b>Kelime Bahçem</b>
           </span>
           <span className="kb-profil-say">
-            <b>{Object.keys(kayit.kelime ?? {}).length}</b>
+            <b>{Object.keys(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil)).length}</b>
             <small>kelime</small>
           </span>
         </button>

@@ -37,7 +37,8 @@ import {
   kaynaktakiler,
   kelimeDogruMu,
   oturumSec,
-  SORU_ADI,
+  hedefBelirtme,
+  soruAdi,
   SORU_TURLERI,
   soruUret,
   type Kaynak,
@@ -636,8 +637,8 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
               className={t === tur ? "on" : ""}
               onClick={() => setTur(t)}
             >
-              <b>{SORU_ADI[t][0]}</b>
-              <small>{SORU_ADI[t][1]}</small>
+              <b>{soruAdi(t, paket.hedefDil)[0]}</b>
+              <small>{soruAdi(t, paket.hedefDil)[1]}</small>
             </button>
           ))}
         </div>
@@ -881,7 +882,7 @@ function SoruKarti({
           spellCheck={false}
           autoFocus
           disabled={!!cevaplandi}
-          aria-label="İngilizcesini yaz"
+          aria-label={`${hedefBelirtme(dil)} yaz`}
           onKeyDown={(e) => e.key === "Enter" && kontrol()}
         />
         {!cevaplandi && (
