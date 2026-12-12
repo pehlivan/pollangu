@@ -1,6 +1,7 @@
 import trEn from "../../../icerik/kelimeler-tr-en.json";
 import trDe from "../../../icerik/kelimeler-tr-de.json";
 import trEs from "../../../icerik/kelimeler-tr-es.json";
+import trFr from "../../../icerik/kelimeler-tr-fr.json";
 import { KelimeSozluguSema, type KelimeSozlugu } from "./sozluk";
 
 /** Dil çifti → kelime sözlüğü (İngilizce: scripts/kelime-uret.ts, öbürleri: scripts/kelime-liste.ts). */
@@ -8,4 +9,5 @@ export const KELIME_SOZLUKLERI: Record<string, KelimeSozlugu> = {
   "tr>en": KelimeSozluguSema.parse(trEn),
   "tr>es": KelimeSozluguSema.parse(trEs),
   "tr>de": KelimeSozluguSema.parse(trDe),
+  "tr>fr": KelimeSozluguSema.parse(trFr),
 };

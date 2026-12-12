@@ -53,7 +53,7 @@ import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
-const HAZIR = new Set(["tr>en", "tr>es", "tr>de"]);
+const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr"]);
 const hazirMi = (dil: string) => HAZIR.has(`tr>${dil}`);
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 const SEVIYE_ACIKLAMA: Record<string, string[]> = {
@@ -77,6 +77,13 @@ const SEVIYE_ACIKLAMA: Record<string, string[]> = {
     "Deneyimler ve akıcı cümleler: noch nie, edilgen yapı (Passiv), lassen, um … zu.",
     "Geçmişe dönüp bakmak, keşke (Konjunktiv II), ikna etmek ve ayrılabilen fiiller.",
     "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
+  ],
+  fr: [
+    "Kendini tanıt, iste, yapabil: je suis, j'aime, je dois, tu peux, sorular.",
+    "Geçmişi anlat, karşılaştır, plan yap: passé composé, imparfait, vous pourriez.",
+    "Deneyimler ve akıcı cümleler: je n'ai jamais, depuis, aktarma, mastarla konuşmak.",
+    "Geçmişe dönüp bakmak, keşke (si seulement), ikna etmek ve iş yazışmaları.",
+    "İleri düzey: vurgulu anlatım, resmî bağlaçlar, deyimler ve profesyonel iletişim.",
   ],
 };
 

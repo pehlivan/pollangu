@@ -36,10 +36,37 @@ const sade = (s: string) =>
     .replace(/[^\p{L}\p{N}' ]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
-const sozcukler = (s: string) => s.match(/[\p{L}][\p{L}'-]*/gu) ?? [];
+const sozcukler = (s: string) => {
+  const ham = s.match(/[\p{L}][\p{L}'’-]*/gu) ?? [];
+  if (dil !== "fr") return ham;
+  // Fransızca: "l'homme" → "homme", "pouvez-vous" → "pouvez", "vous"; listedeki biçimler
+  // ("aujourd'hui", "grands-parents") bölünmez.
+  return ham.flatMap((w) =>
+    lemmalar.has(w.toLowerCase().replace(/’/g, "'"))
+      ? [w]
+      : w
+          .replace(/^(?:[ljdnmtsc]|qu|jusqu|lorsqu|puisqu)['’]/i, "")
+          .split("-")
+          .filter(Boolean),
+  );
+};
 
 /** Listede geçen, sözlük türlerinde karşılığı olan adlar (Almanca "article", "particle"). */
-const TUR_ESI: Record<string, Tur> = { article: "determiner", particle: "adverb" };
+const TUR_ESI: Record<string, Tur> = {
+  article: "determiner",
+  particle: "adverb",
+  // Fransızca listedeki tür adları ("nom masculin", "nom féminin pluriel" → isim).
+  nom: "noun",
+  verbe: "verb",
+  adjectif: "adjective",
+  adverbe: "adverb",
+  pronom: "pronoun",
+  préposition: "preposition",
+  conjonction: "conjunction",
+  déterminant: "determiner",
+  nombre: "number",
+  expression: "phrase",
+};
 
 /** "noun (m)", "verb (modal)", "noun (plural)" gibi yazımlar da kabul edilir. */
 function tur(ham: string): Tur | undefined {
@@ -47,7 +74,7 @@ function tur(ham: string): Tur | undefined {
     .replace(/\(.*?\)/g, "")
     .trim()
     .toLowerCase();
-  return (TURLER as readonly string[]).includes(t) ? (t as Tur) : TUR_ESI[t];
+  return (TURLER as readonly string[]).includes(t) ? (t as Tur) : (TUR_ESI[t] ?? TUR_ESI[t.split(" ")[0]!]);
 }
 
 /** Cümlede aranacak sözlük biçimi: İspanyolca "quedar(se)" → "quedar", Almanca "der Abend" → "abend", "sich ärgern" → "ärgern". */
@@ -89,7 +116,55 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
   if (lemmalar.has(s)) return false;
   // Almanca belirleyici/zamir çekimi ("meine", "diesen") fiile ("meinen") bağlanmaz.
   if (dil === "de" && t !== "determiner" && t !== "pronoun" && belirleyiciBicimleri.has(s)) return false;
-  return (dil === "de" ? almancaEslesir : ispanyolcaEslesir)(lemma, t, s);
+  // Fransızca: listedeki bir ismin çoğulu ("téléphones", "excuses") fiile bağlanmaz.
+  if (dil === "fr" && t === "verb" && /[sx]$/.test(s) && lemmalar.has(s.slice(0, -1))) return false;
+  return (dil === "de" ? almancaEslesir : dil === "fr" ? fransizcaEslesir : ispanyolcaEslesir)(lemma, t, s);
+}
+
+/** Fransızca: isim/sıfat çoğul ve dişil biçimleri, üç fiil grubunun düzenli çekimi. */
+const FR_FIIL: Record<string, string[]> = {
+  er: "e es ent ons ez é ée és ées er ais ait aient ions iez ai as a âmes èrent erai eras era erons erez eront erais erait erions eriez eraient ant".split(
+    " ",
+  ),
+  ir: "is it issons issez issent i ie ies ir issais issait issaient issions issiez irai iras ira irons irez iront irais irait irions iriez iraient issant isse isses".split(
+    " ",
+  ),
+  re: "s ons ez ent u ue us ues re ais ait aient ions iez rai ras ra rons rez ront rais rait raient ant e es".split(
+    " ",
+  ),
+};
+
+function fransizcaEslesir(lemma: string, t: Tur, s: string): boolean {
+  if (lemma.length < 3) return false;
+  if (t === "noun")
+    return (
+      s === `${lemma}s` ||
+      (/(eau|au|eu)$/.test(lemma) && s === `${lemma}x`) ||
+      (lemma.endsWith("al") && s === `${lemma.slice(0, -2)}aux`)
+    );
+  if (t === "adjective") {
+    const b = [`${lemma}s`];
+    if (!lemma.endsWith("e")) b.push(`${lemma}e`, `${lemma}es`);
+    const ek: [RegExp, string[]][] = [
+      [/eux$/, ["euse", "euses"]],
+      [/if$/, ["ive", "ives", "ifs"]],
+      [/el$/, ["elle", "elles"]],
+      [/en$/, ["enne", "ennes"]],
+      [/on$/, ["onne", "onnes"]],
+      [/al$/, ["aux"]],
+      [/er$/, ["ère", "ères"]],
+      [/eau$/, ["eaux"]],
+    ];
+    for (const [r, l] of ek) if (r.test(lemma)) b.push(...l.map((x) => lemma.replace(r, "") + x));
+    return b.includes(s);
+  }
+  if (t === "verb") {
+    const m = /^(.{2,})(er|ir|re)$/.exec(lemma);
+    if (!m) return false;
+    const [, govde, grup] = m as unknown as [string, string, string];
+    return s.startsWith(govde) && FR_FIIL[grup]!.includes(s.slice(govde.length));
+  }
+  return false;
 }
 
 function ispanyolcaEslesir(lemma: string, t: Tur, s: string): boolean {
@@ -179,6 +254,9 @@ function almancaEslesir(lemma: string, t: Tur, s: string): boolean {
 /** Almanca belirleyici ve zamirlerin çekimli biçimleri ("mein" → "meine", "meinen", "meinem"...). */
 const belirleyiciBicimleri = new Set<string>();
 
+/** Örnek cümlesi "İlk çiçek"te değil, başka bir çiçekte bulunan kelime sayısı (bilgi için). */
+let ornekBaskaCicekte = 0;
+
 /** Listedeki bütün sözlük biçimleri (küçük harf, "(se)" olmadan). */
 const lemmalar = new Set<string>();
 
@@ -195,7 +273,8 @@ async function main() {
   );
   const b = baslik.map(metin);
   const sutun = (ad: string) => {
-    const i = b.indexOf(ad);
+    // "Telaffuz (IPA)" gibi açıklamalı başlıklar da kabul.
+    const i = b.findIndex((x) => x === ad || x.startsWith(`${ad} (`));
     if (i < 0) sorunlar.push(`kelimeler.xlsx: "${ad}" sütunu yok`);
     return i;
   };
@@ -241,13 +320,25 @@ async function main() {
     } else
       sozluk.kelimeler[id] = { w: yazim, t: turler, ...(ipa ? { ipa } : {}), ...(anlam ? { a: { tr: anlam } } : {}) };
 
-    // İlk çiçek: kesin bağ.
-    const ilk = cicekYeri.get(metin(s[iC!]));
-    if (!ilk) return void sorunlar.push(`${yer}: ilk çiçek "${metin(s[iC!])}" içerikte yok`);
-    const kalip = paket.seviyeler[ilk.lv]!.kaliplar[ilk.k]!;
+    // İlk çiçek: kesin bağ. Örnek cümle o çiçekte değilse (Fransızca listede örnek başka bir çiçekten
+    // seçilmiş olabilir) bütün içerikte aranır; kelime örneğin çiçeğine kesin bağlanır.
+    const ilkYer = cicekYeri.get(metin(s[iC!]));
+    if (!ilkYer) return void sorunlar.push(`${yer}: ilk çiçek "${metin(s[iC!])}" içerikte yok`);
     const ornek = sade(metin(s[iO!]));
-    const yaprak = kalip.ogeler.findIndex((o) => sade(tamCumle(kalip, o)) === ornek);
-    if (yaprak < 0) return void sorunlar.push(`${yer}: örnek cümle "${metin(s[iO!])}" ilk çiçekte yok`);
+    const ornekte = ({ lv, k }: { lv: number; k: number }) =>
+      paket.seviyeler[lv]!.kaliplar[k]!.ogeler.findIndex(
+        (o) => sade(tamCumle(paket.seviyeler[lv]!.kaliplar[k]!, o)) === ornek,
+      );
+    let ilk = ilkYer;
+    let yaprak = ornekte(ilk);
+    if (yaprak < 0) {
+      const bulunan = [...cicekYeri.values()].find((c) => ornekte(c) >= 0);
+      if (!bulunan) return void sorunlar.push(`${yer}: örnek cümle "${metin(s[iO!])}" içerikte yok`);
+      ilk = bulunan;
+      yaprak = ornekte(ilk);
+      ornekBaskaCicekte++;
+    }
+    const kalip = paket.seviyeler[ilk.lv]!.kaliplar[ilk.k]!;
     const bul = (cumle: string) => sozcukler(cumle).find((w, i) => eslesir(lemma, turler[0]!, w, yazim, i === 0));
     ekle(cicekKimligi(ilk.lv, ilk.k), id, yaprak, bul(tamCumle(kalip, kalip.ogeler[yaprak]!)));
 
@@ -274,6 +365,8 @@ function bitir(sozluk?: KelimeSozlugu) {
   writeFileSync(hedef, `${JSON.stringify(sozluk)}\n`);
   const n = Object.keys(sozluk.kelimeler).length;
   const bag = Object.values(sozluk.cicekler).reduce((t, l) => t + l.length, 0);
+  if (ornekBaskaCicekte)
+    console.log(`${ornekBaskaCicekte} kelimenin örnek cümlesi "İlk çiçek"te değil, başka çiçekte bulundu.`);
   console.log(`${n} kelime, ${Object.keys(sozluk.cicekler).length} çiçekte ${bag} bağ → ${hedef}`);
 }
 
