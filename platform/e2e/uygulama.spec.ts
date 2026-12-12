@@ -37,12 +37,14 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
 
   await page.getByRole("tab", { name: "Yazma" }).click();
   for (let i = 0; i < yaprak; i++) {
-    const kalip = (await page.locator(".wpanel b").textContent())!;
+    const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     const cumle = cevaplar.get(`${kalip}|${tr}`);
     expect(cumle, `${kalip} / ${tr}`).toBeTruthy();
-    // Küçük harf ve noktalama farkı tolere edilir
-    await page.getByLabel("Cümleni yaz").fill(`${cumle!.toLowerCase()}.`);
+    // Kalıp kutuda hazır: yalnız yaprak yazmak yeter; tüm cümle de kabul edilir
+    // (küçük harf ve noktalama farkı tolere edilir).
+    const cevap = i % 2 === 0 ? cumle!.slice(kalip.length).trim() : `${cumle!.toLowerCase()}.`;
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap);
     await page.getByRole("button", { name: "Kontrol et" }).click();
     // Yazma: yaprak başına 15 XP, arka arkaya her 3 doğruda +5 seri bonusu
     await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15 + Math.floor((i + 1) / 3) * 5));
@@ -258,7 +260,7 @@ test.describe("telefon klavyesi", () => {
     await page.getByTestId("seviyeler").getByRole("listitem").first().click();
     await page.locator(".gpcard").first().click();
     await page.getByRole("tab", { name: "Yazma" }).click();
-    const kutu = page.getByRole("textbox", { name: "Cümleni yaz" });
+    const kutu = page.getByRole("textbox", { name: /Cümlenin devamını yaz/ });
     await kutu.tap();
     await expect(page.locator("html")).toHaveClass(/klavye-acik/);
     // Klavye görünür alanı yarıya indirir
@@ -267,7 +269,7 @@ test.describe("telefon klavyesi", () => {
     for (const o of [page.getByTestId("hedef"), kutu, page.getByRole("button", { name: "Kontrol et" })])
       await expect(o).toBeInViewport({ ratio: 1 });
     // Yanlış cevapta klavye açık kalır, geri bildirim de görünür
-    await kutu.fill("I am wrong");
+    await kutu.fill("wrong");
     await page.getByRole("button", { name: "Kontrol et" }).tap();
     await expect(page.getByText("Neredeyse! Bir kez daha dene.")).toBeInViewport();
     await expect(kutu).toBeFocused();

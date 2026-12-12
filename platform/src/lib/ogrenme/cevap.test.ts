@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cevapDogruMu, levenshtein, normalize } from "./cevap";
+import { cevapDogruMu, levenshtein, normalize, yaprakCevabiDogruMu } from "./cevap";
 
 describe("normalize", () => {
   it("büyük harf, noktalama ve fazla boşluğu sadeleştirir", () => {
@@ -39,5 +39,27 @@ describe("cevapDogruMu", () => {
     expect(cevapDogruMu("I wont water", "I want water")).toBe(true);
     expect(cevapDogruMu("a want wader", "I want water")).toBe(false);
     expect(cevapDogruMu("a want wader", "I want water", 1)).toBe(true);
+  });
+});
+
+describe("yaprakCevabiDogruMu (yazma: kalıp hazır, yalnız yaprak)", () => {
+  const d = (v: string, kalip = "I am", kelime = "hungry") => yaprakCevabiDogruMu(v, kalip, kelime);
+  it("yalnız yaprağı kabul eder", () => expect(d("hungry")).toBe(true));
+  it("yaprakta iki harf hatasını reddeder", () => expect(d("hungyr")).toBe(false));
+  it("yaprakta tek harf hatasını kabul eder", () => expect(d("hungri")).toBe(true));
+  it("tüm cümleyi de kabul eder", () => expect(d("I am hungry")).toBe(true));
+  it("büyük/küçük harf ve noktalama önemsiz", () => expect(d("i am Hungry!")).toBe(true));
+  it("kalıpta küçük hatalı tüm cümleyi kabul eder", () => expect(d("I m hungry")).toBe(true));
+  it("yanlış yaprağı reddeder", () => expect(d("happy")).toBe(false));
+  it("yalnız kalıbı reddeder", () => expect(d("I am")).toBe(false));
+  it("boşu reddeder", () => expect(d("  ")).toBe(false));
+  it("uzun kalıpta yanlış kelime 'küçük hata' sayılmaz", () => {
+    expect(yaprakCevabiDogruMu("I would like to have a pen", "I would like to have a", "tea")).toBe(false);
+    expect(yaprakCevabiDogruMu("tea", "I would like to have a", "tea")).toBe(true);
+    expect(yaprakCevabiDogruMu("I would like to have a tea", "I would like to have a", "tea")).toBe(true);
+  });
+  it("çok kelimeli yaprak", () => {
+    expect(yaprakCevabiDogruMu("a glass of water", "I want", "a glass of water")).toBe(true);
+    expect(yaprakCevabiDogruMu("dont know", "I", "don't know")).toBe(true);
   });
 });

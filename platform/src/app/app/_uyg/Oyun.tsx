@@ -4,7 +4,7 @@ import Image from "next/image";
 import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
-import { cevapDogruMu } from "@/lib/ogrenme/cevap";
+import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
@@ -32,7 +32,7 @@ const BECERI_ADLARI: [Beceri, string][] = BECERI_SIRASI.map((b) => [b, BECERI_AD
 const ALT_BASLIK: Record<Beceri, string> = {
   reading: "Yaprağı çiçeğe sürükle ya da dokun",
   listening: "Cümleyi dinle, doğru kelimeyi seç",
-  writing: "Türkçesini görüp cümleyi kendin yaz",
+  writing: "Türkçesini görüp cümleyi tamamla",
   speaking: "Türkçesini görüp cümleyi sesli söyle",
 };
 
@@ -215,7 +215,7 @@ function Oyun({
 
   const kontrol = () => {
     if (kilit.current) return;
-    if (cevapDogruMu(girdi.current?.value ?? "", cumle)) {
+    if (yaprakCevabiDogruMu(girdi.current?.value ?? "", kalip.kalip, simdiki.kelime)) {
       kilit.current = true;
       yaprakAc(true);
     } else {
@@ -420,24 +420,28 @@ function Oyun({
       <div className="o2-alt meadow">
         {bitmedi && mod === "writing" && (
           <div className="wpanel">
-            <small>YAZMA BECERİSİ • CÜMLENİ YAZ</small>
-            <p>
-              Kalıp: <b lang={dil}>{kalip.kalip}</b>
-            </p>
-            <input
-              key={idx}
-              ref={girdi}
-              id="in"
-              className="in"
-              lang={dil}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              autoFocus
-              aria-label="Cümleni yaz"
-              placeholder={uzunKalip ? "…" : `${kalip.kalip} …`}
-              onKeyDown={(e) => e.key === "Enter" && kontrol()}
-            />
+            <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
+            <p>Kalıp hazır, yalnız devamını yaz.</p>
+            {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
+            <label className="yaz-kutu">
+              <span className="yaz-kalip" lang={dil}>
+                {kalip.kalip}
+              </span>
+              <input
+                key={idx}
+                ref={girdi}
+                id="in"
+                className="in"
+                lang={dil}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                autoFocus
+                aria-label={`Cümlenin devamını yaz: ${kalip.kalip} …`}
+                placeholder="…"
+                onKeyDown={(e) => e.key === "Enter" && kontrol()}
+              />
+            </label>
             <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
               Kontrol et
             </button>
