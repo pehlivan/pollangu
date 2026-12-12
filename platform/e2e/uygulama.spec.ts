@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
+import trDe from "../icerik/tr-de.json" with { type: "json" };
 import trEs from "../icerik/tr-es.json" with { type: "json" };
+import { ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardimci";
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 
 function hataTopla(page: Page) {
@@ -501,4 +503,48 @@ test("İspanyolca yeni öğrenci: seviye testi (yalnız İngilizce) önerilmez",
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Tohum olarak başla/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+});
+
+test("Almanca: boşluklu kalıp (Ich … gern) çiçekte ve yazmada; yaprak parçaları ya da tüm cümle kabul", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const sv = trDe.seviyeler[0]!;
+  const hedefK = 9; // "Ich … gern"
+  // Önceki çiçekler bitmiş olsun (kilit: önceki çiçeğin yarısı).
+  const done: Record<string, number> = {};
+  sv.kaliplar.slice(0, hedefK).forEach((k) => k.ogeler.forEach((o) => (done[ilerlemeAnahtari(0, k, o)] = 1)));
+  await page.addInitScript((d) => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "de", done: d, guest: 1, seeded: 1 }));
+  }, done);
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  const kart = page.locator(".gpcard").nth(hedefK);
+  await expect(kart).toContainText("Ich … gern");
+  await expect(kart).not.toContainText("gern …");
+  await kart.click();
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "de");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.locator(".yaz-kalip")).toHaveText("Ich … gern");
+  const kalip = sv.kaliplar[hedefK]!;
+  const ogeBul = async () => {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    return kalip.ogeler.find((o) => o.ceviri === tr)!;
+  };
+  // 1) Yalnız boşluklara gelenler ("lese Bücher")
+  const ilk = await ogeBul();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(ilk.kelime.replace(/ … /g, " "));
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.done[ilerlemeAnahtari(0, kalip, ilk)]).toBeTruthy();
+  expect(ilerlemeAnahtari(0, kalip, ilk)).not.toContain("…");
+  // 2) Tüm cümle
+  await expect(page.getByTestId("hedef")).not.toHaveText(ilk.ceviri);
+  const iki = await ogeBul();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(tamCumle(kalip, iki));
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  expect(hatalar).toEqual([]);
 });

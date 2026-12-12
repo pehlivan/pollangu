@@ -396,7 +396,26 @@ describe("dil başına Kelime Bahçem", () => {
     expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
   });
 
+  it("Almanca sözlük: artikelli isimler, büyük harf ayrımı (Sie/sie), türü birleşen eş yazımlar", () => {
+    const s = KELIME_SOZLUKLERI["tr>de"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1800);
+    expect(kelimeler.every(([id, k]) => id.startsWith("de:") && k.a?.tr)).toBe(true);
+    expect(s.kelimeler["de:der Abend"]?.t).toEqual(["noun"]);
+    expect(s.kelimeler["de:Sie"]?.a?.tr).toContain("nezaket");
+    expect(s.kelimeler["de:sie"]).toBeDefined();
+    expect(s.kelimeler["de:der"]?.t).toEqual(["determiner", "pronoun"]);
+    const bagli = new Set(Object.values(s.cicekler).flatMap((l) => l.map(([id]) => id)));
+    expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
+    // İsim/fiil karışmaz: "versuchen" fiili "Versuche" ismine bağlanmaz.
+    const yuzeyler = Object.values(s.cicekler).flatMap((l) =>
+      l.filter(([id]) => id === "de:versuchen").map((x) => x[2]),
+    );
+    expect(yuzeyler).not.toContain("Versuche");
+  });
+
   it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "de")[0]).toBe("Anlam → Almanca");
     expect(soruAdi("ingilizce", "es")).toEqual(["Anlam → İspanyolca", "Anlamını görüp İspanyolcasını yaz"]);
     expect(soruAdi("anlam", "en")[0]).toBe("İngilizce → anlam");
   });

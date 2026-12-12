@@ -7,6 +7,7 @@
 export function normalize(s: string): string {
   return s
     .toLowerCase()
+    .replace(/ß/g, "ss")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[’‘`]/g, "'")
@@ -46,15 +47,23 @@ export function cevapDogruMu(verilen: string, beklenen: string, ekTolerans = 0):
  * Yazma becerisi: kalıp ("I am") kutuda hazır durur, öğrenci yalnız yaprak kısmını ("hungry") yazar.
  * Tüm cümleyi yazarsa da doğru sayılır. Hata payı yaprağın kendi uzunluğuna göredir; uzun bir kalıp
  * yanlış bir kelimeyi "küçük hata" diye geçirmesin.
+ * Boşluklu kalıpta ("Ich … gern" + "lese … Bücher") yaprak parçaları sırayla ("lese Bücher") ya da
+ * tüm cümle (`cumle`, "Ich lese gern Bücher") yazılabilir.
  */
-export function yaprakCevabiDogruMu(verilen: string, kalip: string, kelime: string): boolean {
+export function yaprakCevabiDogruMu(
+  verilen: string,
+  kalip: string,
+  kelime: string,
+  cumle = `${kalip} ${kelime}`,
+): boolean {
   const a = normalize(verilen);
   if (!a) return false;
-  if (cevapDogruMu(a, kelime)) return true;
+  const yaprak = normalize(kelime);
+  if (cevapDogruMu(a, yaprak)) return true;
   const k = normalize(kalip);
   // Kalıbı da yazdıysa (ya da kutudaki kalıbı tekrarladıysa) kalan kısım yaprakla karşılaştırılır.
-  if (k && (a === k || a.startsWith(`${k} `))) return cevapDogruMu(a.slice(k.length), kelime);
+  if (k && !kalip.includes("…") && (a === k || a.startsWith(`${k} `))) return cevapDogruMu(a.slice(k.length), kelime);
   // Tüm cümle, kalıpta küçük bir yazım hatasıyla ("I m hungry"): yine yaprak kadar hata payı.
-  const b = normalize(`${kalip} ${kelime}`);
-  return levenshtein(a.replace(/'/g, ""), b.replace(/'/g, "")) <= Math.max(1, Math.floor(normalize(kelime).length / 8));
+  const b = normalize(cumle);
+  return levenshtein(a.replace(/'/g, ""), b.replace(/'/g, "")) <= Math.max(1, Math.floor(yaprak.length / 8));
 }

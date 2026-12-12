@@ -13,7 +13,7 @@ export const paketIskeleti = (p: DersPaketi): PaketIskeleti => ({
     kaliplar: s.kaliplar.map((k) => ({
       grup: k.grup,
       kalip: k.kalip,
-      ogeler: k.ogeler.map((o) => ({ kelime: o.kelime })),
+      ogeler: k.ogeler.map((o) => (o.tam ? { kelime: o.kelime, tam: o.tam } : { kelime: o.kelime })),
     })),
   })),
 });

@@ -4,6 +4,11 @@ import { z } from "zod";
 export const OgeSema = z.object({
   kelime: z.string().trim().min(1),
   ceviri: z.string().trim().min(1),
+  /**
+   * Tam cümle, yalnız kalıp + yaprak birleşiminden farklıysa (Almanca'da fiil yer değiştirir:
+   * "Ich habe noch nie" + "in Japan" → "Ich war noch nie in Japan"). Yoksa alan yoktur.
+   */
+  tam: z.string().trim().min(1).optional(),
 });
 
 /** Bir çiçek: merkezdeki kalıp ve etrafındaki yapraklar. */
@@ -37,7 +42,7 @@ export type Seviye = z.infer<typeof SeviyeSema>;
 export type DersPaketi = z.infer<typeof DersPaketiSema>;
 
 /** Çevirisiz iskelet: ilerleme ve kilit hesapları yalnızca kalıp ve kelimeye bakar. */
-export type OgeIskeleti = Pick<Oge, "kelime">;
+export type OgeIskeleti = Pick<Oge, "kelime" | "tam">;
 export type KalipIskeleti = Pick<Kalip, "grup" | "kalip"> & { ogeler: OgeIskeleti[] };
 export type PaketIskeleti = Pick<DersPaketi, "kaynakDil" | "hedefDil"> & {
   seviyeler: (Pick<Seviye, "ad" | "cef"> & { kaliplar: KalipIskeleti[] })[];

@@ -1,8 +1,29 @@
 import type { DersPaketi, KalipIskeleti, OgeIskeleti } from "./sema";
 
-/** Tam cümle = Kalıp + " " + Kelime */
+/**
+ * Kalıp ile yaprağı birleştirir. Kalıpta "…" boşluğu varsa (Almanca: "Ich … gern") yaprağın parçaları
+ * boşluklara sırayla girer ("lese … Bücher" → "Ich lese gern Bücher"); yoksa Kalıp + " " + Kelime.
+ */
+export function birlestir(kalip: string, kelime: string): string {
+  if (!kalip.includes("…")) return `${kalip} ${kelime}`;
+  const k = kalip.split("…").map((x) => x.trim());
+  const w = kelime.split("…").map((x) => x.trim());
+  const o: string[] = [];
+  k.forEach((p, i) => {
+    if (p) o.push(p);
+    if (i < k.length - 1 && w[i]) o.push(w[i]!);
+  });
+  // Yaprakta boşluktan fazla parça varsa (ya da kalıp boşlukla bitiyorsa) kalanlar sona eklenir.
+  o.push(...w.slice(k.length - 1).filter(Boolean));
+  return o.join(" ").replace(/ ([,.?!])/g, "$1");
+}
+
+/** Kalıbın ekranda gösterimi: boşluksuz kalıbın sonuna "…" eklenir ("I am …"); boşluklu kalıp olduğu gibi. */
+export const kalipGosterimi = (kalip: string): string => (kalip.includes("…") ? kalip : `${kalip} …`);
+
+/** Tam cümle: içerikte ayrıca yazılmışsa (`tam`, kelime sırası değişen cümleler) o, yoksa kalıp + yaprak. */
 export const tamCumle = (kalip: Pick<KalipIskeleti, "kalip">, oge: OgeIskeleti): string =>
-  `${kalip.kalip} ${oge.kelime}`;
+  oge.tam ?? birlestir(kalip.kalip, oge.kelime);
 
 /**
  * İlerleme anahtarı: `seviyeIndeksi|Grup|tam cümle`.

@@ -38,14 +38,24 @@ const sade = (s: string) =>
     .trim();
 const sozcukler = (s: string) => s.match(/[\p{L}][\p{L}'-]*/gu) ?? [];
 
-/** "noun (m)", "verb (modal)" gibi yazımlar da kabul edilir. */
+/** Listede geçen, sözlük türlerinde karşılığı olan adlar (Almanca "article", "particle"). */
+const TUR_ESI: Record<string, Tur> = { article: "determiner", particle: "adverb" };
+
+/** "noun (m)", "verb (modal)", "noun (plural)" gibi yazımlar da kabul edilir. */
 function tur(ham: string): Tur | undefined {
   const t = ham
     .replace(/\(.*?\)/g, "")
     .trim()
     .toLowerCase();
-  return (TURLER as readonly string[]).includes(t) ? (t as Tur) : undefined;
+  return (TURLER as readonly string[]).includes(t) ? (t as Tur) : TUR_ESI[t];
 }
+
+/** Cümlede aranacak sözlük biçimi: İspanyolca "quedar(se)" → "quedar", Almanca "der Abend" → "abend", "sich ärgern" → "ärgern". */
+const lemmaOf = (yazim: string) =>
+  yazim
+    .replace(/\(se\)$/, "")
+    .replace(/^(?:der|die|das|sich) /i, "")
+    .toLowerCase();
 
 /** Düzenli fiil ekleri (şimdiki, geçmiş, bileşik, gelecek, koşul, dilek kipi); düzensiz fiiller yalnız tam biçimle eşleşir. */
 const FIIL_EKLERI: Record<string, string[]> = {
@@ -65,11 +75,24 @@ const ZAMIR_EKI = /^(?:me|te|se|lo|la|le|nos|os|los|las|les)+$/;
  * Kelimenin cümlede geçebilecek biçimini tanır mı? Bilerek dar tutulur: yanlış bağ ("caso" → "casa")
  * kelimeyi ilgisiz çiçeğe ekler; eksik bağda kelime yine ilk çiçeğinden gelir.
  */
-function eslesir(lemma: string, t: Tur, sozcuk: string): boolean {
+function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: boolean): boolean {
+  if (dil === "de") {
+    // Almanca nezaket zamirleri ("Sie", "Ihr") yalnız büyük harfle yazıldıkları yerde.
+    if (t !== "noun" && /^\p{Lu}/u.test(yazim)) return sozcuk === yazim;
+    // İsimler büyük harfle yazılır: "Versuche" isim, "versuche" fiil. Cümle başında ikisi de olabilir.
+    const buyuk = /^\p{Lu}/u.test(sozcuk);
+    if (!bas && buyuk !== (t === "noun")) return false;
+  }
   const s = sozcuk.toLowerCase();
   if (s === lemma) return true;
   // Listede kendisi de bir kelime olan biçim ("para", "nada", "esta") yalnız o kelimeye bağlanır.
   if (lemmalar.has(s)) return false;
+  // Almanca belirleyici/zamir çekimi ("meine", "diesen") fiile ("meinen") bağlanmaz.
+  if (dil === "de" && t !== "determiner" && t !== "pronoun" && belirleyiciBicimleri.has(s)) return false;
+  return (dil === "de" ? almancaEslesir : ispanyolcaEslesir)(lemma, t, s);
+}
+
+function ispanyolcaEslesir(lemma: string, t: Tur, s: string): boolean {
   if (t === "noun") return s === `${lemma}s` || s === `${lemma}es`;
   if (t === "adjective") {
     const govde = /o$/.test(lemma) ? lemma.slice(0, -1) : null;
@@ -88,6 +111,73 @@ function eslesir(lemma: string, t: Tur, sozcuk: string): boolean {
   }
   return false;
 }
+
+/** Almanca: isim çoğul/hâl ekleri, sıfat çekim ve derece ekleri, düzenli fiil çekimi (ayrılan ön ekli ortaç dahil). */
+const DE_ISIM = ["e", "en", "n", "er", "ern", "s", "es", "nen"];
+const DE_SIFAT = [
+  "e",
+  "en",
+  "er",
+  "es",
+  "em",
+  "er",
+  "ere",
+  "eren",
+  "erer",
+  "eres",
+  "erem",
+  "ste",
+  "sten",
+  "ster",
+  "stes",
+  "stem",
+  "st",
+];
+const DE_FIIL = [
+  "e",
+  "st",
+  "t",
+  "en",
+  "n",
+  "et",
+  "est",
+  "te",
+  "test",
+  "ten",
+  "tet",
+  "end",
+  "ete",
+  "eten",
+  "etest",
+  "etet",
+];
+const DE_ON_EK =
+  /^(ab|an|auf|aus|bei|ein|fest|fort|her|hin|los|mit|nach|vor|weg|weiter|zu|zurück|zusammen|um|durch|über|unter)(.{3,})$/;
+
+function almancaEslesir(lemma: string, t: Tur, s: string): boolean {
+  if (lemma.length < 3) return false;
+  const ekli = (govde: string, ekler: string[]) => s.startsWith(govde) && ekler.includes(s.slice(govde.length));
+  if (t === "noun") return ekli(lemma, DE_ISIM) || (lemma.endsWith("e") && ekli(lemma, ["n", "s"]));
+  if (t === "adjective") return ekli(lemma, DE_SIFAT) || (lemma.endsWith("e") && ekli(lemma.slice(0, -1), DE_SIFAT));
+  if (t === "verb") {
+    const m = /^(.{2,}?)(e?n)$/.exec(lemma);
+    if (!m) return false;
+    const govde = m[1]!;
+    if (ekli(govde, DE_FIIL)) return true;
+    // Ortaç ve "zu"lu mastar: "gemacht", "abgeholt", "abzuholen".
+    if (s === `ge${govde}t` || s === `ge${govde}et`) return true;
+    const o = DE_ON_EK.exec(lemma);
+    if (o) {
+      const [, onEk, kalan] = o as unknown as [string, string, string];
+      const g2 = kalan.replace(/e?n$/, "");
+      return s === `${onEk}ge${g2}t` || s === `${onEk}ge${g2}et` || s === `${onEk}zu${kalan}`;
+    }
+  }
+  return false;
+}
+
+/** Almanca belirleyici ve zamirlerin çekimli biçimleri ("mein" → "meine", "meinen", "meinem"...). */
+const belirleyiciBicimleri = new Set<string>();
 
 /** Listedeki bütün sözlük biçimleri (küçük harf, "(se)" olmadan). */
 const lemmalar = new Set<string>();
@@ -111,13 +201,15 @@ async function main() {
   };
   const [iK, iT, iA, iP, iO, iC] = ["Kelime", "Tür", "Türkçe anlam", "Telaffuz", "Örnek cümle", "İlk çiçek"].map(sutun);
   if (sorunlar.length) return bitir();
-  for (const s of satirlar)
-    if (metin(s[iK!]))
-      lemmalar.add(
-        metin(s[iK!])
-          .replace(/\(se\)$/, "")
-          .toLowerCase(),
-      );
+  for (const s of satirlar) {
+    if (!metin(s[iK!])) continue;
+    const l = lemmaOf(metin(s[iK!]));
+    lemmalar.add(l);
+    if (/determiner|pronoun|article/.test(metin(s[iT!]))) {
+      const g = l.replace(/(er|es|e)$/, "");
+      if (g.length >= 2) for (const ek of ["", "e", "en", "er", "es", "em"]) belirleyiciBicimleri.add(g + ek);
+    }
+  }
 
   const sozluk: KelimeSozlugu = { surum: 1, kaynakDil: "tr", hedefDil: dil!, kelimeler: {}, cicekler: {} };
   const ekle = (cicek: string, id: string, yaprak: number, yuzey?: string) => {
@@ -129,17 +221,25 @@ async function main() {
     const yer = `kelimeler.xlsx satır ${i + 2}`;
     const yazim = metin(s[iK!]);
     if (!yazim) return;
-    const lemma = yazim.replace(/\(se\)$/, "");
-    const id = `${dil}:${yazim.toLowerCase()}`;
+    const lemma = lemmaOf(yazim);
+    // Almanca büyük harf ayırt eder ("Sie" siz, "sie" o); öbür dillerde kimlik küçük harfle.
+    const id = `${dil}:${dil === "de" ? yazim : yazim.toLowerCase()}`;
     const turler = metin(s[iT!])
       .split(/[,;/]/)
       .map((x) => tur(x))
       .filter((x): x is Tur => !!x);
     if (!turler.length) return void sorunlar.push(`${yer}: tür "${metin(s[iT!])}" tanınmadı`);
-    if (sozluk.kelimeler[id]) return void sorunlar.push(`${yer}: "${yazim}" iki kez var`);
     const anlam = metin(s[iA!]);
     const ipa = metin(s[iP!]);
-    sozluk.kelimeler[id] = { w: yazim, t: turler, ...(ipa ? { ipa } : {}), ...(anlam ? { a: { tr: anlam } } : {}) };
+    const onceki = sozluk.kelimeler[id];
+    if (onceki) {
+      // Aynı yazım farklı türle iki kez ("der": artikel ve zamir; "ihr"/"Ihr"): tek kartta birleşir.
+      if (onceki.t.some((x) => turler.includes(x))) return void sorunlar.push(`${yer}: "${yazim}" iki kez var`);
+      onceki.t.push(...turler);
+      const a = [onceki.a?.tr, anlam].filter((x) => x && x !== "-").join("; ");
+      if (a) onceki.a = { tr: a };
+    } else
+      sozluk.kelimeler[id] = { w: yazim, t: turler, ...(ipa ? { ipa } : {}), ...(anlam ? { a: { tr: anlam } } : {}) };
 
     // İlk çiçek: kesin bağ.
     const ilk = cicekYeri.get(metin(s[iC!]));
@@ -148,7 +248,7 @@ async function main() {
     const ornek = sade(metin(s[iO!]));
     const yaprak = kalip.ogeler.findIndex((o) => sade(tamCumle(kalip, o)) === ornek);
     if (yaprak < 0) return void sorunlar.push(`${yer}: örnek cümle "${metin(s[iO!])}" ilk çiçekte yok`);
-    const bul = (cumle: string) => sozcukler(cumle).find((w) => eslesir(lemma.toLowerCase(), turler[0]!, w));
+    const bul = (cumle: string) => sozcukler(cumle).find((w, i) => eslesir(lemma, turler[0]!, w, yazim, i === 0));
     ekle(cicekKimligi(ilk.lv, ilk.k), id, yaprak, bul(tamCumle(kalip, kalip.ogeler[yaprak]!)));
 
     // Öbür çiçekler: kelimenin (ya da yakın çekiminin) geçtiği her çiçek.
