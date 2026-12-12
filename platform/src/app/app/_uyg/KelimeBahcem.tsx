@@ -517,10 +517,13 @@ export function CicekKelimeleri({
     <div className="kb-ozetkart" data-testid="cicek-kelimeleri">
       <small className="kb-etiket">WORDS IN THIS FLOWER</small>
       <p className="kb-ozet-baslik">
-        {tamam ? (
+        {tamam && yeniler.length > 0 ? (
           <>
             You learned <b data-testid="yeni-kelime">{yeniler.length}</b> new {yeniler.length === 1 ? "word" : "words"}.
           </>
+        ) : tamam ? (
+          // Çiçek daha önce (başka bir beceriyle) tamamlandıysa kelimeler zaten bahçededir: "0 yeni" demek yanıltır.
+          <span data-testid="kelime-zaten">Bu çiçekteki {kelimeler.length} kelime zaten Kelime Bahçem&apos;de.</span>
         ) : (
           <>Bu çiçekte {kelimeler.length} kelime var.</>
         )}
@@ -568,9 +571,11 @@ export function CicekKelimeleri({
         </div>
       )}
       <p className="kb-not">
-        {tamam
-          ? "🌱 Bu kelimeler Kelime Bahçem'e kendiliğinden eklendi."
-          : "Atladığın yaprakları da tamamlayınca bu kelimeler Kelime Bahçem'e eklenir."}
+        {tamam && yeniler.length > 0
+          ? "🌱 Yeni kelimeler Kelime Bahçem'e kendiliğinden eklendi."
+          : tamam
+            ? "🌱 Tekrar ederek kelimelerini taze tut."
+            : "Atladığın yaprakları da tamamlayınca bu kelimeler Kelime Bahçem'e eklenir."}
       </p>
       <button className="btn sm mint" onClick={onKelimeBahcem}>
         Kelime Bahçem&apos;e git

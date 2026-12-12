@@ -23,6 +23,8 @@ import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } fr
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
+import type { KalipIskeleti } from "@/lib/icerik/sema";
+import { TAM_BONUSU, bonusIsaretle, cicekDurumu, sonucYaz, type CumleSonucu } from "@/lib/ogrenme/cicekPuani";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -93,6 +95,35 @@ export const xpDus = (ceza: number) =>
     xp: xpUygula(k.xp, -ceza),
     bugun: bugunkuXpEkle(k.bugun, -ceza, gunDizesi(new Date())),
   }));
+
+/**
+ * "4 yaprak" kuralı: cümlenin bu becerideki sonucunu çiçek puanına yazar (yalnız iyileşirse).
+ * Çiçek bununla ilk kez tam açtıysa (%90+) bir kez +20 XP verir ve verilen bonusu döndürür.
+ */
+export function cicekSonucu(
+  sv: number,
+  kalip: KalipIskeleti,
+  ogeIndeksi: number,
+  beceri: Beceri,
+  sonuc: CumleSonucu,
+): number {
+  let bonus = 0;
+  guncelle((k) => {
+    let puan = sonucYaz(k.puan, sv, kalip, ogeIndeksi, beceri, sonuc);
+    if (puan === k.puan) return k;
+    const d = cicekDurumu(puan, sv, kalip);
+    if (!d.tam || d.bonusVerildi) return { ...k, puan };
+    bonus = TAM_BONUSU;
+    puan = bonusIsaretle(puan, sv, kalip);
+    return {
+      ...k,
+      puan,
+      xp: xpUygula(k.xp, bonus),
+      bugun: bugunkuXpEkle(k.bugun, bonus, gunDizesi(new Date())),
+    };
+  });
+  return bonus;
+}
 
 /**
  * Beceri istatistiğini sayar (yönetici paneli için). Öğrenciye hiçbir şey göstermez,

@@ -1,5 +1,6 @@
 import type { KalipIskeleti as Kalip, PaketIskeleti as DersPaketi } from "@/lib/icerik/sema";
-import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
+import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
+import { cicekDurumu, puanBirlestir, type CicekPuanlari } from "@/lib/ogrenme/cicekPuani";
 
 /** Kullanıcının öğrenme durumu. Firestore'daki `users/{uid}` belgesiyle uyumludur. */
 export type Ilerleme = {
@@ -9,6 +10,8 @@ export type Ilerleme = {
   streak?: { n: number; last: string };
   /** Seviye belirleme testinin açtığı en yüksek seviye. */
   placementLevel?: number;
+  /** Çiçek başına dört becerinin puanı ("4 yaprak" kuralı, bkz. `cicekPuani.ts`). */
+  puan?: CicekPuanlari;
 };
 
 export const bosIlerleme = (): Ilerleme => ({ xp: 0, done: {} });
@@ -53,15 +56,35 @@ export function seviyeAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: numb
   );
 }
 
+/** Kalıp, bölümünün (grubunun) ilk çiçeği mi? */
+/** Bölüm, grubun görünen başlığıdır ("Flower 03 | Was / were" → "Was / were"); her çiçeğin grubu ayrı numaralıdır. */
+export function bolumBasiMi(paket: DersPaketi, seviye: number, kalipIndeksi: number): boolean {
+  const k = paket.seviyeler[seviye]!.kaliplar;
+  return kalipIndeksi === 0 || grupBasligi(k[kalipIndeksi - 1]!.grup) !== grupBasligi(k[kalipIndeksi]!.grup);
+}
+
+/** Çiçek açtı mı ("4 yaprak" kuralı: her beceri en az yarısı, toplam en az %70). */
+export const cicekActiMi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip): boolean =>
+  cicekDurumu(ilerleme.puan, seviye, kalip).acti;
+
 /**
- * Kalıp açık mı: ilk kalıp, seviye testinde geçilmiş (placementLevel'in altındaki) bir seviye
- * ya da önceki kalıbın en az yarısı bitmiş.
+ * Kalıp (çiçek) açık mı:
+ * - seviyenin ilk çiçeği,
+ * - seviye testinin ulaştığı seviyeye kadar (o seviye dahil) her bölümün ilk çiçeği,
+ * - önceki çiçek açtıysa ("4 yaprak" kuralı),
+ * - ya da bu çiçekte zaten çalışılmışsa (eski kuralla kazanılmış ilerleme geri alınmaz).
  */
 export function kalipAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number, kalipIndeksi: number): boolean {
   if (kalipIndeksi === 0) return true;
-  if (Number.isInteger(ilerleme.placementLevel) && seviye < ilerleme.placementLevel!) return true;
-  const onceki = paket.seviyeler[seviye]!.kaliplar[kalipIndeksi - 1]!;
-  return kalipBitenSayisi(ilerleme, seviye, onceki) >= Math.ceil(onceki.ogeler.length / 2);
+  const kaliplar = paket.seviyeler[seviye]!.kaliplar;
+  if (
+    Number.isInteger(ilerleme.placementLevel) &&
+    seviye <= ilerleme.placementLevel! &&
+    bolumBasiMi(paket, seviye, kalipIndeksi)
+  )
+    return true;
+  if (cicekActiMi(ilerleme, seviye, kaliplar[kalipIndeksi - 1]!)) return true;
+  return kalipBitenSayisi(ilerleme, seviye, kaliplar[kalipIndeksi]!) > 0;
 }
 
 /** Yerel tarih (YYYY-AA-GG). */
@@ -96,11 +119,13 @@ export function doneBirlestir(a: Ilerleme["done"], b: Ilerleme["done"]): Ilerlem
 
 /** Bulut ve yerel ilerlemeyi birleştirir: tamamlananlar birleşir, XP en yükseği alınır. */
 export function ilerlemeBirlestir(bulut: Ilerleme, yerel: Ilerleme): Ilerleme {
+  const puan = puanBirlestir(bulut.puan, yerel.puan);
   return {
     ...bulut,
     ...yerel,
     done: doneBirlestir(bulut.done, yerel.done),
     xp: Math.max(bulut.xp || 0, yerel.xp || 0),
+    ...(puan ? { puan } : {}),
   };
 }
 

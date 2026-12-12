@@ -64,7 +64,7 @@ service cloud.firestore {
   }
 
   function gecerliIlerleme(d) {
-    return d.keys().hasOnly(['xp', 'done', 'lang', 'native', 'streak', 'profile', 'mode', 'last',
+    return d.keys().hasOnly(['xp', 'done', 'puan', 'lang', 'native', 'streak', 'profile', 'mode', 'last',
                              'placementLevel', 'placementScore', 'placementAt', 'guest', 'seeded', 'auto',
                              'kurslar'])
       // XP: tam sayı, eksi değil, makul bir üst sınırın altında. Tüm içerik ~3.000 cümle × 10 XP;
@@ -72,6 +72,9 @@ service cloud.firestore {
       && d.xp is int && d.xp >= 0 && d.xp <= 1000000
       // Tamamlanan cümleler: anahtar → 1. Toplam ~3.060 anahtar (Tohum'un eski anahtarları dahil).
       && d.done is map && d.done.size() <= 5000
+      // "4 yaprak" kuralı: çiçek → dört becerinin cümle sonuçları (src/lib/ogrenme/cicekPuani.ts).
+      // Bir dilde ~450 çiçek; sınır geniş tutuldu.
+      && (yok(d, 'puan') || (d.puan is map && d.puan.size() <= 2000))
       && metin(d, 'lang', 8) && metin(d, 'native', 8) && metin(d, 'placementAt', 40)
       && (yok(d, 'mode') || d.mode in ['reading', 'listening', 'writing', 'speaking'])
       && tamsayi(d, 'placementLevel', 0, 4) && tamsayi(d, 'placementScore', 0, 100)

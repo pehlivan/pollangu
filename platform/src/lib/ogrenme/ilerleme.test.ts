@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { DersPaketi } from "@/lib/icerik/sema";
 import { ilerlemeAnahtari } from "@/lib/icerik/yardimci";
+import { cicekAnahtari } from "./cicekPuani";
 import {
   asama,
   bosIlerleme,
@@ -28,6 +29,15 @@ const paket: DersPaketi = {
       ],
     },
     { ad: "Filiz", cef: "A2", kaliplar: [{ grup: "F1 | X", kalip: "We", ogeler: oge(8) }] },
+    {
+      ad: "Çiçek",
+      cef: "B1",
+      kaliplar: [
+        { grup: "Flower 01 | Geçmişi anlat", kalip: "Last year I", ogeler: oge(8) },
+        { grup: "Flower 02 | Geçmişte sorular", kalip: "What did you", ogeler: oge(8) },
+        { grup: "Flower 03 | Geçmişte sorular", kalip: "Where did you", ogeler: oge(8) },
+      ],
+    },
   ],
 };
 const bitir = (il: Ilerleme, sv: number, ki: number, adet: number) => {
@@ -41,9 +51,15 @@ describe("kilit kuralları", () => {
     expect(seviyeAcikMi(paket, bosIlerleme(), 0)).toBe(true);
     expect(kalipAcikMi(paket, bosIlerleme(), 0, 0)).toBe(true);
   });
-  it("sonraki kalıp, öncekinin yarısı bitince açılır", () => {
-    expect(kalipAcikMi(paket, bitir(bosIlerleme(), 0, 0, 1), 0, 1)).toBe(false);
-    expect(kalipAcikMi(paket, bitir(bosIlerleme(), 0, 0, 2), 0, 1)).toBe(true);
+  it("sonraki kalıp, önceki çiçek dört beceriyle açınca açılır (yalnız bitirmek yetmez)", () => {
+    expect(kalipAcikMi(paket, bitir(bosIlerleme(), 0, 0, 4), 0, 1)).toBe(false);
+    const k = paket.seviyeler[0]!.kaliplar[0]!;
+    const a = cicekAnahtari(0, k);
+    expect(kalipAcikMi(paket, { ...bosIlerleme(), puan: { [a]: "2222.2222.2222.2200" } }, 0, 1)).toBe(true);
+    expect(kalipAcikMi(paket, { ...bosIlerleme(), puan: { [a]: "2222.2222.2222.0000" } }, 0, 1)).toBe(false);
+  });
+  it("çalışılmış çiçek kilitlenmez (eski kuralla kazanılan ilerleme kalır)", () => {
+    expect(kalipAcikMi(paket, bitir(bosIlerleme(), 0, 1, 1), 0, 1)).toBe(true);
   });
   it("sonraki seviye, öncekinin %70'i bitince açılır (10 cümle → 7)", () => {
     const il = bitir(bitir(bosIlerleme(), 0, 0, 4), 0, 1, 2);
@@ -53,10 +69,14 @@ describe("kilit kuralları", () => {
   it("seviye testi seviyeleri açar", () => {
     expect(seviyeAcikMi(paket, { ...bosIlerleme(), placementLevel: 1 }, 1)).toBe(true);
   });
-  it("testte geçilen seviyenin bütün çiçekleri açılır; yerleşilen seviye sırayla açılır", () => {
+  it("seviye testi: seviyeye kadar her bölümün yalnız ilk çiçeği açılır", () => {
     const il = { ...bosIlerleme(), placementLevel: 1 };
-    expect(kalipAcikMi(paket, il, 0, 1)).toBe(true);
-    expect(kalipAcikMi(paket, il, 1, 1)).toBe(false);
+    expect(kalipAcikMi(paket, il, 0, 1)).toBe(false);
+    expect(kalipAcikMi(paket, il, 1, 0)).toBe(true);
+    expect(kalipAcikMi(paket, il, 2, 1)).toBe(false);
+    const ust = { ...bosIlerleme(), placementLevel: 2 };
+    expect(kalipAcikMi(paket, ust, 2, 1)).toBe(true);
+    expect(kalipAcikMi(paket, ust, 2, 2)).toBe(false);
   });
   it("ilk seviyede eski anahtar (yalnız tam cümle) da tamamlanmış sayılır", () => {
     expect(ogeBittiMi({ xp: 0, done: { "I w0": 1 } }, 0, paket.seviyeler[0]!.kaliplar[0]!, 0)).toBe(true);

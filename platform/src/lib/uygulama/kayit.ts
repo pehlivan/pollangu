@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
+import { puanBirlestir, puanlarCoz } from "@/lib/ogrenme/cicekPuani";
 import type { Istat } from "@/lib/uygulama/istat";
 import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
@@ -53,7 +54,7 @@ export type Kayit = Ilerleme & {
 };
 
 /** Dile özgü ilerleme alanları. */
-export const KURS_ALANLARI = ["done", "last", "placementLevel", "placementScore", "placementAt"] as const;
+export const KURS_ALANLARI = ["done", "puan", "last", "placementLevel", "placementScore", "placementAt"] as const;
 export type KursKaydi = Partial<Pick<Kayit, (typeof KURS_ALANLARI)[number]>>;
 
 /**
@@ -81,6 +82,8 @@ export function kursDegistir(k: Kayit, lang: string): Kayit {
 /** İki kursun birleşimi: tamamlananlar birleşir, seviye testi düzeyi büyük olan; öbür alanlarda `b` önceliklidir. */
 function kursBirlestir(a: KursKaydi, b: KursKaydi): KursKaydi {
   const o: KursKaydi = { ...a, ...b, done: doneBirlestir(b.done ?? {}, a.done ?? {}) };
+  const puan = puanBirlestir(a.puan, b.puan);
+  if (puan) o.puan = puan;
   if (a.placementLevel !== undefined || b.placementLevel !== undefined)
     o.placementLevel = Math.max(a.placementLevel ?? 0, b.placementLevel ?? 0);
   return o;
@@ -107,6 +110,11 @@ export function kayitCoz(ham: unknown): Kayit | null {
   if (!s.success) return null;
   const k = { ...bosKayit(), ...(s.data as Partial<Kayit>) } as Kayit;
   if (k.mode && !BECERILER.includes(k.mode)) delete k.mode;
+  if (k.puan !== undefined) {
+    const puan = puanlarCoz(k.puan);
+    if (puan) k.puan = puan;
+    else delete k.puan;
+  }
   if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
   if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
   if (k.kurslar !== undefined) {
@@ -120,6 +128,7 @@ export function kayitCoz(ham: unknown): Kayit | null {
 const KursSema = z
   .object({
     done: z.record(z.string(), z.union([z.literal(true), z.number()])).optional(),
+    puan: z.record(z.string(), z.string()).optional(),
     last: z.object({ lv: z.number().int().min(0), k: z.number().int().min(0) }).optional(),
     placementLevel: z.number().int().min(0).optional(),
     placementScore: z.number().optional(),
@@ -133,7 +142,12 @@ function kurslarCoz(ham: unknown): Record<string, KursKaydi> | undefined {
   const o: Record<string, KursKaydi> = {};
   for (const [dil, v] of Object.entries(ham)) {
     const s = KursSema.safeParse(v);
-    if (/^[a-z]{2,3}$/.test(dil) && s.success) o[dil] = s.data as KursKaydi;
+    if (!/^[a-z]{2,3}$/.test(dil) || !s.success) continue;
+    const kurs = s.data as KursKaydi;
+    const puan = puanlarCoz(kurs.puan);
+    if (puan) kurs.puan = puan;
+    else delete kurs.puan;
+    o[dil] = kurs;
   }
   return Object.keys(o).length ? o : undefined;
 }
@@ -179,6 +193,7 @@ export function yedektenYukle(kod: string): Kayit | null {
 export const BULUT_ALANLARI = [
   "xp",
   "done",
+  "puan",
   "lang",
   "native",
   "streak",
@@ -239,6 +254,9 @@ export function kayitBirlestir(yerelHam: Kayit, bulutHam: Kayit | null): Kayit {
     done: doneBirlestir(bulut.done, yerel.done),
     xp: Math.max(yerel.xp || 0, bulut.xp || 0),
   };
+  const puan = puanBirlestir(bulut.puan, yerel.puan);
+  if (puan) sonuc.puan = puan;
+  else delete sonuc.puan;
   if (seri) sonuc.streak = seri;
   if (yerel.placementLevel !== undefined || bulut.placementLevel !== undefined)
     sonuc.placementLevel = Math.max(yerel.placementLevel ?? 0, bulut.placementLevel ?? 0);
