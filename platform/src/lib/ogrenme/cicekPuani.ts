@@ -1,15 +1,15 @@
 import type { KalipIskeleti as Kalip } from "@/lib/icerik/sema";
 
 /**
- * "4 yaprak" kuralı (2026-12): bir çiçekten sonrakine geçmek için dört becerinin hepsi çalışılmalı.
+ * Çiçek puanı kuralı (2026-12): bir çiçekten sonrakine geçmek için çiçeğin TOPLAM puanı yeterli olmalı.
  *
  * Her çiçekte her beceri bir taç yaprağıdır. Bir becerinin puanı, o beceride her cümle için alınan
  * en iyi sonuçtur: ilk denemede doğru tam XP, sonraki denemede doğru yarım XP, atlanan/bilinmeyen 0.
  * 8 cümlelik bir çiçekte en fazla: Dinleme 40, Okuma 80, Yazma 120, Konuşma 160 = 400.
  *
- * Çiçek açar (sonraki çiçek açılır), eğer
- * - her beceri en az kendi en yüksek puanının yarısına ulaştıysa (20 / 40 / 60 / 80) ve
- * - toplam en az %70 ise (280 / 400).
+ * Çiçek açar (sonraki çiçek açılır), eğer toplam en az %70 ise (280 / 400). Puanın hangi beceriden
+ * geldiği önemli değil (öğrenci bir turda cümleleri farklı becerilerle de açabilir). Konuşmasız en fazla
+ * 240 olduğundan konuşma yine gerekir (konuşma tanıma çalışmıyorsa Yazma yerine sayılır, aşağıda).
  * Toplam %90'ı geçerse çiçek "tam açmış" sayılır ve bir kez +20 XP verilir.
  *
  * Yanlış cevap cezası (beceri.ts) toplam XP'den düşer; çiçek puanını düşürmez. Tekrar oynamak
@@ -23,8 +23,6 @@ export type PuanBecerisi = (typeof PUAN_BECERILERI)[number];
 /** Doğru cevap başına tam XP (beceri.ts BECERI_XP ile aynı tutulmalı; test denetler). */
 export const PUAN_XP: Record<PuanBecerisi, number> = { listening: 5, reading: 10, writing: 15, speaking: 20 };
 
-/** Her becerinin en az bu oranı dolmalı. */
-export const BECERI_ESIGI = 0.5;
 /** Çiçeğin toplamının bu oranı dolmalı. */
 export const ACMA_ORANI = 0.7;
 /** Bu oranın üstü "tam açmış". */
@@ -73,7 +71,7 @@ export type BeceriPuani = {
   beceri: PuanBecerisi;
   puan: number;
   enFazla: number;
-  esik: number;
+  /** Yaprak tamamen doldu (bu beceride her cümle ilk denemede doğru). */
   tamam: boolean;
   /** Konuşma bu cihazda çalışmadığı için yerine Yazma sayıldı. */
   yerine?: PuanBecerisi;
@@ -82,7 +80,7 @@ export type BeceriPuani = {
 /**
  * Konuşma tanıma çalışmayan öğrenci (Firefox, mikrofon yok ya da hatalı) çiçekte takılmasın:
  * Konuşma yaprağı yerine Yazma puanı ölçeklenerek sayılır (Yazma 120/120 → Konuşma 160/160).
- * Yazma kendi eşiğini yine geçmeli; böylece üretim (yazma) hiçbir zaman atlanmaz.
+ * Yazma çalışılmadan Konuşma yaprağı dolmaz; böylece üretim hiçbir zaman atlanmaz.
  */
 export type PuanSecenegi = { konusmaYok?: boolean };
 
@@ -99,7 +97,7 @@ export type CicekDurumu = {
   /** Tam açtı (%90+). */
   tam: boolean;
   bonusVerildi: boolean;
-  /** Açması için eksik olan ilk beceri (öğrenme sırasıyla); yoksa toplam eksikse `null`. */
+  /** Henüz tam dolmamış ilk beceri (öğrenme sırasıyla); hepsi doluysa `null`. */
   eksikBeceri: BeceriPuani | null;
 };
 
@@ -117,22 +115,20 @@ export function cicekDurumu(
   };
   const beceriler = PUAN_BECERILERI.map((b): BeceriPuani => {
     const enFazla = n * PUAN_XP[b];
-    const esik = Math.ceil(enFazla * BECERI_ESIGI);
     if (b === "speaking" && secenek.konusmaYok) {
       // Gerçek konuşma puanı varsa o da sayılır: ikisinden büyüğü.
       const yazma = Math.round((ham("writing") * PUAN_XP.speaking) / PUAN_XP.writing);
       const puan = Math.max(ham(b), yazma);
-      return { beceri: b, puan, enFazla, esik, tamam: puan >= esik, ...(puan > ham(b) ? { yerine: "writing" } : {}) };
+      return { beceri: b, puan, enFazla, tamam: puan >= enFazla, ...(puan > ham(b) ? { yerine: "writing" } : {}) };
     }
     const puan = ham(b);
-    return { beceri: b, puan, enFazla, esik, tamam: puan >= esik };
+    return { beceri: b, puan, enFazla, tamam: puan >= enFazla };
   });
   const toplam = beceriler.reduce((t, b) => t + b.puan, 0);
   const enFazla = beceriler.reduce((t, b) => t + b.enFazla, 0);
   const esik = Math.ceil(enFazla * ACMA_ORANI);
   const tamEsik = Math.ceil(enFazla * TAM_ORANI);
-  const herBeceri = beceriler.every((b) => b.tamam);
-  const acti = n > 0 && herBeceri && toplam >= esik;
+  const acti = n > 0 && toplam >= esik;
   return {
     beceriler,
     toplam,
@@ -214,12 +210,10 @@ export function puanlarCoz(ham: unknown): CicekPuanlari | undefined {
 }
 
 /**
- * Çiçeğe girerken önerilen beceri: öğrenme sırasıyla eşiğe ulaşmamış ilk beceri; hepsi eşikteyse ama
- * çiçek henüz açmadıysa en çok puan kazandıracak (en büyük açığı olan) beceri; çiçek açtıysa `null`
- * (öğrencinin son seçtiği beceri kalır).
+ * Çiçeğe girerken önerilen beceri: çiçek açtıysa `null` (öğrencinin son seçtiği beceri kalır); yoksa
+ * öğrenme sırasıyla (Dinleme → Okuma → Yazma → Konuşma) henüz dolmamış ilk beceri.
  */
 export function onerilenBeceri(d: CicekDurumu): PuanBecerisi | null {
   if (d.acti) return null;
-  if (d.eksikBeceri) return d.eksikBeceri.beceri;
-  return [...d.beceriler].sort((a, b) => b.enFazla - b.puan - (a.enFazla - a.puan))[0]!.beceri;
+  return d.eksikBeceri?.beceri ?? null;
 }

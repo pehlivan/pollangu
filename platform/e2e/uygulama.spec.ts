@@ -870,7 +870,9 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
 /** Çiçek puanı: beceri başına 8 karakter (Dinleme.Okuma.Yazma.Konuşma). */
 const puanMetni = (l: string, r: string, w: string, sp: string) => [l, r, w, sp].join(".");
 
-test("4 yaprak: yalnız okumayla çiçek açmaz, eksik yaprak gösterilir ve sıradaki beceri önerilir", async ({ page }) => {
+test("çiçek puanı: toplam 280 olmadan çiçek açmaz, kalan XP gösterilir ve sıradaki beceri önerilir", async ({
+  page,
+}) => {
   const hatalar = hataTopla(page);
   const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
   await page.addInitScript(
@@ -887,7 +889,7 @@ test("4 yaprak: yalnız okumayla çiçek açmaz, eksik yaprak gösterilir ve sı
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await expect(page.locator(".gpcard").nth(1)).toBeDisabled();
   await page.locator(".gpcard").first().click();
-  // Dinleme eşiği tamam: çiçek Okuma ile açılır
+  // Dinleme yaprağı dolu: çiçek sıradaki beceri Okuma ile açılır
   await expect(page.getByRole("tab", { name: /Okuma/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: /Dinleme/ })).toContainText("✓");
   for (let i = 0; i < ilk.ogeler.length; i++) {
@@ -897,7 +899,7 @@ test("4 yaprak: yalnız okumayla çiçek açmaz, eksik yaprak gösterilir ve sı
     await expect(page.locator(".fbox.ok")).toBeVisible();
   }
   await expect(page.getByTestId("yapraklar")).toBeVisible({ timeout: 5000 });
-  await expect(page.getByText("Yazma yaprağın 0/60: 60 XP daha.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Çiçeğin 120/280 XP: açması için 160 XP daha.", { exact: false })).toBeVisible();
   await expect(page.getByTestId("sonraki-kilitli")).toBeDisabled();
   await expect(page.getByRole("button", { name: "Sonraki çiçek →" })).toHaveCount(0);
   await page.getByTestId("beceri-devam").click();
@@ -905,7 +907,7 @@ test("4 yaprak: yalnız okumayla çiçek açmaz, eksik yaprak gösterilir ve sı
   expect(hatalar).toEqual([]);
 });
 
-test("4 yaprak: son eksik beceri tamamlanınca çiçek tam açar (+20) ve sonraki çiçek açılır", async ({ page }) => {
+test("çiçek puanı: toplam 360'ı geçince çiçek tam açar (+20) ve sonraki çiçek açılır", async ({ page }) => {
   const hatalar = hataTopla(page);
   const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
   const tam = "22222222";
@@ -917,12 +919,14 @@ test("4 yaprak: son eksik beceri tamamlanınca çiçek tam açar (+20) ve sonrak
           JSON.stringify({ xp: 0, lang: "en", done: {}, puan: p, guest: 1, seeded: 1, auto: false }),
         );
     },
-    { [cicekAnahtari(0, ilk)]: puanMetni(tam, tam, "00000000", tam) },
+    // 40 + 80 + 0 + 120 = 240: henüz açmadı
+    { [cicekAnahtari(0, ilk)]: puanMetni(tam, tam, "00000000", "22222200") },
   );
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await expect(page.locator(".gpcard").nth(1)).toBeDisabled();
   await page.locator(".gpcard").first().click();
-  // Eksik tek beceri Yazma: çiçek yazma kutusuyla açılır
+  // Dolmamış ilk beceri Yazma: çiçek yazma kutusuyla açılır
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
   for (let i = 0; i < ilk.ogeler.length; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
@@ -937,6 +941,39 @@ test("4 yaprak: son eksik beceri tamamlanınca çiçek tam açar (+20) ve sonrak
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
   expect(kayit.xp).toBe(8 * 15 + 2 * 5 + 20);
   expect(kayit.puan[cicekAnahtari(0, ilk)]).toMatch(/!$/);
+  expect(hatalar).toEqual([]);
+});
+
+test("çiçek puanı: bir beceri yarının altında olsa da toplam 280'i geçince sonraki çiçek açılır", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  await page.addInitScript(
+    (p) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 0, lang: "en", done: {}, puan: p, guest: 1, seeded: 1, auto: false, mode: "reading" }),
+        );
+    },
+    // Dinleme 5 + Okuma 0 + Yazma 120 + Konuşma 120 = 245
+    { [cicekAnahtari(0, ilk)]: puanMetni("20000000", "00000000", "22222222", "22222200") },
+  );
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await expect(page.locator(".gpcard").nth(1)).toBeDisabled();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: /Okuma/ }).click();
+  for (let i = 0; i < ilk.ogeler.length; i++) {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    const dogru = ilk.ogeler.findIndex((o) => o.ceviri === tr);
+    await page.locator(".crown-pin, .ccard").nth(dogru).click();
+    await expect(page.locator(".fbox.ok")).toBeVisible();
+  }
+  // 245 + 80 = 325 ≥ 280: Dinleme 5/40 olsa da çiçek açtı
+  await expect(page.getByTestId("yapraklar")).toContainText("325/400");
+  await expect(page.getByText("ÇİÇEK AÇTI!", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Sonraki çiçek →" }).click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
 
@@ -960,7 +997,7 @@ test("seviye testi sonrası: seviyeye kadar yalnız her bölümün ilk çiçeği
   }
 });
 
-test("4 yaprak: konuşma tanıma yoksa Konuşma yerine Yazma sayılır, çiçek yazmayla açar", async ({ page }) => {
+test("çiçek puanı: konuşma tanıma yoksa Konuşma yerine Yazma sayılır, çiçek yazmayla açar", async ({ page }) => {
   const hatalar = hataTopla(page);
   const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
   const tam = "22222222";

@@ -26,59 +26,69 @@ const doldur = (p: CicekPuanlari | undefined, b: PuanBecerisi, adet: number, s: 
   return o!;
 };
 
-describe("4 yaprak kuralı", () => {
+describe("çiçek puanı kuralı (toplam ≥ 280)", () => {
   it("XP tablosu beceri.ts ile aynı", () => expect(PUAN_XP).toEqual(BECERI_XP));
 
-  it("en fazla 400; eşikler 20/40/60/80, açma 280, tam 360", () => {
+  it("en fazla 400; açma 280, tam 360", () => {
     const d = cicekDurumu(undefined, 0, kalip);
     expect(d.enFazla).toBe(400);
-    expect(d.beceriler.map((b) => b.esik)).toEqual([20, 40, 60, 80]);
+    expect(d.beceriler.map((b) => b.enFazla)).toEqual([40, 80, 120, 160]);
     expect([d.esik, d.tamEsik]).toEqual([280, 360]);
     expect(d.acti).toBe(false);
+    expect(onerilenBeceri(d)).toBe("listening");
   });
 
-  it("yalnız dinlemeyle çiçek açmaz", () => {
+  it("yalnız dinlemeyle çiçek açmaz; sıradaki öneri Okuma", () => {
     const d = cicekDurumu(doldur(undefined, "listening", 8), 0, kalip);
     expect(d.toplam).toBe(40);
     expect(d.acti).toBe(false);
-    expect(d.eksikBeceri?.beceri).toBe("reading");
+    expect(d.beceriler[0]!.tamam).toBe(true);
+    expect(onerilenBeceri(d)).toBe("reading");
   });
 
-  it("her beceri yarıda ama toplam 200: açmaz", () => {
-    let p = doldur(undefined, "listening", 4);
-    p = doldur(p, "reading", 4);
-    p = doldur(p, "writing", 4);
-    p = doldur(p, "speaking", 4);
+  it("toplam 279 açmaz, 280 açar: hangi beceriden geldiği fark etmez", () => {
+    // Dinleme 5 + Okuma 50 + Yazma 120 + Konuşma 100 = 275 → açmaz
+    let p = doldur(undefined, "listening", 1);
+    p = doldur(p, "reading", 5);
+    p = doldur(p, "writing", 8);
+    p = doldur(p, "speaking", 5);
+    expect(cicekDurumu(p, 0, kalip).toplam).toBe(275);
+    expect(cicekDurumu(p, 0, kalip).acti).toBe(false);
+    // + bir dinleme cümlesi = 280 → açar (dinleme 10/40, yarısının altında olsa da)
+    p = doldur(p, "listening", 2);
     const d = cicekDurumu(p, 0, kalip);
-    expect(d.toplam).toBe(200);
-    expect(d.eksikBeceri).toBeNull();
-    expect(d.acti).toBe(false);
-    expect(onerilenBeceri(d)).toBe("speaking");
+    expect(d.toplam).toBe(280);
+    expect([d.acti, d.tam]).toEqual([true, false]);
+    expect(onerilenBeceri(d)).toBeNull();
   });
 
-  it("konuşma eksikse diğerleri tam olsa da açmaz", () => {
+  it("konuşma yarının altında ama toplam 310: açar", () => {
     let p = doldur(undefined, "listening", 8);
     p = doldur(p, "reading", 8);
     p = doldur(p, "writing", 8);
     p = doldur(p, "speaking", 3);
     const d = cicekDurumu(p, 0, kalip);
     expect(d.toplam).toBe(300);
-    expect(d.acti).toBe(false);
-    expect(d.eksikBeceri?.beceri).toBe("speaking");
+    expect(d.acti).toBe(true);
   });
 
-  it("dört beceri yeterli ve toplam ≥ 280: açar; ≥ 360 tam açar", () => {
+  it("konuşmasız en fazla 240: konuşma yine gerekir", () => {
     let p = doldur(undefined, "listening", 8);
     p = doldur(p, "reading", 8);
-    p = doldur(p, "writing", 6);
-    p = doldur(p, "speaking", 4);
-    let d = cicekDurumu(p, 0, kalip);
-    expect(d.toplam).toBe(290);
-    expect([d.acti, d.tam]).toEqual([true, false]);
-    expect(onerilenBeceri(d)).toBeNull();
-    p = doldur(p, "speaking", 8);
     p = doldur(p, "writing", 8);
-    d = cicekDurumu(p, 0, kalip);
+    const d = cicekDurumu(p, 0, kalip);
+    expect(d.toplam).toBe(240);
+    expect(d.acti).toBe(false);
+    expect(onerilenBeceri(d)).toBe("speaking");
+  });
+
+  it("≥ 360 tam açar, bonus bir kez", () => {
+    let p = doldur(undefined, "listening", 8);
+    p = doldur(p, "reading", 8);
+    p = doldur(p, "writing", 8);
+    p = doldur(p, "speaking", 6);
+    const d = cicekDurumu(p, 0, kalip);
+    expect(d.toplam).toBe(360);
     expect([d.acti, d.tam, d.bonusVerildi]).toEqual([true, true, false]);
     expect(cicekDurumu(bonusIsaretle(p, 0, kalip), 0, kalip).bonusVerildi).toBe(true);
   });
@@ -110,19 +120,19 @@ describe("4 yaprak kuralı", () => {
 });
 
 describe("konuşma çalışmıyorsa", () => {
-  it("Konuşma yaprağı Yazma ile dolar; Yazma eşiği yine gerekir", () => {
+  it("Konuşma yaprağı Yazma ile dolar; Yazma çalışılmadan dolmaz", () => {
     let p = doldur(undefined, "listening", 8);
     p = doldur(p, "reading", 8);
     p = doldur(p, "writing", 6);
     expect(cicekDurumu(p, 0, kalip).acti).toBe(false);
     const d = cicekDurumu(p, 0, kalip, { konusmaYok: true });
-    expect(d.beceriler[3]).toMatchObject({ puan: 120, yerine: "writing", tamam: true });
+    expect(d.beceriler[3]).toMatchObject({ puan: 120, yerine: "writing" });
     expect(d.toplam).toBe(40 + 80 + 90 + 120);
     expect(d.acti).toBe(true);
-    // Yazma az ise açmaz
+    // Yazma yoksa açmaz
     const az = cicekDurumu(doldur(doldur(undefined, "listening", 8), "reading", 8), 0, kalip, { konusmaYok: true });
     expect(az.acti).toBe(false);
-    expect(az.eksikBeceri?.beceri).toBe("writing");
+    expect(onerilenBeceri(az)).toBe("writing");
   });
   it("gerçek konuşma puanı daha yüksekse o sayılır", () => {
     const p = doldur(doldur(undefined, "speaking", 8), "writing", 1);
