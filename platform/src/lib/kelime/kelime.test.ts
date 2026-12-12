@@ -442,6 +442,8 @@ describe("dil başına Kelime Bahçem", () => {
     expect(yalinBicimler("il cugino / la cugina")).toEqual(["il cugino", "la cugina", "cugino", "cugina"]);
     expect(yalinBicimler("der Abend")).toEqual(["Abend"]);
     expect(yalinBicimler("know")).toEqual([]);
+    expect(yalinBicimler("el abogado")).toEqual(["abogado"]);
+    expect(KELIME_SOZLUKLERI["tr>es"]!.kelimeler["es:casa"]?.w).toBe("la casa");
   });
 
   it("soru adları öğrenilen dile göre", () => {

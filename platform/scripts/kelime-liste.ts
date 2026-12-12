@@ -336,8 +336,8 @@ async function main() {
     return i;
   };
   const [iK, iT, iA, iP, iO, iC] = ["Kelime", "Tür", "Türkçe anlam", "Telaffuz", "Örnek cümle", "İlk çiçek"].map(sutun);
-  // İtalyanca listede isimlerin artikelli hâli ayrı sütunda ("il libro", "il cugino / la cugina"); kartta o görünür.
-  const iArt = dil === "it" ? b.indexOf("Artikelli hâli") : -1;
+  // İtalyanca ve İspanyolca listede isimlerin artikelli hâli ayrı sütunda ("il libro", "il cugino / la cugina"); kartta o görünür.
+  const iArt = dil === "it" || dil === "es" ? b.indexOf("Artikelli hâli") : -1;
   if (sorunlar.length) return bitir();
   for (const s of satirlar) {
     if (!metin(s[iK!])) continue;

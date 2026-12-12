@@ -208,7 +208,8 @@ export function yalinBicimler(w: string): string[] {
   const o = parcalar.length > 1 ? [...parcalar] : [];
   for (const p of parcalar) {
     const y =
-      /^(?:der|die|das|sich|il|lo|la|i|gli|le|un|uno|una) (.+)$/.exec(p)?.[1] ?? /^(?:l|un)['’](.+)$/.exec(p)?.[1];
+      /^(?:der|die|das|sich|il|lo|la|i|gli|le|un|uno|una|el|los|las) (.+)$/.exec(p)?.[1] ??
+      /^(?:l|un)['’](.+)$/.exec(p)?.[1];
     if (y) o.push(y);
   }
   return o;
