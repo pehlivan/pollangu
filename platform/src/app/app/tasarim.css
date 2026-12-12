@@ -748,6 +748,50 @@
   font-weight: 400;
   font-size: 1.35rem;
 }
+/* Yazma: kalıp kutunun başında sabit, öğrenci yalnız devamını yazar */
+.pl-uyg .yaz-kutu {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: 100%;
+  padding: 0 18px;
+  border: 2px solid #d7eef0;
+  border-radius: 18px;
+  background: #fff;
+  font-family: var(--font-marka);
+  font-size: 1.35rem;
+  cursor: text;
+}
+.pl-uyg .yaz-kutu:focus-within {
+  outline: 3px solid var(--yellow);
+  border-color: transparent;
+}
+.pl-uyg .yaz-kalip {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+  padding: 0.2em 0.55em 0.15em;
+  border-radius: 999px 0.9rem 0.4rem 999px;
+  background: #fff6be;
+  color: var(--ink);
+  line-height: 1.15;
+  font-feature-settings: "locl" 0;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+.pl-uyg .yaz-kutu .in {
+  flex: 1 1 6em;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 15px 0;
+  background: transparent;
+  text-align: left;
+  font-size: inherit;
+}
+.pl-uyg .yaz-kutu .in:focus-visible {
+  outline: none;
+}
 
 @media (min-width: 900px) {
   .pl-uyg .oyun2 {

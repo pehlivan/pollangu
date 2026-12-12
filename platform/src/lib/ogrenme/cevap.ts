@@ -41,3 +41,20 @@ export function cevapDogruMu(verilen: string, beklenen: string, ekTolerans = 0):
   if (a === b || a.replace(/'/g, "") === b.replace(/'/g, "")) return true;
   return levenshtein(a, b) <= Math.max(1, Math.floor(b.length / 8)) + ekTolerans;
 }
+
+/**
+ * Yazma becerisi: kalıp ("I am") kutuda hazır durur, öğrenci yalnız yaprak kısmını ("hungry") yazar.
+ * Tüm cümleyi yazarsa da doğru sayılır. Hata payı yaprağın kendi uzunluğuna göredir; uzun bir kalıp
+ * yanlış bir kelimeyi "küçük hata" diye geçirmesin.
+ */
+export function yaprakCevabiDogruMu(verilen: string, kalip: string, kelime: string): boolean {
+  const a = normalize(verilen);
+  if (!a) return false;
+  if (cevapDogruMu(a, kelime)) return true;
+  const k = normalize(kalip);
+  // Kalıbı da yazdıysa (ya da kutudaki kalıbı tekrarladıysa) kalan kısım yaprakla karşılaştırılır.
+  if (k && (a === k || a.startsWith(`${k} `))) return cevapDogruMu(a.slice(k.length), kelime);
+  // Tüm cümle, kalıpta küçük bir yazım hatasıyla ("I m hungry"): yine yaprak kadar hata payı.
+  const b = normalize(`${kalip} ${kelime}`);
+  return levenshtein(a.replace(/'/g, ""), b.replace(/'/g, "")) <= Math.max(1, Math.floor(normalize(kelime).length / 8));
+}
