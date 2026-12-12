@@ -29,7 +29,7 @@ const BASLIK = ["Dil", "Seviye", "Grup", "Kalıp", "Kelime", "Türkçe cümle", 
 const CICEK_YAPRAK = 8;
 
 /** Hedef dil kodu → Excel'deki "Dil" değeri. Kaynak dosyalar İngilizce dışında `icerik/kaynak/<kod>/` altında. */
-const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca", de: "Almanca" };
+const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca", de: "Almanca", fr: "Fransızca" };
 const hedefDil = process.argv[2] ?? "en";
 const dilAdi = DILLER[hedefDil];
 if (!dilAdi) {
@@ -69,7 +69,8 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
     const kurulan = birlestir(kalip, kelime);
     const isaret = tam.startsWith(kurulan) ? tam.slice(kurulan.length) : null;
     let ozel: string | undefined;
-    if ((isaret === "?" || isaret === "!") && (!kalip.includes("…") || kalip.endsWith("…"))) kelime += isaret;
+    // Fransızca yazımda işaretten önce boşluk olur ("continuer ?").
+    if (isaret && /^ ?[?!]$/.test(isaret) && (!kalip.includes("…") || kalip.endsWith("…"))) kelime += isaret;
     else if (tam !== kurulan) {
       if (!izinliOzel) sorunlar.push(`${yer(i)}: tam cümle "${tam}" ≠ kalıp + kelime "${kurulan}"`);
       else {

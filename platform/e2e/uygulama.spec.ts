@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import trEn from "../icerik/tr-en.json" with { type: "json" };
 import trDe from "../icerik/tr-de.json" with { type: "json" };
 import trEs from "../icerik/tr-es.json" with { type: "json" };
+import trFr from "../icerik/tr-fr.json" with { type: "json" };
 import { ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardimci";
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 
@@ -546,5 +547,32 @@ test("Almanca: boşluklu kalıp (Ich … gern) çiçekte ve yazmada; yaprak par�
   await page.getByLabel(/Cümlenin devamını yaz/).fill(tamCumle(kalip, iki));
   await page.getByRole("button", { name: "Kontrol et" }).click();
   await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  expect(hatalar).toEqual([]);
+});
+
+test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviye testi önerilmez", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: /Fransızca/ }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  const kalip = trFr.seviyeler[0]!.kaliplar[0]!;
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  await expect(page.locator(".core-t")).toHaveAttribute("lang", "fr");
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  await expect(page.locator(".yaz-kalip")).toHaveText(kalip.kalip);
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = kalip.ogeler.find((o) => o.ceviri === tr)!;
+  expect(oge).toBeTruthy();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(oge.kelime.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.lang).toBe("fr");
+  expect(Object.keys(kayit.done)).toEqual([`0|${kalip.grup}|${kalip.kalip} ${oge.kelime}`]);
   expect(hatalar).toEqual([]);
 });

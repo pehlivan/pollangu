@@ -414,7 +414,23 @@ describe("dil başına Kelime Bahçem", () => {
     expect(yuzeyler).not.toContain("Versuche");
   });
 
+  it("Fransızca sözlük: türler eşlenir, anlamlar var, çoğul isim fiile bağlanmaz", () => {
+    const s = KELIME_SOZLUKLERI["tr>fr"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1500);
+    expect(kelimeler.every(([id, k]) => id.startsWith("fr:") && k.a?.tr)).toBe(true);
+    expect(s.kelimeler["fr:aide"]?.t).toEqual(["noun"]);
+    expect(s.kelimeler["fr:aujourd'hui"]).toBeDefined();
+    const bagli = new Set(Object.values(s.cicekler).flatMap((l) => l.map(([id]) => id)));
+    expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
+    const yuzeyler = Object.values(s.cicekler).flatMap((l) =>
+      l.filter(([id]) => id === "fr:téléphoner").map((x) => x[2]),
+    );
+    expect(yuzeyler).not.toContain("téléphones");
+  });
+
   it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "fr")[0]).toBe("Anlam → Fransızca");
     expect(soruAdi("ingilizce", "de")[0]).toBe("Anlam → Almanca");
     expect(soruAdi("ingilizce", "es")).toEqual(["Anlam → İspanyolca", "Anlamını görüp İspanyolcasını yaz"]);
     expect(soruAdi("anlam", "en")[0]).toBe("İngilizce → anlam");
