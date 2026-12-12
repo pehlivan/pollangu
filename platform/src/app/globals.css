@@ -148,3 +148,27 @@ body {
 [lang="ar"] :lang(tr) {
   direction: ltr;
 }
+
+/*
+ * Rusça (Kiril): Fjalla One ve Plus Jakarta Sans'ta temel Kiril harfleri yok. Arapçadaki gibi aynı
+ * aile adına yalnız Kiril aralığı için ek yüz: başlık yazısı Fjalla'ya en yakın Oswald, gövde Inter.
+ * Aralık vurgu işaretini (U+0301) de içerir: işaret, üstüne geldiği harfle aynı yazı tipinde çizilir.
+ */
+@font-face {
+  font-family: "Fjalla One";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../../node_modules/@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}

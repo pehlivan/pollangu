@@ -36,6 +36,7 @@ const DILLER: Record<string, string> = {
   fr: "Fransızca",
   it: "İtalyanca",
   ar: "Arapça",
+  ru: "Rusça",
 };
 const hedefDil = process.argv[2] ?? "en";
 const dilAdi = DILLER[hedefDil];

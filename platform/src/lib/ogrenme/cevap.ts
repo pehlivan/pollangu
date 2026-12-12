@@ -9,8 +9,11 @@ export function normalize(s: string): string {
     s
       .toLowerCase()
       .replace(/ß/g, "ss")
+      // Rusça: й ayrı bir harftir (и + ˘ değil); aksan atılırken korunur. Vurgu işareti (´) ve ё/е farkı yok sayılır.
+      .replace(/й/g, "\uE000")
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
+      .replace(/\uE000/g, "й")
       // Arapça: harekeler, tatvil ve hemze/med işaretleri karşılaştırmada yok sayılır (أ إ آ → ا);
       // ة/ه ve ى/ي karışıklığı da hata sayılmaz. Ekranda harekeler olduğu gibi kalır.
       .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")

@@ -53,7 +53,7 @@ import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
-const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar"]);
+const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
 const hazirMi = (dil: string) => HAZIR.has(`tr>${dil}`);
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 const SEVIYE_ACIKLAMA: Record<string, string[]> = {
@@ -98,6 +98,13 @@ const SEVIYE_ACIKLAMA: Record<string, string[]> = {
     "Deneyimler ve akıcı cümleler: edilgen yapı, أَنْ + muzari, aktarma, dilekler.",
     "Geçmişe dönüp bakmak, keşke (لَيْتَ), ikna etmek ve iş yazışmaları.",
     "İleri düzey: لَوْ … لَمَا ile vurgu, hâl yapısı, resmî bağlaçlar ve profesyonel iletişim.",
+  ],
+  ru: [
+    "Kendini tanıt, iste, yapabil: есть, нравится, у меня есть, хочу́, могу́.",
+    "Geçmişi anlat, karşılaştır, plan yap: geçmiş zaman, eskiden, koşul, karşılaştırma.",
+    "Deneyimler ve akıcı cümleler: edilgen yapı, fiilimsiler, aktarma, dilekler.",
+    "Geçmişe dönüp bakmak, keşke, ikna etmek, ön ekli fiiller ve iş yazışmaları.",
+    "İleri düzey: söz dizimiyle vurgu, resmî bağlaçlar, deyimler ve profesyonel iletişim.",
   ],
 };
 

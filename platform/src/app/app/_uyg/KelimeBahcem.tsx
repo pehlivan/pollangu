@@ -407,7 +407,7 @@ export function KelimeDetay({
           <dd>
             <Anlam s={k.s} anaDil={anaDil} />
           </dd>
-          <dt>{dil === "ar" ? "Okunuş" : "Telaffuz"}</dt>
+          <dt>{TURK_HARFLI_OKUNUS.has(dil) ? "Okunuş" : "Telaffuz"}</dt>
           <dd>
             {k.s.ipa ? <Okunus ipa={k.s.ipa} dil={dil} /> : <span className="yok">Kayıt yok, dinleyebilirsin</span>}
           </dd>
@@ -935,7 +935,11 @@ function vurgula(cumle: string, k: BahceKelimesi) {
   );
 }
 
-/** Telaffuz: IPA "/…/" içinde; Arapçada listedeki Türk harfleriyle okunuş ("ibtisâma"), soldan sağa. */
+/**
+ * Telaffuz: IPA "/…/" içinde; Arapça ve Rusçada listedeki Türk harfleriyle okunuş ("ibtisâma",
+ * "rabOta": büyük harf vurgulu ses), soldan sağa.
+ */
+const TURK_HARFLI_OKUNUS = new Set(["ar", "ru"]);
 function Okunus({ ipa, dil }: { ipa: string; dil: string }) {
-  return dil === "ar" ? <span lang="tr">{ipa}</span> : <span lang={dil}>/{ipa}/</span>;
+  return TURK_HARFLI_OKUNUS.has(dil) ? <span lang="tr">{ipa}</span> : <span lang={dil}>/{ipa}/</span>;
 }
