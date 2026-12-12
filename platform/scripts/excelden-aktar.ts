@@ -1,10 +1,14 @@
 /**
- * Ders içeriğini Excel dosyalarından (icerik/kaynak/<seviye>.xlsx) içerik paketine çevirir: icerik/tr-en.json
- * Kullanım: npm run icerik:aktar
+ * Ders içeriğini Excel dosyalarından içerik paketine çevirir.
+ * Kullanım: npm run icerik:aktar            (İngilizce: icerik/kaynak/<seviye>.xlsx → icerik/tr-en.json)
+ *           npm run icerik:dil -- es        (İspanyolca: icerik/kaynak/es/<seviye>.xlsx → icerik/tr-es.json,
+ *                                            ardından Kelime Bahçem sözlüğü, bkz. scripts/kelime-liste.ts)
  *
- * Excel düzeni ("Dersler" sayfası): Dil | Seviye | Grup | Kalıp | Kelime | Türkçe cümle | Tam cümle | Alternatif
+ * Excel düzeni ("Dersler" sayfası): Dil | Seviye | Grup | Kalıp | Kelime | Türkçe cümle | Tam cümle | Alternatif | Not
  * - Grup "Flower NN | Konu" biçimindedir; aynı çiçeğin 8 satırı art arda gelir.
- * - Tam cümle = Kalıp + " " + Kelime olmalıdır (denetlenir).
+ * - Tam cümle = Kalıp + " " + Kelime olmalıdır (denetlenir). Soru ve ünlem cümlelerinde sondaki "?"/"!"
+ *   yalnız Tam cümle'de olabilir ("¿Estás" + "bien" → "¿Estás bien?"); o zaman işaret yaprağa eklenir.
+ * - "Alternatif" ve "Not" (editör notu) öğrenciye gösterilmez, pakete girmez.
  * Herhangi bir sorun varsa dosya yazılmaz ve sorunlar satır numarasıyla listelenir.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -23,8 +27,16 @@ const SEVIYELER: { dosya: string; ad: string; cef: Seviye["cef"] }[] = [
 const BASLIK = ["Dil", "Seviye", "Grup", "Kalıp", "Kelime", "Türkçe cümle", "Tam cümle"];
 const CICEK_YAPRAK = 8;
 
-const kaynakDizin = resolve(import.meta.dirname, "../icerik/kaynak");
-const hedef = resolve(import.meta.dirname, "../icerik/tr-en.json");
+/** Hedef dil kodu → Excel'deki "Dil" değeri. Kaynak dosyalar İngilizce dışında `icerik/kaynak/<kod>/` altında. */
+const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca" };
+const hedefDil = process.argv[2] ?? "en";
+const dilAdi = DILLER[hedefDil];
+if (!dilAdi) {
+  console.error(`Bilinmeyen dil "${hedefDil}". Bilinenler: ${Object.keys(DILLER).join(", ")}`);
+  process.exit(1);
+}
+const kaynakDizin = resolve(import.meta.dirname, "../icerik/kaynak", hedefDil === "en" ? "" : hedefDil);
+const hedef = resolve(import.meta.dirname, `../icerik/tr-${hedefDil}.json`);
 const sorunlar: string[] = [];
 const metin = (v: unknown) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 
@@ -40,12 +52,15 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
   const kaliplar: Kalip[] = [];
   const kapanan = new Set<string>();
   veri.forEach((satir, i) => {
-    const [dil, seviye, grup, kalip, kelime, ceviri, tam] = satir.map(metin);
+    // eslint-disable-next-line prefer-const
+    let [dil, seviye, grup, kalip, kelime, ceviri, tam] = satir.map(metin);
     if (![dil, seviye, grup, kalip, kelime, ceviri, tam].some(Boolean)) return;
     if (!grup || !kalip || !kelime || !ceviri) return void sorunlar.push(`${yer(i)}: boş hücre var`);
-    if (dil !== "İngilizce") sorunlar.push(`${yer(i)}: dil "${dil}"`);
+    if (dil !== dilAdi) sorunlar.push(`${yer(i)}: dil "${dil}", "${dilAdi}" bekleniyordu`);
     if (seviye !== `${ad} (${cef})`) sorunlar.push(`${yer(i)}: seviye "${seviye}", "${ad} (${cef})" bekleniyordu`);
-    if (tam !== `${kalip} ${kelime}`)
+    const isaret = tam.startsWith(`${kalip} ${kelime}`) ? tam.slice(kalip.length + kelime.length + 1) : null;
+    if (isaret === "?" || isaret === "!") kelime += isaret;
+    else if (tam !== `${kalip} ${kelime}`)
       sorunlar.push(`${yer(i)}: tam cümle "${tam}" ≠ kalıp + kelime "${kalip} ${kelime}"`);
     if (!/^Flower \d{2,} \| \S/.test(grup))
       sorunlar.push(`${yer(i)}: grup "${grup}" "Flower NN | Konu" biçiminde değil`);
@@ -73,7 +88,7 @@ async function main() {
   const paket: DersPaketi = {
     surum: 1,
     kaynakDil: "tr",
-    hedefDil: "en",
+    hedefDil,
     seviyeler: await Promise.all(SEVIYELER.map(seviyeOku)),
   };
   const dogru = DersPaketiSema.parse(paket);
