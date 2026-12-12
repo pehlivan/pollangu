@@ -24,7 +24,14 @@ import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
-import { TAM_BONUSU, bonusIsaretle, cicekDurumu, sonucYaz, type CumleSonucu } from "@/lib/ogrenme/cicekPuani";
+import {
+  TAM_BONUSU,
+  bonusIsaretle,
+  cicekDurumu,
+  sonucYaz,
+  type CumleSonucu,
+  type PuanSecenegi,
+} from "@/lib/ogrenme/cicekPuani";
 
 /**
  * Misafir modu deposu: durum localStorage'da tutulur, Firebase gerekmez.
@@ -106,12 +113,13 @@ export function cicekSonucu(
   ogeIndeksi: number,
   beceri: Beceri,
   sonuc: CumleSonucu,
+  secenek?: PuanSecenegi,
 ): number {
   let bonus = 0;
   guncelle((k) => {
     let puan = sonucYaz(k.puan, sv, kalip, ogeIndeksi, beceri, sonuc);
     if (puan === k.puan) return k;
-    const d = cicekDurumu(puan, sv, kalip);
+    const d = cicekDurumu(puan, sv, kalip, secenek);
     if (!d.tam || d.bonusVerildi) return { ...k, puan };
     bonus = TAM_BONUSU;
     puan = bonusIsaretle(puan, sv, kalip);

@@ -48,7 +48,7 @@ import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
@@ -515,8 +515,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               {seviye.ad} • {seviye.cef}
             </h2>
             {seviye.kaliplar.map((p, k) => {
-              const acik = kalipAcikMi(paket, kayit, sv, k);
-              const d = cicekDurumu(kayit.puan, sv, p);
+              const secenek = { konusmaYok: konusmaKullanilamaz() };
+              const acik = kalipAcikMi(paket, kayit, sv, k, secenek);
+              const d = cicekDurumu(kayit.puan, sv, p, secenek);
               const g = grupBasligi(p.grup);
               const yeniGrup = k === 0 || grupBasligi(seviye.kaliplar[k - 1]!.grup) !== g;
               return (

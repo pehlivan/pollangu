@@ -69,7 +69,22 @@ export const kayitYazCicek = (k: CicekKaydi): string =>
 const yarim = (xp: number) => Math.ceil(xp / 2);
 
 /** Bir becerinin puan dökümü. */
-export type BeceriPuani = { beceri: PuanBecerisi; puan: number; enFazla: number; esik: number; tamam: boolean };
+export type BeceriPuani = {
+  beceri: PuanBecerisi;
+  puan: number;
+  enFazla: number;
+  esik: number;
+  tamam: boolean;
+  /** Konuşma bu cihazda çalışmadığı için yerine Yazma sayıldı. */
+  yerine?: PuanBecerisi;
+};
+
+/**
+ * Konuşma tanıma çalışmayan öğrenci (Firefox, mikrofon yok ya da hatalı) çiçekte takılmasın:
+ * Konuşma yaprağı yerine Yazma puanı ölçeklenerek sayılır (Yazma 120/120 → Konuşma 160/160).
+ * Yazma kendi eşiğini yine geçmeli; böylece üretim (yazma) hiçbir zaman atlanmaz.
+ */
+export type PuanSecenegi = { konusmaYok?: boolean };
 
 export type CicekDurumu = {
   beceriler: BeceriPuani[];
@@ -88,14 +103,28 @@ export type CicekDurumu = {
   eksikBeceri: BeceriPuani | null;
 };
 
-export function cicekDurumu(puanlar: CicekPuanlari | undefined, seviye: number, kalip: Kalip): CicekDurumu {
+export function cicekDurumu(
+  puanlar: CicekPuanlari | undefined,
+  seviye: number,
+  kalip: Kalip,
+  secenek: PuanSecenegi = {},
+): CicekDurumu {
   const n = kalip.ogeler.length;
   const k = kayitCozCicek(puanlar?.[cicekAnahtari(seviye, kalip)], n);
-  const beceriler = PUAN_BECERILERI.map((b): BeceriPuani => {
+  const ham = (b: PuanBecerisi) => {
     const xp = PUAN_XP[b];
-    const puan = k.sonuc[b].reduce<number>((t, s) => t + (s === 2 ? xp : s === 1 ? yarim(xp) : 0), 0);
-    const enFazla = n * xp;
+    return k.sonuc[b].reduce<number>((t, s) => t + (s === 2 ? xp : s === 1 ? yarim(xp) : 0), 0);
+  };
+  const beceriler = PUAN_BECERILERI.map((b): BeceriPuani => {
+    const enFazla = n * PUAN_XP[b];
     const esik = Math.ceil(enFazla * BECERI_ESIGI);
+    if (b === "speaking" && secenek.konusmaYok) {
+      // Gerçek konuşma puanı varsa o da sayılır: ikisinden büyüğü.
+      const yazma = Math.round((ham("writing") * PUAN_XP.speaking) / PUAN_XP.writing);
+      const puan = Math.max(ham(b), yazma);
+      return { beceri: b, puan, enFazla, esik, tamam: puan >= esik, ...(puan > ham(b) ? { yerine: "writing" } : {}) };
+    }
+    const puan = ham(b);
     return { beceri: b, puan, enFazla, esik, tamam: puan >= esik };
   });
   const toplam = beceriler.reduce((t, b) => t + b.puan, 0);

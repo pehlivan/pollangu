@@ -959,3 +959,37 @@ test("seviye testi sonrası: seviyeye kadar yalnız her bölümün ilk çiçeği
     else await expect(kartlar.nth(i)).toBeDisabled();
   }
 });
+
+test("4 yaprak: konuşma tanıma yoksa Konuşma yerine Yazma sayılır, çiçek yazmayla açar", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  const tam = "22222222";
+  await page.addInitScript(
+    (p) => {
+      // Firefox gibi: konuşma tanıma yok
+      const w = window as unknown as Record<string, unknown>;
+      delete w.webkitSpeechRecognition;
+      delete w.SpeechRecognition;
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 0, lang: "en", done: {}, puan: p, guest: 1, seeded: 1, auto: false }),
+        );
+    },
+    { [cicekAnahtari(0, ilk)]: puanMetni(tam, tam, "00000000", "00000000") },
+  );
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  for (let i = 0; i < ilk.ogeler.length; i++) {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${ilk.kalip}|${tr}`)!);
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+    await expect(page.locator(".fbox.ok")).toBeVisible();
+  }
+  await expect(page.getByTestId("yapraklar")).toContainText("(Yazma)");
+  await expect(page.getByTestId("tam-bonus")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sonraki çiçek →" })).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

@@ -1,6 +1,6 @@
 import type { KalipIskeleti as Kalip, PaketIskeleti as DersPaketi } from "@/lib/icerik/sema";
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
-import { cicekDurumu, puanBirlestir, type CicekPuanlari } from "@/lib/ogrenme/cicekPuani";
+import { cicekDurumu, puanBirlestir, type CicekPuanlari, type PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 
 /** Kullanıcının öğrenme durumu. Firestore'daki `users/{uid}` belgesiyle uyumludur. */
 export type Ilerleme = {
@@ -64,8 +64,8 @@ export function bolumBasiMi(paket: DersPaketi, seviye: number, kalipIndeksi: num
 }
 
 /** Çiçek açtı mı ("4 yaprak" kuralı: her beceri en az yarısı, toplam en az %70). */
-export const cicekActiMi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip): boolean =>
-  cicekDurumu(ilerleme.puan, seviye, kalip).acti;
+export const cicekActiMi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip, secenek?: PuanSecenegi): boolean =>
+  cicekDurumu(ilerleme.puan, seviye, kalip, secenek).acti;
 
 /**
  * Kalıp (çiçek) açık mı:
@@ -74,7 +74,13 @@ export const cicekActiMi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip): b
  * - önceki çiçek açtıysa ("4 yaprak" kuralı),
  * - ya da bu çiçekte zaten çalışılmışsa (eski kuralla kazanılmış ilerleme geri alınmaz).
  */
-export function kalipAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: number, kalipIndeksi: number): boolean {
+export function kalipAcikMi(
+  paket: DersPaketi,
+  ilerleme: Ilerleme,
+  seviye: number,
+  kalipIndeksi: number,
+  secenek?: PuanSecenegi,
+): boolean {
   if (kalipIndeksi === 0) return true;
   const kaliplar = paket.seviyeler[seviye]!.kaliplar;
   if (
@@ -83,7 +89,7 @@ export function kalipAcikMi(paket: DersPaketi, ilerleme: Ilerleme, seviye: numbe
     bolumBasiMi(paket, seviye, kalipIndeksi)
   )
     return true;
-  if (cicekActiMi(ilerleme, seviye, kaliplar[kalipIndeksi - 1]!)) return true;
+  if (cicekActiMi(ilerleme, seviye, kaliplar[kalipIndeksi - 1]!, secenek)) return true;
   return kalipBitenSayisi(ilerleme, seviye, kaliplar[kalipIndeksi]!) > 0;
 }
 

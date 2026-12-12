@@ -1,4 +1,5 @@
 import type { PaketIskeleti as DersPaketi } from "@/lib/icerik/sema";
+import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { cicekActiMi, gunDizesi, kalipAcikMi, seviyeAcikMi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 
 /**
@@ -72,10 +73,11 @@ export function devamHedefi(
   paket: DersPaketi,
   ilerleme: Ilerleme,
   son?: { lv: number; k: number },
+  secenek?: PuanSecenegi,
 ): { lv: number; k: number } {
   const bitmedi = (lv: number, k: number) => {
     const p = paket.seviyeler[lv]?.kaliplar[k];
-    return !!p && kalipAcikMi(paket, ilerleme, lv, k) && !cicekActiMi(ilerleme, lv, p);
+    return !!p && kalipAcikMi(paket, ilerleme, lv, k, secenek) && !cicekActiMi(ilerleme, lv, p, secenek);
   };
   const baslangic = son && paket.seviyeler[son.lv] && seviyeAcikMi(paket, ilerleme, son.lv) ? son : { lv: 0, k: 0 };
   for (let lv = baslangic.lv; lv < paket.seviyeler.length; lv++) {

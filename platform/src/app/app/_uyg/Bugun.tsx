@@ -6,6 +6,7 @@ import { grupBasligi } from "@/lib/icerik/yardimci";
 import { bugunkuXp, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_CICEK } from "@/lib/ogrenme/gunluk";
 import { kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
 import type { Kayit } from "@/lib/uygulama/kayit";
+import { konusmaKullanilamaz } from "./ses";
 
 const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
 
@@ -31,7 +32,7 @@ export function Bugun({
 }) {
   const simdi = new Date();
   const o = gunlukOzet(kayit, gunNo(simdi));
-  const hedef = devamHedefi(paket, kayit, kayit.last);
+  const hedef = devamHedefi(paket, kayit, kayit.last, { konusmaYok: konusmaKullanilamaz() });
   const seviye = paket.seviyeler[hedef.lv]!;
   const kalip = seviye.kaliplar[hedef.k]!;
   const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);

@@ -2113,3 +2113,7 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
     gap: 8px;
   }
 }
+.pl-uyg .yp-yerine {
+  font-weight: 600;
+  color: #7a8a99;
+}

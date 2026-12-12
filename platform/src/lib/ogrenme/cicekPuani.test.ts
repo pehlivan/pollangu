@@ -108,3 +108,25 @@ describe("4 yaprak kuralı", () => {
     expect(puanlarCoz("x")).toBeUndefined();
   });
 });
+
+describe("konuşma çalışmıyorsa", () => {
+  it("Konuşma yaprağı Yazma ile dolar; Yazma eşiği yine gerekir", () => {
+    let p = doldur(undefined, "listening", 8);
+    p = doldur(p, "reading", 8);
+    p = doldur(p, "writing", 6);
+    expect(cicekDurumu(p, 0, kalip).acti).toBe(false);
+    const d = cicekDurumu(p, 0, kalip, { konusmaYok: true });
+    expect(d.beceriler[3]).toMatchObject({ puan: 120, yerine: "writing", tamam: true });
+    expect(d.toplam).toBe(40 + 80 + 90 + 120);
+    expect(d.acti).toBe(true);
+    // Yazma az ise açmaz
+    const az = cicekDurumu(doldur(doldur(undefined, "listening", 8), "reading", 8), 0, kalip, { konusmaYok: true });
+    expect(az.acti).toBe(false);
+    expect(az.eksikBeceri?.beceri).toBe("writing");
+  });
+  it("gerçek konuşma puanı daha yüksekse o sayılır", () => {
+    const p = doldur(doldur(undefined, "speaking", 8), "writing", 1);
+    expect(cicekDurumu(p, 0, kalip, { konusmaYok: true }).beceriler[3]).toMatchObject({ puan: 160 });
+    expect(cicekDurumu(p, 0, kalip, { konusmaYok: true }).beceriler[3]!.yerine).toBeUndefined();
+  });
+});
