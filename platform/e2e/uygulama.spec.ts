@@ -701,3 +701,110 @@ test("Latin alfabeli dillerde ekran klavyesi yok", async ({ page }) => {
   await expect(page.getByTestId("ekran-klavyesi")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "⌨ Klavye" })).toHaveCount(0);
 });
+
+test("ses: cihazda dilin sesi yoksa nedeni yazılır; mikrofon hataları anlaşılır mesajla gösterilir", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "ar", done: {}, guest: 1, seeded: 1 }));
+    // Yalnız İngilizce sesi olan bir bilgisayar.
+    const okunan: string[] = [];
+    (window as unknown as { okunan: string[] }).okunan = okunan;
+    const sahte = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      speak(u: SpeechSynthesisUtterance) {
+        okunan.push(`${u.voice?.lang ?? "-"}:${u.text}`);
+        setTimeout(() => u.onend?.call(u, new Event("end") as never), 10);
+      },
+      cancel() {},
+      pause() {},
+      resume() {},
+      getVoices: () => [{ lang: "en-US", name: "English", localService: true, default: true, voiceURI: "en" }],
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: sahte, configurable: true });
+    // Mikrofon: önce açılır, sonra izin reddedilir.
+    const w = window as unknown as { __hata: string; webkitSpeechRecognition: unknown; SpeechRecognition: unknown };
+    w.__hata = "not-allowed";
+    class SahteTanima {
+      lang = "";
+      maxAlternatives = 1;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: ((e: { error: string }) => void) | null = null;
+      onstart: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      start() {
+        setTimeout(() => this.onstart?.(), 20);
+        setTimeout(() => {
+          this.onerror?.({ error: w.__hata });
+          this.onend?.();
+        }, 400);
+      }
+    }
+    w.SpeechRecognition = SahteTanima;
+    w.webkitSpeechRecognition = SahteTanima;
+  });
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("button", { name: "Dinle" }).click();
+  await expect(page.locator(".fbox .fs")).toContainText("Arapça okuma sesi yüklü değil");
+  expect(await page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual([]);
+
+  await page.getByRole("tab", { name: "Konuşma" }).click();
+  await page.getByRole("button", { name: /Söyle/ }).click();
+  await expect(page.locator(".fbox .fs")).toHaveText("🎙️ Dinliyorum… şimdi söyle.");
+  await expect(page.locator(".fbox .fs")).toContainText("Mikrofon izni verilmedi");
+  await page.evaluate(() => ((window as unknown as { __hata: string }).__hata = "no-speech"));
+  await page.getByRole("button", { name: /Söyle/ }).click();
+  await expect(page.locator(".fbox .fs")).toContainText("Ses duyulmadı");
+  expect(hatalar).toEqual([]);
+});
+
+test("ses: dilin sesi varsa o ses açıkça seçilir", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "ar", done: {}, guest: 1, seeded: 1 }));
+    const okunan: string[] = [];
+    (window as unknown as { okunan: string[] }).okunan = okunan;
+    const sahte = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      speak(u: SpeechSynthesisUtterance) {
+        okunan.push(u.voice?.lang ?? "-");
+      },
+      cancel() {},
+      pause() {},
+      resume() {},
+      getVoices: () => [
+        { lang: "en-US", name: "English", localService: true, default: true, voiceURI: "en" },
+        { lang: "ar-EG", name: "Arabic", localService: true, default: false, voiceURI: "ar" },
+      ],
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: sahte, configurable: true });
+    // Gerçek SpeechSynthesisUtterance sahte ses nesnesini kabul etmez.
+    class SahteSoz {
+      text: string;
+      lang = "";
+      rate = 1;
+      voice: { lang: string } | null = null;
+      onend = null;
+      onerror = null;
+      constructor(t: string) {
+        this.text = t;
+      }
+    }
+    Object.assign(window, { SpeechSynthesisUtterance: SahteSoz });
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("button", { name: "Dinle" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual(["ar-EG"]);
+});

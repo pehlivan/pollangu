@@ -20,7 +20,7 @@ import {
 import { beceriSay, dogruCevap, guncelle, xpDus } from "./depo";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
-import { dinle, soyle, tanimaSinifi } from "./ses";
+import { dinle, sesYokMesaji, soyle, tanimaHataMesaji, tanimaSinifi } from "./ses";
 import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
 import { EkranKlavyesi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
@@ -130,9 +130,13 @@ function Oyun({
   const cumle = tamCumle(kalip, simdiki);
   // Bu yaprağın cümlesi okundu mu (elle dinletildiyse kendiliğinden bir daha okunmaz).
   const okunanIdx = useRef(-1);
+  /** Cümleyi okur; cihazda bu dilin sesi yoksa sessiz kalmak yerine nedenini söyler. */
+  const oku = (metin: string) => {
+    if (!soyle(metin, ses)) setGeri({ ok: false, s: "", m: sesYokMesaji(ses) });
+  };
   const dinlet = () => {
     okunanIdx.current = idx;
-    soyle(cumle, ses);
+    oku(cumle);
   };
 
   /** Yaprağı açar. `ceza`: bu açılışa yol açan son yanlışta düşen XP (gösterilir). */
@@ -238,7 +242,7 @@ function Oyun({
 
   const konus = () => {
     if (kilit.current) return;
-    setGeri({ ok: true, s: "", m: "Dinliyorum…" });
+    setGeri({ ok: true, s: "", m: "Mikrofon açılıyor…" });
     dinle(
       ses,
       (alt) => {
@@ -249,7 +253,8 @@ function Oyun({
           yanlisCevap(alt[0] ?? "");
         }
       },
-      () => setGeri({ ok: false, s: "", m: "Mikrofon kullanılamadı. Atla'yı dene." }),
+      (kod) => setGeri({ ok: false, s: "", m: tanimaHataMesaji(kod) }),
+      () => setGeri({ ok: true, s: "", m: "🎙️ Dinliyorum… şimdi söyle." }),
     );
   };
 
@@ -269,7 +274,7 @@ function Oyun({
     if (mod !== "listening" || !bitmedi || bitti || onayOkunuyor || okunanIdx.current === idx) return;
     const t = window.setTimeout(() => {
       okunanIdx.current = idx;
-      soyle(cumle, ses);
+      if (!soyle(cumle, ses)) setGeri({ ok: false, s: "", m: sesYokMesaji(ses) });
     }, 350);
     return () => clearTimeout(t);
   }, [mod, idx, bitmedi, bitti, cumle, ses, onayOkunuyor]);
