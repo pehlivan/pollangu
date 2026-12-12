@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
-import { grupBasligi } from "@/lib/icerik/yardimci";
+import { grupBasligi, kalipGosterimi } from "@/lib/icerik/yardimci";
 import {
   asama,
   eskiIlerlemeyiTemizle,
@@ -53,7 +53,7 @@ import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
-const HAZIR = new Set(["tr>en", "tr>es"]);
+const HAZIR = new Set(["tr>en", "tr>es", "tr>de"]);
 const hazirMi = (dil: string) => HAZIR.has(`tr>${dil}`);
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 const SEVIYE_ACIKLAMA: Record<string, string[]> = {
@@ -70,6 +70,13 @@ const SEVIYE_ACIKLAMA: Record<string, string[]> = {
     "Deneyimler ve akıcı cümleler: pretérito perfecto, edilgen se, subjuntivo, aktarma.",
     "Geçmişe dönüp bakmak, keşke, ikna etmek ve iş hayatında uzun kalıplar.",
     "İleri düzey: vurgulu yapılar, deyimler, resmî bağlaçlar ve profesyonel iletişim.",
+  ],
+  de: [
+    "Kendini tanıt, iste, yapabil: Ich bin, es gibt, ich möchte, ich kann, Fragen.",
+    "Geçmişi anlat, karşılaştır, plan yap: Perfekt, Präteritum, wenn, Könnten Sie.",
+    "Deneyimler ve akıcı cümleler: noch nie, edilgen yapı (Passiv), lassen, um … zu.",
+    "Geçmişe dönüp bakmak, keşke (Konjunktiv II), ikna etmek ve ayrılabilen fiiller.",
+    "İleri düzey: devrik yapılar, vurgu, deyimler ve profesyonel iletişim.",
   ],
 };
 
@@ -492,7 +499,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                   <button className={`gpcard${acik ? "" : " lock"}`} disabled={!acik} onClick={() => oyna(k)}>
                     <span className="gpe">{acik ? c === p.ogeler.length ? "🌸" : "🌼" : <Kilit />}</span>
                     <span className="gpt" lang={hedef}>
-                      {p.kalip} …
+                      {kalipGosterimi(p.kalip)}
                       <small lang="tr">
                         {c}/{p.ogeler.length} yaprak
                       </small>

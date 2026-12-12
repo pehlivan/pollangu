@@ -6,7 +6,8 @@
  *
  * Excel düzeni ("Dersler" sayfası): Dil | Seviye | Grup | Kalıp | Kelime | Türkçe cümle | Tam cümle | Alternatif | Not
  * - Grup "Flower NN | Konu" biçimindedir; aynı çiçeğin 8 satırı art arda gelir.
- * - Tam cümle = Kalıp + " " + Kelime olmalıdır (denetlenir). Soru ve ünlem cümlelerinde sondaki "?"/"!"
+ * - Tam cümle = Kalıp + " " + Kelime olmalıdır (denetlenir). Kalıpta "…" varsa kelimenin parçaları boşluklara
+ *   yerleşir (Almanca). Almanca'da kurulamayan cümleler yaprağa `tam` olarak yazılır. Soru ve ünlem cümlelerinde sondaki "?"/"!"
  *   yalnız Tam cümle'de olabilir ("¿Estás" + "bien" → "¿Estás bien?"); o zaman işaret yaprağa eklenir.
  * - "Alternatif" ve "Not" (editör notu) öğrenciye gösterilmez, pakete girmez.
  * Herhangi bir sorun varsa dosya yazılmaz ve sorunlar satır numarasıyla listelenir.
@@ -15,7 +16,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { readSheet } from "read-excel-file/node";
 import { DersPaketiSema, type DersPaketi, type Kalip, type Seviye } from "../src/lib/icerik/sema";
-import { icerikSorunlari } from "../src/lib/icerik/yardimci";
+import { birlestir, icerikSorunlari } from "../src/lib/icerik/yardimci";
 
 const SEVIYELER: { dosya: string; ad: string; cef: Seviye["cef"] }[] = [
   { dosya: "tohum", ad: "Tohum", cef: "A1" },
@@ -28,7 +29,7 @@ const BASLIK = ["Dil", "Seviye", "Grup", "Kalıp", "Kelime", "Türkçe cümle", 
 const CICEK_YAPRAK = 8;
 
 /** Hedef dil kodu → Excel'deki "Dil" değeri. Kaynak dosyalar İngilizce dışında `icerik/kaynak/<kod>/` altında. */
-const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca" };
+const DILLER: Record<string, string> = { en: "İngilizce", es: "İspanyolca", de: "Almanca" };
 const hedefDil = process.argv[2] ?? "en";
 const dilAdi = DILLER[hedefDil];
 if (!dilAdi) {
@@ -38,6 +39,12 @@ if (!dilAdi) {
 const kaynakDizin = resolve(import.meta.dirname, "../icerik/kaynak", hedefDil === "en" ? "" : hedefDil);
 const hedef = resolve(import.meta.dirname, `../icerik/tr-${hedefDil}.json`);
 const sorunlar: string[] = [];
+/**
+ * Kalıp + kelimeden kurulamayan cümleler (Almanca söz dizimi: "Hör auf" + "mich anzustarren" →
+ * "Hör auf, mich anzustarren") yaprağa `tam` olarak yazılır. İngilizce/İspanyolca'da bu bir hatadır.
+ */
+const izinliOzel = hedefDil === "de";
+let ozelSayisi = 0;
 const metin = (v: unknown) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 
 async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promise<Seviye> {
@@ -58,10 +65,18 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
     if (!grup || !kalip || !kelime || !ceviri) return void sorunlar.push(`${yer(i)}: boş hücre var`);
     if (dil !== dilAdi) sorunlar.push(`${yer(i)}: dil "${dil}", "${dilAdi}" bekleniyordu`);
     if (seviye !== `${ad} (${cef})`) sorunlar.push(`${yer(i)}: seviye "${seviye}", "${ad} (${cef})" bekleniyordu`);
-    const isaret = tam.startsWith(`${kalip} ${kelime}`) ? tam.slice(kalip.length + kelime.length + 1) : null;
-    if (isaret === "?" || isaret === "!") kelime += isaret;
-    else if (tam !== `${kalip} ${kelime}`)
-      sorunlar.push(`${yer(i)}: tam cümle "${tam}" ≠ kalıp + kelime "${kalip} ${kelime}"`);
+    // Almanca kalıplarda "…" boşluk olabilir ("Ich … gern" + "lese … Bücher"); bkz. birlestir().
+    const kurulan = birlestir(kalip, kelime);
+    const isaret = tam.startsWith(kurulan) ? tam.slice(kurulan.length) : null;
+    let ozel: string | undefined;
+    if ((isaret === "?" || isaret === "!") && (!kalip.includes("…") || kalip.endsWith("…"))) kelime += isaret;
+    else if (tam !== kurulan) {
+      if (!izinliOzel) sorunlar.push(`${yer(i)}: tam cümle "${tam}" ≠ kalıp + kelime "${kurulan}"`);
+      else {
+        ozel = tam;
+        ozelSayisi++;
+      }
+    }
     if (!/^Flower \d{2,} \| \S/.test(grup))
       sorunlar.push(`${yer(i)}: grup "${grup}" "Flower NN | Konu" biçiminde değil`);
 
@@ -72,7 +87,7 @@ async function seviyeOku({ dosya, ad, cef }: (typeof SEVIYELER)[number]): Promis
       son = { grup, kalip, ogeler: [] };
       kaliplar.push(son);
     } else if (son.kalip !== kalip) sorunlar.push(`${yer(i)}: aynı çiçekte farklı kalıp ("${son.kalip}" / "${kalip}")`);
-    son.ogeler.push({ kelime, ceviri });
+    son.ogeler.push(ozel ? { kelime, ceviri, tam: ozel } : { kelime, ceviri });
   });
 
   kaliplar.forEach((k, ki) => {
@@ -99,6 +114,7 @@ async function main() {
   }
   writeFileSync(hedef, JSON.stringify(dogru, null, 1) + "\n");
   console.log(`Yazıldı: ${hedef} (${dogru.seviyeler.map((s) => `${s.ad} ${s.kaliplar.length}`).join(", ")})`);
+  if (ozelSayisi) console.log(`${ozelSayisi} yaprakta tam cümle ayrıca saklandı (kalıp + kelimeden kurulamıyor).`);
 }
 
 void main();

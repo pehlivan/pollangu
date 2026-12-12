@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PAKETLER } from "./paketler";
-import { grupBasligi, icerikSorunlari, ilerlemeAnahtari } from "./yardimci";
+import { birlestir, grupBasligi, icerikSorunlari, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "./yardimci";
 
 const paket = PAKETLER["tr>en"]!;
 
@@ -40,5 +40,29 @@ describe("ilerleme anahtarı", () => {
   it("grup başlığı", () => {
     expect(grupBasligi("Flower 01 | Daily routines")).toBe("Daily routines");
     expect(grupBasligi("Simple Present")).toBe("Simple Present");
+  });
+});
+
+describe("boşluklu kalıp (Almanca)", () => {
+  it("yaprak parçaları boşluklara sırayla girer", () => {
+    expect(birlestir("Ich … gern", "lese … Bücher")).toBe("Ich lese gern Bücher");
+    expect(birlestir("Ich … , dass", "glaube")).toBe("Ich glaube, dass");
+    expect(birlestir("Was … du", "machst … beruflich")).toBe("Was machst du beruflich");
+    expect(birlestir("I am", "hungry")).toBe("I am hungry");
+  });
+  it("ayrıca yazılmış tam cümle önceliklidir", () => {
+    expect(tamCumle({ kalip: "Hör auf" }, { kelime: "mich anzustarren", tam: "Hör auf, mich anzustarren" })).toBe(
+      "Hör auf, mich anzustarren",
+    );
+  });
+  it("gösterim: boşluksuz kalıba … eklenir", () => {
+    expect(kalipGosterimi("I am")).toBe("I am …");
+    expect(kalipGosterimi("Ich … gern")).toBe("Ich … gern");
+  });
+  it("tr>de paketi: 5 seviye × 90 çiçek × 8 yaprak, sorunsuz", () => {
+    const p = PAKETLER["tr>de"]!;
+    expect(p.seviyeler.map((s) => s.kaliplar.length)).toEqual([90, 90, 90, 90, 90]);
+    expect(p.seviyeler.every((s) => s.kaliplar.every((k) => k.ogeler.length === 8))).toBe(true);
+    expect(icerikSorunlari(p)).toEqual([]);
   });
 });

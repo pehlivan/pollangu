@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { use, useEffect, useRef, useState, type DragEvent } from "react";
-import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
+import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
@@ -215,7 +215,7 @@ function Oyun({
 
   const kontrol = () => {
     if (kilit.current) return;
-    if (yaprakCevabiDogruMu(girdi.current?.value ?? "", kalip.kalip, simdiki.kelime)) {
+    if (yaprakCevabiDogruMu(girdi.current?.value ?? "", kalip.kalip, simdiki.kelime, cumle)) {
       kilit.current = true;
       yaprakAc(true);
     } else {
@@ -290,7 +290,7 @@ function Oyun({
           <div className="eyebrow">{tamam ? "CONGRATULATIONS! 🌸" : "TEBRİKLER"}</div>
           <h2>{tamam ? "You've completed this flower!" : "Çiçek açtı!"}</h2>
           <p>
-            <b lang={dil}>{kalip.kalip} …</b> kalıbındaki {N} yaprağı tamamladın.
+            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı tamamladın.
           </p>
           <div className="stats" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="st t1">
@@ -378,7 +378,13 @@ function Oyun({
         {uzunKalip && (
           <p className="kalip-serit" lang={dil}>
             <small>KALIP</small>
-            {kalip.kalip} <span className="bosluk">…</span>
+            {kalip.kalip.includes("…") ? (
+              kalip.kalip
+            ) : (
+              <>
+                {kalip.kalip} <span className="bosluk">…</span>
+              </>
+            )}
           </p>
         )}
         <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
@@ -421,7 +427,11 @@ function Oyun({
         {bitmedi && mod === "writing" && (
           <div className="wpanel">
             <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
-            <p>Kalıp hazır, yalnız devamını yaz.</p>
+            <p>
+              {kalip.kalip.includes("…")
+                ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
+                : "Kalıp hazır, yalnız devamını yaz."}
+            </p>
             {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
             <label className="yaz-kutu">
               <span className="yaz-kalip" lang={dil}>
@@ -437,7 +447,7 @@ function Oyun({
                 autoCapitalize="off"
                 spellCheck={false}
                 autoFocus
-                aria-label={`Cümlenin devamını yaz: ${kalip.kalip} …`}
+                aria-label={`Cümlenin devamını yaz: ${kalipGosterimi(kalip.kalip)}`}
                 placeholder="…"
                 onKeyDown={(e) => e.key === "Enter" && kontrol()}
               />

@@ -85,6 +85,7 @@ export const SORU_ADI: Record<SoruTuru, [string, string]> = {
 const HEDEF_ADI: Record<string, [string, string]> = {
   en: ["İngilizce", "İngilizcesini"],
   es: ["İspanyolca", "İspanyolcasını"],
+  de: ["Almanca", "Almancasını"],
 };
 
 /** Soru türünün adı ve açıklaması, öğrenilen dile göre ("Anlam → İspanyolca"). */
@@ -241,7 +242,14 @@ export function soruUret(
   if (tur === "ingilizce") {
     // "quedar(se)": dönüşlü yazımlı fiilde "quedar" da "quedarse" de doğru.
     const donuslu = /^(.+)\(se\)$/.exec(k.s.w)?.[1];
-    const kabul = [k.s.w, ...(donuslu ? [donuslu, `${donuslu}se`] : []), ...(yuzey ? [yuzey] : [])];
+    // Almanca: "der Abend" artikelsiz ("Abend"), "sich ärgern" de "sich" olmadan ("ärgern") doğru.
+    const yalin = /^(?:der|die|das|sich) (.+)$/.exec(k.s.w)?.[1];
+    const kabul = [
+      k.s.w,
+      ...(donuslu ? [donuslu, `${donuslu}se`] : []),
+      ...(yalin ? [yalin] : []),
+      ...(yuzey ? [yuzey] : []),
+    ];
     if (m) return { tur, k, ornek, anlam: m, kabul };
     if (ornek?.tr && yuzey) return { tur, k, ornek, bosluklu: boslukla(ornek.en, yuzey), kabul };
     return { tur: "kart", k, ornek };

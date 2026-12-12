@@ -63,3 +63,19 @@ describe("yaprakCevabiDogruMu (yazma: kalıp hazır, yalnız yaprak)", () => {
     expect(yaprakCevabiDogruMu("dont know", "I", "don't know")).toBe(true);
   });
 });
+
+describe("yaprakCevabiDogruMu (Almanca boşluklu kalıp)", () => {
+  const d = (v: string) => yaprakCevabiDogruMu(v, "Ich … gern", "lese … Bücher", "Ich lese gern Bücher");
+  it("yaprak parçalarını sırayla kabul eder", () => {
+    expect(d("lese Bücher")).toBe(true);
+    expect(d("lese … Bücher")).toBe(true);
+  });
+  it("tüm cümleyi kabul eder", () => expect(d("ich lese gern bucher")).toBe(true));
+  it("yanlış fiili reddeder", () => expect(d("schreibe Bücher")).toBe(false));
+  it("kelime sırası değişen cümle: yaprak ya da ayrıca yazılmış tam cümle", () => {
+    const t = (v: string) => yaprakCevabiDogruMu(v, "Ich habe noch nie", "in Japan", "Ich war noch nie in Japan");
+    expect(t("in Japan")).toBe(true);
+    expect(t("Ich war noch nie in Japan")).toBe(true);
+  });
+  it("ß yerine ss yazılabilir", () => expect(normalize("Straße")).toBe(normalize("Strasse")));
+});
