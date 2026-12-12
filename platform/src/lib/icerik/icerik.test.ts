@@ -75,6 +75,15 @@ describe("boşluklu kalıp (Almanca)", () => {
     ).toBe(true);
     expect(icerikSorunlari(p)).toEqual([]);
   });
+  it("tr>ar paketi: her yaprağın okunuşu var, bitişik yazılan cümle tam cümleden gelir", () => {
+    const p = PAKETLER["tr>ar"]!;
+    expect(p.seviyeler.map((s) => s.kaliplar.length)).toEqual([90, 90, 90, 90, 90]);
+    const ogeler = p.seviyeler.flatMap((s) => s.kaliplar.flatMap((k) => k.ogeler.map((o) => ({ k, o }))));
+    expect(ogeler.every(({ o }) => o.okunus)).toBe(true);
+    const bitisik = ogeler.find(({ k }) => k.kalip.endsWith("ـ"))!;
+    expect(tamCumle(bitisik.k, bitisik.o)).not.toContain("ـ ");
+    expect(icerikSorunlari(p)).toEqual([]);
+  });
   it("tr>de paketi: 5 seviye × 90 çiçek × 8 yaprak, sorunsuz", () => {
     const p = PAKETLER["tr>de"]!;
     expect(p.seviyeler.map((s) => s.kaliplar.length)).toEqual([90, 90, 90, 90, 90]);

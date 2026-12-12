@@ -446,7 +446,21 @@ describe("dil başına Kelime Bahçem", () => {
     expect(KELIME_SOZLUKLERI["tr>es"]!.kelimeler["es:casa"]?.w).toBe("la casa");
   });
 
+  it("Arapça sözlük: harekeli yazım, Türk harfleriyle okunuş; hemze ve şedde ayrı kelimeleri ayırır", () => {
+    const s = KELIME_SOZLUKLERI["tr>ar"]!;
+    const kelimeler = Object.entries(s.kelimeler);
+    expect(kelimeler.length).toBeGreaterThan(1300);
+    expect(kelimeler.every(([id, k]) => id.startsWith("ar:") && k.a?.tr)).toBe(true);
+    expect(s.kelimeler["ar:أَب"]?.ipa).toBe("ab");
+    const bagli = new Set(Object.values(s.cicekler).flatMap((l) => l.map(([id]) => id)));
+    expect(kelimeler.every(([id]) => bagli.has(id))).toBe(true);
+    // "كَاتِب" (yazar) "كِتَاب" (kitap) cümlelerine bağlanmaz.
+    const yuzeyler = Object.values(s.cicekler).flatMap((l) => l.filter(([id]) => id === "ar:كَاتِب").map((x) => x[2]));
+    expect(yuzeyler.some((y) => y?.includes("كِتَاب"))).toBe(false);
+  });
+
   it("soru adları öğrenilen dile göre", () => {
+    expect(soruAdi("ingilizce", "ar")[0]).toBe("Anlam → Arapça");
     expect(soruAdi("ingilizce", "it")[0]).toBe("Anlam → İtalyanca");
     expect(soruAdi("ingilizce", "fr")[0]).toBe("Anlam → Fransızca");
     expect(soruAdi("ingilizce", "de")[0]).toBe("Anlam → Almanca");

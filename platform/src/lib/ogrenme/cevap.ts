@@ -5,15 +5,22 @@
 
 /** Karşılaştırma için metni sadeleştirir. `toLowerCase` dil-bağımsızdır: "I" asla "ı" olmaz. */
 export function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/ß/g, "ss")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[’‘`]/g, "'")
-    .replace(/[^\p{L}\p{N}' ]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    s
+      .toLowerCase()
+      .replace(/ß/g, "ss")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      // Arapça: harekeler, tatvil ve hemze/med işaretleri karşılaştırmada yok sayılır (أ إ آ → ا);
+      // ة/ه ve ى/ي karışıklığı da hata sayılmaz. Ekranda harekeler olduğu gibi kalır.
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/[’‘`]/g, "'")
+      .replace(/[^\p{L}\p{N}' ]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /** Levenshtein düzenleme uzaklığı. */

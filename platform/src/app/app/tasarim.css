@@ -607,6 +607,14 @@
   font-weight: 400;
   font-size: 1.35rem;
 }
+/* Okunuş (Arapça): cümlenin Türk harfleriyle okunuşu, cümlenin hemen altında. */
+.pl-uyg .fbox .fo {
+  margin: 0.1rem 0 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #35546a;
+}
 
 /* Çayır: yapraklar çimenin üstünde damla "pin"ler */
 .pl-uyg .meadow {

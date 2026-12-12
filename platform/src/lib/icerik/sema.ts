@@ -9,6 +9,8 @@ export const OgeSema = z.object({
    * "Ich habe noch nie" + "in Japan" → "Ich war noch nie in Japan"). Yoksa alan yoktur.
    */
   tam: z.string().trim().min(1).optional(),
+  /** Tam cümlenin Türk harfleriyle okunuşu (Arapça: "Anâ tâlib"). Yalnız okunuş sütunu olan dillerde. */
+  okunus: z.string().trim().min(1).optional(),
 });
 
 /** Bir çiçek: merkezdeki kalıp ve etrafındaki yapraklar. */

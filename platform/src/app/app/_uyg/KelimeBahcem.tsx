@@ -407,9 +407,9 @@ export function KelimeDetay({
           <dd>
             <Anlam s={k.s} anaDil={anaDil} />
           </dd>
-          <dt>Telaffuz</dt>
+          <dt>{dil === "ar" ? "Okunuş" : "Telaffuz"}</dt>
           <dd>
-            {k.s.ipa ? <span lang={dil}>/{k.s.ipa}/</span> : <span className="yok">Kayıt yok, dinleyebilirsin</span>}
+            {k.s.ipa ? <Okunus ipa={k.s.ipa} dil={dil} /> : <span className="yok">Kayıt yok, dinleyebilirsin</span>}
           </dd>
           <dt>Öğrenildi</dt>
           <dd>{tarih(k.g.i)}</dd>
@@ -542,7 +542,11 @@ export function CicekKelimeleri({
           <div className="kb-d-kelime">
             <b lang={dil}>{sec.w}</b>
             <Dinle metin={sec.w} dil={dil} kucuk />
-            {sec.ipa && <small lang={dil}>/{sec.ipa}/</small>}
+            {sec.ipa && (
+              <small>
+                <Okunus ipa={sec.ipa} dil={dil} />
+              </small>
+            )}
           </div>
           <small>{turEtiketi(sec)}</small>
           <Anlam s={sec} anaDil={kayit.native} />
@@ -788,7 +792,11 @@ function SoruKarti({
         <button className={`kb-flash${acik ? " acik" : ""}`} onClick={() => setAcik(true)} aria-label="Kartı çevir">
           <span className="kb-flash-on" lang={dil}>
             {k.s.w}
-            {k.s.ipa && <small>/{k.s.ipa}/</small>}
+            {k.s.ipa && (
+              <small>
+                <Okunus ipa={k.s.ipa} dil={dil} />
+              </small>
+            )}
           </span>
           {acik ? (
             <span className="kb-flash-arka">
@@ -925,4 +933,9 @@ function vurgula(cumle: string, k: BahceKelimesi) {
       {cumle.slice(m.index + m[0].length)}
     </>
   );
+}
+
+/** Telaffuz: IPA "/…/" içinde; Arapçada listedeki Türk harfleriyle okunuş ("ibtisâma"), soldan sağa. */
+function Okunus({ ipa, dil }: { ipa: string; dil: string }) {
+  return dil === "ar" ? <span lang="tr">{ipa}</span> : <span lang={dil}>/{ipa}/</span>;
 }

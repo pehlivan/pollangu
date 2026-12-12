@@ -28,15 +28,27 @@ const kok = resolve(import.meta.dirname, "..");
 const paket = DersPaketiSema.parse(JSON.parse(readFileSync(resolve(kok, `icerik/tr-${dil}.json`), "utf8")));
 const hedef = resolve(kok, `icerik/kelimeler-tr-${dil}.json`);
 const sorunlar: string[] = [];
+const uyarilar: string[] = [];
 const metin = (v: unknown) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 /** Karşılaştırma için: küçük harf, noktalama yok (¿ ¡ ? ! , . dahil). */
+/** Arapça karşılaştırma: harekeler, tatvil ve hemze/med işaretleri atılır (أ إ آ → ا). */
+const harekesiz = (s: string) =>
+  s.normalize("NFD").replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "");
+/**
+ * Arapça eşleşme iskeleti: kısa ünlüler, sükûn ve tenvin atılır (cümlede son harfin harekesi
+ * i'râba göre değişir), şedde ve hemze kalır: "أَنْ" ≠ "إِنْ" ≠ "أَنَّ", "كَاتِب" ≠ "كُتَّاب".
+ */
+const iskelet = (s: string) =>
+  s.normalize("NFD").replace(/[\u0610-\u061A\u064B-\u0650\u0652\u0656-\u065F\u0670\u06D6-\u06ED\u0640]/g, "");
 const sade = (s: string) =>
-  s
+  (dil === "ar" ? harekesiz(s) : s)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}' ]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 const sozcukler = (s: string) => {
+  // Arapça: harekeler (\p{M}) sözcüğün parçasıdır; yüzey biçimi harekeli kalır.
+  if (dil === "ar") return s.match(/[\p{L}\p{M}]+/gu) ?? [];
   const ham = s.match(/[\p{L}][\p{L}'’-]*/gu) ?? [];
   if (dil === "it")
     // İtalyanca: "l'acqua", "dell'anno", "un'amica" → "acqua", "anno", "amica".
@@ -69,6 +81,9 @@ const TUR_ESI: Record<string, Tur> = {
   déterminant: "determiner",
   nombre: "number",
   expression: "phrase",
+  // Arapça listede.
+  "proper noun": "noun",
+  "question word": "pronoun",
 };
 
 /** "noun (m)", "verb (modal)", "noun (plural)" gibi yazımlar da kabul edilir. */
@@ -82,7 +97,7 @@ function tur(ham: string): Tur | undefined {
 
 /** Cümlede aranacak sözlük biçimi: İspanyolca "quedar(se)" → "quedar", Almanca "der Abend" → "abend", "sich ärgern" → "ärgern". */
 const lemmaOf = (yazim: string) =>
-  yazim
+  (dil === "ar" ? iskelet(yazim) : yazim)
     .replace(/\(se\)$/, "")
     .replace(/^(?:der|die|das|sich) /i, "")
     .toLowerCase();
@@ -113,7 +128,7 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
     const buyuk = /^\p{Lu}/u.test(sozcuk);
     if (!bas && buyuk !== (t === "noun")) return false;
   }
-  const s = sozcuk.toLowerCase();
+  const s = dil === "ar" ? iskelet(sozcuk) : sozcuk.toLowerCase();
   if (s === lemma) return true;
   // Listede kendisi de bir kelime olan biçim ("para", "nada", "esta") yalnız o kelimeye bağlanır.
   if (lemmalar.has(s)) return false;
@@ -124,6 +139,7 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
   // İtalyanca: listedeki bir isim/sıfatın çoğulu ("voli", "tratti") fiile bağlanmaz.
   if (dil === "it" && t === "verb" && /[ie]$/.test(s) && ["o", "a", "e"].some((v) => lemmalar.has(s.slice(0, -1) + v)))
     return false;
+  if (dil === "ar") return arapcaEslesir(lemma, s, yazim);
   const eslestirici =
     dil === "de"
       ? almancaEslesir
@@ -133,6 +149,62 @@ function eslesir(lemma: string, t: Tur, sozcuk: string, yazim: string, bas: bool
           ? italyancaEslesir
           : ispanyolcaEslesir;
   return eslestirici(lemma, t, s);
+}
+
+/**
+ * Arapça: kelimenin listedeki biçimleri (sözlük biçimi, "Çoğul", fiilde "Muzari" ve onun şahıs ön ekleri)
+ * ile önek (و ف ب ل ك س ال) ve sonek (zamir, çoğul, ة → ت) ayrıştırılarak eşleşir. Harekeler yok sayılır.
+ */
+const arapcaBicimler = new Map<string, string[]>();
+const AR_ONEK = /^(?:[وف]?(?:[بلكس]?(?:ال)?|لل))/;
+const AR_SONEK = [
+  "",
+  "ه",
+  "ها",
+  "هم",
+  "هما",
+  "هن",
+  "ك",
+  "كم",
+  "كما",
+  "كن",
+  "ي",
+  "ني",
+  "نا",
+  "ات",
+  "ون",
+  "ين",
+  "ان",
+  "وا",
+  "ت",
+  "تم",
+  "تما",
+  "ن",
+];
+
+function arapcaEslesir(lemma: string, s: string, yazim: string): boolean {
+  if (lemma.replace(/[\u0651\u0653-\u0655]/g, "").length < 3) return false;
+  const adaylar = new Set([lemma, ...(arapcaBicimler.get(yazim) ?? [])]);
+  // Önek: en uzundan kısaya, kalan en az 2 harf olmalı.
+  const onekli = s.match(AR_ONEK)?.[0] ?? "";
+  const govdeler = new Set<string>();
+  for (let i = onekli.length; i >= 0; i--)
+    if (s.length - i >= 2) {
+      govdeler.add(s.slice(i));
+      // Güneş harfi: "الشَّمْس" → ال + şeddeli ش; şedde sözlük biçiminde yok.
+      govdeler.add(s.slice(i).replace(/^(.)\u0651/u, "$1"));
+    }
+  for (const g of govdeler)
+    for (const ek of AR_SONEK) {
+      if (!g.endsWith(ek)) continue;
+      const kok = g.slice(0, g.length - ek.length);
+      for (const a of adaylar) {
+        if (kok === a) return true;
+        // Tâ merbûta ek alınca ت olur ("مدرسة" + "ي" → "مدرستي"); çoğulda düşer ("مدرسة" → "مدارس" değil, "-ات").
+        if (a.endsWith("ة") && (kok === `${a.slice(0, -1)}ت` || (ek === "ات" && kok === a.slice(0, -1)))) return true;
+      }
+    }
+  return false;
 }
 
 /** Fransızca: isim/sıfat çoğul ve dişil biçimleri, üç fiil grubunun düzenli çekimi. */
@@ -339,10 +411,21 @@ async function main() {
   // İtalyanca ve İspanyolca listede isimlerin artikelli hâli ayrı sütunda ("il libro", "il cugino / la cugina"); kartta o görünür.
   const iArt = dil === "it" || dil === "es" ? b.indexOf("Artikelli hâli") : -1;
   if (sorunlar.length) return bitir();
+  // Arapça listede "Çoğul" ve "Muzari" sütunları: kelimenin öbür biçimleri olarak eşleşmede kullanılır.
+  const [iCog, iMuz] = [b.indexOf("Çoğul"), b.findIndex((x) => x.startsWith("Muzari"))];
   for (const s of satirlar) {
     if (!metin(s[iK!])) continue;
     const l = lemmaOf(metin(s[iK!]));
     lemmalar.add(l);
+    if (dil === "ar") {
+      const ek: string[] = [];
+      for (const c of iCog >= 0 ? metin(s[iCog]).split(/[،,/]/) : []) if (c.trim()) ek.push(iskelet(c.trim()));
+      const muz = iMuz >= 0 ? iskelet(metin(s[iMuz])) : "";
+      // Muzari "يبتعد": gövde "بتعد", şahıs ön ekleri ي ت أ ن.
+      if (/^[يتن]/.test(muz) && muz.length >= 3)
+        ek.push(...["ي", "ت", "\u0627\u0654", "ن"].map((o) => o + muz.slice(1)));
+      arapcaBicimler.set(metin(s[iK!]), ek);
+    }
     if (/determiner|pronoun|article/.test(metin(s[iT!]))) {
       const g = l.replace(/(er|es|e)$/, "");
       if (g.length >= 2) for (const ek of ["", "e", "en", "er", "es", "em"]) belirleyiciBicimleri.add(g + ek);
@@ -373,9 +456,13 @@ async function main() {
     const onceki = sozluk.kelimeler[id];
     if (onceki) {
       // Aynı yazım farklı türle iki kez ("der": artikel ve zamir; "ihr"/"Ihr"): tek kartta birleşir.
-      if (onceki.t.some((x) => turler.includes(x))) return void sorunlar.push(`${yer}: "${yazim}" iki kez var`);
-      onceki.t.push(...turler);
-      const a = [onceki.a?.tr, anlam].filter((x) => x && x !== "-").join("; ");
+      // Aynı tür iki kez (Arapça "سِنّ": "yaş; diş" ve "diş") yalnız Arapçada kabul: anlamlar tekrarsız birleşir.
+      const ayniTur = onceki.t.some((x) => turler.includes(x));
+      if (ayniTur && dil !== "ar") return void sorunlar.push(`${yer}: "${yazim}" iki kez var`);
+      if (ayniTur) uyarilar.push(`${yer}: "${yazim}" iki kez var, tek kartta birleştirildi`);
+      onceki.t.push(...turler.filter((x) => !onceki.t.includes(x)));
+      const parcalar = [onceki.a?.tr, anlam].flatMap((x) => (x && x !== "-" ? x.split(/;\s*/) : []));
+      const a = [...new Set(parcalar)].join("; ");
       if (a) onceki.a = { tr: a };
     } else
       sozluk.kelimeler[id] = {
@@ -430,6 +517,7 @@ function bitir(sozluk?: KelimeSozlugu) {
   writeFileSync(hedef, `${JSON.stringify(sozluk)}\n`);
   const n = Object.keys(sozluk.kelimeler).length;
   const bag = Object.values(sozluk.cicekler).reduce((t, l) => t + l.length, 0);
+  if (uyarilar.length) console.log(`Uyarı:\n${uyarilar.join("\n")}`);
   if (ornekBaskaCicekte)
     console.log(`${ornekBaskaCicekte} kelimenin örnek cümlesi "İlk çiçek"te değil, başka çiçekte bulundu.`);
   console.log(`${n} kelime, ${Object.keys(sozluk.cicekler).length} çiçekte ${bag} bağ → ${hedef}`);
