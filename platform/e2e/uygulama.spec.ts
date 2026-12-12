@@ -758,7 +758,7 @@ test("ses: cihazda dilin sesi yoksa nedeni yazılır; mikrofon hataları anlaş�
   await page.getByRole("tab", { name: "Konuşma" }).click();
   await page.getByRole("button", { name: /Söyle/ }).click();
   await expect(page.locator(".fbox .fs")).toHaveText("🎙️ Dinliyorum… şimdi söyle.");
-  await expect(page.locator(".fbox .fs")).toContainText("Mikrofon izni verilmedi");
+  await expect(page.locator(".fbox .fs")).toContainText("Mikrofon izni kapalı");
   await page.evaluate(() => ((window as unknown as { __hata: string }).__hata = "no-speech"));
   await page.getByRole("button", { name: /Söyle/ }).click();
   await expect(page.locator(".fbox .fs")).toContainText("Ses duyulmadı");

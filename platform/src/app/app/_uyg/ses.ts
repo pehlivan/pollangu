@@ -64,12 +64,16 @@ const DIL_ADI: Record<string, string> = {
   tr: "Türkçe",
 };
 
+const tarayici = () => (typeof navigator === "undefined" ? "" : navigator.userAgent);
+
 /** Cihazda bu dilin okuma sesi yoksa gösterilecek açıklama. */
-export function sesYokMesaji(dil: string): string {
+export function sesYokMesaji(dil: string, ua = tarayici()): string {
   const ad = DIL_ADI[dil.split("-")[0]!] ?? "Bu dilin";
-  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  // Edge'de çoğu dilin sesi hazır gelir; Windows'a sonradan eklenen sesleri Chrome çoğu zaman görmez.
   const yer = /Windows/.test(ua)
-    ? " Windows'ta Ayarlar › Saat ve dil › Konuşma › Ses ekle'den yükleyebilirsin."
+    ? /Edg\//.test(ua)
+      ? " Windows'ta Ayarlar › Saat ve dil › Konuşma › Ses ekle'den yükleyip tarayıcıyı kapatıp aç."
+      : " En kolayı bu sayfayı Microsoft Edge ile açmak: Edge'de ses hazır gelir."
     : /Mac OS X/.test(ua) && !/Mobile/.test(ua)
       ? " Mac'te Sistem Ayarları › Erişilebilirlik › Seslendirilen İçerik › Sistem sesi'nden ekleyebilirsin."
       : "";
@@ -156,11 +160,25 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 }
 
 /** Konuşma tanıma hata kodunu kullanıcıya anlaşılır bir cümleye çevirir. */
-export function tanimaHataMesaji(kod?: string): string {
-  const ios = typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent);
+export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
+  // iPadOS Safari kendini Mac gibi tanıtır; dokunmatik Mac yoktur.
+  const ios =
+    /iPhone|iPad|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1);
+  const iosUygulama = /CriOS/.test(ua)
+    ? "Chrome"
+    : /EdgiOS/.test(ua)
+      ? "Edge"
+      : /FxiOS/.test(ua)
+        ? "Firefox"
+        : "Safari";
   switch (kod) {
     case "not-allowed":
-      return "Mikrofon izni verilmedi. Adres çubuğundaki simgeden (🔒) mikrofona izin verip tekrar dene.";
+      return ios
+        ? `Mikrofon izni kapalı. ${/iPad/.test(ua) ? "iPad" : "iPhone"}'da Ayarlar › ${iosUygulama} › Mikrofon anahtarını aç, sonra bu sayfayı yenileyip tekrar dene.`
+        : /Android/.test(ua)
+          ? "Mikrofon izni kapalı. Adres çubuğunun solundaki simgeye dokun, İzinler › Mikrofon'u aç ve tekrar dene."
+          : "Mikrofon izni kapalı. Adres çubuğunun solundaki simgeye (🔒) tıkla, Mikrofon'a izin ver ve tekrar dene.";
     case "service-not-allowed":
       return ios
         ? "Konuşma tanıma kapalı. iPhone'da Ayarlar › Genel › Klavye › Dikte'yi açıp Safari'de tekrar dene."
