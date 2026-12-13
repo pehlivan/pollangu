@@ -172,3 +172,23 @@ body {
     format("woff2-variations");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
+
+/* Gizlilik politikası metni */
+.gizlilik h2 {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #287677;
+}
+.gizlilik p,
+.gizlilik ul {
+  margin-top: 0.75rem;
+  line-height: 1.7;
+}
+.gizlilik ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.gizlilik li + li {
+  margin-top: 0.4rem;
+}

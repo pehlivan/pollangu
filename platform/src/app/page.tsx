@@ -473,6 +473,9 @@ function AltBilgi() {
             <li>
               <a href="#sss">Sık sorulanlar</a>
             </li>
+            <li>
+              <Link href="/gizlilik">Gizlilik Politikası</Link>
+            </li>
           </ul>
         </div>
         <div>
