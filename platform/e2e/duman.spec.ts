@@ -101,6 +101,10 @@ test("gizlilik politikası açılır, alt bilgiden bağlantısı var", async ({ 
   await expect(page).toHaveURL(/\/gizlilik$/);
   await expect(page.getByRole("heading", { level: 1, name: "Gizlilik Politikası" })).toBeVisible();
   await expect(page).toHaveTitle(/Gizlilik Politikası/);
+  await expect(page.getByRole("link", { name: "info@pollangu.com" })).toHaveAttribute(
+    "href",
+    "mailto:info@pollangu.com",
+  );
 });
 
 test("olmayan sayfa 404 verir", async ({ page }) => {

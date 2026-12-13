@@ -99,8 +99,12 @@ export default function GizlilikSayfasi() {
         <p>
           6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında bilgilerine erişmeyi, düzeltilmesini ya da
           silinmesini isteyebilirsin. Profil bilgilerini uygulamadaki Profil ekranından değiştirebilirsin. Hesabının ve
-          tüm ilerlemenin silinmesini istersen, hesabına kayıtlı e-posta adresinden bize yazman yeterli; isteğini en geç
-          30 gün içinde yerine getiririz.
+          tüm ilerlemenin silinmesini istersen, hesabına kayıtlı e-posta adresinden{" "}
+          <a href="mailto:info@pollangu.com" className="font-semibold text-[#287677] underline">
+            info@pollangu.com
+          </a>{" "}
+          adresine yazman yeterli; isteğini en geç 30 gün içinde yerine getiririz. Bu politika hakkındaki her soru için
+          de aynı adrese yazabilirsin.
         </p>
 
         <h2>9. Değişiklikler</h2>
