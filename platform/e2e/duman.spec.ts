@@ -95,6 +95,14 @@ test("sahte oturum çereziyle admin açılmaz", async ({ page, context, baseURL 
   await expect(page).toHaveURL(/\/giris/);
 });
 
+test("gizlilik politikası açılır, alt bilgiden bağlantısı var", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "Gizlilik Politikası" }).click();
+  await expect(page).toHaveURL(/\/gizlilik$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Gizlilik Politikası" })).toBeVisible();
+  await expect(page).toHaveTitle(/Gizlilik Politikası/);
+});
+
 test("olmayan sayfa 404 verir", async ({ page }) => {
   const yanit = await page.goto("/boyle-bir-sayfa-yok");
   expect(yanit?.status()).toBe(404);
