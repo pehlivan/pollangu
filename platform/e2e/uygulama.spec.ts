@@ -20,8 +20,13 @@ function hataTopla(page: Page) {
 }
 
 // Yapraklar çimende sürekli sallanır; hareketi azaltınca tıklamalar sabit öğeye gider.
-test.beforeEach(async ({ page }) => {
+// Tohum tanışması ayrı testlerde sınanır; öbür testlerde atlanır (bkz. lib/uygulama/tanisma.ts).
+test.beforeEach(async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  if (!info.title.startsWith("tanışma"))
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("pl-tanisma")) localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
+    });
 });
 
 /** Kalıp + Türkçe anlam → tam İngilizce cümle (ilk seviye). */
@@ -855,7 +860,8 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
   await expect(page.getByTestId("geri-xp")).toHaveText("+15 XP");
   // Vurgu işaretleri ekranda silinmez; okunuş cümlenin altında.
   await expect(page.locator(".fbox .ft")).toHaveText(`${kalip.kalip} ${oge.kelime}`);
-  await expect(page.getByTestId("okunus")).toHaveText(oge.okunus!);
+  // Vurgulu büyük ünlü küçük ve kalın gösterilir (Türkçe küçültme: I → ı).
+  await expect(page.getByTestId("okunus")).toHaveText(oge.okunus!.toLocaleLowerCase("tr"));
   // Bilgisayar klavyesi ЙЦУКЕН: F → а.
   const kutu = page.getByLabel(/Cümlenin devamını yaz/);
   await kutu.focus();
@@ -1051,4 +1057,96 @@ test("ders kartı simgesi: seviyenin bitkisi, açılan yaprak sayısına göre a
   const kutu = await simgeler.nth(0).boundingBox();
   expect(kutu?.width).toBe(34);
   expect(await simgeler.nth(0).evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+});
+
+/** Misafir olarak bir dil seçip Tohum'un ilk çiçeğine girer. */
+async function tohumaGir(page: Page, dil: RegExp) {
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: /İngilizce/ }).click();
+  await page.getByRole("button", { name: dil }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+}
+
+test("tanışma: Rusça Flower 01 yapraklar dolu, okunuş önde; dokununca kart; 4'te Başla, 8/8'de Dinleme; tekrar girişte atlanır", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await tohumaGir(page, /Rusça/);
+  const kalip = trRu.seviyeler[0]!.kaliplar[0]!;
+  await expect(page.getByRole("heading", { name: "Çiçeği tanı" })).toBeVisible();
+  await expect(page.getByRole("tablist")).toHaveCount(0);
+  const yapraklar = page.getByTestId("tanis-yaprak");
+  await expect(yapraklar).toHaveCount(8);
+  // Okunuş önde: vurgulu ünlü küçük ve kalın (uçİtel → uç<b>i</b>tel)
+  const ikinci = yapraklar.nth(1);
+  await expect(ikinci.locator(".om-okunus")).toHaveText("uçitel");
+  await expect(ikinci.locator(".om-okunus b")).toHaveText("i");
+  await expect(ikinci).toHaveAttribute("aria-label", `${kalip.ogeler[1]!.kelime}, uçİtel, ${kalip.ogeler[1]!.ceviri}`);
+  await expect(page.getByTestId("tanis-kart")).toHaveCount(0);
+  await yapraklar.nth(2).click();
+  const kart = page.getByTestId("tanis-kart");
+  await expect(kart.locator(".ft")).toHaveText(`${kalip.kalip} ${kalip.ogeler[2]!.kelime}`);
+  await expect(kart.getByTestId("okunus")).toHaveText("ya iz turtsıi");
+  await expect(kart.getByTestId("okunus").locator("b")).toHaveText("u");
+  await expect(kart).toContainText(kalip.ogeler[2]!.ceviri);
+  await expect(kart.getByTestId("harf-damlasi")).toHaveText("Р = r · В = v");
+  // 4 yaprak dinlenince göbek "Başla" olur
+  for (const i of [0, 1, 3]) await yapraklar.nth(i).click();
+  await expect(page.getByTestId("gobek")).toContainText("Başla", { timeout: 5000 });
+  for (const i of [4, 5, 6, 7]) await yapraklar.nth(i).click();
+  // 8/8: yapraklar kapanır, Dinleme başlar
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible({ timeout: 5000 });
+  await expect(page.getByRole("tab", { name: /Dinleme/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".rbadge")).toContainText("0 / 8 Yaprak Doldu");
+  const kayit = await page.evaluate(() => ({
+    k: JSON.parse(localStorage.getItem("pollangu")!),
+    t: JSON.parse(localStorage.getItem("pl-tanisma")!),
+  }));
+  expect(kayit.k.xp).toBe(0);
+  expect(Object.keys(kayit.t.ru)).toEqual([cicekAnahtari(0, kalip)]);
+  // Göbek tanışma görünümünü açar ve kapatır (XP yok)
+  await page.getByTestId("gobek").click();
+  await expect(page.getByRole("heading", { name: "Çiçeği tanı" })).toBeVisible();
+  await page.getByTestId("tanis-yaprak").first().click();
+  await page.getByTestId("gobek").click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  // Tekrar giriş: tanışma atlanır
+  await page.getByRole("button", { name: "Bahçe", exact: true }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!).xp)).toBe(0);
+  expect(hatalar).toEqual([]);
+});
+
+test("tanışma: Arapça yazı sağdan sola, okunuş ayrı satırda soldan sağa", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await tohumaGir(page, /Arapça/);
+  const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
+  const yaprak = page.getByTestId("tanis-yaprak").first();
+  await expect(yaprak.locator(".om-okunus")).toHaveText((kalip.ogeler[0] as { kelimeOkunus?: string }).kelimeOkunus!);
+  await yaprak.click();
+  const kart = page.getByTestId("tanis-kart");
+  await expect(kart.locator(".ft")).toHaveCSS("direction", "rtl");
+  await expect(kart.getByTestId("okunus")).toHaveText(kalip.ogeler[0]!.okunus!);
+  await expect(kart.getByTestId("okunus")).toHaveCSS("direction", "ltr");
+  expect(hatalar).toEqual([]);
+});
+
+test("tanışma: İspanyolcada okunuş yok, tanışma var; Başla ile Dinleme", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await tohumaGir(page, /İspanyolca/);
+  const yapraklar = page.getByTestId("tanis-yaprak");
+  await expect(yapraklar).toHaveCount(8);
+  await expect(page.locator(".om-okunus")).toHaveCount(0);
+  for (const i of [0, 1, 2, 3]) await yapraklar.nth(i).click();
+  await expect(page.getByTestId("tanis-kart").getByTestId("okunus")).toHaveCount(0);
+  await expect(page.getByTestId("gobek")).toContainText("Başla", { timeout: 5000 });
+  await page.getByTestId("gobek").click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible({ timeout: 5000 });
+  await expect(page.getByRole("tab", { name: /Dinleme/ })).toHaveAttribute("aria-selected", "true");
+  expect(hatalar).toEqual([]);
 });

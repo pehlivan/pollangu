@@ -6,7 +6,7 @@ import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/i
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
-import { cicekDurumu, onerilenBeceri, TAM_BONUSU, type CicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import { cicekAnahtari, cicekDurumu, onerilenBeceri, TAM_BONUSU, type CicekDurumu } from "@/lib/ogrenme/cicekPuani";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import {
@@ -35,6 +35,17 @@ import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
 import { EkranKlavyesi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
 import { klavyeDuzeni } from "@/lib/uygulama/ekranKlavyesi";
+import {
+  DINLENDI_YEDEK_MS,
+  KAPANMA_MS,
+  TANISMA_ATLA_ESIGI,
+  okunusDuzeni,
+  okunusModu,
+  tanismaGoruldu,
+  tanismaGorulduMu,
+  type OkunusDuzeni,
+} from "@/lib/uygulama/tanisma";
+import { Okunus } from "./Okunus";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
@@ -94,6 +105,8 @@ function Oyun({
   const dil = paket.hedefDil;
   const ses = SES_DILLERI[dil] ?? dil;
   const uzun = ogeler.some((o) => o.kelime.length > 12);
+  // Tanışmada yaprak yazısı daha uzun olabilir (harekeler sayılmaz); çok uzunsa numara gösterilir.
+  const tanisUzun = ogeler.some((o) => o.kelime.replace(/\p{M}/gu, "").length > 24);
   const N = ogeler.length;
 
   const [sira] = useState(() => karistir(ogeler.map((_, i) => i)));
@@ -120,6 +133,23 @@ function Oyun({
   const [onayOkunuyor, setOnayOkunuyor] = useState(false);
   // Kelime Bahçem özeti için: çiçeğe başlarken bahçede olan kelimeler.
   const [oncekiKelimeler] = useState(() => new Set(Object.keys(kayit.kelime ?? {})));
+  // Tanışma: yeni çiçeğe ilk girişte yapraklar dolu gelir, dokununca dinlenir (XP yok).
+  // "ilk": ilk tanışma (bitince görüldü sayılır); "tekrar": göbeğe dokunarak açılan salt dinleme görünümü.
+  const cAnahtar = cicekAnahtari(sv, kalip);
+  const [tanisma, setTanisma] = useState<"ilk" | "tekrar" | null>(() =>
+    kalipBitenSayisi(kayit, sv, kalip) === 0 && !kayit.puan?.[cAnahtar] && !tanismaGorulduMu(dil, cAnahtar)
+      ? "ilk"
+      : null,
+  );
+  const [dinlenen, setDinlenen] = useState<number[]>([]);
+  const [secili, setSecili] = useState<number | null>(null);
+  const [kapaniyor, setKapaniyor] = useState(false);
+  // Uzun basınca okunuşu gösterilen chip / konuşma cümlesi (XP'ye dokunmaz).
+  const [basili, setBasili] = useState<number | null>(null);
+  const basmaZamani = useRef(0);
+  const dinlenenler = useRef(new Set<number>());
+  const kapanma = useRef(false);
+  const uzunBasildi = useRef(false);
   const kilit = useRef(false);
   const girdi = useRef<HTMLInputElement>(null);
   const zamanlayicilar = useRef<number[]>([]);
@@ -212,7 +242,77 @@ function Oyun({
       }, 1700);
   };
 
+  /** Tanışmada yaprağa dokunuş: cümle okunur, alt kart açılır; ses bitince (ya da 1,5 sn sonra) dinlendi. */
+  const yaprakDinle = (i: number) => {
+    if (kapaniyor) return;
+    setSecili(i);
+    let oldu = false;
+    const isaretle = () => {
+      if (oldu || dinlenenler.current.has(i)) return;
+      oldu = true;
+      dinlenenler.current.add(i);
+      setDinlenen([...dinlenenler.current]);
+      // 8/8: Dinleme kendiliğinden başlar.
+      if (tanisma === "ilk" && dinlenenler.current.size >= N) tanismaBitir();
+    };
+    if (kayit.auto !== false) soyle(tamCumle(kalip, ogeler[i]!), ses, isaretle);
+    sonra(isaretle, DINLENDI_YEDEK_MS);
+  };
+  /** Tanışma biter: yapraklar kapanır, Dinleme baştan başlar. İlk tanışma görüldü sayılır. */
+  const tanismaBitir = () => {
+    if (kapanma.current) return;
+    kapanma.current = true;
+    setKapaniyor(true);
+    sonra(() => {
+      if (tanisma === "ilk") {
+        tanismaGoruldu(dil, cAnahtar);
+        okunanIdx.current = -1;
+        setMod("listening");
+      }
+      kapanma.current = false;
+      dinlenenler.current = new Set();
+      setTanisma(null);
+      setKapaniyor(false);
+      setSecili(null);
+      setDinlenen([]);
+    }, KAPANMA_MS);
+  };
+  const gobekTikla = () => {
+    if (tanisma === "tekrar") return tanismaBitir();
+    if (tanisma === "ilk") {
+      if (dinlenen.length >= TANISMA_ATLA_ESIGI) tanismaBitir();
+      return;
+    }
+    if (!bitti) {
+      dinlenenler.current = new Set();
+      setSecili(null);
+      setDinlenen([]);
+      setTanisma("tekrar");
+    }
+  };
+
+  /** Uzun basma (data-basili = yaprak sırası, -1 konuşma cümlesi): okunuşu gösterir; ardından gelen tıklama yaprak seçmez. */
+  const basmaBasla = (e: React.PointerEvent<HTMLElement>) => {
+    const i = Number(e.currentTarget.dataset.basili);
+    uzunBasildi.current = false;
+    clearTimeout(basmaZamani.current);
+    basmaZamani.current = window.setTimeout(() => {
+      uzunBasildi.current = true;
+      setBasili(i);
+    }, 450);
+  };
+  const basmaBitti = () => clearTimeout(basmaZamani.current);
+  const basmaCikti = () => {
+    clearTimeout(basmaZamani.current);
+    setBasili(null);
+  };
+
   const sec = (i: number) => {
+    if (uzunBasildi.current) {
+      uzunBasildi.current = false;
+      setBasili(null);
+      return;
+    }
     if (kilit.current || !bitmedi || mod === "writing" || mod === "speaking") return;
     if (acilan.includes(i)) return;
     if (i === sira[idx]) yaprakAc(true);
@@ -302,19 +402,19 @@ function Oyun({
   // Dinleme modunda her yeni yaprakta cümle kendiliğinden okunur; önceki doğru cevabın
   // okunuşu bitmeden başlamaz.
   useEffect(() => {
-    if (mod !== "listening" || !bitmedi || bitti || onayOkunuyor || okunanIdx.current === idx) return;
+    if (tanisma || mod !== "listening" || !bitmedi || bitti || onayOkunuyor || okunanIdx.current === idx) return;
     const t = window.setTimeout(() => {
       okunanIdx.current = idx;
       if (!soyle(cumle, ses)) setGeri({ ok: false, s: "", m: sesYokMesaji(ses) });
     }, 350);
     return () => clearTimeout(t);
-  }, [mod, idx, bitmedi, bitti, cumle, ses, onayOkunuyor]);
+  }, [mod, idx, bitmedi, bitti, cumle, ses, onayOkunuyor, tanisma]);
 
   // Klavye: 1-9 yaprak seçer, R cümleyi tekrar dinletir.
   const klavye = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
     klavye.current = (e) => {
-      if (bitti || /INPUT|TEXTAREA/.test((e.target as HTMLElement | null)?.tagName ?? "")) return;
+      if (bitti || tanisma || /INPUT|TEXTAREA/.test((e.target as HTMLElement | null)?.tagName ?? "")) return;
       if (/^[1-9]$/.test(e.key)) sec(+e.key - 1);
       else if (e.key.toLowerCase() === "r") dinlet();
     };
@@ -404,6 +504,8 @@ function Oyun({
   }
 
   const durumSimdi = cicekDurumu(kayit.puan, sv, kalip, secenek);
+  const chipDuzeni = okunusDuzeni(dil, sv, k, "chip");
+  const konusmaDuzeni = simdiki.okunus ? okunusDuzeni(dil, sv, k, "konusma") : "yok";
   const gizli = mod === "listening" && bitmedi;
   const birak = (e: DragEvent) => {
     e.preventDefault();
@@ -428,44 +530,49 @@ function Oyun({
     <div className="oyun2">
       <div className="o2-ust">
         <div className="rbadge">
-          {seviye.ad} • Çiçek {k + 1} / {seviye.kaliplar.length} <i>•</i> {acilan.length} / {N} Yaprak Doldu
+          {seviye.ad} • Çiçek {k + 1} / {seviye.kaliplar.length} <i>•</i>{" "}
+          {tanisma ? `${dinlenen.length} / ${N} Yaprak Dinlendi` : `${acilan.length} / ${N} Yaprak Doldu`}
         </div>
-        <h1 className="gtitle">Fill the flower</h1>
-        <p className="gsub">{ALT_BASLIK[mod]}</p>
-        <div className="tcard">
-          <div>
-            <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
-            <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
-              {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
-            </p>
-          </div>
-          <button className="lbtn" onClick={dinlet} aria-label="Dinle">
-            <span className="bars">
-              <i />
-              <i />
-              <i />
-            </span>
-            Listen
-          </button>
-        </div>
-        <div className="segm" role="tablist">
-          {BECERI_ADLARI.map(([m, ad]) => (
-            <button
-              key={m}
-              className={m === mod ? "on" : ""}
-              role="tab"
-              aria-selected={m === mod}
-              onClick={() => modSec(m)}
-            >
-              {ad}
-              {durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam && (
-                <span className="segm-tik" aria-label="yaprak dolu">
-                  ✓
-                </span>
-              )}
+        <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
+        <p className="gsub">{tanisma ? "Yapraklara dokun, dinle" : ALT_BASLIK[mod]}</p>
+        {!tanisma && (
+          <div className="tcard">
+            <div>
+              <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
+              <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
+                {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
+              </p>
+            </div>
+            <button className="lbtn" onClick={dinlet} aria-label="Dinle">
+              <span className="bars">
+                <i />
+                <i />
+                <i />
+              </span>
+              Listen
             </button>
-          ))}
-        </div>
+          </div>
+        )}
+        {!tanisma && (
+          <div className="segm" role="tablist">
+            {BECERI_ADLARI.map(([m, ad]) => (
+              <button
+                key={m}
+                className={m === mod ? "on" : ""}
+                role="tab"
+                aria-selected={m === mod}
+                onClick={() => modSec(m)}
+              >
+                {ad}
+                {durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam && (
+                  <span className="segm-tik" aria-label="yaprak dolu">
+                    ✓
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="o2-cicek">
@@ -487,20 +594,42 @@ function Oyun({
             konu={grupBasligi(kalip.grup)}
             dil={dil}
             n={N}
-            hedef={bitmedi ? slot[idx]! : -1}
-            yapraklar={acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))}
+            hedef={tanisma ? -1 : bitmedi ? slot[idx]! : -1}
+            yapraklar={
+              tanisma
+                ? ogeler.map((o, i) => ({
+                    yer: i,
+                    etiket: tanisUzun ? String(i + 1) : o.kelime,
+                    okunus: tanisUzun ? undefined : o.kelimeOkunus,
+                    duzen: chipDuzeni,
+                    durum: secili === i ? "secili" : dinlenen.includes(i) ? "dinlendi" : undefined,
+                    aria: [o.kelime, o.kelimeOkunus, o.ceviri].filter(Boolean).join(", "),
+                  }))
+                : acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))
+            }
+            onYaprak={tanisma ? yaprakDinle : undefined}
+            kapaniyor={kapaniyor}
+            onGobek={bitti ? undefined : gobekTikla}
+            gobekEtiket={
+              tanisma === "ilk" && dinlenen.length >= TANISMA_ATLA_ESIGI
+                ? "▶ Başla"
+                : tanisma === "tekrar"
+                  ? "↩ Dön"
+                  : undefined
+            }
           />
         </div>
         <div className="fcard" aria-live="polite">
-          {geri && (
+          {tanisma && secili !== null && <TanismaKarti kalip={kalip} o={ogeler[secili]!} dil={dil} yon={yon} />}
+          {!tanisma && geri && (
             <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
               <div>
                 <p className="ft" lang={dil} dir={yon}>
                   {geri.s}
                 </p>
-                {geri.s && geri.okunus && (
-                  <p className="fo" lang="tr" data-testid="okunus">
-                    {geri.okunus}
+                {geri.s && geri.okunus && okunusModu(dil) !== "yok" && (
+                  <p className="fo">
+                    <Okunus metin={geri.okunus} dil={dil} testId="okunus" />
                   </p>
                 )}
                 <p className="fs">{geri.m}</p>
@@ -523,7 +652,7 @@ function Oyun({
       </div>
 
       <div className="o2-alt meadow">
-        {bitmedi && mod === "writing" && (
+        {!tanisma && bitmedi && mod === "writing" && (
           <div className="wpanel">
             <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
             <div className="wpanel-ust">
@@ -572,10 +701,26 @@ function Oyun({
             </button>
           </div>
         )}
-        {bitmedi && mod === "speaking" && (
+        {!tanisma && bitmedi && mod === "speaking" && (
           <div className="wpanel">
             <small>KONUŞMA BECERİSİ • CÜMLENİ SÖYLE</small>
             <p>Mikrofona dokun ve cümleyi sesli söyle.</p>
+            {konusmaDuzeni !== "yok" && (
+              <OkunusluMetin
+                metin={cumle}
+                okunus={simdiki.okunus}
+                dil={dil}
+                yon={yon}
+                duzen={konusmaDuzeni}
+                acik={basili === -1}
+                className="konusma-cumle"
+                data-basili={-1}
+                onPointerDown={basmaBasla}
+                onPointerUp={basmaBitti}
+                onPointerLeave={basmaCikti}
+                onContextMenu={(e) => e.preventDefault()}
+              />
+            )}
             {konusmaYok && (
               <div className="yp-mesaj" data-testid="konusma-yok">
                 Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da
@@ -595,7 +740,7 @@ function Oyun({
             </button>
           </div>
         )}
-        {bitmedi && (mod === "reading" || mod === "listening") && (
+        {!tanisma && bitmedi && (mod === "reading" || mod === "listening") && (
           <div className={uzun ? "ccards" : "crowns"}>
             {ogeler.map((o, i) => {
               const kullanildi = acilan.includes(i);
@@ -608,9 +753,24 @@ function Oyun({
                   onClick={() => sec(i)}
                   onDragStart={(e: DragEvent) => e.dataTransfer.setData("text/plain", String(i))}
                   className={`${uzun ? "ccard" : "crown-pin"}${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
+                  data-basili={i}
+                  onPointerDown={chipDuzeni === "basili" && o.kelimeOkunus ? basmaBasla : undefined}
+                  onPointerUp={basmaBitti}
+                  onPointerLeave={basmaCikti}
                 >
                   <span className="cn">{i + 1}</span>
-                  <span className="cw">{o.kelime}</span>
+                  {o.kelimeOkunus && chipDuzeni !== "yok" ? (
+                    <OkunusluMetin
+                      metin={o.kelime}
+                      okunus={o.kelimeOkunus}
+                      dil={dil}
+                      duzen={chipDuzeni}
+                      acik={basili === i}
+                      className="cw"
+                    />
+                  ) : (
+                    <span className="cw">{o.kelime}</span>
+                  )}
                 </button>
               );
             })}
@@ -634,6 +794,16 @@ function kisalt(metin: string, sinir: number) {
   return `${kes.slice(0, Math.max(kes.lastIndexOf(" "), 8)).trim()}…`;
 }
 
+/** Çiçekteki bir yaprak: yer (0-7), yazı; tanışmada okunuş, durum ve ekran okuyucu etiketi de. */
+type CicekYapragi = {
+  yer: number;
+  etiket: string;
+  okunus?: string;
+  duzen?: OkunusDuzeni;
+  durum?: "secili" | "dinlendi";
+  aria?: string;
+};
+
 /** Marka rehberindeki çiçek: üst üste binen pembe taç yapraklar, krem göbek. */
 export function Cicek(p: {
   kalip: string;
@@ -641,50 +811,180 @@ export function Cicek(p: {
   dil: string;
   n: number;
   hedef: number;
-  yapraklar: { yer: number; etiket: string }[];
+  yapraklar: CicekYapragi[];
+  /** Verilirse yapraklar dokunulabilir (tanışma). */
+  onYaprak?: (yer: number) => void;
+  kapaniyor?: boolean;
+  onGobek?: () => void;
+  /** Göbekte konu yerine gösterilen eylem ("▶ Başla"). */
+  gobekEtiket?: string;
 }) {
-  const yerde = new Map(p.yapraklar.map((y) => [y.yer, y.etiket]));
+  const yerde = new Map(p.yapraklar.map((y) => [y.yer, y]));
   const goster = kisalt(p.kalip, UZUN_KALIP);
   // Harekeler (Arapça) yer kaplamaz: boyut harf sayısına göre.
   const uz = goster.replace(/\p{M}/gu, "").length;
   const boy = uz <= 6 ? 13 : uz <= 10 ? 10 : uz <= 15 ? 8 : 6.4;
   const aci = (s: number) => (360 / p.n) * s - 90;
+  const gobekIci = (
+    <>
+      <span lang={p.dil} className="core-t" style={{ fontSize: `${boy}cqw` }}>
+        {goster}
+      </span>
+      {/* Konu başlığı Türkçedir: büyük harf Türkçe kuralıyla (i → İ) ve soldan sağa. */}
+      {p.gobekEtiket ? (
+        <span lang="tr" className="core-basla">
+          {p.gobekEtiket}
+        </span>
+      ) : (
+        <span lang="tr" className="core-s">
+          {kisalt(p.konu, KONU_SINIRI)}
+        </span>
+      )}
+    </>
+  );
   return (
-    <div className="cicek2" role="img" aria-label={p.kalip}>
+    <div
+      className={`cicek2${p.onYaprak ? " tanis" : ""}${p.kapaniyor ? " kapaniyor" : ""}`}
+      role={p.onYaprak ? "group" : "img"}
+      aria-label={p.kalip}
+    >
       {Array.from({ length: p.n }, (_, s) => {
-        const etiket = yerde.get(s);
-        const durum = etiket !== undefined ? "dolu" : s === p.hedef ? "hedef" : "bos";
+        const y = yerde.get(s);
+        const durum = y !== undefined ? "dolu" : s === p.hedef ? "hedef" : "bos";
         return (
           <span
             key={s}
-            className={`tac2 ${durum}${s % 2 ? " cift" : ""}`}
+            className={`tac2 ${durum}${s % 2 ? " cift" : ""}${y?.durum ? ` ${y.durum}` : ""}`}
             style={{ "--a": `${aci(s)}deg` } as React.CSSProperties}
           />
         );
       })}
       {Array.from({ length: p.n }, (_, s) => {
-        const etiket = yerde.get(s);
-        if (etiket === undefined && s !== p.hedef) return null;
+        const y = yerde.get(s);
+        if (y === undefined && s !== p.hedef) return null;
+        const etiket = y?.etiket;
+        const sinif = `tac2-yazi${etiket === undefined ? " soru" : ""}${etiket && etiket.length > 9 ? " kucuk" : ""}${y?.durum ? ` ${y.durum}` : ""}`;
+        const stil = { "--a": `${aci(s)}deg` } as React.CSSProperties;
+        const ic =
+          y?.okunus && y.duzen && y.duzen !== "yok" ? (
+            <OkunusluMetin metin={y.etiket} okunus={y.okunus} dil={p.dil} duzen={y.duzen} />
+          ) : (
+            <span lang={p.dil}>{etiket ?? "?"}</span>
+          );
+        if (p.onYaprak && y)
+          return (
+            <button
+              key={s}
+              type="button"
+              className={sinif}
+              style={stil}
+              aria-label={y.aria ?? y.etiket}
+              aria-pressed={y.durum === "secili"}
+              onClick={() => p.onYaprak!(s)}
+              data-testid="tanis-yaprak"
+            >
+              {ic}
+            </button>
+          );
         return (
-          <span
-            key={s}
-            lang={p.dil}
-            className={`tac2-yazi${etiket === undefined ? " soru" : ""}${etiket && etiket.length > 9 ? " kucuk" : ""}`}
-            style={{ "--a": `${aci(s)}deg` } as React.CSSProperties}
-          >
-            <span>{etiket ?? "?"}</span>
+          <span key={s} lang={p.dil} className={sinif} style={stil}>
+            {ic}
           </span>
         );
       })}
-      <span className="gobek2">
-        <span lang={p.dil} className="core-t" style={{ fontSize: `${boy}cqw` }}>
-          {goster}
-        </span>
-        {/* Konu başlığı Türkçedir: büyük harf Türkçe kuralıyla (i → İ) ve soldan sağa. */}
-        <span lang="tr" className="core-s">
-          {kisalt(p.konu, KONU_SINIRI)}
-        </span>
-      </span>
+      {p.onGobek ? (
+        <button
+          type="button"
+          className="gobek2 dokun"
+          onClick={p.onGobek}
+          aria-label={p.gobekEtiket ? p.gobekEtiket.replace(/^\W+/u, "") : "Çiçeği tanı: yaprakları dinle"}
+          data-testid="gobek"
+        >
+          {gobekIci}
+        </button>
+      ) : (
+        <span className="gobek2">{gobekIci}</span>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Yazı ve okunuşu birlikte gösterir. onde: okunuş büyük, yazı küçük; esit: ikisi aynı boy;
+ * basili: yazı, okunuş yalnız `acik` iken (uzun basınca); yazi/yok: yalnız yazı.
+ */
+function OkunusluMetin({
+  metin,
+  okunus,
+  dil,
+  duzen,
+  acik,
+  yon,
+  className,
+  ...olaylar
+}: {
+  metin: string;
+  okunus?: string;
+  dil: string;
+  duzen: OkunusDuzeni;
+  acik?: boolean;
+  yon?: "rtl";
+  className?: string;
+} & React.HTMLAttributes<HTMLSpanElement>) {
+  const okunusVar = !!okunus && (duzen === "onde" || duzen === "esit" || (duzen === "basili" && acik));
+  const yazi = (
+    <span className="om-yazi" lang={dil} dir={yon ?? "auto"}>
+      {metin}
+    </span>
+  );
+  return (
+    <span className={`okunuslu ${duzen}${className ? ` ${className}` : ""}`} {...olaylar}>
+      {okunusVar && duzen === "onde" && <Okunus metin={okunus!} dil={dil} className="om-okunus" />}
+      {yazi}
+      {okunusVar && duzen !== "onde" && <Okunus metin={okunus!} dil={dil} className="om-okunus" />}
+    </span>
+  );
+}
+
+/** Tanışmada alt kart: tam cümle, okunuşu, Türkçe anlamı ve (ilk yaprakta) harf damlası. */
+function TanismaKarti({
+  kalip,
+  o,
+  dil,
+  yon,
+}: {
+  kalip: Seviye["kaliplar"][number];
+  o: Seviye["kaliplar"][number]["ogeler"][number];
+  dil: string;
+  yon?: "rtl";
+}) {
+  const damla = kalip.harfDamlasi ?? [];
+  return (
+    <div className="fbox tanis-kart" data-testid="tanis-kart">
+      <div>
+        <p className="ft" lang={dil} dir={yon}>
+          {tamCumle(kalip, o)}
+        </p>
+        {o.okunus && okunusModu(dil) !== "yok" && (
+          <p className="fo">
+            <Okunus metin={o.okunus} dil={dil} testId="okunus" />
+          </p>
+        )}
+        <p className="fs">{o.ceviri}</p>
+        {damla.length > 0 && (
+          <p className="harf-damlasi" data-testid="harf-damlasi">
+            {damla.map((d, i) => (
+              <span key={d.harf}>
+                {i > 0 && " · "}
+                <b lang={dil} dir="ltr">
+                  {d.harf}
+                </b>{" "}
+                = {d.okunus}
+              </span>
+            ))}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

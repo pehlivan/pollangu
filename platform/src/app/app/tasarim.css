@@ -2124,3 +2124,137 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   font-weight: 600;
   color: #7a8a99;
 }
+
+/* ---- Tohum tanışma: dolu yapraklara dokun, dinle (bkz. lib/uygulama/tanisma.ts) ---- */
+/* Dokunulabilir yaprak: düğmenin kendisi yaprak boyunda (yazı ortada). */
+.pl-uyg .cicek2.tanis .tac2-yazi {
+  width: 24cqw;
+  height: 20cqw;
+  margin: -10cqw 0 0 -12cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-uyg .cicek2.tanis .tac2-yazi > span {
+  position: static;
+  translate: none;
+  transition:
+    scale 0.2s,
+    opacity 0.3s;
+}
+.pl-uyg .cicek2.tanis .tac2-yazi.secili > span {
+  scale: 1.12;
+}
+.pl-uyg .cicek2.tanis .tac2.secili {
+  scale: 1.06;
+}
+.pl-uyg .cicek2.tanis .tac2.dinlendi {
+  filter: brightness(0.88) saturate(1.15);
+}
+.pl-uyg .cicek2.tanis .tac2-yazi:focus-visible > span {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 1rem;
+}
+.pl-uyg .cicek2.kapaniyor .tac2-yazi > span {
+  opacity: 0;
+  scale: 0.6;
+}
+.pl-uyg .cicek2.kapaniyor .tac2 {
+  transition: filter 0.35s;
+  filter: saturate(0.6);
+}
+.pl-uyg .gobek2.dokun {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.pl-uyg .gobek2 .core-basla {
+  padding: 1.2cqw 3.5cqw;
+  border-radius: 99px;
+  background: var(--pink, #f5829d);
+  color: #fff;
+  font-size: 3.6cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Yazı + okunuş: okunuş önde (Tohum 1-30), eşit (31-90), uzun basınca (Filiz ve üstü). */
+.pl-uyg .okunuslu {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  line-height: 1.05;
+}
+.pl-uyg .okunuslu .om-okunus {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0;
+}
+.pl-uyg .okunuslu .om-okunus b {
+  font-weight: 900;
+}
+.pl-uyg .okunuslu.onde .om-okunus {
+  font-size: 1em;
+}
+.pl-uyg .okunuslu.onde .om-yazi {
+  font-size: 0.72em;
+  opacity: 0.9;
+}
+.pl-uyg .okunuslu.esit .om-okunus {
+  font-size: 0.85em;
+}
+.pl-uyg .konusma-cumle {
+  margin: 0.25rem auto 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.85);
+  color: #1f3f4a;
+  font-size: 1.35rem;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.pl-uyg .crown-pin .okunuslu,
+.pl-uyg .ccard .okunuslu {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.pl-uyg .fbox .fo b {
+  font-weight: 800;
+  font-style: normal;
+}
+.pl-uyg .harf-damlasi {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #35546a;
+}
+.pl-uyg .harf-damlasi b {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.25em;
+  border-radius: 0.4em;
+  background: #fff6be;
+  color: #e0567a;
+  font-size: 1.3em;
+  text-align: center;
+}
+
+/* Arapça: Latin yazının en az 1,25 katı, harekeler kesilmesin diye geniş satır. */
+.pl-uyg .om-yazi:lang(ar),
+.pl-uyg .fbox .ft:lang(ar),
+.pl-uyg .konusma-cumle .om-yazi:lang(ar),
+.pl-uyg .harf-damlasi b:lang(ar) {
+  font-size: 1.25em;
+  line-height: 1.9;
+}
+.pl-uyg .cw:lang(ar),
+.pl-uyg .tac2-yazi:lang(ar) > span {
+  line-height: 1.6;
+}
