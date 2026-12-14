@@ -1,10 +1,14 @@
 /**
  * Tohum tanışma akışı ve okunuş ayarları (tek ayar dosyası).
  *
- * Tanışma: çiçeğe ilk girişte 8 yaprak dolu gelir; yaprağa dokununca cümle okunur, alt kart cümleyi,
+ * Tanışma (yalnız TANISMA_DILLERI): çiçeğe ilk girişte 8 yaprak dolu gelir; yaprağa dokununca cümle okunur, alt kart cümleyi,
  * okunuşu, anlamı (ve harf damlasını) gösterir. TANISMA_ATLA_ESIGI yaprak dinlenince göbek "Başla" olur;
  * 8/8'de Dinleme başlar. Tanışma XP ve seri sayacını değiştirmez; görüldüğü bu cihazda saklanır.
  */
+
+/** Tanışma şimdilik yalnız Latin dışı alfabeli dillerde (Rusça, Arapça). */
+export const TANISMA_DILLERI: ReadonlySet<string> = new Set(["ru", "ar"]);
+export const tanismaVarMi = (dil: string) => TANISMA_DILLERI.has(dil);
 
 /** Bu kadar yaprak dinlenince göbek "Başla" olur. */
 export const TANISMA_ATLA_ESIGI = 4;
@@ -19,7 +23,7 @@ export const OKUNUS_ESIT_SON_CICEK = 90;
 
 /** tam: chip, alt kart ve konuşma kartında; kart: yalnız alt kartta; yok: hiç. */
 export type OkunusModu = "tam" | "kart" | "yok";
-const OKUNUS_MODU: Record<string, OkunusModu> = { ru: "tam", ar: "tam", fr: "kart", en: "kart" };
+const OKUNUS_MODU: Record<string, OkunusModu> = { ru: "tam", ar: "tam" };
 export const okunusModu = (dil: string): OkunusModu => OKUNUS_MODU[dil] ?? "yok";
 
 /** Chip / konuşma kartında yazı ile okunuşun yerleşimi. */

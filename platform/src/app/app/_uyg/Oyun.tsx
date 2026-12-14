@@ -43,6 +43,7 @@ import {
   okunusModu,
   tanismaGoruldu,
   tanismaGorulduMu,
+  tanismaVarMi,
   type OkunusDuzeni,
 } from "@/lib/uygulama/tanisma";
 import { Okunus } from "./Okunus";
@@ -137,7 +138,10 @@ function Oyun({
   // "ilk": ilk tanışma (bitince görüldü sayılır); "tekrar": göbeğe dokunarak açılan salt dinleme görünümü.
   const cAnahtar = cicekAnahtari(sv, kalip);
   const [tanisma, setTanisma] = useState<"ilk" | "tekrar" | null>(() =>
-    kalipBitenSayisi(kayit, sv, kalip) === 0 && !kayit.puan?.[cAnahtar] && !tanismaGorulduMu(dil, cAnahtar)
+    tanismaVarMi(dil) &&
+    kalipBitenSayisi(kayit, sv, kalip) === 0 &&
+    !kayit.puan?.[cAnahtar] &&
+    !tanismaGorulduMu(dil, cAnahtar)
       ? "ilk"
       : null,
   );
@@ -609,7 +613,7 @@ function Oyun({
             }
             onYaprak={tanisma ? yaprakDinle : undefined}
             kapaniyor={kapaniyor}
-            onGobek={bitti ? undefined : gobekTikla}
+            onGobek={bitti || !tanismaVarMi(dil) ? undefined : gobekTikla}
             gobekEtiket={
               tanisma === "ilk" && dinlenen.length >= TANISMA_ATLA_ESIGI
                 ? "▶ Başla"

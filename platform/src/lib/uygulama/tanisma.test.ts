@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { okunusDuzeni, okunusModu, okunusParcalari } from "./tanisma";
+import { okunusDuzeni, okunusModu, okunusParcalari, tanismaVarMi } from "./tanisma";
 
 const html = (m: string, d: string) =>
   okunusParcalari(m, d)
@@ -17,12 +17,15 @@ describe("okunuş", () => {
   it("Arapçada olduğu gibi kalır (cümle başı büyük)", () => {
     expect(html("Anâ tâlib", "ar")).toBe("Anâ tâlib");
   });
+  it("tanışma yalnız Rusça ve Arapça", () => {
+    expect(["ru", "ar", "en", "es", "de", "fr", "it"].filter(tanismaVarMi)).toEqual(["ru", "ar"]);
+  });
   it("mod ve yerleşim", () => {
     expect(["ru", "ar", "fr", "en", "es", "it", "de"].map(okunusModu)).toEqual([
       "tam",
       "tam",
-      "kart",
-      "kart",
+      "yok",
+      "yok",
       "yok",
       "yok",
       "yok",

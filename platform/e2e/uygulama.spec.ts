@@ -1136,17 +1136,12 @@ test("tanışma: Arapça yazı sağdan sola, okunuş ayrı satırda soldan sağa
   expect(hatalar).toEqual([]);
 });
 
-test("tanışma: İspanyolcada okunuş yok, tanışma var; Başla ile Dinleme", async ({ page }) => {
+test("tanışma: İspanyolcada tanışma ve okunuş yok, çiçek doğrudan Dinleme ile başlar", async ({ page }) => {
   const hatalar = hataTopla(page);
   await tohumaGir(page, /İspanyolca/);
-  const yapraklar = page.getByTestId("tanis-yaprak");
-  await expect(yapraklar).toHaveCount(8);
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  await expect(page.getByTestId("tanis-yaprak")).toHaveCount(0);
   await expect(page.locator(".om-okunus")).toHaveCount(0);
-  for (const i of [0, 1, 2, 3]) await yapraklar.nth(i).click();
-  await expect(page.getByTestId("tanis-kart").getByTestId("okunus")).toHaveCount(0);
-  await expect(page.getByTestId("gobek")).toContainText("Başla", { timeout: 5000 });
-  await page.getByTestId("gobek").click();
-  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible({ timeout: 5000 });
-  await expect(page.getByRole("tab", { name: /Dinleme/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("gobek")).toHaveCount(0);
   expect(hatalar).toEqual([]);
 });

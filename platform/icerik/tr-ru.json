@@ -5083,7 +5083,8 @@
       {
        "kelime": ", как его́ зову́т",
        "ceviri": "Onun adını bilmiyorum",
-       "okunus": "ya ne znAyu, kak yevO zavUt"
+       "okunus": "ya ne znAyu, kak yevO zavUt",
+       "kelimeOkunus": "kak yevO zavUt"
       },
       {
        "kelime": "э́того сло́ва",
@@ -5112,12 +5113,14 @@
       {
        "kelime": ", что де́лать",
        "ceviri": "Ne yapacağımı bilmiyorum",
-       "okunus": "ya ne znAyu, şto dElat"
+       "okunus": "ya ne znAyu, şto dElat",
+       "kelimeOkunus": "şto dElat"
       },
       {
        "kelime": ", где он живёт",
        "ceviri": "Onun nerede yaşadığını bilmiyorum",
-       "okunus": "ya ne znAyu, gde on jıvyOt"
+       "okunus": "ya ne znAyu, gde on jıvyOt",
+       "kelimeOkunus": "gde on jıvyOt"
       }
      ],
      "kalipOkunus": "ya ne znAyu"

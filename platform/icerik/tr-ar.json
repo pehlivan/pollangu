@@ -3468,25 +3468,29 @@
        "kelime": "الْكِيلُو",
        "ceviri": "Kilosu kaça",
        "tam": "بِكَمِ الْكِيلُو؟",
-       "okunus": "Bikami l-kîlû?"
+       "okunus": "Bikami l-kîlû?",
+       "kelimeOkunus": "al-kîlû"
       },
       {
        "kelime": "التَّذْكِرَةُ",
        "ceviri": "Bilet kaça",
        "tam": "بِكَمِ التَّذْكِرَةُ؟",
-       "okunus": "Bikami t-tazkira?"
+       "okunus": "Bikami t-tazkira?",
+       "kelimeOkunus": "at-tazkira"
       },
       {
        "kelime": "الْقَمِيصُ الْأَزْرَقُ",
        "ceviri": "Mavi gömlek kaça",
        "tam": "بِكَمِ الْقَمِيصُ الْأَزْرَقُ؟",
-       "okunus": "Bikami l-kamîsu l-azrak?"
+       "okunus": "Bikami l-kamîsu l-azrak?",
+       "kelimeOkunus": "al-kamîsu l-azrak"
       },
       {
        "kelime": "الْغُرْفَةُ لِلَيْلَةٍ وَاحِدَةٍ",
        "ceviri": "Oda bir gecelik kaça",
        "tam": "بِكَمِ الْغُرْفَةُ لِلَيْلَةٍ وَاحِدَةٍ؟",
-       "okunus": "Bikami l-ğurfatu lilaylatin vâhida?"
+       "okunus": "Bikami l-ğurfatu lilaylatin vâhida?",
+       "kelimeOkunus": "al-ğurfatu lilaylatin vâhida"
       },
       {
        "kelime": "هَٰذِهِ السَّاعَةُ؟",
@@ -3914,7 +3918,8 @@
        "kelime": "اِسْتَمْتَعْتَ بِالْحَفْلَةِ",
        "ceviri": "Partide eğlendin mi",
        "tam": "هَلِ اِسْتَمْتَعْتَ بِالْحَفْلَةِ؟",
-       "okunus": "Hali stamta‘ta bil-hafla?"
+       "okunus": "Hali stamta‘ta bil-hafla?",
+       "kelimeOkunus": "istamta‘ta bil-hafla"
       },
       {
        "kelime": "وَصَلْتَ بِالسَّلَامَةِ؟",
@@ -4611,25 +4616,29 @@
        "kelime": "الْخُطَّةِ",
        "ceviri": "Plan hakkında konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْخُطَّةِ",
-       "okunus": "Linatahaddas ‘ani l-hutta"
+       "okunus": "Linatahaddas ‘ani l-hutta",
+       "kelimeOkunus": "al-hutta"
       },
       {
        "kelime": "الْمُشْكِلَةِ",
        "ceviri": "Sorun hakkında konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْمُشْكِلَةِ",
-       "okunus": "Linatahaddas ‘ani l-muşkila"
+       "okunus": "Linatahaddas ‘ani l-muşkila",
+       "kelimeOkunus": "al-muşkila"
       },
       {
        "kelime": "الْعُطْلَةِ",
        "ceviri": "Tatil hakkında konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْعُطْلَةِ",
-       "okunus": "Linatahaddas ‘ani l-‘utla"
+       "okunus": "Linatahaddas ‘ani l-‘utla",
+       "kelimeOkunus": "al-‘utla"
       },
       {
        "kelime": "الْعَمَلِ لَاحِقًا",
        "ceviri": "İş hakkında sonra konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْعَمَلِ لَاحِقًا",
-       "okunus": "Linatahaddas ‘ani l-‘amali lâhikan"
+       "okunus": "Linatahaddas ‘ani l-‘amali lâhikan",
+       "kelimeOkunus": "al-‘amali lâhikan"
       },
       {
        "kelime": "شَيْءٍ آخَرَ",
@@ -4641,7 +4650,8 @@
        "kelime": "الْمَيْزَانِيَّةِ",
        "ceviri": "Bütçe hakkında konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْمَيْزَانِيَّةِ",
-       "okunus": "Linatahaddas ‘ani l-mayzâniyya"
+       "okunus": "Linatahaddas ‘ani l-mayzâniyya",
+       "kelimeOkunus": "al-mayzâniyya"
       },
       {
        "kelime": "مُسْتَقْبَلِنَا",
@@ -4653,7 +4663,8 @@
        "kelime": "الْكِتَابِ الْجَدِيدِ",
        "ceviri": "Yeni kitap hakkında konuşalım",
        "tam": "لِنَتَحَدَّثْ عَنِ الْكِتَابِ الْجَدِيدِ",
-       "okunus": "Linatahaddas ‘ani l-kitâbi l-cadîd"
+       "okunus": "Linatahaddas ‘ani l-kitâbi l-cadîd",
+       "kelimeOkunus": "al-kitâbi l-cadîd"
       }
      ],
      "kalipOkunus": "Linatahaddas ‘an"
