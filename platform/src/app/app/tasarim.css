@@ -2258,3 +2258,9 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
 .pl-uyg .tac2-yazi:lang(ar) > span {
   line-height: 1.6;
 }
+.pl-uyg .meadow.tanis-gizli {
+  display: none;
+}
+.pl-uyg .okunuslu.onde .om-yazi:lang(ar) {
+  font-size: 0.95em;
+}

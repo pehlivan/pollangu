@@ -651,7 +651,7 @@ function Oyun({
         </div>
       </div>
 
-      <div className="o2-alt meadow">
+      <div className={`o2-alt meadow${tanisma ? " tanis-gizli" : ""}`}>
         {!tanisma && bitmedi && mod === "writing" && (
           <div className="wpanel">
             <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
