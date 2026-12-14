@@ -17,6 +17,7 @@ import { resolve } from "node:path";
 import { readSheet } from "read-excel-file/node";
 import { DersPaketiSema, type DersPaketi, type Kalip, type Seviye } from "../src/lib/icerik/sema";
 import { birlestir, icerikSorunlari } from "../src/lib/icerik/yardimci";
+import { tanismaVerisiEkle } from "./tanisma-verisi";
 
 const SEVIYELER: { dosya: string; ad: string; cef: Seviye["cef"] }[] = [
   { dosya: "tohum", ad: "Tohum", cef: "A1" },
@@ -119,6 +120,8 @@ async function main() {
     hedefDil,
     seviyeler: await Promise.all(SEVIYELER.map(seviyeOku)),
   };
+  // Rusça/Arapça Tohum: chip okunuşları ve harf damlası ayrı dosyadan (icerik/kaynak/tohum-tanisma.xlsx).
+  sorunlar.push(...(await tanismaVerisiEkle(paket.seviyeler[0]!, hedefDil)));
   const dogru = DersPaketiSema.parse(paket);
   sorunlar.push(...icerikSorunlari(dogru).map((s) => `${s.yer}: ${s.mesaj}`));
   if (sorunlar.length) {

@@ -14,42 +14,61 @@
       {
        "kelime": "студе́нт",
        "ceviri": "Öğrenciyim",
-       "okunus": "ya studEnt"
+       "okunus": "ya studEnt",
+       "kelimeOkunus": "studEnt"
       },
       {
        "kelime": "учи́тель",
        "ceviri": "Öğretmenim",
-       "okunus": "ya uçİtel"
+       "okunus": "ya uçİtel",
+       "kelimeOkunus": "uçİtel"
       },
       {
        "kelime": "из Ту́рции",
        "ceviri": "Türkiye'denim",
-       "okunus": "ya iz tUrtsıi"
+       "okunus": "ya iz tUrtsıi",
+       "kelimeOkunus": "iz tUrtsıi"
       },
       {
        "kelime": "ту́рок",
        "ceviri": "Türküm",
-       "okunus": "ya tUrak"
+       "okunus": "ya tUrak",
+       "kelimeOkunus": "tUrak"
       },
       {
        "kelime": "до́ма",
        "ceviri": "Evdeyim",
-       "okunus": "ya dOma"
+       "okunus": "ya dOma",
+       "kelimeOkunus": "dOma"
       },
       {
        "kelime": "гото́в",
        "ceviri": "Hazırım",
-       "okunus": "ya gatOv"
+       "okunus": "ya gatOv",
+       "kelimeOkunus": "gatOv"
       },
       {
        "kelime": "голо́ден",
        "ceviri": "Açım",
-       "okunus": "ya galOden"
+       "okunus": "ya galOden",
+       "kelimeOkunus": "galOden"
       },
       {
        "kelime": "врач",
        "ceviri": "Doktorum",
-       "okunus": "ya vraç"
+       "okunus": "ya vraç",
+       "kelimeOkunus": "vraç"
+      }
+     ],
+     "kalipOkunus": "ya",
+     "harfDamlasi": [
+      {
+       "harf": "Р",
+       "okunus": "r"
+      },
+      {
+       "harf": "В",
+       "okunus": "v"
       }
      ]
     },
@@ -60,42 +79,61 @@
       {
        "kelime": "за́нят сего́дня",
        "ceviri": "Bugün meşgul değilim",
-       "okunus": "ya ne zAnyat sevOdnya"
+       "okunus": "ya ne zAnyat sevOdnya",
+       "kelimeOkunus": "zAnyat sevOdnya"
       },
       {
        "kelime": "на рабо́те",
        "ceviri": "İşte değilim",
-       "okunus": "ya ne na rabOte"
+       "okunus": "ya ne na rabOte",
+       "kelimeOkunus": "na rabOte"
       },
       {
        "kelime": "врач",
        "ceviri": "Doktor değilim",
-       "okunus": "ya ne vraç"
+       "okunus": "ya ne vraç",
+       "kelimeOkunus": "vraç"
       },
       {
        "kelime": "из Ло́ндона",
        "ceviri": "Londralı değilim",
-       "okunus": "ya ne iz lOndana"
+       "okunus": "ya ne iz lOndana",
+       "kelimeOkunus": "iz lOndana"
       },
       {
        "kelime": "голо́ден",
        "ceviri": "Aç değilim",
-       "okunus": "ya ne galOden"
+       "okunus": "ya ne galOden",
+       "kelimeOkunus": "galOden"
       },
       {
        "kelime": "уве́рен",
        "ceviri": "Emin değilim",
-       "okunus": "ya ne uvEren"
+       "okunus": "ya ne uvEren",
+       "kelimeOkunus": "uvEren"
       },
       {
        "kelime": "до́ма",
        "ceviri": "Evde değilim",
-       "okunus": "ya ne dOma"
+       "okunus": "ya ne dOma",
+       "kelimeOkunus": "dOma"
       },
       {
        "kelime": "сержу́сь на тебя́",
        "ceviri": "Sana kızgın değilim",
-       "okunus": "ya ne serjUs na tebyA"
+       "okunus": "ya ne serjUs na tebyA",
+       "kelimeOkunus": "serjUs na tebyA"
+      }
+     ],
+     "kalipOkunus": "ya ne",
+     "harfDamlasi": [
+      {
+       "harf": "Н",
+       "okunus": "n"
+      },
+      {
+       "harf": "С",
+       "okunus": "s"
       }
      ]
     },
@@ -106,42 +144,61 @@
       {
        "kelime": "до́ма?",
        "ceviri": "Evde misin",
-       "okunus": "tı dOma?"
+       "okunus": "tı dOma?",
+       "kelimeOkunus": "dOma?"
       },
       {
        "kelime": "за́нят сейча́с?",
        "ceviri": "Şu an meşgul müsün",
-       "okunus": "tı zAnyat seyçAs?"
+       "okunus": "tı zAnyat seyçAs?",
+       "kelimeOkunus": "zAnyat seyçAs?"
       },
       {
        "kelime": "гото́в?",
        "ceviri": "Hazır mısın",
-       "okunus": "tı gatOv?"
+       "okunus": "tı gatOv?",
+       "kelimeOkunus": "gatOv?"
       },
       {
        "kelime": "студе́нт?",
        "ceviri": "Öğrenci misin",
-       "okunus": "tı studEnt?"
+       "okunus": "tı studEnt?",
+       "kelimeOkunus": "studEnt?"
       },
       {
        "kelime": "из Стамбу́ла?",
        "ceviri": "İstanbullu musun",
-       "okunus": "tı iz stambUla?"
+       "okunus": "tı iz stambUla?",
+       "kelimeOkunus": "iz stambUla?"
       },
       {
        "kelime": "уста́л?",
        "ceviri": "Yoruldun mu",
-       "okunus": "tı ustAl?"
+       "okunus": "tı ustAl?",
+       "kelimeOkunus": "ustAl?"
       },
       {
        "kelime": "свобо́ден сего́дня ве́чером?",
        "ceviri": "Bu akşam boş musun",
-       "okunus": "tı svabOden sevOdnya vEçeram?"
+       "okunus": "tı svabOden sevOdnya vEçeram?",
+       "kelimeOkunus": "svabOden sevOdnya vEçeram?"
       },
       {
        "kelime": "в поря́дке?",
        "ceviri": "İyi misin",
-       "okunus": "tı v paryAdke?"
+       "okunus": "tı v paryAdke?",
+       "kelimeOkunus": "v paryAdke?"
+      }
+     ],
+     "kalipOkunus": "tı",
+     "harfDamlasi": [
+      {
+       "harf": "У",
+       "okunus": "u"
+      },
+      {
+       "harf": "Я",
+       "okunus": "ya"
       }
      ]
     },
@@ -152,42 +209,61 @@
       {
        "kelime": "о́чень до́брый",
        "ceviri": "Arkadaşım çok nazik",
-       "okunus": "moy drug Oçen dObrıy"
+       "okunus": "moy drug Oçen dObrıy",
+       "kelimeOkunus": "Oçen dObrıy"
       },
       {
        "kelime": "— врач",
        "ceviri": "Arkadaşım doktor",
-       "okunus": "moy drug — vraç"
+       "okunus": "moy drug — vraç",
+       "kelimeOkunus": "— vraç"
       },
       {
        "kelime": "сейча́с в о́фисе",
        "ceviri": "Arkadaşım şu an ofiste",
-       "okunus": "moy drug seyçAs v Ofise"
+       "okunus": "moy drug seyçAs v Ofise",
+       "kelimeOkunus": "seyçAs v Ofise"
       },
       {
        "kelime": "из Анкары́",
        "ceviri": "Arkadaşım Ankaralı",
-       "okunus": "moy drug iz ankarI"
+       "okunus": "moy drug iz ankarI",
+       "kelimeOkunus": "iz ankarI"
       },
       {
        "kelime": "всегда́ опа́здывает",
        "ceviri": "Arkadaşım hep geç kalır",
-       "okunus": "moy drug vsegdA apAzdıvayet"
+       "okunus": "moy drug vsegdA apAzdıvayet",
+       "kelimeOkunus": "vsegdA apAzdıvayet"
       },
       {
        "kelime": "сейча́с в Ло́ндоне",
        "ceviri": "Arkadaşım şu an Londra'da",
-       "okunus": "moy drug seyçAs v lOndane"
+       "okunus": "moy drug seyçAs v lOndane",
+       "kelimeOkunus": "seyçAs v lOndane"
       },
       {
        "kelime": "о́чень смешно́й",
        "ceviri": "Arkadaşım çok komik",
-       "okunus": "moy drug Oçen smeşnOy"
+       "okunus": "moy drug Oçen smeşnOy",
+       "kelimeOkunus": "Oçen smeşnOy"
       },
       {
        "kelime": "— мой сосе́д",
        "ceviri": "Arkadaşım benim komşum",
-       "okunus": "moy drug — moy sasEd"
+       "okunus": "moy drug — moy sasEd",
+       "kelimeOkunus": "— moy sasEd"
+      }
+     ],
+     "kalipOkunus": "moy drug",
+     "harfDamlasi": [
+      {
+       "harf": "И",
+       "okunus": "i"
+      },
+      {
+       "harf": "Ь",
+       "okunus": "yumuşatma işareti (ses yok)"
       }
      ]
     },
@@ -198,42 +274,61 @@
       {
        "kelime": "мой телефо́н",
        "ceviri": "Bu benim telefonum",
-       "okunus": "Eta moy telefOn"
+       "okunus": "Eta moy telefOn",
+       "kelimeOkunus": "moy telefOn"
       },
       {
        "kelime": "мой брат",
        "ceviri": "Bu benim erkek kardeşim",
-       "okunus": "Eta moy brat"
+       "okunus": "Eta moy brat",
+       "kelimeOkunus": "moy brat"
       },
       {
        "kelime": "моя́ но́вая маши́на",
        "ceviri": "Bu benim yeni arabam",
-       "okunus": "Eta mayA nOvaya maşIna"
+       "okunus": "Eta mayA nOvaya maşIna",
+       "kelimeOkunus": "mayA nOvaya maşIna"
       },
       {
        "kelime": "наш о́фис",
        "ceviri": "Burası bizim ofisimiz",
-       "okunus": "Eta naş Ofis"
+       "okunus": "Eta naş Ofis",
+       "kelimeOkunus": "naş Ofis"
       },
       {
        "kelime": "хоро́шая иде́я",
        "ceviri": "Bu iyi bir fikir",
-       "okunus": "Eta harOşaya idEya"
+       "okunus": "Eta harOşaya idEya",
+       "kelimeOkunus": "harOşaya idEya"
       },
       {
        "kelime": "о́чень легко́",
        "ceviri": "Bu çok kolay",
-       "okunus": "Eta Oçen legkO"
+       "okunus": "Eta Oçen legkO",
+       "kelimeOkunus": "Oçen legkO"
       },
       {
        "kelime": "сли́шком до́рого",
        "ceviri": "Bu çok pahalı",
-       "okunus": "Eta slİşkam dOraga"
+       "okunus": "Eta slİşkam dOraga",
+       "kelimeOkunus": "slİşkam dOraga"
       },
       {
        "kelime": "моя́ люби́мая пе́сня",
        "ceviri": "Bu benim en sevdiğim şarkı",
-       "okunus": "Eta mayA lyubİmaya pEsnya"
+       "okunus": "Eta mayA lyubİmaya pEsnya",
+       "kelimeOkunus": "mayA lyubİmaya pEsnya"
+      }
+     ],
+     "kalipOkunus": "Eta",
+     "harfDamlasi": [
+      {
+       "harf": "Д",
+       "okunus": "d"
+      },
+      {
+       "harf": "Л",
+       "okunus": "l"
       }
      ]
     },
@@ -244,42 +339,61 @@
       {
        "kelime": "банк",
        "ceviri": "Yakında bir banka var",
-       "okunus": "ryAdam yest bank"
+       "okunus": "ryAdam yest bank",
+       "kelimeOkunus": "bank"
       },
       {
        "kelime": "апте́ка",
        "ceviri": "Yakında bir eczane var",
-       "okunus": "ryAdam yest aptEka"
+       "okunus": "ryAdam yest aptEka",
+       "kelimeOkunus": "aptEka"
       },
       {
        "kelime": "хоро́шее кафе́",
        "ceviri": "Yakında güzel bir kafe var",
-       "okunus": "ryAdam yest harOşeye kafE"
+       "okunus": "ryAdam yest harOşeye kafE",
+       "kelimeOkunus": "harOşeye kafE"
       },
       {
        "kelime": "парк",
        "ceviri": "Yakında bir park var",
-       "okunus": "ryAdam yest park"
+       "okunus": "ryAdam yest park",
+       "kelimeOkunus": "park"
       },
       {
        "kelime": "супермарке́т",
        "ceviri": "Yakında bir süpermarket var",
-       "okunus": "ryAdam yest supermarkEt"
+       "okunus": "ryAdam yest supermarkEt",
+       "kelimeOkunus": "supermarkEt"
       },
       {
        "kelime": "остано́вка авто́буса",
        "ceviri": "Yakında bir otobüs durağı var",
-       "okunus": "ryAdam yest astanOvka avtObusa"
+       "okunus": "ryAdam yest astanOvka avtObusa",
+       "kelimeOkunus": "astanOvka avtObusa"
       },
       {
        "kelime": "ста́нция метро́",
        "ceviri": "Yakında bir metro istasyonu var",
-       "okunus": "ryAdam yest stAntsıya metrO"
+       "okunus": "ryAdam yest stAntsıya metrO",
+       "kelimeOkunus": "stAntsıya metrO"
       },
       {
        "kelime": "непло́хой рестора́н",
        "ceviri": "Yakında fena olmayan bir restoran var",
-       "okunus": "ryAdam yest neplOhay restarAn"
+       "okunus": "ryAdam yest neplOhay restarAn",
+       "kelimeOkunus": "neplOhay restarAn"
+      }
+     ],
+     "kalipOkunus": "ryAdam yest",
+     "harfDamlasi": [
+      {
+       "harf": "Ц",
+       "okunus": "ts"
+      },
+      {
+       "harf": "К",
+       "okunus": "k"
       }
      ]
     },
@@ -290,42 +404,61 @@
       {
        "kelime": "люде́й",
        "ceviri": "Burada çok insan var",
-       "okunus": "zdes mnOga lyudEy"
+       "okunus": "zdes mnOga lyudEy",
+       "kelimeOkunus": "lyudEy"
       },
       {
        "kelime": "магази́нов",
        "ceviri": "Burada çok dükkân var",
-       "okunus": "zdes mnOga magazİnav"
+       "okunus": "zdes mnOga magazİnav",
+       "kelimeOkunus": "magazİnav"
       },
       {
        "kelime": "тури́стов",
        "ceviri": "Burada çok turist var",
-       "okunus": "zdes mnOga turİstav"
+       "okunus": "zdes mnOga turİstav",
+       "kelimeOkunus": "turİstav"
       },
       {
        "kelime": "маши́н",
        "ceviri": "Burada çok araba var",
-       "okunus": "zdes mnOga maşIn"
+       "okunus": "zdes mnOga maşIn",
+       "kelimeOkunus": "maşIn"
       },
       {
        "kelime": "дере́вьев",
        "ceviri": "Burada çok ağaç var",
-       "okunus": "zdes mnOga derEvyev"
+       "okunus": "zdes mnOga derEvyev",
+       "kelimeOkunus": "derEvyev"
       },
       {
        "kelime": "кафе́",
        "ceviri": "Burada çok kafe var",
-       "okunus": "zdes mnOga kafE"
+       "okunus": "zdes mnOga kafE",
+       "kelimeOkunus": "kafE"
       },
       {
        "kelime": "рабо́ты",
        "ceviri": "Burada çok iş var",
-       "okunus": "zdes mnOga rabOtı"
+       "okunus": "zdes mnOga rabOtı",
+       "kelimeOkunus": "rabOtı"
       },
       {
        "kelime": "шу́ма",
        "ceviri": "Burası çok gürültülü",
-       "okunus": "zdes mnOga şUma"
+       "okunus": "zdes mnOga şUma",
+       "kelimeOkunus": "şUma"
+      }
+     ],
+     "kalipOkunus": "zdes mnOga",
+     "harfDamlasi": [
+      {
+       "harf": "Г",
+       "okunus": "g"
+      },
+      {
+       "harf": "З",
+       "okunus": "z"
       }
      ]
     },
@@ -336,42 +469,61 @@
       {
        "kelime": "апте́ка?",
        "ceviri": "Burada eczane var mı",
-       "okunus": "zdes yest aptEka?"
+       "okunus": "zdes yest aptEka?",
+       "kelimeOkunus": "aptEka?"
       },
       {
        "kelime": "туале́т?",
        "ceviri": "Burada tuvalet var mı",
-       "okunus": "zdes yest tualEt?"
+       "okunus": "zdes yest tualEt?",
+       "kelimeOkunus": "tualEt?"
       },
       {
        "kelime": "лифт?",
        "ceviri": "Burada asansör var mı",
-       "okunus": "zdes yest lift?"
+       "okunus": "zdes yest lift?",
+       "kelimeOkunus": "lift?"
       },
       {
        "kelime": "вайфа́й?",
        "ceviri": "Burada Wi-Fi var mı",
-       "okunus": "zdes yest vayfAy?"
+       "okunus": "zdes yest vayfAy?",
+       "kelimeOkunus": "vayfAy?"
       },
       {
        "kelime": "банкома́т?",
        "ceviri": "Burada bankamatik var mı",
-       "okunus": "zdes yest bankamAt?"
+       "okunus": "zdes yest bankamAt?",
+       "kelimeOkunus": "bankamAt?"
       },
       {
        "kelime": "парко́вка?",
        "ceviri": "Burada otopark var mı",
-       "okunus": "zdes yest parkOvka?"
+       "okunus": "zdes yest parkOvka?",
+       "kelimeOkunus": "parkOvka?"
       },
       {
        "kelime": "свобо́дные места́?",
        "ceviri": "Burada boş yer var mı",
-       "okunus": "zdes yest svabOdnıye mestA?"
+       "okunus": "zdes yest svabOdnıye mestA?",
+       "kelimeOkunus": "svabOdnıye mestA?"
       },
       {
        "kelime": "кто́-нибудь?",
        "ceviri": "Burada kimse var mı",
-       "okunus": "zdes yest kto-nibud?"
+       "okunus": "zdes yest kto-nibud?",
+       "kelimeOkunus": "kto-nibud?"
+      }
+     ],
+     "kalipOkunus": "zdes yest",
+     "harfDamlasi": [
+      {
+       "harf": "М",
+       "okunus": "m"
+      },
+      {
+       "harf": "Т",
+       "okunus": "t"
       }
      ]
     },
@@ -382,42 +534,61 @@
       {
        "kelime": "ко́фе",
        "ceviri": "Kahveyi severim",
-       "okunus": "mne nrAvitsa kOfe"
+       "okunus": "mne nrAvitsa kOfe",
+       "kelimeOkunus": "kOfe"
       },
       {
        "kelime": "моя́ рабо́та",
        "ceviri": "İşimi seviyorum",
-       "okunus": "mne nrAvitsa mayA rabOta"
+       "okunus": "mne nrAvitsa mayA rabOta",
+       "kelimeOkunus": "mayA rabOta"
       },
       {
        "kelime": "э́тот го́род",
        "ceviri": "Bu şehri seviyorum",
-       "okunus": "mne nrAvitsa Etat gOrad"
+       "okunus": "mne nrAvitsa Etat gOrad",
+       "kelimeOkunus": "Etat gOrad"
       },
       {
        "kelime": "ту́рецкая ку́хня",
        "ceviri": "Türk mutfağını severim",
-       "okunus": "mne nrAvitsa tUretskaya kUhnya"
+       "okunus": "mne nrAvitsa tUretskaya kUhnya",
+       "kelimeOkunus": "tUretskaya kUhnya"
       },
       {
        "kelime": "чита́ть",
        "ceviri": "Okumayı severim",
-       "okunus": "mne nrAvitsa çitAt"
+       "okunus": "mne nrAvitsa çitAt",
+       "kelimeOkunus": "çitAt"
       },
       {
        "kelime": "игра́ть в футбо́л",
        "ceviri": "Futbol oynamayı severim",
-       "okunus": "mne nrAvitsa igrAt v futbOl"
+       "okunus": "mne nrAvitsa igrAt v futbOl",
+       "kelimeOkunus": "igrAt v futbOl"
       },
       {
        "kelime": "гуля́ть у мо́ря",
        "ceviri": "Deniz kenarında yürümeyi severim",
-       "okunus": "mne nrAvitsa gulyAt u mOrya"
+       "okunus": "mne nrAvitsa gulyAt u mOrya",
+       "kelimeOkunus": "gulyAt u mOrya"
       },
       {
        "kelime": "дождь",
        "ceviri": "Yağmuru severim",
-       "okunus": "mne nrAvitsa dojd"
+       "okunus": "mne nrAvitsa dojd",
+       "kelimeOkunus": "dojd"
+      }
+     ],
+     "kalipOkunus": "mne nrAvitsa",
+     "harfDamlasi": [
+      {
+       "harf": "Ч",
+       "okunus": "ç"
+      },
+      {
+       "harf": "А",
+       "okunus": "a"
       }
      ]
     },
@@ -428,42 +599,61 @@
       {
        "kelime": "холо́дная пого́да",
        "ceviri": "Soğuk havayı sevmem",
-       "okunus": "mne ne nrAvitsa halOdnaya pagOda"
+       "okunus": "mne ne nrAvitsa halOdnaya pagOda",
+       "kelimeOkunus": "halOdnaya pagOda"
       },
       {
        "kelime": "фастфу́д",
        "ceviri": "Fast food sevmem",
-       "okunus": "mne ne nrAvitsa fastfUd"
+       "okunus": "mne ne nrAvitsa fastfUd",
+       "kelimeOkunus": "fastfUd"
       },
       {
        "kelime": "ждать",
        "ceviri": "Beklemeyi sevmem",
-       "okunus": "mne ne nrAvitsa jdat"
+       "okunus": "mne ne nrAvitsa jdat",
+       "kelimeOkunus": "jdat"
       },
       {
        "kelime": "э́та му́зыка",
        "ceviri": "Bu müziği sevmiyorum",
-       "okunus": "mne ne nrAvitsa Eta mUzıka"
+       "okunus": "mne ne nrAvitsa Eta mUzıka",
+       "kelimeOkunus": "Eta mUzıka"
       },
       {
        "kelime": "ра́но встава́ть",
        "ceviri": "Erken kalkmayı sevmem",
-       "okunus": "mne ne nrAvitsa rAna vstavAt"
+       "okunus": "mne ne nrAvitsa rAna vstavAt",
+       "kelimeOkunus": "rAna vstavAt"
       },
       {
        "kelime": "шум",
        "ceviri": "Gürültüyü sevmem",
-       "okunus": "mne ne nrAvitsa şum"
+       "okunus": "mne ne nrAvitsa şum",
+       "kelimeOkunus": "şum"
       },
       {
        "kelime": "води́ть маши́ну но́чью",
        "ceviri": "Gece araba kullanmayı sevmem",
-       "okunus": "mne ne nrAvitsa vadİt maşInu nOçyu"
+       "okunus": "mne ne nrAvitsa vadİt maşInu nOçyu",
+       "kelimeOkunus": "vadİt maşInu nOçyu"
       },
       {
        "kelime": "э́тот фильм",
        "ceviri": "Bu filmi beğenmedim",
-       "okunus": "mne ne nrAvitsa Etat film"
+       "okunus": "mne ne nrAvitsa Etat film",
+       "kelimeOkunus": "Etat film"
+      }
+     ],
+     "kalipOkunus": "mne ne nrAvitsa",
+     "harfDamlasi": [
+      {
+       "harf": "О",
+       "okunus": "o"
+      },
+      {
+       "harf": "Е",
+       "okunus": "ye / e"
       }
      ]
     },
@@ -474,42 +664,61 @@
       {
        "kelime": "чай?",
        "ceviri": "Çay sever misin",
-       "okunus": "tebE nrAvitsa çay?"
+       "okunus": "tebE nrAvitsa çay?",
+       "kelimeOkunus": "çay?"
       },
       {
        "kelime": "твоя́ рабо́та?",
        "ceviri": "İşini seviyor musun",
-       "okunus": "tebE nrAvitsa tvayA rabOta?"
+       "okunus": "tebE nrAvitsa tvayA rabOta?",
+       "kelimeOkunus": "tvayA rabOta?"
       },
       {
        "kelime": "э́та пе́сня?",
        "ceviri": "Bu şarkıyı seviyor musun",
-       "okunus": "tebE nrAvitsa Eta pEsnya?"
+       "okunus": "tebE nrAvitsa Eta pEsnya?",
+       "kelimeOkunus": "Eta pEsnya?"
       },
       {
        "kelime": "гото́вить?",
        "ceviri": "Yemek yapmayı sever misin",
-       "okunus": "tebE nrAvitsa gatOvit?"
+       "okunus": "tebE nrAvitsa gatOvit?",
+       "kelimeOkunus": "gatOvit?"
       },
       {
        "kelime": "жить здесь?",
        "ceviri": "Burada yaşamayı seviyor musun",
-       "okunus": "tebE nrAvitsa jıt zdes?"
+       "okunus": "tebE nrAvitsa jıt zdes?",
+       "kelimeOkunus": "jıt zdes?"
       },
       {
        "kelime": "футбо́л?",
        "ceviri": "Futbolu sever misin",
-       "okunus": "tebE nrAvitsa futbOl?"
+       "okunus": "tebE nrAvitsa futbOl?",
+       "kelimeOkunus": "futbOl?"
       },
       {
        "kelime": "о́страя еда́?",
        "ceviri": "Acılı yemek sever misin",
-       "okunus": "tebE nrAvitsa Ostraya yedA?"
+       "okunus": "tebE nrAvitsa Ostraya yedA?",
+       "kelimeOkunus": "Ostraya yedA?"
       },
       {
        "kelime": "Москва́?",
        "ceviri": "Moskova'yı beğeniyor musun",
-       "okunus": "tebE nrAvitsa maskvA?"
+       "okunus": "tebE nrAvitsa maskvA?",
+       "kelimeOkunus": "maskvA?"
+      }
+     ],
+     "kalipOkunus": "tebE nrAvitsa",
+     "harfDamlasi": [
+      {
+       "harf": "Ж",
+       "okunus": "j"
+      },
+      {
+       "harf": "Б",
+       "okunus": "b"
       }
      ]
     },
@@ -520,42 +729,61 @@
       {
        "kelime": "шокола́д",
        "ceviri": "O çikolatayı sever",
-       "okunus": "yey nrAvitsa şakalAd"
+       "okunus": "yey nrAvitsa şakalAd",
+       "kelimeOkunus": "şakalAd"
       },
       {
        "kelime": "её но́вая шко́ла",
        "ceviri": "O yeni okulunu seviyor",
-       "okunus": "yey nrAvitsa yeyO nOvaya şkOla"
+       "okunus": "yey nrAvitsa yeyO nOvaya şkOla",
+       "kelimeOkunus": "yeyO nOvaya şkOla"
       },
       {
        "kelime": "танцева́ть",
        "ceviri": "O dans etmeyi sever",
-       "okunus": "yey nrAvitsa tantsevAt"
+       "okunus": "yey nrAvitsa tantsevAt",
+       "kelimeOkunus": "tantsevAt"
       },
       {
        "kelime": "ле́то",
        "ceviri": "O yazı sever",
-       "okunus": "yey nrAvitsa lEta"
+       "okunus": "yey nrAvitsa lEta",
+       "kelimeOkunus": "lEta"
       },
       {
        "kelime": "рабо́тать с детьми́",
        "ceviri": "O çocuklarla çalışmayı sever",
-       "okunus": "yey nrAvitsa rabOtat s detmİ"
+       "okunus": "yey nrAvitsa rabOtat s detmİ",
+       "kelimeOkunus": "rabOtat s detmİ"
       },
       {
        "kelime": "зелёный чай",
        "ceviri": "O yeşil çayı sever",
-       "okunus": "yey nrAvitsa zelyOnıy çay"
+       "okunus": "yey nrAvitsa zelyOnıy çay",
+       "kelimeOkunus": "zelyOnıy çay"
       },
       {
        "kelime": "путеше́ствовать одно́й",
        "ceviri": "O yalnız seyahat etmeyi sever",
-       "okunus": "yey nrAvitsa puteşEstvavat adnOy"
+       "okunus": "yey nrAvitsa puteşEstvavat adnOy",
+       "kelimeOkunus": "puteşEstvavat adnOy"
       },
       {
        "kelime": "ста́рое кино́",
        "ceviri": "O eski filmleri sever",
-       "okunus": "yey nrAvitsa stAraye kinO"
+       "okunus": "yey nrAvitsa stAraye kinO",
+       "kelimeOkunus": "stAraye kinO"
+      }
+     ],
+     "kalipOkunus": "yey nrAvitsa",
+     "harfDamlasi": [
+      {
+       "harf": "Ы",
+       "okunus": "ı"
+      },
+      {
+       "harf": "Й",
+       "okunus": "y"
       }
      ]
     },
@@ -566,42 +794,61 @@
       {
        "kelime": "ко́фе",
        "ceviri": "O kahveyi sevmez",
-       "okunus": "yemU ne nrAvitsa kOfe"
+       "okunus": "yemU ne nrAvitsa kOfe",
+       "kelimeOkunus": "kOfe"
       },
       {
        "kelime": "его́ нача́льник",
        "ceviri": "O patronunu sevmiyor",
-       "okunus": "yemU ne nrAvitsa yevO naçAlnik"
+       "okunus": "yemU ne nrAvitsa yevO naçAlnik",
+       "kelimeOkunus": "yevO naçAlnik"
       },
       {
        "kelime": "дождь",
        "ceviri": "O yağmuru sevmez",
-       "okunus": "yemU ne nrAvitsa dojd"
+       "okunus": "yemU ne nrAvitsa dojd",
+       "kelimeOkunus": "dojd"
       },
       {
        "kelime": "жить в большо́м го́роде",
        "ceviri": "O büyük şehirde yaşamayı sevmez",
-       "okunus": "yemU ne nrAvitsa jıt v balşOm gOrade"
+       "okunus": "yemU ne nrAvitsa jıt v balşOm gOrade",
+       "kelimeOkunus": "jıt v balşOm gOrade"
       },
       {
        "kelime": "говори́ть по телефо́ну",
        "ceviri": "O telefonda konuşmayı sevmez",
-       "okunus": "yemU ne nrAvitsa gavarİt pa telefOnu"
+       "okunus": "yemU ne nrAvitsa gavarİt pa telefOnu",
+       "kelimeOkunus": "gavarİt pa telefOnu"
       },
       {
        "kelime": "сла́дкое",
        "ceviri": "O tatlı şeyleri sevmez",
-       "okunus": "yemU ne nrAvitsa slAdkaye"
+       "okunus": "yemU ne nrAvitsa slAdkaye",
+       "kelimeOkunus": "slAdkaye"
       },
       {
        "kelime": "ра́но встава́ть",
        "ceviri": "O erken kalkmayı sevmez",
-       "okunus": "yemU ne nrAvitsa rAna vstavAt"
+       "okunus": "yemU ne nrAvitsa rAna vstavAt",
+       "kelimeOkunus": "rAna vstavAt"
       },
       {
        "kelime": "убира́ть до́ма",
        "ceviri": "O ev temizlemeyi sevmez",
-       "okunus": "yemU ne nrAvitsa ubirAt dOma"
+       "okunus": "yemU ne nrAvitsa ubirAt dOma",
+       "kelimeOkunus": "ubirAt dOma"
+      }
+     ],
+     "kalipOkunus": "yemU ne nrAvitsa",
+     "harfDamlasi": [
+      {
+       "harf": "П",
+       "okunus": "p"
+      },
+      {
+       "harf": "Ш",
+       "okunus": "ş"
       }
      ]
     },
@@ -612,42 +859,61 @@
       {
        "kelime": "тебя́",
        "ceviri": "Seni seviyorum",
-       "okunus": "ya lyublyU tebyA"
+       "okunus": "ya lyublyU tebyA",
+       "kelimeOkunus": "tebyA"
       },
       {
        "kelime": "ко́шек",
        "ceviri": "Kedileri severim",
-       "okunus": "ya lyublyU kOşek"
+       "okunus": "ya lyublyU kOşek",
+       "kelimeOkunus": "kOşek"
       },
       {
        "kelime": "мо́ре",
        "ceviri": "Denizi severim",
-       "okunus": "ya lyublyU mOre"
+       "okunus": "ya lyublyU mOre",
+       "kelimeOkunus": "mOre"
       },
       {
        "kelime": "свою́ семью́",
        "ceviri": "Ailemi seviyorum",
-       "okunus": "ya lyublyU svayU semyU"
+       "okunus": "ya lyublyU svayU semyU",
+       "kelimeOkunus": "svayU semyU"
       },
       {
        "kelime": "путеше́ствовать",
        "ceviri": "Seyahat etmeyi severim",
-       "okunus": "ya lyublyU puteşEstvavat"
+       "okunus": "ya lyublyU puteşEstvavat",
+       "kelimeOkunus": "puteşEstvavat"
       },
       {
        "kelime": "шокола́д",
        "ceviri": "Çikolatayı severim",
-       "okunus": "ya lyublyU şakalAd"
+       "okunus": "ya lyublyU şakalAd",
+       "kelimeOkunus": "şakalAd"
       },
       {
        "kelime": "ру́сскую му́зыку",
        "ceviri": "Rus müziğini severim",
-       "okunus": "ya lyublyU rUsskuyu mUzıku"
+       "okunus": "ya lyublyU rUsskuyu mUzıku",
+       "kelimeOkunus": "rUsskuyu mUzıku"
       },
       {
        "kelime": "гото́вить для друзе́й",
        "ceviri": "Arkadaşlarıma yemek yapmayı severim",
-       "okunus": "ya lyublyU gatOvit dlya druzEy"
+       "okunus": "ya lyublyU gatOvit dlya druzEy",
+       "kelimeOkunus": "gatOvit dlya druzEy"
+      }
+     ],
+     "kalipOkunus": "ya lyublyU",
+     "harfDamlasi": [
+      {
+       "harf": "Ю",
+       "okunus": "yu"
+      },
+      {
+       "harf": "Ф",
+       "okunus": "f"
       }
      ]
     },
@@ -658,42 +924,61 @@
       {
        "kelime": "стака́н воды́",
        "ceviri": "Bir bardak su istiyorum",
-       "okunus": "ya haçU stakAn vadI"
+       "okunus": "ya haçU stakAn vadI",
+       "kelimeOkunus": "stakAn vadI"
       },
       {
        "kelime": "ча́шку ча́я",
        "ceviri": "Bir fincan çay istiyorum",
-       "okunus": "ya haçU çAşku çAya"
+       "okunus": "ya haçU çAşku çAya",
+       "kelimeOkunus": "çAşku çAya"
       },
       {
        "kelime": "вот э́тот",
        "ceviri": "Şunu istiyorum",
-       "okunus": "ya haçU vot Etat"
+       "okunus": "ya haçU vot Etat",
+       "kelimeOkunus": "vot Etat"
       },
       {
        "kelime": "но́вый телефо́н",
        "ceviri": "Yeni bir telefon istiyorum",
-       "okunus": "ya haçU nOvıy telefOn"
+       "okunus": "ya haçU nOvıy telefOn",
+       "kelimeOkunus": "nOvıy telefOn"
       },
       {
        "kelime": "домо́й",
        "ceviri": "Eve gitmek istiyorum",
-       "okunus": "ya haçU damOy"
+       "okunus": "ya haçU damOy",
+       "kelimeOkunus": "damOy"
       },
       {
        "kelime": "спать",
        "ceviri": "Uyumak istiyorum",
-       "okunus": "ya haçU spat"
+       "okunus": "ya haçU spat",
+       "kelimeOkunus": "spat"
       },
       {
        "kelime": "вы́учить ру́сский",
        "ceviri": "Rusça öğrenmek istiyorum",
-       "okunus": "ya haçU vIuçit rUsskiy"
+       "okunus": "ya haçU vIuçit rUsskiy",
+       "kelimeOkunus": "vIuçit rUsskiy"
       },
       {
        "kelime": "пое́хать в Москву́",
        "ceviri": "Moskova'ya gitmek istiyorum",
-       "okunus": "ya haçU payEhat v maskvU"
+       "okunus": "ya haçU payEhat v maskvU",
+       "kelimeOkunus": "payEhat v maskvU"
+      }
+     ],
+     "kalipOkunus": "ya haçU",
+     "harfDamlasi": [
+      {
+       "harf": "Х",
+       "okunus": "h"
+      },
+      {
+       "harf": "Э",
+       "okunus": "e"
       }
      ]
     },
@@ -704,42 +989,57 @@
       {
        "kelime": "выходи́ть сего́дня",
        "ceviri": "Bugün dışarı çıkmak istemiyorum",
-       "okunus": "ya ne haçU vıhadİt sevOdnya"
+       "okunus": "ya ne haçU vıhadİt sevOdnya",
+       "kelimeOkunus": "vıhadİt sevOdnya"
       },
       {
        "kelime": "ждать",
        "ceviri": "Beklemek istemiyorum",
-       "okunus": "ya ne haçU jdat"
+       "okunus": "ya ne haçU jdat",
+       "kelimeOkunus": "jdat"
       },
       {
        "kelime": "рабо́тать сего́дня",
        "ceviri": "Bugün çalışmak istemiyorum",
-       "okunus": "ya ne haçU rabOtat sevOdnya"
+       "okunus": "ya ne haçU rabOtat sevOdnya",
+       "kelimeOkunus": "rabOtat sevOdnya"
       },
       {
        "kelime": "говори́ть об э́том",
        "ceviri": "Bunun hakkında konuşmak istemiyorum",
-       "okunus": "ya ne haçU gavarİt ab Etam"
+       "okunus": "ya ne haçU gavarİt ab Etam",
+       "kelimeOkunus": "gavarİt ab Etam"
       },
       {
        "kelime": "теря́ть э́ту рабо́ту",
        "ceviri": "Bu işi kaybetmek istemiyorum",
-       "okunus": "ya ne haçU teryAt Etu rabOtu"
+       "okunus": "ya ne haçU teryAt Etu rabOtu",
+       "kelimeOkunus": "teryAt Etu rabOtu"
       },
       {
        "kelime": "опа́здывать",
        "ceviri": "Geç kalmak istemiyorum",
-       "okunus": "ya ne haçU apAzdıvat"
+       "okunus": "ya ne haçU apAzdıvat",
+       "kelimeOkunus": "apAzdıvat"
       },
       {
        "kelime": "ничего́ покупа́ть",
        "ceviri": "Hiçbir şey almak istemiyorum",
-       "okunus": "ya ne haçU niçevO pakupAt"
+       "okunus": "ya ne haçU niçevO pakupAt",
+       "kelimeOkunus": "niçevO pakupAt"
       },
       {
        "kelime": "есть",
        "ceviri": "Yemek istemiyorum",
-       "okunus": "ya ne haçU yest"
+       "okunus": "ya ne haçU yest",
+       "kelimeOkunus": "yest"
+      }
+     ],
+     "kalipOkunus": "ya ne haçU",
+     "harfDamlasi": [
+      {
+       "harf": "Ё",
+       "okunus": "yo"
       }
      ]
     },
@@ -750,44 +1050,53 @@
       {
        "kelime": "пойти́ с на́ми?",
        "ceviri": "Bizimle gelmek ister misin",
-       "okunus": "hOçeş paytİ s nAmi?"
+       "okunus": "hOçeş paytİ s nAmi?",
+       "kelimeOkunus": "paytİ s nAmi?"
       },
       {
        "kelime": "что́-нибудь пое́сть?",
        "ceviri": "Bir şey yemek ister misin",
-       "okunus": "hOçeş şto-nibud payEst?"
+       "okunus": "hOçeş şto-nibud payEst?",
+       "kelimeOkunus": "şto-nibud payEst?"
       },
       {
        "kelime": "посмотре́ть фильм?",
        "ceviri": "Film izlemek ister misin",
-       "okunus": "hOçeş pasmatrEt film?"
+       "okunus": "hOçeş pasmatrEt film?",
+       "kelimeOkunus": "pasmatrEt film?"
       },
       {
        "kelime": "погуля́ть?",
        "ceviri": "Yürüyüşe çıkmak ister misin",
-       "okunus": "hOçeş pagulyAt?"
+       "okunus": "hOçeş pagulyAt?",
+       "kelimeOkunus": "pagulyAt?"
       },
       {
        "kelime": "попро́бовать?",
        "ceviri": "Denemek ister misin",
-       "okunus": "hOçeş paprObavat?"
+       "okunus": "hOçeş paprObavat?",
+       "kelimeOkunus": "paprObavat?"
       },
       {
        "kelime": "ча́ю?",
        "ceviri": "Biraz çay ister misin",
-       "okunus": "hOçeş çAyu?"
+       "okunus": "hOçeş çAyu?",
+       "kelimeOkunus": "çAyu?"
       },
       {
        "kelime": "потанцева́ть?",
        "ceviri": "Dans etmek ister misin",
-       "okunus": "hOçeş patantsevAt?"
+       "okunus": "hOçeş patantsevAt?",
+       "kelimeOkunus": "patantsevAt?"
       },
       {
        "kelime": "сыгра́ть в игру́?",
        "ceviri": "Bir oyun oynamak ister misin",
-       "okunus": "hOçeş sıgrAt v igrU?"
+       "okunus": "hOçeş sıgrAt v igrU?",
+       "kelimeOkunus": "sıgrAt v igrU?"
       }
-     ]
+     ],
+     "kalipOkunus": "hOçeş"
     },
     {
      "grup": "Flower 18 | İstemek ve ihtiyaç",
@@ -796,44 +1105,53 @@
       {
        "kelime": "врач",
        "ceviri": "Bir doktora ihtiyacım var",
-       "okunus": "mne nUjen vraç"
+       "okunus": "mne nUjen vraç",
+       "kelimeOkunus": "vraç"
       },
       {
        "kelime": "сове́т",
        "ceviri": "Bir tavsiyeye ihtiyacım var",
-       "okunus": "mne nUjen savEt"
+       "okunus": "mne nUjen savEt",
+       "kelimeOkunus": "savEt"
       },
       {
        "kelime": "но́вый ноутбу́к",
        "ceviri": "Yeni bir dizüstü bilgisayara ihtiyacım var",
-       "okunus": "mne nUjen nOvıy nautbUk"
+       "okunus": "mne nUjen nOvıy nautbUk",
+       "kelimeOkunus": "nOvıy nautbUk"
       },
       {
        "kelime": "о́тпуск",
        "ceviri": "Bir tatile ihtiyacım var",
-       "okunus": "mne nUjen Otpusk"
+       "okunus": "mne nUjen Otpusk",
+       "kelimeOkunus": "Otpusk"
       },
       {
        "kelime": "переры́в",
        "ceviri": "Bir molaya ihtiyacım var",
-       "okunus": "mne nUjen pererIv"
+       "okunus": "mne nUjen pererIv",
+       "kelimeOkunus": "pererIv"
       },
       {
        "kelime": "ключ от до́ма",
        "ceviri": "Evin anahtarına ihtiyacım var",
-       "okunus": "mne nUjen klyuç at dOma"
+       "okunus": "mne nUjen klyuç at dOma",
+       "kelimeOkunus": "klyuç at dOma"
       },
       {
        "kelime": "зо́нтик",
        "ceviri": "Bir şemsiyeye ihtiyacım var",
-       "okunus": "mne nUjen zOntik"
+       "okunus": "mne nUjen zOntik",
+       "kelimeOkunus": "zOntik"
       },
       {
        "kelime": "твой но́мер телефо́на",
        "ceviri": "Telefon numarana ihtiyacım var",
-       "okunus": "mne nUjen tvoy nOmer telefOna"
+       "okunus": "mne nUjen tvoy nOmer telefOna",
+       "kelimeOkunus": "tvoy nOmer telefOna"
       }
-     ]
+     ],
+     "kalipOkunus": "mne nUjen"
     },
     {
      "grup": "Flower 19 | İstemek ve ihtiyaç",
@@ -842,42 +1160,57 @@
       {
        "kelime": "твоя́ по́мощь",
        "ceviri": "Yardımına ihtiyacım var",
-       "okunus": "mne nujnA tvayA pOmaş"
+       "okunus": "mne nujnA tvayA pOmaş",
+       "kelimeOkunus": "tvayA pOmaş"
       },
       {
        "kelime": "маши́на",
        "ceviri": "Bir arabaya ihtiyacım var",
-       "okunus": "mne nujnA maşIna"
+       "okunus": "mne nujnA maşIna",
+       "kelimeOkunus": "maşIna"
       },
       {
        "kelime": "ру́чка",
        "ceviri": "Bir kaleme ihtiyacım var",
-       "okunus": "mne nujnA rUçka"
+       "okunus": "mne nujnA rUçka",
+       "kelimeOkunus": "rUçka"
       },
       {
        "kelime": "вода́",
        "ceviri": "Suya ihtiyacım var",
-       "okunus": "mne nujnA vadA"
+       "okunus": "mne nujnA vadA",
+       "kelimeOkunus": "vadA"
       },
       {
        "kelime": "но́вая ку́ртка",
        "ceviri": "Yeni bir monta ihtiyacım var",
-       "okunus": "mne nujnA nOvaya kUrtka"
+       "okunus": "mne nujnA nOvaya kUrtka",
+       "kelimeOkunus": "nOvaya kUrtka"
       },
       {
        "kelime": "ка́рта го́рода",
        "ceviri": "Şehir haritasına ihtiyacım var",
-       "okunus": "mne nujnA kArta gOrada"
+       "okunus": "mne nujnA kArta gOrada",
+       "kelimeOkunus": "kArta gOrada"
       },
       {
        "kelime": "ко́мната на ночь",
        "ceviri": "Bir gecelik odaya ihtiyacım var",
-       "okunus": "mne nujnA kOmnata na noç"
+       "okunus": "mne nujnA kOmnata na noç",
+       "kelimeOkunus": "kOmnata na noç"
       },
       {
        "kelime": "ва́ша по́дпись",
        "ceviri": "İmzanıza ihtiyacım var",
-       "okunus": "mne nujnA vAşa pOdpis"
+       "okunus": "mne nujnA vAşa pOdpis",
+       "kelimeOkunus": "vAşa pOdpis"
+      }
+     ],
+     "kalipOkunus": "mne nujnA",
+     "harfDamlasi": [
+      {
+       "harf": "Щ",
+       "okunus": "şç (uzun ş)"
       }
      ]
     },
@@ -888,44 +1221,53 @@
       {
        "kelime": "идти́",
        "ceviri": "Gitmem gerekiyor",
-       "okunus": "mne nAda idtİ"
+       "okunus": "mne nAda idtİ",
+       "kelimeOkunus": "idtİ"
       },
       {
        "kelime": "позвони́ть ма́ме",
        "ceviri": "Annemi aramam gerekiyor",
-       "okunus": "mne nAda pazvanİt mAme"
+       "okunus": "mne nAda pazvanİt mAme",
+       "kelimeOkunus": "pazvanİt mAme"
       },
       {
        "kelime": "зако́нчить э́то сего́дня",
        "ceviri": "Bunu bugün bitirmem gerekiyor",
-       "okunus": "mne nAda zakOnçit Eta sevOdnya"
+       "okunus": "mne nAda zakOnçit Eta sevOdnya",
+       "kelimeOkunus": "zakOnçit Eta sevOdnya"
       },
       {
        "kelime": "ра́но лечь спать",
        "ceviri": "Erken yatmam gerekiyor",
-       "okunus": "mne nAda rAna leç spat"
+       "okunus": "mne nAda rAna leç spat",
+       "kelimeOkunus": "rAna leç spat"
       },
       {
        "kelime": "купи́ть хлеб",
        "ceviri": "Ekmek almam gerekiyor",
-       "okunus": "mne nAda kupİt hleb"
+       "okunus": "mne nAda kupİt hleb",
+       "kelimeOkunus": "kupİt hleb"
       },
       {
        "kelime": "гото́виться к экза́мену",
        "ceviri": "Sınava çalışmam gerekiyor",
-       "okunus": "mne nAda gatOvitsa k ekzAmenu"
+       "okunus": "mne nAda gatOvitsa k ekzAmenu",
+       "kelimeOkunus": "gatOvitsa k ekzAmenu"
       },
       {
        "kelime": "поговори́ть с тобо́й",
        "ceviri": "Seninle konuşmam gerekiyor",
-       "okunus": "mne nAda pagavarİt s tabOy"
+       "okunus": "mne nAda pagavarİt s tabOy",
+       "kelimeOkunus": "pagavarİt s tabOy"
       },
       {
        "kelime": "заплати́ть за кварти́ру",
        "ceviri": "Kirayı ödemem gerekiyor",
-       "okunus": "mne nAda zaplatİt za kvartİru"
+       "okunus": "mne nAda zaplatİt za kvartİru",
+       "kelimeOkunus": "zaplatİt za kvartİru"
       }
-     ]
+     ],
+     "kalipOkunus": "mne nAda"
     },
     {
      "grup": "Flower 21 | Sahip olmak: у меня есть",
@@ -934,44 +1276,53 @@
       {
        "kelime": "брат",
        "ceviri": "Bir erkek kardeşim var",
-       "okunus": "u menyA yest brat"
+       "okunus": "u menyA yest brat",
+       "kelimeOkunus": "brat"
       },
       {
        "kelime": "ко́шка",
        "ceviri": "Bir kedim var",
-       "okunus": "u menyA yest kOşka"
+       "okunus": "u menyA yest kOşka",
+       "kelimeOkunus": "kOşka"
       },
       {
        "kelime": "вопро́с",
        "ceviri": "Bir sorum var",
-       "okunus": "u menyA yest vaprOs"
+       "okunus": "u menyA yest vaprOs",
+       "kelimeOkunus": "vaprOs"
       },
       {
        "kelime": "иде́я",
        "ceviri": "Bir fikrim var",
-       "okunus": "u menyA yest idEya"
+       "okunus": "u menyA yest idEya",
+       "kelimeOkunus": "idEya"
       },
       {
        "kelime": "но́вая рабо́та",
        "ceviri": "Yeni bir işim var",
-       "okunus": "u menyA yest nOvaya rabOta"
+       "okunus": "u menyA yest nOvaya rabOta",
+       "kelimeOkunus": "nOvaya rabOta"
       },
       {
        "kelime": "маши́на",
        "ceviri": "Bir arabam var",
-       "okunus": "u menyA yest maşIna"
+       "okunus": "u menyA yest maşIna",
+       "kelimeOkunus": "maşIna"
       },
       {
        "kelime": "вре́мя",
        "ceviri": "Vaktim var",
-       "okunus": "u menyA yest vrEmya"
+       "okunus": "u menyA yest vrEmya",
+       "kelimeOkunus": "vrEmya"
       },
       {
        "kelime": "план",
        "ceviri": "Bir planım var",
-       "okunus": "u menyA yest plan"
+       "okunus": "u menyA yest plan",
+       "kelimeOkunus": "plan"
       }
-     ]
+     ],
+     "kalipOkunus": "u menyA yest"
     },
     {
      "grup": "Flower 22 | Sahip olmak: у меня есть",
@@ -980,44 +1331,53 @@
       {
        "kelime": "голова́",
        "ceviri": "Başım ağrıyor",
-       "okunus": "u menyA balİt galavA"
+       "okunus": "u menyA balİt galavA",
+       "kelimeOkunus": "galavA"
       },
       {
        "kelime": "зуб",
        "ceviri": "Dişim ağrıyor",
-       "okunus": "u menyA balİt zub"
+       "okunus": "u menyA balİt zub",
+       "kelimeOkunus": "zub"
       },
       {
        "kelime": "спина́",
        "ceviri": "Sırtım ağrıyor",
-       "okunus": "u menyA balİt spinA"
+       "okunus": "u menyA balİt spinA",
+       "kelimeOkunus": "spinA"
       },
       {
        "kelime": "го́рло",
        "ceviri": "Boğazım ağrıyor",
-       "okunus": "u menyA balİt gOrla"
+       "okunus": "u menyA balİt gOrla",
+       "kelimeOkunus": "gOrla"
       },
       {
        "kelime": "живо́т",
        "ceviri": "Karnım ağrıyor",
-       "okunus": "u menyA balİt jıvOt"
+       "okunus": "u menyA balİt jıvOt",
+       "kelimeOkunus": "jıvOt"
       },
       {
        "kelime": "нога́",
        "ceviri": "Bacağım ağrıyor",
-       "okunus": "u menyA balİt nagA"
+       "okunus": "u menyA balİt nagA",
+       "kelimeOkunus": "nagA"
       },
       {
        "kelime": "у́хо",
        "ceviri": "Kulağım ağrıyor",
-       "okunus": "u menyA balİt Uha"
+       "okunus": "u menyA balİt Uha",
+       "kelimeOkunus": "Uha"
       },
       {
        "kelime": "рука́",
        "ceviri": "Kolum ağrıyor",
-       "okunus": "u menyA balİt rukA"
+       "okunus": "u menyA balİt rukA",
+       "kelimeOkunus": "rukA"
       }
-     ]
+     ],
+     "kalipOkunus": "u menyA balİt"
     },
     {
      "grup": "Flower 23 | Sahip olmak: у меня есть",
@@ -1026,44 +1386,53 @@
       {
        "kelime": "маши́ны",
        "ceviri": "Arabam yok",
-       "okunus": "u menyA net maşInı"
+       "okunus": "u menyA net maşInı",
+       "kelimeOkunus": "maşInı"
       },
       {
        "kelime": "вре́мени",
        "ceviri": "Vaktim yok",
-       "okunus": "u menyA net vrEmeni"
+       "okunus": "u menyA net vrEmeni",
+       "kelimeOkunus": "vrEmeni"
       },
       {
        "kelime": "де́нег",
        "ceviri": "Param yok",
-       "okunus": "u menyA net dEneg"
+       "okunus": "u menyA net dEneg",
+       "kelimeOkunus": "dEneg"
       },
       {
        "kelime": "твоего́ но́мера",
        "ceviri": "Numaran bende yok",
-       "okunus": "u menyA net tvayevO nOmera"
+       "okunus": "u menyA net tvayevO nOmera",
+       "kelimeOkunus": "tvayevO nOmera"
       },
       {
        "kelime": "ключа́",
        "ceviri": "Anahtarım yok",
-       "okunus": "u menyA net klyuçA"
+       "okunus": "u menyA net klyuçA",
+       "kelimeOkunus": "klyuçA"
       },
       {
        "kelime": "вопро́сов",
        "ceviri": "Hiç sorum yok",
-       "okunus": "u menyA net vaprOsav"
+       "okunus": "u menyA net vaprOsav",
+       "kelimeOkunus": "vaprOsav"
       },
       {
        "kelime": "пла́на",
        "ceviri": "Bir planım yok",
-       "okunus": "u menyA net plAna"
+       "okunus": "u menyA net plAna",
+       "kelimeOkunus": "plAna"
       },
       {
        "kelime": "большо́й семьи́",
        "ceviri": "Büyük bir ailem yok",
-       "okunus": "u menyA net balşOy semyİ"
+       "okunus": "u menyA net balşOy semyİ",
+       "kelimeOkunus": "balşOy semyİ"
       }
-     ]
+     ],
+     "kalipOkunus": "u menyA net"
     },
     {
      "grup": "Flower 24 | Sahip olmak: у меня есть",
@@ -1072,44 +1441,53 @@
       {
        "kelime": "ру́чка?",
        "ceviri": "Kalemin var mı",
-       "okunus": "u tebyA yest rUçka?"
+       "okunus": "u tebyA yest rUçka?",
+       "kelimeOkunus": "rUçka?"
       },
       {
        "kelime": "де́ти?",
        "ceviri": "Çocuğun var mı",
-       "okunus": "u tebyA yest dEti?"
+       "okunus": "u tebyA yest dEti?",
+       "kelimeOkunus": "dEti?"
       },
       {
        "kelime": "вре́мя сейча́с?",
        "ceviri": "Şimdi vaktin var mı",
-       "okunus": "u tebyA yest vrEmya seyçAs?"
+       "okunus": "u tebyA yest vrEmya seyçAs?",
+       "kelimeOkunus": "vrEmya seyçAs?"
       },
       {
        "kelime": "мину́тка?",
        "ceviri": "Bir dakikan var mı",
-       "okunus": "u tebyA yest minUtka?"
+       "okunus": "u tebyA yest minUtka?",
+       "kelimeOkunus": "minUtka?"
       },
       {
        "kelime": "пла́ны на выходны́е?",
        "ceviri": "Hafta sonu için planın var mı",
-       "okunus": "u tebyA yest plAnı na vıhadnIye?"
+       "okunus": "u tebyA yest plAnı na vıhadnIye?",
+       "kelimeOkunus": "plAnı na vıhadnIye?"
       },
       {
        "kelime": "вопро́сы?",
        "ceviri": "Sorun var mı",
-       "okunus": "u tebyA yest vaprOsı?"
+       "okunus": "u tebyA yest vaprOsı?",
+       "kelimeOkunus": "vaprOsı?"
       },
       {
        "kelime": "брат и́ли сестра́?",
        "ceviri": "Kardeşin var mı",
-       "okunus": "u tebyA yest brat İli sestrA?"
+       "okunus": "u tebyA yest brat İli sestrA?",
+       "kelimeOkunus": "brat İli sestrA?"
       },
       {
        "kelime": "соба́ка?",
        "ceviri": "Köpeğin var mı",
-       "okunus": "u tebyA yest sabAka?"
+       "okunus": "u tebyA yest sabAka?",
+       "kelimeOkunus": "sabAka?"
       }
-     ]
+     ],
+     "kalipOkunus": "u tebyA yest"
     },
     {
      "grup": "Flower 25 | Sahip olmak: у меня есть",
@@ -1118,44 +1496,53 @@
       {
        "kelime": "дли́нные во́лосы",
        "ceviri": "Onun uzun saçları var",
-       "okunus": "u neyO dlİnnıye vOlası"
+       "okunus": "u neyO dlİnnıye vOlası",
+       "kelimeOkunus": "dlİnnıye vOlası"
       },
       {
        "kelime": "есть де́ти",
        "ceviri": "Onun çocukları var",
-       "okunus": "u neyO yest dEti"
+       "okunus": "u neyO yest dEti",
+       "kelimeOkunus": "yest dEti"
       },
       {
        "kelime": "но́вая маши́на",
        "ceviri": "Onun yeni bir arabası var",
-       "okunus": "u neyO nOvaya maşIna"
+       "okunus": "u neyO nOvaya maşIna",
+       "kelimeOkunus": "nOvaya maşIna"
       },
       {
        "kelime": "мно́го друзе́й",
        "ceviri": "Onun çok arkadaşı var",
-       "okunus": "u neyO mnOga druzEy"
+       "okunus": "u neyO mnOga druzEy",
+       "kelimeOkunus": "mnOga druzEy"
       },
       {
        "kelime": "большо́й сад",
        "ceviri": "Onun büyük bir bahçesi var",
-       "okunus": "u neyO balşOy sad"
+       "okunus": "u neyO balşOy sad",
+       "kelimeOkunus": "balşOy sad"
       },
       {
        "kelime": "на́сморк",
        "ceviri": "O nezle olmuş",
-       "okunus": "u neyO nAsmark"
+       "okunus": "u neyO nAsmark",
+       "kelimeOkunus": "nAsmark"
       },
       {
        "kelime": "за́втра экза́мен",
        "ceviri": "Onun yarın sınavı var",
-       "okunus": "u neyO zAvtra ekzAmen"
+       "okunus": "u neyO zAvtra ekzAmen",
+       "kelimeOkunus": "zAvtra ekzAmen"
       },
       {
        "kelime": "хоро́шая рабо́та",
        "ceviri": "Onun iyi bir işi var",
-       "okunus": "u neyO harOşaya rabOta"
+       "okunus": "u neyO harOşaya rabOta",
+       "kelimeOkunus": "harOşaya rabOta"
       }
-     ]
+     ],
+     "kalipOkunus": "u neyO"
     },
     {
      "grup": "Flower 26 | Bilmek ve yapabilmek",
@@ -1164,44 +1551,53 @@
       {
        "kelime": "пла́вать",
        "ceviri": "Yüzebilirim",
-       "okunus": "ya umEyu plAvat"
+       "okunus": "ya umEyu plAvat",
+       "kelimeOkunus": "plAvat"
       },
       {
        "kelime": "гото́вить",
        "ceviri": "Yemek yapmayı bilirim",
-       "okunus": "ya umEyu gatOvit"
+       "okunus": "ya umEyu gatOvit",
+       "kelimeOkunus": "gatOvit"
       },
       {
        "kelime": "води́ть маши́ну",
        "ceviri": "Araba kullanabilirim",
-       "okunus": "ya umEyu vadİt maşInu"
+       "okunus": "ya umEyu vadİt maşInu",
+       "kelimeOkunus": "vadİt maşInu"
       },
       {
        "kelime": "игра́ть на гита́ре",
        "ceviri": "Gitar çalabilirim",
-       "okunus": "ya umEyu igrAt na gitAre"
+       "okunus": "ya umEyu igrAt na gitAre",
+       "kelimeOkunus": "igrAt na gitAre"
       },
       {
        "kelime": "танцева́ть",
        "ceviri": "Dans edebilirim",
-       "okunus": "ya umEyu tantsevAt"
+       "okunus": "ya umEyu tantsevAt",
+       "kelimeOkunus": "tantsevAt"
       },
       {
        "kelime": "рисова́ть",
        "ceviri": "Resim yapabilirim",
-       "okunus": "ya umEyu risavAt"
+       "okunus": "ya umEyu risavAt",
+       "kelimeOkunus": "risavAt"
       },
       {
        "kelime": "ката́ться на велосипе́де",
        "ceviri": "Bisiklete binebilirim",
-       "okunus": "ya umEyu katAtsa na velasipEde"
+       "okunus": "ya umEyu katAtsa na velasipEde",
+       "kelimeOkunus": "katAtsa na velasipEde"
       },
       {
        "kelime": "чита́ть по-ру́сски",
        "ceviri": "Rusça okuyabilirim",
-       "okunus": "ya umEyu çitAt pa-rUsski"
+       "okunus": "ya umEyu çitAt pa-rUsski",
+       "kelimeOkunus": "çitAt pa-rUsski"
       }
-     ]
+     ],
+     "kalipOkunus": "ya umEyu"
     },
     {
      "grup": "Flower 27 | Bilmek ve yapabilmek",
@@ -1210,44 +1606,53 @@
       {
        "kelime": "помо́чь тебе́",
        "ceviri": "Sana yardım edebilirim",
-       "okunus": "ya magU pamOç tebE"
+       "okunus": "ya magU pamOç tebE",
+       "kelimeOkunus": "pamOç tebE"
       },
       {
        "kelime": "прийти́ за́втра",
        "ceviri": "Yarın gelebilirim",
-       "okunus": "ya magU priytİ zAvtra"
+       "okunus": "ya magU priytİ zAvtra",
+       "kelimeOkunus": "priytİ zAvtra"
       },
       {
        "kelime": "позвони́ть тебе́ ве́чером",
        "ceviri": "Seni akşam arayabilirim",
-       "okunus": "ya magU pazvanİt tebE vEçeram"
+       "okunus": "ya magU pazvanİt tebE vEçeram",
+       "kelimeOkunus": "pazvanİt tebE vEçeram"
       },
       {
        "kelime": "подожда́ть",
        "ceviri": "Bekleyebilirim",
-       "okunus": "ya magU padajdAt"
+       "okunus": "ya magU padajdAt",
+       "kelimeOkunus": "padajdAt"
       },
       {
        "kelime": "сде́лать э́то сего́дня",
        "ceviri": "Bunu bugün yapabilirim",
-       "okunus": "ya magU sdElat Eta sevOdnya"
+       "okunus": "ya magU sdElat Eta sevOdnya",
+       "kelimeOkunus": "sdElat Eta sevOdnya"
       },
       {
        "kelime": "заплати́ть за тебя́",
        "ceviri": "Senin yerine ödeyebilirim",
-       "okunus": "ya magU zaplatİt za tebyA"
+       "okunus": "ya magU zaplatİt za tebyA",
+       "kelimeOkunus": "zaplatİt za tebyA"
       },
       {
        "kelime": "встре́тить тебя́ в аэропорту́",
        "ceviri": "Seni havalimanında karşılayabilirim",
-       "okunus": "ya magU vstrEtit tebyA v aerapartU"
+       "okunus": "ya magU vstrEtit tebyA v aerapartU",
+       "kelimeOkunus": "vstrEtit tebyA v aerapartU"
       },
       {
        "kelime": "рабо́тать из до́ма",
        "ceviri": "Evden çalışabilirim",
-       "okunus": "ya magU rabOtat iz dOma"
+       "okunus": "ya magU rabOtat iz dOma",
+       "kelimeOkunus": "rabOtat iz dOma"
       }
-     ]
+     ],
+     "kalipOkunus": "ya magU"
     },
     {
      "grup": "Flower 28 | Bilmek ve yapabilmek",
@@ -1256,44 +1661,53 @@
       {
        "kelime": "найти́ ключи́",
        "ceviri": "Anahtarlarımı bulamıyorum",
-       "okunus": "ya ne magU naytİ klyuçİ"
+       "okunus": "ya ne magU naytİ klyuçİ",
+       "kelimeOkunus": "naytİ klyuçİ"
       },
       {
        "kelime": "прийти́ сего́дня",
        "ceviri": "Bugün gelemem",
-       "okunus": "ya ne magU priytİ sevOdnya"
+       "okunus": "ya ne magU priytİ sevOdnya",
+       "kelimeOkunus": "priytİ sevOdnya"
       },
       {
        "kelime": "спать по ноча́м",
        "ceviri": "Geceleri uyuyamıyorum",
-       "okunus": "ya ne magU spat pa naçAm"
+       "okunus": "ya ne magU spat pa naçAm",
+       "kelimeOkunus": "spat pa naçAm"
       },
       {
        "kelime": "откры́ть дверь",
        "ceviri": "Kapıyı açamıyorum",
-       "okunus": "ya ne magU atkrIt dver"
+       "okunus": "ya ne magU atkrIt dver",
+       "kelimeOkunus": "atkrIt dver"
       },
       {
        "kelime": "поня́ть э́то",
        "ceviri": "Bunu anlayamıyorum",
-       "okunus": "ya ne magU panyAt Eta"
+       "okunus": "ya ne magU panyAt Eta",
+       "kelimeOkunus": "panyAt Eta"
       },
       {
        "kelime": "вспо́мнить его́ и́мя",
        "ceviri": "Onun adını hatırlayamıyorum",
-       "okunus": "ya ne magU vspOmnit yevO İmya"
+       "okunus": "ya ne magU vspOmnit yevO İmya",
+       "kelimeOkunus": "vspOmnit yevO İmya"
       },
       {
        "kelime": "сейча́с говори́ть",
        "ceviri": "Şu an konuşamam",
-       "okunus": "ya ne magU seyçAs gavarİt"
+       "okunus": "ya ne magU seyçAs gavarİt",
+       "kelimeOkunus": "seyçAs gavarİt"
       },
       {
        "kelime": "в э́то пове́рить",
        "ceviri": "Buna inanamıyorum",
-       "okunus": "ya ne magU v Eta pavErit"
+       "okunus": "ya ne magU v Eta pavErit",
+       "kelimeOkunus": "v Eta pavErit"
       }
-     ]
+     ],
+     "kalipOkunus": "ya ne magU"
     },
     {
      "grup": "Flower 29 | Bilmek ve yapabilmek",
@@ -1302,44 +1716,53 @@
       {
        "kelime": "помо́чь мне?",
        "ceviri": "Bana yardım edebilir misin",
-       "okunus": "tı mOjeş pamOç mne?"
+       "okunus": "tı mOjeş pamOç mne?",
+       "kelimeOkunus": "pamOç mne?"
       },
       {
        "kelime": "говори́ть ме́дленнее?",
        "ceviri": "Daha yavaş konuşabilir misin",
-       "okunus": "tı mOjeş gavarİt mEdlenneye?"
+       "okunus": "tı mOjeş gavarİt mEdlenneye?",
+       "kelimeOkunus": "gavarİt mEdlenneye?"
       },
       {
        "kelime": "откры́ть окно́?",
        "ceviri": "Pencereyi açabilir misin",
-       "okunus": "tı mOjeş atkrIt aknO?"
+       "okunus": "tı mOjeş atkrIt aknO?",
+       "kelimeOkunus": "atkrIt aknO?"
       },
       {
        "kelime": "позвони́ть мне по́зже?",
        "ceviri": "Beni sonra arayabilir misin",
-       "okunus": "tı mOjeş pazvanİt mne pOzje?"
+       "okunus": "tı mOjeş pazvanİt mne pOzje?",
+       "kelimeOkunus": "pazvanİt mne pOzje?"
       },
       {
        "kelime": "повтори́ть?",
        "ceviri": "Tekrar edebilir misin",
-       "okunus": "tı mOjeş pavtarİt?"
+       "okunus": "tı mOjeş pavtarİt?",
+       "kelimeOkunus": "pavtarİt?"
       },
       {
        "kelime": "подойти́ сюда́?",
        "ceviri": "Buraya gelebilir misin",
-       "okunus": "tı mOjeş padaytİ syudA?"
+       "okunus": "tı mOjeş padaytİ syudA?",
+       "kelimeOkunus": "padaytİ syudA?"
       },
       {
        "kelime": "подожда́ть мину́ту?",
        "ceviri": "Bir dakika bekleyebilir misin",
-       "okunus": "tı mOjeş padajdAt minUtu?"
+       "okunus": "tı mOjeş padajdAt minUtu?",
+       "kelimeOkunus": "padajdAt minUtu?"
       },
       {
        "kelime": "закры́ть дверь?",
        "ceviri": "Kapıyı kapatabilir misin",
-       "okunus": "tı mOjeş zakrIt dver?"
+       "okunus": "tı mOjeş zakrIt dver?",
+       "kelimeOkunus": "zakrIt dver?"
       }
-     ]
+     ],
+     "kalipOkunus": "tı mOjeş"
     },
     {
      "grup": "Flower 30 | Bilmek ve yapabilmek",
@@ -1348,44 +1771,53 @@
       {
        "kelime": "войти́?",
        "ceviri": "Girebilir miyim",
-       "okunus": "mOjna vaytİ?"
+       "okunus": "mOjna vaytİ?",
+       "kelimeOkunus": "vaytİ?"
       },
       {
        "kelime": "сесть здесь?",
        "ceviri": "Buraya oturabilir miyim",
-       "okunus": "mOjna sest zdes?"
+       "okunus": "mOjna sest zdes?",
+       "kelimeOkunus": "sest zdes?"
       },
       {
        "kelime": "зада́ть вопро́с?",
        "ceviri": "Bir soru sorabilir miyim",
-       "okunus": "mOjna zadAt vaprOs?"
+       "okunus": "mOjna zadAt vaprOs?",
+       "kelimeOkunus": "zadAt vaprOs?"
       },
       {
        "kelime": "заплати́ть ка́ртой?",
        "ceviri": "Kartla ödeyebilir miyim",
-       "okunus": "mOjna zaplatİt kArtay?"
+       "okunus": "mOjna zaplatİt kArtay?",
+       "kelimeOkunus": "zaplatİt kArtay?"
       },
       {
        "kelime": "откры́ть окно́?",
        "ceviri": "Pencereyi açabilir miyim",
-       "okunus": "mOjna atkrIt aknO?"
+       "okunus": "mOjna atkrIt aknO?",
+       "kelimeOkunus": "atkrIt aknO?"
       },
       {
        "kelime": "меню́?",
        "ceviri": "Menüyü alabilir miyim",
-       "okunus": "mOjna menyU?"
+       "okunus": "mOjna menyU?",
+       "kelimeOkunus": "menyU?"
       },
       {
        "kelime": "стака́н воды́?",
        "ceviri": "Bir bardak su alabilir miyim",
-       "okunus": "mOjna stakAn vadI?"
+       "okunus": "mOjna stakAn vadI?",
+       "kelimeOkunus": "stakAn vadI?"
       },
       {
        "kelime": "уйти́ пора́ньше?",
        "ceviri": "Biraz erken çıkabilir miyim",
-       "okunus": "mOjna uytİ parAnşe?"
+       "okunus": "mOjna uytİ parAnşe?",
+       "kelimeOkunus": "uytİ parAnşe?"
       }
-     ]
+     ],
+     "kalipOkunus": "mOjna"
     },
     {
      "grup": "Flower 31 | Gelecek",
@@ -1394,44 +1826,53 @@
       {
        "kelime": "позвоню́ тебе́ ве́чером",
        "ceviri": "Akşam seni mutlaka arayacağım",
-       "okunus": "ya abyazAtelna pazvanyU tebE vEçeram"
+       "okunus": "ya abyazAtelna pazvanyU tebE vEçeram",
+       "kelimeOkunus": "pazvanyU tebE vEçeram"
       },
       {
        "kelime": "помогу́ тебе́",
        "ceviri": "Sana mutlaka yardım edeceğim",
-       "okunus": "ya abyazAtelna pamagU tebE"
+       "okunus": "ya abyazAtelna pamagU tebE",
+       "kelimeOkunus": "pamagU tebE"
       },
       {
        "kelime": "бу́ду там в шесть",
        "ceviri": "Saat altıda mutlaka orada olacağım",
-       "okunus": "ya abyazAtelna bUdu tam v şest"
+       "okunus": "ya abyazAtelna bUdu tam v şest",
+       "kelimeOkunus": "bUdu tam v şest"
       },
       {
        "kelime": "пришлю́ фа́йлы за́втра",
        "ceviri": "Dosyaları yarın mutlaka göndereceğim",
-       "okunus": "ya abyazAtelna prişlyU fAylı zAvtra"
+       "okunus": "ya abyazAtelna prişlyU fAylı zAvtra",
+       "kelimeOkunus": "prişlyU fAylı zAvtra"
       },
       {
        "kelime": "попро́бую ещё раз",
        "ceviri": "Mutlaka tekrar deneyeceğim",
-       "okunus": "ya abyazAtelna paprObuyu yeşO raz"
+       "okunus": "ya abyazAtelna paprObuyu yeşO raz",
+       "kelimeOkunus": "paprObuyu yeşO raz"
       },
       {
        "kelime": "подожду́ тебя́",
        "ceviri": "Seni mutlaka bekleyeceğim",
-       "okunus": "ya abyazAtelna padajdU tebyA"
+       "okunus": "ya abyazAtelna padajdU tebyA",
+       "kelimeOkunus": "padajdU tebyA"
       },
       {
        "kelime": "приду́",
        "ceviri": "Mutlaka geleceğim",
-       "okunus": "ya abyazAtelna pridU"
+       "okunus": "ya abyazAtelna pridU",
+       "kelimeOkunus": "pridU"
       },
       {
        "kelime": "поду́маю об э́том",
        "ceviri": "Bunu mutlaka düşüneceğim",
-       "okunus": "ya abyazAtelna padUmayu ab Etam"
+       "okunus": "ya abyazAtelna padUmayu ab Etam",
+       "kelimeOkunus": "padUmayu ab Etam"
       }
-     ]
+     ],
+     "kalipOkunus": "ya abyazAtelna"
     },
     {
      "grup": "Flower 32 | Gelecek",
@@ -1440,44 +1881,53 @@
       {
        "kelime": "опозда́ю",
        "ceviri": "Söz veriyorum, geç kalmayacağım",
-       "okunus": "abeşAyu, şto ne apazdAyu"
+       "okunus": "abeşAyu, şto ne apazdAyu",
+       "kelimeOkunus": "apazdAyu"
       },
       {
        "kelime": "забу́ду",
        "ceviri": "Söz veriyorum, unutmayacağım",
-       "okunus": "abeşAyu, şto ne zabUdu"
+       "okunus": "abeşAyu, şto ne zabUdu",
+       "kelimeOkunus": "zabUdu"
       },
       {
        "kelime": "бу́ду бо́льше так де́лать",
        "ceviri": "Söz veriyorum, bir daha böyle yapmayacağım",
-       "okunus": "abeşAyu, şto ne bUdu bOlşe tak dElat"
+       "okunus": "abeşAyu, şto ne bUdu bOlşe tak dElat",
+       "kelimeOkunus": "bUdu bOlşe tak dElat"
       },
       {
        "kelime": "подведу́ тебя́",
        "ceviri": "Söz veriyorum, seni hayal kırıklığına uğratmayacağım",
-       "okunus": "abeşAyu, şto ne padvedU tebyA"
+       "okunus": "abeşAyu, şto ne padvedU tebyA",
+       "kelimeOkunus": "padvedU tebyA"
       },
       {
        "kelime": "сда́мся",
        "ceviri": "Söz veriyorum, pes etmeyeceğim",
-       "okunus": "abeşAyu, şto ne sdAmsya"
+       "okunus": "abeşAyu, şto ne sdAmsya",
+       "kelimeOkunus": "sdAmsya"
       },
       {
        "kelime": "бу́ду звони́ть так по́здно",
        "ceviri": "Söz veriyorum, bu kadar geç aramayacağım",
-       "okunus": "abeşAyu, şto ne bUdu zvanİt tak pOzna"
+       "okunus": "abeşAyu, şto ne bUdu zvanİt tak pOzna",
+       "kelimeOkunus": "bUdu zvanİt tak pOzna"
       },
       {
        "kelime": "оста́нусь надо́лго",
        "ceviri": "Söz veriyorum, uzun kalmayacağım",
-       "okunus": "abeşAyu, şto ne astAnus nadOlga"
+       "okunus": "abeşAyu, şto ne astAnus nadOlga",
+       "kelimeOkunus": "astAnus nadOlga"
       },
       {
        "kelime": "бу́ду волнова́ться",
        "ceviri": "Söz veriyorum, endişelenmeyeceğim",
-       "okunus": "abeşAyu, şto ne bUdu valnavAtsa"
+       "okunus": "abeşAyu, şto ne bUdu valnavAtsa",
+       "kelimeOkunus": "bUdu valnavAtsa"
       }
-     ]
+     ],
+     "kalipOkunus": "abeşAyu, şto ne"
     },
     {
      "grup": "Flower 33 | Gelecek",
@@ -1486,44 +1936,53 @@
       {
        "kelime": "до́ма ве́чером?",
        "ceviri": "Akşam evde olacak mısın",
-       "okunus": "tı bUdeş dOma vEçeram?"
+       "okunus": "tı bUdeş dOma vEçeram?",
+       "kelimeOkunus": "dOma vEçeram?"
       },
       {
        "kelime": "рабо́тать за́втра?",
        "ceviri": "Yarın çalışacak mısın",
-       "okunus": "tı bUdeş rabOtat zAvtra?"
+       "okunus": "tı bUdeş rabOtat zAvtra?",
+       "kelimeOkunus": "rabOtat zAvtra?"
       },
       {
        "kelime": "у́жинать с на́ми?",
        "ceviri": "Bizimle akşam yemeği yiyecek misin",
-       "okunus": "tı bUdeş Ujınat s nAmi?"
+       "okunus": "tı bUdeş Ujınat s nAmi?",
+       "kelimeOkunus": "Ujınat s nAmi?"
       },
       {
        "kelime": "чай и́ли ко́фе?",
        "ceviri": "Çay mı kahve mi alırsın",
-       "okunus": "tı bUdeş çay İli kOfe?"
+       "okunus": "tı bUdeş çay İli kOfe?",
+       "kelimeOkunus": "çay İli kOfe?"
       },
       {
        "kelime": "на вечери́нке?",
        "ceviri": "Partide olacak mısın",
-       "okunus": "tı bUdeş na veçerİnke?"
+       "okunus": "tı bUdeş na veçerİnke?",
+       "kelimeOkunus": "na veçerİnke?"
       },
       {
        "kelime": "смотре́ть матч?",
        "ceviri": "Maçı izleyecek misin",
-       "okunus": "tı bUdeş smatrEt matç?"
+       "okunus": "tı bUdeş smatrEt matç?",
+       "kelimeOkunus": "smatrEt matç?"
       },
       {
        "kelime": "ждать меня́?",
        "ceviri": "Beni bekleyecek misin",
-       "okunus": "tı bUdeş jdat menyA?"
+       "okunus": "tı bUdeş jdat menyA?",
+       "kelimeOkunus": "jdat menyA?"
       },
       {
        "kelime": "учи́ть ру́сский?",
        "ceviri": "Rusça öğrenecek misin",
-       "okunus": "tı bUdeş uçİt rUsskiy?"
+       "okunus": "tı bUdeş uçİt rUsskiy?",
+       "kelimeOkunus": "uçİt rUsskiy?"
       }
-     ]
+     ],
+     "kalipOkunus": "tı bUdeş"
     },
     {
      "grup": "Flower 34 | Gelecek",
@@ -1532,44 +1991,53 @@
       {
        "kelime": "навести́ть роди́телей",
        "ceviri": "Ailemi ziyaret edeceğim",
-       "okunus": "ya sabirAyus navestİt radİteley"
+       "okunus": "ya sabirAyus navestİt radİteley",
+       "kelimeOkunus": "navestİt radİteley"
       },
       {
        "kelime": "купи́ть но́вый телефо́н",
        "ceviri": "Yeni bir telefon alacağım",
-       "okunus": "ya sabirAyus kupİt nOvıy telefOn"
+       "okunus": "ya sabirAyus kupİt nOvıy telefOn",
+       "kelimeOkunus": "kupİt nOvıy telefOn"
       },
       {
        "kelime": "нача́ть но́вый курс",
        "ceviri": "Yeni bir kursa başlayacağım",
-       "okunus": "ya sabirAyus naçAt nOvıy kurs"
+       "okunus": "ya sabirAyus naçAt nOvıy kurs",
+       "kelimeOkunus": "naçAt nOvıy kurs"
       },
       {
        "kelime": "пригото́вить у́жин",
        "ceviri": "Akşam yemeği yapacağım",
-       "okunus": "ya sabirAyus prigatOvit Ujın"
+       "okunus": "ya sabirAyus prigatOvit Ujın",
+       "kelimeOkunus": "prigatOvit Ujın"
       },
       {
        "kelime": "перее́хать в но́вую кварти́ру",
        "ceviri": "Yeni bir daireye taşınacağım",
-       "okunus": "ya sabirAyus pereyEhat v nOvuyu kvartİru"
+       "okunus": "ya sabirAyus pereyEhat v nOvuyu kvartİru",
+       "kelimeOkunus": "pereyEhat v nOvuyu kvartİru"
       },
       {
        "kelime": "посмотре́ть матч",
        "ceviri": "Maçı izleyeceğim",
-       "okunus": "ya sabirAyus pasmatrEt matç"
+       "okunus": "ya sabirAyus pasmatrEt matç",
+       "kelimeOkunus": "pasmatrEt matç"
       },
       {
        "kelime": "научи́ться пла́вать",
        "ceviri": "Yüzmeyi öğreneceğim",
-       "okunus": "ya sabirAyus nauçİtsa plAvat"
+       "okunus": "ya sabirAyus nauçİtsa plAvat",
+       "kelimeOkunus": "nauçİtsa plAvat"
       },
       {
        "kelime": "прода́ть маши́ну",
        "ceviri": "Arabamı satacağım",
-       "okunus": "ya sabirAyus pradAt maşInu"
+       "okunus": "ya sabirAyus pradAt maşInu",
+       "kelimeOkunus": "pradAt maşInu"
       }
-     ]
+     ],
+     "kalipOkunus": "ya sabirAyus"
     },
     {
      "grup": "Flower 35 | Tavsiye",
@@ -1578,44 +2046,53 @@
       {
        "kelime": "пить бо́льше воды́",
        "ceviri": "Daha fazla su içmelisin",
-       "okunus": "tebE stOit pit bOlşe vadI"
+       "okunus": "tebE stOit pit bOlşe vadI",
+       "kelimeOkunus": "pit bOlşe vadI"
       },
       {
        "kelime": "сходи́ть к врачу́",
        "ceviri": "Doktora gitmelisin",
-       "okunus": "tebE stOit shadİt k vraçU"
+       "okunus": "tebE stOit shadİt k vraçU",
+       "kelimeOkunus": "shadİt k vraçU"
       },
       {
        "kelime": "ра́ньше ложи́ться спать",
        "ceviri": "Daha erken yatmalısın",
-       "okunus": "tebE stOit rAnşe lajItsa spat"
+       "okunus": "tebE stOit rAnşe lajItsa spat",
+       "kelimeOkunus": "rAnşe lajItsa spat"
       },
       {
        "kelime": "попро́бовать э́тот торт",
        "ceviri": "Bu pastayı denemelisin",
-       "okunus": "tebE stOit paprObavat Etat tort"
+       "okunus": "tebE stOit paprObavat Etat tort",
+       "kelimeOkunus": "paprObavat Etat tort"
       },
       {
        "kelime": "прочита́ть э́ту кни́гу",
        "ceviri": "Bu kitabı okumalısın",
-       "okunus": "tebE stOit praçitAt Etu knİgu"
+       "okunus": "tebE stOit praçitAt Etu knİgu",
+       "kelimeOkunus": "praçitAt Etu knİgu"
       },
       {
        "kelime": "позвони́ть ма́ме",
        "ceviri": "Anneni aramalısın",
-       "okunus": "tebE stOit pazvanİt mAme"
+       "okunus": "tebE stOit pazvanİt mAme",
+       "kelimeOkunus": "pazvanİt mAme"
       },
       {
        "kelime": "отдохну́ть сего́дня",
        "ceviri": "Bugün dinlenmelisin",
-       "okunus": "tebE stOit atdahnUt sevOdnya"
+       "okunus": "tebE stOit atdahnUt sevOdnya",
+       "kelimeOkunus": "atdahnUt sevOdnya"
       },
       {
        "kelime": "спроси́ть учи́теля",
        "ceviri": "Öğretmenine sormalısın",
-       "okunus": "tebE stOit sprasİt uçİtelya"
+       "okunus": "tebE stOit sprasİt uçİtelya",
+       "kelimeOkunus": "sprasİt uçİtelya"
       }
-     ]
+     ],
+     "kalipOkunus": "tebE stOit"
     },
     {
      "grup": "Flower 36 | Tavsiye",
@@ -1624,44 +2101,53 @@
       {
        "kelime": "так мно́го рабо́тать",
        "ceviri": "Bu kadar çok çalışmamalısın",
-       "okunus": "ne nAda tak mnOga rabOtat"
+       "okunus": "ne nAda tak mnOga rabOtat",
+       "kelimeOkunus": "tak mnOga rabOtat"
       },
       {
        "kelime": "есть так мно́го са́хара",
        "ceviri": "Bu kadar çok şeker yememelisin",
-       "okunus": "ne nAda yest tak mnOga sAhara"
+       "okunus": "ne nAda yest tak mnOga sAhara",
+       "kelimeOkunus": "yest tak mnOga sAhara"
       },
       {
        "kelime": "так бы́стро е́здить",
        "ceviri": "Bu kadar hızlı araba sürmemelisin",
-       "okunus": "ne nAda tak bIstra yEzdit"
+       "okunus": "ne nAda tak bIstra yEzdit",
+       "kelimeOkunus": "tak bIstra yEzdit"
       },
       {
        "kelime": "ложи́ться так по́здно",
        "ceviri": "Bu kadar geç yatmamalısın",
-       "okunus": "ne nAda lajItsa tak pOzna"
+       "okunus": "ne nAda lajItsa tak pOzna",
+       "kelimeOkunus": "lajItsa tak pOzna"
       },
       {
        "kelime": "волнова́ться",
        "ceviri": "Endişelenmene gerek yok",
-       "okunus": "ne nAda valnavAtsa"
+       "okunus": "ne nAda valnavAtsa",
+       "kelimeOkunus": "valnavAtsa"
       },
       {
        "kelime": "кури́ть",
        "ceviri": "Sigara içmemelisin",
-       "okunus": "ne nAda kurİt"
+       "okunus": "ne nAda kurİt",
+       "kelimeOkunus": "kurİt"
       },
       {
        "kelime": "пропуска́ть за́втрак",
        "ceviri": "Kahvaltıyı atlamamalısın",
-       "okunus": "ne nAda prapuskAt zAvtrak"
+       "okunus": "ne nAda prapuskAt zAvtrak",
+       "kelimeOkunus": "prapuskAt zAvtrak"
       },
       {
        "kelime": "ему́ ве́рить",
        "ceviri": "Ona inanmamalısın",
-       "okunus": "ne nAda yemU vErit"
+       "okunus": "ne nAda yemU vErit",
+       "kelimeOkunus": "yemU vErit"
       }
-     ]
+     ],
+     "kalipOkunus": "ne nAda"
     },
     {
      "grup": "Flower 37 | Tavsiye",
@@ -1670,44 +2156,53 @@
       {
        "kelime": "позвони́ть ему́?",
        "ceviri": "Onu arasam mı",
-       "okunus": "mOjet, mne pazvanİt yemU?"
+       "okunus": "mOjet, mne pazvanİt yemU?",
+       "kelimeOkunus": "pazvanİt yemU?"
       },
       {
        "kelime": "подожда́ть здесь?",
        "ceviri": "Burada mı beklesem",
-       "okunus": "mOjet, mne padajdAt zdes?"
+       "okunus": "mOjet, mne padajdAt zdes?",
+       "kelimeOkunus": "padajdAt zdes?"
       },
       {
        "kelime": "взять такси́?",
        "ceviri": "Taksiye mi binsem",
-       "okunus": "mOjet, mne vzyat taksİ?"
+       "okunus": "mOjet, mne vzyat taksİ?",
+       "kelimeOkunus": "vzyat taksİ?"
       },
       {
        "kelime": "приня́ть э́то предложе́ние?",
        "ceviri": "Bu teklifi kabul etsem mi",
-       "okunus": "mOjet, mne prinyAt Eta predlajEniye?"
+       "okunus": "mOjet, mne prinyAt Eta predlajEniye?",
+       "kelimeOkunus": "prinyAt Eta predlajEniye?"
       },
       {
        "kelime": "что́-нибудь принести́?",
        "ceviri": "Bir şey getireyim mi",
-       "okunus": "mOjet, mne şto-nibud prinestİ?"
+       "okunus": "mOjet, mne şto-nibud prinestİ?",
+       "kelimeOkunus": "şto-nibud prinestİ?"
       },
       {
        "kelime": "наде́ть ку́ртку?",
        "ceviri": "Mont giysem mi",
-       "okunus": "mOjet, mne nadEt kUrtku?"
+       "okunus": "mOjet, mne nadEt kUrtku?",
+       "kelimeOkunus": "nadEt kUrtku?"
       },
       {
        "kelime": "заказа́ть сто́лик?",
        "ceviri": "Masa ayırtsam mı",
-       "okunus": "mOjet, mne zakazAt stOlik?"
+       "okunus": "mOjet, mne zakazAt stOlik?",
+       "kelimeOkunus": "zakazAt stOlik?"
       },
       {
        "kelime": "сказа́ть ей?",
        "ceviri": "Ona söylesem mi",
-       "okunus": "mOjet, mne skazAt yey?"
+       "okunus": "mOjet, mne skazAt yey?",
+       "kelimeOkunus": "skazAt yey?"
       }
-     ]
+     ],
+     "kalipOkunus": "mOjet, mne"
     },
     {
      "grup": "Flower 38 | Zorunluluk",
@@ -1716,44 +2211,53 @@
       {
        "kelime": "идти́ на рабо́ту",
        "ceviri": "İşe gitmek zorundayım",
-       "okunus": "ya dOljen idtİ na rabOtu"
+       "okunus": "ya dOljen idtİ na rabOtu",
+       "kelimeOkunus": "idtİ na rabOtu"
       },
       {
        "kelime": "ра́но встава́ть",
        "ceviri": "Erken kalkmak zorundayım",
-       "okunus": "ya dOljen rAna vstavAt"
+       "okunus": "ya dOljen rAna vstavAt",
+       "kelimeOkunus": "rAna vstavAt"
       },
       {
        "kelime": "зако́нчить э́тот отчёт",
        "ceviri": "Bu raporu bitirmek zorundayım",
-       "okunus": "ya dOljen zakOnçit Etat atçOt"
+       "okunus": "ya dOljen zakOnçit Etat atçOt",
+       "kelimeOkunus": "zakOnçit Etat atçOt"
       },
       {
        "kelime": "заплати́ть за кварти́ру",
        "ceviri": "Kirayı ödemek zorundayım",
-       "okunus": "ya dOljen zaplatİt za kvartİru"
+       "okunus": "ya dOljen zaplatİt za kvartİru",
+       "kelimeOkunus": "zaplatİt za kvartİru"
       },
       {
        "kelime": "занима́ться сего́дня ве́чером",
        "ceviri": "Bu akşam ders çalışmak zorundayım",
-       "okunus": "ya dOljen zanimAtsa sevOdnya vEçeram"
+       "okunus": "ya dOljen zanimAtsa sevOdnya vEçeram",
+       "kelimeOkunus": "zanimAtsa sevOdnya vEçeram"
       },
       {
        "kelime": "уйти́ сейча́с",
        "ceviri": "Şimdi çıkmak zorundayım",
-       "okunus": "ya dOljen uytİ seyçAs"
+       "okunus": "ya dOljen uytİ seyçAs",
+       "kelimeOkunus": "uytİ seyçAs"
       },
       {
        "kelime": "носи́ть фо́рму",
        "ceviri": "Üniforma giymek zorundayım",
-       "okunus": "ya dOljen nasİt fOrmu"
+       "okunus": "ya dOljen nasİt fOrmu",
+       "kelimeOkunus": "nasİt fOrmu"
       },
       {
        "kelime": "е́хать на авто́бусе",
        "ceviri": "Otobüsle gitmek zorundayım",
-       "okunus": "ya dOljen yEhat na avtObuse"
+       "okunus": "ya dOljen yEhat na avtObuse",
+       "kelimeOkunus": "yEhat na avtObuse"
       }
-     ]
+     ],
+     "kalipOkunus": "ya dOljen"
     },
     {
      "grup": "Flower 39 | Zorunluluk",
@@ -1762,44 +2266,53 @@
       {
        "kelime": "приходи́ть",
        "ceviri": "Gelmek zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna prihadİt"
+       "okunus": "tebE ne abyazAtelna prihadİt",
+       "kelimeOkunus": "prihadİt"
       },
       {
        "kelime": "плати́ть за э́то",
        "ceviri": "Bunun için ödeme yapmak zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna platİt za Eta"
+       "okunus": "tebE ne abyazAtelna platİt za Eta",
+       "kelimeOkunus": "platİt za Eta"
       },
       {
        "kelime": "ждать меня́",
        "ceviri": "Beni beklemek zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna jdat menyA"
+       "okunus": "tebE ne abyazAtelna jdat menyA",
+       "kelimeOkunus": "jdat menyA"
       },
       {
        "kelime": "извиня́ться",
        "ceviri": "Özür dilemek zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna izvinyAtsa"
+       "okunus": "tebE ne abyazAtelna izvinyAtsa",
+       "kelimeOkunus": "izvinyAtsa"
       },
       {
        "kelime": "де́лать э́то сейча́с",
        "ceviri": "Bunu şimdi yapmak zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna dElat Eta seyçAs"
+       "okunus": "tebE ne abyazAtelna dElat Eta seyçAs",
+       "kelimeOkunus": "dElat Eta seyçAs"
       },
       {
        "kelime": "что́-то приноси́ть",
        "ceviri": "Bir şey getirmek zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna şto-to prinasİt"
+       "okunus": "tebE ne abyazAtelna şto-to prinasİt",
+       "kelimeOkunus": "şto-to prinasİt"
       },
       {
        "kelime": "рабо́тать в воскресе́нье",
        "ceviri": "Pazar günü çalışmak zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna rabOtat v vaskresEnye"
+       "okunus": "tebE ne abyazAtelna rabOtat v vaskresEnye",
+       "kelimeOkunus": "rabOtat v vaskresEnye"
       },
       {
        "kelime": "отвеча́ть сего́дня",
        "ceviri": "Bugün cevap vermek zorunda değilsin",
-       "okunus": "tebE ne abyazAtelna atveçAt sevOdnya"
+       "okunus": "tebE ne abyazAtelna atveçAt sevOdnya",
+       "kelimeOkunus": "atveçAt sevOdnya"
       }
-     ]
+     ],
+     "kalipOkunus": "tebE ne abyazAtelna"
     },
     {
      "grup": "Flower 40 | Zorunluluk",
@@ -1808,44 +2321,53 @@
       {
        "kelime": "быть осторо́жен",
        "ceviri": "Dikkatli olmalısın",
-       "okunus": "tı dOljen bıt astarOjen"
+       "okunus": "tı dOljen bıt astarOjen",
+       "kelimeOkunus": "bıt astarOjen"
       },
       {
        "kelime": "пристегну́ть реме́нь",
        "ceviri": "Emniyet kemerini takmalısın",
-       "okunus": "tı dOljen pristegnUt remEn"
+       "okunus": "tı dOljen pristegnUt remEn",
+       "kelimeOkunus": "pristegnUt remEn"
       },
       {
        "kelime": "останови́ться на кра́сный свет",
        "ceviri": "Kırmızı ışıkta durmalısın",
-       "okunus": "tı dOljen astanavİtsa na krAsnıy svet"
+       "okunus": "tı dOljen astanavİtsa na krAsnıy svet",
+       "kelimeOkunus": "astanavİtsa na krAsnıy svet"
       },
       {
        "kelime": "показа́ть биле́т",
        "ceviri": "Biletini göstermelisin",
-       "okunus": "tı dOljen pakazAt bilEt"
+       "okunus": "tı dOljen pakazAt bilEt",
+       "kelimeOkunus": "pakazAt bilEt"
       },
       {
        "kelime": "меня́ вы́слушать",
        "ceviri": "Beni dinlemelisin",
-       "okunus": "tı dOljen menyA vIsluşat"
+       "okunus": "tı dOljen menyA vIsluşat",
+       "kelimeOkunus": "menyA vIsluşat"
       },
       {
        "kelime": "быть здесь в де́вять",
        "ceviri": "Saat dokuzda burada olmalısın",
-       "okunus": "tı dOljen bıt zdes v dEvyat"
+       "okunus": "tı dOljen bıt zdes v dEvyat",
+       "kelimeOkunus": "bıt zdes v dEvyat"
       },
       {
        "kelime": "подписа́ть э́тот докуме́нт",
        "ceviri": "Bu belgeyi imzalamalısın",
-       "okunus": "tı dOljen padpisAt Etat dakumEnt"
+       "okunus": "tı dOljen padpisAt Etat dakumEnt",
+       "kelimeOkunus": "padpisAt Etat dakumEnt"
       },
       {
        "kelime": "сохрани́ть э́то в секре́те",
        "ceviri": "Bunu sır olarak saklamalısın",
-       "okunus": "tı dOljen sahranİt Eta v sekrEte"
+       "okunus": "tı dOljen sahranİt Eta v sekrEte",
+       "kelimeOkunus": "sahranİt Eta v sekrEte"
       }
-     ]
+     ],
+     "kalipOkunus": "tı dOljen"
     },
     {
      "grup": "Flower 41 | Zorunluluk",
@@ -1854,44 +2376,53 @@
       {
        "kelime": "кури́ть",
        "ceviri": "Burada sigara içilmez",
-       "okunus": "zdes nelzyA kurİt"
+       "okunus": "zdes nelzyA kurİt",
+       "kelimeOkunus": "kurİt"
       },
       {
        "kelime": "паркова́ться",
        "ceviri": "Buraya park edilmez",
-       "okunus": "zdes nelzyA parkavAtsa"
+       "okunus": "zdes nelzyA parkavAtsa",
+       "kelimeOkunus": "parkavAtsa"
       },
       {
        "kelime": "фотографи́ровать",
        "ceviri": "Burada fotoğraf çekilmez",
-       "okunus": "zdes nelzyA fatagrafİravat"
+       "okunus": "zdes nelzyA fatagrafİravat",
+       "kelimeOkunus": "fatagrafİravat"
       },
       {
        "kelime": "есть и пить",
        "ceviri": "Burada yiyip içilmez",
-       "okunus": "zdes nelzyA yest i pit"
+       "okunus": "zdes nelzyA yest i pit",
+       "kelimeOkunus": "yest i pit"
       },
       {
        "kelime": "бе́гать",
        "ceviri": "Burada koşulmaz",
-       "okunus": "zdes nelzyA bEgat"
+       "okunus": "zdes nelzyA bEgat",
+       "kelimeOkunus": "bEgat"
       },
       {
        "kelime": "купа́ться",
        "ceviri": "Burada yüzülmez",
-       "okunus": "zdes nelzyA kupAtsa"
+       "okunus": "zdes nelzyA kupAtsa",
+       "kelimeOkunus": "kupAtsa"
       },
       {
        "kelime": "гро́мко разгова́ривать",
        "ceviri": "Burada yüksek sesle konuşulmaz",
-       "okunus": "zdes nelzyA grOmka razgavArivat"
+       "okunus": "zdes nelzyA grOmka razgavArivat",
+       "kelimeOkunus": "grOmka razgavArivat"
       },
       {
        "kelime": "по́льзоваться телефо́ном",
        "ceviri": "Burada telefon kullanılmaz",
-       "okunus": "zdes nelzyA pOlzavatsa telefOnam"
+       "okunus": "zdes nelzyA pOlzavatsa telefOnam",
+       "kelimeOkunus": "pOlzavatsa telefOnam"
       }
-     ]
+     ],
+     "kalipOkunus": "zdes nelzyA"
     },
     {
      "grup": "Flower 42 | Kibar istek",
@@ -1900,44 +2431,53 @@
       {
        "kelime": "ча́шку ко́фе",
        "ceviri": "Bir fincan kahve alabilir miyim lütfen",
-       "okunus": "dAyte, pajAluysta, çAşku kOfe"
+       "okunus": "dAyte, pajAluysta, çAşku kOfe",
+       "kelimeOkunus": "çAşku kOfe"
       },
       {
        "kelime": "буты́лку воды́",
        "ceviri": "Bir şişe su alabilir miyim lütfen",
-       "okunus": "dAyte, pajAluysta, butIlku vadI"
+       "okunus": "dAyte, pajAluysta, butIlku vadI",
+       "kelimeOkunus": "butIlku vadI"
       },
       {
        "kelime": "ры́бу",
        "ceviri": "Balığı alayım lütfen",
-       "okunus": "dAyte, pajAluysta, rIbu"
+       "okunus": "dAyte, pajAluysta, rIbu",
+       "kelimeOkunus": "rIbu"
       },
       {
        "kelime": "биле́т до Изми́ра",
        "ceviri": "İzmir'e bir bilet lütfen",
-       "okunus": "dAyte, pajAluysta, bilEt da izmİra"
+       "okunus": "dAyte, pajAluysta, bilEt da izmİra",
+       "kelimeOkunus": "bilEt da izmİra"
       },
       {
        "kelime": "счёт",
        "ceviri": "Hesabı alabilir miyim lütfen",
-       "okunus": "dAyte, pajAluysta, sçot"
+       "okunus": "dAyte, pajAluysta, sçot",
+       "kelimeOkunus": "sçot"
       },
       {
        "kelime": "меню́",
        "ceviri": "Menüyü alabilir miyim lütfen",
-       "okunus": "dAyte, pajAluysta, menyU"
+       "okunus": "dAyte, pajAluysta, menyU",
+       "kelimeOkunus": "menyU"
       },
       {
        "kelime": "вот э́тот",
        "ceviri": "Şundan verir misiniz lütfen",
-       "okunus": "dAyte, pajAluysta, vot Etat"
+       "okunus": "dAyte, pajAluysta, vot Etat",
+       "kelimeOkunus": "vot Etat"
       },
       {
        "kelime": "ма́ленький капучи́но",
        "ceviri": "Küçük bir kapuçino lütfen",
-       "okunus": "dAyte, pajAluysta, mAlenkiy kapuçİna"
+       "okunus": "dAyte, pajAluysta, mAlenkiy kapuçİna",
+       "kelimeOkunus": "mAlenkiy kapuçİna"
       }
-     ]
+     ],
+     "kalipOkunus": "dAyte, pajAluysta,"
     },
     {
      "grup": "Flower 43 | Kibar istek",
@@ -1946,44 +2486,53 @@
       {
        "kelime": "заброни́ровать но́мер",
        "ceviri": "Bir oda ayırtmak isterim",
-       "okunus": "ya bı hatEl zabranİravat nOmer"
+       "okunus": "ya bı hatEl zabranİravat nOmer",
+       "kelimeOkunus": "zabranİravat nOmer"
       },
       {
        "kelime": "навести́ть тебя́",
        "ceviri": "Seni ziyaret etmek isterim",
-       "okunus": "ya bı hatEl navestİt tebyA"
+       "okunus": "ya bı hatEl navestİt tebyA",
+       "kelimeOkunus": "navestİt tebyA"
       },
       {
        "kelime": "узна́ть бо́льше",
        "ceviri": "Daha fazlasını öğrenmek isterim",
-       "okunus": "ya bı hatEl uznAt bOlşe"
+       "okunus": "ya bı hatEl uznAt bOlşe",
+       "kelimeOkunus": "uznAt bOlşe"
       },
       {
        "kelime": "заплати́ть ка́ртой",
        "ceviri": "Kartla ödemek isterim",
-       "okunus": "ya bı hatEl zaplatİt kArtay"
+       "okunus": "ya bı hatEl zaplatİt kArtay",
+       "kelimeOkunus": "zaplatİt kArtay"
       },
       {
        "kelime": "поговори́ть с администра́тором",
        "ceviri": "Müdürle konuşmak isterim",
-       "okunus": "ya bı hatEl pagavarİt s administrAtaram"
+       "okunus": "ya bı hatEl pagavarİt s administrAtaram",
+       "kelimeOkunus": "pagavarİt s administrAtaram"
       },
       {
        "kelime": "приме́рить э́то",
        "ceviri": "Bunu denemek isterim",
-       "okunus": "ya bı hatEl primErit Eta"
+       "okunus": "ya bı hatEl primErit Eta",
+       "kelimeOkunus": "primErit Eta"
       },
       {
        "kelime": "ко́е-что сказа́ть",
        "ceviri": "Bir şey söylemek isterim",
-       "okunus": "ya bı hatEl kOye-şto skazAt"
+       "okunus": "ya bı hatEl kOye-şto skazAt",
+       "kelimeOkunus": "kOye-şto skazAt"
       },
       {
        "kelime": "прийти́ на встре́чу",
        "ceviri": "Toplantıya katılmak isterim",
-       "okunus": "ya bı hatEl priytİ na vstrEçu"
+       "okunus": "ya bı hatEl priytİ na vstrEçu",
+       "kelimeOkunus": "priytİ na vstrEçu"
       }
-     ]
+     ],
+     "kalipOkunus": "ya bı hatEl"
     },
     {
      "grup": "Flower 44 | Şu anda",
@@ -1992,44 +2541,53 @@
       {
        "kelime": "рабо́таю",
        "ceviri": "Şu anda çalışıyorum",
-       "okunus": "seyçAs ya rabOtayu"
+       "okunus": "seyçAs ya rabOtayu",
+       "kelimeOkunus": "rabOtayu"
       },
       {
        "kelime": "гото́влю у́жин",
        "ceviri": "Şu anda akşam yemeği yapıyorum",
-       "okunus": "seyçAs ya gatOvlyu Ujın"
+       "okunus": "seyçAs ya gatOvlyu Ujın",
+       "kelimeOkunus": "gatOvlyu Ujın"
       },
       {
        "kelime": "в авто́бусе",
        "ceviri": "Şu anda otobüsteyim",
-       "okunus": "seyçAs ya v avtObuse"
+       "okunus": "seyçAs ya v avtObuse",
+       "kelimeOkunus": "v avtObuse"
       },
       {
        "kelime": "смотрю́ телеви́зор",
        "ceviri": "Şu anda televizyon izliyorum",
-       "okunus": "seyçAs ya smatryU televİzar"
+       "okunus": "seyçAs ya smatryU televİzar",
+       "kelimeOkunus": "smatryU televİzar"
       },
       {
        "kelime": "разгова́риваю с нача́льником",
        "ceviri": "Şu anda patronumla konuşuyorum",
-       "okunus": "seyçAs ya razgavArivayu s naçAlnikam"
+       "okunus": "seyçAs ya razgavArivayu s naçAlnikam",
+       "kelimeOkunus": "razgavArivayu s naçAlnikam"
       },
       {
        "kelime": "жду такси́",
        "ceviri": "Şu anda taksi bekliyorum",
-       "okunus": "seyçAs ya jdu taksİ"
+       "okunus": "seyçAs ya jdu taksİ",
+       "kelimeOkunus": "jdu taksİ"
       },
       {
        "kelime": "обе́даю",
        "ceviri": "Şu anda öğle yemeği yiyorum",
-       "okunus": "seyçAs ya abEdayu"
+       "okunus": "seyçAs ya abEdayu",
+       "kelimeOkunus": "abEdayu"
       },
       {
        "kelime": "за рулём",
        "ceviri": "Şu anda araba kullanıyorum",
-       "okunus": "seyçAs ya za rulyOm"
+       "okunus": "seyçAs ya za rulyOm",
+       "kelimeOkunus": "za rulyOm"
       }
-     ]
+     ],
+     "kalipOkunus": "seyçAs ya"
     },
     {
      "grup": "Flower 45 | Şu anda",
@@ -2038,44 +2596,53 @@
       {
        "kelime": "де́лаешь?",
        "ceviri": "Ne yapıyorsun",
-       "okunus": "şto tı dElayeş?"
+       "okunus": "şto tı dElayeş?",
+       "kelimeOkunus": "dElayeş?"
       },
       {
        "kelime": "чита́ешь?",
        "ceviri": "Ne okuyorsun",
-       "okunus": "şto tı çitAyeş?"
+       "okunus": "şto tı çitAyeş?",
+       "kelimeOkunus": "çitAyeş?"
       },
       {
        "kelime": "смо́тришь?",
        "ceviri": "Ne izliyorsun",
-       "okunus": "şto tı smOtriş?"
+       "okunus": "şto tı smOtriş?",
+       "kelimeOkunus": "smOtriş?"
       },
       {
        "kelime": "гото́вишь?",
        "ceviri": "Ne pişiriyorsun",
-       "okunus": "şto tı gatOviş?"
+       "okunus": "şto tı gatOviş?",
+       "kelimeOkunus": "gatOviş?"
       },
       {
        "kelime": "хо́чешь?",
        "ceviri": "Ne istiyorsun",
-       "okunus": "şto tı hOçeş?"
+       "okunus": "şto tı hOçeş?",
+       "kelimeOkunus": "hOçeş?"
       },
       {
        "kelime": "ешь на за́втрак?",
        "ceviri": "Kahvaltıda ne yersin",
-       "okunus": "şto tı yeş na zAvtrak?"
+       "okunus": "şto tı yeş na zAvtrak?",
+       "kelimeOkunus": "yeş na zAvtrak?"
       },
       {
        "kelime": "де́лаешь по выходны́м?",
        "ceviri": "Hafta sonları ne yaparsın",
-       "okunus": "şto tı dElayeş pa vıhadnIm?"
+       "okunus": "şto tı dElayeş pa vıhadnIm?",
+       "kelimeOkunus": "dElayeş pa vıhadnIm?"
       },
       {
        "kelime": "и́щешь?",
        "ceviri": "Ne arıyorsun",
-       "okunus": "şto tı İşeş?"
+       "okunus": "şto tı İşeş?",
+       "kelimeOkunus": "İşeş?"
       }
-     ]
+     ],
+     "kalipOkunus": "şto tı"
     },
     {
      "grup": "Flower 46 | Şu anda",
@@ -2084,44 +2651,53 @@
       {
        "kelime": "спит",
        "ceviri": "O hâlâ uyuyor",
-       "okunus": "anA vsyo yeşO spit"
+       "okunus": "anA vsyo yeşO spit",
+       "kelimeOkunus": "spit"
       },
       {
        "kelime": "на рабо́те",
        "ceviri": "O hâlâ işte",
-       "okunus": "anA vsyo yeşO na rabOte"
+       "okunus": "anA vsyo yeşO na rabOte",
+       "kelimeOkunus": "na rabOte"
       },
       {
        "kelime": "говори́т по телефо́ну",
        "ceviri": "O hâlâ telefonda konuşuyor",
-       "okunus": "anA vsyo yeşO gavarİt pa telefOnu"
+       "okunus": "anA vsyo yeşO gavarİt pa telefOnu",
+       "kelimeOkunus": "gavarİt pa telefOnu"
       },
       {
        "kelime": "в ду́ше",
        "ceviri": "O hâlâ duşta",
-       "okunus": "anA vsyo yeşO v dUşe"
+       "okunus": "anA vsyo yeşO v dUşe",
+       "kelimeOkunus": "v dUşe"
       },
       {
        "kelime": "се́рдится на меня́",
        "ceviri": "O hâlâ bana kızgın",
-       "okunus": "anA vsyo yeşO sErditsa na menyA"
+       "okunus": "anA vsyo yeşO sErditsa na menyA",
+       "kelimeOkunus": "sErditsa na menyA"
       },
       {
        "kelime": "у́чит францу́зский",
        "ceviri": "O hâlâ Fransızca öğreniyor",
-       "okunus": "anA vsyo yeşO Uçit frantsUzskiy"
+       "okunus": "anA vsyo yeşO Uçit frantsUzskiy",
+       "kelimeOkunus": "Uçit frantsUzskiy"
       },
       {
        "kelime": "и́щет рабо́ту",
        "ceviri": "O hâlâ iş arıyor",
-       "okunus": "anA vsyo yeşO İşet rabOtu"
+       "okunus": "anA vsyo yeşO İşet rabOtu",
+       "kelimeOkunus": "İşet rabOtu"
       },
       {
        "kelime": "ждёт на у́лице",
        "ceviri": "O hâlâ dışarıda bekliyor",
-       "okunus": "anA vsyo yeşO jdyot na Ulitse"
+       "okunus": "anA vsyo yeşO jdyot na Ulitse",
+       "kelimeOkunus": "jdyot na Ulitse"
       }
-     ]
+     ],
+     "kalipOkunus": "anA vsyo yeşO"
     },
     {
      "grup": "Flower 47 | Rica ve emir",
@@ -2130,44 +2706,53 @@
       {
        "kelime": "сади́тесь",
        "ceviri": "Lütfen oturun",
-       "okunus": "pajAluysta, sadİtes"
+       "okunus": "pajAluysta, sadİtes",
+       "kelimeOkunus": "sadİtes"
       },
       {
        "kelime": "входи́те",
        "ceviri": "Lütfen içeri gelin",
-       "okunus": "pajAluysta, vhadİte"
+       "okunus": "pajAluysta, vhadİte",
+       "kelimeOkunus": "vhadİte"
       },
       {
        "kelime": "помоги́те мне",
        "ceviri": "Lütfen bana yardım edin",
-       "okunus": "pajAluysta, pamagİte mne"
+       "okunus": "pajAluysta, pamagİte mne",
+       "kelimeOkunus": "pamagİte mne"
       },
       {
        "kelime": "перезвони́те мне",
        "ceviri": "Lütfen beni geri arayın",
-       "okunus": "pajAluysta, perezvanİte mne"
+       "okunus": "pajAluysta, perezvanİte mne",
+       "kelimeOkunus": "perezvanİte mne"
       },
       {
        "kelime": "поти́ше",
        "ceviri": "Lütfen sessiz olun",
-       "okunus": "pajAluysta, patİşe"
+       "okunus": "pajAluysta, patİşe",
+       "kelimeOkunus": "patİşe"
       },
       {
        "kelime": "закро́йте дверь",
        "ceviri": "Lütfen kapıyı kapatın",
-       "okunus": "pajAluysta, zakrOyte dver"
+       "okunus": "pajAluysta, zakrOyte dver",
+       "kelimeOkunus": "zakrOyte dver"
       },
       {
        "kelime": "подожди́те здесь",
        "ceviri": "Lütfen burada bekleyin",
-       "okunus": "pajAluysta, padajdİte zdes"
+       "okunus": "pajAluysta, padajdİte zdes",
+       "kelimeOkunus": "padajdİte zdes"
       },
       {
        "kelime": "говори́те ме́дленнее",
        "ceviri": "Lütfen daha yavaş konuşun",
-       "okunus": "pajAluysta, gavarİte mEdlenneye"
+       "okunus": "pajAluysta, gavarİte mEdlenneye",
+       "kelimeOkunus": "gavarİte mEdlenneye"
       }
-     ]
+     ],
+     "kalipOkunus": "pajAluysta,"
     },
     {
      "grup": "Flower 48 | Rica ve emir",
@@ -2176,44 +2761,53 @@
       {
        "kelime": "волну́йся",
        "ceviri": "Endişelenme",
-       "okunus": "ne valnUysya"
+       "okunus": "ne valnUysya",
+       "kelimeOkunus": "valnUysya"
       },
       {
        "kelime": "опа́здывай",
        "ceviri": "Geç kalma",
-       "okunus": "ne apAzdıvay"
+       "okunus": "ne apAzdıvay",
+       "kelimeOkunus": "apAzdıvay"
       },
       {
        "kelime": "тро́гай э́то",
        "ceviri": "Ona dokunma",
-       "okunus": "ne trOgay Eta"
+       "okunus": "ne trOgay Eta",
+       "kelimeOkunus": "trOgay Eta"
       },
       {
        "kelime": "забыва́й ключи́",
        "ceviri": "Anahtarlarını unutma",
-       "okunus": "ne zabıvAy klyuçİ"
+       "okunus": "ne zabıvAy klyuçİ",
+       "kelimeOkunus": "zabıvAy klyuçİ"
       },
       {
        "kelime": "ешь э́то",
        "ceviri": "Onu yeme",
-       "okunus": "ne yeş Eta"
+       "okunus": "ne yeş Eta",
+       "kelimeOkunus": "yeş Eta"
       },
       {
        "kelime": "открыва́й окно́",
        "ceviri": "Pencereyi açma",
-       "okunus": "ne atkrıvAy aknO"
+       "okunus": "ne atkrıvAy aknO",
+       "kelimeOkunus": "atkrıvAy aknO"
       },
       {
        "kelime": "звони́ мне сего́дня ве́чером",
        "ceviri": "Bu akşam beni arama",
-       "okunus": "ne zvanİ mne sevOdnya vEçeram"
+       "okunus": "ne zvanİ mne sevOdnya vEçeram",
+       "kelimeOkunus": "zvanİ mne sevOdnya vEçeram"
       },
       {
        "kelime": "говори́ ему́",
        "ceviri": "Ona söyleme",
-       "okunus": "ne gavarİ yemU"
+       "okunus": "ne gavarİ yemU",
+       "kelimeOkunus": "gavarİ yemU"
       }
-     ]
+     ],
+     "kalipOkunus": "ne"
     },
     {
      "grup": "Flower 49 | Rica ve emir",
@@ -2222,44 +2816,53 @@
       {
        "kelime": "говори́ть",
        "ceviri": "Konuşmayı bırak",
-       "okunus": "hvAtit gavarİt"
+       "okunus": "hvAtit gavarİt",
+       "kelimeOkunus": "gavarİt"
       },
       {
        "kelime": "так бы́стро есть",
        "ceviri": "Bu kadar hızlı yemeyi bırak",
-       "okunus": "hvAtit tak bIstra yest"
+       "okunus": "hvAtit tak bIstra yest",
+       "kelimeOkunus": "tak bIstra yest"
       },
       {
        "kelime": "смотре́ть на меня́",
        "ceviri": "Bana bakmayı bırak",
-       "okunus": "hvAtit smatrEt na menyA"
+       "okunus": "hvAtit smatrEt na menyA",
+       "kelimeOkunus": "smatrEt na menyA"
       },
       {
        "kelime": "пла́кать",
        "ceviri": "Ağlamayı bırak",
-       "okunus": "hvAtit plAkat"
+       "okunus": "hvAtit plAkat",
+       "kelimeOkunus": "plAkat"
       },
       {
        "kelime": "кури́ть",
        "ceviri": "Sigarayı bırak",
-       "okunus": "hvAtit kurİt"
+       "okunus": "hvAtit kurİt",
+       "kelimeOkunus": "kurİt"
       },
       {
        "kelime": "сме́яться надо мной",
        "ceviri": "Bana gülmeyi bırak",
-       "okunus": "hvAtit smEyatsa nada mnoy"
+       "okunus": "hvAtit smEyatsa nada mnoy",
+       "kelimeOkunus": "smEyatsa nada mnoy"
       },
       {
        "kelime": "ходи́ть за мной",
        "ceviri": "Beni takip etmeyi bırak",
-       "okunus": "hvAtit hadİt za mnoy"
+       "okunus": "hvAtit hadİt za mnoy",
+       "kelimeOkunus": "hadİt za mnoy"
       },
       {
        "kelime": "жа́ловаться",
        "ceviri": "Şikâyet etmeyi bırak",
-       "okunus": "hvAtit jAlavatsa"
+       "okunus": "hvAtit jAlavatsa",
+       "kelimeOkunus": "jAlavatsa"
       }
-     ]
+     ],
+     "kalipOkunus": "hvAtit"
     },
     {
      "grup": "Flower 50 | Rica ve emir",
@@ -2268,44 +2871,53 @@
       {
        "kelime": "в том же ду́хе",
        "ceviri": "Böyle devam et",
-       "okunus": "pradaljAy v tom je dUhe"
+       "okunus": "pradaljAy v tom je dUhe",
+       "kelimeOkunus": "v tom je dUhe"
       },
       {
        "kelime": "стара́ться",
        "ceviri": "Denemeye devam et",
-       "okunus": "pradaljAy starAtsa"
+       "okunus": "pradaljAy starAtsa",
+       "kelimeOkunus": "starAtsa"
       },
       {
        "kelime": "идти́",
        "ceviri": "Yürümeye devam et",
-       "okunus": "pradaljAy idtİ"
+       "okunus": "pradaljAy idtİ",
+       "kelimeOkunus": "idtİ"
       },
       {
        "kelime": "занима́ться",
        "ceviri": "Ders çalışmaya devam et",
-       "okunus": "pradaljAy zanimAtsa"
+       "okunus": "pradaljAy zanimAtsa",
+       "kelimeOkunus": "zanimAtsa"
       },
       {
        "kelime": "улыба́ться",
        "ceviri": "Gülümsemeye devam et",
-       "okunus": "pradaljAy ulıbAtsa"
+       "okunus": "pradaljAy ulıbAtsa",
+       "kelimeOkunus": "ulıbAtsa"
       },
       {
        "kelime": "практикова́ться",
        "ceviri": "Pratik yapmaya devam et",
-       "okunus": "pradaljAy praktikavAtsa"
+       "okunus": "pradaljAy praktikavAtsa",
+       "kelimeOkunus": "praktikavAtsa"
       },
       {
        "kelime": "чита́ть",
        "ceviri": "Okumaya devam et",
-       "okunus": "pradaljAy çitAt"
+       "okunus": "pradaljAy çitAt",
+       "kelimeOkunus": "çitAt"
       },
       {
        "kelime": "расска́зывать",
        "ceviri": "Anlatmaya devam et",
-       "okunus": "pradaljAy rasskAzıvat"
+       "okunus": "pradaljAy rasskAzıvat",
+       "kelimeOkunus": "rasskAzıvat"
       }
-     ]
+     ],
+     "kalipOkunus": "pradaljAy"
     },
     {
      "grup": "Flower 51 | Rica ve emir",
@@ -2314,42 +2926,57 @@
       {
        "kelime": "пойдём",
        "ceviri": "Hadi gidelim",
-       "okunus": "davAy paydyOm"
+       "okunus": "davAy paydyOm",
+       "kelimeOkunus": "paydyOm"
       },
       {
        "kelime": "что́-нибудь съеди́м",
        "ceviri": "Hadi bir şeyler yiyelim",
-       "okunus": "davAy şto-nibud syedİm"
+       "okunus": "davAy şto-nibud syedİm",
+       "kelimeOkunus": "şto-nibud syedİm"
       },
       {
        "kelime": "начнём сейча́с",
        "ceviri": "Hadi şimdi başlayalım",
-       "okunus": "davAy naçnyOm seyçAs"
+       "okunus": "davAy naçnyOm seyçAs",
+       "kelimeOkunus": "naçnyOm seyçAs"
       },
       {
        "kelime": "сде́лаем переры́в",
        "ceviri": "Hadi mola verelim",
-       "okunus": "davAy sdElayem pererIv"
+       "okunus": "davAy sdElayem pererIv",
+       "kelimeOkunus": "sdElayem pererIv"
       },
       {
        "kelime": "посмо́трим фильм",
        "ceviri": "Hadi film izleyelim",
-       "okunus": "davAy pasmOtrim film"
+       "okunus": "davAy pasmOtrim film",
+       "kelimeOkunus": "pasmOtrim film"
       },
       {
        "kelime": "пое́дем на пляж",
        "ceviri": "Hadi sahile gidelim",
-       "okunus": "davAy payEdem na plyaj"
+       "okunus": "davAy payEdem na plyaj",
+       "kelimeOkunus": "payEdem na plyaj"
       },
       {
        "kelime": "зака́жем пи́ццу",
        "ceviri": "Hadi pizza söyleyelim",
-       "okunus": "davAy zakAjem pİtstsu"
+       "okunus": "davAy zakAjem pİtstsu",
+       "kelimeOkunus": "zakAjem pİtstsu"
       },
       {
        "kelime": "попро́буем ещё раз",
        "ceviri": "Hadi tekrar deneyelim",
-       "okunus": "davAy paprObuyem yeşO raz"
+       "okunus": "davAy paprObuyem yeşO raz",
+       "kelimeOkunus": "paprObuyem yeşO raz"
+      }
+     ],
+     "kalipOkunus": "davAy",
+     "harfDamlasi": [
+      {
+       "harf": "Ъ",
+       "okunus": "sert işaret (ses yok)"
       }
      ]
     },
@@ -2360,44 +2987,53 @@
       {
        "kelime": "живёшь?",
        "ceviri": "Nerede yaşıyorsun",
-       "okunus": "gde tı jıvyOş?"
+       "okunus": "gde tı jıvyOş?",
+       "kelimeOkunus": "jıvyOş?"
       },
       {
        "kelime": "рабо́таешь?",
        "ceviri": "Nerede çalışıyorsun",
-       "okunus": "gde tı rabOtayeş?"
+       "okunus": "gde tı rabOtayeş?",
+       "kelimeOkunus": "rabOtayeş?"
       },
       {
        "kelime": "у́чишься?",
        "ceviri": "Nerede okuyorsun",
-       "okunus": "gde tı Uçişsya?"
+       "okunus": "gde tı Uçişsya?",
+       "kelimeOkunus": "Uçişsya?"
       },
       {
        "kelime": "обы́чно обе́даешь?",
        "ceviri": "Öğle yemeğini genelde nerede yersin",
-       "okunus": "gde tı abIçna abEdayeş?"
+       "okunus": "gde tı abIçna abEdayeş?",
+       "kelimeOkunus": "abIçna abEdayeş?"
       },
       {
        "kelime": "покупа́ешь оде́жду?",
        "ceviri": "Kıyafetlerini nereden alırsın",
-       "okunus": "gde tı pakupAyeş adEjdu?"
+       "okunus": "gde tı pakupAyeş adEjdu?",
+       "kelimeOkunus": "pakupAyeş adEjdu?"
       },
       {
        "kelime": "занима́ешься спо́ртом?",
        "ceviri": "Nerede spor yapıyorsun",
-       "okunus": "gde tı zanimAyeşsya spOrtam?"
+       "okunus": "gde tı zanimAyeşsya spOrtam?",
+       "kelimeOkunus": "zanimAyeşsya spOrtam?"
       },
       {
        "kelime": "был вчера́?",
        "ceviri": "Dün neredeydin",
-       "okunus": "gde tı bıl vçerA?"
+       "okunus": "gde tı bıl vçerA?",
+       "kelimeOkunus": "bıl vçerA?"
       },
       {
        "kelime": "сейча́с?",
        "ceviri": "Şu an neredesin",
-       "okunus": "gde tı seyçAs?"
+       "okunus": "gde tı seyçAs?",
+       "kelimeOkunus": "seyçAs?"
       }
-     ]
+     ],
+     "kalipOkunus": "gde tı"
     },
     {
      "grup": "Flower 53 | Soru kelimeleri",
@@ -2406,44 +3042,53 @@
       {
        "kelime": "идёшь?",
        "ceviri": "Nereye gidiyorsun",
-       "okunus": "kudA tı idyOş?"
+       "okunus": "kudA tı idyOş?",
+       "kelimeOkunus": "idyOş?"
       },
       {
        "kelime": "е́дешь в о́тпуск?",
        "ceviri": "Tatile nereye gidiyorsun",
-       "okunus": "kudA tı yEdeş v Otpusk?"
+       "okunus": "kudA tı yEdeş v Otpusk?",
+       "kelimeOkunus": "yEdeş v Otpusk?"
       },
       {
        "kelime": "хо́чешь пойти́?",
        "ceviri": "Nereye gitmek istiyorsun",
-       "okunus": "kudA tı hOçeş paytİ?"
+       "okunus": "kudA tı hOçeş paytİ?",
+       "kelimeOkunus": "hOçeş paytİ?"
       },
       {
        "kelime": "пое́дешь ле́том?",
        "ceviri": "Yazın nereye gideceksin",
-       "okunus": "kudA tı payEdeş lEtam?"
+       "okunus": "kudA tı payEdeş lEtam?",
+       "kelimeOkunus": "payEdeş lEtam?"
       },
       {
        "kelime": "так спеши́шь?",
        "ceviri": "Nereye böyle acele ediyorsun",
-       "okunus": "kudA tı tak speşIş?"
+       "okunus": "kudA tı tak speşIş?",
+       "kelimeOkunus": "tak speşIş?"
       },
       {
        "kelime": "положи́л ключи́?",
        "ceviri": "Anahtarları nereye koydun",
-       "okunus": "kudA tı palajIl klyuçİ?"
+       "okunus": "kudA tı palajIl klyuçİ?",
+       "kelimeOkunus": "palajIl klyuçİ?"
       },
       {
        "kelime": "ходи́л вчера́?",
        "ceviri": "Dün nereye gittin",
-       "okunus": "kudA tı hadİl vçerA?"
+       "okunus": "kudA tı hadİl vçerA?",
+       "kelimeOkunus": "hadİl vçerA?"
       },
       {
        "kelime": "смо́тришь?",
        "ceviri": "Nereye bakıyorsun",
-       "okunus": "kudA tı smOtriş?"
+       "okunus": "kudA tı smOtriş?",
+       "kelimeOkunus": "smOtriş?"
       }
-     ]
+     ],
+     "kalipOkunus": "kudA tı"
     },
     {
      "grup": "Flower 54 | Soru kelimeleri",
@@ -2452,44 +3097,53 @@
       {
        "kelime": "встаёшь?",
        "ceviri": "Ne zaman kalkarsın",
-       "okunus": "kagdA tı vstayOş?"
+       "okunus": "kagdA tı vstayOş?",
+       "kelimeOkunus": "vstayOş?"
       },
       {
        "kelime": "зака́нчиваешь рабо́ту?",
        "ceviri": "İşi ne zaman bitirirsin",
-       "okunus": "kagdA tı zakAnçivayeş rabOtu?"
+       "okunus": "kagdA tı zakAnçivayeş rabOtu?",
+       "kelimeOkunus": "zakAnçivayeş rabOtu?"
       },
       {
        "kelime": "ложи́шься спать?",
        "ceviri": "Ne zaman yatarsın",
-       "okunus": "kagdA tı lajIşsya spat?"
+       "okunus": "kagdA tı lajIşsya spat?",
+       "kelimeOkunus": "lajIşsya spat?"
       },
       {
        "kelime": "обе́даешь?",
        "ceviri": "Ne zaman öğle yemeği yersin",
-       "okunus": "kagdA tı abEdayeş?"
+       "okunus": "kagdA tı abEdayeş?",
+       "kelimeOkunus": "abEdayeş?"
       },
       {
        "kelime": "хо́чешь нача́ть?",
        "ceviri": "Ne zaman başlamak istiyorsun",
-       "okunus": "kagdA tı hOçeş naçAt?"
+       "okunus": "kagdA tı hOçeş naçAt?",
+       "kelimeOkunus": "hOçeş naçAt?"
       },
       {
        "kelime": "ви́дишь семью́?",
        "ceviri": "Aileni ne zaman görürsün",
-       "okunus": "kagdA tı vİdiş semyU?"
+       "okunus": "kagdA tı vİdiş semyU?",
+       "kelimeOkunus": "vİdiş semyU?"
       },
       {
        "kelime": "хо́дишь в спортза́л?",
        "ceviri": "Spor salonuna ne zaman gidersin",
-       "okunus": "kagdA tı hOdiş v spartzAl?"
+       "okunus": "kagdA tı hOdiş v spartzAl?",
+       "kelimeOkunus": "hOdiş v spartzAl?"
       },
       {
        "kelime": "уезжа́ешь?",
        "ceviri": "Ne zaman gidiyorsun",
-       "okunus": "kagdA tı uyezjAyeş?"
+       "okunus": "kagdA tı uyezjAyeş?",
+       "kelimeOkunus": "uyezjAyeş?"
       }
-     ]
+     ],
+     "kalipOkunus": "kagdA tı"
     },
     {
      "grup": "Flower 55 | Soru kelimeleri",
@@ -2498,44 +3152,53 @@
       {
        "kelime": "опозда́л?",
        "ceviri": "Neden geç kaldın",
-       "okunus": "paçemU tı apazdAl?"
+       "okunus": "paçemU tı apazdAl?",
+       "kelimeOkunus": "apazdAl?"
       },
       {
        "kelime": "се́рдишься?",
        "ceviri": "Neden kızgınsın",
-       "okunus": "paçemU tı sErdişsya?"
+       "okunus": "paçemU tı sErdişsya?",
+       "kelimeOkunus": "sErdişsya?"
       },
       {
        "kelime": "тако́й ти́хий?",
        "ceviri": "Neden bu kadar sessizsin",
-       "okunus": "paçemU tı takOy tİhiy?"
+       "okunus": "paçemU tı takOy tİhiy?",
+       "kelimeOkunus": "takOy tİhiy?"
       },
       {
        "kelime": "здесь?",
        "ceviri": "Neden buradasın",
-       "okunus": "paçemU tı zdes?"
+       "okunus": "paçemU tı zdes?",
+       "kelimeOkunus": "zdes?"
       },
       {
        "kelime": "смеёшься?",
        "ceviri": "Neden gülüyorsun",
-       "okunus": "paçemU tı smeyOşsya?"
+       "okunus": "paçemU tı smeyOşsya?",
+       "kelimeOkunus": "smeyOşsya?"
       },
       {
        "kelime": "ещё не спишь?",
        "ceviri": "Neden hâlâ uyanıksın",
-       "okunus": "paçemU tı yeşO ne spiş?"
+       "okunus": "paçemU tı yeşO ne spiş?",
+       "kelimeOkunus": "yeşO ne spiş?"
       },
       {
        "kelime": "ухо́дишь?",
        "ceviri": "Neden gidiyorsun",
-       "okunus": "paçemU tı uhOdiş?"
+       "okunus": "paçemU tı uhOdiş?",
+       "kelimeOkunus": "uhOdiş?"
       },
       {
        "kelime": "так уста́л?",
        "ceviri": "Neden bu kadar yorgunsun",
-       "okunus": "paçemU tı tak ustAl?"
+       "okunus": "paçemU tı tak ustAl?",
+       "kelimeOkunus": "tak ustAl?"
       }
-     ]
+     ],
+     "kalipOkunus": "paçemU tı"
     },
     {
      "grup": "Flower 56 | Soru kelimeleri",
@@ -2544,44 +3207,53 @@
       {
        "kelime": "добира́ешься до рабо́ты?",
        "ceviri": "İşe nasıl gidersin",
-       "okunus": "kak tı dabirAyeşsya da rabOtı?"
+       "okunus": "kak tı dabirAyeşsya da rabOtı?",
+       "kelimeOkunus": "dabirAyeşsya da rabOtı?"
       },
       {
        "kelime": "себя́ чу́вствуешь?",
        "ceviri": "Nasıl hissediyorsun",
-       "okunus": "kak tı sebyA çUstvuyeş?"
+       "okunus": "kak tı sebyA çUstvuyeş?",
+       "kelimeOkunus": "sebyA çUstvuyeş?"
       },
       {
        "kelime": "гото́вишь э́тот торт?",
        "ceviri": "Bu pastayı nasıl yapıyorsun",
-       "okunus": "kak tı gatOviş Etat tort?"
+       "okunus": "kak tı gatOviş Etat tort?",
+       "kelimeOkunus": "gatOviş Etat tort?"
       },
       {
        "kelime": "отдыха́ешь по́сле рабо́ты?",
        "ceviri": "İşten sonra nasıl dinlenirsin",
-       "okunus": "kak tı atdıhAyeş pOsle rabOtı?"
+       "okunus": "kak tı atdıhAyeş pOsle rabOtı?",
+       "kelimeOkunus": "atdıhAyeş pOsle rabOtı?"
       },
       {
        "kelime": "пи́шешь своё и́мя?",
        "ceviri": "Adını nasıl yazıyorsun",
-       "okunus": "kak tı pİşeş svayO İmya?"
+       "okunus": "kak tı pİşeş svayO İmya?",
+       "kelimeOkunus": "pİşeş svayO İmya?"
       },
       {
        "kelime": "у́чишь но́вые слова́?",
        "ceviri": "Yeni kelimeleri nasıl öğreniyorsun",
-       "okunus": "kak tı Uçiş nOvıye slavA?"
+       "okunus": "kak tı Uçiş nOvıye slavA?",
+       "kelimeOkunus": "Uçiş nOvıye slavA?"
       },
       {
        "kelime": "всё успева́ешь?",
        "ceviri": "Her şeye nasıl yetişiyorsun",
-       "okunus": "kak tı vsyo uspevAyeş?"
+       "okunus": "kak tı vsyo uspevAyeş?",
+       "kelimeOkunus": "vsyo uspevAyeş?"
       },
       {
        "kelime": "пожива́ешь?",
        "ceviri": "Nasılsın",
-       "okunus": "kak tı pajıvAyeş?"
+       "okunus": "kak tı pajıvAyeş?",
+       "kelimeOkunus": "pajıvAyeş?"
       }
-     ]
+     ],
+     "kalipOkunus": "kak tı"
     },
     {
      "grup": "Flower 57 | Soru kelimeleri",
@@ -2590,44 +3262,53 @@
       {
        "kelime": "э́тот мужчи́на?",
        "ceviri": "O adam kim",
-       "okunus": "kto Etat mujçİna?"
+       "okunus": "kto Etat mujçİna?",
+       "kelimeOkunus": "Etat mujçİna?"
       },
       {
        "kelime": "твой учи́тель?",
        "ceviri": "Öğretmenin kim",
-       "okunus": "kto tvoy uçİtel?"
+       "okunus": "kto tvoy uçİtel?",
+       "kelimeOkunus": "tvoy uçİtel?"
       },
       {
        "kelime": "там?",
        "ceviri": "Kim o (kapıda)",
-       "okunus": "kto tam?"
+       "okunus": "kto tam?",
+       "kelimeOkunus": "tam?"
       },
       {
        "kelime": "твой лу́чший друг?",
        "ceviri": "En iyi arkadaşın kim",
-       "okunus": "kto tvoy lUçşıy drug?"
+       "okunus": "kto tvoy lUçşıy drug?",
+       "kelimeOkunus": "tvoy lUçşıy drug?"
       },
       {
        "kelime": "здесь гла́вный?",
        "ceviri": "Burada sorumlu kim",
-       "okunus": "kto zdes glAvnıy?"
+       "okunus": "kto zdes glAvnıy?",
+       "kelimeOkunus": "zdes glAvnıy?"
       },
       {
        "kelime": "сле́дующий?",
        "ceviri": "Sıradaki kim",
-       "okunus": "kto slEduyuşiy?"
+       "okunus": "kto slEduyuşiy?",
+       "kelimeOkunus": "slEduyuşiy?"
       },
       {
        "kelime": "на э́той фотогра́фии?",
        "ceviri": "Bu fotoğraftaki kim",
-       "okunus": "kto na Etay fatagrAfii?"
+       "okunus": "kto na Etay fatagrAfii?",
+       "kelimeOkunus": "na Etay fatagrAfii?"
       },
       {
        "kelime": "звони́л?",
        "ceviri": "Kim aradı",
-       "okunus": "kto zvanİl?"
+       "okunus": "kto zvanİl?",
+       "kelimeOkunus": "zvanİl?"
       }
-     ]
+     ],
+     "kalipOkunus": "kto"
     },
     {
      "grup": "Flower 58 | Soru kelimeleri",
@@ -2636,44 +3317,53 @@
       {
        "kelime": "э́то?",
        "ceviri": "Bu ne kadar",
-       "okunus": "skOlka stOit Eta?"
+       "okunus": "skOlka stOit Eta?",
+       "kelimeOkunus": "Eta?"
       },
       {
        "kelime": "биле́т?",
        "ceviri": "Bilet ne kadar",
-       "okunus": "skOlka stOit bilEt?"
+       "okunus": "skOlka stOit bilEt?",
+       "kelimeOkunus": "bilEt?"
       },
       {
        "kelime": "ко́фе здесь?",
        "ceviri": "Burada bir kahve ne kadar",
-       "okunus": "skOlka stOit kOfe zdes?"
+       "okunus": "skOlka stOit kOfe zdes?",
+       "kelimeOkunus": "kOfe zdes?"
       },
       {
        "kelime": "э́та ку́ртка?",
        "ceviri": "Bu mont ne kadar",
-       "okunus": "skOlka stOit Eta kUrtka?"
+       "okunus": "skOlka stOit Eta kUrtka?",
+       "kelimeOkunus": "Eta kUrtka?"
       },
       {
        "kelime": "но́мер на одну́ ночь?",
        "ceviri": "Bir gecelik oda ne kadar",
-       "okunus": "skOlka stOit nOmer na adnU noç?"
+       "okunus": "skOlka stOit nOmer na adnU noç?",
+       "kelimeOkunus": "nOmer na adnU noç?"
       },
       {
        "kelime": "прое́зд?",
        "ceviri": "Yol ücreti ne kadar",
-       "okunus": "skOlka stOit prayEzd?"
+       "okunus": "skOlka stOit prayEzd?",
+       "kelimeOkunus": "prayEzd?"
       },
       {
        "kelime": "такси́ до аэропо́рта?",
        "ceviri": "Havalimanına taksi ne kadar",
-       "okunus": "skOlka stOit taksİ da aerapOrta?"
+       "okunus": "skOlka stOit taksİ da aerapOrta?",
+       "kelimeOkunus": "taksİ da aerapOrta?"
       },
       {
        "kelime": "аре́нда кварти́ры?",
        "ceviri": "Dairenin kirası ne kadar",
-       "okunus": "skOlka stOit arEnda kvartİrı?"
+       "okunus": "skOlka stOit arEnda kvartİrı?",
+       "kelimeOkunus": "arEnda kvartİrı?"
       }
-     ]
+     ],
+     "kalipOkunus": "skOlka stOit"
     },
     {
      "grup": "Flower 59 | Soru kelimeleri",
@@ -2682,44 +3372,53 @@
       {
        "kelime": "открыва́ется магази́н?",
        "ceviri": "Dükkân saat kaçta açılıyor",
-       "okunus": "va skOlka atkrıvAyetsa magazİn?"
+       "okunus": "va skOlka atkrıvAyetsa magazİn?",
+       "kelimeOkunus": "atkrıvAyetsa magazİn?"
       },
       {
        "kelime": "начина́ется фильм?",
        "ceviri": "Film saat kaçta başlıyor",
-       "okunus": "va skOlka naçinAyetsa film?"
+       "okunus": "va skOlka naçinAyetsa film?",
+       "kelimeOkunus": "naçinAyetsa film?"
       },
       {
        "kelime": "отправля́ется по́езд?",
        "ceviri": "Tren saat kaçta kalkıyor",
-       "okunus": "va skOlka atpravlyAyetsa pOyezd?"
+       "okunus": "va skOlka atpravlyAyetsa pOyezd?",
+       "kelimeOkunus": "atpravlyAyetsa pOyezd?"
       },
       {
        "kelime": "закрыва́ется банк?",
        "ceviri": "Banka saat kaçta kapanıyor",
-       "okunus": "va skOlka zakrıvAyetsa bank?"
+       "okunus": "va skOlka zakrıvAyetsa bank?",
+       "kelimeOkunus": "zakrıvAyetsa bank?"
       },
       {
        "kelime": "зака́нчивается уро́к?",
        "ceviri": "Ders saat kaçta bitiyor",
-       "okunus": "va skOlka zakAnçivayetsa urOk?"
+       "okunus": "va skOlka zakAnçivayetsa urOk?",
+       "kelimeOkunus": "zakAnçivayetsa urOk?"
       },
       {
        "kelime": "прилета́ет твой самолёт?",
        "ceviri": "Uçağın saat kaçta iniyor",
-       "okunus": "va skOlka priletAyet tvoy samalyOt?"
+       "okunus": "va skOlka priletAyet tvoy samalyOt?",
+       "kelimeOkunus": "priletAyet tvoy samalyOt?"
       },
       {
        "kelime": "начина́ется встре́ча?",
        "ceviri": "Toplantı saat kaçta başlıyor",
-       "okunus": "va skOlka naçinAyetsa vstrEça?"
+       "okunus": "va skOlka naçinAyetsa vstrEça?",
+       "kelimeOkunus": "naçinAyetsa vstrEça?"
       },
       {
        "kelime": "прихо́дит авто́бус?",
        "ceviri": "Otobüs saat kaçta geliyor",
-       "okunus": "va skOlka prihOdit avtObus?"
+       "okunus": "va skOlka prihOdit avtObus?",
+       "kelimeOkunus": "prihOdit avtObus?"
       }
-     ]
+     ],
+     "kalipOkunus": "va skOlka"
     },
     {
      "grup": "Flower 60 | Rutinler",
@@ -2728,44 +3427,53 @@
       {
        "kelime": "пью ко́фе у́тром",
        "ceviri": "Sabahları hep kahve içerim",
-       "okunus": "ya vsegdA pyu kOfe Utram"
+       "okunus": "ya vsegdA pyu kOfe Utram",
+       "kelimeOkunus": "pyu kOfe Utram"
       },
       {
        "kelime": "закрыва́ю дверь на ключ",
        "ceviri": "Kapıyı hep kilitlerim",
-       "okunus": "ya vsegdA zakrıvAyu dver na klyuç"
+       "okunus": "ya vsegdA zakrıvAyu dver na klyuç",
+       "kelimeOkunus": "zakrıvAyu dver na klyuç"
       },
       {
        "kelime": "просыпа́юсь в семь",
        "ceviri": "Hep saat yedide uyanırım",
-       "okunus": "ya vsegdA prasıpAyus v sem"
+       "okunus": "ya vsegdA prasıpAyus v sem",
+       "kelimeOkunus": "prasıpAyus v sem"
       },
       {
        "kelime": "помога́ю друзья́м",
        "ceviri": "Arkadaşlarıma hep yardım ederim",
-       "okunus": "ya vsegdA pamagAyu druzyAm"
+       "okunus": "ya vsegdA pamagAyu druzyAm",
+       "kelimeOkunus": "pamagAyu druzyAm"
       },
       {
        "kelime": "е́зжу на рабо́ту на авто́бусе",
        "ceviri": "İşe hep otobüsle giderim",
-       "okunus": "ya vsegdA yEzju na rabOtu na avtObuse"
+       "okunus": "ya vsegdA yEzju na rabOtu na avtObuse",
+       "kelimeOkunus": "yEzju na rabOtu na avtObuse"
       },
       {
        "kelime": "проверя́ю по́чту",
        "ceviri": "E-postalarımı hep kontrol ederim",
-       "okunus": "ya vsegdA praveryAyu pOçtu"
+       "okunus": "ya vsegdA praveryAyu pOçtu",
+       "kelimeOkunus": "praveryAyu pOçtu"
       },
       {
        "kelime": "говорю́ спаси́бо",
        "ceviri": "Hep teşekkür ederim",
-       "okunus": "ya vsegdA gavaryU spasİba"
+       "okunus": "ya vsegdA gavaryU spasİba",
+       "kelimeOkunus": "gavaryU spasİba"
       },
       {
        "kelime": "забыва́ю его́ и́мя",
        "ceviri": "Onun adını hep unuturum",
-       "okunus": "ya vsegdA zabıvAyu yevO İmya"
+       "okunus": "ya vsegdA zabıvAyu yevO İmya",
+       "kelimeOkunus": "zabıvAyu yevO İmya"
       }
-     ]
+     ],
+     "kalipOkunus": "ya vsegdA"
     },
     {
      "grup": "Flower 61 | Rutinler",
@@ -2774,44 +3482,53 @@
       {
        "kelime": "хожу́ на рабо́ту пешко́м",
        "ceviri": "Genellikle işe yürüyerek giderim",
-       "okunus": "ya abIçna hajU na rabOtu peşkOm"
+       "okunus": "ya abIçna hajU na rabOtu peşkOm",
+       "kelimeOkunus": "hajU na rabOtu peşkOm"
       },
       {
        "kelime": "ем до́ма",
        "ceviri": "Genellikle evde yerim",
-       "okunus": "ya abIçna yem dOma"
+       "okunus": "ya abIçna yem dOma",
+       "kelimeOkunus": "yem dOma"
       },
       {
        "kelime": "чита́ю пе́ред сном",
        "ceviri": "Genellikle yatmadan önce okurum",
-       "okunus": "ya abIçna çitAyu pEred snom"
+       "okunus": "ya abIçna çitAyu pEred snom",
+       "kelimeOkunus": "çitAyu pEred snom"
       },
       {
        "kelime": "звоню́ ма́ме в воскресе́нье",
        "ceviri": "Genellikle pazar günü annemi ararım",
-       "okunus": "ya abIçna zvanyU mAme v vaskresEnye"
+       "okunus": "ya abIçna zvanyU mAme v vaskresEnye",
+       "kelimeOkunus": "zvanyU mAme v vaskresEnye"
       },
       {
        "kelime": "ложу́сь спать в оди́ннадцать",
        "ceviri": "Genellikle saat on birde yatarım",
-       "okunus": "ya abIçna lajUs spat v adİnnadtsat"
+       "okunus": "ya abIçna lajUs spat v adİnnadtsat",
+       "kelimeOkunus": "lajUs spat v adİnnadtsat"
       },
       {
        "kelime": "гото́влю по выходны́м",
        "ceviri": "Genellikle hafta sonları yemek yaparım",
-       "okunus": "ya abIçna gatOvlyu pa vıhadnIm"
+       "okunus": "ya abIçna gatOvlyu pa vıhadnIm",
+       "kelimeOkunus": "gatOvlyu pa vıhadnIm"
       },
       {
        "kelime": "зака́нчиваю рабо́ту в шесть",
        "ceviri": "İşi genellikle altıda bitiririm",
-       "okunus": "ya abIçna zakAnçivayu rabOtu v şest"
+       "okunus": "ya abIçna zakAnçivayu rabOtu v şest",
+       "kelimeOkunus": "zakAnçivayu rabOtu v şest"
       },
       {
        "kelime": "пью чай по́сле обе́да",
        "ceviri": "Genellikle öğle yemeğinden sonra çay içerim",
-       "okunus": "ya abIçna pyu çay pOsle abEda"
+       "okunus": "ya abIçna pyu çay pOsle abEda",
+       "kelimeOkunus": "pyu çay pOsle abEda"
       }
-     ]
+     ],
+     "kalipOkunus": "ya abIçna"
     },
     {
      "grup": "Flower 62 | Rutinler",
@@ -2820,44 +3537,53 @@
       {
        "kelime": "ем мя́со",
        "ceviri": "Asla et yemem",
-       "okunus": "ya nikagdA ne yem myAsa"
+       "okunus": "ya nikagdA ne yem myAsa",
+       "kelimeOkunus": "yem myAsa"
       },
       {
        "kelime": "пью ко́фе ве́чером",
        "ceviri": "Akşam asla kahve içmem",
-       "okunus": "ya nikagdA ne pyu kOfe vEçeram"
+       "okunus": "ya nikagdA ne pyu kOfe vEçeram",
+       "kelimeOkunus": "pyu kOfe vEçeram"
       },
       {
        "kelime": "смотрю́ телеви́зор",
        "ceviri": "Hiç televizyon izlemem",
-       "okunus": "ya nikagdA ne smatryU televİzar"
+       "okunus": "ya nikagdA ne smatryU televİzar",
+       "kelimeOkunus": "smatryU televİzar"
       },
       {
        "kelime": "рабо́таю в воскресе́нье",
        "ceviri": "Pazar günü asla çalışmam",
-       "okunus": "ya nikagdA ne rabOtayu v vaskresEnye"
+       "okunus": "ya nikagdA ne rabOtayu v vaskresEnye",
+       "kelimeOkunus": "rabOtayu v vaskresEnye"
       },
       {
        "kelime": "ложу́сь по́здно",
        "ceviri": "Asla geç yatmam",
-       "okunus": "ya nikagdA ne lajUs pOzna"
+       "okunus": "ya nikagdA ne lajUs pOzna",
+       "kelimeOkunus": "lajUs pOzna"
       },
       {
        "kelime": "е́зжу на по́езде",
        "ceviri": "Hiç trene binmem",
-       "okunus": "ya nikagdA ne yEzju na pOyezde"
+       "okunus": "ya nikagdA ne yEzju na pOyezde",
+       "kelimeOkunus": "yEzju na pOyezde"
       },
       {
        "kelime": "пропуска́ю заня́тия",
        "ceviri": "Hiç ders kaçırmam",
-       "okunus": "ya nikagdA ne prapuskAyu zanyAtiya"
+       "okunus": "ya nikagdA ne prapuskAyu zanyAtiya",
+       "kelimeOkunus": "prapuskAyu zanyAtiya"
       },
       {
        "kelime": "вру друзья́м",
        "ceviri": "Arkadaşlarıma asla yalan söylemem",
-       "okunus": "ya nikagdA ne vru druzyAm"
+       "okunus": "ya nikagdA ne vru druzyAm",
+       "kelimeOkunus": "vru druzyAm"
       }
-     ]
+     ],
+     "kalipOkunus": "ya nikagdA ne"
     },
     {
      "grup": "Flower 63 | Rutinler",
@@ -2866,44 +3592,53 @@
       {
        "kelime": "до́лго сплю",
        "ceviri": "Hafta sonları geç saate kadar uyurum",
-       "okunus": "pa vıhadnIm ya dOlga splyu"
+       "okunus": "pa vıhadnIm ya dOlga splyu",
+       "kelimeOkunus": "dOlga splyu"
       },
       {
        "kelime": "навеща́ю роди́телей",
        "ceviri": "Hafta sonları ailemi ziyaret ederim",
-       "okunus": "pa vıhadnIm ya naveşAyu radİteley"
+       "okunus": "pa vıhadnIm ya naveşAyu radİteley",
+       "kelimeOkunus": "naveşAyu radİteley"
       },
       {
        "kelime": "игра́ю в футбо́л",
        "ceviri": "Hafta sonları futbol oynarım",
-       "okunus": "pa vıhadnIm ya igrAyu v futbOl"
+       "okunus": "pa vıhadnIm ya igrAyu v futbOl",
+       "kelimeOkunus": "igrAyu v futbOl"
       },
       {
        "kelime": "убира́ю кварти́ру",
        "ceviri": "Hafta sonları evi temizlerim",
-       "okunus": "pa vıhadnIm ya ubirAyu kvartİru"
+       "okunus": "pa vıhadnIm ya ubirAyu kvartİru",
+       "kelimeOkunus": "ubirAyu kvartİru"
       },
       {
        "kelime": "хожу́ по магази́нам",
        "ceviri": "Hafta sonları alışverişe giderim",
-       "okunus": "pa vıhadnIm ya hajU pa magazİnam"
+       "okunus": "pa vıhadnIm ya hajU pa magazİnam",
+       "kelimeOkunus": "hajU pa magazİnam"
       },
       {
        "kelime": "встреча́юсь с друзья́ми",
        "ceviri": "Hafta sonları arkadaşlarımla buluşurum",
-       "okunus": "pa vıhadnIm ya vstreçAyus s druzyAmi"
+       "okunus": "pa vıhadnIm ya vstreçAyus s druzyAmi",
+       "kelimeOkunus": "vstreçAyus s druzyAmi"
       },
       {
        "kelime": "чита́ю газе́ту",
        "ceviri": "Hafta sonları gazete okurum",
-       "okunus": "pa vıhadnIm ya çitAyu gazEtu"
+       "okunus": "pa vıhadnIm ya çitAyu gazEtu",
+       "kelimeOkunus": "çitAyu gazEtu"
       },
       {
        "kelime": "гото́влю для семьи́",
        "ceviri": "Hafta sonları ailem için yemek yaparım",
-       "okunus": "pa vıhadnIm ya gatOvlyu dlya semyİ"
+       "okunus": "pa vıhadnIm ya gatOvlyu dlya semyİ",
+       "kelimeOkunus": "gatOvlyu dlya semyİ"
       }
-     ]
+     ],
+     "kalipOkunus": "pa vıhadnIm ya"
     },
     {
      "grup": "Flower 64 | Geçmiş: ilk adım",
@@ -2912,44 +3647,53 @@
       {
        "kelime": "до́лго рабо́тал",
        "ceviri": "Dün geç saate kadar çalıştım",
-       "okunus": "vçerA ya dOlga rabOtal"
+       "okunus": "vçerA ya dOlga rabOtal",
+       "kelimeOkunus": "dOlga rabOtal"
       },
       {
        "kelime": "навести́л тётю",
        "ceviri": "Dün teyzemi ziyaret ettim",
-       "okunus": "vçerA ya navestİl tyOtyu"
+       "okunus": "vçerA ya navestİl tyOtyu",
+       "kelimeOkunus": "navestİl tyOtyu"
       },
       {
        "kelime": "посмотре́л фильм",
        "ceviri": "Dün film izledim",
-       "okunus": "vçerA ya pasmatrEl film"
+       "okunus": "vçerA ya pasmatrEl film",
+       "kelimeOkunus": "pasmatrEl film"
       },
       {
        "kelime": "убра́л ко́мнату",
        "ceviri": "Dün odamı temizledim",
-       "okunus": "vçerA ya ubrAl kOmnatu"
+       "okunus": "vçerA ya ubrAl kOmnatu",
+       "kelimeOkunus": "ubrAl kOmnatu"
       },
       {
        "kelime": "звони́л тебе́",
        "ceviri": "Dün seni aradım",
-       "okunus": "vçerA ya zvanİl tebE"
+       "okunus": "vçerA ya zvanİl tebE",
+       "kelimeOkunus": "zvanİl tebE"
       },
       {
        "kelime": "игра́л в те́ннис",
        "ceviri": "Dün tenis oynadım",
-       "okunus": "vçerA ya igrAl v tEnnis"
+       "okunus": "vçerA ya igrAl v tEnnis",
+       "kelimeOkunus": "igrAl v tEnnis"
       },
       {
        "kelime": "был до́ма",
        "ceviri": "Dün evdeydim",
-       "okunus": "vçerA ya bıl dOma"
+       "okunus": "vçerA ya bıl dOma",
+       "kelimeOkunus": "bıl dOma"
       },
       {
        "kelime": "пригото́вил ры́бу",
        "ceviri": "Dün balık pişirdim",
-       "okunus": "vçerA ya prigatOvil rIbu"
+       "okunus": "vçerA ya prigatOvil rIbu",
+       "kelimeOkunus": "prigatOvil rIbu"
       }
-     ]
+     ],
+     "kalipOkunus": "vçerA ya"
     },
     {
      "grup": "Flower 65 | Geçmiş: ilk adım",
@@ -2958,44 +3702,53 @@
       {
        "kelime": "ви́дел тебя́",
        "ceviri": "Dün seni görmedim",
-       "okunus": "vçerA ya ne vİdel tebyA"
+       "okunus": "vçerA ya ne vİdel tebyA",
+       "kelimeOkunus": "vİdel tebyA"
       },
       {
        "kelime": "звони́л ему́",
        "ceviri": "Dün onu aramadım",
-       "okunus": "vçerA ya ne zvanİl yemU"
+       "okunus": "vçerA ya ne zvanİl yemU",
+       "kelimeOkunus": "zvanİl yemU"
       },
       {
        "kelime": "за́втракал",
        "ceviri": "Dün kahvaltı yapmadım",
-       "okunus": "vçerA ya ne zAvtrakal"
+       "okunus": "vçerA ya ne zAvtrakal",
+       "kelimeOkunus": "zAvtrakal"
       },
       {
        "kelime": "ходи́л на рабо́ту",
        "ceviri": "Dün işe gitmedim",
-       "okunus": "vçerA ya ne hadİl na rabOtu"
+       "okunus": "vçerA ya ne hadİl na rabOtu",
+       "kelimeOkunus": "hadİl na rabOtu"
       },
       {
        "kelime": "выходи́л из до́ма",
        "ceviri": "Dün evden çıkmadım",
-       "okunus": "vçerA ya ne vıhadİl iz dOma"
+       "okunus": "vçerA ya ne vıhadİl iz dOma",
+       "kelimeOkunus": "vıhadİl iz dOma"
       },
       {
        "kelime": "смотре́л но́вости",
        "ceviri": "Dün haberleri izlemedim",
-       "okunus": "vçerA ya ne smatrEl nOvasti"
+       "okunus": "vçerA ya ne smatrEl nOvasti",
+       "kelimeOkunus": "smatrEl nOvasti"
       },
       {
        "kelime": "спал всю ночь",
        "ceviri": "Dün bütün gece uyumadım",
-       "okunus": "vçerA ya ne spal vsyu noç"
+       "okunus": "vçerA ya ne spal vsyu noç",
+       "kelimeOkunus": "spal vsyu noç"
       },
       {
        "kelime": "был на рабо́те",
        "ceviri": "Dün işte değildim",
-       "okunus": "vçerA ya ne bıl na rabOte"
+       "okunus": "vçerA ya ne bıl na rabOte",
+       "kelimeOkunus": "bıl na rabOte"
       }
-     ]
+     ],
+     "kalipOkunus": "vçerA ya ne"
     },
     {
      "grup": "Flower 66 | Geçmiş: ilk adım",
@@ -3004,44 +3757,53 @@
       {
        "kelime": "поза́втракал?",
        "ceviri": "Kahvaltı yaptın mı",
-       "okunus": "tı ujE pazAvtrakal?"
+       "okunus": "tı ujE pazAvtrakal?",
+       "kelimeOkunus": "pazAvtrakal?"
       },
       {
        "kelime": "зако́нчил отчёт?",
        "ceviri": "Raporu bitirdin mi",
-       "okunus": "tı ujE zakOnçil atçOt?"
+       "okunus": "tı ujE zakOnçil atçOt?",
+       "kelimeOkunus": "zakOnçil atçOt?"
       },
       {
        "kelime": "позвони́л ей?",
        "ceviri": "Onu aradın mı",
-       "okunus": "tı ujE pazvanİl yey?"
+       "okunus": "tı ujE pazvanİl yey?",
+       "kelimeOkunus": "pazvanİl yey?"
       },
       {
        "kelime": "посмотре́л матч?",
        "ceviri": "Maçı izledin mi",
-       "okunus": "tı ujE pasmatrEl matç?"
+       "okunus": "tı ujE pasmatrEl matç?",
+       "kelimeOkunus": "pasmatrEl matç?"
       },
       {
        "kelime": "оплати́л счёт?",
        "ceviri": "Faturayı ödedin mi",
-       "okunus": "tı ujE aplatİl sçot?"
+       "okunus": "tı ujE aplatİl sçot?",
+       "kelimeOkunus": "aplatİl sçot?"
       },
       {
        "kelime": "купи́л биле́ты?",
        "ceviri": "Biletleri aldın mı",
-       "okunus": "tı ujE kupİl bilEtı?"
+       "okunus": "tı ujE kupİl bilEtı?",
+       "kelimeOkunus": "kupİl bilEtı?"
       },
       {
        "kelime": "пообе́дал?",
        "ceviri": "Öğle yemeği yedin mi",
-       "okunus": "tı ujE paabEdal?"
+       "okunus": "tı ujE paabEdal?",
+       "kelimeOkunus": "paabEdal?"
       },
       {
        "kelime": "ви́дел но́вый фильм?",
        "ceviri": "Yeni filmi gördün mü",
-       "okunus": "tı ujE vİdel nOvıy film?"
+       "okunus": "tı ujE vİdel nOvıy film?",
+       "kelimeOkunus": "vİdel nOvıy film?"
       }
-     ]
+     ],
+     "kalipOkunus": "tı ujE"
     },
     {
      "grup": "Flower 67 | Geçmiş: ilk adım",
@@ -3050,44 +3812,53 @@
       {
        "kelime": "до́ма вчера́",
        "ceviri": "Dün evdeydim",
-       "okunus": "ya bıl dOma vçerA"
+       "okunus": "ya bıl dOma vçerA",
+       "kelimeOkunus": "dOma vçerA"
       },
       {
        "kelime": "в Ло́ндоне в про́шлом году́",
        "ceviri": "Geçen yıl Londra'daydım",
-       "okunus": "ya bıl v lOndane v prOşlam gadU"
+       "okunus": "ya bıl v lOndane v prOşlam gadU",
+       "kelimeOkunus": "v lOndane v prOşlam gadU"
       },
       {
        "kelime": "учи́телем ра́ньше",
        "ceviri": "Önceden öğretmendim",
-       "okunus": "ya bıl uçİtelem rAnşe"
+       "okunus": "ya bıl uçİtelem rAnşe",
+       "kelimeOkunus": "uçİtelem rAnşe"
       },
       {
        "kelime": "бо́лен на про́шлой неде́ле",
        "ceviri": "Geçen hafta hastaydım",
-       "okunus": "ya bıl bOlen na prOşlay nedEle"
+       "okunus": "ya bıl bOlen na prOşlay nedEle",
+       "kelimeOkunus": "bOlen na prOşlay nedEle"
       },
       {
        "kelime": "о́чень сча́стлив",
        "ceviri": "Çok mutluydum",
-       "okunus": "ya bıl Oçen şAstliv"
+       "okunus": "ya bıl Oçen şAstliv",
+       "kelimeOkunus": "Oçen şAstliv"
       },
       {
        "kelime": "в кино́",
        "ceviri": "Sinemadaydım",
-       "okunus": "ya bıl v kinO"
+       "okunus": "ya bıl v kinO",
+       "kelimeOkunus": "v kinO"
       },
       {
        "kelime": "на рабо́те",
        "ceviri": "İşteydim",
-       "okunus": "ya bıl na rabOte"
+       "okunus": "ya bıl na rabOte",
+       "kelimeOkunus": "na rabOte"
       },
       {
        "kelime": "у врача́",
        "ceviri": "Doktordaydım",
-       "okunus": "ya bıl u vraçA"
+       "okunus": "ya bıl u vraçA",
+       "kelimeOkunus": "u vraçA"
       }
-     ]
+     ],
+     "kalipOkunus": "ya bıl"
     },
     {
      "grup": "Flower 68 | Geçmiş: ilk adım",
@@ -3096,44 +3867,53 @@
       {
        "kelime": "на рабо́те сего́дня?",
        "ceviri": "Bugün işte miydin",
-       "okunus": "tı bıl na rabOte sevOdnya?"
+       "okunus": "tı bıl na rabOte sevOdnya?",
+       "kelimeOkunus": "na rabOte sevOdnya?"
       },
       {
        "kelime": "за́нят вчера́?",
        "ceviri": "Dün meşgul müydün",
-       "okunus": "tı bıl zAnyat vçerA?"
+       "okunus": "tı bıl zAnyat vçerA?",
+       "kelimeOkunus": "zAnyat vçerA?"
       },
       {
        "kelime": "на вечери́нке?",
        "ceviri": "Partide miydin",
-       "okunus": "tı bıl na veçerİnke?"
+       "okunus": "tı bıl na veçerİnke?",
+       "kelimeOkunus": "na veçerİnke?"
       },
       {
        "kelime": "в Анкаре́ на про́шлой неде́ле?",
        "ceviri": "Geçen hafta Ankara'da mıydın",
-       "okunus": "tı bıl v ankarE na prOşlay nedEle?"
+       "okunus": "tı bıl v ankarE na prOşlay nedEle?",
+       "kelimeOkunus": "v ankarE na prOşlay nedEle?"
       },
       {
        "kelime": "оди́н?",
        "ceviri": "Yalnız mıydın",
-       "okunus": "tı bıl adİn?"
+       "okunus": "tı bıl adİn?",
+       "kelimeOkunus": "adİn?"
       },
       {
        "kelime": "до́ма?",
        "ceviri": "Evde miydin",
-       "okunus": "tı bıl dOma?"
+       "okunus": "tı bıl dOma?",
+       "kelimeOkunus": "dOma?"
       },
       {
        "kelime": "бо́лен?",
        "ceviri": "Hasta mıydın",
-       "okunus": "tı bıl bOlen?"
+       "okunus": "tı bıl bOlen?",
+       "kelimeOkunus": "bOlen?"
       },
       {
        "kelime": "когда́-нибудь в Росси́и?",
        "ceviri": "Hiç Rusya'da bulundun mu",
-       "okunus": "tı bıl kagdA-nibud v rassİi?"
+       "okunus": "tı bıl kagdA-nibud v rassİi?",
+       "kelimeOkunus": "kagdA-nibud v rassİi?"
       }
-     ]
+     ],
+     "kalipOkunus": "tı bıl"
     },
     {
      "grup": "Flower 69 | Geçmiş: ilk adım",
@@ -3142,44 +3922,53 @@
       {
        "kelime": "е́здили на мо́ре",
        "ceviri": "Geçen hafta sonu denize gittik",
-       "okunus": "v prOşlıye vıhadnIye mı yEzdili na mOre"
+       "okunus": "v prOşlıye vıhadnIye mı yEzdili na mOre",
+       "kelimeOkunus": "yEzdili na mOre"
       },
       {
        "kelime": "устро́или пикни́к",
        "ceviri": "Geçen hafta sonu piknik yaptık",
-       "okunus": "v prOşlıye vıhadnIye mı ustrOili piknİk"
+       "okunus": "v prOşlıye vıhadnIye mı ustrOili piknİk",
+       "kelimeOkunus": "ustrOili piknİk"
       },
       {
        "kelime": "ходи́ли в го́сти",
        "ceviri": "Geçen hafta sonu misafirliğe gittik",
-       "okunus": "v prOşlıye vıhadnIye mı hadİli v gOsti"
+       "okunus": "v prOşlıye vıhadnIye mı hadİli v gOsti",
+       "kelimeOkunus": "hadİli v gOsti"
       },
       {
        "kelime": "жи́ли в гости́нице",
        "ceviri": "Geçen hafta sonu bir otelde kaldık",
-       "okunus": "v prOşlıye vıhadnIye mı jIli v gastİnitse"
+       "okunus": "v prOşlıye vıhadnIye mı jIli v gastİnitse",
+       "kelimeOkunus": "jIli v gastİnitse"
       },
       {
        "kelime": "посмотре́ли хоро́ший фильм",
        "ceviri": "Geçen hafta sonu güzel bir film izledik",
-       "okunus": "v prOşlıye vıhadnIye mı pasmatrEli harOşıy film"
+       "okunus": "v prOşlıye vıhadnIye mı pasmatrEli harOşıy film",
+       "kelimeOkunus": "pasmatrEli harOşıy film"
       },
       {
        "kelime": "е́ли ры́бу",
        "ceviri": "Geçen hafta sonu balık yedik",
-       "okunus": "v prOşlıye vıhadnIye mı yEli rIbu"
+       "okunus": "v prOşlıye vıhadnIye mı yEli rIbu",
+       "kelimeOkunus": "yEli rIbu"
       },
       {
        "kelime": "купи́ли дива́н",
        "ceviri": "Geçen hafta sonu bir kanepe aldık",
-       "okunus": "v prOşlıye vıhadnIye mı kupİli divAn"
+       "okunus": "v prOşlıye vıhadnIye mı kupİli divAn",
+       "kelimeOkunus": "kupİli divAn"
       },
       {
        "kelime": "покра́сили ку́хню",
        "ceviri": "Geçen hafta sonu mutfağı boyadık",
-       "okunus": "v prOşlıye vıhadnIye mı pakrAsili kUhnyu"
+       "okunus": "v prOşlıye vıhadnIye mı pakrAsili kUhnyu",
+       "kelimeOkunus": "pakrAsili kUhnyu"
       }
-     ]
+     ],
+     "kalipOkunus": "v prOşlıye vıhadnIye mı"
     },
     {
      "grup": "Flower 70 | Cümleleri bağla",
@@ -3188,44 +3977,53 @@
       {
        "kelime": "рабо́тал весь день",
        "ceviri": "Yorgunum çünkü bütün gün çalıştım",
-       "okunus": "ya ustAl, patamU şto rabOtal ves den"
+       "okunus": "ya ustAl, patamU şto rabOtal ves den",
+       "kelimeOkunus": "rabOtal ves den"
       },
       {
        "kelime": "пло́хо спал",
        "ceviri": "Yorgunum çünkü kötü uyudum",
-       "okunus": "ya ustAl, patamU şto plOha spal"
+       "okunus": "ya ustAl, patamU şto plOha spal",
+       "kelimeOkunus": "plOha spal"
       },
       {
        "kelime": "мно́го ходи́л",
        "ceviri": "Yorgunum çünkü çok yürüdüm",
-       "okunus": "ya ustAl, patamU şto mnOga hadİl"
+       "okunus": "ya ustAl, patamU şto mnOga hadİl",
+       "kelimeOkunus": "mnOga hadİl"
       },
       {
        "kelime": "ребёнок пла́кал всю ночь",
        "ceviri": "Yorgunum çünkü bebek bütün gece ağladı",
-       "okunus": "ya ustAl, patamU şto rebyOnak plAkal vsyu noç"
+       "okunus": "ya ustAl, patamU şto rebyOnak plAkal vsyu noç",
+       "kelimeOkunus": "rebyOnak plAkal vsyu noç"
       },
       {
        "kelime": "у меня́ две рабо́ты",
        "ceviri": "Yorgunum çünkü iki işim var",
-       "okunus": "ya ustAl, patamU şto u menyA dve rabOtı"
+       "okunus": "ya ustAl, patamU şto u menyA dve rabOtı",
+       "kelimeOkunus": "u menyA dve rabOtı"
       },
       {
        "kelime": "встал в пять",
        "ceviri": "Yorgunum çünkü saat beşte kalktım",
-       "okunus": "ya ustAl, patamU şto vstal v pyat"
+       "okunus": "ya ustAl, patamU şto vstal v pyat",
+       "kelimeOkunus": "vstal v pyat"
       },
       {
        "kelime": "я бо́лен",
        "ceviri": "Yorgunum çünkü hastayım",
-       "okunus": "ya ustAl, patamU şto ya bOlen"
+       "okunus": "ya ustAl, patamU şto ya bOlen",
+       "kelimeOkunus": "ya bOlen"
       },
       {
        "kelime": "доро́га была́ до́лгой",
        "ceviri": "Yorgunum çünkü yolculuk uzundu",
-       "okunus": "ya ustAl, patamU şto darOga bılA dOlgay"
+       "okunus": "ya ustAl, patamU şto darOga bılA dOlgay",
+       "kelimeOkunus": "darOga bılA dOlgay"
       }
-     ]
+     ],
+     "kalipOkunus": "ya ustAl, patamU şto"
     },
     {
      "grup": "Flower 71 | Cümleleri bağla",
@@ -3234,44 +4032,53 @@
       {
        "kelime": "здесь о́чень до́рого",
        "ceviri": "Bu şehri seviyorum ama çok pahalı",
-       "okunus": "mne nrAvitsa Etat gOrad, no zdes Oçen dOraga"
+       "okunus": "mne nrAvitsa Etat gOrad, no zdes Oçen dOraga",
+       "kelimeOkunus": "zdes Oçen dOraga"
       },
       {
        "kelime": "про́бки ужа́сные",
        "ceviri": "Bu şehri seviyorum ama trafik berbat",
-       "okunus": "mne nrAvitsa Etat gOrad, no prObki ujAsnıye"
+       "okunus": "mne nrAvitsa Etat gOrad, no prObki ujAsnıye",
+       "kelimeOkunus": "prObki ujAsnıye"
       },
       {
        "kelime": "здесь ча́сто идёт дождь",
        "ceviri": "Bu şehri seviyorum ama burada sık sık yağmur yağıyor",
-       "okunus": "mne nrAvitsa Etat gOrad, no zdes çAsta idyOt dojd"
+       "okunus": "mne nrAvitsa Etat gOrad, no zdes çAsta idyOt dojd",
+       "kelimeOkunus": "zdes çAsta idyOt dojd"
       },
       {
        "kelime": "я скуча́ю по семье́",
        "ceviri": "Bu şehri seviyorum ama ailemi özlüyorum",
-       "okunus": "mne nrAvitsa Etat gOrad, no ya skuçAyu pa semyE"
+       "okunus": "mne nrAvitsa Etat gOrad, no ya skuçAyu pa semyE",
+       "kelimeOkunus": "ya skuçAyu pa semyE"
       },
       {
        "kelime": "зи́мы здесь холо́дные",
        "ceviri": "Bu şehri seviyorum ama kışlar soğuk",
-       "okunus": "mne nrAvitsa Etat gOrad, no zİmı zdes halOdnıye"
+       "okunus": "mne nrAvitsa Etat gOrad, no zİmı zdes halOdnıye",
+       "kelimeOkunus": "zİmı zdes halOdnıye"
       },
       {
        "kelime": "у меня́ здесь нет друзе́й",
        "ceviri": "Bu şehri seviyorum ama burada arkadaşım yok",
-       "okunus": "mne nrAvitsa Etat gOrad, no u menyA zdes net druzEy"
+       "okunus": "mne nrAvitsa Etat gOrad, no u menyA zdes net druzEy",
+       "kelimeOkunus": "u menyA zdes net druzEy"
       },
       {
        "kelime": "здесь сли́шком мно́го люде́й",
        "ceviri": "Bu şehri seviyorum ama çok kalabalık",
-       "okunus": "mne nrAvitsa Etat gOrad, no zdes slİşkam mnOga lyudEy"
+       "okunus": "mne nrAvitsa Etat gOrad, no zdes slİşkam mnOga lyudEy",
+       "kelimeOkunus": "zdes slİşkam mnOga lyudEy"
       },
       {
        "kelime": "аре́нда о́чень высо́кая",
        "ceviri": "Bu şehri seviyorum ama kira çok yüksek",
-       "okunus": "mne nrAvitsa Etat gOrad, no arEnda Oçen vısOkaya"
+       "okunus": "mne nrAvitsa Etat gOrad, no arEnda Oçen vısOkaya",
+       "kelimeOkunus": "arEnda Oçen vısOkaya"
       }
-     ]
+     ],
+     "kalipOkunus": "mne nrAvitsa Etat gOrad, no"
     },
     {
      "grup": "Flower 72 | Cümleleri bağla",
@@ -3280,44 +4087,53 @@
       {
        "kelime": "я иду́ домо́й",
        "ceviri": "Geç oldu, o yüzden eve gidiyorum",
-       "okunus": "ujE pOzna, paEtamu ya idU damOy"
+       "okunus": "ujE pOzna, paEtamu ya idU damOy",
+       "kelimeOkunus": "ya idU damOy"
       },
       {
        "kelime": "дава́й зако́нчим",
        "ceviri": "Geç oldu, o yüzden burada bırakalım",
-       "okunus": "ujE pOzna, paEtamu davAy zakOnçim"
+       "okunus": "ujE pOzna, paEtamu davAy zakOnçim",
+       "kelimeOkunus": "davAy zakOnçim"
       },
       {
        "kelime": "нам пора́ спать",
        "ceviri": "Geç oldu, o yüzden uyuma vakti",
-       "okunus": "ujE pOzna, paEtamu nam parA spat"
+       "okunus": "ujE pOzna, paEtamu nam parA spat",
+       "kelimeOkunus": "nam parA spat"
       },
       {
        "kelime": "я возьму́ такси́",
        "ceviri": "Geç oldu, o yüzden taksiye bineceğim",
-       "okunus": "ujE pOzna, paEtamu ya vazmU taksİ"
+       "okunus": "ujE pOzna, paEtamu ya vazmU taksİ",
+       "kelimeOkunus": "ya vazmU taksİ"
       },
       {
        "kelime": "магази́ны закры́ты",
        "ceviri": "Geç oldu, bu yüzden dükkânlar kapalı",
-       "okunus": "ujE pOzna, paEtamu magazİnı zakrItı"
+       "okunus": "ujE pOzna, paEtamu magazİnı zakrItı",
+       "kelimeOkunus": "magazİnı zakrItı"
       },
       {
        "kelime": "пожа́луйста, поти́ше",
        "ceviri": "Geç oldu, o yüzden lütfen sessiz olun",
-       "okunus": "ujE pOzna, paEtamu pajAluysta, patİşe"
+       "okunus": "ujE pOzna, paEtamu pajAluysta, patİşe",
+       "kelimeOkunus": "pajAluysta, patİşe"
       },
       {
        "kelime": "я не могу́ ему́ позвони́ть",
        "ceviri": "Geç oldu, o yüzden onu arayamam",
-       "okunus": "ujE pOzna, paEtamu ya ne magU yemU pazvanİt"
+       "okunus": "ujE pOzna, paEtamu ya ne magU yemU pazvanİt",
+       "kelimeOkunus": "ya ne magU yemU pazvanİt"
       },
       {
        "kelime": "мы зако́нчим за́втра",
        "ceviri": "Geç oldu, o yüzden yarın bitireceğiz",
-       "okunus": "ujE pOzna, paEtamu mı zakOnçim zAvtra"
+       "okunus": "ujE pOzna, paEtamu mı zakOnçim zAvtra",
+       "kelimeOkunus": "mı zakOnçim zAvtra"
       }
-     ]
+     ],
+     "kalipOkunus": "ujE pOzna, paEtamu"
     },
     {
      "grup": "Flower 73 | Yer ve yön",
@@ -3326,44 +4142,53 @@
       {
        "kelime": "в ма́ленькой кварти́ре",
        "ceviri": "Küçük bir dairede yaşıyorum",
-       "okunus": "ya jıvU v mAlenkay kvartİre"
+       "okunus": "ya jıvU v mAlenkay kvartİre",
+       "kelimeOkunus": "v mAlenkay kvartİre"
       },
       {
        "kelime": "в Стамбу́ле",
        "ceviri": "İstanbul'da yaşıyorum",
-       "okunus": "ya jıvU v stambUle"
+       "okunus": "ya jıvU v stambUle",
+       "kelimeOkunus": "v stambUle"
       },
       {
        "kelime": "в це́нтре го́рода",
        "ceviri": "Şehir merkezinde yaşıyorum",
-       "okunus": "ya jıvU v tsEntre gOrada"
+       "okunus": "ya jıvU v tsEntre gOrada",
+       "kelimeOkunus": "v tsEntre gOrada"
       },
       {
        "kelime": "на ти́хой у́лице",
        "ceviri": "Sakin bir sokakta yaşıyorum",
-       "okunus": "ya jıvU na tİhay Ulitse"
+       "okunus": "ya jıvU na tİhay Ulitse",
+       "kelimeOkunus": "na tİhay Ulitse"
       },
       {
        "kelime": "в большо́м до́ме",
        "ceviri": "Büyük bir evde yaşıyorum",
-       "okunus": "ya jıvU v balşOm dOme"
+       "okunus": "ya jıvU v balşOm dOme",
+       "kelimeOkunus": "v balşOm dOme"
       },
       {
        "kelime": "в том же до́ме",
        "ceviri": "Aynı binada yaşıyorum",
-       "okunus": "ya jıvU v tom je dOme"
+       "okunus": "ya jıvU v tom je dOme",
+       "kelimeOkunus": "v tom je dOme"
       },
       {
        "kelime": "сейча́с в Ло́ндоне",
        "ceviri": "Şimdi Londra'da yaşıyorum",
-       "okunus": "ya jıvU seyçAs v lOndane"
+       "okunus": "ya jıvU seyçAs v lOndane",
+       "kelimeOkunus": "seyçAs v lOndane"
       },
       {
        "kelime": "в дере́вне",
        "ceviri": "Bir köyde yaşıyorum",
-       "okunus": "ya jıvU v derEvne"
+       "okunus": "ya jıvU v derEvne",
+       "kelimeOkunus": "v derEvne"
       }
-     ]
+     ],
+     "kalipOkunus": "ya jıvU"
     },
     {
      "grup": "Flower 74 | Yer ve yön",
@@ -3372,44 +4197,53 @@
       {
        "kelime": "авто́бусе",
        "ceviri": "İşe otobüsle giderim",
-       "okunus": "ya yEzju na rabOtu na avtObuse"
+       "okunus": "ya yEzju na rabOtu na avtObuse",
+       "kelimeOkunus": "avtObuse"
       },
       {
        "kelime": "маши́не",
        "ceviri": "İşe arabayla giderim",
-       "okunus": "ya yEzju na rabOtu na maşIne"
+       "okunus": "ya yEzju na rabOtu na maşIne",
+       "kelimeOkunus": "maşIne"
       },
       {
        "kelime": "метро́",
        "ceviri": "İşe metroyla giderim",
-       "okunus": "ya yEzju na rabOtu na metrO"
+       "okunus": "ya yEzju na rabOtu na metrO",
+       "kelimeOkunus": "metrO"
       },
       {
        "kelime": "велосипе́де",
        "ceviri": "İşe bisikletle giderim",
-       "okunus": "ya yEzju na rabOtu na velasipEde"
+       "okunus": "ya yEzju na rabOtu na velasipEde",
+       "kelimeOkunus": "velasipEde"
       },
       {
        "kelime": "такси́",
        "ceviri": "İşe taksiyle giderim",
-       "okunus": "ya yEzju na rabOtu na taksİ"
+       "okunus": "ya yEzju na rabOtu na taksİ",
+       "kelimeOkunus": "taksİ"
       },
       {
        "kelime": "по́езде",
        "ceviri": "İşe trenle giderim",
-       "okunus": "ya yEzju na rabOtu na pOyezde"
+       "okunus": "ya yEzju na rabOtu na pOyezde",
+       "kelimeOkunus": "pOyezde"
       },
       {
        "kelime": "паро́ме",
        "ceviri": "İşe vapurla giderim",
-       "okunus": "ya yEzju na rabOtu na parOme"
+       "okunus": "ya yEzju na rabOtu na parOme",
+       "kelimeOkunus": "parOme"
       },
       {
        "kelime": "мотоци́кле",
        "ceviri": "İşe motosikletle giderim",
-       "okunus": "ya yEzju na rabOtu na matatsIkle"
+       "okunus": "ya yEzju na rabOtu na matatsIkle",
+       "kelimeOkunus": "matatsIkle"
       }
-     ]
+     ],
+     "kalipOkunus": "ya yEzju na rabOtu na"
     },
     {
      "grup": "Flower 75 | Yer ve yön",
@@ -3418,44 +4252,53 @@
       {
        "kelime": "домо́й",
        "ceviri": "Eve gidiyorum",
-       "okunus": "ya idU damOy"
+       "okunus": "ya idU damOy",
+       "kelimeOkunus": "damOy"
       },
       {
        "kelime": "в магази́н",
        "ceviri": "Markete gidiyorum",
-       "okunus": "ya idU v magazİn"
+       "okunus": "ya idU v magazİn",
+       "kelimeOkunus": "v magazİn"
       },
       {
        "kelime": "на рабо́ту",
        "ceviri": "İşe gidiyorum",
-       "okunus": "ya idU na rabOtu"
+       "okunus": "ya idU na rabOtu",
+       "kelimeOkunus": "na rabOtu"
       },
       {
        "kelime": "в парк",
        "ceviri": "Parka gidiyorum",
-       "okunus": "ya idU v park"
+       "okunus": "ya idU v park",
+       "kelimeOkunus": "v park"
       },
       {
        "kelime": "к дру́гу",
        "ceviri": "Arkadaşıma gidiyorum",
-       "okunus": "ya idU k drUgu"
+       "okunus": "ya idU k drUgu",
+       "kelimeOkunus": "k drUgu"
       },
       {
        "kelime": "в апте́ку",
        "ceviri": "Eczaneye gidiyorum",
-       "okunus": "ya idU v aptEku"
+       "okunus": "ya idU v aptEku",
+       "kelimeOkunus": "v aptEku"
       },
       {
        "kelime": "на встре́чу",
        "ceviri": "Toplantıya gidiyorum",
-       "okunus": "ya idU na vstrEçu"
+       "okunus": "ya idU na vstrEçu",
+       "kelimeOkunus": "na vstrEçu"
       },
       {
        "kelime": "спать",
        "ceviri": "Yatmaya gidiyorum",
-       "okunus": "ya idU spat"
+       "okunus": "ya idU spat",
+       "kelimeOkunus": "spat"
       }
-     ]
+     ],
+     "kalipOkunus": "ya idU"
     },
     {
      "grup": "Flower 76 | Yer ve yön",
@@ -3464,44 +4307,53 @@
       {
        "kelime": "на столе́",
        "ceviri": "Anahtarlarım masanın üstünde",
-       "okunus": "maİ klyuçİ na stalE"
+       "okunus": "maİ klyuçİ na stalE",
+       "kelimeOkunus": "na stalE"
       },
       {
        "kelime": "в су́мке",
        "ceviri": "Anahtarlarım çantamda",
-       "okunus": "maİ klyuçİ v sUmke"
+       "okunus": "maİ klyuçİ v sUmke",
+       "kelimeOkunus": "v sUmke"
       },
       {
        "kelime": "под дива́ном",
        "ceviri": "Anahtarlarım kanepenin altında",
-       "okunus": "maİ klyuçİ pad divAnam"
+       "okunus": "maİ klyuçİ pad divAnam",
+       "kelimeOkunus": "pad divAnam"
       },
       {
        "kelime": "у две́ри",
        "ceviri": "Anahtarlarım kapının yanında",
-       "okunus": "maİ klyuçİ u dvEri"
+       "okunus": "maİ klyuçİ u dvEri",
+       "kelimeOkunus": "u dvEri"
       },
       {
        "kelime": "в маши́не",
        "ceviri": "Anahtarlarım arabada",
-       "okunus": "maİ klyuçİ v maşIne"
+       "okunus": "maİ klyuçİ v maşIne",
+       "kelimeOkunus": "v maşIne"
       },
       {
        "kelime": "за телеви́зором",
        "ceviri": "Anahtarlarım televizyonun arkasında",
-       "okunus": "maİ klyuçİ za televİzaram"
+       "okunus": "maİ klyuçİ za televİzaram",
+       "kelimeOkunus": "za televİzaram"
       },
       {
        "kelime": "в карма́не",
        "ceviri": "Anahtarlarım cebimde",
-       "okunus": "maİ klyuçİ v karmAne"
+       "okunus": "maİ klyuçİ v karmAne",
+       "kelimeOkunus": "v karmAne"
       },
       {
        "kelime": "в о́фисе",
        "ceviri": "Anahtarlarım ofiste",
-       "okunus": "maİ klyuçİ v Ofise"
+       "okunus": "maİ klyuçİ v Ofise",
+       "kelimeOkunus": "v Ofise"
       }
-     ]
+     ],
+     "kalipOkunus": "maİ klyuçİ"
     },
     {
      "grup": "Flower 77 | Yer ve yön",
@@ -3510,44 +4362,53 @@
       {
        "kelime": "тебя́",
        "ceviri": "Seni bekliyorum",
-       "okunus": "ya jdu tebyA"
+       "okunus": "ya jdu tebyA",
+       "kelimeOkunus": "tebyA"
       },
       {
        "kelime": "авто́бус",
        "ceviri": "Otobüsü bekliyorum",
-       "okunus": "ya jdu avtObus"
+       "okunus": "ya jdu avtObus",
+       "kelimeOkunus": "avtObus"
       },
       {
        "kelime": "дру́га",
        "ceviri": "Arkadaşımı bekliyorum",
-       "okunus": "ya jdu drUga"
+       "okunus": "ya jdu drUga",
+       "kelimeOkunus": "drUga"
       },
       {
        "kelime": "твоего́ отве́та",
        "ceviri": "Cevabını bekliyorum",
-       "okunus": "ya jdu tvayevO atvEta"
+       "okunus": "ya jdu tvayevO atvEta",
+       "kelimeOkunus": "tvayevO atvEta"
       },
       {
        "kelime": "звонка́",
        "ceviri": "Bir telefon bekliyorum",
-       "okunus": "ya jdu zvankA"
+       "okunus": "ya jdu zvankA",
+       "kelimeOkunus": "zvankA"
       },
       {
        "kelime": "врача́",
        "ceviri": "Doktoru bekliyorum",
-       "okunus": "ya jdu vraçA"
+       "okunus": "ya jdu vraçA",
+       "kelimeOkunus": "vraçA"
       },
       {
        "kelime": "свой зака́з",
        "ceviri": "Siparişimi bekliyorum",
-       "okunus": "ya jdu svoy zakAz"
+       "okunus": "ya jdu svoy zakAz",
+       "kelimeOkunus": "svoy zakAz"
       },
       {
        "kelime": "выходны́х",
        "ceviri": "Hafta sonunu bekliyorum",
-       "okunus": "ya jdu vıhadnIh"
+       "okunus": "ya jdu vıhadnIh",
+       "kelimeOkunus": "vıhadnIh"
       }
-     ]
+     ],
+     "kalipOkunus": "ya jdu"
     },
     {
      "grup": "Flower 78 | Önce ve sonra",
@@ -3556,44 +4417,53 @@
       {
        "kelime": "едо́й",
        "ceviri": "Yemekten önce ellerini yıka",
-       "okunus": "vImay rUki pEred yedOy"
+       "okunus": "vImay rUki pEred yedOy",
+       "kelimeOkunus": "yedOy"
       },
       {
        "kelime": "у́жином",
        "ceviri": "Akşam yemeğinden önce ellerini yıka",
-       "okunus": "vImay rUki pEred Ujınam"
+       "okunus": "vImay rUki pEred Ujınam",
+       "kelimeOkunus": "Ujınam"
       },
       {
        "kelime": "обе́дом",
        "ceviri": "Öğle yemeğinden önce ellerini yıka",
-       "okunus": "vImay rUki pEred abEdam"
+       "okunus": "vImay rUki pEred abEdam",
+       "kelimeOkunus": "abEdam"
       },
       {
        "kelime": "за́втраком",
        "ceviri": "Kahvaltıdan önce ellerini yıka",
-       "okunus": "vImay rUki pEred zAvtrakam"
+       "okunus": "vImay rUki pEred zAvtrakam",
+       "kelimeOkunus": "zAvtrakam"
       },
       {
        "kelime": "тем, как гото́вить",
        "ceviri": "Yemek yapmadan önce ellerini yıka",
-       "okunus": "vImay rUki pEred tem, kak gatOvit"
+       "okunus": "vImay rUki pEred tem, kak gatOvit",
+       "kelimeOkunus": "tem, kak gatOvit"
       },
       {
        "kelime": "тем, как взять ребёнка",
        "ceviri": "Bebeği kucağına almadan önce ellerini yıka",
-       "okunus": "vImay rUki pEred tem, kak vzyat rebyOnka"
+       "okunus": "vImay rUki pEred tem, kak vzyat rebyOnka",
+       "kelimeOkunus": "tem, kak vzyat rebyOnka"
       },
       {
        "kelime": "тем, как сесть за стол",
        "ceviri": "Sofraya oturmadan önce ellerini yıka",
-       "okunus": "vImay rUki pEred tem, kak sest za stol"
+       "okunus": "vImay rUki pEred tem, kak sest za stol",
+       "kelimeOkunus": "tem, kak sest za stol"
       },
       {
        "kelime": "тем, как де́лать сала́т",
        "ceviri": "Salatayı yapmadan önce ellerini yıka",
-       "okunus": "vImay rUki pEred tem, kak dElat salAt"
+       "okunus": "vImay rUki pEred tem, kak dElat salAt",
+       "kelimeOkunus": "tem, kak dElat salAt"
       }
-     ]
+     ],
+     "kalipOkunus": "vImay rUki pEred"
     },
     {
      "grup": "Flower 79 | Önce ve sonra",
@@ -3602,44 +4472,53 @@
       {
        "kelime": "рабо́ты",
        "ceviri": "İşten sonra beni ara",
-       "okunus": "pazvanİ mne pOsle rabOtı"
+       "okunus": "pazvanİ mne pOsle rabOtı",
+       "kelimeOkunus": "rabOtı"
       },
       {
        "kelime": "встре́чи",
        "ceviri": "Toplantıdan sonra beni ara",
-       "okunus": "pazvanİ mne pOsle vstrEçi"
+       "okunus": "pazvanİ mne pOsle vstrEçi",
+       "kelimeOkunus": "vstrEçi"
       },
       {
        "kelime": "обе́да",
        "ceviri": "Öğle yemeğinden sonra beni ara",
-       "okunus": "pazvanİ mne pOsle abEda"
+       "okunus": "pazvanİ mne pOsle abEda",
+       "kelimeOkunus": "abEda"
       },
       {
        "kelime": "экза́мена",
        "ceviri": "Sınavdan sonra beni ara",
-       "okunus": "pazvanİ mne pOsle ekzAmena"
+       "okunus": "pazvanİ mne pOsle ekzAmena",
+       "kelimeOkunus": "ekzAmena"
       },
       {
        "kelime": "шести́",
        "ceviri": "Saat altıdan sonra beni ara",
-       "okunus": "pazvanİ mne pOsle şestİ"
+       "okunus": "pazvanİ mne pOsle şestİ",
+       "kelimeOkunus": "şestİ"
       },
       {
        "kelime": "фи́льма",
        "ceviri": "Filmden sonra beni ara",
-       "okunus": "pazvanİ mne pOsle fİlma"
+       "okunus": "pazvanİ mne pOsle fİlma",
+       "kelimeOkunus": "fİlma"
       },
       {
        "kelime": "уро́ка",
        "ceviri": "Dersten sonra beni ara",
-       "okunus": "pazvanİ mne pOsle urOka"
+       "okunus": "pazvanİ mne pOsle urOka",
+       "kelimeOkunus": "urOka"
       },
       {
        "kelime": "того́, как прие́дешь",
        "ceviri": "Vardıktan sonra beni ara",
-       "okunus": "pazvanİ mne pOsle tavO, kak priyEdeş"
+       "okunus": "pazvanİ mne pOsle tavO, kak priyEdeş",
+       "kelimeOkunus": "tavO, kak priyEdeş"
       }
-     ]
+     ],
+     "kalipOkunus": "pazvanİ mne pOsle"
     },
     {
      "grup": "Flower 80 | Hakkında ve birlikte",
@@ -3648,44 +4527,53 @@
       {
        "kelime": "о пла́не",
        "ceviri": "Plan hakkında konuşalım",
-       "okunus": "davAy pagavarİm a plAne"
+       "okunus": "davAy pagavarİm a plAne",
+       "kelimeOkunus": "a plAne"
       },
       {
        "kelime": "о твое́й но́вой рабо́те",
        "ceviri": "Yeni işin hakkında konuşalım",
-       "okunus": "davAy pagavarİm a tvayEy nOvay rabOte"
+       "okunus": "davAy pagavarİm a tvayEy nOvay rabOte",
+       "kelimeOkunus": "a tvayEy nOvay rabOte"
       },
       {
        "kelime": "о цене́",
        "ceviri": "Fiyat hakkında konuşalım",
-       "okunus": "davAy pagavarİm a tsenE"
+       "okunus": "davAy pagavarİm a tsenE",
+       "kelimeOkunus": "a tsenE"
       },
       {
        "kelime": "о на́шем о́тпуске",
        "ceviri": "Tatilimiz hakkında konuşalım",
-       "okunus": "davAy pagavarİm a nAşem Otpuske"
+       "okunus": "davAy pagavarİm a nAşem Otpuske",
+       "kelimeOkunus": "a nAşem Otpuske"
       },
       {
        "kelime": "об э́том по́зже",
        "ceviri": "Bunu sonra konuşalım",
-       "okunus": "davAy pagavarİm ab Etam pOzje"
+       "okunus": "davAy pagavarİm ab Etam pOzje",
+       "kelimeOkunus": "ab Etam pOzje"
       },
       {
        "kelime": "о пробле́ме",
        "ceviri": "Sorun hakkında konuşalım",
-       "okunus": "davAy pagavarİm a prablEme"
+       "okunus": "davAy pagavarİm a prablEme",
+       "kelimeOkunus": "a prablEme"
       },
       {
        "kelime": "о чём-нибудь друго́м",
        "ceviri": "Başka bir şey hakkında konuşalım",
-       "okunus": "davAy pagavarİm a çom-nibud drugOm"
+       "okunus": "davAy pagavarİm a çom-nibud drugOm",
+       "kelimeOkunus": "a çom-nibud drugOm"
       },
       {
        "kelime": "о выходны́х",
        "ceviri": "Hafta sonu hakkında konuşalım",
-       "okunus": "davAy pagavarİm a vıhadnIh"
+       "okunus": "davAy pagavarİm a vıhadnIh",
+       "kelimeOkunus": "a vıhadnIh"
       }
-     ]
+     ],
+     "kalipOkunus": "davAy pagavarİm"
     },
     {
      "grup": "Flower 81 | Hakkında ve birlikte",
@@ -3694,44 +4582,53 @@
       {
        "kelime": "жено́й",
        "ceviri": "Oraya eşimle giderim",
-       "okunus": "ya hajU tudA s jenOy"
+       "okunus": "ya hajU tudA s jenOy",
+       "kelimeOkunus": "jenOy"
       },
       {
        "kelime": "му́жем",
        "ceviri": "Oraya kocamla giderim",
-       "okunus": "ya hajU tudA s mUjem"
+       "okunus": "ya hajU tudA s mUjem",
+       "kelimeOkunus": "mUjem"
       },
       {
        "kelime": "друзья́ми",
        "ceviri": "Oraya arkadaşlarımla giderim",
-       "okunus": "ya hajU tudA s druzyAmi"
+       "okunus": "ya hajU tudA s druzyAmi",
+       "kelimeOkunus": "druzyAmi"
       },
       {
        "kelime": "детьми́",
        "ceviri": "Oraya çocuklarımla giderim",
-       "okunus": "ya hajU tudA s detmİ"
+       "okunus": "ya hajU tudA s detmİ",
+       "kelimeOkunus": "detmİ"
       },
       {
        "kelime": "колле́гами",
        "ceviri": "Oraya iş arkadaşlarımla giderim",
-       "okunus": "ya hajU tudA s kallEgami"
+       "okunus": "ya hajU tudA s kallEgami",
+       "kelimeOkunus": "kallEgami"
       },
       {
        "kelime": "соба́кой",
        "ceviri": "Oraya köpeğimle giderim",
-       "okunus": "ya hajU tudA s sabAkay"
+       "okunus": "ya hajU tudA s sabAkay",
+       "kelimeOkunus": "sabAkay"
       },
       {
        "kelime": "бра́том",
        "ceviri": "Oraya erkek kardeşimle giderim",
-       "okunus": "ya hajU tudA s brAtam"
+       "okunus": "ya hajU tudA s brAtam",
+       "kelimeOkunus": "brAtam"
       },
       {
        "kelime": "роди́телями",
        "ceviri": "Oraya ailemle giderim",
-       "okunus": "ya hajU tudA s radİtelyami"
+       "okunus": "ya hajU tudA s radİtelyami",
+       "kelimeOkunus": "radİtelyami"
       }
-     ]
+     ],
+     "kalipOkunus": "ya hajU tudA s"
     },
     {
      "grup": "Flower 82 | Hakkında ve birlikte",
@@ -3740,44 +4637,53 @@
       {
        "kelime": "о свое́й семье́",
        "ceviri": "Bana ailenden bahset",
-       "okunus": "rasskajI mne a svayEy semyE"
+       "okunus": "rasskajI mne a svayEy semyE",
+       "kelimeOkunus": "a svayEy semyE"
       },
       {
        "kelime": "о свое́й рабо́те",
        "ceviri": "Bana işinden bahset",
-       "okunus": "rasskajI mne a svayEy rabOte"
+       "okunus": "rasskajI mne a svayEy rabOte",
+       "kelimeOkunus": "a svayEy rabOte"
       },
       {
        "kelime": "о своём го́роде",
        "ceviri": "Bana şehrinden bahset",
-       "okunus": "rasskajI mne a svayOm gOrade"
+       "okunus": "rasskajI mne a svayOm gOrade",
+       "kelimeOkunus": "a svayOm gOrade"
       },
       {
        "kelime": "о своём дне",
        "ceviri": "Bana gününü anlat",
-       "okunus": "rasskajI mne a svayOm dne"
+       "okunus": "rasskajI mne a svayOm dne",
+       "kelimeOkunus": "a svayOm dne"
       },
       {
        "kelime": "о фи́льме",
        "ceviri": "Bana filmi anlat",
-       "okunus": "rasskajI mne a fİlme"
+       "okunus": "rasskajI mne a fİlme",
+       "kelimeOkunus": "a fİlme"
       },
       {
        "kelime": "о свои́х пла́нах",
        "ceviri": "Bana planlarından bahset",
-       "okunus": "rasskajI mne a svaİh plAnah"
+       "okunus": "rasskajI mne a svaİh plAnah",
+       "kelimeOkunus": "a svaİh plAnah"
       },
       {
        "kelime": "о своём но́вом до́ме",
        "ceviri": "Bana yeni evinden bahset",
-       "okunus": "rasskajI mne a svayOm nOvam dOme"
+       "okunus": "rasskajI mne a svayOm nOvam dOme",
+       "kelimeOkunus": "a svayOm nOvam dOme"
       },
       {
        "kelime": "о себе́",
        "ceviri": "Bana kendinden bahset",
-       "okunus": "rasskajI mne a sebE"
+       "okunus": "rasskajI mne a sebE",
+       "kelimeOkunus": "a sebE"
       }
-     ]
+     ],
+     "kalipOkunus": "rasskajI mne"
     },
     {
      "grup": "Flower 83 | Hava ve his",
@@ -3786,44 +4692,53 @@
       {
        "kelime": "о́чень тепло́",
        "ceviri": "Bugün hava çok ılık",
-       "okunus": "sevOdnya Oçen teplO"
+       "okunus": "sevOdnya Oçen teplO",
+       "kelimeOkunus": "Oçen teplO"
       },
       {
        "kelime": "хо́лодно",
        "ceviri": "Bugün hava soğuk",
-       "okunus": "sevOdnya hOladna"
+       "okunus": "sevOdnya hOladna",
+       "kelimeOkunus": "hOladna"
       },
       {
        "kelime": "жа́рко",
        "ceviri": "Bugün hava sıcak",
-       "okunus": "sevOdnya jArka"
+       "okunus": "sevOdnya jArka",
+       "kelimeOkunus": "jArka"
       },
       {
        "kelime": "со́лнечно",
        "ceviri": "Bugün hava güneşli",
-       "okunus": "sevOdnya sOlneçna"
+       "okunus": "sevOdnya sOlneçna",
+       "kelimeOkunus": "sOlneçna"
       },
       {
        "kelime": "па́смурно",
        "ceviri": "Bugün hava bulutlu",
-       "okunus": "sevOdnya pAsmurna"
+       "okunus": "sevOdnya pAsmurna",
+       "kelimeOkunus": "pAsmurna"
       },
       {
        "kelime": "ве́трено",
        "ceviri": "Bugün hava rüzgârlı",
-       "okunus": "sevOdnya vEtrena"
+       "okunus": "sevOdnya vEtrena",
+       "kelimeOkunus": "vEtrena"
       },
       {
        "kelime": "идёт дождь",
        "ceviri": "Bugün yağmur yağıyor",
-       "okunus": "sevOdnya idyOt dojd"
+       "okunus": "sevOdnya idyOt dojd",
+       "kelimeOkunus": "idyOt dojd"
       },
       {
        "kelime": "идёт снег",
        "ceviri": "Bugün kar yağıyor",
-       "okunus": "sevOdnya idyOt sneg"
+       "okunus": "sevOdnya idyOt sneg",
+       "kelimeOkunus": "idyOt sneg"
       }
-     ]
+     ],
+     "kalipOkunus": "sevOdnya"
     },
     {
      "grup": "Flower 84 | Hava ve his",
@@ -3832,44 +4747,53 @@
       {
        "kelime": "хо́лодно",
        "ceviri": "Üşüyorum",
-       "okunus": "mne hOladna"
+       "okunus": "mne hOladna",
+       "kelimeOkunus": "hOladna"
       },
       {
        "kelime": "жа́рко",
        "ceviri": "Çok sıcakladım",
-       "okunus": "mne jArka"
+       "okunus": "mne jArka",
+       "kelimeOkunus": "jArka"
       },
       {
        "kelime": "ску́чно",
        "ceviri": "Canım sıkılıyor",
-       "okunus": "mne skUşna"
+       "okunus": "mne skUşna",
+       "kelimeOkunus": "skUşna"
       },
       {
        "kelime": "легко́",
        "ceviri": "Bu bana kolay geliyor",
-       "okunus": "mne legkO"
+       "okunus": "mne legkO",
+       "kelimeOkunus": "legkO"
       },
       {
        "kelime": "гру́стно",
        "ceviri": "Hüzünlüyüm",
-       "okunus": "mne grUsna"
+       "okunus": "mne grUsna",
+       "kelimeOkunus": "grUsna"
       },
       {
        "kelime": "ве́село",
        "ceviri": "Çok eğleniyorum",
-       "okunus": "mne vEsela"
+       "okunus": "mne vEsela",
+       "kelimeOkunus": "vEsela"
       },
       {
        "kelime": "стра́шно",
        "ceviri": "Korkuyorum",
-       "okunus": "mne strAşna"
+       "okunus": "mne strAşna",
+       "kelimeOkunus": "strAşna"
       },
       {
        "kelime": "пло́хо",
        "ceviri": "Kendimi kötü hissediyorum",
-       "okunus": "mne plOha"
+       "okunus": "mne plOha",
+       "kelimeOkunus": "plOha"
       }
-     ]
+     ],
+     "kalipOkunus": "mne"
     },
     {
      "grup": "Flower 85 | Hava ve his",
@@ -3878,44 +4802,53 @@
       {
        "kelime": "уста́лым",
        "ceviri": "Yorgun görünüyor",
-       "okunus": "on vIglyadit ustAlım"
+       "okunus": "on vIglyadit ustAlım",
+       "kelimeOkunus": "ustAlım"
       },
       {
        "kelime": "о́чень счастли́вым",
        "ceviri": "Çok mutlu görünüyor",
-       "okunus": "on vIglyadit Oçen şastlİvım"
+       "okunus": "on vIglyadit Oçen şastlİvım",
+       "kelimeOkunus": "Oçen şastlİvım"
       },
       {
        "kelime": "мо́лодо",
        "ceviri": "Genç görünüyor",
-       "okunus": "on vIglyadit mOlada"
+       "okunus": "on vIglyadit mOlada",
+       "kelimeOkunus": "mOlada"
       },
       {
        "kelime": "серди́тым",
        "ceviri": "Kızgın görünüyor",
-       "okunus": "on vIglyadit serdİtım"
+       "okunus": "on vIglyadit serdİtım",
+       "kelimeOkunus": "serdİtım"
       },
       {
        "kelime": "за́нятым",
        "ceviri": "Meşgul görünüyor",
-       "okunus": "on vIglyadit zAnyatım"
+       "okunus": "on vIglyadit zAnyatım",
+       "kelimeOkunus": "zAnyatım"
       },
       {
        "kelime": "по-друго́му",
        "ceviri": "Farklı görünüyor",
-       "okunus": "on vIglyadit pa-drugOmu"
+       "okunus": "on vIglyadit pa-drugOmu",
+       "kelimeOkunus": "pa-drugOmu"
       },
       {
        "kelime": "больны́м",
        "ceviri": "Hasta görünüyor",
-       "okunus": "on vIglyadit balnIm"
+       "okunus": "on vIglyadit balnIm",
+       "kelimeOkunus": "balnIm"
       },
       {
        "kelime": "хорошо́",
        "ceviri": "İyi görünüyor",
-       "okunus": "on vIglyadit haraşO"
+       "okunus": "on vIglyadit haraşO",
+       "kelimeOkunus": "haraşO"
       }
-     ]
+     ],
+     "kalipOkunus": "on vIglyadit"
     },
     {
      "grup": "Flower 86 | Üçüncü şahıs ve sıklık",
@@ -3924,44 +4857,53 @@
       {
        "kelime": "рабо́тает здесь?",
        "ceviri": "O burada mı çalışıyor",
-       "okunus": "anA rabOtayet zdes?"
+       "okunus": "anA rabOtayet zdes?",
+       "kelimeOkunus": "rabOtayet zdes?"
       },
       {
        "kelime": "говори́т по-англи́йски?",
        "ceviri": "O İngilizce konuşuyor mu",
-       "okunus": "anA gavarİt pa-anglİyski?"
+       "okunus": "anA gavarİt pa-anglİyski?",
+       "kelimeOkunus": "gavarİt pa-anglİyski?"
       },
       {
        "kelime": "живёт ря́дом с тобо́й?",
        "ceviri": "O sana yakın mı oturuyor",
-       "okunus": "anA jıvyOt ryAdam s tabOy?"
+       "okunus": "anA jıvyOt ryAdam s tabOy?",
+       "kelimeOkunus": "jıvyOt ryAdam s tabOy?"
       },
       {
        "kelime": "лю́бит свою́ рабо́ту?",
        "ceviri": "O işini seviyor mu",
-       "okunus": "anA lyUbit svayU rabOtu?"
+       "okunus": "anA lyUbit svayU rabOtu?",
+       "kelimeOkunus": "lyUbit svayU rabOtu?"
       },
       {
        "kelime": "зна́ет моё и́мя?",
        "ceviri": "O benim adımı biliyor mu",
-       "okunus": "anA znAyet mayO İmya?"
+       "okunus": "anA znAyet mayO İmya?",
+       "kelimeOkunus": "znAyet mayO İmya?"
       },
       {
        "kelime": "пьёт ко́фе?",
        "ceviri": "O kahve içer mi",
-       "okunus": "anA pyot kOfe?"
+       "okunus": "anA pyot kOfe?",
+       "kelimeOkunus": "pyot kOfe?"
       },
       {
        "kelime": "хо́чет прийти́?",
        "ceviri": "O gelmek istiyor mu",
-       "okunus": "anA hOçet priytİ?"
+       "okunus": "anA hOçet priytİ?",
+       "kelimeOkunus": "hOçet priytİ?"
       },
       {
        "kelime": "за́мужем?",
        "ceviri": "O evli mi",
-       "okunus": "anA zAmujem?"
+       "okunus": "anA zAmujem?",
+       "kelimeOkunus": "zAmujem?"
       }
-     ]
+     ],
+     "kalipOkunus": "anA"
     },
     {
      "grup": "Flower 87 | Üçüncü şahıs ve sıklık",
@@ -3970,44 +4912,53 @@
       {
        "kelime": "живу́т здесь",
        "ceviri": "Onlar burada yaşamıyor",
-       "okunus": "anİ ne jıvUt zdes"
+       "okunus": "anİ ne jıvUt zdes",
+       "kelimeOkunus": "jıvUt zdes"
       },
       {
        "kelime": "говоря́т по-туре́цки",
        "ceviri": "Onlar Türkçe konuşmuyor",
-       "okunus": "anİ ne gavaryAt pa-turEtski"
+       "okunus": "anİ ne gavaryAt pa-turEtski",
+       "kelimeOkunus": "gavaryAt pa-turEtski"
       },
       {
        "kelime": "едя́т мя́со",
        "ceviri": "Onlar et yemez",
-       "okunus": "anİ ne yedyAt myAsa"
+       "okunus": "anİ ne yedyAt myAsa",
+       "kelimeOkunus": "yedyAt myAsa"
       },
       {
        "kelime": "рабо́тают по пя́тницам",
        "ceviri": "Onlar cuma günleri çalışmaz",
-       "okunus": "anİ ne rabOtayut pa pyAtnitsam"
+       "okunus": "anİ ne rabOtayut pa pyAtnitsam",
+       "kelimeOkunus": "rabOtayut pa pyAtnitsam"
       },
       {
        "kelime": "зна́ют отве́т",
        "ceviri": "Onlar cevabı bilmiyor",
-       "okunus": "anİ ne znAyut atvEt"
+       "okunus": "anİ ne znAyut atvEt",
+       "kelimeOkunus": "znAyut atvEt"
       },
       {
        "kelime": "хотя́т продава́ть дом",
        "ceviri": "Onlar evi satmak istemiyor",
-       "okunus": "anİ ne hatyAt pradavAt dom"
+       "okunus": "anİ ne hatyAt pradavAt dom",
+       "kelimeOkunus": "hatyAt pradavAt dom"
       },
       {
        "kelime": "понима́ют пробле́му",
        "ceviri": "Onlar sorunu anlamıyor",
-       "okunus": "anİ ne panimAyut prablEmu"
+       "okunus": "anİ ne panimAyut prablEmu",
+       "kelimeOkunus": "panimAyut prablEmu"
       },
       {
        "kelime": "спеша́т",
        "ceviri": "Onların acelesi yok",
-       "okunus": "anİ ne speşAt"
+       "okunus": "anİ ne speşAt",
+       "kelimeOkunus": "speşAt"
       }
-     ]
+     ],
+     "kalipOkunus": "anİ ne"
     },
     {
      "grup": "Flower 88 | Üçüncü şahıs ve sıklık",
@@ -4016,44 +4967,53 @@
       {
        "kelime": "рабо́таю из до́ма",
        "ceviri": "Bazen evden çalışırım",
-       "okunus": "inagdA ya rabOtayu iz dOma"
+       "okunus": "inagdA ya rabOtayu iz dOma",
+       "kelimeOkunus": "rabOtayu iz dOma"
       },
       {
        "kelime": "ем в рестора́не",
        "ceviri": "Bazen dışarıda yerim",
-       "okunus": "inagdA ya yem v restarAne"
+       "okunus": "inagdA ya yem v restarAne",
+       "kelimeOkunus": "yem v restarAne"
       },
       {
        "kelime": "забыва́ю телефо́н",
        "ceviri": "Bazen telefonumu unuturum",
-       "okunus": "inagdA ya zabıvAyu telefOn"
+       "okunus": "inagdA ya zabıvAyu telefOn",
+       "kelimeOkunus": "zabıvAyu telefOn"
       },
       {
        "kelime": "беру́ такси́",
        "ceviri": "Bazen taksiye binerim",
-       "okunus": "inagdA ya berU taksİ"
+       "okunus": "inagdA ya berU taksİ",
+       "kelimeOkunus": "berU taksİ"
       },
       {
        "kelime": "хожу́ в кино́",
        "ceviri": "Bazen sinemaya giderim",
-       "okunus": "inagdA ya hajU v kinO"
+       "okunus": "inagdA ya hajU v kinO",
+       "kelimeOkunus": "hajU v kinO"
       },
       {
        "kelime": "чу́вствую себя́ одино́ко",
        "ceviri": "Bazen yalnız hissederim",
-       "okunus": "inagdA ya çUstvuyu sebyA adinOka"
+       "okunus": "inagdA ya çUstvuyu sebyA adinOka",
+       "kelimeOkunus": "çUstvuyu sebyA adinOka"
       },
       {
        "kelime": "сплю днём",
        "ceviri": "Bazen öğleden sonra uyurum",
-       "okunus": "inagdA ya splyu dnyom"
+       "okunus": "inagdA ya splyu dnyom",
+       "kelimeOkunus": "splyu dnyom"
       },
       {
        "kelime": "ошиба́юсь",
        "ceviri": "Bazen hata yaparım",
-       "okunus": "inagdA ya aşıbAyus"
+       "okunus": "inagdA ya aşıbAyus",
+       "kelimeOkunus": "aşıbAyus"
       }
-     ]
+     ],
+     "kalipOkunus": "inagdA ya"
     },
     {
      "grup": "Flower 89 | Üçüncü şahıs ve sıklık",
@@ -4062,44 +5022,53 @@
       {
        "kelime": "хо́дишь в спортза́л?",
        "ceviri": "Ne sıklıkla spor salonuna gidersin",
-       "okunus": "kak çAsta tı hOdiş v spartzAl?"
+       "okunus": "kak çAsta tı hOdiş v spartzAl?",
+       "kelimeOkunus": "hOdiş v spartzAl?"
       },
       {
        "kelime": "ви́дишь роди́телей?",
        "ceviri": "Aileni ne sıklıkla görürsün",
-       "okunus": "kak çAsta tı vİdiş radİteley?"
+       "okunus": "kak çAsta tı vİdiş radİteley?",
+       "kelimeOkunus": "vİdiş radİteley?"
       },
       {
        "kelime": "ешь ры́бу?",
        "ceviri": "Ne sıklıkla balık yersin",
-       "okunus": "kak çAsta tı yeş rIbu?"
+       "okunus": "kak çAsta tı yeş rIbu?",
+       "kelimeOkunus": "yeş rIbu?"
       },
       {
        "kelime": "путеше́ствуешь?",
        "ceviri": "Ne sıklıkla seyahat edersin",
-       "okunus": "kak çAsta tı puteşEstvuyeş?"
+       "okunus": "kak çAsta tı puteşEstvuyeş?",
+       "kelimeOkunus": "puteşEstvuyeş?"
       },
       {
        "kelime": "гото́вишь?",
        "ceviri": "Ne sıklıkla yemek yaparsın",
-       "okunus": "kak çAsta tı gatOviş?"
+       "okunus": "kak çAsta tı gatOviş?",
+       "kelimeOkunus": "gatOviş?"
       },
       {
        "kelime": "звони́шь сестре́?",
        "ceviri": "Kız kardeşini ne sıklıkla ararsın",
-       "okunus": "kak çAsta tı zvanİş sestrE?"
+       "okunus": "kak çAsta tı zvanİş sestrE?",
+       "kelimeOkunus": "zvanİş sestrE?"
       },
       {
        "kelime": "чита́ешь кни́ги?",
        "ceviri": "Ne sıklıkla kitap okursun",
-       "okunus": "kak çAsta tı çitAyeş knİgi?"
+       "okunus": "kak çAsta tı çitAyeş knİgi?",
+       "kelimeOkunus": "çitAyeş knİgi?"
       },
       {
        "kelime": "меня́ешь паро́ль?",
        "ceviri": "Şifreni ne sıklıkla değiştirirsin",
-       "okunus": "kak çAsta tı menyAyeş parOl?"
+       "okunus": "kak çAsta tı menyAyeş parOl?",
+       "kelimeOkunus": "menyAyeş parOl?"
       }
-     ]
+     ],
+     "kalipOkunus": "kak çAsta tı"
     },
     {
      "grup": "Flower 90 | Üçüncü şahıs ve sıklık",
@@ -4108,7 +5077,8 @@
       {
        "kelime": "отве́т",
        "ceviri": "Cevabı bilmiyorum",
-       "okunus": "ya ne znAyu atvEt"
+       "okunus": "ya ne znAyu atvEt",
+       "kelimeOkunus": "atvEt"
       },
       {
        "kelime": ", как его́ зову́т",
@@ -4118,22 +5088,26 @@
       {
        "kelime": "э́того сло́ва",
        "ceviri": "Bu kelimeyi bilmiyorum",
-       "okunus": "ya ne znAyu Etava slOva"
+       "okunus": "ya ne znAyu Etava slOva",
+       "kelimeOkunus": "Etava slOva"
       },
       {
        "kelime": "доро́гу",
        "ceviri": "Yolu bilmiyorum",
-       "okunus": "ya ne znAyu darOgu"
+       "okunus": "ya ne znAyu darOgu",
+       "kelimeOkunus": "darOgu"
       },
       {
        "kelime": "её но́мер телефо́на",
        "ceviri": "Onun telefon numarasını bilmiyorum",
-       "okunus": "ya ne znAyu yeyO nOmer telefOna"
+       "okunus": "ya ne znAyu yeyO nOmer telefOna",
+       "kelimeOkunus": "yeyO nOmer telefOna"
       },
       {
        "kelime": "э́тот го́род",
        "ceviri": "Bu şehri bilmiyorum",
-       "okunus": "ya ne znAyu Etat gOrad"
+       "okunus": "ya ne znAyu Etat gOrad",
+       "kelimeOkunus": "Etat gOrad"
       },
       {
        "kelime": ", что де́лать",
@@ -4145,7 +5119,8 @@
        "ceviri": "Onun nerede yaşadığını bilmiyorum",
        "okunus": "ya ne znAyu, gde on jıvyOt"
       }
-     ]
+     ],
+     "kalipOkunus": "ya ne znAyu"
     }
    ]
   },

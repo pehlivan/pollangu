@@ -11,7 +11,12 @@ export const OgeSema = z.object({
   tam: z.string().trim().min(1).optional(),
   /** Tam cümlenin Türk harfleriyle okunuşu (Arapça: "Anâ tâlib"). Yalnız okunuş sütunu olan dillerde. */
   okunus: z.string().trim().min(1).optional(),
+  /** Yalnız yaprağın (chip) okunuşu (Rusça/Arapça Tohum, tanışma ve chip'lerde): "studEnt". */
+  kelimeOkunus: z.string().trim().min(1).optional(),
 });
+
+/** Harf damlası: tanışmada gösterilen yeni harf ve okunuşu (Р = r). */
+export const HarfDamlasiSema = z.object({ harf: z.string().trim().min(1), okunus: z.string().trim().min(1) });
 
 /** Bir çiçek: merkezdeki kalıp ve etrafındaki yapraklar. */
 export const KalipSema = z.object({
@@ -19,6 +24,10 @@ export const KalipSema = z.object({
   grup: z.string().trim().min(1),
   kalip: z.string().trim().min(1),
   ogeler: z.array(OgeSema).min(1),
+  /** Kalıbın okunuşu (Rusça/Arapça Tohum): "ya". */
+  kalipOkunus: z.string().trim().min(1).optional(),
+  /** Bu çiçekte tanıtılan 1-2 harf (Rusça/Arapça). */
+  harfDamlasi: z.array(HarfDamlasiSema).max(2).optional(),
 });
 
 export const CefSema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);

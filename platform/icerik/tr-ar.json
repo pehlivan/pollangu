@@ -14,42 +14,61 @@
       {
        "kelime": "طَالِبٌ",
        "ceviri": "Öğrenciyim",
-       "okunus": "Anâ tâlib"
+       "okunus": "Anâ tâlib",
+       "kelimeOkunus": "tâlib"
       },
       {
        "kelime": "مُعَلِّمٌ",
        "ceviri": "Öğretmenim",
-       "okunus": "Anâ mu‘allim"
+       "okunus": "Anâ mu‘allim",
+       "kelimeOkunus": "mu‘allim"
       },
       {
        "kelime": "مِنْ تُرْكِيَا",
        "ceviri": "Türkiye'denim",
-       "okunus": "Anâ min turkiyâ"
+       "okunus": "Anâ min turkiyâ",
+       "kelimeOkunus": "min turkiyâ"
       },
       {
        "kelime": "تُرْكِيٌّ",
        "ceviri": "Türküm",
-       "okunus": "Anâ turkî"
+       "okunus": "Anâ turkî",
+       "kelimeOkunus": "turkî"
       },
       {
        "kelime": "فِي الْبَيْتِ الْآنَ",
        "ceviri": "Şu an evdeyim",
-       "okunus": "Anâ fî l-bayti l-ân"
+       "okunus": "Anâ fî l-bayti l-ân",
+       "kelimeOkunus": "fî l-bayti l-ân"
       },
       {
        "kelime": "مُتْعَبٌ جِدًّا الْيَوْمَ",
        "ceviri": "Bugün çok yorgunum",
-       "okunus": "Anâ mut‘abun ciddan al-yavm"
+       "okunus": "Anâ mut‘abun ciddan al-yavm",
+       "kelimeOkunus": "mut‘abun ciddan al-yavm"
       },
       {
        "kelime": "جَائِعٌ",
        "ceviri": "Açım",
-       "okunus": "Anâ câ'i‘"
+       "okunus": "Anâ câ'i‘",
+       "kelimeOkunus": "câ'i‘"
       },
       {
        "kelime": "مُسْتَعِدٌّ",
        "ceviri": "Hazırım",
-       "okunus": "Anâ musta‘idd"
+       "okunus": "Anâ musta‘idd",
+       "kelimeOkunus": "musta‘idd"
+      }
+     ],
+     "kalipOkunus": "Anâ",
+     "harfDamlasi": [
+      {
+       "harf": "ا",
+       "okunus": "elif (â / uzatma)"
+      },
+      {
+       "harf": "ـَ",
+       "okunus": "üstün (a)"
       }
      ]
     },
@@ -60,42 +79,61 @@
       {
        "kelime": "مُصْطَفَى",
        "ceviri": "Adım Mustafa",
-       "okunus": "İsmî mustafâ"
+       "okunus": "İsmî mustafâ",
+       "kelimeOkunus": "mustafâ"
       },
       {
        "kelime": "أَحْمَدُ وَأَنَا مِنْ أَنْقَرَةَ",
        "ceviri": "Adım Ahmet ve Ankaralıyım",
-       "okunus": "İsmî ahmadu va-anâ min ankara"
+       "okunus": "İsmî ahmadu va-anâ min ankara",
+       "kelimeOkunus": "ahmadu va-anâ min ankara"
       },
       {
        "kelime": "مَرْيَمُ وَأَنَا طَالِبَةٌ",
        "ceviri": "Adım Meryem ve öğrenciyim",
-       "okunus": "İsmî maryamu va-anâ tâliba"
+       "okunus": "İsmî maryamu va-anâ tâliba",
+       "kelimeOkunus": "maryamu va-anâ tâliba"
       },
       {
        "kelime": "عَلِيٌّ وَأَنَا طَبِيبٌ",
        "ceviri": "Adım Ali ve doktorum",
-       "okunus": "İsmî ‘aliyyun va-anâ tabîb"
+       "okunus": "İsmî ‘aliyyun va-anâ tabîb",
+       "kelimeOkunus": "‘aliyyun va-anâ tabîb"
       },
       {
        "kelime": "خَدِيجَةُ وَأَنَا مُهَنْدِسَةٌ",
        "ceviri": "Adım Hatice ve mühendisim",
-       "okunus": "İsmî hadîcatu va-anâ muhandisa"
+       "okunus": "İsmî hadîcatu va-anâ muhandisa",
+       "kelimeOkunus": "hadîcatu va-anâ muhandisa"
       },
       {
        "kelime": "يُوسُفُ وَأَنَا مِنْ إِزْمِيرَ",
        "ceviri": "Adım Yusuf ve İzmirliyim",
-       "okunus": "İsmî yûsufu va-anâ min izmîr"
+       "okunus": "İsmî yûsufu va-anâ min izmîr",
+       "kelimeOkunus": "yûsufu va-anâ min izmîr"
       },
       {
        "kelime": "سَارَةُ وَأَنَا مُعَلِّمَةٌ",
        "ceviri": "Adım Sara ve öğretmenim",
-       "okunus": "İsmî sâratu va-anâ mu‘allima"
+       "okunus": "İsmî sâratu va-anâ mu‘allima",
+       "kelimeOkunus": "sâratu va-anâ mu‘allima"
       },
       {
        "kelime": "مُحَمَّدٌ وَأَنَا تُرْكِيٌّ",
        "ceviri": "Adım Muhammed ve Türküm",
-       "okunus": "İsmî muhammadun va-anâ turkî"
+       "okunus": "İsmî muhammadun va-anâ turkî",
+       "kelimeOkunus": "muhammadun va-anâ turkî"
+      }
+     ],
+     "kalipOkunus": "İsmî",
+     "harfDamlasi": [
+      {
+       "harf": "ن",
+       "okunus": "n"
+      },
+      {
+       "harf": "ط",
+       "okunus": "t (kalın)"
       }
      ]
     },
@@ -106,42 +144,61 @@
       {
        "kelime": "عِشْرُونَ سَنَةً",
        "ceviri": "Yirmi yaşındayım",
-       "okunus": "‘Umrî ‘işrûna sana"
+       "okunus": "‘Umrî ‘işrûna sana",
+       "kelimeOkunus": "‘işrûna sana"
       },
       {
        "kelime": "ثَلَاثُونَ سَنَةً",
        "ceviri": "Otuz yaşındayım",
-       "okunus": "‘Umrî salâsûna sana"
+       "okunus": "‘Umrî salâsûna sana",
+       "kelimeOkunus": "salâsûna sana"
       },
       {
        "kelime": "خَمْسٌ وَعِشْرُونَ سَنَةً",
        "ceviri": "Yirmi beş yaşındayım",
-       "okunus": "‘Umrî hamsun va‘işrûna sana"
+       "okunus": "‘Umrî hamsun va‘işrûna sana",
+       "kelimeOkunus": "hamsun va‘işrûna sana"
       },
       {
        "kelime": "أَرْبَعُونَ سَنَةً",
        "ceviri": "Kırk yaşındayım",
-       "okunus": "‘Umrî arba‘ûna sana"
+       "okunus": "‘Umrî arba‘ûna sana",
+       "kelimeOkunus": "arba‘ûna sana"
       },
       {
        "kelime": "خَمْسُونَ سَنَةً",
        "ceviri": "Elli yaşındayım",
-       "okunus": "‘Umrî hamsûna sana"
+       "okunus": "‘Umrî hamsûna sana",
+       "kelimeOkunus": "hamsûna sana"
       },
       {
        "kelime": "تِسْعَ عَشْرَةَ سَنَةً",
        "ceviri": "On dokuz yaşındayım",
-       "okunus": "‘Umrî tis‘a ‘aşrata sana"
+       "okunus": "‘Umrî tis‘a ‘aşrata sana",
+       "kelimeOkunus": "tis‘a ‘aşrata sana"
       },
       {
        "kelime": "سِتُّونَ سَنَةً",
        "ceviri": "Altmış yaşındayım",
-       "okunus": "‘Umrî sittûna sana"
+       "okunus": "‘Umrî sittûna sana",
+       "kelimeOkunus": "sittûna sana"
       },
       {
        "kelime": "اِثْنَانِ وَثَلَاثُونَ عَامًا",
        "ceviri": "Otuz iki yaşındayım",
-       "okunus": "‘Umrî snâni vasalâsûna ‘âman"
+       "okunus": "‘Umrî snâni vasalâsûna ‘âman",
+       "kelimeOkunus": "snâni vasalâsûna ‘âman"
+      }
+     ],
+     "kalipOkunus": "‘Umrî",
+     "harfDamlasi": [
+      {
+       "harf": "ل",
+       "okunus": "l"
+      },
+      {
+       "harf": "ـِ",
+       "okunus": "esre (i)"
       }
      ]
     },
@@ -152,42 +209,61 @@
       {
        "kelime": "مَشْغُولًا الْيَوْمَ",
        "ceviri": "Bugün meşgul değilim",
-       "okunus": "Lastu maşğûlan al-yavm"
+       "okunus": "Lastu maşğûlan al-yavm",
+       "kelimeOkunus": "maşğûlan al-yavm"
       },
       {
        "kelime": "فِي الْعَمَلِ",
        "ceviri": "İşte değilim",
-       "okunus": "Lastu fî l-‘amal"
+       "okunus": "Lastu fî l-‘amal",
+       "kelimeOkunus": "fî l-‘amal"
       },
       {
        "kelime": "مُسْتَعِدًّا بَعْدُ",
        "ceviri": "Henüz hazır değilim",
-       "okunus": "Lastu musta‘iddan ba‘d"
+       "okunus": "Lastu musta‘iddan ba‘d",
+       "kelimeOkunus": "musta‘iddan ba‘d"
       },
       {
        "kelime": "غَاضِبًا مِنْكَ",
        "ceviri": "Sana kızgın değilim",
-       "okunus": "Lastu ğâdiban minka"
+       "okunus": "Lastu ğâdiban minka",
+       "kelimeOkunus": "ğâdiban minka"
       },
       {
        "kelime": "طَبِيبًا",
        "ceviri": "Doktor değilim",
-       "okunus": "Lastu tabîban"
+       "okunus": "Lastu tabîban",
+       "kelimeOkunus": "tabîban"
       },
       {
        "kelime": "مِنْ لَنْدَنَ",
        "ceviri": "Londralı değilim",
-       "okunus": "Lastu min landan"
+       "okunus": "Lastu min landan",
+       "kelimeOkunus": "min landan"
       },
       {
        "kelime": "جَائِعًا الْآنَ",
        "ceviri": "Şu an aç değilim",
-       "okunus": "Lastu câ'i‘an al-ân"
+       "okunus": "Lastu câ'i‘an al-ân",
+       "kelimeOkunus": "câ'i‘an al-ân"
       },
       {
        "kelime": "مُتَأَكِّدًا",
        "ceviri": "Emin değilim",
-       "okunus": "Lastu muta'akkidan"
+       "okunus": "Lastu muta'akkidan",
+       "kelimeOkunus": "muta'akkidan"
+      }
+     ],
+     "kalipOkunus": "Lastu",
+     "harfDamlasi": [
+      {
+       "harf": "ب",
+       "okunus": "b"
+      },
+      {
+       "harf": "م",
+       "okunus": "m"
       }
      ]
     },
@@ -198,42 +274,61 @@
       {
        "kelime": "بِخَيْرٍ؟",
        "ceviri": "İyi misin",
-       "okunus": "Hal anta bihayr?"
+       "okunus": "Hal anta bihayr?",
+       "kelimeOkunus": "bihayr?"
       },
       {
        "kelime": "فِي الْبَيْتِ؟",
        "ceviri": "Evde misin",
-       "okunus": "Hal anta fî l-bayt?"
+       "okunus": "Hal anta fî l-bayt?",
+       "kelimeOkunus": "fî l-bayt?"
       },
       {
        "kelime": "مَشْغُولٌ الْآنَ؟",
        "ceviri": "Şu an meşgul müsün",
-       "okunus": "Hal anta maşğûlun al-ân?"
+       "okunus": "Hal anta maşğûlun al-ân?",
+       "kelimeOkunus": "maşğûlun al-ân?"
       },
       {
        "kelime": "مُسْتَعِدٌّ؟",
        "ceviri": "Hazır mısın",
-       "okunus": "Hal anta musta‘idd?"
+       "okunus": "Hal anta musta‘idd?",
+       "kelimeOkunus": "musta‘idd?"
       },
       {
        "kelime": "طَالِبٌ؟",
        "ceviri": "Öğrenci misin",
-       "okunus": "Hal anta tâlib?"
+       "okunus": "Hal anta tâlib?",
+       "kelimeOkunus": "tâlib?"
       },
       {
        "kelime": "مِنْ إِسْطَنْبُولَ؟",
        "ceviri": "İstanbullu musun",
-       "okunus": "Hal anta min istanbûl?"
+       "okunus": "Hal anta min istanbûl?",
+       "kelimeOkunus": "min istanbûl?"
       },
       {
        "kelime": "مُتْعَبٌ؟",
        "ceviri": "Yorgun musun",
-       "okunus": "Hal anta mut‘ab?"
+       "okunus": "Hal anta mut‘ab?",
+       "kelimeOkunus": "mut‘ab?"
       },
       {
        "kelime": "مُتَفَرِّغٌ اللَّيْلَةَ؟",
        "ceviri": "Bu akşam boş musun",
-       "okunus": "Hal anta mutafarriğun al-layla?"
+       "okunus": "Hal anta mutafarriğun al-layla?",
+       "kelimeOkunus": "mutafarriğun al-layla?"
+      }
+     ],
+     "kalipOkunus": "Hal anta",
+     "harfDamlasi": [
+      {
+       "harf": "ـٌ",
+       "okunus": "tenvin (-un)"
+      },
+      {
+       "harf": "ـُ",
+       "okunus": "ötre (u)"
       }
      ]
     },
@@ -244,42 +339,61 @@
       {
        "kelime": "لَطِيفٌ جِدًّا",
        "ceviri": "Arkadaşım çok nazik",
-       "okunus": "Sadîkî latîfun ciddan"
+       "okunus": "Sadîkî latîfun ciddan",
+       "kelimeOkunus": "latîfun ciddan"
       },
       {
        "kelime": "طَبِيبٌ",
        "ceviri": "Arkadaşım doktor",
-       "okunus": "Sadîkî tabîb"
+       "okunus": "Sadîkî tabîb",
+       "kelimeOkunus": "tabîb"
       },
       {
        "kelime": "فِي الْمَكْتَبِ",
        "ceviri": "Arkadaşım ofiste",
-       "okunus": "Sadîkî fî l-maktab"
+       "okunus": "Sadîkî fî l-maktab",
+       "kelimeOkunus": "fî l-maktab"
       },
       {
        "kelime": "مَرِيضٌ الْيَوْمَ",
        "ceviri": "Arkadaşım bugün hasta",
-       "okunus": "Sadîkî marîdun al-yavm"
+       "okunus": "Sadîkî marîdun al-yavm",
+       "kelimeOkunus": "marîdun al-yavm"
       },
       {
        "kelime": "مِنْ أَنْقَرَةَ",
        "ceviri": "Arkadaşım Ankaralı",
-       "okunus": "Sadîkî min ankara"
+       "okunus": "Sadîkî min ankara",
+       "kelimeOkunus": "min ankara"
       },
       {
        "kelime": "مَشْغُولٌ جِدًّا هَٰذَا الْأُسْبُوعَ",
        "ceviri": "Arkadaşım bu hafta çok meşgul",
-       "okunus": "Sadîkî maşğûlun ciddan hâzâ l-usbû‘"
+       "okunus": "Sadîkî maşğûlun ciddan hâzâ l-usbû‘",
+       "kelimeOkunus": "maşğûlun ciddan hâzâ l-usbû‘"
       },
       {
        "kelime": "فِي إِجَازَةٍ",
        "ceviri": "Arkadaşım tatilde",
-       "okunus": "Sadîkî fî icâza"
+       "okunus": "Sadîkî fî icâza",
+       "kelimeOkunus": "fî icâza"
       },
       {
        "kelime": "سَعِيدٌ جِدًّا الْيَوْمَ",
        "ceviri": "Arkadaşım bugün çok mutlu",
-       "okunus": "Sadîkî sa‘îdun ciddan al-yavm"
+       "okunus": "Sadîkî sa‘îdun ciddan al-yavm",
+       "kelimeOkunus": "sa‘îdun ciddan al-yavm"
+      }
+     ],
+     "kalipOkunus": "Sadîkî",
+     "harfDamlasi": [
+      {
+       "harf": "ع",
+       "okunus": "ayn ‘"
+      },
+      {
+       "harf": "ـّ",
+       "okunus": "şedde (çift)"
       }
      ]
     },
@@ -290,42 +404,61 @@
       {
        "kelime": "هَاتِفِي",
        "ceviri": "Bu benim telefonum",
-       "okunus": "Hâzâ hâtifî"
+       "okunus": "Hâzâ hâtifî",
+       "kelimeOkunus": "hâtifî"
       },
       {
        "kelime": "كِتَابِي",
        "ceviri": "Bu benim kitabım",
-       "okunus": "Hâzâ kitâbî"
+       "okunus": "Hâzâ kitâbî",
+       "kelimeOkunus": "kitâbî"
       },
       {
        "kelime": "أَخِي",
        "ceviri": "Bu benim erkek kardeşim",
-       "okunus": "Hâzâ ahî"
+       "okunus": "Hâzâ ahî",
+       "kelimeOkunus": "ahî"
       },
       {
        "kelime": "بَيْتُنَا",
        "ceviri": "Bu bizim evimiz",
-       "okunus": "Hâzâ baytunâ"
+       "okunus": "Hâzâ baytunâ",
+       "kelimeOkunus": "baytunâ"
       },
       {
        "kelime": "مَكْتَبِي",
        "ceviri": "Bu benim ofisim",
-       "okunus": "Hâzâ maktabî"
+       "okunus": "Hâzâ maktabî",
+       "kelimeOkunus": "maktabî"
       },
       {
        "kelime": "مُدِيرِي فِي الْعَمَلِ",
        "ceviri": "Bu işteki müdürüm",
-       "okunus": "Hâzâ mudîrî fî l-‘amal"
+       "okunus": "Hâzâ mudîrî fî l-‘amal",
+       "kelimeOkunus": "mudîrî fî l-‘amal"
       },
       {
        "kelime": "سَهْلٌ جِدًّا",
        "ceviri": "Bu çok kolay",
-       "okunus": "Hâzâ sahlun ciddan"
+       "okunus": "Hâzâ sahlun ciddan",
+       "kelimeOkunus": "sahlun ciddan"
       },
       {
        "kelime": "مُهِمٌّ جِدًّا",
        "ceviri": "Bu çok önemli",
-       "okunus": "Hâzâ muhimmun ciddan"
+       "okunus": "Hâzâ muhimmun ciddan",
+       "kelimeOkunus": "muhimmun ciddan"
+      }
+     ],
+     "kalipOkunus": "Hâzâ",
+     "harfDamlasi": [
+      {
+       "harf": "ـْ",
+       "okunus": "sükûn (sessiz)"
+      },
+      {
+       "harf": "ت",
+       "okunus": "t"
       }
      ]
     },
@@ -336,42 +469,61 @@
       {
        "kelime": "سَيَّارَتِي",
        "ceviri": "Bu benim arabam",
-       "okunus": "Hâzihi sayyâratî"
+       "okunus": "Hâzihi sayyâratî",
+       "kelimeOkunus": "sayyâratî"
       },
       {
        "kelime": "أُخْتِي",
        "ceviri": "Bu benim kız kardeşim",
-       "okunus": "Hâzihi uhtî"
+       "okunus": "Hâzihi uhtî",
+       "kelimeOkunus": "uhtî"
       },
       {
        "kelime": "غُرْفَتِي",
        "ceviri": "Bu benim odam",
-       "okunus": "Hâzihi ğurfatî"
+       "okunus": "Hâzihi ğurfatî",
+       "kelimeOkunus": "ğurfatî"
       },
       {
        "kelime": "مَدِينَتِي",
        "ceviri": "Bu benim şehrim",
-       "okunus": "Hâzihi madînatî"
+       "okunus": "Hâzihi madînatî",
+       "kelimeOkunus": "madînatî"
       },
       {
        "kelime": "حَقِيبَتِي",
        "ceviri": "Bu benim çantam",
-       "okunus": "Hâzihi hakîbatî"
+       "okunus": "Hâzihi hakîbatî",
+       "kelimeOkunus": "hakîbatî"
       },
       {
        "kelime": "جَامِعَتِي",
        "ceviri": "Bu benim üniversitem",
-       "okunus": "Hâzihi câmi‘atî"
+       "okunus": "Hâzihi câmi‘atî",
+       "kelimeOkunus": "câmi‘atî"
       },
       {
        "kelime": "فِكْرَةٌ جَيِّدَةٌ",
        "ceviri": "Bu iyi bir fikir",
-       "okunus": "Hâzihi fikratun cayyida"
+       "okunus": "Hâzihi fikratun cayyida",
+       "kelimeOkunus": "fikratun cayyida"
       },
       {
        "kelime": "مُشْكِلَةٌ كَبِيرَةٌ",
        "ceviri": "Bu büyük bir sorun",
-       "okunus": "Hâzihi muşkilatun kabîra"
+       "okunus": "Hâzihi muşkilatun kabîra",
+       "kelimeOkunus": "muşkilatun kabîra"
+      }
+     ],
+     "kalipOkunus": "Hâzihi",
+     "harfDamlasi": [
+      {
+       "harf": "ر",
+       "okunus": "r"
+      },
+      {
+       "harf": "ك",
+       "okunus": "k"
       }
      ]
     },
@@ -382,42 +534,61 @@
       {
        "kelime": "بَنْكٌ قَرِيبٌ مِنْ هُنَا",
        "ceviri": "Buraların yakınında bir banka var",
-       "okunus": "Hunâka bankun karîbun min hunâ"
+       "okunus": "Hunâka bankun karîbun min hunâ",
+       "kelimeOkunus": "bankun karîbun min hunâ"
       },
       {
        "kelime": "نَاسٌ كَثِيرُونَ هُنَا",
        "ceviri": "Burada çok insan var",
-       "okunus": "Hunâka nâsun kasîrûna hunâ"
+       "okunus": "Hunâka nâsun kasîrûna hunâ",
+       "kelimeOkunus": "nâsun kasîrûna hunâ"
       },
       {
        "kelime": "مُشْكِلَةٌ صَغِيرَةٌ",
        "ceviri": "Küçük bir sorun var",
-       "okunus": "Hunâka muşkilatun sağîra"
+       "okunus": "Hunâka muşkilatun sağîra",
+       "kelimeOkunus": "muşkilatun sağîra"
       },
       {
        "kelime": "مَطْعَمٌ جَيِّدٌ فِي شَارِعِنَا",
        "ceviri": "Sokağımızda iyi bir restoran var",
-       "okunus": "Hunâka mat‘amun cayyidun fî şâri‘inâ"
+       "okunus": "Hunâka mat‘amun cayyidun fî şâri‘inâ",
+       "kelimeOkunus": "mat‘amun cayyidun fî şâri‘inâ"
       },
       {
        "kelime": "سَيَّارَاتٌ كَثِيرَةٌ فِي الشَّارِعِ",
        "ceviri": "Sokakta çok araba var",
-       "okunus": "Hunâka sayyârâtun kasîratun fî ş-şâri‘"
+       "okunus": "Hunâka sayyârâtun kasîratun fî ş-şâri‘",
+       "kelimeOkunus": "sayyârâtun kasîratun fî ş-şâri‘"
       },
       {
        "kelime": "رِسَالَةٌ لَكَ",
        "ceviri": "Sana bir mesaj var",
-       "okunus": "Hunâka risâlatun laka"
+       "okunus": "Hunâka risâlatun laka",
+       "kelimeOkunus": "risâlatun laka"
       },
       {
        "kelime": "حَدِيقَةٌ جَمِيلَةٌ خَلْفَ الْبَيْتِ",
        "ceviri": "Evin arkasında güzel bir bahçe var",
-       "okunus": "Hunâka hadîkatun camîlatun halfa l-bayt"
+       "okunus": "Hunâka hadîkatun camîlatun halfa l-bayt",
+       "kelimeOkunus": "hadîkatun camîlatun halfa l-bayt"
       },
       {
        "kelime": "طُلَّابٌ جُدُدٌ فِي الصَّفِّ",
        "ceviri": "Sınıfta yeni öğrenciler var",
-       "okunus": "Hunâka tullâbun cududun fî s-saff"
+       "okunus": "Hunâka tullâbun cududun fî s-saff",
+       "kelimeOkunus": "tullâbun cududun fî s-saff"
+      }
+     ],
+     "kalipOkunus": "Hunâka",
+     "harfDamlasi": [
+      {
+       "harf": "ي",
+       "okunus": "y / î"
+      },
+      {
+       "harf": "ف",
+       "okunus": "f"
       }
      ]
     },
@@ -428,42 +599,61 @@
       {
        "kelime": "وَقْتٌ",
        "ceviri": "Vakit yok",
-       "okunus": "Laysa hunâka vakt"
+       "okunus": "Laysa hunâka vakt",
+       "kelimeOkunus": "vakt"
       },
       {
        "kelime": "مَاءٌ فِي الثَّلَّاجَةِ",
        "ceviri": "Buzdolabında su yok",
-       "okunus": "Laysa hunâka mâ'un fî s-sallâca"
+       "okunus": "Laysa hunâka mâ'un fî s-sallâca",
+       "kelimeOkunus": "mâ'un fî s-sallâca"
       },
       {
        "kelime": "مُشْكِلَةٌ",
        "ceviri": "Sorun yok",
-       "okunus": "Laysa hunâka muşkila"
+       "okunus": "Laysa hunâka muşkila",
+       "kelimeOkunus": "muşkila"
       },
       {
        "kelime": "أَحَدٌ فِي الْبَيْتِ",
        "ceviri": "Evde kimse yok",
-       "okunus": "Laysa hunâka ahadun fî l-bayt"
+       "okunus": "Laysa hunâka ahadun fî l-bayt",
+       "kelimeOkunus": "ahadun fî l-bayt"
       },
       {
        "kelime": "خُبْزٌ",
        "ceviri": "Ekmek yok",
-       "okunus": "Laysa hunâka hubz"
+       "okunus": "Laysa hunâka hubz",
+       "kelimeOkunus": "hubz"
       },
       {
        "kelime": "مَكَانٌ لِلسَّيَّارَةِ",
        "ceviri": "Araba için yer yok",
-       "okunus": "Laysa hunâka makânun lis-sayyâra"
+       "okunus": "Laysa hunâka makânun lis-sayyâra",
+       "kelimeOkunus": "makânun lis-sayyâra"
       },
       {
        "kelime": "اِتِّصَالٌ بِالْإِنْتَرْنِتِ هُنَا",
        "ceviri": "Burada internet bağlantısı yok",
-       "okunus": "Laysa hunâka ttisâlun bil-intarniti hunâ"
+       "okunus": "Laysa hunâka ttisâlun bil-intarniti hunâ",
+       "kelimeOkunus": "ttisâlun bil-intarniti hunâ"
       },
       {
        "kelime": "حَافِلَةٌ بَعْدَ مُنْتَصَفِ اللَّيْلِ",
        "ceviri": "Gece yarısından sonra otobüs yok",
-       "okunus": "Laysa hunâka hâfilatun ba‘da muntasafi l-layl"
+       "okunus": "Laysa hunâka hâfilatun ba‘da muntasafi l-layl",
+       "kelimeOkunus": "hâfilatun ba‘da muntasafi l-layl"
+      }
+     ],
+     "kalipOkunus": "Laysa hunâka",
+     "harfDamlasi": [
+      {
+       "harf": "ج",
+       "okunus": "c"
+      },
+      {
+       "harf": "د",
+       "okunus": "d"
       }
      ]
     },
@@ -474,42 +664,61 @@
       {
        "kelime": "صَيْدَلِيَّةٌ قَرِيبَةٌ مِنْ هُنَا؟",
        "ceviri": "Buralarda eczane var mı",
-       "okunus": "Hal hunâka saydaliyyatun karîbatun min hunâ?"
+       "okunus": "Hal hunâka saydaliyyatun karîbatun min hunâ?",
+       "kelimeOkunus": "saydaliyyatun karîbatun min hunâ?"
       },
       {
        "kelime": "مَطْعَمٌ فِي الْفُنْدُقِ؟",
        "ceviri": "Otelde restoran var mı",
-       "okunus": "Hal hunâka mat‘amun fî l-funduk?"
+       "okunus": "Hal hunâka mat‘amun fî l-funduk?",
+       "kelimeOkunus": "mat‘amun fî l-funduk?"
       },
       {
        "kelime": "مُشْكِلَةٌ؟",
        "ceviri": "Bir sorun var mı",
-       "okunus": "Hal hunâka muşkila?"
+       "okunus": "Hal hunâka muşkila?",
+       "kelimeOkunus": "muşkila?"
       },
       {
        "kelime": "مَوْقِفٌ لِلسَّيَّارَاتِ هُنَا؟",
        "ceviri": "Burada otopark var mı",
-       "okunus": "Hal hunâka mavkifun lis-sayyârâti hunâ?"
+       "okunus": "Hal hunâka mavkifun lis-sayyârâti hunâ?",
+       "kelimeOkunus": "mavkifun lis-sayyârâti hunâ?"
       },
       {
        "kelime": "حَافِلَةٌ إِلَى الْمَطَارِ؟",
        "ceviri": "Havalimanına otobüs var mı",
-       "okunus": "Hal hunâka hâfilatun ilâ l-matâr?"
+       "okunus": "Hal hunâka hâfilatun ilâ l-matâr?",
+       "kelimeOkunus": "hâfilatun ilâ l-matâr?"
       },
       {
        "kelime": "أَحَدٌ هُنَا؟",
        "ceviri": "Burada kimse var mı",
-       "okunus": "Hal hunâka ahadun hunâ?"
+       "okunus": "Hal hunâka ahadun hunâ?",
+       "kelimeOkunus": "ahadun hunâ?"
       },
       {
        "kelime": "مَكَانٌ لِشَخْصَيْنِ؟",
        "ceviri": "İki kişilik yer var mı",
-       "okunus": "Hal hunâka makânun lişahsayn?"
+       "okunus": "Hal hunâka makânun lişahsayn?",
+       "kelimeOkunus": "makânun lişahsayn?"
       },
       {
        "kelime": "مَاءٌ بَارِدٌ؟",
        "ceviri": "Soğuk su var mı",
-       "okunus": "Hal hunâka mâ'un bârid?"
+       "okunus": "Hal hunâka mâ'un bârid?",
+       "kelimeOkunus": "mâ'un bârid?"
+      }
+     ],
+     "kalipOkunus": "Hal hunâka",
+     "harfDamlasi": [
+      {
+       "harf": "و",
+       "okunus": "v / û"
+      },
+      {
+       "harf": "س",
+       "okunus": "s"
       }
      ]
     },
@@ -520,42 +729,61 @@
       {
        "kelime": "الْقَهْوَةَ",
        "ceviri": "Kahveyi severim",
-       "okunus": "Uhibbu l-kahva"
+       "okunus": "Uhibbu l-kahva",
+       "kelimeOkunus": "l-kahva"
       },
       {
        "kelime": "الشَّايَ بِالنَّعْنَاعِ",
        "ceviri": "Naneli çayı severim",
-       "okunus": "Uhibbu ş-şâya bin-na‘nâ‘"
+       "okunus": "Uhibbu ş-şâya bin-na‘nâ‘",
+       "kelimeOkunus": "ş-şâya bin-na‘nâ‘"
       },
       {
        "kelime": "الْمُوسِيقَى الْعَرَبِيَّةَ",
        "ceviri": "Arap müziğini severim",
-       "okunus": "Uhibbu l-mûsîkâ l-‘arabiyya"
+       "okunus": "Uhibbu l-mûsîkâ l-‘arabiyya",
+       "kelimeOkunus": "l-mûsîkâ l-‘arabiyya"
       },
       {
        "kelime": "كُرَةَ الْقَدَمِ",
        "ceviri": "Futbolu severim",
-       "okunus": "Uhibbu kurata l-kadam"
+       "okunus": "Uhibbu kurata l-kadam",
+       "kelimeOkunus": "kurata l-kadam"
       },
       {
        "kelime": "الْقِرَاءَةَ",
        "ceviri": "Okumayı severim",
-       "okunus": "Uhibbu l-kirâ'a"
+       "okunus": "Uhibbu l-kirâ'a",
+       "kelimeOkunus": "l-kirâ'a"
       },
       {
        "kelime": "السَّفَرَ",
        "ceviri": "Seyahat etmeyi severim",
-       "okunus": "Uhibbu s-safar"
+       "okunus": "Uhibbu s-safar",
+       "kelimeOkunus": "s-safar"
       },
       {
        "kelime": "هَٰذِهِ الْمَدِينَةَ",
        "ceviri": "Bu şehri severim",
-       "okunus": "Uhibbu hâzihi l-madîna"
+       "okunus": "Uhibbu hâzihi l-madîna",
+       "kelimeOkunus": "hâzihi l-madîna"
       },
       {
        "kelime": "الطَّبْخَ",
        "ceviri": "Yemek yapmayı severim",
-       "okunus": "Uhibbu t-tabh"
+       "okunus": "Uhibbu t-tabh",
+       "kelimeOkunus": "t-tabh"
+      }
+     ],
+     "kalipOkunus": "Uhibbu",
+     "harfDamlasi": [
+      {
+       "harf": "ى",
+       "okunus": "elif maksura (â)"
+      },
+      {
+       "harf": "ح",
+       "okunus": "h (boğazdan)"
       }
      ]
     },
@@ -566,42 +794,61 @@
       {
        "kelime": "الطَّقْسَ الْبَارِدَ",
        "ceviri": "Soğuk havayı sevmem",
-       "okunus": "Lâ uhibbu t-taksa l-bârid"
+       "okunus": "Lâ uhibbu t-taksa l-bârid",
+       "kelimeOkunus": "t-taksa l-bârid"
       },
       {
        "kelime": "أَنْ أَنْتَظِرَ",
        "ceviri": "Beklemeyi sevmem",
-       "okunus": "Lâ uhibbu an antazir"
+       "okunus": "Lâ uhibbu an antazir",
+       "kelimeOkunus": "an antazir"
       },
       {
        "kelime": "الْأَفْلَامَ الطَّوِيلَةَ",
        "ceviri": "Uzun filmleri sevmem",
-       "okunus": "Lâ uhibbu l-aflâma t-tavîla"
+       "okunus": "Lâ uhibbu l-aflâma t-tavîla",
+       "kelimeOkunus": "l-aflâma t-tavîla"
       },
       {
        "kelime": "الضَّوْضَاءَ",
        "ceviri": "Gürültüyü sevmem",
-       "okunus": "Lâ uhibbu d-davdâ'"
+       "okunus": "Lâ uhibbu d-davdâ'",
+       "kelimeOkunus": "d-davdâ'"
       },
       {
        "kelime": "السِّيَاسَةَ",
        "ceviri": "Siyaseti sevmem",
-       "okunus": "Lâ uhibbu s-siyâsa"
+       "okunus": "Lâ uhibbu s-siyâsa",
+       "kelimeOkunus": "s-siyâsa"
       },
       {
        "kelime": "أَنْ أَسْتَيْقِظَ مُبَكِّرًا",
        "ceviri": "Erken kalkmayı sevmem",
-       "okunus": "Lâ uhibbu an astaykiza mubakkiran"
+       "okunus": "Lâ uhibbu an astaykiza mubakkiran",
+       "kelimeOkunus": "an astaykiza mubakkiran"
       },
       {
        "kelime": "الْقَهْوَةَ بِدُونِ سُكَّرٍ",
        "ceviri": "Şekersiz kahveyi sevmem",
-       "okunus": "Lâ uhibbu l-kahvata bidûni sukkar"
+       "okunus": "Lâ uhibbu l-kahvata bidûni sukkar",
+       "kelimeOkunus": "l-kahvata bidûni sukkar"
       },
       {
        "kelime": "الْمَطَرَ",
        "ceviri": "Yağmuru sevmem",
-       "okunus": "Lâ uhibbu l-matar"
+       "okunus": "Lâ uhibbu l-matar",
+       "kelimeOkunus": "l-matar"
+      }
+     ],
+     "kalipOkunus": "Lâ uhibbu",
+     "harfDamlasi": [
+      {
+       "harf": "ـً",
+       "okunus": "tenvin (-an)"
+      },
+      {
+       "harf": "ق",
+       "okunus": "k (kalın)"
       }
      ]
     },
@@ -612,42 +859,61 @@
       {
        "kelime": "الشَّايَ؟",
        "ceviri": "Çay sever misin",
-       "okunus": "Hal tuhibbu ş-şây?"
+       "okunus": "Hal tuhibbu ş-şây?",
+       "kelimeOkunus": "ş-şây?"
       },
       {
        "kelime": "الْقِرَاءَةَ؟",
        "ceviri": "Okumayı sever misin",
-       "okunus": "Hal tuhibbu l-kirâ'a?"
+       "okunus": "Hal tuhibbu l-kirâ'a?",
+       "kelimeOkunus": "l-kirâ'a?"
       },
       {
        "kelime": "الْأَكْلَ الْحَارَّ؟",
        "ceviri": "Acı yemeği sever misin",
-       "okunus": "Hal tuhibbu l-akla l-hârr?"
+       "okunus": "Hal tuhibbu l-akla l-hârr?",
+       "kelimeOkunus": "l-akla l-hârr?"
       },
       {
        "kelime": "الرِّيَاضَةَ؟",
        "ceviri": "Sporu sever misin",
-       "okunus": "Hal tuhibbu r-riyâda?"
+       "okunus": "Hal tuhibbu r-riyâda?",
+       "kelimeOkunus": "r-riyâda?"
       },
       {
        "kelime": "عَمَلَكَ؟",
        "ceviri": "İşini sever misin",
-       "okunus": "Hal tuhibbu ‘amalaka?"
+       "okunus": "Hal tuhibbu ‘amalaka?",
+       "kelimeOkunus": "‘amalaka?"
       },
       {
        "kelime": "هَٰذِهِ الْأُغْنِيَةَ؟",
        "ceviri": "Bu şarkıyı sever misin",
-       "okunus": "Hal tuhibbu hâzihi l-uğniya?"
+       "okunus": "Hal tuhibbu hâzihi l-uğniya?",
+       "kelimeOkunus": "hâzihi l-uğniya?"
       },
       {
        "kelime": "السَّمَكَ؟",
        "ceviri": "Balık sever misin",
-       "okunus": "Hal tuhibbu s-samak?"
+       "okunus": "Hal tuhibbu s-samak?",
+       "kelimeOkunus": "s-samak?"
       },
       {
        "kelime": "الْبَحْرَ؟",
        "ceviri": "Denizi sever misin",
-       "okunus": "Hal tuhibbu l-bahr?"
+       "okunus": "Hal tuhibbu l-bahr?",
+       "kelimeOkunus": "l-bahr?"
+      }
+     ],
+     "kalipOkunus": "Hal tuhibbu",
+     "harfDamlasi": [
+      {
+       "harf": "ة",
+       "okunus": "te merbuta (-a / -at)"
+      },
+      {
+       "harf": "ه",
+       "okunus": "h"
       }
      ]
     },
@@ -658,42 +924,61 @@
       {
        "kelime": "الشُّوكُولَاتَةَ",
        "ceviri": "O çikolatayı sever",
-       "okunus": "Hiya tuhibbu ş-şûkûlâta"
+       "okunus": "Hiya tuhibbu ş-şûkûlâta",
+       "kelimeOkunus": "ş-şûkûlâta"
       },
       {
        "kelime": "الرَّسْمَ",
        "ceviri": "O resim yapmayı sever",
-       "okunus": "Hiya tuhibbu r-rasm"
+       "okunus": "Hiya tuhibbu r-rasm",
+       "kelimeOkunus": "r-rasm"
       },
       {
        "kelime": "الْقِطَطَ",
        "ceviri": "O kedileri sever",
-       "okunus": "Hiya tuhibbu l-kitat"
+       "okunus": "Hiya tuhibbu l-kitat",
+       "kelimeOkunus": "l-kitat"
       },
       {
        "kelime": "الْمُوسِيقَى الْكِلَاسِيكِيَّةَ",
        "ceviri": "O klasik müziği sever",
-       "okunus": "Hiya tuhibbu l-mûsîkâ l-kilâsîkiyya"
+       "okunus": "Hiya tuhibbu l-mûsîkâ l-kilâsîkiyya",
+       "kelimeOkunus": "l-mûsîkâ l-kilâsîkiyya"
       },
       {
        "kelime": "عَمَلَهَا كَثِيرًا",
        "ceviri": "O işini çok sever",
-       "okunus": "Hiya tuhibbu ‘amalahâ kasîran"
+       "okunus": "Hiya tuhibbu ‘amalahâ kasîran",
+       "kelimeOkunus": "‘amalahâ kasîran"
       },
       {
        "kelime": "الطَّبْخَ مَعَ أُمِّهَا",
        "ceviri": "O annesiyle yemek yapmayı sever",
-       "okunus": "Hiya tuhibbu t-tabha ma‘a ummihâ"
+       "okunus": "Hiya tuhibbu t-tabha ma‘a ummihâ",
+       "kelimeOkunus": "t-tabha ma‘a ummihâ"
       },
       {
        "kelime": "الْمَشْيَ عَلَى الشَّاطِئِ",
        "ceviri": "O sahilde yürümeyi sever",
-       "okunus": "Hiya tuhibbu l-maşya ‘alâ ş-şâti'"
+       "okunus": "Hiya tuhibbu l-maşya ‘alâ ş-şâti'",
+       "kelimeOkunus": "l-maşya ‘alâ ş-şâti'"
       },
       {
        "kelime": "الْأَفْلَامَ الْقَدِيمَةَ",
        "ceviri": "O eski filmleri sever",
-       "okunus": "Hiya tuhibbu l-aflâma l-kadîma"
+       "okunus": "Hiya tuhibbu l-aflâma l-kadîma",
+       "kelimeOkunus": "l-aflâma l-kadîma"
+      }
+     ],
+     "kalipOkunus": "Hiya tuhibbu",
+     "harfDamlasi": [
+      {
+       "harf": "خ",
+       "okunus": "h (hırıltılı)"
+      },
+      {
+       "harf": "ش",
+       "okunus": "ş"
       }
      ]
     },
@@ -704,42 +989,61 @@
       {
        "kelime": "الْقَهْوَةَ",
        "ceviri": "O kahveyi sevmez",
-       "okunus": "Huva lâ yuhibbu l-kahva"
+       "okunus": "Huva lâ yuhibbu l-kahva",
+       "kelimeOkunus": "l-kahva"
       },
       {
        "kelime": "أَنْ يَنْتَظِرَ",
        "ceviri": "O beklemeyi sevmez",
-       "okunus": "Huva lâ yuhibbu an yantazir"
+       "okunus": "Huva lâ yuhibbu an yantazir",
+       "kelimeOkunus": "an yantazir"
       },
       {
        "kelime": "السَّفَرَ بِالطَّائِرَةِ",
        "ceviri": "O uçakla seyahat etmeyi sevmez",
-       "okunus": "Huva lâ yuhibbu s-safara bit-tâ'ira"
+       "okunus": "Huva lâ yuhibbu s-safara bit-tâ'ira",
+       "kelimeOkunus": "s-safara bit-tâ'ira"
       },
       {
        "kelime": "الطَّقْسَ الْحَارَّ",
        "ceviri": "O sıcak havayı sevmez",
-       "okunus": "Huva lâ yuhibbu t-taksa l-hârr"
+       "okunus": "Huva lâ yuhibbu t-taksa l-hârr",
+       "kelimeOkunus": "t-taksa l-hârr"
       },
       {
        "kelime": "الْكِلَابَ",
        "ceviri": "O köpekleri sevmez",
-       "okunus": "Huva lâ yuhibbu l-kilâb"
+       "okunus": "Huva lâ yuhibbu l-kilâb",
+       "kelimeOkunus": "l-kilâb"
       },
       {
        "kelime": "الْخُضْرَوَاتِ",
        "ceviri": "O sebzeleri sevmez",
-       "okunus": "Huva lâ yuhibbu l-hudravât"
+       "okunus": "Huva lâ yuhibbu l-hudravât",
+       "kelimeOkunus": "l-hudravât"
       },
       {
        "kelime": "عَمَلَهُ الْجَدِيدَ",
        "ceviri": "O yeni işini sevmez",
-       "okunus": "Huva lâ yuhibbu ‘amalahu l-cadîd"
+       "okunus": "Huva lâ yuhibbu ‘amalahu l-cadîd",
+       "kelimeOkunus": "‘amalahu l-cadîd"
       },
       {
        "kelime": "الْمُدُنَ الْكَبِيرَةَ",
        "ceviri": "O büyük şehirleri sevmez",
-       "okunus": "Huva lâ yuhibbu l-muduna l-kabîra"
+       "okunus": "Huva lâ yuhibbu l-muduna l-kabîra",
+       "kelimeOkunus": "l-muduna l-kabîra"
+      }
+     ],
+     "kalipOkunus": "Huva lâ yuhibbu",
+     "harfDamlasi": [
+      {
+       "harf": "ض",
+       "okunus": "d (kalın)"
+      },
+      {
+       "harf": "ظ",
+       "okunus": "z (kalın)"
       }
      ]
     },
@@ -750,42 +1054,61 @@
       {
        "kelime": "كُوبَ مَاءٍ",
        "ceviri": "Bir bardak su istiyorum",
-       "okunus": "Urîdu kûba mâ'"
+       "okunus": "Urîdu kûba mâ'",
+       "kelimeOkunus": "kûba mâ'"
       },
       {
        "kelime": "قَهْوَةً",
        "ceviri": "Kahve istiyorum",
-       "okunus": "Urîdu kahva"
+       "okunus": "Urîdu kahva",
+       "kelimeOkunus": "kahva"
       },
       {
        "kelime": "غُرْفَةً هَادِئَةً",
        "ceviri": "Sessiz bir oda istiyorum",
-       "okunus": "Urîdu ğurfatan hâdi'a"
+       "okunus": "Urîdu ğurfatan hâdi'a",
+       "kelimeOkunus": "ğurfatan hâdi'a"
       },
       {
        "kelime": "سَيَّارَةً جَدِيدَةً",
        "ceviri": "Yeni bir araba istiyorum",
-       "okunus": "Urîdu sayyâratan cadîda"
+       "okunus": "Urîdu sayyâratan cadîda",
+       "kelimeOkunus": "sayyâratan cadîda"
       },
       {
        "kelime": "تَذْكِرَتَيْنِ لِلْقِطَارِ",
        "ceviri": "Tren için iki bilet istiyorum",
-       "okunus": "Urîdu tazkiratayni lil-kitâr"
+       "okunus": "Urîdu tazkiratayni lil-kitâr",
+       "kelimeOkunus": "tazkiratayni lil-kitâr"
       },
       {
        "kelime": "الْفَاتُورَةَ مِنْ فَضْلِكَ",
        "ceviri": "Hesabı istiyorum lütfen",
-       "okunus": "Urîdu l-fâtûrata min fadlika"
+       "okunus": "Urîdu l-fâtûrata min fadlika",
+       "kelimeOkunus": "l-fâtûrata min fadlika"
       },
       {
        "kelime": "بَعْضَ الْوَقْتِ",
        "ceviri": "Biraz zaman istiyorum",
-       "okunus": "Urîdu ba‘da l-vakt"
+       "okunus": "Urîdu ba‘da l-vakt",
+       "kelimeOkunus": "ba‘da l-vakt"
       },
       {
        "kelime": "هَٰذَا الْقَمِيصَ",
        "ceviri": "Bu gömleği istiyorum",
-       "okunus": "Urîdu hâzâ l-kamîs"
+       "okunus": "Urîdu hâzâ l-kamîs",
+       "kelimeOkunus": "hâzâ l-kamîs"
+      }
+     ],
+     "kalipOkunus": "Urîdu",
+     "harfDamlasi": [
+      {
+       "harf": "ص",
+       "okunus": "s (kalın)"
+      },
+      {
+       "harf": "غ",
+       "okunus": "ğ"
       }
      ]
     },
@@ -796,42 +1119,61 @@
       {
        "kelime": "أَتَعَلَّمَ الْعَرَبِيَّةَ",
        "ceviri": "Arapça öğrenmek istiyorum",
-       "okunus": "Urîdu an ata‘allama l-‘arabiyya"
+       "okunus": "Urîdu an ata‘allama l-‘arabiyya",
+       "kelimeOkunus": "ata‘allama l-‘arabiyya"
       },
       {
        "kelime": "أَنَامَ",
        "ceviri": "Uyumak istiyorum",
-       "okunus": "Urîdu an anâm"
+       "okunus": "Urîdu an anâm",
+       "kelimeOkunus": "anâm"
       },
       {
        "kelime": "أَزُورَ مِصْرَ",
        "ceviri": "Mısır'ı ziyaret etmek istiyorum",
-       "okunus": "Urîdu an azûra misr"
+       "okunus": "Urîdu an azûra misr",
+       "kelimeOkunus": "azûra misr"
       },
       {
        "kelime": "أَشْرَبَ شَيْئًا",
        "ceviri": "Bir şey içmek istiyorum",
-       "okunus": "Urîdu an aşraba şay'an"
+       "okunus": "Urîdu an aşraba şay'an",
+       "kelimeOkunus": "aşraba şay'an"
       },
       {
        "kelime": "أَعْمَلَ فِي الْخَارِجِ",
        "ceviri": "Yurt dışında çalışmak istiyorum",
-       "okunus": "Urîdu an a‘mala fî l-hâric"
+       "okunus": "Urîdu an a‘mala fî l-hâric",
+       "kelimeOkunus": "a‘mala fî l-hâric"
       },
       {
        "kelime": "أَتَكَلَّمَ مَعَكَ",
        "ceviri": "Seninle konuşmak istiyorum",
-       "okunus": "Urîdu an atakallama ma‘aka"
+       "okunus": "Urîdu an atakallama ma‘aka",
+       "kelimeOkunus": "atakallama ma‘aka"
       },
       {
        "kelime": "أَشْتَرِيَ هَدِيَّةً لِأُمِّي",
        "ceviri": "Annem için hediye almak istiyorum",
-       "okunus": "Urîdu an aştariya hadiyyatan li-ummî"
+       "okunus": "Urîdu an aştariya hadiyyatan li-ummî",
+       "kelimeOkunus": "aştariya hadiyyatan li-ummî"
       },
       {
        "kelime": "أَرْتَاحَ قَلِيلًا",
        "ceviri": "Biraz dinlenmek istiyorum",
-       "okunus": "Urîdu an artâha kalîlan"
+       "okunus": "Urîdu an artâha kalîlan",
+       "kelimeOkunus": "artâha kalîlan"
+      }
+     ],
+     "kalipOkunus": "Urîdu an",
+     "harfDamlasi": [
+      {
+       "harf": "ز",
+       "okunus": "z"
+      },
+      {
+       "harf": "ث",
+       "okunus": "s (peltek)"
       }
      ]
     },
@@ -842,42 +1184,61 @@
       {
        "kelime": "أَخْرُجَ الْيَوْمَ",
        "ceviri": "Bugün dışarı çıkmak istemiyorum",
-       "okunus": "Lâ urîdu an ahruca l-yavm"
+       "okunus": "Lâ urîdu an ahruca l-yavm",
+       "kelimeOkunus": "ahruca l-yavm"
       },
       {
        "kelime": "أَتَأَخَّرَ",
        "ceviri": "Geç kalmak istemiyorum",
-       "okunus": "Lâ urîdu an ata'ahhar"
+       "okunus": "Lâ urîdu an ata'ahhar",
+       "kelimeOkunus": "ata'ahhar"
       },
       {
        "kelime": "أَعْمَلَ غَدًا",
        "ceviri": "Yarın çalışmak istemiyorum",
-       "okunus": "Lâ urîdu an a‘mala ğadan"
+       "okunus": "Lâ urîdu an a‘mala ğadan",
+       "kelimeOkunus": "a‘mala ğadan"
       },
       {
        "kelime": "أَتَكَلَّمَ عَنْ ذَٰلِكَ",
        "ceviri": "Bundan bahsetmek istemiyorum",
-       "okunus": "Lâ urîdu an atakallama ‘an zâlika"
+       "okunus": "Lâ urîdu an atakallama ‘an zâlika",
+       "kelimeOkunus": "atakallama ‘an zâlika"
       },
       {
        "kelime": "أَشْرَبَ الْقَهْوَةَ الْآنَ",
        "ceviri": "Şimdi kahve içmek istemiyorum",
-       "okunus": "Lâ urîdu an aşraba l-kahvata l-ân"
+       "okunus": "Lâ urîdu an aşraba l-kahvata l-ân",
+       "kelimeOkunus": "aşraba l-kahvata l-ân"
       },
       {
        "kelime": "أُزْعِجَكَ",
        "ceviri": "Seni rahatsız etmek istemiyorum",
-       "okunus": "Lâ urîdu an uz‘icaka"
+       "okunus": "Lâ urîdu an uz‘icaka",
+       "kelimeOkunus": "uz‘icaka"
       },
       {
        "kelime": "أَنْتَظِرَ طَوِيلًا",
        "ceviri": "Uzun süre beklemek istemiyorum",
-       "okunus": "Lâ urîdu an antazira tavîlan"
+       "okunus": "Lâ urîdu an antazira tavîlan",
+       "kelimeOkunus": "antazira tavîlan"
       },
       {
        "kelime": "أَنْسَى أَحَدًا",
        "ceviri": "Kimseyi unutmak istemiyorum",
-       "okunus": "Lâ urîdu an ansâ ahadan"
+       "okunus": "Lâ urîdu an ansâ ahadan",
+       "kelimeOkunus": "ansâ ahadan"
+      }
+     ],
+     "kalipOkunus": "Lâ urîdu an",
+     "harfDamlasi": [
+      {
+       "harf": "ذ",
+       "okunus": "z (peltek)"
+      },
+      {
+       "harf": "ـٍ",
+       "okunus": "tenvin (-in)"
       }
      ]
     },
@@ -888,42 +1249,57 @@
       {
        "kelime": "تَأْتِيَ مَعَنَا؟",
        "ceviri": "Bizimle gelmek ister misin",
-       "okunus": "Hal turîdu an ta'tiya ma‘anâ?"
+       "okunus": "Hal turîdu an ta'tiya ma‘anâ?",
+       "kelimeOkunus": "ta'tiya ma‘anâ?"
       },
       {
        "kelime": "تَشْرَبَ شَيْئًا؟",
        "ceviri": "Bir şey içmek ister misin",
-       "okunus": "Hal turîdu an taşraba şay'an?"
+       "okunus": "Hal turîdu an taşraba şay'an?",
+       "kelimeOkunus": "taşraba şay'an?"
       },
       {
        "kelime": "تَأْكُلَ الْآنَ؟",
        "ceviri": "Şimdi yemek ister misin",
-       "okunus": "Hal turîdu an ta'kula l-ân?"
+       "okunus": "Hal turîdu an ta'kula l-ân?",
+       "kelimeOkunus": "ta'kula l-ân?"
       },
       {
        "kelime": "تَرْتَاحَ قَلِيلًا؟",
        "ceviri": "Biraz dinlenmek ister misin",
-       "okunus": "Hal turîdu an tartâha kalîlan?"
+       "okunus": "Hal turîdu an tartâha kalîlan?",
+       "kelimeOkunus": "tartâha kalîlan?"
       },
       {
        "kelime": "تُشَاهِدَ فِيلْمًا؟",
        "ceviri": "Film izlemek ister misin",
-       "okunus": "Hal turîdu an tuşâhida fîlman?"
+       "okunus": "Hal turîdu an tuşâhida fîlman?",
+       "kelimeOkunus": "tuşâhida fîlman?"
       },
       {
        "kelime": "تَتَعَلَّمَ الْعَرَبِيَّةَ؟",
        "ceviri": "Arapça öğrenmek ister misin",
-       "okunus": "Hal turîdu an tata‘allama l-‘arabiyya?"
+       "okunus": "Hal turîdu an tata‘allama l-‘arabiyya?",
+       "kelimeOkunus": "tata‘allama l-‘arabiyya?"
       },
       {
        "kelime": "تَذْهَبَ إِلَى الْبَحْرِ؟",
        "ceviri": "Denize gitmek ister misin",
-       "okunus": "Hal turîdu an tazhaba ilâ l-bahr?"
+       "okunus": "Hal turîdu an tazhaba ilâ l-bahr?",
+       "kelimeOkunus": "tazhaba ilâ l-bahr?"
       },
       {
        "kelime": "تَعْمَلَ مَعَنَا؟",
        "ceviri": "Bizimle çalışmak ister misin",
-       "okunus": "Hal turîdu an ta‘mala ma‘anâ?"
+       "okunus": "Hal turîdu an ta‘mala ma‘anâ?",
+       "kelimeOkunus": "ta‘mala ma‘anâ?"
+      }
+     ],
+     "kalipOkunus": "Hal turîdu an",
+     "harfDamlasi": [
+      {
+       "harf": "ء",
+       "okunus": "hemze '"
       }
      ]
     },
@@ -934,44 +1310,53 @@
       {
        "kelime": "مُسَاعَدَتِكَ",
        "ceviri": "Yardımına ihtiyacım var",
-       "okunus": "Ahtâcu ilâ musâ‘adatika"
+       "okunus": "Ahtâcu ilâ musâ‘adatika",
+       "kelimeOkunus": "musâ‘adatika"
       },
       {
        "kelime": "بَعْضِ الْوَقْتِ",
        "ceviri": "Biraz zamana ihtiyacım var",
-       "okunus": "Ahtâcu ilâ ba‘di l-vakt"
+       "okunus": "Ahtâcu ilâ ba‘di l-vakt",
+       "kelimeOkunus": "ba‘di l-vakt"
       },
       {
        "kelime": "طَبِيبٍ",
        "ceviri": "Doktora ihtiyacım var",
-       "okunus": "Ahtâcu ilâ tabîb"
+       "okunus": "Ahtâcu ilâ tabîb",
+       "kelimeOkunus": "tabîb"
       },
       {
        "kelime": "سَيَّارَةٍ",
        "ceviri": "Arabaya ihtiyacım var",
-       "okunus": "Ahtâcu ilâ sayyâra"
+       "okunus": "Ahtâcu ilâ sayyâra",
+       "kelimeOkunus": "sayyâra"
       },
       {
        "kelime": "نَظَّارَةٍ جَدِيدَةٍ",
        "ceviri": "Yeni gözlüğe ihtiyacım var",
-       "okunus": "Ahtâcu ilâ nazzâratin cadîda"
+       "okunus": "Ahtâcu ilâ nazzâratin cadîda",
+       "kelimeOkunus": "nazzâratin cadîda"
       },
       {
        "kelime": "إِجَازَةٍ طَوِيلَةٍ",
        "ceviri": "Uzun bir tatile ihtiyacım var",
-       "okunus": "Ahtâcu ilâ icâzatin tavîla"
+       "okunus": "Ahtâcu ilâ icâzatin tavîla",
+       "kelimeOkunus": "icâzatin tavîla"
       },
       {
        "kelime": "قَلَمٍ وَوَرَقَةٍ",
        "ceviri": "Kalem ve kâğıda ihtiyacım var",
-       "okunus": "Ahtâcu ilâ kalamin vavaraka"
+       "okunus": "Ahtâcu ilâ kalamin vavaraka",
+       "kelimeOkunus": "kalamin vavaraka"
       },
       {
        "kelime": "نَوْمٍ",
        "ceviri": "Uykuya ihtiyacım var",
-       "okunus": "Ahtâcu ilâ navm"
+       "okunus": "Ahtâcu ilâ navm",
+       "kelimeOkunus": "navm"
       }
-     ]
+     ],
+     "kalipOkunus": "Ahtâcu ilâ"
     },
     {
      "grup": "Flower 22 | İstemek ve ihtiyaç",
@@ -980,44 +1365,53 @@
       {
        "kelime": "أَذْهَبَ الْآنَ",
        "ceviri": "Şimdi gitmem gerekiyor",
-       "okunus": "‘Alayya an azhaba l-ân"
+       "okunus": "‘Alayya an azhaba l-ân",
+       "kelimeOkunus": "azhaba l-ân"
       },
       {
        "kelime": "أَذْهَبَ إِلَى الْعَمَلِ",
        "ceviri": "İşe gitmem gerekiyor",
-       "okunus": "‘Alayya an azhaba ilâ l-‘amal"
+       "okunus": "‘Alayya an azhaba ilâ l-‘amal",
+       "kelimeOkunus": "azhaba ilâ l-‘amal"
       },
       {
        "kelime": "أَتَّصِلَ بِأُمِّي",
        "ceviri": "Annemi aramam gerekiyor",
-       "okunus": "‘Alayya an attasila bi-ummî"
+       "okunus": "‘Alayya an attasila bi-ummî",
+       "kelimeOkunus": "attasila bi-ummî"
       },
       {
        "kelime": "أَدْرُسَ اللَّيْلَةَ",
        "ceviri": "Bu akşam ders çalışmam gerekiyor",
-       "okunus": "‘Alayya an adrusa l-layla"
+       "okunus": "‘Alayya an adrusa l-layla",
+       "kelimeOkunus": "adrusa l-layla"
       },
       {
        "kelime": "أَسْتَيْقِظَ مُبَكِّرًا غَدًا",
        "ceviri": "Yarın erken kalkmam gerekiyor",
-       "okunus": "‘Alayya an astaykiza mubakkiran ğadan"
+       "okunus": "‘Alayya an astaykiza mubakkiran ğadan",
+       "kelimeOkunus": "astaykiza mubakkiran ğadan"
       },
       {
        "kelime": "أَدْفَعَ الْفَاتُورَةَ",
        "ceviri": "Faturayı ödemem gerekiyor",
-       "okunus": "‘Alayya an adfa‘a l-fâtûra"
+       "okunus": "‘Alayya an adfa‘a l-fâtûra",
+       "kelimeOkunus": "adfa‘a l-fâtûra"
       },
       {
        "kelime": "أُنْهِيَ هَٰذَا الْعَمَلَ",
        "ceviri": "Bu işi bitirmem gerekiyor",
-       "okunus": "‘Alayya an unhiya hâzâ l-‘amal"
+       "okunus": "‘Alayya an unhiya hâzâ l-‘amal",
+       "kelimeOkunus": "unhiya hâzâ l-‘amal"
       },
       {
        "kelime": "أَشْتَرِيَ خُبْزًا",
        "ceviri": "Ekmek almam gerekiyor",
-       "okunus": "‘Alayya an aştariya hubzan"
+       "okunus": "‘Alayya an aştariya hubzan",
+       "kelimeOkunus": "aştariya hubzan"
       }
-     ]
+     ],
+     "kalipOkunus": "‘Alayya an"
     },
     {
      "grup": "Flower 23 | İstemek ve ihtiyaç",
@@ -1026,44 +1420,53 @@
       {
        "kelime": "مُسَاعَدَةٍ؟",
        "ceviri": "Yardıma ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ musâ‘ada?"
+       "okunus": "Hal tahtâcu ilâ musâ‘ada?",
+       "kelimeOkunus": "musâ‘ada?"
       },
       {
        "kelime": "شَيْءٍ؟",
        "ceviri": "Bir şeye ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ şay'?"
+       "okunus": "Hal tahtâcu ilâ şay'?",
+       "kelimeOkunus": "şay'?"
       },
       {
        "kelime": "سَيَّارَةٍ غَدًا؟",
        "ceviri": "Yarın arabaya ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ sayyâratin ğadan?"
+       "okunus": "Hal tahtâcu ilâ sayyâratin ğadan?",
+       "kelimeOkunus": "sayyâratin ğadan?"
       },
       {
        "kelime": "مَالٍ؟",
        "ceviri": "Paraya ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ mâl?"
+       "okunus": "Hal tahtâcu ilâ mâl?",
+       "kelimeOkunus": "mâl?"
       },
       {
        "kelime": "مِفْتَاحِي؟",
        "ceviri": "Anahtarıma ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ miftâhî?"
+       "okunus": "Hal tahtâcu ilâ miftâhî?",
+       "kelimeOkunus": "miftâhî?"
       },
       {
        "kelime": "وَقْتٍ أَكْثَرَ؟",
        "ceviri": "Daha fazla zamana ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ vaktin aksar?"
+       "okunus": "Hal tahtâcu ilâ vaktin aksar?",
+       "kelimeOkunus": "vaktin aksar?"
       },
       {
        "kelime": "طَبِيبٍ؟",
        "ceviri": "Doktora ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ tabîb?"
+       "okunus": "Hal tahtâcu ilâ tabîb?",
+       "kelimeOkunus": "tabîb?"
       },
       {
        "kelime": "مِظَلَّةٍ؟",
        "ceviri": "Şemsiyeye ihtiyacın var mı",
-       "okunus": "Hal tahtâcu ilâ mizalla?"
+       "okunus": "Hal tahtâcu ilâ mizalla?",
+       "kelimeOkunus": "mizalla?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal tahtâcu ilâ"
     },
     {
      "grup": "Flower 24 | Sahip olmak",
@@ -1072,44 +1475,53 @@
       {
        "kelime": "أَخَوَانِ",
        "ceviri": "İki erkek kardeşim var",
-       "okunus": "‘İndî ahavân"
+       "okunus": "‘İndî ahavân",
+       "kelimeOkunus": "ahavân"
       },
       {
        "kelime": "سَيَّارَةٌ جَدِيدَةٌ",
        "ceviri": "Yeni bir arabam var",
-       "okunus": "‘İndî sayyâratun cadîda"
+       "okunus": "‘İndî sayyâratun cadîda",
+       "kelimeOkunus": "sayyâratun cadîda"
       },
       {
        "kelime": "قِطَّةٌ صَغِيرَةٌ",
        "ceviri": "Küçük bir kedim var",
-       "okunus": "‘İndî kittatun sağîra"
+       "okunus": "‘İndî kittatun sağîra",
+       "kelimeOkunus": "kittatun sağîra"
       },
       {
        "kelime": "وَقْتٌ الْيَوْمَ",
        "ceviri": "Bugün vaktim var",
-       "okunus": "‘İndî vaktun al-yavm"
+       "okunus": "‘İndî vaktun al-yavm",
+       "kelimeOkunus": "vaktun al-yavm"
       },
       {
        "kelime": "سُؤَالٌ",
        "ceviri": "Bir sorum var",
-       "okunus": "‘İndî su'âl"
+       "okunus": "‘İndî su'âl",
+       "kelimeOkunus": "su'âl"
       },
       {
        "kelime": "فِكْرَةٌ",
        "ceviri": "Bir fikrim var",
-       "okunus": "‘İndî fikra"
+       "okunus": "‘İndî fikra",
+       "kelimeOkunus": "fikra"
       },
       {
        "kelime": "اِجْتِمَاعٌ فِي الْعَاشِرَةِ",
        "ceviri": "Saat onda toplantım var",
-       "okunus": "‘İndî ctimâ‘un fî l-‘âşira"
+       "okunus": "‘İndî ctimâ‘un fî l-‘âşira",
+       "kelimeOkunus": "ctimâ‘un fî l-‘âşira"
       },
       {
        "kelime": "وَلَدَانِ وَبِنْتٌ",
        "ceviri": "İki oğlum ve bir kızım var",
-       "okunus": "‘İndî valadâni vabint"
+       "okunus": "‘İndî valadâni vabint",
+       "kelimeOkunus": "valadâni vabint"
       }
-     ]
+     ],
+     "kalipOkunus": "‘İndî"
     },
     {
      "grup": "Flower 25 | Sahip olmak",
@@ -1118,44 +1530,53 @@
       {
        "kelime": "سَيَّارَةٌ",
        "ceviri": "Arabam yok",
-       "okunus": "Laysa ‘indî sayyâra"
+       "okunus": "Laysa ‘indî sayyâra",
+       "kelimeOkunus": "sayyâra"
       },
       {
        "kelime": "وَقْتٌ",
        "ceviri": "Vaktim yok",
-       "okunus": "Laysa ‘indî vakt"
+       "okunus": "Laysa ‘indî vakt",
+       "kelimeOkunus": "vakt"
       },
       {
        "kelime": "أَطْفَالٌ",
        "ceviri": "Çocuğum yok",
-       "okunus": "Laysa ‘indî atfâl"
+       "okunus": "Laysa ‘indî atfâl",
+       "kelimeOkunus": "atfâl"
       },
       {
        "kelime": "مَالٌ كَثِيرٌ",
        "ceviri": "Çok param yok",
-       "okunus": "Laysa ‘indî mâlun kasîr"
+       "okunus": "Laysa ‘indî mâlun kasîr",
+       "kelimeOkunus": "mâlun kasîr"
       },
       {
        "kelime": "فِكْرَةٌ",
        "ceviri": "Hiçbir fikrim yok",
-       "okunus": "Laysa ‘indî fikra"
+       "okunus": "Laysa ‘indî fikra",
+       "kelimeOkunus": "fikra"
       },
       {
        "kelime": "أَيُّ سُؤَالٍ",
        "ceviri": "Hiç sorum yok",
-       "okunus": "Laysa ‘indî ayyu su'âl"
+       "okunus": "Laysa ‘indî ayyu su'âl",
+       "kelimeOkunus": "ayyu su'âl"
       },
       {
        "kelime": "دَرْسٌ الْيَوْمَ",
        "ceviri": "Bugün dersim yok",
-       "okunus": "Laysa ‘indî darsun al-yavm"
+       "okunus": "Laysa ‘indî darsun al-yavm",
+       "kelimeOkunus": "darsun al-yavm"
       },
       {
        "kelime": "مِفْتَاحُ الْبَيْتِ",
        "ceviri": "Evin anahtarı bende yok",
-       "okunus": "Laysa ‘indî miftâhu l-bayt"
+       "okunus": "Laysa ‘indî miftâhu l-bayt",
+       "kelimeOkunus": "miftâhu l-bayt"
       }
-     ]
+     ],
+     "kalipOkunus": "Laysa ‘indî"
     },
     {
      "grup": "Flower 26 | Sahip olmak",
@@ -1164,44 +1585,53 @@
       {
        "kelime": "قَلَمٌ؟",
        "ceviri": "Kalemin var mı",
-       "okunus": "Hal ‘indaka kalam?"
+       "okunus": "Hal ‘indaka kalam?",
+       "kelimeOkunus": "kalam?"
       },
       {
        "kelime": "وَقْتٌ الْآنَ؟",
        "ceviri": "Şu an vaktin var mı",
-       "okunus": "Hal ‘indaka vaktun al-ân?"
+       "okunus": "Hal ‘indaka vaktun al-ân?",
+       "kelimeOkunus": "vaktun al-ân?"
       },
       {
        "kelime": "إِخْوَةٌ؟",
        "ceviri": "Kardeşin var mı",
-       "okunus": "Hal ‘indaka ihva?"
+       "okunus": "Hal ‘indaka ihva?",
+       "kelimeOkunus": "ihva?"
       },
       {
        "kelime": "سَيَّارَةٌ؟",
        "ceviri": "Araban var mı",
-       "okunus": "Hal ‘indaka sayyâra?"
+       "okunus": "Hal ‘indaka sayyâra?",
+       "kelimeOkunus": "sayyâra?"
       },
       {
        "kelime": "خُطَطٌ لِلْيَوْمِ؟",
        "ceviri": "Bugün için planın var mı",
-       "okunus": "Hal ‘indaka hutatun lil-yavm?"
+       "okunus": "Hal ‘indaka hutatun lil-yavm?",
+       "kelimeOkunus": "hutatun lil-yavm?"
       },
       {
        "kelime": "غُرْفَةٌ لِشَخْصٍ وَاحِدٍ؟",
        "ceviri": "Tek kişilik odanız var mı",
-       "okunus": "Hal ‘indaka ğurfatun lişahsin vâhid?"
+       "okunus": "Hal ‘indaka ğurfatun lişahsin vâhid?",
+       "kelimeOkunus": "ğurfatun lişahsin vâhid?"
       },
       {
        "kelime": "شَاحِنٌ لِلْهَاتِفِ؟",
        "ceviri": "Telefon şarj aletin var mı",
-       "okunus": "Hal ‘indaka şâhinun lil-hâtif?"
+       "okunus": "Hal ‘indaka şâhinun lil-hâtif?",
+       "kelimeOkunus": "şâhinun lil-hâtif?"
       },
       {
        "kelime": "أَطْفَالٌ؟",
        "ceviri": "Çocuğun var mı",
-       "okunus": "Hal ‘indaka atfâl?"
+       "okunus": "Hal ‘indaka atfâl?",
+       "kelimeOkunus": "atfâl?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal ‘indaka"
     },
     {
      "grup": "Flower 27 | Sahip olmak",
@@ -1210,44 +1640,53 @@
       {
        "kelime": "شَعْرٌ طَوِيلٌ",
        "ceviri": "Onun uzun saçları var",
-       "okunus": "‘İndahâ şa‘run tavîl"
+       "okunus": "‘İndahâ şa‘run tavîl",
+       "kelimeOkunus": "şa‘run tavîl"
       },
       {
        "kelime": "عَيْنَانِ زَرْقَاوَانِ",
        "ceviri": "Onun mavi gözleri var",
-       "okunus": "‘İndahâ ‘aynâni zarkâvân"
+       "okunus": "‘İndahâ ‘aynâni zarkâvân",
+       "kelimeOkunus": "‘aynâni zarkâvân"
       },
       {
        "kelime": "ثَلَاثَةُ أَطْفَالٍ",
        "ceviri": "Onun üç çocuğu var",
-       "okunus": "‘İndahâ salâsatu atfâl"
+       "okunus": "‘İndahâ salâsatu atfâl",
+       "kelimeOkunus": "salâsatu atfâl"
       },
       {
        "kelime": "مَحَلٌّ صَغِيرٌ",
        "ceviri": "Onun küçük bir dükkânı var",
-       "okunus": "‘İndahâ mahallun sağîr"
+       "okunus": "‘İndahâ mahallun sağîr",
+       "kelimeOkunus": "mahallun sağîr"
       },
       {
        "kelime": "اِمْتِحَانٌ غَدًا",
        "ceviri": "Yarın onun sınavı var",
-       "okunus": "‘İndahâ mtihânun ğadan"
+       "okunus": "‘İndahâ mtihânun ğadan",
+       "kelimeOkunus": "mtihânun ğadan"
       },
       {
        "kelime": "كَلْبٌ كَبِيرٌ",
        "ceviri": "Onun büyük bir köpeği var",
-       "okunus": "‘İndahâ kalbun kabîr"
+       "okunus": "‘İndahâ kalbun kabîr",
+       "kelimeOkunus": "kalbun kabîr"
       },
       {
        "kelime": "صَوْتٌ جَمِيلٌ",
        "ceviri": "Onun güzel bir sesi var",
-       "okunus": "‘İndahâ savtun camîl"
+       "okunus": "‘İndahâ savtun camîl",
+       "kelimeOkunus": "savtun camîl"
       },
       {
        "kelime": "عَمَلٌ جَدِيدٌ",
        "ceviri": "Onun yeni bir işi var",
-       "okunus": "‘İndahâ ‘amalun cadîd"
+       "okunus": "‘İndahâ ‘amalun cadîd",
+       "kelimeOkunus": "‘amalun cadîd"
       }
-     ]
+     ],
+     "kalipOkunus": "‘İndahâ"
     },
     {
      "grup": "Flower 28 | Yapabilmek",
@@ -1256,44 +1695,53 @@
       {
        "kelime": "أَسْبَحَ",
        "ceviri": "Yüzebilirim",
-       "okunus": "Astatî‘u an asbah"
+       "okunus": "Astatî‘u an asbah",
+       "kelimeOkunus": "asbah"
       },
       {
        "kelime": "أَطْبُخَ جَيِّدًا",
        "ceviri": "İyi yemek yapabilirim",
-       "okunus": "Astatî‘u an atbuha cayyidan"
+       "okunus": "Astatî‘u an atbuha cayyidan",
+       "kelimeOkunus": "atbuha cayyidan"
       },
       {
        "kelime": "أُسَاعِدَكَ",
        "ceviri": "Sana yardım edebilirim",
-       "okunus": "Astatî‘u an usâ‘idaka"
+       "okunus": "Astatî‘u an usâ‘idaka",
+       "kelimeOkunus": "usâ‘idaka"
       },
       {
        "kelime": "أَقْرَأَ الْعَرَبِيَّةَ",
        "ceviri": "Arapça okuyabilirim",
-       "okunus": "Astatî‘u an akra'a l-‘arabiyya"
+       "okunus": "Astatî‘u an akra'a l-‘arabiyya",
+       "kelimeOkunus": "akra'a l-‘arabiyya"
       },
       {
        "kelime": "أَقُودَ السَّيَّارَةَ",
        "ceviri": "Araba kullanabilirim",
-       "okunus": "Astatî‘u an akûda s-sayyâra"
+       "okunus": "Astatî‘u an akûda s-sayyâra",
+       "kelimeOkunus": "akûda s-sayyâra"
       },
       {
        "kelime": "آتِيَ غَدًا",
        "ceviri": "Yarın gelebilirim",
-       "okunus": "Astatî‘u an âtiya ğadan"
+       "okunus": "Astatî‘u an âtiya ğadan",
+       "kelimeOkunus": "âtiya ğadan"
       },
       {
        "kelime": "أَعْزِفَ عَلَى الْجِيتَارِ",
        "ceviri": "Gitar çalabilirim",
-       "okunus": "Astatî‘u an a‘zifa ‘alâ l-cîtâr"
+       "okunus": "Astatî‘u an a‘zifa ‘alâ l-cîtâr",
+       "kelimeOkunus": "a‘zifa ‘alâ l-cîtâr"
       },
       {
        "kelime": "أَنْتَظِرَ قَلِيلًا",
        "ceviri": "Biraz bekleyebilirim",
-       "okunus": "Astatî‘u an antazira kalîlan"
+       "okunus": "Astatî‘u an antazira kalîlan",
+       "kelimeOkunus": "antazira kalîlan"
       }
-     ]
+     ],
+     "kalipOkunus": "Astatî‘u an"
     },
     {
      "grup": "Flower 29 | Yapabilmek",
@@ -1302,44 +1750,53 @@
       {
        "kelime": "أَسْمَعَكَ",
        "ceviri": "Seni duyamıyorum",
-       "okunus": "Lâ astatî‘u an asma‘aka"
+       "okunus": "Lâ astatî‘u an asma‘aka",
+       "kelimeOkunus": "asma‘aka"
       },
       {
        "kelime": "أَنَامَ",
        "ceviri": "Uyuyamıyorum",
-       "okunus": "Lâ astatî‘u an anâm"
+       "okunus": "Lâ astatî‘u an anâm",
+       "kelimeOkunus": "anâm"
       },
       {
        "kelime": "آتِيَ الْيَوْمَ",
        "ceviri": "Bugün gelemem",
-       "okunus": "Lâ astatî‘u an âtiya l-yavm"
+       "okunus": "Lâ astatî‘u an âtiya l-yavm",
+       "kelimeOkunus": "âtiya l-yavm"
       },
       {
        "kelime": "أَفْتَحَ الْبَابَ",
        "ceviri": "Kapıyı açamıyorum",
-       "okunus": "Lâ astatî‘u an aftaha l-bâb"
+       "okunus": "Lâ astatî‘u an aftaha l-bâb",
+       "kelimeOkunus": "aftaha l-bâb"
       },
       {
        "kelime": "أَجِدَ مَفَاتِيحِي",
        "ceviri": "Anahtarlarımı bulamıyorum",
-       "okunus": "Lâ astatî‘u an acida mafâtîhî"
+       "okunus": "Lâ astatî‘u an acida mafâtîhî",
+       "kelimeOkunus": "acida mafâtîhî"
       },
       {
        "kelime": "أَفْهَمَ هَٰذَا",
        "ceviri": "Bunu anlayamıyorum",
-       "okunus": "Lâ astatî‘u an afhama hâzâ"
+       "okunus": "Lâ astatî‘u an afhama hâzâ",
+       "kelimeOkunus": "afhama hâzâ"
       },
       {
        "kelime": "أَتَكَلَّمَ الْآنَ",
        "ceviri": "Şu an konuşamam",
-       "okunus": "Lâ astatî‘u an atakallama l-ân"
+       "okunus": "Lâ astatî‘u an atakallama l-ân",
+       "kelimeOkunus": "atakallama l-ân"
       },
       {
        "kelime": "أَرَى جَيِّدًا بِدُونِ نَظَّارَتِي",
        "ceviri": "Gözlüğüm olmadan iyi göremiyorum",
-       "okunus": "Lâ astatî‘u an arâ cayyidan bidûni nazzâratî"
+       "okunus": "Lâ astatî‘u an arâ cayyidan bidûni nazzâratî",
+       "kelimeOkunus": "arâ cayyidan bidûni nazzâratî"
       }
-     ]
+     ],
+     "kalipOkunus": "Lâ astatî‘u an"
     },
     {
      "grup": "Flower 30 | Yapabilmek",
@@ -1348,44 +1805,53 @@
       {
        "kelime": "تُسَاعِدَنِي؟",
        "ceviri": "Bana yardım edebilir misin",
-       "okunus": "Hal yumkinuka an tusâ‘idanî?"
+       "okunus": "Hal yumkinuka an tusâ‘idanî?",
+       "kelimeOkunus": "tusâ‘idanî?"
       },
       {
        "kelime": "تُكَرِّرَ ذَٰلِكَ؟",
        "ceviri": "Bunu tekrar edebilir misin",
-       "okunus": "Hal yumkinuka an tukarrira zâlika?"
+       "okunus": "Hal yumkinuka an tukarrira zâlika?",
+       "kelimeOkunus": "tukarrira zâlika?"
       },
       {
        "kelime": "تَتَكَلَّمَ بِبُطْءٍ؟",
        "ceviri": "Yavaş konuşabilir misin",
-       "okunus": "Hal yumkinuka an tatakallama bibut'?"
+       "okunus": "Hal yumkinuka an tatakallama bibut'?",
+       "kelimeOkunus": "tatakallama bibut'?"
       },
       {
        "kelime": "تَفْتَحَ النَّافِذَةَ؟",
        "ceviri": "Pencereyi açabilir misin",
-       "okunus": "Hal yumkinuka an taftaha n-nâfiza?"
+       "okunus": "Hal yumkinuka an taftaha n-nâfiza?",
+       "kelimeOkunus": "taftaha n-nâfiza?"
       },
       {
        "kelime": "تَتَّصِلَ بِي لَاحِقًا؟",
        "ceviri": "Beni sonra arayabilir misin",
-       "okunus": "Hal yumkinuka an tattasila bî lâhikan?"
+       "okunus": "Hal yumkinuka an tattasila bî lâhikan?",
+       "kelimeOkunus": "tattasila bî lâhikan?"
       },
       {
        "kelime": "تَكْتُبَ اسْمَكَ هُنَا؟",
        "ceviri": "Adını buraya yazabilir misin",
-       "okunus": "Hal yumkinuka an taktuba smaka hunâ?"
+       "okunus": "Hal yumkinuka an taktuba smaka hunâ?",
+       "kelimeOkunus": "taktuba smaka hunâ?"
       },
       {
        "kelime": "تَأْخُذَنِي إِلَى الْمَطَارِ؟",
        "ceviri": "Beni havalimanına götürebilir misin",
-       "okunus": "Hal yumkinuka an ta'huzanî ilâ l-matâr?"
+       "okunus": "Hal yumkinuka an ta'huzanî ilâ l-matâr?",
+       "kelimeOkunus": "ta'huzanî ilâ l-matâr?"
       },
       {
        "kelime": "تُعْطِيَنِي الْمِلْحَ؟",
        "ceviri": "Bana tuzu verebilir misin",
-       "okunus": "Hal yumkinuka an tu‘tiyanî l-milh?"
+       "okunus": "Hal yumkinuka an tu‘tiyanî l-milh?",
+       "kelimeOkunus": "tu‘tiyanî l-milh?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal yumkinuka an"
     },
     {
      "grup": "Flower 31 | Yapabilmek",
@@ -1394,44 +1860,53 @@
       {
        "kelime": "أَدْخُلَ؟",
        "ceviri": "Girebilir miyim",
-       "okunus": "Hal yumkinunî an adhul?"
+       "okunus": "Hal yumkinunî an adhul?",
+       "kelimeOkunus": "adhul?"
       },
       {
        "kelime": "أَجْلِسَ هُنَا؟",
        "ceviri": "Buraya oturabilir miyim",
-       "okunus": "Hal yumkinunî an aclisa hunâ?"
+       "okunus": "Hal yumkinunî an aclisa hunâ?",
+       "kelimeOkunus": "aclisa hunâ?"
       },
       {
        "kelime": "أَسْأَلَكَ سُؤَالًا؟",
        "ceviri": "Sana bir soru sorabilir miyim",
-       "okunus": "Hal yumkinunî an as'alaka su'âlan?"
+       "okunus": "Hal yumkinunî an as'alaka su'âlan?",
+       "kelimeOkunus": "as'alaka su'âlan?"
       },
       {
        "kelime": "أَسْتَعْمِلَ هَاتِفَكَ؟",
        "ceviri": "Telefonunu kullanabilir miyim",
-       "okunus": "Hal yumkinunî an asta‘mila hâtifaka?"
+       "okunus": "Hal yumkinunî an asta‘mila hâtifaka?",
+       "kelimeOkunus": "asta‘mila hâtifaka?"
       },
       {
        "kelime": "أَدْفَعَ بِالْبِطَاقَةِ؟",
        "ceviri": "Kartla ödeyebilir miyim",
-       "okunus": "Hal yumkinunî an adfa‘a bil-bitâka?"
+       "okunus": "Hal yumkinunî an adfa‘a bil-bitâka?",
+       "kelimeOkunus": "adfa‘a bil-bitâka?"
       },
       {
        "kelime": "أُغْلِقَ النَّافِذَةَ؟",
        "ceviri": "Pencereyi kapatabilir miyim",
-       "okunus": "Hal yumkinunî an uğlika n-nâfiza?"
+       "okunus": "Hal yumkinunî an uğlika n-nâfiza?",
+       "kelimeOkunus": "uğlika n-nâfiza?"
       },
       {
        "kelime": "أُجَرِّبَ هَٰذَا الْقَمِيصَ؟",
        "ceviri": "Bu gömleği deneyebilir miyim",
-       "okunus": "Hal yumkinunî an ucarriba hâzâ l-kamîs?"
+       "okunus": "Hal yumkinunî an ucarriba hâzâ l-kamîs?",
+       "kelimeOkunus": "ucarriba hâzâ l-kamîs?"
       },
       {
        "kelime": "أَتَكَلَّمَ مَعَ الْمُدِيرِ؟",
        "ceviri": "Müdürle konuşabilir miyim",
-       "okunus": "Hal yumkinunî an atakallama ma‘a l-mudîr?"
+       "okunus": "Hal yumkinunî an atakallama ma‘a l-mudîr?",
+       "kelimeOkunus": "atakallama ma‘a l-mudîr?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal yumkinunî an"
     },
     {
      "grup": "Flower 32 | Gelecek zaman",
@@ -1440,44 +1915,53 @@
       {
        "kelime": "أَتَّصِلُ بِكَ اللَّيْلَةَ",
        "ceviri": "Bu akşam seni arayacağım",
-       "okunus": "Savfa attasilu bika l-layla"
+       "okunus": "Savfa attasilu bika l-layla",
+       "kelimeOkunus": "attasilu bika l-layla"
       },
       {
        "kelime": "أَزُورُ وَالِدَيَّ",
        "ceviri": "Annemle babamı ziyaret edeceğim",
-       "okunus": "Savfa azûru val-dayy"
+       "okunus": "Savfa azûru val-dayy",
+       "kelimeOkunus": "azûru val-dayy"
       },
       {
        "kelime": "أُسَاعِدُكَ",
        "ceviri": "Sana yardım edeceğim",
-       "okunus": "Savfa usâ‘iduka"
+       "okunus": "Savfa usâ‘iduka",
+       "kelimeOkunus": "usâ‘iduka"
       },
       {
        "kelime": "أَشْتَرِي سَيَّارَةً جَدِيدَةً",
        "ceviri": "Yeni bir araba alacağım",
-       "okunus": "Savfa aştarî sayyâratan cadîda"
+       "okunus": "Savfa aştarî sayyâratan cadîda",
+       "kelimeOkunus": "aştarî sayyâratan cadîda"
       },
       {
        "kelime": "أَدْرُسُ الطِّبَّ",
        "ceviri": "Tıp okuyacağım",
-       "okunus": "Savfa adrusu t-tibb"
+       "okunus": "Savfa adrusu t-tibb",
+       "kelimeOkunus": "adrusu t-tibb"
       },
       {
        "kelime": "أُرْسِلُ لَكَ الصُّوَرَ",
        "ceviri": "Fotoğrafları sana göndereceğim",
-       "okunus": "Savfa ursilu laka s-suvar"
+       "okunus": "Savfa ursilu laka s-suvar",
+       "kelimeOkunus": "ursilu laka s-suvar"
       },
       {
        "kelime": "أَكُونُ هُنَاكَ فِي الْخَامِسَةِ",
        "ceviri": "Saat beşte orada olacağım",
-       "okunus": "Savfa akûnu hunâka fî l-hâmisa"
+       "okunus": "Savfa akûnu hunâka fî l-hâmisa",
+       "kelimeOkunus": "akûnu hunâka fî l-hâmisa"
       },
       {
        "kelime": "أَتَعَلَّمُ الْقِيَادَةَ",
        "ceviri": "Araba kullanmayı öğreneceğim",
-       "okunus": "Savfa ata‘allamu l-kiyâda"
+       "okunus": "Savfa ata‘allamu l-kiyâda",
+       "kelimeOkunus": "ata‘allamu l-kiyâda"
       }
-     ]
+     ],
+     "kalipOkunus": "Savfa"
     },
     {
      "grup": "Flower 33 | Gelecek zaman",
@@ -1486,44 +1970,53 @@
       {
        "kelime": "أَتَأَخَّرَ",
        "ceviri": "Geç kalmayacağım",
-       "okunus": "Lan ata'ahhar"
+       "okunus": "Lan ata'ahhar",
+       "kelimeOkunus": "ata'ahhar"
       },
       {
        "kelime": "أَنْسَاكَ",
        "ceviri": "Seni unutmayacağım",
-       "okunus": "Lan ansâka"
+       "okunus": "Lan ansâka",
+       "kelimeOkunus": "ansâka"
       },
       {
        "kelime": "أَقُولَ لِأَحَدٍ",
        "ceviri": "Kimseye söylemeyeceğim",
-       "okunus": "Lan akûla li-ahad"
+       "okunus": "Lan akûla li-ahad",
+       "kelimeOkunus": "akûla li-ahad"
       },
       {
        "kelime": "أَعْمَلَ يَوْمَ السَّبْتِ",
        "ceviri": "Cumartesi çalışmayacağım",
-       "okunus": "Lan a‘mala yavma s-sabt"
+       "okunus": "Lan a‘mala yavma s-sabt",
+       "kelimeOkunus": "a‘mala yavma s-sabt"
       },
       {
        "kelime": "أُدَخِّنَ بَعْدَ الْيَوْمِ",
        "ceviri": "Bugünden sonra sigara içmeyeceğim",
-       "okunus": "Lan udahhina ba‘da l-yavm"
+       "okunus": "Lan udahhina ba‘da l-yavm",
+       "kelimeOkunus": "udahhina ba‘da l-yavm"
       },
       {
        "kelime": "أَذْهَبَ إِلَى الْحَفْلَةِ",
        "ceviri": "Partiye gitmeyeceğim",
-       "okunus": "Lan azhaba ilâ l-hafla"
+       "okunus": "Lan azhaba ilâ l-hafla",
+       "kelimeOkunus": "azhaba ilâ l-hafla"
       },
       {
        "kelime": "أَتْرُكَكَ وَحْدَكَ",
        "ceviri": "Seni yalnız bırakmayacağım",
-       "okunus": "Lan atrukaka vahdaka"
+       "okunus": "Lan atrukaka vahdaka",
+       "kelimeOkunus": "atrukaka vahdaka"
       },
       {
        "kelime": "أَشْرَبَ الْقَهْوَةَ اللَّيْلَةَ",
        "ceviri": "Bu akşam kahve içmeyeceğim",
-       "okunus": "Lan aşraba l-kahvata l-layla"
+       "okunus": "Lan aşraba l-kahvata l-layla",
+       "kelimeOkunus": "aşraba l-kahvata l-layla"
       }
-     ]
+     ],
+     "kalipOkunus": "Lan"
     },
     {
      "grup": "Flower 34 | Gelecek zaman",
@@ -1532,44 +2025,53 @@
       {
        "kelime": "سَأَذْهَبُ إِلَى الطَّبِيبِ",
        "ceviri": "Yarın doktora gideceğim",
-       "okunus": "Ğadan sa'azhabu ilâ t-tabîb"
+       "okunus": "Ğadan sa'azhabu ilâ t-tabîb",
+       "kelimeOkunus": "sa'azhabu ilâ t-tabîb"
       },
       {
        "kelime": "سَنُسَافِرُ إِلَى الْقَاهِرَةِ",
        "ceviri": "Yarın Kahire'ye gideceğiz",
-       "okunus": "Ğadan sanusâfiru ilâ l-kâhira"
+       "okunus": "Ğadan sanusâfiru ilâ l-kâhira",
+       "kelimeOkunus": "sanusâfiru ilâ l-kâhira"
       },
       {
        "kelime": "سَيَكُونُ الطَّقْسُ جَمِيلًا",
        "ceviri": "Yarın hava güzel olacak",
-       "okunus": "Ğadan sayakûnu t-taksu camîlan"
+       "okunus": "Ğadan sayakûnu t-taksu camîlan",
+       "kelimeOkunus": "sayakûnu t-taksu camîlan"
       },
       {
        "kelime": "سَأَبْدَأُ عَمَلِي الْجَدِيدَ",
        "ceviri": "Yarın yeni işime başlayacağım",
-       "okunus": "Ğadan sa'abda'u ‘amalî l-cadîd"
+       "okunus": "Ğadan sa'abda'u ‘amalî l-cadîd",
+       "kelimeOkunus": "sa'abda'u ‘amalî l-cadîd"
       },
       {
        "kelime": "سَتَأْتِي أُمِّي",
        "ceviri": "Yarın annem gelecek",
-       "okunus": "Ğadan sata'tî ummî"
+       "okunus": "Ğadan sata'tî ummî",
+       "kelimeOkunus": "sata'tî ummî"
       },
       {
        "kelime": "سَأَسْتَيْقِظُ فِي السَّادِسَةِ",
        "ceviri": "Yarın saat altıda kalkacağım",
-       "okunus": "Ğadan sa'astaykizu fî s-sâdisa"
+       "okunus": "Ğadan sa'astaykizu fî s-sâdisa",
+       "kelimeOkunus": "sa'astaykizu fî s-sâdisa"
       },
       {
        "kelime": "لَنْ أَعْمَلَ",
        "ceviri": "Yarın çalışmayacağım",
-       "okunus": "Ğadan lan a‘mal"
+       "okunus": "Ğadan lan a‘mal",
+       "kelimeOkunus": "lan a‘mal"
       },
       {
        "kelime": "سَنَلْتَقِي فِي الْمَقْهَى",
        "ceviri": "Yarın kafede buluşacağız",
-       "okunus": "Ğadan sanaltakî fî l-makhâ"
+       "okunus": "Ğadan sanaltakî fî l-makhâ",
+       "kelimeOkunus": "sanaltakî fî l-makhâ"
       }
-     ]
+     ],
+     "kalipOkunus": "Ğadan"
     },
     {
      "grup": "Flower 35 | Gelecek zaman",
@@ -1578,44 +2080,53 @@
       {
        "kelime": "اللَّيْلَةَ؟",
        "ceviri": "Bu akşam gelecek misin",
-       "okunus": "Hal sata'tî l-layla?"
+       "okunus": "Hal sata'tî l-layla?",
+       "kelimeOkunus": "l-layla?"
       },
       {
        "kelime": "غَدًا؟",
        "ceviri": "Yarın gelecek misin",
-       "okunus": "Hal sata'tî ğadan?"
+       "okunus": "Hal sata'tî ğadan?",
+       "kelimeOkunus": "ğadan?"
       },
       {
        "kelime": "مَعَنَا؟",
        "ceviri": "Bizimle gelecek misin",
-       "okunus": "Hal sata'tî ma‘anâ?"
+       "okunus": "Hal sata'tî ma‘anâ?",
+       "kelimeOkunus": "ma‘anâ?"
       },
       {
        "kelime": "إِلَى الْحَفْلَةِ؟",
        "ceviri": "Partiye gelecek misin",
-       "okunus": "Hal sata'tî ilâ l-hafla?"
+       "okunus": "Hal sata'tî ilâ l-hafla?",
+       "kelimeOkunus": "ilâ l-hafla?"
       },
       {
        "kelime": "إِلَى الْعَشَاءِ؟",
        "ceviri": "Akşam yemeğine gelecek misin",
-       "okunus": "Hal sata'tî ilâ l-‘aşâ'?"
+       "okunus": "Hal sata'tî ilâ l-‘aşâ'?",
+       "kelimeOkunus": "ilâ l-‘aşâ'?"
       },
       {
        "kelime": "بِالسَّيَّارَةِ؟",
        "ceviri": "Arabayla mı geleceksin",
-       "okunus": "Hal sata'tî bis-sayyâra?"
+       "okunus": "Hal sata'tî bis-sayyâra?",
+       "kelimeOkunus": "bis-sayyâra?"
       },
       {
        "kelime": "وَحْدَكَ؟",
        "ceviri": "Yalnız mı geleceksin",
-       "okunus": "Hal sata'tî vahdaka?"
+       "okunus": "Hal sata'tî vahdaka?",
+       "kelimeOkunus": "vahdaka?"
       },
       {
        "kelime": "فِي الْمَوْعِدِ؟",
        "ceviri": "Zamanında gelecek misin",
-       "okunus": "Hal sata'tî fî l-mav‘id?"
+       "okunus": "Hal sata'tî fî l-mav‘id?",
+       "kelimeOkunus": "fî l-mav‘id?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal sata'tî"
     },
     {
      "grup": "Flower 36 | Tavsiye",
@@ -1624,44 +2135,53 @@
       {
        "kelime": "تَشْرَبَ مَاءً أَكْثَرَ",
        "ceviri": "Daha fazla su içmelisin",
-       "okunus": "Yanbağî an taşraba mâ'an aksar"
+       "okunus": "Yanbağî an taşraba mâ'an aksar",
+       "kelimeOkunus": "taşraba mâ'an aksar"
       },
       {
        "kelime": "تَنَامَ مُبَكِّرًا",
        "ceviri": "Erken yatmalısın",
-       "okunus": "Yanbağî an tanâma mubakkiran"
+       "okunus": "Yanbağî an tanâma mubakkiran",
+       "kelimeOkunus": "tanâma mubakkiran"
       },
       {
        "kelime": "تَزُورَ الطَّبِيبَ",
        "ceviri": "Doktora gitmelisin",
-       "okunus": "Yanbağî an tazûra t-tabîb"
+       "okunus": "Yanbağî an tazûra t-tabîb",
+       "kelimeOkunus": "tazûra t-tabîb"
       },
       {
        "kelime": "تَقْرَأَ هَٰذَا الْكِتَابَ",
        "ceviri": "Bu kitabı okumalısın",
-       "okunus": "Yanbağî an takra'a hâzâ l-kitâb"
+       "okunus": "Yanbağî an takra'a hâzâ l-kitâb",
+       "kelimeOkunus": "takra'a hâzâ l-kitâb"
       },
       {
        "kelime": "تَرْتَاحَ قَلِيلًا",
        "ceviri": "Biraz dinlenmelisin",
-       "okunus": "Yanbağî an tartâha kalîlan"
+       "okunus": "Yanbağî an tartâha kalîlan",
+       "kelimeOkunus": "tartâha kalîlan"
       },
       {
        "kelime": "تَتَكَلَّمَ مَعَ مُدِيرِكَ",
        "ceviri": "Müdürünle konuşmalısın",
-       "okunus": "Yanbağî an tatakallama ma‘a mudîrika"
+       "okunus": "Yanbağî an tatakallama ma‘a mudîrika",
+       "kelimeOkunus": "tatakallama ma‘a mudîrika"
       },
       {
        "kelime": "تَأْكُلَ فَوَاكِهَ أَكْثَرَ",
        "ceviri": "Daha fazla meyve yemelisin",
-       "okunus": "Yanbağî an ta'kula favâkiha aksar"
+       "okunus": "Yanbağî an ta'kula favâkiha aksar",
+       "kelimeOkunus": "ta'kula favâkiha aksar"
       },
       {
        "kelime": "تُجَرِّبَ هَٰذَا الْمَطْعَمَ",
        "ceviri": "Bu restoranı denemelisin",
-       "okunus": "Yanbağî an tucarriba hâzâ l-mat‘am"
+       "okunus": "Yanbağî an tucarriba hâzâ l-mat‘am",
+       "kelimeOkunus": "tucarriba hâzâ l-mat‘am"
       }
-     ]
+     ],
+     "kalipOkunus": "Yanbağî an"
     },
     {
      "grup": "Flower 37 | Tavsiye",
@@ -1670,44 +2190,53 @@
       {
        "kelime": "تَعْمَلَ كَثِيرًا هَٰكَذَا",
        "ceviri": "Bu kadar çok çalışmamalısın",
-       "okunus": "Lâ yanbağî an ta‘mala kasîran hâkazâ"
+       "okunus": "Lâ yanbağî an ta‘mala kasîran hâkazâ",
+       "kelimeOkunus": "ta‘mala kasîran hâkazâ"
       },
       {
        "kelime": "تَشْرَبَ الْقَهْوَةَ لَيْلًا",
        "ceviri": "Gece kahve içmemelisin",
-       "okunus": "Lâ yanbağî an taşraba l-kahvata laylan"
+       "okunus": "Lâ yanbağî an taşraba l-kahvata laylan",
+       "kelimeOkunus": "taşraba l-kahvata laylan"
       },
       {
        "kelime": "تَقُودَ بِسُرْعَةٍ",
        "ceviri": "Hızlı araba kullanmamalısın",
-       "okunus": "Lâ yanbağî an takûda bisur‘a"
+       "okunus": "Lâ yanbağî an takûda bisur‘a",
+       "kelimeOkunus": "takûda bisur‘a"
       },
       {
        "kelime": "تَأْكُلَ السُّكَّرَ كَثِيرًا",
        "ceviri": "Çok şeker yememelisin",
-       "okunus": "Lâ yanbağî an ta'kula s-sukkara kasîran"
+       "okunus": "Lâ yanbağî an ta'kula s-sukkara kasîran",
+       "kelimeOkunus": "ta'kula s-sukkara kasîran"
       },
       {
        "kelime": "تَتَأَخَّرَ عَنِ الْعَمَلِ",
        "ceviri": "İşe geç kalmamalısın",
-       "okunus": "Lâ yanbağî an tata'ahhara ‘ani l-‘amal"
+       "okunus": "Lâ yanbağî an tata'ahhara ‘ani l-‘amal",
+       "kelimeOkunus": "tata'ahhara ‘ani l-‘amal"
       },
       {
        "kelime": "تَقْلَقَ كَثِيرًا",
        "ceviri": "Çok endişelenmemelisin",
-       "okunus": "Lâ yanbağî an taklaka kasîran"
+       "okunus": "Lâ yanbağî an taklaka kasîran",
+       "kelimeOkunus": "taklaka kasîran"
       },
       {
        "kelime": "تَنَامَ مُتَأَخِّرًا",
        "ceviri": "Geç yatmamalısın",
-       "okunus": "Lâ yanbağî an tanâma muta'ahhiran"
+       "okunus": "Lâ yanbağî an tanâma muta'ahhiran",
+       "kelimeOkunus": "tanâma muta'ahhiran"
       },
       {
        "kelime": "تَنْسَى مَوْعِدَكَ",
        "ceviri": "Randevunu unutmamalısın",
-       "okunus": "Lâ yanbağî an tansâ mav‘idaka"
+       "okunus": "Lâ yanbağî an tansâ mav‘idaka",
+       "kelimeOkunus": "tansâ mav‘idaka"
       }
-     ]
+     ],
+     "kalipOkunus": "Lâ yanbağî an"
     },
     {
      "grup": "Flower 38 | Tavsiye",
@@ -1716,44 +2245,53 @@
       {
        "kelime": "أَتَّصِلَ بِهِ؟",
        "ceviri": "Onu aramalı mıyım",
-       "okunus": "Hal yanbağî an attasila bihi?"
+       "okunus": "Hal yanbağî an attasila bihi?",
+       "kelimeOkunus": "attasila bihi?"
       },
       {
        "kelime": "أَقْبَلَ هَٰذَا الْعَرْضَ؟",
        "ceviri": "Bu teklifi kabul etmeli miyim",
-       "okunus": "Hal yanbağî an akbala hâzâ l-‘ard?"
+       "okunus": "Hal yanbağî an akbala hâzâ l-‘ard?",
+       "kelimeOkunus": "akbala hâzâ l-‘ard?"
       },
       {
        "kelime": "أَحْجِزَ طَاوِلَةً؟",
        "ceviri": "Masa ayırtmalı mıyım",
-       "okunus": "Hal yanbağî an ahciza tâvila?"
+       "okunus": "Hal yanbağî an ahciza tâvila?",
+       "kelimeOkunus": "ahciza tâvila?"
       },
       {
        "kelime": "أَشْتَرِيَ هَٰذَا الْمِعْطَفَ؟",
        "ceviri": "Bu montu almalı mıyım",
-       "okunus": "Hal yanbağî an aştariya hâzâ l-mi‘taf?"
+       "okunus": "Hal yanbağî an aştariya hâzâ l-mi‘taf?",
+       "kelimeOkunus": "aştariya hâzâ l-mi‘taf?"
       },
       {
        "kelime": "أَنْتَظِرَهُ؟",
        "ceviri": "Onu beklemeli miyim",
-       "okunus": "Hal yanbağî an antazirah?"
+       "okunus": "Hal yanbağî an antazirah?",
+       "kelimeOkunus": "antazirah?"
       },
       {
        "kelime": "أُخْبِرَ مُدِيرِي؟",
        "ceviri": "Müdürüme söylemeli miyim",
-       "okunus": "Hal yanbağî an uhbira mudîrî?"
+       "okunus": "Hal yanbağî an uhbira mudîrî?",
+       "kelimeOkunus": "uhbira mudîrî?"
       },
       {
        "kelime": "آخُذَ مِظَلَّةً؟",
        "ceviri": "Şemsiye almalı mıyım",
-       "okunus": "Hal yanbağî an âhuza mizalla?"
+       "okunus": "Hal yanbağî an âhuza mizalla?",
+       "kelimeOkunus": "âhuza mizalla?"
       },
       {
        "kelime": "أَدْفَعَ الْآنَ؟",
        "ceviri": "Şimdi ödemeli miyim",
-       "okunus": "Hal yanbağî an adfa‘a l-ân?"
+       "okunus": "Hal yanbağî an adfa‘a l-ân?",
+       "kelimeOkunus": "adfa‘a l-ân?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal yanbağî an"
     },
     {
      "grup": "Flower 39 | Zorunluluk",
@@ -1762,44 +2300,53 @@
       {
        "kelime": "تَضَعَ حِزَامَ الْأَمَانِ",
        "ceviri": "Emniyet kemeri takmalısın",
-       "okunus": "Yacibu an tada‘a hizâma l-amân"
+       "okunus": "Yacibu an tada‘a hizâma l-amân",
+       "kelimeOkunus": "tada‘a hizâma l-amân"
       },
       {
        "kelime": "تُطْفِئَ هَاتِفَكَ",
        "ceviri": "Telefonunu kapatmalısın",
-       "okunus": "Yacibu an tutfi'a hâtifaka"
+       "okunus": "Yacibu an tutfi'a hâtifaka",
+       "kelimeOkunus": "tutfi'a hâtifaka"
       },
       {
        "kelime": "تَكُونَ هُنَا فِي الثَّامِنَةِ",
        "ceviri": "Saat sekizde burada olmalısın",
-       "okunus": "Yacibu an takûna hunâ fî s-sâmina"
+       "okunus": "Yacibu an takûna hunâ fî s-sâmina",
+       "kelimeOkunus": "takûna hunâ fî s-sâmina"
       },
       {
        "kelime": "تَدْفَعَ قَبْلَ الدُّخُولِ",
        "ceviri": "Girmeden önce ödemelisin",
-       "okunus": "Yacibu an tadfa‘a kabla d-duhûl"
+       "okunus": "Yacibu an tadfa‘a kabla d-duhûl",
+       "kelimeOkunus": "tadfa‘a kabla d-duhûl"
       },
       {
        "kelime": "تَحْمِلَ جَوَازَ سَفَرِكَ",
        "ceviri": "Pasaportunu yanında taşımalısın",
-       "okunus": "Yacibu an tahmila cavâza safarika"
+       "okunus": "Yacibu an tahmila cavâza safarika",
+       "kelimeOkunus": "tahmila cavâza safarika"
       },
       {
        "kelime": "نَحْتَرِمَ الْقَوَانِينَ",
        "ceviri": "Kanunlara uymalıyız",
-       "okunus": "Yacibu an nahtarima l-kavânîn"
+       "okunus": "Yacibu an nahtarima l-kavânîn",
+       "kelimeOkunus": "nahtarima l-kavânîn"
       },
       {
        "kelime": "يَدْرُسَ الطُّلَّابُ كُلَّ يَوْمٍ",
        "ceviri": "Öğrenciler her gün çalışmalı",
-       "okunus": "Yacibu an yadrusa t-tullâbu kulla yavm"
+       "okunus": "Yacibu an yadrusa t-tullâbu kulla yavm",
+       "kelimeOkunus": "yadrusa t-tullâbu kulla yavm"
       },
       {
        "kelime": "تَمْلَأَ هَٰذِهِ الِاسْتِمَارَةَ",
        "ceviri": "Bu formu doldurmalısın",
-       "okunus": "Yacibu an tamla'a hâzihi l-istimâra"
+       "okunus": "Yacibu an tamla'a hâzihi l-istimâra",
+       "kelimeOkunus": "tamla'a hâzihi l-istimâra"
       }
-     ]
+     ],
+     "kalipOkunus": "Yacibu an"
     },
     {
      "grup": "Flower 40 | Zorunluluk",
@@ -1808,44 +2355,53 @@
       {
        "kelime": "تَأْتِيَ",
        "ceviri": "Gelmek zorunda değilsin",
-       "okunus": "Laysa ‘alayka an ta'tî"
+       "okunus": "Laysa ‘alayka an ta'tî",
+       "kelimeOkunus": "ta'tî"
       },
       {
        "kelime": "تَدْفَعَ شَيْئًا",
        "ceviri": "Bir şey ödemek zorunda değilsin",
-       "okunus": "Laysa ‘alayka an tadfa‘a şay'an"
+       "okunus": "Laysa ‘alayka an tadfa‘a şay'an",
+       "kelimeOkunus": "tadfa‘a şay'an"
       },
       {
        "kelime": "تَنْتَظِرَنِي",
        "ceviri": "Beni beklemek zorunda değilsin",
-       "okunus": "Laysa ‘alayka an tantaziranî"
+       "okunus": "Laysa ‘alayka an tantaziranî",
+       "kelimeOkunus": "tantaziranî"
       },
       {
        "kelime": "تَعْمَلَ الْيَوْمَ",
        "ceviri": "Bugün çalışmak zorunda değilsin",
-       "okunus": "Laysa ‘alayka an ta‘mala l-yavm"
+       "okunus": "Laysa ‘alayka an ta‘mala l-yavm",
+       "kelimeOkunus": "ta‘mala l-yavm"
       },
       {
        "kelime": "تَشْرَحَ لِي",
        "ceviri": "Bana açıklamak zorunda değilsin",
-       "okunus": "Laysa ‘alayka an taşraha lî"
+       "okunus": "Laysa ‘alayka an taşraha lî",
+       "kelimeOkunus": "taşraha lî"
       },
       {
        "kelime": "تَسْتَيْقِظَ مُبَكِّرًا",
        "ceviri": "Erken kalkmak zorunda değilsin",
-       "okunus": "Laysa ‘alayka an tastaykiza mubakkiran"
+       "okunus": "Laysa ‘alayka an tastaykiza mubakkiran",
+       "kelimeOkunus": "tastaykiza mubakkiran"
       },
       {
        "kelime": "تَحْجِزَ مُسْبَقًا",
        "ceviri": "Önceden yer ayırtmak zorunda değilsin",
-       "okunus": "Laysa ‘alayka an tahciza musbakan"
+       "okunus": "Laysa ‘alayka an tahciza musbakan",
+       "kelimeOkunus": "tahciza musbakan"
       },
       {
        "kelime": "تَفْعَلَ ذَٰلِكَ وَحْدَكَ",
        "ceviri": "Bunu tek başına yapmak zorunda değilsin",
-       "okunus": "Laysa ‘alayka an taf‘ala zâlika vahdaka"
+       "okunus": "Laysa ‘alayka an taf‘ala zâlika vahdaka",
+       "kelimeOkunus": "taf‘ala zâlika vahdaka"
       }
-     ]
+     ],
+     "kalipOkunus": "Laysa ‘alayka an"
     },
     {
      "grup": "Flower 41 | Zorunluluk",
@@ -1854,44 +2410,53 @@
       {
        "kelime": "التَّدْخِينُ هُنَا",
        "ceviri": "Burada sigara içmek yasak",
-       "okunus": "Mamnû‘un at-tadhînu hunâ"
+       "okunus": "Mamnû‘un at-tadhînu hunâ",
+       "kelimeOkunus": "at-tadhînu hunâ"
       },
       {
        "kelime": "الدُّخُولُ",
        "ceviri": "Girmek yasak",
-       "okunus": "Mamnû‘un ad-duhûl"
+       "okunus": "Mamnû‘un ad-duhûl",
+       "kelimeOkunus": "ad-duhûl"
       },
       {
        "kelime": "التَّصْوِيرُ فِي الْمَتْحَفِ",
        "ceviri": "Müzede fotoğraf çekmek yasak",
-       "okunus": "Mamnû‘un at-tasvîru fî l-mathaf"
+       "okunus": "Mamnû‘un at-tasvîru fî l-mathaf",
+       "kelimeOkunus": "at-tasvîru fî l-mathaf"
       },
       {
        "kelime": "الْوُقُوفُ أَمَامَ الْبَابِ",
        "ceviri": "Kapının önüne park etmek yasak",
-       "okunus": "Mamnû‘un al-vukûfu amâma l-bâb"
+       "okunus": "Mamnû‘un al-vukûfu amâma l-bâb",
+       "kelimeOkunus": "al-vukûfu amâma l-bâb"
       },
       {
        "kelime": "الْأَكْلُ فِي الْمَكْتَبَةِ",
        "ceviri": "Kütüphanede yemek yemek yasak",
-       "okunus": "Mamnû‘un al-aklu fî l-maktaba"
+       "okunus": "Mamnû‘un al-aklu fî l-maktaba",
+       "kelimeOkunus": "al-aklu fî l-maktaba"
       },
       {
        "kelime": "السِّبَاحَةُ هُنَا",
        "ceviri": "Burada yüzmek yasak",
-       "okunus": "Mamnû‘un as-sibâhatu hunâ"
+       "okunus": "Mamnû‘un as-sibâhatu hunâ",
+       "kelimeOkunus": "as-sibâhatu hunâ"
       },
       {
        "kelime": "اسْتِعْمَالُ الْهَاتِفِ فِي الصَّفِّ",
        "ceviri": "Sınıfta telefon kullanmak yasak",
-       "okunus": "Mamnû‘un isti‘mâlu l-hâtifi fî s-saff"
+       "okunus": "Mamnû‘un isti‘mâlu l-hâtifi fî s-saff",
+       "kelimeOkunus": "isti‘mâlu l-hâtifi fî s-saff"
       },
       {
        "kelime": "الْكَلَامُ بِصَوْتٍ عَالٍ",
        "ceviri": "Yüksek sesle konuşmak yasak",
-       "okunus": "Mamnû‘un al-kalâmu bisavtin ‘âl"
+       "okunus": "Mamnû‘un al-kalâmu bisavtin ‘âl",
+       "kelimeOkunus": "al-kalâmu bisavtin ‘âl"
       }
-     ]
+     ],
+     "kalipOkunus": "Mamnû‘un"
     },
     {
      "grup": "Flower 42 | Kibar istek",
@@ -1900,44 +2465,53 @@
       {
        "kelime": "فِنْجَانَ قَهْوَةٍ مِنْ فَضْلِكَ",
        "ceviri": "Bir fincan kahve rica ediyorum",
-       "okunus": "Avaddu fincâna kahvatin min fadlika"
+       "okunus": "Avaddu fincâna kahvatin min fadlika",
+       "kelimeOkunus": "fincâna kahvatin min fadlika"
       },
       {
        "kelime": "كُوبًا مِنَ الشَّايِ",
        "ceviri": "Bir bardak çay rica ediyorum",
-       "okunus": "Avaddu kûban mina ş-şây"
+       "okunus": "Avaddu kûban mina ş-şây",
+       "kelimeOkunus": "kûban mina ş-şây"
       },
       {
        "kelime": "طَاوِلَةً لِشَخْصَيْنِ",
        "ceviri": "İki kişilik bir masa rica ediyorum",
-       "okunus": "Avaddu tâvilatan lişahsayn"
+       "okunus": "Avaddu tâvilatan lişahsayn",
+       "kelimeOkunus": "tâvilatan lişahsayn"
       },
       {
        "kelime": "غُرْفَةً مُطِلَّةً عَلَى الْبَحْرِ",
        "ceviri": "Deniz manzaralı bir oda rica ediyorum",
-       "okunus": "Avaddu ğurfatan mutillatan ‘alâ l-bahr"
+       "okunus": "Avaddu ğurfatan mutillatan ‘alâ l-bahr",
+       "kelimeOkunus": "ğurfatan mutillatan ‘alâ l-bahr"
       },
       {
        "kelime": "قَائِمَةَ الطَّعَامِ لَوْ سَمَحْتَ",
        "ceviri": "Menüyü rica ediyorum",
-       "okunus": "Avaddu kâ'imata t-ta‘âmi lav samahta"
+       "okunus": "Avaddu kâ'imata t-ta‘âmi lav samahta",
+       "kelimeOkunus": "kâ'imata t-ta‘âmi lav samahta"
       },
       {
        "kelime": "تَذْكِرَةً إِلَى أَنْطَالْيَا",
        "ceviri": "Antalya'ya bir bilet rica ediyorum",
-       "okunus": "Avaddu tazkiratan ilâ antâlyâ"
+       "okunus": "Avaddu tazkiratan ilâ antâlyâ",
+       "kelimeOkunus": "tazkiratan ilâ antâlyâ"
       },
       {
        "kelime": "مَوْعِدًا مَعَ الطَّبِيبِ",
        "ceviri": "Doktordan bir randevu rica ediyorum",
-       "okunus": "Avaddu mav‘idan ma‘a t-tabîb"
+       "okunus": "Avaddu mav‘idan ma‘a t-tabîb",
+       "kelimeOkunus": "mav‘idan ma‘a t-tabîb"
       },
       {
        "kelime": "الْمَزِيدَ مِنَ الْخُبْزِ",
        "ceviri": "Biraz daha ekmek rica ediyorum",
-       "okunus": "Avaddu l-mazîda mina l-hubz"
+       "okunus": "Avaddu l-mazîda mina l-hubz",
+       "kelimeOkunus": "l-mazîda mina l-hubz"
       }
-     ]
+     ],
+     "kalipOkunus": "Avaddu"
     },
     {
      "grup": "Flower 43 | Kibar istek",
@@ -1946,44 +2520,53 @@
       {
        "kelime": "أَحْضُرَ الِاجْتِمَاعَ",
        "ceviri": "Toplantıya katılmak isterim",
-       "okunus": "Avaddu an ahdura l-ictimâ‘"
+       "okunus": "Avaddu an ahdura l-ictimâ‘",
+       "kelimeOkunus": "ahdura l-ictimâ‘"
       },
       {
        "kelime": "أَحْجِزَ غُرْفَةً",
        "ceviri": "Bir oda ayırtmak isterim",
-       "okunus": "Avaddu an ahciza ğurfa"
+       "okunus": "Avaddu an ahciza ğurfa",
+       "kelimeOkunus": "ahciza ğurfa"
       },
       {
        "kelime": "أَشْكُرَكَ",
        "ceviri": "Sana teşekkür etmek isterim",
-       "okunus": "Avaddu an aşkuraka"
+       "okunus": "Avaddu an aşkuraka",
+       "kelimeOkunus": "aşkuraka"
       },
       {
        "kelime": "أَسْأَلَ سُؤَالًا",
        "ceviri": "Bir soru sormak isterim",
-       "okunus": "Avaddu an as'ala su'âlan"
+       "okunus": "Avaddu an as'ala su'âlan",
+       "kelimeOkunus": "as'ala su'âlan"
       },
       {
        "kelime": "أَتَكَلَّمَ مَعَ الْمُدِيرِ",
        "ceviri": "Müdürle görüşmek isterim",
-       "okunus": "Avaddu an atakallama ma‘a l-mudîr"
+       "okunus": "Avaddu an atakallama ma‘a l-mudîr",
+       "kelimeOkunus": "atakallama ma‘a l-mudîr"
       },
       {
        "kelime": "أُغَيِّرَ مَوْعِدِي",
        "ceviri": "Randevumu değiştirmek isterim",
-       "okunus": "Avaddu an uğayyira mav‘idî"
+       "okunus": "Avaddu an uğayyira mav‘idî",
+       "kelimeOkunus": "uğayyira mav‘idî"
       },
       {
        "kelime": "أَدْفَعَ الْآنَ",
        "ceviri": "Şimdi ödemek isterim",
-       "okunus": "Avaddu an adfa‘a l-ân"
+       "okunus": "Avaddu an adfa‘a l-ân",
+       "kelimeOkunus": "adfa‘a l-ân"
       },
       {
        "kelime": "أَعْرِفَ الْمَزِيدَ عَنْ هَٰذَا",
        "ceviri": "Bu konuda daha fazlasını öğrenmek isterim",
-       "okunus": "Avaddu an a‘rifa l-mazîda ‘an hâzâ"
+       "okunus": "Avaddu an a‘rifa l-mazîda ‘an hâzâ",
+       "kelimeOkunus": "a‘rifa l-mazîda ‘an hâzâ"
       }
-     ]
+     ],
+     "kalipOkunus": "Avaddu an"
     },
     {
      "grup": "Flower 44 | Kibar istek",
@@ -1992,44 +2575,53 @@
       {
        "kelime": "بَعْضَ الشَّايِ؟",
        "ceviri": "Biraz çay ister misin",
-       "okunus": "Hal tavaddu ba‘da ş-şây?"
+       "okunus": "Hal tavaddu ba‘da ş-şây?",
+       "kelimeOkunus": "ba‘da ş-şây?"
       },
       {
        "kelime": "أَنْ تَجْلِسَ؟",
        "ceviri": "Oturmak ister misin",
-       "okunus": "Hal tavaddu an taclis?"
+       "okunus": "Hal tavaddu an taclis?",
+       "kelimeOkunus": "an taclis?"
       },
       {
        "kelime": "شَيْئًا آخَرَ؟",
        "ceviri": "Başka bir şey ister misin",
-       "okunus": "Hal tavaddu şay'an âhar?"
+       "okunus": "Hal tavaddu şay'an âhar?",
+       "kelimeOkunus": "şay'an âhar?"
       },
       {
        "kelime": "قَهْوَةً بِالْحَلِيبِ؟",
        "ceviri": "Sütlü kahve ister misin",
-       "okunus": "Hal tavaddu kahvatan bil-halîb?"
+       "okunus": "Hal tavaddu kahvatan bil-halîb?",
+       "kelimeOkunus": "kahvatan bil-halîb?"
       },
       {
        "kelime": "أَنْ تَأْتِيَ مَعِي؟",
        "ceviri": "Benimle gelmek ister misin",
-       "okunus": "Hal tavaddu an ta'tiya ma‘î?"
+       "okunus": "Hal tavaddu an ta'tiya ma‘î?",
+       "kelimeOkunus": "an ta'tiya ma‘î?"
       },
       {
        "kelime": "الْحَلْوَى؟",
        "ceviri": "Tatlı ister misin",
-       "okunus": "Hal tavaddu l-halvâ?"
+       "okunus": "Hal tavaddu l-halvâ?",
+       "kelimeOkunus": "l-halvâ?"
       },
       {
        "kelime": "أَنْ تَتْرُكَ رِسَالَةً؟",
        "ceviri": "Mesaj bırakmak ister misin",
-       "okunus": "Hal tavaddu an tatruka risâla?"
+       "okunus": "Hal tavaddu an tatruka risâla?",
+       "kelimeOkunus": "an tatruka risâla?"
       },
       {
        "kelime": "مَاءً بَارِدًا؟",
        "ceviri": "Soğuk su ister misin",
-       "okunus": "Hal tavaddu mâ'an bâridan?"
+       "okunus": "Hal tavaddu mâ'an bâridan?",
+       "kelimeOkunus": "mâ'an bâridan?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal tavaddu"
     },
     {
      "grup": "Flower 45 | Şu anda",
@@ -2038,44 +2630,53 @@
       {
        "kelime": "أَعْمَلُ",
        "ceviri": "Şu anda çalışıyorum",
-       "okunus": "Al-âna a‘mal"
+       "okunus": "Al-âna a‘mal",
+       "kelimeOkunus": "a‘mal"
       },
       {
        "kelime": "أَطْبُخُ الْعَشَاءَ",
        "ceviri": "Şu anda akşam yemeği yapıyorum",
-       "okunus": "Al-âna atbuhu l-‘aşâ'"
+       "okunus": "Al-âna atbuhu l-‘aşâ'",
+       "kelimeOkunus": "atbuhu l-‘aşâ'"
       },
       {
        "kelime": "أَتَكَلَّمُ مَعَ أُمِّي",
        "ceviri": "Şu anda annemle konuşuyorum",
-       "okunus": "Al-âna atakallamu ma‘a ummî"
+       "okunus": "Al-âna atakallamu ma‘a ummî",
+       "kelimeOkunus": "atakallamu ma‘a ummî"
       },
       {
        "kelime": "أَنْتَظِرُ الْحَافِلَةَ",
        "ceviri": "Şu anda otobüsü bekliyorum",
-       "okunus": "Al-âna antaziru l-hâfila"
+       "okunus": "Al-âna antaziru l-hâfila",
+       "kelimeOkunus": "antaziru l-hâfila"
       },
       {
        "kelime": "أُذَاكِرُ دُرُوسِي",
        "ceviri": "Şu anda derslerime çalışıyorum",
-       "okunus": "Al-âna uzâkiru durûsî"
+       "okunus": "Al-âna uzâkiru durûsî",
+       "kelimeOkunus": "uzâkiru durûsî"
       },
       {
        "kelime": "أَقُودُ السَّيَّارَةَ",
        "ceviri": "Şu anda araba kullanıyorum",
-       "okunus": "Al-âna akûdu s-sayyâra"
+       "okunus": "Al-âna akûdu s-sayyâra",
+       "kelimeOkunus": "akûdu s-sayyâra"
       },
       {
        "kelime": "أُشَاهِدُ مُبَارَاةً",
        "ceviri": "Şu anda bir maç izliyorum",
-       "okunus": "Al-âna uşâhidu mubârâ"
+       "okunus": "Al-âna uşâhidu mubârâ",
+       "kelimeOkunus": "uşâhidu mubârâ"
       },
       {
        "kelime": "أَبْحَثُ عَنْ عَمَلٍ",
        "ceviri": "Şu anda iş arıyorum",
-       "okunus": "Al-âna abhasu ‘an ‘amal"
+       "okunus": "Al-âna abhasu ‘an ‘amal",
+       "kelimeOkunus": "abhasu ‘an ‘amal"
       }
-     ]
+     ],
+     "kalipOkunus": "Al-âna"
     },
     {
      "grup": "Flower 46 | Şu anda",
@@ -2084,44 +2685,53 @@
       {
        "kelime": "الْآنَ؟",
        "ceviri": "Şu an ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu l-ân?"
+       "okunus": "Mâzâ taf‘alu l-ân?",
+       "kelimeOkunus": "l-ân?"
       },
       {
        "kelime": "هُنَا؟",
        "ceviri": "Burada ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu hunâ?"
+       "okunus": "Mâzâ taf‘alu hunâ?",
+       "kelimeOkunus": "hunâ?"
       },
       {
        "kelime": "فِي الْمَطْبَخِ؟",
        "ceviri": "Mutfakta ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu fî l-matbah?"
+       "okunus": "Mâzâ taf‘alu fî l-matbah?",
+       "kelimeOkunus": "fî l-matbah?"
       },
       {
        "kelime": "بِهَٰذَا الْكِتَابِ؟",
        "ceviri": "Bu kitapla ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu bihâzâ l-kitâb?"
+       "okunus": "Mâzâ taf‘alu bihâzâ l-kitâb?",
+       "kelimeOkunus": "bihâzâ l-kitâb?"
       },
       {
        "kelime": "فِي الْمَسَاءِ؟",
        "ceviri": "Akşamları ne yaparsın",
-       "okunus": "Mâzâ taf‘alu fî l-masâ'?"
+       "okunus": "Mâzâ taf‘alu fî l-masâ'?",
+       "kelimeOkunus": "fî l-masâ'?"
       },
       {
        "kelime": "يَوْمَ الْأَحَدِ؟",
        "ceviri": "Pazar günü ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu yavma l-ahad?"
+       "okunus": "Mâzâ taf‘alu yavma l-ahad?",
+       "kelimeOkunus": "yavma l-ahad?"
       },
       {
        "kelime": "بَعْدَ الْعَمَلِ؟",
        "ceviri": "İşten sonra ne yaparsın",
-       "okunus": "Mâzâ taf‘alu ba‘da l-‘amal?"
+       "okunus": "Mâzâ taf‘alu ba‘da l-‘amal?",
+       "kelimeOkunus": "ba‘da l-‘amal?"
       },
       {
        "kelime": "فِي الْعُطْلَةِ؟",
        "ceviri": "Tatilde ne yapıyorsun",
-       "okunus": "Mâzâ taf‘alu fî l-‘utla?"
+       "okunus": "Mâzâ taf‘alu fî l-‘utla?",
+       "kelimeOkunus": "fî l-‘utla?"
       }
-     ]
+     ],
+     "kalipOkunus": "Mâzâ taf‘alu"
     },
     {
      "grup": "Flower 47 | Şu anda",
@@ -2130,44 +2740,53 @@
       {
        "kelime": "نَائِمَةً",
        "ceviri": "O hâlâ uyuyor",
-       "okunus": "Lâ tazâlu nâ'ima"
+       "okunus": "Lâ tazâlu nâ'ima",
+       "kelimeOkunus": "nâ'ima"
       },
       {
        "kelime": "فِي الْعَمَلِ",
        "ceviri": "O hâlâ işte",
-       "okunus": "Lâ tazâlu fî l-‘amal"
+       "okunus": "Lâ tazâlu fî l-‘amal",
+       "kelimeOkunus": "fî l-‘amal"
       },
       {
        "kelime": "مَرِيضَةً",
        "ceviri": "O hâlâ hasta",
-       "okunus": "Lâ tazâlu marîda"
+       "okunus": "Lâ tazâlu marîda",
+       "kelimeOkunus": "marîda"
       },
       {
        "kelime": "تَنْتَظِرُ",
        "ceviri": "O hâlâ bekliyor",
-       "okunus": "Lâ tazâlu tantazir"
+       "okunus": "Lâ tazâlu tantazir",
+       "kelimeOkunus": "tantazir"
       },
       {
        "kelime": "تَدْرُسُ فِي الْجَامِعَةِ",
        "ceviri": "O hâlâ üniversitede okuyor",
-       "okunus": "Lâ tazâlu tadrusu fî l-câmi‘a"
+       "okunus": "Lâ tazâlu tadrusu fî l-câmi‘a",
+       "kelimeOkunus": "tadrusu fî l-câmi‘a"
       },
       {
        "kelime": "تَسْكُنُ مَعَ أَهْلِهَا",
        "ceviri": "O hâlâ ailesiyle yaşıyor",
-       "okunus": "Lâ tazâlu taskunu ma‘a ahlihâ"
+       "okunus": "Lâ tazâlu taskunu ma‘a ahlihâ",
+       "kelimeOkunus": "taskunu ma‘a ahlihâ"
       },
       {
        "kelime": "غَاضِبَةً مِنِّي",
        "ceviri": "O hâlâ bana kızgın",
-       "okunus": "Lâ tazâlu ğâdibatan minnî"
+       "okunus": "Lâ tazâlu ğâdibatan minnî",
+       "kelimeOkunus": "ğâdibatan minnî"
       },
       {
        "kelime": "صَغِيرَةً جِدًّا",
        "ceviri": "O hâlâ çok küçük",
-       "okunus": "Lâ tazâlu sağîratan ciddan"
+       "okunus": "Lâ tazâlu sağîratan ciddan",
+       "kelimeOkunus": "sağîratan ciddan"
       }
-     ]
+     ],
+     "kalipOkunus": "Lâ tazâlu"
     },
     {
      "grup": "Flower 48 | Şu anda",
@@ -2176,44 +2795,53 @@
       {
        "kelime": "نَعْمَلُ الْيَوْمَ",
        "ceviri": "Bugün çalışmıyoruz",
-       "okunus": "Nahnu lâ na‘malu l-yavm"
+       "okunus": "Nahnu lâ na‘malu l-yavm",
+       "kelimeOkunus": "na‘malu l-yavm"
       },
       {
        "kelime": "نَسْكُنُ هُنَا",
        "ceviri": "Burada oturmuyoruz",
-       "okunus": "Nahnu lâ naskunu hunâ"
+       "okunus": "Nahnu lâ naskunu hunâ",
+       "kelimeOkunus": "naskunu hunâ"
       },
       {
        "kelime": "نَعْرِفُ الطَّرِيقَ",
        "ceviri": "Yolu bilmiyoruz",
-       "okunus": "Nahnu lâ na‘rifu t-tarîk"
+       "okunus": "Nahnu lâ na‘rifu t-tarîk",
+       "kelimeOkunus": "na‘rifu t-tarîk"
       },
       {
        "kelime": "نَتَكَلَّمُ الْإِنْجِلِيزِيَّةَ",
        "ceviri": "İngilizce konuşmuyoruz",
-       "okunus": "Nahnu lâ natakallamu l-incilîziyya"
+       "okunus": "Nahnu lâ natakallamu l-incilîziyya",
+       "kelimeOkunus": "natakallamu l-incilîziyya"
       },
       {
        "kelime": "نَأْكُلُ اللَّحْمَ",
        "ceviri": "Et yemiyoruz",
-       "okunus": "Nahnu lâ na'kulu l-lahm"
+       "okunus": "Nahnu lâ na'kulu l-lahm",
+       "kelimeOkunus": "na'kulu l-lahm"
       },
       {
        "kelime": "نُرِيدُ مُشْكِلَةً",
        "ceviri": "Sorun istemiyoruz",
-       "okunus": "Nahnu lâ nurîdu muşkila"
+       "okunus": "Nahnu lâ nurîdu muşkila",
+       "kelimeOkunus": "nurîdu muşkila"
       },
       {
        "kelime": "نَفْهَمُ السُّؤَالَ",
        "ceviri": "Soruyu anlamıyoruz",
-       "okunus": "Nahnu lâ nafhamu s-su'âl"
+       "okunus": "Nahnu lâ nafhamu s-su'âl",
+       "kelimeOkunus": "nafhamu s-su'âl"
       },
       {
        "kelime": "نَشْرَبُ الْقَهْوَةَ لَيْلًا",
        "ceviri": "Gece kahve içmiyoruz",
-       "okunus": "Nahnu lâ naşrabu l-kahvata laylan"
+       "okunus": "Nahnu lâ naşrabu l-kahvata laylan",
+       "kelimeOkunus": "naşrabu l-kahvata laylan"
       }
-     ]
+     ],
+     "kalipOkunus": "Nahnu lâ"
     },
     {
      "grup": "Flower 49 | Rica ve emir",
@@ -2222,44 +2850,53 @@
       {
        "kelime": "اِجْلِسْ",
        "ceviri": "Lütfen otur",
-       "okunus": "Min fadlika clis"
+       "okunus": "Min fadlika clis",
+       "kelimeOkunus": "clis"
       },
       {
        "kelime": "اُدْخُلْ",
        "ceviri": "Lütfen içeri gir",
-       "okunus": "Min fadlika dhul"
+       "okunus": "Min fadlika dhul",
+       "kelimeOkunus": "dhul"
       },
       {
        "kelime": "اِنْتَظِرْ هُنَا",
        "ceviri": "Lütfen burada bekle",
-       "okunus": "Min fadlika ntazir hunâ"
+       "okunus": "Min fadlika ntazir hunâ",
+       "kelimeOkunus": "ntazir hunâ"
       },
       {
        "kelime": "تَكَلَّمْ بِبُطْءٍ",
        "ceviri": "Lütfen yavaş konuş",
-       "okunus": "Min fadlika takallam bibut'"
+       "okunus": "Min fadlika takallam bibut'",
+       "kelimeOkunus": "takallam bibut'"
       },
       {
        "kelime": "أَغْلِقِ الْبَابَ",
        "ceviri": "Lütfen kapıyı kapat",
-       "okunus": "Min fadlika ağliki l-bâb"
+       "okunus": "Min fadlika ağliki l-bâb",
+       "kelimeOkunus": "ağliki l-bâb"
       },
       {
        "kelime": "سَاعِدْنِي",
        "ceviri": "Lütfen bana yardım et",
-       "okunus": "Min fadlika sâ‘idnî"
+       "okunus": "Min fadlika sâ‘idnî",
+       "kelimeOkunus": "sâ‘idnî"
       },
       {
        "kelime": "اِتَّصِلْ بِي غَدًا",
        "ceviri": "Lütfen yarın beni ara",
-       "okunus": "Min fadlika ttasil bî ğadan"
+       "okunus": "Min fadlika ttasil bî ğadan",
+       "kelimeOkunus": "ttasil bî ğadan"
       },
       {
        "kelime": "أَعْطِنِي الْمَاءَ",
        "ceviri": "Lütfen bana suyu ver",
-       "okunus": "Min fadlika a‘tinî l-mâ'"
+       "okunus": "Min fadlika a‘tinî l-mâ'",
+       "kelimeOkunus": "a‘tinî l-mâ'"
       }
-     ]
+     ],
+     "kalipOkunus": "Min fadlika"
     },
     {
      "grup": "Flower 50 | Rica ve emir",
@@ -2268,44 +2905,53 @@
       {
        "kelime": "تَقْلَقْ",
        "ceviri": "Endişelenme",
-       "okunus": "Lâ taklak"
+       "okunus": "Lâ taklak",
+       "kelimeOkunus": "taklak"
       },
       {
        "kelime": "تَتَأَخَّرْ",
        "ceviri": "Geç kalma",
-       "okunus": "Lâ tata'ahhar"
+       "okunus": "Lâ tata'ahhar",
+       "kelimeOkunus": "tata'ahhar"
       },
       {
        "kelime": "تَنْسَ مَفَاتِيحَكَ",
        "ceviri": "Anahtarlarını unutma",
-       "okunus": "Lâ tansa mafâtîhaka"
+       "okunus": "Lâ tansa mafâtîhaka",
+       "kelimeOkunus": "tansa mafâtîhaka"
       },
       {
        "kelime": "تَلْمِسْ هَٰذَا",
        "ceviri": "Buna dokunma",
-       "okunus": "Lâ talmis hâzâ"
+       "okunus": "Lâ talmis hâzâ",
+       "kelimeOkunus": "talmis hâzâ"
       },
       {
        "kelime": "تَخَفْ",
        "ceviri": "Korkma",
-       "okunus": "Lâ tahaf"
+       "okunus": "Lâ tahaf",
+       "kelimeOkunus": "tahaf"
       },
       {
        "kelime": "تَتَكَلَّمْ بِصَوْتٍ عَالٍ",
        "ceviri": "Yüksek sesle konuşma",
-       "okunus": "Lâ tatakallam bisavtin ‘âl"
+       "okunus": "Lâ tatakallam bisavtin ‘âl",
+       "kelimeOkunus": "tatakallam bisavtin ‘âl"
       },
       {
        "kelime": "تَفْتَحِ النَّافِذَةَ",
        "ceviri": "Pencereyi açma",
-       "okunus": "Lâ taftahi n-nâfiza"
+       "okunus": "Lâ taftahi n-nâfiza",
+       "kelimeOkunus": "taftahi n-nâfiza"
       },
       {
        "kelime": "تَشْرَبْ هَٰذَا الْمَاءَ",
        "ceviri": "Bu suyu içme",
-       "okunus": "Lâ taşrab hâzâ l-mâ'"
+       "okunus": "Lâ taşrab hâzâ l-mâ'",
+       "kelimeOkunus": "taşrab hâzâ l-mâ'"
       }
-     ]
+     ],
+     "kalipOkunus": "Lâ"
     },
     {
      "grup": "Flower 51 | Rica ve emir",
@@ -2314,44 +2960,53 @@
       {
        "kelime": "الْكَلَامِ",
        "ceviri": "Konuşmayı bırak",
-       "okunus": "Tavakkaf ‘ani l-kalâm"
+       "okunus": "Tavakkaf ‘ani l-kalâm",
+       "kelimeOkunus": "l-kalâm"
       },
       {
        "kelime": "التَّدْخِينِ",
        "ceviri": "Sigarayı bırak",
-       "okunus": "Tavakkaf ‘ani t-tadhîn"
+       "okunus": "Tavakkaf ‘ani t-tadhîn",
+       "kelimeOkunus": "t-tadhîn"
       },
       {
        "kelime": "الشَّكْوَى",
        "ceviri": "Şikâyet etmeyi bırak",
-       "okunus": "Tavakkaf ‘ani ş-şakvâ"
+       "okunus": "Tavakkaf ‘ani ş-şakvâ",
+       "kelimeOkunus": "ş-şakvâ"
       },
       {
        "kelime": "الْبُكَاءِ",
        "ceviri": "Ağlamayı bırak",
-       "okunus": "Tavakkaf ‘ani l-bukâ'"
+       "okunus": "Tavakkaf ‘ani l-bukâ'",
+       "kelimeOkunus": "l-bukâ'"
       },
       {
        "kelime": "الْعَمَلِ قَلِيلًا",
        "ceviri": "Biraz çalışmaya ara ver",
-       "okunus": "Tavakkaf ‘ani l-‘amali kalîlan"
+       "okunus": "Tavakkaf ‘ani l-‘amali kalîlan",
+       "kelimeOkunus": "l-‘amali kalîlan"
       },
       {
        "kelime": "الضَّحِكِ",
        "ceviri": "Gülmeyi bırak",
-       "okunus": "Tavakkaf ‘ani d-dahik"
+       "okunus": "Tavakkaf ‘ani d-dahik",
+       "kelimeOkunus": "d-dahik"
       },
       {
        "kelime": "اللَّعِبِ بِالْهَاتِفِ",
        "ceviri": "Telefonla oynamayı bırak",
-       "okunus": "Tavakkaf ‘ani l-la‘ibi bil-hâtif"
+       "okunus": "Tavakkaf ‘ani l-la‘ibi bil-hâtif",
+       "kelimeOkunus": "l-la‘ibi bil-hâtif"
       },
       {
        "kelime": "الْأَكْلِ لَيْلًا",
        "ceviri": "Gece yemek yemeyi bırak",
-       "okunus": "Tavakkaf ‘ani l-akli laylan"
+       "okunus": "Tavakkaf ‘ani l-akli laylan",
+       "kelimeOkunus": "l-akli laylan"
       }
-     ]
+     ],
+     "kalipOkunus": "Tavakkaf ‘ani"
     },
     {
      "grup": "Flower 52 | Rica ve emir",
@@ -2360,44 +3015,53 @@
       {
        "kelime": "إِلَى هُنَا",
        "ceviri": "Buraya gel",
-       "okunus": "Ta‘âla ilâ hunâ"
+       "okunus": "Ta‘âla ilâ hunâ",
+       "kelimeOkunus": "ilâ hunâ"
       },
       {
        "kelime": "مَعِي",
        "ceviri": "Benimle gel",
-       "okunus": "Ta‘âla ma‘î"
+       "okunus": "Ta‘âla ma‘î",
+       "kelimeOkunus": "ma‘î"
       },
       {
        "kelime": "بِسُرْعَةٍ",
        "ceviri": "Çabuk gel",
-       "okunus": "Ta‘âla bisur‘a"
+       "okunus": "Ta‘âla bisur‘a",
+       "kelimeOkunus": "bisur‘a"
       },
       {
        "kelime": "غَدًا صَبَاحًا",
        "ceviri": "Yarın sabah gel",
-       "okunus": "Ta‘âla ğadan sabâhan"
+       "okunus": "Ta‘âla ğadan sabâhan",
+       "kelimeOkunus": "ğadan sabâhan"
       },
       {
        "kelime": "وَاجْلِسْ",
        "ceviri": "Gel otur",
-       "okunus": "Ta‘âla va-clis"
+       "okunus": "Ta‘âla va-clis",
+       "kelimeOkunus": "va-clis"
       },
       {
        "kelime": "لِتَرَى بِنَفْسِكَ",
        "ceviri": "Gel de kendin gör",
-       "okunus": "Ta‘âla litarâ binafsika"
+       "okunus": "Ta‘âla litarâ binafsika",
+       "kelimeOkunus": "litarâ binafsika"
       },
       {
        "kelime": "عِنْدَنَا يَوْمَ الْجُمُعَةِ",
        "ceviri": "Cuma günü bize gel",
-       "okunus": "Ta‘âla ‘indanâ yavma l-cumu‘a"
+       "okunus": "Ta‘âla ‘indanâ yavma l-cumu‘a",
+       "kelimeOkunus": "‘indanâ yavma l-cumu‘a"
       },
       {
        "kelime": "فِي أَيِّ وَقْتٍ",
        "ceviri": "Ne zaman istersen gel",
-       "okunus": "Ta‘âla fî ayyi vakt"
+       "okunus": "Ta‘âla fî ayyi vakt",
+       "kelimeOkunus": "fî ayyi vakt"
       }
-     ]
+     ],
+     "kalipOkunus": "Ta‘âla"
     },
     {
      "grup": "Flower 53 | Rica ve emir",
@@ -2406,44 +3070,53 @@
       {
        "kelime": "نَذْهَبْ",
        "ceviri": "Hadi gidelim",
-       "okunus": "Hayyâ nazhab"
+       "okunus": "Hayyâ nazhab",
+       "kelimeOkunus": "nazhab"
       },
       {
        "kelime": "نَأْكُلْ",
        "ceviri": "Hadi yiyelim",
-       "okunus": "Hayyâ na'kul"
+       "okunus": "Hayyâ na'kul",
+       "kelimeOkunus": "na'kul"
       },
       {
        "kelime": "نَبْدَأْ",
        "ceviri": "Hadi başlayalım",
-       "okunus": "Hayyâ nabda'"
+       "okunus": "Hayyâ nabda'",
+       "kelimeOkunus": "nabda'"
       },
       {
        "kelime": "نَرْقُصْ",
        "ceviri": "Hadi dans edelim",
-       "okunus": "Hayyâ narkus"
+       "okunus": "Hayyâ narkus",
+       "kelimeOkunus": "narkus"
       },
       {
        "kelime": "نَأْخُذْ صُورَةً",
        "ceviri": "Hadi fotoğraf çekelim",
-       "okunus": "Hayyâ na'huz sûra"
+       "okunus": "Hayyâ na'huz sûra",
+       "kelimeOkunus": "na'huz sûra"
       },
       {
        "kelime": "نَمْشِ قَلِيلًا",
        "ceviri": "Hadi biraz yürüyelim",
-       "okunus": "Hayyâ namşi kalîlan"
+       "okunus": "Hayyâ namşi kalîlan",
+       "kelimeOkunus": "namşi kalîlan"
       },
       {
        "kelime": "نَشْرَبْ قَهْوَةً",
        "ceviri": "Hadi kahve içelim",
-       "okunus": "Hayyâ naşrab kahva"
+       "okunus": "Hayyâ naşrab kahva",
+       "kelimeOkunus": "naşrab kahva"
       },
       {
        "kelime": "نَلْعَبْ",
        "ceviri": "Hadi oynayalım",
-       "okunus": "Hayyâ nal‘ab"
+       "okunus": "Hayyâ nal‘ab",
+       "kelimeOkunus": "nal‘ab"
       }
-     ]
+     ],
+     "kalipOkunus": "Hayyâ"
     },
     {
      "grup": "Flower 54 | Soru kelimeleri",
@@ -2452,44 +3125,53 @@
       {
        "kelime": "عَمَلُكَ؟",
        "ceviri": "Ne iş yapıyorsun",
-       "okunus": "Mâ ‘amaluka?"
+       "okunus": "Mâ ‘amaluka?",
+       "kelimeOkunus": "‘amaluka?"
       },
       {
        "kelime": "اسْمُكَ؟",
        "ceviri": "Adın ne",
-       "okunus": "Mâ smuka?"
+       "okunus": "Mâ smuka?",
+       "kelimeOkunus": "smuka?"
       },
       {
        "kelime": "رَقْمُ هَاتِفِكَ؟",
        "ceviri": "Telefon numaran ne",
-       "okunus": "Mâ rakmu hâtifika?"
+       "okunus": "Mâ rakmu hâtifika?",
+       "kelimeOkunus": "rakmu hâtifika?"
       },
       {
        "kelime": "عُنْوَانُكَ؟",
        "ceviri": "Adresin ne",
-       "okunus": "Mâ ‘unvânuka?"
+       "okunus": "Mâ ‘unvânuka?",
+       "kelimeOkunus": "‘unvânuka?"
       },
       {
        "kelime": "لَوْنُكَ الْمُفَضَّلُ؟",
        "ceviri": "En sevdiğin renk ne",
-       "okunus": "Mâ lavnuka l-mufaddal?"
+       "okunus": "Mâ lavnuka l-mufaddal?",
+       "kelimeOkunus": "lavnuka l-mufaddal?"
       },
       {
        "kelime": "رَأْيُكَ؟",
        "ceviri": "Sen ne düşünüyorsun",
-       "okunus": "Mâ ra'yuka?"
+       "okunus": "Mâ ra'yuka?",
+       "kelimeOkunus": "ra'yuka?"
       },
       {
        "kelime": "الْمُشْكِلَةُ؟",
        "ceviri": "Sorun ne",
-       "okunus": "Mâ l-muşkila?"
+       "okunus": "Mâ l-muşkila?",
+       "kelimeOkunus": "l-muşkila?"
       },
       {
        "kelime": "مَعْنَى هَٰذِهِ الْكَلِمَةِ؟",
        "ceviri": "Bu kelimenin anlamı ne",
-       "okunus": "Mâ ma‘nâ hâzihi l-kalima?"
+       "okunus": "Mâ ma‘nâ hâzihi l-kalima?",
+       "kelimeOkunus": "ma‘nâ hâzihi l-kalima?"
       }
-     ]
+     ],
+     "kalipOkunus": "Mâ"
     },
     {
      "grup": "Flower 55 | Soru kelimeleri",
@@ -2498,44 +3180,53 @@
       {
        "kelime": "تَسْكُنُ؟",
        "ceviri": "Nerede yaşıyorsun",
-       "okunus": "Ayna taskun?"
+       "okunus": "Ayna taskun?",
+       "kelimeOkunus": "taskun?"
       },
       {
        "kelime": "تَعْمَلُ؟",
        "ceviri": "Nerede çalışıyorsun",
-       "okunus": "Ayna ta‘mal?"
+       "okunus": "Ayna ta‘mal?",
+       "kelimeOkunus": "ta‘mal?"
       },
       {
        "kelime": "الْمَحَطَّةُ؟",
        "ceviri": "İstasyon nerede",
-       "okunus": "Ayna l-mahatta?"
+       "okunus": "Ayna l-mahatta?",
+       "kelimeOkunus": "l-mahatta?"
       },
       {
        "kelime": "الْحَمَّامُ؟",
        "ceviri": "Tuvalet nerede",
-       "okunus": "Ayna l-hammâm?"
+       "okunus": "Ayna l-hammâm?",
+       "kelimeOkunus": "l-hammâm?"
       },
       {
        "kelime": "مَفَاتِيحِي؟",
        "ceviri": "Anahtarlarım nerede",
-       "okunus": "Ayna mafâtîhî?"
+       "okunus": "Ayna mafâtîhî?",
+       "kelimeOkunus": "mafâtîhî?"
       },
       {
        "kelime": "تَدْرُسُ؟",
        "ceviri": "Nerede okuyorsun",
-       "okunus": "Ayna tadrus?"
+       "okunus": "Ayna tadrus?",
+       "kelimeOkunus": "tadrus?"
       },
       {
        "kelime": "وُلِدْتَ؟",
        "ceviri": "Nerede doğdun",
-       "okunus": "Ayna vulidta?"
+       "okunus": "Ayna vulidta?",
+       "kelimeOkunus": "vulidta?"
       },
       {
        "kelime": "نَلْتَقِي؟",
        "ceviri": "Nerede buluşuyoruz",
-       "okunus": "Ayna naltakî?"
+       "okunus": "Ayna naltakî?",
+       "kelimeOkunus": "naltakî?"
       }
-     ]
+     ],
+     "kalipOkunus": "Ayna"
     },
     {
      "grup": "Flower 56 | Soru kelimeleri",
@@ -2544,44 +3235,53 @@
       {
        "kelime": "تَسْتَيْقِظُ؟",
        "ceviri": "Ne zaman kalkarsın",
-       "okunus": "Matâ tastaykiz?"
+       "okunus": "Matâ tastaykiz?",
+       "kelimeOkunus": "tastaykiz?"
       },
       {
        "kelime": "يَبْدَأُ الدَّرْسُ؟",
        "ceviri": "Ders ne zaman başlıyor",
-       "okunus": "Matâ yabda'u d-dars?"
+       "okunus": "Matâ yabda'u d-dars?",
+       "kelimeOkunus": "yabda'u d-dars?"
       },
       {
        "kelime": "تَعُودُ إِلَى الْبَيْتِ؟",
        "ceviri": "Eve ne zaman dönüyorsun",
-       "okunus": "Matâ ta‘ûdu ilâ l-bayt?"
+       "okunus": "Matâ ta‘ûdu ilâ l-bayt?",
+       "kelimeOkunus": "ta‘ûdu ilâ l-bayt?"
       },
       {
        "kelime": "يَصِلُ الْقِطَارُ؟",
        "ceviri": "Tren ne zaman varıyor",
-       "okunus": "Matâ yasilu l-kitâr?"
+       "okunus": "Matâ yasilu l-kitâr?",
+       "kelimeOkunus": "yasilu l-kitâr?"
       },
       {
        "kelime": "عِيدُ مِيلَادِكَ؟",
        "ceviri": "Doğum günün ne zaman",
-       "okunus": "Matâ ‘îdu mîlâdika?"
+       "okunus": "Matâ ‘îdu mîlâdika?",
+       "kelimeOkunus": "‘îdu mîlâdika?"
       },
       {
        "kelime": "تَنْتَهِي مِنَ الْعَمَلِ؟",
        "ceviri": "İşin ne zaman bitiyor",
-       "okunus": "Matâ tantahî mina l-‘amal?"
+       "okunus": "Matâ tantahî mina l-‘amal?",
+       "kelimeOkunus": "tantahî mina l-‘amal?"
       },
       {
        "kelime": "نُسَافِرُ؟",
        "ceviri": "Ne zaman yola çıkıyoruz",
-       "okunus": "Matâ nusâfir?"
+       "okunus": "Matâ nusâfir?",
+       "kelimeOkunus": "nusâfir?"
       },
       {
        "kelime": "يُفْتَحُ الْمَتْحَفُ؟",
        "ceviri": "Müze ne zaman açılıyor",
-       "okunus": "Matâ yuftahu l-mathaf?"
+       "okunus": "Matâ yuftahu l-mathaf?",
+       "kelimeOkunus": "yuftahu l-mathaf?"
       }
-     ]
+     ],
+     "kalipOkunus": "Matâ"
     },
     {
      "grup": "Flower 57 | Soru kelimeleri",
@@ -2590,44 +3290,53 @@
       {
        "kelime": "تَأَخَّرْتَ؟",
        "ceviri": "Neden geç kaldın",
-       "okunus": "Limâzâ ta'ahharta?"
+       "okunus": "Limâzâ ta'ahharta?",
+       "kelimeOkunus": "ta'ahharta?"
       },
       {
        "kelime": "أَنْتَ حَزِينٌ؟",
        "ceviri": "Neden üzgünsün",
-       "okunus": "Limâzâ anta hazîn?"
+       "okunus": "Limâzâ anta hazîn?",
+       "kelimeOkunus": "anta hazîn?"
       },
       {
        "kelime": "تَدْرُسُ الْعَرَبِيَّةَ؟",
        "ceviri": "Neden Arapça öğreniyorsun",
-       "okunus": "Limâzâ tadrusu l-‘arabiyya?"
+       "okunus": "Limâzâ tadrusu l-‘arabiyya?",
+       "kelimeOkunus": "tadrusu l-‘arabiyya?"
       },
       {
        "kelime": "لَا تَأْكُلُ؟",
        "ceviri": "Neden yemiyorsun",
-       "okunus": "Limâzâ lâ ta'kul?"
+       "okunus": "Limâzâ lâ ta'kul?",
+       "kelimeOkunus": "lâ ta'kul?"
       },
       {
        "kelime": "تَضْحَكُ؟",
        "ceviri": "Neden gülüyorsun",
-       "okunus": "Limâzâ tadhaku?"
+       "okunus": "Limâzâ tadhaku?",
+       "kelimeOkunus": "tadhaku?"
       },
       {
        "kelime": "الْمَحَلُّ مُغْلَقٌ؟",
        "ceviri": "Dükkân neden kapalı",
-       "okunus": "Limâzâ l-mahallu muğlak?"
+       "okunus": "Limâzâ l-mahallu muğlak?",
+       "kelimeOkunus": "l-mahallu muğlak?"
       },
       {
        "kelime": "تُرِيدُ أَنْ تُسَافِرَ؟",
        "ceviri": "Neden seyahat etmek istiyorsun",
-       "okunus": "Limâzâ turîdu an tusâfir?"
+       "okunus": "Limâzâ turîdu an tusâfir?",
+       "kelimeOkunus": "turîdu an tusâfir?"
       },
       {
        "kelime": "أَنْتَ هُنَا؟",
        "ceviri": "Neden buradasın",
-       "okunus": "Limâzâ anta hunâ?"
+       "okunus": "Limâzâ anta hunâ?",
+       "kelimeOkunus": "anta hunâ?"
       }
-     ]
+     ],
+     "kalipOkunus": "Limâzâ"
     },
     {
      "grup": "Flower 58 | Soru kelimeleri",
@@ -2636,44 +3345,53 @@
       {
        "kelime": "تَذْهَبُ إِلَى الْعَمَلِ؟",
        "ceviri": "İşe nasıl gidersin",
-       "okunus": "Kayfa tazhabu ilâ l-‘amal?"
+       "okunus": "Kayfa tazhabu ilâ l-‘amal?",
+       "kelimeOkunus": "tazhabu ilâ l-‘amal?"
       },
       {
        "kelime": "حَالُكَ؟",
        "ceviri": "Nasılsın",
-       "okunus": "Kayfa hâluk?"
+       "okunus": "Kayfa hâluk?",
+       "kelimeOkunus": "hâluk?"
       },
       {
        "kelime": "أَصِلُ إِلَى الْمَحَطَّةِ؟",
        "ceviri": "İstasyona nasıl giderim",
-       "okunus": "Kayfa asilu ilâ l-mahatta?"
+       "okunus": "Kayfa asilu ilâ l-mahatta?",
+       "kelimeOkunus": "asilu ilâ l-mahatta?"
       },
       {
        "kelime": "تَقُولُ هَٰذَا بِالْعَرَبِيَّةِ؟",
        "ceviri": "Bunu Arapça nasıl söylersin",
-       "okunus": "Kayfa takûlu hâzâ bil-‘arabiyya?"
+       "okunus": "Kayfa takûlu hâzâ bil-‘arabiyya?",
+       "kelimeOkunus": "takûlu hâzâ bil-‘arabiyya?"
       },
       {
        "kelime": "تَكْتُبُ اسْمَكَ؟",
        "ceviri": "Adını nasıl yazarsın",
-       "okunus": "Kayfa taktubu smaka?"
+       "okunus": "Kayfa taktubu smaka?",
+       "kelimeOkunus": "taktubu smaka?"
       },
       {
        "kelime": "كَانَتِ الرِّحْلَةُ؟",
        "ceviri": "Yolculuk nasıldı",
-       "okunus": "Kayfa kânati r-rihla?"
+       "okunus": "Kayfa kânati r-rihla?",
+       "kelimeOkunus": "kânati r-rihla?"
       },
       {
        "kelime": "تَطْبُخُ هَٰذَا الطَّبَقَ؟",
        "ceviri": "Bu yemeği nasıl pişirirsin",
-       "okunus": "Kayfa tatbuhu hâzâ t-tabak?"
+       "okunus": "Kayfa tatbuhu hâzâ t-tabak?",
+       "kelimeOkunus": "tatbuhu hâzâ t-tabak?"
       },
       {
        "kelime": "الطَّقْسُ الْيَوْمَ؟",
        "ceviri": "Bugün hava nasıl",
-       "okunus": "Kayfa t-taksu l-yavm?"
+       "okunus": "Kayfa t-taksu l-yavm?",
+       "kelimeOkunus": "t-taksu l-yavm?"
       }
-     ]
+     ],
+     "kalipOkunus": "Kayfa"
     },
     {
      "grup": "Flower 59 | Soru kelimeleri",
@@ -2682,44 +3400,53 @@
       {
        "kelime": "ذَٰلِكَ الرَّجُلُ؟",
        "ceviri": "O adam kim",
-       "okunus": "Man zâlika r-racul?"
+       "okunus": "Man zâlika r-racul?",
+       "kelimeOkunus": "zâlika r-racul?"
       },
       {
        "kelime": "هَٰذِهِ الْمَرْأَةُ؟",
        "ceviri": "Bu kadın kim",
-       "okunus": "Man hâzihi l-mar'a?"
+       "okunus": "Man hâzihi l-mar'a?",
+       "kelimeOkunus": "hâzihi l-mar'a?"
       },
       {
        "kelime": "مُعَلِّمُكَ؟",
        "ceviri": "Öğretmenin kim",
-       "okunus": "Man mu‘allimuka?"
+       "okunus": "Man mu‘allimuka?",
+       "kelimeOkunus": "mu‘allimuka?"
       },
       {
        "kelime": "أَنْتَ؟",
        "ceviri": "Sen kimsin",
-       "okunus": "Man anta?"
+       "okunus": "Man anta?",
+       "kelimeOkunus": "anta?"
       },
       {
        "kelime": "فِي الْبَابِ؟",
        "ceviri": "Kapıdaki kim",
-       "okunus": "Man fî l-bâb?"
+       "okunus": "Man fî l-bâb?",
+       "kelimeOkunus": "fî l-bâb?"
       },
       {
        "kelime": "صَدِيقُكَ الْمُفَضَّلُ؟",
        "ceviri": "En iyi arkadaşın kim",
-       "okunus": "Man sadîkuka l-mufaddal?"
+       "okunus": "Man sadîkuka l-mufaddal?",
+       "kelimeOkunus": "sadîkuka l-mufaddal?"
       },
       {
        "kelime": "يَتَكَلَّمُ؟",
        "ceviri": "Kim konuşuyor",
-       "okunus": "Man yatakallam?"
+       "okunus": "Man yatakallam?",
+       "kelimeOkunus": "yatakallam?"
       },
       {
        "kelime": "يُرِيدُ قَهْوَةً؟",
        "ceviri": "Kim kahve istiyor",
-       "okunus": "Man yurîdu kahva?"
+       "okunus": "Man yurîdu kahva?",
+       "kelimeOkunus": "yurîdu kahva?"
       }
-     ]
+     ],
+     "kalipOkunus": "Man"
     },
     {
      "grup": "Flower 60 | Soru kelimeleri",
@@ -2728,12 +3455,14 @@
       {
        "kelime": "هَٰذَا؟",
        "ceviri": "Bu kaça",
-       "okunus": "Bikam hâzâ?"
+       "okunus": "Bikam hâzâ?",
+       "kelimeOkunus": "hâzâ?"
       },
       {
        "kelime": "هَٰذِهِ الْحَقِيبَةُ؟",
        "ceviri": "Bu çanta kaça",
-       "okunus": "Bikam hâzihi l-hakîba?"
+       "okunus": "Bikam hâzihi l-hakîba?",
+       "kelimeOkunus": "hâzihi l-hakîba?"
       },
       {
        "kelime": "الْكِيلُو",
@@ -2762,14 +3491,17 @@
       {
        "kelime": "هَٰذِهِ السَّاعَةُ؟",
        "ceviri": "Bu saat kaça",
-       "okunus": "Bikam hâzihi s-sâ‘a?"
+       "okunus": "Bikam hâzihi s-sâ‘a?",
+       "kelimeOkunus": "hâzihi s-sâ‘a?"
       },
       {
        "kelime": "كُوبُ الْقَهْوَةِ؟",
        "ceviri": "Bir fincan kahve kaça",
-       "okunus": "Bikam kûbu l-kahva?"
+       "okunus": "Bikam kûbu l-kahva?",
+       "kelimeOkunus": "kûbu l-kahva?"
       }
-     ]
+     ],
+     "kalipOkunus": "Bikam"
     },
     {
      "grup": "Flower 61 | Soru kelimeleri",
@@ -2778,44 +3510,53 @@
       {
        "kelime": "يَفْتَحُ الْمَحَلُّ؟",
        "ceviri": "Dükkân saat kaçta açılıyor",
-       "okunus": "Fî ayyi sâ‘atin yaftahu l-mahall?"
+       "okunus": "Fî ayyi sâ‘atin yaftahu l-mahall?",
+       "kelimeOkunus": "yaftahu l-mahall?"
       },
       {
        "kelime": "يَبْدَأُ الْفِيلْمُ؟",
        "ceviri": "Film saat kaçta başlıyor",
-       "okunus": "Fî ayyi sâ‘atin yabda'u l-fîlm?"
+       "okunus": "Fî ayyi sâ‘atin yabda'u l-fîlm?",
+       "kelimeOkunus": "yabda'u l-fîlm?"
       },
       {
        "kelime": "تَسْتَيْقِظُ؟",
        "ceviri": "Saat kaçta kalkarsın",
-       "okunus": "Fî ayyi sâ‘atin tastaykiz?"
+       "okunus": "Fî ayyi sâ‘atin tastaykiz?",
+       "kelimeOkunus": "tastaykiz?"
       },
       {
        "kelime": "يُغَادِرُ الْقِطَارُ؟",
        "ceviri": "Tren saat kaçta kalkıyor",
-       "okunus": "Fî ayyi sâ‘atin yuğâdiru l-kitâr?"
+       "okunus": "Fî ayyi sâ‘atin yuğâdiru l-kitâr?",
+       "kelimeOkunus": "yuğâdiru l-kitâr?"
       },
       {
        "kelime": "تَنْتَهِي الْمُحَاضَرَةُ؟",
        "ceviri": "Ders saat kaçta bitiyor",
-       "okunus": "Fî ayyi sâ‘atin tantahî l-muhâdara?"
+       "okunus": "Fî ayyi sâ‘atin tantahî l-muhâdara?",
+       "kelimeOkunus": "tantahî l-muhâdara?"
       },
       {
        "kelime": "نَتَنَاوَلُ الْعَشَاءَ؟",
        "ceviri": "Akşam yemeğini saat kaçta yiyoruz",
-       "okunus": "Fî ayyi sâ‘atin natanâvalu l-‘aşâ'?"
+       "okunus": "Fî ayyi sâ‘atin natanâvalu l-‘aşâ'?",
+       "kelimeOkunus": "natanâvalu l-‘aşâ'?"
       },
       {
        "kelime": "تُغْلِقُ الصَّيْدَلِيَّةُ؟",
        "ceviri": "Eczane saat kaçta kapanıyor",
-       "okunus": "Fî ayyi sâ‘atin tuğliku s-saydaliyya?"
+       "okunus": "Fî ayyi sâ‘atin tuğliku s-saydaliyya?",
+       "kelimeOkunus": "tuğliku s-saydaliyya?"
       },
       {
        "kelime": "يَصِلُ أَبُوكَ؟",
        "ceviri": "Baban saat kaçta geliyor",
-       "okunus": "Fî ayyi sâ‘atin yasilu abûka?"
+       "okunus": "Fî ayyi sâ‘atin yasilu abûka?",
+       "kelimeOkunus": "yasilu abûka?"
       }
-     ]
+     ],
+     "kalipOkunus": "Fî ayyi sâ‘atin"
     },
     {
      "grup": "Flower 62 | Rutinler",
@@ -2824,44 +3565,53 @@
       {
        "kelime": "أَشْرَبُ الْقَهْوَةَ صَبَاحًا",
        "ceviri": "Sabahları hep kahve içerim",
-       "okunus": "Dâ'iman aşrabu l-kahvata sabâhan"
+       "okunus": "Dâ'iman aşrabu l-kahvata sabâhan",
+       "kelimeOkunus": "aşrabu l-kahvata sabâhan"
       },
       {
        "kelime": "أَسْتَيْقِظُ مُبَكِّرًا",
        "ceviri": "Hep erken kalkarım",
-       "okunus": "Dâ'iman astaykizu mubakkiran"
+       "okunus": "Dâ'iman astaykizu mubakkiran",
+       "kelimeOkunus": "astaykizu mubakkiran"
       },
       {
        "kelime": "أَمْشِي إِلَى الْعَمَلِ",
        "ceviri": "İşe hep yürüyerek giderim",
-       "okunus": "Dâ'iman amşî ilâ l-‘amal"
+       "okunus": "Dâ'iman amşî ilâ l-‘amal",
+       "kelimeOkunus": "amşî ilâ l-‘amal"
       },
       {
        "kelime": "أَنْسَى اسْمَهُ",
        "ceviri": "Onun adını hep unuturum",
-       "okunus": "Dâ'iman ansâ smah"
+       "okunus": "Dâ'iman ansâ smah",
+       "kelimeOkunus": "ansâ smah"
       },
       {
        "kelime": "أَتَّصِلُ بِأُمِّي يَوْمَ الْجُمُعَةِ",
        "ceviri": "Annemi hep cuma günü ararım",
-       "okunus": "Dâ'iman attasilu bi-ummî yavma l-cumu‘a"
+       "okunus": "Dâ'iman attasilu bi-ummî yavma l-cumu‘a",
+       "kelimeOkunus": "attasilu bi-ummî yavma l-cumu‘a"
       },
       {
        "kelime": "أَقْرَأُ قَبْلَ النَّوْمِ",
        "ceviri": "Uyumadan önce hep okurum",
-       "okunus": "Dâ'iman akra'u kabla n-navm"
+       "okunus": "Dâ'iman akra'u kabla n-navm",
+       "kelimeOkunus": "akra'u kabla n-navm"
       },
       {
        "kelime": "أَصِلُ فِي الْمَوْعِدِ",
        "ceviri": "Hep zamanında gelirim",
-       "okunus": "Dâ'iman asilu fî l-mav‘id"
+       "okunus": "Dâ'iman asilu fî l-mav‘id",
+       "kelimeOkunus": "asilu fî l-mav‘id"
       },
       {
        "kelime": "أَحْمِلُ مِظَلَّةً",
        "ceviri": "Yanımda hep şemsiye taşırım",
-       "okunus": "Dâ'iman ahmilu mizalla"
+       "okunus": "Dâ'iman ahmilu mizalla",
+       "kelimeOkunus": "ahmilu mizalla"
       }
-     ]
+     ],
+     "kalipOkunus": "Dâ'iman"
     },
     {
      "grup": "Flower 63 | Rutinler",
@@ -2870,44 +3620,53 @@
       {
        "kelime": "أَذْهَبُ إِلَى الْعَمَلِ مَشْيًا",
        "ceviri": "Genellikle işe yürüyerek giderim",
-       "okunus": "‘Âdatan azhabu ilâ l-‘amali maşyan"
+       "okunus": "‘Âdatan azhabu ilâ l-‘amali maşyan",
+       "kelimeOkunus": "azhabu ilâ l-‘amali maşyan"
       },
       {
        "kelime": "أَتَغَدَّى فِي الْمَكْتَبِ",
        "ceviri": "Genellikle öğle yemeğini ofiste yerim",
-       "okunus": "‘Âdatan atağaddâ fî l-maktab"
+       "okunus": "‘Âdatan atağaddâ fî l-maktab",
+       "kelimeOkunus": "atağaddâ fî l-maktab"
       },
       {
        "kelime": "أَنَامُ فِي الْحَادِيَةَ عَشْرَةَ",
        "ceviri": "Genellikle saat on birde yatarım",
-       "okunus": "‘Âdatan anâmu fî l-hâdiyata ‘aşra"
+       "okunus": "‘Âdatan anâmu fî l-hâdiyata ‘aşra",
+       "kelimeOkunus": "anâmu fî l-hâdiyata ‘aşra"
       },
       {
        "kelime": "أَشْرَبُ الشَّايَ بَعْدَ الْأَكْلِ",
        "ceviri": "Genellikle yemekten sonra çay içerim",
-       "okunus": "‘Âdatan aşrabu ş-şâya ba‘da l-akl"
+       "okunus": "‘Âdatan aşrabu ş-şâya ba‘da l-akl",
+       "kelimeOkunus": "aşrabu ş-şâya ba‘da l-akl"
       },
       {
        "kelime": "أَطْبُخُ فِي الْمَسَاءِ",
        "ceviri": "Genellikle akşamları yemek yaparım",
-       "okunus": "‘Âdatan atbuhu fî l-masâ'"
+       "okunus": "‘Âdatan atbuhu fî l-masâ'",
+       "kelimeOkunus": "atbuhu fî l-masâ'"
       },
       {
        "kelime": "أُسَافِرُ فِي الصَّيْفِ",
        "ceviri": "Genellikle yazın seyahat ederim",
-       "okunus": "‘Âdatan usâfiru fî s-sayf"
+       "okunus": "‘Âdatan usâfiru fî s-sayf",
+       "kelimeOkunus": "usâfiru fî s-sayf"
       },
       {
        "kelime": "أَشْتَرِي الْخُبْزَ مِنْ هُنَا",
        "ceviri": "Ekmeği genellikle buradan alırım",
-       "okunus": "‘Âdatan aştarî l-hubza min hunâ"
+       "okunus": "‘Âdatan aştarî l-hubza min hunâ",
+       "kelimeOkunus": "aştarî l-hubza min hunâ"
       },
       {
        "kelime": "أَتَكَلَّمُ مَعَ أُخْتِي كُلَّ يَوْمٍ",
        "ceviri": "Genellikle her gün kız kardeşimle konuşurum",
-       "okunus": "‘Âdatan atakallamu ma‘a uhtî kulla yavm"
+       "okunus": "‘Âdatan atakallamu ma‘a uhtî kulla yavm",
+       "kelimeOkunus": "atakallamu ma‘a uhtî kulla yavm"
       }
-     ]
+     ],
+     "kalipOkunus": "‘Âdatan"
     },
     {
      "grup": "Flower 64 | Rutinler",
@@ -2916,44 +3675,53 @@
       {
        "kelime": "آكُلُ اللَّحْمَ أَبَدًا",
        "ceviri": "Asla et yemem",
-       "okunus": "Anâ lâ âkulu l-lahma abadan"
+       "okunus": "Anâ lâ âkulu l-lahma abadan",
+       "kelimeOkunus": "âkulu l-lahma abadan"
       },
       {
        "kelime": "أُدَخِّنُ أَبَدًا",
        "ceviri": "Asla sigara içmem",
-       "okunus": "Anâ lâ udahhinu abadan"
+       "okunus": "Anâ lâ udahhinu abadan",
+       "kelimeOkunus": "udahhinu abadan"
       },
       {
        "kelime": "أَشْرَبُ الْقَهْوَةَ لَيْلًا أَبَدًا",
        "ceviri": "Gece asla kahve içmem",
-       "okunus": "Anâ lâ aşrabu l-kahvata laylan abadan"
+       "okunus": "Anâ lâ aşrabu l-kahvata laylan abadan",
+       "kelimeOkunus": "aşrabu l-kahvata laylan abadan"
       },
       {
        "kelime": "أَتَأَخَّرُ أَبَدًا",
        "ceviri": "Asla geç kalmam",
-       "okunus": "Anâ lâ ata'ahharu abadan"
+       "okunus": "Anâ lâ ata'ahharu abadan",
+       "kelimeOkunus": "ata'ahharu abadan"
       },
       {
        "kelime": "أَكْذِبُ أَبَدًا",
        "ceviri": "Asla yalan söylemem",
-       "okunus": "Anâ lâ akzibu abadan"
+       "okunus": "Anâ lâ akzibu abadan",
+       "kelimeOkunus": "akzibu abadan"
       },
       {
        "kelime": "أُشَاهِدُ التِّلْفَازَ أَبَدًا",
        "ceviri": "Asla televizyon izlemem",
-       "okunus": "Anâ lâ uşâhidu t-tilfâza abadan"
+       "okunus": "Anâ lâ uşâhidu t-tilfâza abadan",
+       "kelimeOkunus": "uşâhidu t-tilfâza abadan"
       },
       {
        "kelime": "أَعْمَلُ يَوْمَ الْأَحَدِ أَبَدًا",
        "ceviri": "Pazar günü asla çalışmam",
-       "okunus": "Anâ lâ a‘malu yavma l-ahadi abadan"
+       "okunus": "Anâ lâ a‘malu yavma l-ahadi abadan",
+       "kelimeOkunus": "a‘malu yavma l-ahadi abadan"
       },
       {
        "kelime": "أَنْسَى عِيدَ مِيلَادِ أُمِّي أَبَدًا",
        "ceviri": "Annemin doğum gününü asla unutmam",
-       "okunus": "Anâ lâ ansâ ‘îda mîlâdi ummî abadan"
+       "okunus": "Anâ lâ ansâ ‘îda mîlâdi ummî abadan",
+       "kelimeOkunus": "ansâ ‘îda mîlâdi ummî abadan"
       }
-     ]
+     ],
+     "kalipOkunus": "Anâ lâ"
     },
     {
      "grup": "Flower 65 | Rutinler",
@@ -2962,44 +3730,53 @@
       {
        "kelime": "أَنَامُ مُتَأَخِّرًا",
        "ceviri": "Hafta sonları geç saate kadar uyurum",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i anâmu muta'ahhiran"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i anâmu muta'ahhiran",
+       "kelimeOkunus": "anâmu muta'ahhiran"
       },
       {
        "kelime": "أَزُورُ أَهْلِي",
        "ceviri": "Hafta sonları ailemi ziyaret ederim",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i azûru ahlî"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i azûru ahlî",
+       "kelimeOkunus": "azûru ahlî"
       },
       {
        "kelime": "أَلْعَبُ كُرَةَ الْقَدَمِ",
        "ceviri": "Hafta sonları futbol oynarım",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i al‘abu kurata l-kadam"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i al‘abu kurata l-kadam",
+       "kelimeOkunus": "al‘abu kurata l-kadam"
       },
       {
        "kelime": "أُنَظِّفُ الْبَيْتَ",
        "ceviri": "Hafta sonları evi temizlerim",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i unazzifu l-bayt"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i unazzifu l-bayt",
+       "kelimeOkunus": "unazzifu l-bayt"
       },
       {
        "kelime": "نَخْرُجُ إِلَى الطَّبِيعَةِ",
        "ceviri": "Hafta sonları doğaya çıkarız",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i nahrucu ilâ t-tabî‘a"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i nahrucu ilâ t-tabî‘a",
+       "kelimeOkunus": "nahrucu ilâ t-tabî‘a"
       },
       {
        "kelime": "لَا أَعْمَلُ",
        "ceviri": "Hafta sonları çalışmam",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i lâ a‘mal"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i lâ a‘mal",
+       "kelimeOkunus": "lâ a‘mal"
       },
       {
        "kelime": "أَطْبُخُ لِلْعَائِلَةِ",
        "ceviri": "Hafta sonları aileye yemek yaparım",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i atbuhu lil-‘â'ila"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i atbuhu lil-‘â'ila",
+       "kelimeOkunus": "atbuhu lil-‘â'ila"
       },
       {
        "kelime": "أَذْهَبُ إِلَى السُّوقِ",
        "ceviri": "Hafta sonları pazara giderim",
-       "okunus": "Fî ‘utlati nihâyati l-usbû‘i azhabu ilâ s-sûk"
+       "okunus": "Fî ‘utlati nihâyati l-usbû‘i azhabu ilâ s-sûk",
+       "kelimeOkunus": "azhabu ilâ s-sûk"
       }
-     ]
+     ],
+     "kalipOkunus": "Fî ‘utlati nihâyati l-usbû‘i"
     },
     {
      "grup": "Flower 66 | Geçmiş: ilk adım",
@@ -3008,44 +3785,53 @@
       {
        "kelime": "عَمِلْتُ حَتَّى وَقْتٍ مُتَأَخِّرٍ",
        "ceviri": "Dün geç saate kadar çalıştım",
-       "okunus": "Amsi ‘amiltu hattâ vaktin muta'ahhir"
+       "okunus": "Amsi ‘amiltu hattâ vaktin muta'ahhir",
+       "kelimeOkunus": "‘amiltu hattâ vaktin muta'ahhir"
       },
       {
        "kelime": "ذَهَبْتُ إِلَى السِّينَمَا",
        "ceviri": "Dün sinemaya gittim",
-       "okunus": "Amsi zahabtu ilâ s-sînamâ"
+       "okunus": "Amsi zahabtu ilâ s-sînamâ",
+       "kelimeOkunus": "zahabtu ilâ s-sînamâ"
       },
       {
        "kelime": "اِشْتَرَيْتُ حِذَاءً جَدِيدًا",
        "ceviri": "Dün yeni bir ayakkabı aldım",
-       "okunus": "Amsi ştaraytu hizâ'an cadîdan"
+       "okunus": "Amsi ştaraytu hizâ'an cadîdan",
+       "kelimeOkunus": "ştaraytu hizâ'an cadîdan"
       },
       {
        "kelime": "رَأَيْتُ صَدِيقًا قَدِيمًا",
        "ceviri": "Dün eski bir arkadaşımı gördüm",
-       "okunus": "Amsi ra'aytu sadîkan kadîman"
+       "okunus": "Amsi ra'aytu sadîkan kadîman",
+       "kelimeOkunus": "ra'aytu sadîkan kadîman"
       },
       {
        "kelime": "طَبَخْتُ لِأَوَّلِ مَرَّةٍ",
        "ceviri": "Dün ilk kez yemek yaptım",
-       "okunus": "Amsi tabahtu li-avvali marra"
+       "okunus": "Amsi tabahtu li-avvali marra",
+       "kelimeOkunus": "tabahtu li-avvali marra"
       },
       {
        "kelime": "نِمْتُ مُبَكِّرًا",
        "ceviri": "Dün erken yattım",
-       "okunus": "Amsi nimtu mubakkiran"
+       "okunus": "Amsi nimtu mubakkiran",
+       "kelimeOkunus": "nimtu mubakkiran"
       },
       {
        "kelime": "كَتَبْتُ رِسَالَةً لِجَدَّتِي",
        "ceviri": "Dün büyükanneme bir mektup yazdım",
-       "okunus": "Amsi katabtu risâlatan licaddatî"
+       "okunus": "Amsi katabtu risâlatan licaddatî",
+       "kelimeOkunus": "katabtu risâlatan licaddatî"
       },
       {
        "kelime": "لَعِبْتُ مَعَ أَطْفَالِي",
        "ceviri": "Dün çocuklarımla oynadım",
-       "okunus": "Amsi la‘ibtu ma‘a atfâlî"
+       "okunus": "Amsi la‘ibtu ma‘a atfâlî",
+       "kelimeOkunus": "la‘ibtu ma‘a atfâlî"
       }
-     ]
+     ],
+     "kalipOkunus": "Amsi"
     },
     {
      "grup": "Flower 67 | Geçmiş: ilk adım",
@@ -3054,44 +3840,53 @@
       {
        "kelime": "أَرَكَ",
        "ceviri": "Seni görmedim",
-       "okunus": "Lam araka"
+       "okunus": "Lam araka",
+       "kelimeOkunus": "araka"
       },
       {
        "kelime": "أَنَمْ جَيِّدًا",
        "ceviri": "İyi uyumadım",
-       "okunus": "Lam anam cayyidan"
+       "okunus": "Lam anam cayyidan",
+       "kelimeOkunus": "anam cayyidan"
       },
       {
        "kelime": "أَفْهَمِ السُّؤَالَ",
        "ceviri": "Soruyu anlamadım",
-       "okunus": "Lam afhami s-su'âl"
+       "okunus": "Lam afhami s-su'âl",
+       "kelimeOkunus": "afhami s-su'âl"
       },
       {
        "kelime": "أَذْهَبْ إِلَى الْعَمَلِ أَمْسِ",
        "ceviri": "Dün işe gitmedim",
-       "okunus": "Lam azhab ilâ l-‘amali ams"
+       "okunus": "Lam azhab ilâ l-‘amali ams",
+       "kelimeOkunus": "azhab ilâ l-‘amali ams"
       },
       {
        "kelime": "آكُلْ شَيْئًا الْيَوْمَ",
        "ceviri": "Bugün bir şey yemedim",
-       "okunus": "Lam âkul şay'an al-yavm"
+       "okunus": "Lam âkul şay'an al-yavm",
+       "kelimeOkunus": "âkul şay'an al-yavm"
       },
       {
        "kelime": "أَسْمَعِ الْخَبَرَ",
        "ceviri": "Haberi duymadım",
-       "okunus": "Lam asma‘i l-habar"
+       "okunus": "Lam asma‘i l-habar",
+       "kelimeOkunus": "asma‘i l-habar"
       },
       {
        "kelime": "أَتَّصِلْ بِهِ بَعْدُ",
        "ceviri": "Onu henüz aramadım",
-       "okunus": "Lam attasil bihi ba‘d"
+       "okunus": "Lam attasil bihi ba‘d",
+       "kelimeOkunus": "attasil bihi ba‘d"
       },
       {
        "kelime": "أَقُلْ ذَٰلِكَ",
        "ceviri": "Ben öyle demedim",
-       "okunus": "Lam akul zâlika"
+       "okunus": "Lam akul zâlika",
+       "kelimeOkunus": "akul zâlika"
       }
-     ]
+     ],
+     "kalipOkunus": "Lam"
     },
     {
      "grup": "Flower 68 | Geçmiş: ilk adım",
@@ -3100,17 +3895,20 @@
       {
        "kelime": "نِمْتَ جَيِّدًا؟",
        "ceviri": "İyi uyudun mu",
-       "okunus": "Hal nimta cayyidan?"
+       "okunus": "Hal nimta cayyidan?",
+       "kelimeOkunus": "nimta cayyidan?"
       },
       {
        "kelime": "أَكَلْتَ؟",
        "ceviri": "Yemek yedin mi",
-       "okunus": "Hal akalta?"
+       "okunus": "Hal akalta?",
+       "kelimeOkunus": "akalta?"
       },
       {
        "kelime": "رَأَيْتَ أَحْمَدَ؟",
        "ceviri": "Ahmet'i gördün mü",
-       "okunus": "Hal ra'ayta ahmad?"
+       "okunus": "Hal ra'ayta ahmad?",
+       "kelimeOkunus": "ra'ayta ahmad?"
       },
       {
        "kelime": "اِسْتَمْتَعْتَ بِالْحَفْلَةِ",
@@ -3121,24 +3919,29 @@
       {
        "kelime": "وَصَلْتَ بِالسَّلَامَةِ؟",
        "ceviri": "Sağ salim vardın mı",
-       "okunus": "Hal vasalta bis-salâma?"
+       "okunus": "Hal vasalta bis-salâma?",
+       "kelimeOkunus": "vasalta bis-salâma?"
       },
       {
        "kelime": "أَغْلَقْتَ الْبَابَ؟",
        "ceviri": "Kapıyı kapattın mı",
-       "okunus": "Hal ağlakta l-bâb?"
+       "okunus": "Hal ağlakta l-bâb?",
+       "kelimeOkunus": "ağlakta l-bâb?"
       },
       {
        "kelime": "قَرَأْتَ رِسَالَتِي؟",
        "ceviri": "Mesajımı okudun mu",
-       "okunus": "Hal kara'ta risâlatî?"
+       "okunus": "Hal kara'ta risâlatî?",
+       "kelimeOkunus": "kara'ta risâlatî?"
       },
       {
        "kelime": "دَفَعْتَ الْفَاتُورَةَ؟",
        "ceviri": "Faturayı ödedin mi",
-       "okunus": "Hal dafa‘ta l-fâtûra?"
+       "okunus": "Hal dafa‘ta l-fâtûra?",
+       "kelimeOkunus": "dafa‘ta l-fâtûra?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal"
     },
     {
      "grup": "Flower 69 | Geçmiş: ilk adım",
@@ -3147,44 +3950,53 @@
       {
        "kelime": "فِي الْبَيْتِ أَمْسِ",
        "ceviri": "Dün evdeydim",
-       "okunus": "Kuntu fî l-bayti ams"
+       "okunus": "Kuntu fî l-bayti ams",
+       "kelimeOkunus": "fî l-bayti ams"
       },
       {
        "kelime": "مُتْعَبًا جِدًّا",
        "ceviri": "Çok yorgundum",
-       "okunus": "Kuntu mut‘aban ciddan"
+       "okunus": "Kuntu mut‘aban ciddan",
+       "kelimeOkunus": "mut‘aban ciddan"
       },
       {
        "kelime": "مَرِيضًا الْأُسْبُوعَ الْمَاضِيَ",
        "ceviri": "Geçen hafta hastaydım",
-       "okunus": "Kuntu marîdan al-usbû‘a l-mâdî"
+       "okunus": "Kuntu marîdan al-usbû‘a l-mâdî",
+       "kelimeOkunus": "marîdan al-usbû‘a l-mâdî"
       },
       {
        "kelime": "فِي الْعَمَلِ طُولَ الْيَوْمِ",
        "ceviri": "Bütün gün işteydim",
-       "okunus": "Kuntu fî l-‘amali tûla l-yavm"
+       "okunus": "Kuntu fî l-‘amali tûla l-yavm",
+       "kelimeOkunus": "fî l-‘amali tûla l-yavm"
       },
       {
        "kelime": "طَالِبًا فِي الْقَاهِرَةِ",
        "ceviri": "Kahire'de öğrenciydim",
-       "okunus": "Kuntu tâliban fî l-kâhira"
+       "okunus": "Kuntu tâliban fî l-kâhira",
+       "kelimeOkunus": "tâliban fî l-kâhira"
       },
       {
        "kelime": "سَعِيدًا هُنَاكَ",
        "ceviri": "Orada mutluydum",
-       "okunus": "Kuntu sa‘îdan hunâka"
+       "okunus": "Kuntu sa‘îdan hunâka",
+       "kelimeOkunus": "sa‘îdan hunâka"
       },
       {
        "kelime": "فِي إِجَازَةٍ",
        "ceviri": "Tatildeydim",
-       "okunus": "Kuntu fî icâza"
+       "okunus": "Kuntu fî icâza",
+       "kelimeOkunus": "fî icâza"
       },
       {
        "kelime": "جَائِعًا جِدًّا",
        "ceviri": "Çok açtım",
-       "okunus": "Kuntu câ'i‘an ciddan"
+       "okunus": "Kuntu câ'i‘an ciddan",
+       "kelimeOkunus": "câ'i‘an ciddan"
       }
-     ]
+     ],
+     "kalipOkunus": "Kuntu"
     },
     {
      "grup": "Flower 70 | Geçmiş: ilk adım",
@@ -3193,44 +4005,53 @@
       {
        "kelime": "فِي الْعَمَلِ الْيَوْمَ؟",
        "ceviri": "Bugün işte miydin",
-       "okunus": "Hal kunta fî l-‘amali l-yavm?"
+       "okunus": "Hal kunta fî l-‘amali l-yavm?",
+       "kelimeOkunus": "fî l-‘amali l-yavm?"
       },
       {
        "kelime": "فِي الْبَيْتِ؟",
        "ceviri": "Evde miydin",
-       "okunus": "Hal kunta fî l-bayt?"
+       "okunus": "Hal kunta fî l-bayt?",
+       "kelimeOkunus": "fî l-bayt?"
       },
       {
        "kelime": "مَشْغُولًا أَمْسِ؟",
        "ceviri": "Dün meşgul müydün",
-       "okunus": "Hal kunta maşğûlan ams?"
+       "okunus": "Hal kunta maşğûlan ams?",
+       "kelimeOkunus": "maşğûlan ams?"
       },
       {
        "kelime": "فِي الْحَفْلَةِ؟",
        "ceviri": "Partide miydin",
-       "okunus": "Hal kunta fî l-hafla?"
+       "okunus": "Hal kunta fî l-hafla?",
+       "kelimeOkunus": "fî l-hafla?"
       },
       {
        "kelime": "مَرِيضًا؟",
        "ceviri": "Hasta mıydın",
-       "okunus": "Hal kunta marîdan?"
+       "okunus": "Hal kunta marîdan?",
+       "kelimeOkunus": "marîdan?"
       },
       {
        "kelime": "هُنَاكَ وَحْدَكَ؟",
        "ceviri": "Orada yalnız mıydın",
-       "okunus": "Hal kunta hunâka vahdaka?"
+       "okunus": "Hal kunta hunâka vahdaka?",
+       "kelimeOkunus": "hunâka vahdaka?"
       },
       {
        "kelime": "سَعِيدًا فِي تِلْكَ الْمَدِينَةِ؟",
        "ceviri": "O şehirde mutlu muydun",
-       "okunus": "Hal kunta sa‘îdan fî tilka l-madîna?"
+       "okunus": "Hal kunta sa‘îdan fî tilka l-madîna?",
+       "kelimeOkunus": "sa‘îdan fî tilka l-madîna?"
       },
       {
        "kelime": "تَعْرِفُ ذَٰلِكَ؟",
        "ceviri": "Bunu biliyor muydun",
-       "okunus": "Hal kunta ta‘rifu zâlika?"
+       "okunus": "Hal kunta ta‘rifu zâlika?",
+       "kelimeOkunus": "ta‘rifu zâlika?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal kunta"
     },
     {
      "grup": "Flower 71 | Geçmiş: ilk adım",
@@ -3239,44 +4060,53 @@
       {
        "kelime": "ذَهَبْنَا إِلَى الْبَحْرِ",
        "ceviri": "Geçen hafta sonu denize gittik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî zahabnâ ilâ l-bahr"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî zahabnâ ilâ l-bahr",
+       "kelimeOkunus": "zahabnâ ilâ l-bahr"
       },
       {
        "kelime": "زُرْنَا جَدَّتِي",
        "ceviri": "Geçen hafta sonu büyükannemi ziyaret ettik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî zurnâ caddatî"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî zurnâ caddatî",
+       "kelimeOkunus": "zurnâ caddatî"
       },
       {
        "kelime": "شَاهَدْنَا فِيلْمًا جَمِيلًا",
        "ceviri": "Geçen hafta sonu güzel bir film izledik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî şâhadnâ fîlman camîlan"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî şâhadnâ fîlman camîlan",
+       "kelimeOkunus": "şâhadnâ fîlman camîlan"
       },
       {
        "kelime": "بَقِينَا فِي الْبَيْتِ",
        "ceviri": "Geçen hafta sonu evde kaldık",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî bakînâ fî l-bayt"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî bakînâ fî l-bayt",
+       "kelimeOkunus": "bakînâ fî l-bayt"
       },
       {
        "kelime": "أَكَلْنَا فِي مَطْعَمٍ لُبْنَانِيٍّ",
        "ceviri": "Geçen hafta sonu bir Lübnan restoranında yedik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî akalnâ fî mat‘amin lubnânî"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî akalnâ fî mat‘amin lubnânî",
+       "kelimeOkunus": "akalnâ fî mat‘amin lubnânî"
       },
       {
        "kelime": "لَعِبْنَا فِي الْحَدِيقَةِ",
        "ceviri": "Geçen hafta sonu parkta oynadık",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî la‘ibnâ fî l-hadîka"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî la‘ibnâ fî l-hadîka",
+       "kelimeOkunus": "la‘ibnâ fî l-hadîka"
       },
       {
        "kelime": "نَظَّفْنَا الْبَيْتَ",
        "ceviri": "Geçen hafta sonu evi temizledik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî nazzafnâ l-bayt"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî nazzafnâ l-bayt",
+       "kelimeOkunus": "nazzafnâ l-bayt"
       },
       {
        "kelime": "سَافَرْنَا إِلَى بُورْصَةَ",
        "ceviri": "Geçen hafta sonu Bursa'ya gittik",
-       "okunus": "Fî nihâyati l-usbû‘i l-mâdî sâfarnâ ilâ bûrsa"
+       "okunus": "Fî nihâyati l-usbû‘i l-mâdî sâfarnâ ilâ bûrsa",
+       "kelimeOkunus": "sâfarnâ ilâ bûrsa"
       }
-     ]
+     ],
+     "kalipOkunus": "Fî nihâyati l-usbû‘i l-mâdî"
     },
     {
      "grup": "Flower 72 | Cümleleri bağla",
@@ -3285,44 +4115,53 @@
       {
        "kelime": "عَمِلْتُ طُولَ الْيَوْمِ",
        "ceviri": "Yorgunum çünkü bütün gün çalıştım",
-       "okunus": "Anâ mut‘abun li-annanî ‘amiltu tûla l-yavm"
+       "okunus": "Anâ mut‘abun li-annanî ‘amiltu tûla l-yavm",
+       "kelimeOkunus": "‘amiltu tûla l-yavm"
       },
       {
        "kelime": "لَمْ أَنَمْ جَيِّدًا",
        "ceviri": "Yorgunum çünkü iyi uyumadım",
-       "okunus": "Anâ mut‘abun li-annanî lam anam cayyidan"
+       "okunus": "Anâ mut‘abun li-annanî lam anam cayyidan",
+       "kelimeOkunus": "lam anam cayyidan"
       },
       {
        "kelime": "مَشَيْتُ كَثِيرًا",
        "ceviri": "Yorgunum çünkü çok yürüdüm",
-       "okunus": "Anâ mut‘abun li-annanî maşaytu kasîran"
+       "okunus": "Anâ mut‘abun li-annanî maşaytu kasîran",
+       "kelimeOkunus": "maşaytu kasîran"
       },
       {
        "kelime": "سَافَرْتُ لَيْلًا",
        "ceviri": "Yorgunum çünkü gece yolculuk yaptım",
-       "okunus": "Anâ mut‘abun li-annanî sâfartu laylan"
+       "okunus": "Anâ mut‘abun li-annanî sâfartu laylan",
+       "kelimeOkunus": "sâfartu laylan"
       },
       {
        "kelime": "اِسْتَيْقَظْتُ فِي الْخَامِسَةِ",
        "ceviri": "Yorgunum çünkü saat beşte kalktım",
-       "okunus": "Anâ mut‘abun li-annanî staykaztu fî l-hâmisa"
+       "okunus": "Anâ mut‘abun li-annanî staykaztu fî l-hâmisa",
+       "kelimeOkunus": "staykaztu fî l-hâmisa"
       },
       {
        "kelime": "دَرَسْتُ حَتَّى مُنْتَصَفِ اللَّيْلِ",
        "ceviri": "Yorgunum çünkü gece yarısına kadar ders çalıştım",
-       "okunus": "Anâ mut‘abun li-annanî darastu hattâ muntasafi l-layl"
+       "okunus": "Anâ mut‘abun li-annanî darastu hattâ muntasafi l-layl",
+       "kelimeOkunus": "darastu hattâ muntasafi l-layl"
       },
       {
        "kelime": "لَعِبْتُ مَعَ الْأَطْفَالِ",
        "ceviri": "Yorgunum çünkü çocuklarla oynadım",
-       "okunus": "Anâ mut‘abun li-annanî la‘ibtu ma‘a l-atfâl"
+       "okunus": "Anâ mut‘abun li-annanî la‘ibtu ma‘a l-atfâl",
+       "kelimeOkunus": "la‘ibtu ma‘a l-atfâl"
       },
       {
        "kelime": "نَظَّفْتُ الْبَيْتَ كُلَّهُ",
        "ceviri": "Yorgunum çünkü bütün evi temizledim",
-       "okunus": "Anâ mut‘abun li-annanî nazzaftu l-bayta kullah"
+       "okunus": "Anâ mut‘abun li-annanî nazzaftu l-bayta kullah",
+       "kelimeOkunus": "nazzaftu l-bayta kullah"
       }
-     ]
+     ],
+     "kalipOkunus": "Anâ mut‘abun li-annanî"
     },
     {
      "grup": "Flower 73 | Cümleleri bağla",
@@ -3331,44 +4170,53 @@
       {
        "kelime": "غَالِيَةٌ جِدًّا",
        "ceviri": "Bu şehri seviyorum ama çok pahalı",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ğâliyatun ciddan"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ğâliyatun ciddan",
+       "kelimeOkunus": "ğâliyatun ciddan"
       },
       {
        "kelime": "مُزْدَحِمَةٌ",
        "ceviri": "Bu şehri seviyorum ama kalabalık",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ muzdahima"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ muzdahima",
+       "kelimeOkunus": "muzdahima"
       },
       {
        "kelime": "بَعِيدَةٌ عَنِ الْبَحْرِ",
        "ceviri": "Bu şehri seviyorum ama denizden uzak",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ba‘îdatun ‘ani l-bahr"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ba‘îdatun ‘ani l-bahr",
+       "kelimeOkunus": "ba‘îdatun ‘ani l-bahr"
       },
       {
        "kelime": "حَارَّةٌ فِي الصَّيْفِ",
        "ceviri": "Bu şehri seviyorum ama yazın sıcak",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ hârratun fî s-sayf"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ hârratun fî s-sayf",
+       "kelimeOkunus": "hârratun fî s-sayf"
       },
       {
        "kelime": "صَاخِبَةٌ لَيْلًا",
        "ceviri": "Bu şehri seviyorum ama geceleri gürültülü",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ sâhibatun laylan"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ sâhibatun laylan",
+       "kelimeOkunus": "sâhibatun laylan"
       },
       {
        "kelime": "بَارِدَةٌ فِي الشِّتَاءِ",
        "ceviri": "Bu şehri seviyorum ama kışın soğuk",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ bâridatun fî ş-şitâ'"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ bâridatun fî ş-şitâ'",
+       "kelimeOkunus": "bâridatun fî ş-şitâ'"
       },
       {
        "kelime": "كَبِيرَةٌ جِدًّا",
        "ceviri": "Bu şehri seviyorum ama çok büyük",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ kabîratun ciddan"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ kabîratun ciddan",
+       "kelimeOkunus": "kabîratun ciddan"
       },
       {
        "kelime": "بَعِيدَةٌ عَنْ أَهْلِي",
        "ceviri": "Bu şehri seviyorum ama aileme uzak",
-       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ba‘îdatun ‘an ahlî"
+       "okunus": "Uhibbu hâzihi l-madînata lakinnahâ ba‘îdatun ‘an ahlî",
+       "kelimeOkunus": "ba‘îdatun ‘an ahlî"
       }
-     ]
+     ],
+     "kalipOkunus": "Uhibbu hâzihi l-madînata lakinnahâ"
     },
     {
      "grup": "Flower 74 | Cümleleri bağla",
@@ -3377,44 +4225,53 @@
       {
        "kelime": "سَأَذْهَبُ إِلَى الْبَيْتِ",
        "ceviri": "Geç oldu, o yüzden eve gidiyorum",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'azhabu ilâ l-bayt"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'azhabu ilâ l-bayt",
+       "kelimeOkunus": "sa'azhabu ilâ l-bayt"
       },
       {
        "kelime": "سَأَنَامُ الْآنَ",
        "ceviri": "Geç oldu, o yüzden şimdi yatıyorum",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'anâmu l-ân"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'anâmu l-ân",
+       "kelimeOkunus": "sa'anâmu l-ân"
       },
       {
        "kelime": "سَنَأْخُذُ سَيَّارَةَ أُجْرَةٍ",
        "ceviri": "Geç oldu, o yüzden taksiye bineceğiz",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika sana'huzu sayyârata ucra"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika sana'huzu sayyârata ucra",
+       "kelimeOkunus": "sana'huzu sayyârata ucra"
       },
       {
        "kelime": "لَنْ أَتَّصِلَ بِهِ",
        "ceviri": "Geç oldu, o yüzden onu aramayacağım",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika lan attasila bihi"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika lan attasila bihi",
+       "kelimeOkunus": "lan attasila bihi"
       },
       {
        "kelime": "الْمَحَلَّاتُ مُغْلَقَةٌ",
        "ceviri": "Geç oldu, o yüzden dükkânlar kapalı",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika l-mahallâtu muğlaka"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika l-mahallâtu muğlaka",
+       "kelimeOkunus": "l-mahallâtu muğlaka"
       },
       {
        "kelime": "يَجِبُ أَنْ نُسْرِعَ",
        "ceviri": "Geç oldu, o yüzden acele etmeliyiz",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika yacibu an nusri‘"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika yacibu an nusri‘",
+       "kelimeOkunus": "yacibu an nusri‘"
       },
       {
        "kelime": "لَا تُوجَدُ حَافِلَاتٌ",
        "ceviri": "Geç oldu, o yüzden otobüs yok",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika lâ tûcadu hâfilât"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika lâ tûcadu hâfilât",
+       "kelimeOkunus": "lâ tûcadu hâfilât"
       },
       {
        "kelime": "سَأَبْقَى عِنْدَكُمْ",
        "ceviri": "Geç oldu, o yüzden sizde kalacağım",
-       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'abkâ ‘indakum"
+       "okunus": "Al-vaktu muta'ahhirun lizâlika sa'abkâ ‘indakum",
+       "kelimeOkunus": "sa'abkâ ‘indakum"
       }
-     ]
+     ],
+     "kalipOkunus": "Al-vaktu muta'ahhirun lizâlika"
     },
     {
      "grup": "Flower 75 | Yer ve yön",
@@ -3423,44 +4280,53 @@
       {
        "kelime": "شَقَّةٍ صَغِيرَةٍ",
        "ceviri": "Küçük bir dairede yaşıyorum",
-       "okunus": "Askunu fî şakkatin sağîra"
+       "okunus": "Askunu fî şakkatin sağîra",
+       "kelimeOkunus": "şakkatin sağîra"
       },
       {
        "kelime": "إِسْطَنْبُولَ",
        "ceviri": "İstanbul'da yaşıyorum",
-       "okunus": "Askunu fî istanbûl"
+       "okunus": "Askunu fî istanbûl",
+       "kelimeOkunus": "istanbûl"
       },
       {
        "kelime": "وَسَطِ الْمَدِينَةِ",
        "ceviri": "Şehir merkezinde yaşıyorum",
-       "okunus": "Askunu fî vasati l-madîna"
+       "okunus": "Askunu fî vasati l-madîna",
+       "kelimeOkunus": "vasati l-madîna"
       },
       {
        "kelime": "قَرْيَةٍ قُرْبَ الْبَحْرِ",
        "ceviri": "Deniz yakınında bir köyde yaşıyorum",
-       "okunus": "Askunu fî karyatin kurba l-bahr"
+       "okunus": "Askunu fî karyatin kurba l-bahr",
+       "kelimeOkunus": "karyatin kurba l-bahr"
       },
       {
        "kelime": "بَيْتٍ قَدِيمٍ",
        "ceviri": "Eski bir evde yaşıyorum",
-       "okunus": "Askunu fî baytin kadîm"
+       "okunus": "Askunu fî baytin kadîm",
+       "kelimeOkunus": "baytin kadîm"
       },
       {
        "kelime": "الطَّابِقِ الثَّالِثِ",
        "ceviri": "Üçüncü katta yaşıyorum",
-       "okunus": "Askunu fî t-tâbiki s-sâlis"
+       "okunus": "Askunu fî t-tâbiki s-sâlis",
+       "kelimeOkunus": "t-tâbiki s-sâlis"
       },
       {
        "kelime": "شَارِعٍ هَادِئٍ",
        "ceviri": "Sakin bir sokakta yaşıyorum",
-       "okunus": "Askunu fî şâri‘in hâdi'"
+       "okunus": "Askunu fî şâri‘in hâdi'",
+       "kelimeOkunus": "şâri‘in hâdi'"
       },
       {
        "kelime": "لَنْدَنَ مُنْذُ سَنَتَيْنِ",
        "ceviri": "İki yıldır Londra'da yaşıyorum",
-       "okunus": "Askunu fî landana munzu sanatayn"
+       "okunus": "Askunu fî landana munzu sanatayn",
+       "kelimeOkunus": "landana munzu sanatayn"
       }
-     ]
+     ],
+     "kalipOkunus": "Askunu fî"
     },
     {
      "grup": "Flower 76 | Yer ve yön",
@@ -3469,44 +4335,53 @@
       {
        "kelime": "بِالْحَافِلَةِ",
        "ceviri": "İşe otobüsle giderim",
-       "okunus": "Azhabu ilâ l-‘amali bil-hâfila"
+       "okunus": "Azhabu ilâ l-‘amali bil-hâfila",
+       "kelimeOkunus": "bil-hâfila"
       },
       {
        "kelime": "بِالسَّيَّارَةِ",
        "ceviri": "İşe arabayla giderim",
-       "okunus": "Azhabu ilâ l-‘amali bis-sayyâra"
+       "okunus": "Azhabu ilâ l-‘amali bis-sayyâra",
+       "kelimeOkunus": "bis-sayyâra"
       },
       {
        "kelime": "مَشْيًا",
        "ceviri": "İşe yürüyerek giderim",
-       "okunus": "Azhabu ilâ l-‘amali maşyan"
+       "okunus": "Azhabu ilâ l-‘amali maşyan",
+       "kelimeOkunus": "maşyan"
       },
       {
        "kelime": "بِالْمِتْرُو",
        "ceviri": "İşe metroyla giderim",
-       "okunus": "Azhabu ilâ l-‘amali bil-mitrû"
+       "okunus": "Azhabu ilâ l-‘amali bil-mitrû",
+       "kelimeOkunus": "bil-mitrû"
       },
       {
        "kelime": "بِالدَّرَّاجَةِ",
        "ceviri": "İşe bisikletle giderim",
-       "okunus": "Azhabu ilâ l-‘amali bid-darrâca"
+       "okunus": "Azhabu ilâ l-‘amali bid-darrâca",
+       "kelimeOkunus": "bid-darrâca"
       },
       {
        "kelime": "بِالْقِطَارِ",
        "ceviri": "İşe trenle giderim",
-       "okunus": "Azhabu ilâ l-‘amali bil-kitâr"
+       "okunus": "Azhabu ilâ l-‘amali bil-kitâr",
+       "kelimeOkunus": "bil-kitâr"
       },
       {
        "kelime": "بِالْعَبَّارَةِ",
        "ceviri": "İşe vapurla giderim",
-       "okunus": "Azhabu ilâ l-‘amali bil-‘abbâra"
+       "okunus": "Azhabu ilâ l-‘amali bil-‘abbâra",
+       "kelimeOkunus": "bil-‘abbâra"
       },
       {
        "kelime": "مَعَ زَمِيلِي",
        "ceviri": "İşe iş arkadaşımla giderim",
-       "okunus": "Azhabu ilâ l-‘amali ma‘a zamîlî"
+       "okunus": "Azhabu ilâ l-‘amali ma‘a zamîlî",
+       "kelimeOkunus": "ma‘a zamîlî"
       }
-     ]
+     ],
+     "kalipOkunus": "Azhabu ilâ l-‘amali"
     },
     {
      "grup": "Flower 77 | Yer ve yön",
@@ -3515,44 +4390,53 @@
       {
        "kelime": "عَلَى الطَّاوِلَةِ",
        "ceviri": "Anahtarlarım masanın üstünde",
-       "okunus": "Mafâtîhî ‘alâ t-tâvila"
+       "okunus": "Mafâtîhî ‘alâ t-tâvila",
+       "kelimeOkunus": "‘alâ t-tâvila"
       },
       {
        "kelime": "فِي حَقِيبَتِي",
        "ceviri": "Anahtarlarım çantamda",
-       "okunus": "Mafâtîhî fî hakîbatî"
+       "okunus": "Mafâtîhî fî hakîbatî",
+       "kelimeOkunus": "fî hakîbatî"
       },
       {
        "kelime": "فِي السَّيَّارَةِ",
        "ceviri": "Anahtarlarım arabada",
-       "okunus": "Mafâtîhî fî s-sayyâra"
+       "okunus": "Mafâtîhî fî s-sayyâra",
+       "kelimeOkunus": "fî s-sayyâra"
       },
       {
        "kelime": "تَحْتَ الْكُرْسِيِّ",
        "ceviri": "Anahtarlarım sandalyenin altında",
-       "okunus": "Mafâtîhî tahta l-kursiyy"
+       "okunus": "Mafâtîhî tahta l-kursiyy",
+       "kelimeOkunus": "tahta l-kursiyy"
       },
       {
        "kelime": "بِجَانِبِ الْبَابِ",
        "ceviri": "Anahtarlarım kapının yanında",
-       "okunus": "Mafâtîhî bicânibi l-bâb"
+       "okunus": "Mafâtîhî bicânibi l-bâb",
+       "kelimeOkunus": "bicânibi l-bâb"
       },
       {
        "kelime": "فِي جَيْبِي",
        "ceviri": "Anahtarlarım cebimde",
-       "okunus": "Mafâtîhî fî caybî"
+       "okunus": "Mafâtîhî fî caybî",
+       "kelimeOkunus": "fî caybî"
       },
       {
        "kelime": "مَعَ أَخِي",
        "ceviri": "Anahtarlarım kardeşimde",
-       "okunus": "Mafâtîhî ma‘a ahî"
+       "okunus": "Mafâtîhî ma‘a ahî",
+       "kelimeOkunus": "ma‘a ahî"
       },
       {
        "kelime": "لَيْسَتْ هُنَا",
        "ceviri": "Anahtarlarım burada değil",
-       "okunus": "Mafâtîhî laysat hunâ"
+       "okunus": "Mafâtîhî laysat hunâ",
+       "kelimeOkunus": "laysat hunâ"
       }
-     ]
+     ],
+     "kalipOkunus": "Mafâtîhî"
     },
     {
      "grup": "Flower 78 | Yer ve yön",
@@ -3561,44 +4445,53 @@
       {
        "kelime": "الْحَافِلَةَ",
        "ceviri": "Otobüsü bekliyorum",
-       "okunus": "Antaziru l-hâfila"
+       "okunus": "Antaziru l-hâfila",
+       "kelimeOkunus": "l-hâfila"
       },
       {
        "kelime": "صَدِيقِي",
        "ceviri": "Arkadaşımı bekliyorum",
-       "okunus": "Antaziru sadîkî"
+       "okunus": "Antaziru sadîkî",
+       "kelimeOkunus": "sadîkî"
       },
       {
        "kelime": "رَدَّكَ",
        "ceviri": "Cevabını bekliyorum",
-       "okunus": "Antaziru raddaka"
+       "okunus": "Antaziru raddaka",
+       "kelimeOkunus": "raddaka"
       },
       {
        "kelime": "الطَّبِيبَ",
        "ceviri": "Doktoru bekliyorum",
-       "okunus": "Antaziru t-tabîb"
+       "okunus": "Antaziru t-tabîb",
+       "kelimeOkunus": "t-tabîb"
       },
       {
        "kelime": "مُكَالَمَةً مُهِمَّةً",
        "ceviri": "Önemli bir telefon bekliyorum",
-       "okunus": "Antaziru mukâlamatan muhimma"
+       "okunus": "Antaziru mukâlamatan muhimma",
+       "kelimeOkunus": "mukâlamatan muhimma"
       },
       {
        "kelime": "دَوْرِي",
        "ceviri": "Sıramı bekliyorum",
-       "okunus": "Antaziru davrî"
+       "okunus": "Antaziru davrî",
+       "kelimeOkunus": "davrî"
       },
       {
        "kelime": "الصَّيْفَ بِفَارِغِ الصَّبْرِ",
        "ceviri": "Yazı sabırsızlıkla bekliyorum",
-       "okunus": "Antaziru s-sayfa bifâriği s-sabr"
+       "okunus": "Antaziru s-sayfa bifâriği s-sabr",
+       "kelimeOkunus": "s-sayfa bifâriği s-sabr"
       },
       {
        "kelime": "أُخْتِي فِي الْمَطَارِ",
        "ceviri": "Kız kardeşimi havalimanında bekliyorum",
-       "okunus": "Antaziru uhtî fî l-matâr"
+       "okunus": "Antaziru uhtî fî l-matâr",
+       "kelimeOkunus": "uhtî fî l-matâr"
       }
-     ]
+     ],
+     "kalipOkunus": "Antaziru"
     },
     {
      "grup": "Flower 79 | Önce ve sonra",
@@ -3607,44 +4500,53 @@
       {
        "kelime": "الْعَشَاءِ",
        "ceviri": "Akşam yemeğinden önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla l-‘aşâ'"
+       "okunus": "İğsil yadayka kabla l-‘aşâ'",
+       "kelimeOkunus": "l-‘aşâ'"
       },
       {
        "kelime": "الْأَكْلِ",
        "ceviri": "Yemekten önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla l-akl"
+       "okunus": "İğsil yadayka kabla l-akl",
+       "kelimeOkunus": "l-akl"
       },
       {
        "kelime": "الطَّبْخِ",
        "ceviri": "Yemek yapmadan önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla t-tabh"
+       "okunus": "İğsil yadayka kabla t-tabh",
+       "kelimeOkunus": "t-tabh"
       },
       {
        "kelime": "النَّوْمِ",
        "ceviri": "Uyumadan önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla n-navm"
+       "okunus": "İğsil yadayka kabla n-navm",
+       "kelimeOkunus": "n-navm"
       },
       {
        "kelime": "الصَّلَاةِ",
        "ceviri": "Namazdan önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla s-salâ"
+       "okunus": "İğsil yadayka kabla s-salâ",
+       "kelimeOkunus": "s-salâ"
       },
       {
        "kelime": "لَمْسِ الطِّفْلِ",
        "ceviri": "Bebeğe dokunmadan önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla lamsi t-tifl"
+       "okunus": "İğsil yadayka kabla lamsi t-tifl",
+       "kelimeOkunus": "lamsi t-tifl"
       },
       {
        "kelime": "الدُّخُولِ",
        "ceviri": "İçeri girmeden önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla d-duhûl"
+       "okunus": "İğsil yadayka kabla d-duhûl",
+       "kelimeOkunus": "d-duhûl"
       },
       {
        "kelime": "كُلِّ وَجْبَةٍ",
        "ceviri": "Her öğünden önce ellerini yıka",
-       "okunus": "İğsil yadayka kabla kulli vacba"
+       "okunus": "İğsil yadayka kabla kulli vacba",
+       "kelimeOkunus": "kulli vacba"
       }
-     ]
+     ],
+     "kalipOkunus": "İğsil yadayka kabla"
     },
     {
      "grup": "Flower 80 | Önce ve sonra",
@@ -3653,44 +4555,53 @@
       {
        "kelime": "الْعَمَلِ",
        "ceviri": "İşten sonra beni ara",
-       "okunus": "İttasil bî ba‘da l-‘amal"
+       "okunus": "İttasil bî ba‘da l-‘amal",
+       "kelimeOkunus": "l-‘amal"
       },
       {
        "kelime": "الِاجْتِمَاعِ",
        "ceviri": "Toplantıdan sonra beni ara",
-       "okunus": "İttasil bî ba‘da l-ictimâ‘"
+       "okunus": "İttasil bî ba‘da l-ictimâ‘",
+       "kelimeOkunus": "l-ictimâ‘"
       },
       {
        "kelime": "الدَّرْسِ",
        "ceviri": "Dersten sonra beni ara",
-       "okunus": "İttasil bî ba‘da d-dars"
+       "okunus": "İttasil bî ba‘da d-dars",
+       "kelimeOkunus": "d-dars"
       },
       {
        "kelime": "السَّاعَةِ السَّابِعَةِ",
        "ceviri": "Saat yediden sonra beni ara",
-       "okunus": "İttasil bî ba‘da s-sâ‘ati s-sâbi‘a"
+       "okunus": "İttasil bî ba‘da s-sâ‘ati s-sâbi‘a",
+       "kelimeOkunus": "s-sâ‘ati s-sâbi‘a"
       },
       {
        "kelime": "الْغَدَاءِ",
        "ceviri": "Öğle yemeğinden sonra beni ara",
-       "okunus": "İttasil bî ba‘da l-ğadâ'"
+       "okunus": "İttasil bî ba‘da l-ğadâ'",
+       "kelimeOkunus": "l-ğadâ'"
       },
       {
        "kelime": "وُصُولِكَ",
        "ceviri": "Vardıktan sonra beni ara",
-       "okunus": "İttasil bî ba‘da vusûlika"
+       "okunus": "İttasil bî ba‘da vusûlika",
+       "kelimeOkunus": "vusûlika"
       },
       {
        "kelime": "الْمُبَارَاةِ",
        "ceviri": "Maçtan sonra beni ara",
-       "okunus": "İttasil bî ba‘da l-mubârâ"
+       "okunus": "İttasil bî ba‘da l-mubârâ",
+       "kelimeOkunus": "l-mubârâ"
       },
       {
        "kelime": "عَوْدَتِكَ مِنَ السَّفَرِ",
        "ceviri": "Yolculuktan döndükten sonra beni ara",
-       "okunus": "İttasil bî ba‘da ‘avdatika mina s-safar"
+       "okunus": "İttasil bî ba‘da ‘avdatika mina s-safar",
+       "kelimeOkunus": "‘avdatika mina s-safar"
       }
-     ]
+     ],
+     "kalipOkunus": "İttasil bî ba‘da"
     },
     {
      "grup": "Flower 81 | Hakkında ve birlikte",
@@ -3723,7 +4634,8 @@
       {
        "kelime": "شَيْءٍ آخَرَ",
        "ceviri": "Başka bir şey hakkında konuşalım",
-       "okunus": "Linatahaddas ‘an şay'in âhar"
+       "okunus": "Linatahaddas ‘an şay'in âhar",
+       "kelimeOkunus": "şay'in âhar"
       },
       {
        "kelime": "الْمَيْزَانِيَّةِ",
@@ -3734,7 +4646,8 @@
       {
        "kelime": "مُسْتَقْبَلِنَا",
        "ceviri": "Geleceğimiz hakkında konuşalım",
-       "okunus": "Linatahaddas ‘an mustakbalinâ"
+       "okunus": "Linatahaddas ‘an mustakbalinâ",
+       "kelimeOkunus": "mustakbalinâ"
       },
       {
        "kelime": "الْكِتَابِ الْجَدِيدِ",
@@ -3742,7 +4655,8 @@
        "tam": "لِنَتَحَدَّثْ عَنِ الْكِتَابِ الْجَدِيدِ",
        "okunus": "Linatahaddas ‘ani l-kitâbi l-cadîd"
       }
-     ]
+     ],
+     "kalipOkunus": "Linatahaddas ‘an"
     },
     {
      "grup": "Flower 82 | Hakkında ve birlikte",
@@ -3751,44 +4665,53 @@
       {
        "kelime": "زَوْجَتِي",
        "ceviri": "Oraya eşimle giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a zavcatî"
+       "okunus": "Azhabu ilâ hunâka ma‘a zavcatî",
+       "kelimeOkunus": "zavcatî"
       },
       {
        "kelime": "أَصْدِقَائِي",
        "ceviri": "Oraya arkadaşlarımla giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a asdikâ'î"
+       "okunus": "Azhabu ilâ hunâka ma‘a asdikâ'î",
+       "kelimeOkunus": "asdikâ'î"
       },
       {
        "kelime": "أَطْفَالِي",
        "ceviri": "Oraya çocuklarımla giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a atfâlî"
+       "okunus": "Azhabu ilâ hunâka ma‘a atfâlî",
+       "kelimeOkunus": "atfâlî"
       },
       {
        "kelime": "أُمِّي",
        "ceviri": "Oraya annemle giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a ummî"
+       "okunus": "Azhabu ilâ hunâka ma‘a ummî",
+       "kelimeOkunus": "ummî"
       },
       {
        "kelime": "زُمَلَائِي",
        "ceviri": "Oraya iş arkadaşlarımla giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a zumalâ'î"
+       "okunus": "Azhabu ilâ hunâka ma‘a zumalâ'î",
+       "kelimeOkunus": "zumalâ'î"
       },
       {
        "kelime": "أَخِي الصَّغِيرِ",
        "ceviri": "Oraya küçük kardeşimle giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a ahî s-sağîr"
+       "okunus": "Azhabu ilâ hunâka ma‘a ahî s-sağîr",
+       "kelimeOkunus": "ahî s-sağîr"
       },
       {
        "kelime": "جَارِي",
        "ceviri": "Oraya komşumla giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a cârî"
+       "okunus": "Azhabu ilâ hunâka ma‘a cârî",
+       "kelimeOkunus": "cârî"
       },
       {
        "kelime": "كَلْبِي",
        "ceviri": "Oraya köpeğimle giderim",
-       "okunus": "Azhabu ilâ hunâka ma‘a kalbî"
+       "okunus": "Azhabu ilâ hunâka ma‘a kalbî",
+       "kelimeOkunus": "kalbî"
       }
-     ]
+     ],
+     "kalipOkunus": "Azhabu ilâ hunâka ma‘a"
     },
     {
      "grup": "Flower 83 | Hakkında ve birlikte",
@@ -3797,44 +4720,53 @@
       {
        "kelime": "عَائِلَتِكَ",
        "ceviri": "Bana ailenden bahset",
-       "okunus": "Haddisnî ‘an ‘â'ilatika"
+       "okunus": "Haddisnî ‘an ‘â'ilatika",
+       "kelimeOkunus": "‘â'ilatika"
       },
       {
        "kelime": "عَمَلِكَ",
        "ceviri": "Bana işinden bahset",
-       "okunus": "Haddisnî ‘an ‘amalika"
+       "okunus": "Haddisnî ‘an ‘amalika",
+       "kelimeOkunus": "‘amalika"
       },
       {
        "kelime": "مَدِينَتِكَ",
        "ceviri": "Bana şehrinden bahset",
-       "okunus": "Haddisnî ‘an madînatika"
+       "okunus": "Haddisnî ‘an madînatika",
+       "kelimeOkunus": "madînatika"
       },
       {
        "kelime": "رِحْلَتِكَ",
        "ceviri": "Bana yolculuğundan bahset",
-       "okunus": "Haddisnî ‘an rihlatika"
+       "okunus": "Haddisnî ‘an rihlatika",
+       "kelimeOkunus": "rihlatika"
       },
       {
        "kelime": "نَفْسِكَ",
        "ceviri": "Bana kendinden bahset",
-       "okunus": "Haddisnî ‘an nafsika"
+       "okunus": "Haddisnî ‘an nafsika",
+       "kelimeOkunus": "nafsika"
       },
       {
        "kelime": "طُفُولَتِكَ",
        "ceviri": "Bana çocukluğundan bahset",
-       "okunus": "Haddisnî ‘an tufûlatika"
+       "okunus": "Haddisnî ‘an tufûlatika",
+       "kelimeOkunus": "tufûlatika"
       },
       {
        "kelime": "هَٰذَا الْفِيلْمِ",
        "ceviri": "Bana bu filmden bahset",
-       "okunus": "Haddisnî ‘an hâzâ l-fîlm"
+       "okunus": "Haddisnî ‘an hâzâ l-fîlm",
+       "kelimeOkunus": "hâzâ l-fîlm"
       },
       {
        "kelime": "خُطَطِكَ",
        "ceviri": "Bana planlarından bahset",
-       "okunus": "Haddisnî ‘an hutatika"
+       "okunus": "Haddisnî ‘an hutatika",
+       "kelimeOkunus": "hutatika"
       }
-     ]
+     ],
+     "kalipOkunus": "Haddisnî ‘an"
     },
     {
      "grup": "Flower 84 | Hava ve his",
@@ -3843,44 +4775,53 @@
       {
        "kelime": "جَمِيلٌ جِدًّا",
        "ceviri": "Bugün hava çok güzel",
-       "okunus": "At-taksu l-yavma camîlun ciddan"
+       "okunus": "At-taksu l-yavma camîlun ciddan",
+       "kelimeOkunus": "camîlun ciddan"
       },
       {
        "kelime": "حَارٌّ جِدًّا",
        "ceviri": "Bugün hava çok sıcak",
-       "okunus": "At-taksu l-yavma hârrun ciddan"
+       "okunus": "At-taksu l-yavma hârrun ciddan",
+       "kelimeOkunus": "hârrun ciddan"
       },
       {
        "kelime": "بَارِدٌ",
        "ceviri": "Bugün hava soğuk",
-       "okunus": "At-taksu l-yavma bârid"
+       "okunus": "At-taksu l-yavma bârid",
+       "kelimeOkunus": "bârid"
       },
       {
        "kelime": "مُمْطِرٌ",
        "ceviri": "Bugün hava yağmurlu",
-       "okunus": "At-taksu l-yavma mumtir"
+       "okunus": "At-taksu l-yavma mumtir",
+       "kelimeOkunus": "mumtir"
       },
       {
        "kelime": "مُشْمِسٌ",
        "ceviri": "Bugün hava güneşli",
-       "okunus": "At-taksu l-yavma muşmis"
+       "okunus": "At-taksu l-yavma muşmis",
+       "kelimeOkunus": "muşmis"
       },
       {
        "kelime": "غَائِمٌ",
        "ceviri": "Bugün hava bulutlu",
-       "okunus": "At-taksu l-yavma ğâ'im"
+       "okunus": "At-taksu l-yavma ğâ'im",
+       "kelimeOkunus": "ğâ'im"
       },
       {
        "kelime": "مُعْتَدِلٌ",
        "ceviri": "Bugün hava ılıman",
-       "okunus": "At-taksu l-yavma mu‘tadil"
+       "okunus": "At-taksu l-yavma mu‘tadil",
+       "kelimeOkunus": "mu‘tadil"
       },
       {
        "kelime": "أَفْضَلُ مِنْ أَمْسِ",
        "ceviri": "Bugün hava dünden daha iyi",
-       "okunus": "At-taksu l-yavma afdalu min ams"
+       "okunus": "At-taksu l-yavma afdalu min ams",
+       "kelimeOkunus": "afdalu min ams"
       }
-     ]
+     ],
+     "kalipOkunus": "At-taksu l-yavma"
     },
     {
      "grup": "Flower 85 | Hava ve his",
@@ -3889,44 +4830,53 @@
       {
        "kelime": "مُتْعَبًا",
        "ceviri": "Yorgun görünüyor",
-       "okunus": "Yabdû mut‘aban"
+       "okunus": "Yabdû mut‘aban",
+       "kelimeOkunus": "mut‘aban"
       },
       {
        "kelime": "سَعِيدًا الْيَوْمَ",
        "ceviri": "Bugün mutlu görünüyor",
-       "okunus": "Yabdû sa‘îdan al-yavm"
+       "okunus": "Yabdû sa‘îdan al-yavm",
+       "kelimeOkunus": "sa‘îdan al-yavm"
       },
       {
        "kelime": "مَرِيضًا",
        "ceviri": "Hasta görünüyor",
-       "okunus": "Yabdû marîdan"
+       "okunus": "Yabdû marîdan",
+       "kelimeOkunus": "marîdan"
       },
       {
        "kelime": "غَاضِبًا",
        "ceviri": "Kızgın görünüyor",
-       "okunus": "Yabdû ğâdiban"
+       "okunus": "Yabdû ğâdiban",
+       "kelimeOkunus": "ğâdiban"
       },
       {
        "kelime": "أَصْغَرَ مِنْ عُمْرِهِ",
        "ceviri": "Yaşından genç görünüyor",
-       "okunus": "Yabdû asğara min ‘umrih"
+       "okunus": "Yabdû asğara min ‘umrih",
+       "kelimeOkunus": "asğara min ‘umrih"
       },
       {
        "kelime": "قَلِقًا",
        "ceviri": "Endişeli görünüyor",
-       "okunus": "Yabdû kalikan"
+       "okunus": "Yabdû kalikan",
+       "kelimeOkunus": "kalikan"
       },
       {
        "kelime": "لَطِيفًا",
        "ceviri": "Nazik görünüyor",
-       "okunus": "Yabdû latîfan"
+       "okunus": "Yabdû latîfan",
+       "kelimeOkunus": "latîfan"
       },
       {
        "kelime": "مَشْغُولًا جِدًّا",
        "ceviri": "Çok meşgul görünüyor",
-       "okunus": "Yabdû maşğûlan ciddan"
+       "okunus": "Yabdû maşğûlan ciddan",
+       "kelimeOkunus": "maşğûlan ciddan"
       }
-     ]
+     ],
+     "kalipOkunus": "Yabdû"
     },
     {
      "grup": "Flower 86 | Üçüncü şahıs ve sıklık",
@@ -3935,44 +4885,53 @@
       {
        "kelime": "تَعْمَلُ هُنَا؟",
        "ceviri": "Kız kardeşin burada mı çalışıyor",
-       "okunus": "Hal uhtuka ta‘malu hunâ?"
+       "okunus": "Hal uhtuka ta‘malu hunâ?",
+       "kelimeOkunus": "ta‘malu hunâ?"
       },
       {
        "kelime": "تَتَكَلَّمُ الْعَرَبِيَّةَ؟",
        "ceviri": "Kız kardeşin Arapça konuşuyor mu",
-       "okunus": "Hal uhtuka tatakallamu l-‘arabiyya?"
+       "okunus": "Hal uhtuka tatakallamu l-‘arabiyya?",
+       "kelimeOkunus": "tatakallamu l-‘arabiyya?"
       },
       {
        "kelime": "تَسْكُنُ مَعَكَ؟",
        "ceviri": "Kız kardeşin seninle mi yaşıyor",
-       "okunus": "Hal uhtuka taskunu ma‘aka?"
+       "okunus": "Hal uhtuka taskunu ma‘aka?",
+       "kelimeOkunus": "taskunu ma‘aka?"
       },
       {
        "kelime": "مُتَزَوِّجَةٌ؟",
        "ceviri": "Kız kardeşin evli mi",
-       "okunus": "Hal uhtuka mutazavvica?"
+       "okunus": "Hal uhtuka mutazavvica?",
+       "kelimeOkunus": "mutazavvica?"
       },
       {
        "kelime": "طَالِبَةٌ؟",
        "ceviri": "Kız kardeşin öğrenci mi",
-       "okunus": "Hal uhtuka tâliba?"
+       "okunus": "Hal uhtuka tâliba?",
+       "kelimeOkunus": "tâliba?"
       },
       {
        "kelime": "تُحِبُّ الْقِطَطَ؟",
        "ceviri": "Kız kardeşin kedileri sever mi",
-       "okunus": "Hal uhtuka tuhibbu l-kitat?"
+       "okunus": "Hal uhtuka tuhibbu l-kitat?",
+       "kelimeOkunus": "tuhibbu l-kitat?"
       },
       {
        "kelime": "تَقُودُ السَّيَّارَةَ؟",
        "ceviri": "Kız kardeşin araba kullanıyor mu",
-       "okunus": "Hal uhtuka takûdu s-sayyâra?"
+       "okunus": "Hal uhtuka takûdu s-sayyâra?",
+       "kelimeOkunus": "takûdu s-sayyâra?"
       },
       {
        "kelime": "فِي الْبَيْتِ الْآنَ؟",
        "ceviri": "Kız kardeşin şu an evde mi",
-       "okunus": "Hal uhtuka fî l-bayti l-ân?"
+       "okunus": "Hal uhtuka fî l-bayti l-ân?",
+       "kelimeOkunus": "fî l-bayti l-ân?"
       }
-     ]
+     ],
+     "kalipOkunus": "Hal uhtuka"
     },
     {
      "grup": "Flower 87 | Üçüncü şahıs ve sıklık",
@@ -3981,44 +4940,53 @@
       {
        "kelime": "يَسْكُنُونَ هُنَا",
        "ceviri": "Onlar burada yaşamıyor",
-       "okunus": "Hum lâ yaskunûna hunâ"
+       "okunus": "Hum lâ yaskunûna hunâ",
+       "kelimeOkunus": "yaskunûna hunâ"
       },
       {
        "kelime": "يَعْرِفُونَ الْحَقِيقَةَ",
        "ceviri": "Onlar gerçeği bilmiyor",
-       "okunus": "Hum lâ ya‘rifûna l-hakîka"
+       "okunus": "Hum lâ ya‘rifûna l-hakîka",
+       "kelimeOkunus": "ya‘rifûna l-hakîka"
       },
       {
        "kelime": "يَتَكَلَّمُونَ التُّرْكِيَّةَ",
        "ceviri": "Onlar Türkçe konuşmuyor",
-       "okunus": "Hum lâ yatakallamûna t-turkiyya"
+       "okunus": "Hum lâ yatakallamûna t-turkiyya",
+       "kelimeOkunus": "yatakallamûna t-turkiyya"
       },
       {
        "kelime": "يَأْكُلُونَ اللَّحْمَ",
        "ceviri": "Onlar et yemiyor",
-       "okunus": "Hum lâ ya'kulûna l-lahm"
+       "okunus": "Hum lâ ya'kulûna l-lahm",
+       "kelimeOkunus": "ya'kulûna l-lahm"
       },
       {
        "kelime": "يَعْمَلُونَ يَوْمَ الْجُمُعَةِ",
        "ceviri": "Onlar cuma günü çalışmıyor",
-       "okunus": "Hum lâ ya‘malûna yavma l-cumu‘a"
+       "okunus": "Hum lâ ya‘malûna yavma l-cumu‘a",
+       "kelimeOkunus": "ya‘malûna yavma l-cumu‘a"
       },
       {
        "kelime": "يُحِبُّونَ الِانْتِظَارَ",
        "ceviri": "Onlar beklemeyi sevmiyor",
-       "okunus": "Hum lâ yuhibbûna l-intizâr"
+       "okunus": "Hum lâ yuhibbûna l-intizâr",
+       "kelimeOkunus": "yuhibbûna l-intizâr"
       },
       {
        "kelime": "يَشْرَبُونَ الْقَهْوَةَ",
        "ceviri": "Onlar kahve içmiyor",
-       "okunus": "Hum lâ yaşrabûna l-kahva"
+       "okunus": "Hum lâ yaşrabûna l-kahva",
+       "kelimeOkunus": "yaşrabûna l-kahva"
       },
       {
        "kelime": "يَفْهَمُونَنِي",
        "ceviri": "Onlar beni anlamıyor",
-       "okunus": "Hum lâ yafhamûnanî"
+       "okunus": "Hum lâ yafhamûnanî",
+       "kelimeOkunus": "yafhamûnanî"
       }
-     ]
+     ],
+     "kalipOkunus": "Hum lâ"
     },
     {
      "grup": "Flower 88 | Üçüncü şahıs ve sıklık",
@@ -4027,44 +4995,53 @@
       {
        "kelime": "أَعْمَلُ مِنَ الْبَيْتِ",
        "ceviri": "Bazen evden çalışırım",
-       "okunus": "Ahyânan a‘malu mina l-bayt"
+       "okunus": "Ahyânan a‘malu mina l-bayt",
+       "kelimeOkunus": "a‘malu mina l-bayt"
       },
       {
        "kelime": "أَطْبُخُ لِأَصْدِقَائِي",
        "ceviri": "Bazen arkadaşlarıma yemek yaparım",
-       "okunus": "Ahyânan atbuhu li-asdikâ'î"
+       "okunus": "Ahyânan atbuhu li-asdikâ'î",
+       "kelimeOkunus": "atbuhu li-asdikâ'î"
       },
       {
        "kelime": "أَنْسَى هَاتِفِي فِي الْبَيْتِ",
        "ceviri": "Bazen telefonumu evde unuturum",
-       "okunus": "Ahyânan ansâ hâtifî fî l-bayt"
+       "okunus": "Ahyânan ansâ hâtifî fî l-bayt",
+       "kelimeOkunus": "ansâ hâtifî fî l-bayt"
       },
       {
        "kelime": "أَذْهَبُ إِلَى الْعَمَلِ بِالدَّرَّاجَةِ",
        "ceviri": "Bazen işe bisikletle giderim",
-       "okunus": "Ahyânan azhabu ilâ l-‘amali bid-darrâca"
+       "okunus": "Ahyânan azhabu ilâ l-‘amali bid-darrâca",
+       "kelimeOkunus": "azhabu ilâ l-‘amali bid-darrâca"
       },
       {
        "kelime": "أَشْرَبُ الشَّايَ بِالْحَلِيبِ",
        "ceviri": "Bazen sütlü çay içerim",
-       "okunus": "Ahyânan aşrabu ş-şâya bil-halîb"
+       "okunus": "Ahyânan aşrabu ş-şâya bil-halîb",
+       "kelimeOkunus": "aşrabu ş-şâya bil-halîb"
       },
       {
        "kelime": "نَأْكُلُ فِي الْخَارِجِ",
        "ceviri": "Bazen dışarıda yeriz",
-       "okunus": "Ahyânan na'kulu fî l-hâric"
+       "okunus": "Ahyânan na'kulu fî l-hâric",
+       "kelimeOkunus": "na'kulu fî l-hâric"
       },
       {
        "kelime": "أَسْتَمِعُ إِلَى الرَّادِيُو",
        "ceviri": "Bazen radyo dinlerim",
-       "okunus": "Ahyânan astami‘u ilâ r-râdiyû"
+       "okunus": "Ahyânan astami‘u ilâ r-râdiyû",
+       "kelimeOkunus": "astami‘u ilâ r-râdiyû"
       },
       {
        "kelime": "أَتَأَخَّرُ قَلِيلًا",
        "ceviri": "Bazen biraz geç kalırım",
-       "okunus": "Ahyânan ata'ahharu kalîlan"
+       "okunus": "Ahyânan ata'ahharu kalîlan",
+       "kelimeOkunus": "ata'ahharu kalîlan"
       }
-     ]
+     ],
+     "kalipOkunus": "Ahyânan"
     },
     {
      "grup": "Flower 89 | Üçüncü şahıs ve sıklık",
@@ -4073,44 +5050,53 @@
       {
        "kelime": "تَذْهَبُ إِلَى النَّادِي الرِّيَاضِيِّ؟",
        "ceviri": "Ne sıklıkla spor salonuna gidersin",
-       "okunus": "Kam marratan tazhabu ilâ n-nâdî r-riyâdiyy?"
+       "okunus": "Kam marratan tazhabu ilâ n-nâdî r-riyâdiyy?",
+       "kelimeOkunus": "tazhabu ilâ n-nâdî r-riyâdiyy?"
       },
       {
        "kelime": "فِي الْأُسْبُوعِ تَطْبُخُ؟",
        "ceviri": "Haftada kaç kez yemek yaparsın",
-       "okunus": "Kam marratan fî l-usbû‘i tatbuh?"
+       "okunus": "Kam marratan fî l-usbû‘i tatbuh?",
+       "kelimeOkunus": "fî l-usbû‘i tatbuh?"
       },
       {
        "kelime": "تَزُورُ أَهْلَكَ؟",
        "ceviri": "Aileni ne sıklıkla ziyaret edersin",
-       "okunus": "Kam marratan tazûru ahlaka?"
+       "okunus": "Kam marratan tazûru ahlaka?",
+       "kelimeOkunus": "tazûru ahlaka?"
       },
       {
        "kelime": "فِي الشَّهْرِ تُسَافِرُ؟",
        "ceviri": "Ayda kaç kez seyahat edersin",
-       "okunus": "Kam marratan fî ş-şahri tusâfir?"
+       "okunus": "Kam marratan fî ş-şahri tusâfir?",
+       "kelimeOkunus": "fî ş-şahri tusâfir?"
       },
       {
        "kelime": "تَتَّصِلُ بِأُمِّكَ؟",
        "ceviri": "Anneni ne sıklıkla ararsın",
-       "okunus": "Kam marratan tattasilu bi-ummika?"
+       "okunus": "Kam marratan tattasilu bi-ummika?",
+       "kelimeOkunus": "tattasilu bi-ummika?"
       },
       {
        "kelime": "فِي الْيَوْمِ تَشْرَبُ الْقَهْوَةَ؟",
        "ceviri": "Günde kaç kez kahve içersin",
-       "okunus": "Kam marratan fî l-yavmi taşrabu l-kahva?"
+       "okunus": "Kam marratan fî l-yavmi taşrabu l-kahva?",
+       "kelimeOkunus": "fî l-yavmi taşrabu l-kahva?"
       },
       {
        "kelime": "ذَهَبْتَ إِلَى مِصْرَ؟",
        "ceviri": "Mısır'a kaç kez gittin",
-       "okunus": "Kam marratan zahabta ilâ misr?"
+       "okunus": "Kam marratan zahabta ilâ misr?",
+       "kelimeOkunus": "zahabta ilâ misr?"
       },
       {
        "kelime": "تَأْكُلُ السَّمَكَ؟",
        "ceviri": "Ne sıklıkla balık yersin",
-       "okunus": "Kam marratan ta'kulu s-samak?"
+       "okunus": "Kam marratan ta'kulu s-samak?",
+       "kelimeOkunus": "ta'kulu s-samak?"
       }
-     ]
+     ],
+     "kalipOkunus": "Kam marratan"
     },
     {
      "grup": "Flower 90 | Üçüncü şahıs ve sıklık",
@@ -4119,44 +5105,53 @@
       {
        "kelime": "الْجَوَابَ",
        "ceviri": "Cevabı bilmiyorum",
-       "okunus": "Lâ a‘rifu l-cavâb"
+       "okunus": "Lâ a‘rifu l-cavâb",
+       "kelimeOkunus": "l-cavâb"
       },
       {
        "kelime": "اسْمَهُ",
        "ceviri": "Onun adını bilmiyorum",
-       "okunus": "Lâ a‘rifu smah"
+       "okunus": "Lâ a‘rifu smah",
+       "kelimeOkunus": "smah"
       },
       {
        "kelime": "أَيْنَ هُوَ",
        "ceviri": "Nerede olduğunu bilmiyorum",
-       "okunus": "Lâ a‘rifu ayna huva"
+       "okunus": "Lâ a‘rifu ayna huva",
+       "kelimeOkunus": "ayna huva"
       },
       {
        "kelime": "مَاذَا أَقُولُ",
        "ceviri": "Ne diyeceğimi bilmiyorum",
-       "okunus": "Lâ a‘rifu mâzâ akûl"
+       "okunus": "Lâ a‘rifu mâzâ akûl",
+       "kelimeOkunus": "mâzâ akûl"
       },
       {
        "kelime": "هَٰذِهِ الْمَدِينَةَ جَيِّدًا",
        "ceviri": "Bu şehri iyi bilmiyorum",
-       "okunus": "Lâ a‘rifu hâzihi l-madînata cayyidan"
+       "okunus": "Lâ a‘rifu hâzihi l-madînata cayyidan",
+       "kelimeOkunus": "hâzihi l-madînata cayyidan"
       },
       {
        "kelime": "الطَّرِيقَ إِلَى الْفُنْدُقِ",
        "ceviri": "Otelin yolunu bilmiyorum",
-       "okunus": "Lâ a‘rifu t-tarîka ilâ l-funduk"
+       "okunus": "Lâ a‘rifu t-tarîka ilâ l-funduk",
+       "kelimeOkunus": "t-tarîka ilâ l-funduk"
       },
       {
        "kelime": "أَحَدًا هُنَا",
        "ceviri": "Burada kimseyi tanımıyorum",
-       "okunus": "Lâ a‘rifu ahadan hunâ"
+       "okunus": "Lâ a‘rifu ahadan hunâ",
+       "kelimeOkunus": "ahadan hunâ"
       },
       {
        "kelime": "كَيْفَ أَسْتَعْمِلُ هَٰذَا",
        "ceviri": "Bunu nasıl kullanacağımı bilmiyorum",
-       "okunus": "Lâ a‘rifu kayfa asta‘milu hâzâ"
+       "okunus": "Lâ a‘rifu kayfa asta‘milu hâzâ",
+       "kelimeOkunus": "kayfa asta‘milu hâzâ"
       }
-     ]
+     ],
+     "kalipOkunus": "Lâ a‘rifu"
     }
    ]
   },
