@@ -897,7 +897,7 @@ export function Cicek(p: {
           type="button"
           className="gobek2 dokun"
           onClick={p.onGobek}
-          aria-label={p.gobekEtiket ? p.gobekEtiket.replace(/^\W+/u, "") : "Çiçeği tanı: yaprakları dinle"}
+          aria-label={p.gobekEtiket ? p.gobekEtiket.replace(/^\W+/u, "") : "Çiçeği tanı"}
           data-testid="gobek"
         >
           {gobekIci}
