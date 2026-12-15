@@ -267,3 +267,20 @@ export function kayitBirlestir(yerelHam: Kayit, bulutHam: Kayit | null): Kayit {
   } else delete sonuc.kurslar;
   return sonuc;
 }
+
+/**
+ * Bu kayıtta daha önce çalışılmış mı (karşılama, dil seçimi ve seviye testi yeniden gösterilmez)?
+ * Yalnız `seeded`/`profile`e bakmak yetmez: seviye testiyle başlayan ve profil doldurmayan öğrencide
+ * ikisi de yoktur; o zaman her yeni cihazda/temiz depolamada test baştan istenirdi.
+ */
+export function oncedenCalisti(k: Kayit): boolean {
+  return (
+    !!k.profile ||
+    !!k.seeded ||
+    !!k.placementAt ||
+    Number.isInteger(k.placementLevel) ||
+    (k.xp ?? 0) > 0 ||
+    Object.keys(k.done ?? {}).length > 0 ||
+    Object.keys(k.kurslar ?? {}).length > 0
+  );
+}

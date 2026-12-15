@@ -5,6 +5,7 @@ import {
   bulutBelgesi,
   kayitBirlestir,
   kayitOku,
+  oncedenCalisti,
   yedekKodu,
   yedektenYukle,
   type Kayit,
@@ -230,5 +231,17 @@ describe("dil başına ilerleme (kursDegistir)", () => {
     const k = kayitCoz({ xp: 1, done: {}, kurslar: { es: { done: { a: 1 }, x: 5 }, "bozuk dil": {}, fr: "x" } });
     expect(k?.kurslar).toEqual({ es: { done: { a: 1 } } });
     expect(kayitCoz({ xp: 1, done: {}, kurslar: 5 })?.kurslar).toBeUndefined();
+  });
+});
+
+describe("oncedenCalisti (girişte karşılama/test yeniden gösterilmez)", () => {
+  it("boş kayıt yeni öğrencidir", () => {
+    expect(oncedenCalisti({ xp: 0, lang: "en", done: {} } as Kayit)).toBe(false);
+  });
+  it("yalnız seviye testi yapmış, profil doldurmamış öğrenci de eski öğrencidir", () => {
+    expect(oncedenCalisti({ xp: 0, lang: "en", done: {}, placementLevel: 2 } as Kayit)).toBe(true);
+    expect(oncedenCalisti({ xp: 0, lang: "en", done: {}, placementLevel: 0 } as Kayit)).toBe(true);
+    expect(oncedenCalisti({ xp: 30, lang: "en", done: {} } as Kayit)).toBe(true);
+    expect(oncedenCalisti({ xp: 0, lang: "en", done: { a: 1 } } as unknown as Kayit)).toBe(true);
   });
 });

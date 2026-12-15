@@ -16,7 +16,7 @@ import {
   seviyeBitenSayisi,
   seviyeToplami,
 } from "@/lib/ogrenme/ilerleme";
-import { kursDegistir, yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
+import { kursDegistir, oncedenCalisti, yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import {
   GECME_SINIRI,
   kanitlananSeviye,
@@ -147,7 +147,10 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   kelimeTekrar: "profil",
 };
 
-const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
+const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
+
+/** Girişte bulut kaydı bu kadar sürede gelmezse yerel kayıtla devam edilir. */
+const BULUT_BEKLEME_MS = 8000;
 
 export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
@@ -192,6 +195,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     if (!uid) return;
     return bulutaBaglan(uid, setBulut);
   }, [uid]);
+  // Girişte hesabın bulut kaydı gelmeden "yeni öğrenci" ekranları (dil seçimi, seviye testi) açılmasın:
+  // yeni cihazda yerel kayıt boştur. Bulut gecikirse en çok BULUT_BEKLEME_MS beklenir.
+  const [bulutBeklendi, setBulutBeklendi] = useState(false);
+  useEffect(() => {
+    if (!uid) return;
+    const t = window.setTimeout(() => setBulutBeklendi(true), BULUT_BEKLEME_MS);
+    return () => clearTimeout(t);
+  }, [uid]);
+  const bulutBekleniyor = !!uid && bulut !== "hazir" && bulut !== "hata" && !bulutBeklendi;
 
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
   // Yalnız etkin dilin paketiyle: başka dilin cümleleri "eski" sayılıp silinmesin.
@@ -214,7 +226,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   }, [kayit, paket]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
-  if (!kayit || !paket || (hesap === undefined && !kayit.guest))
+  if (!kayit || !paket || (hesap === undefined && !kayit.guest) || (bulutBekleniyor && !ekranSecimi))
     return (
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">
@@ -284,7 +296,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             kayit={kayit}
             onDevam={() => {
               setSv(null);
-              git(kayit.profile || kayit.seeded ? { ad: "bahce" } : { ad: "dal" });
+              git(oncedenCalisti(kayit) ? { ad: "bahce" } : { ad: "dal" });
             }}
           />
         );
