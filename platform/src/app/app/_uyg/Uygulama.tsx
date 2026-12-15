@@ -16,7 +16,7 @@ import {
   seviyeBitenSayisi,
   seviyeToplami,
 } from "@/lib/ogrenme/ilerleme";
-import { kursDegistir, yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
+import { kursDegistir, oncedenCalisti, yedekKodu, yedektenYukle, type Kayit } from "@/lib/uygulama/kayit";
 import {
   GECME_SINIRI,
   kanitlananSeviye,
@@ -147,7 +147,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   kelimeTekrar: "profil",
 };
 
-const girisSonrasi = (k: Kayit): Ekran => (k.profile || k.seeded ? { ad: "bahce" } : { ad: "dil" });
+const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
 
 export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
@@ -284,7 +284,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             kayit={kayit}
             onDevam={() => {
               setSv(null);
-              git(kayit.profile || kayit.seeded ? { ad: "bahce" } : { ad: "dal" });
+              git(oncedenCalisti(kayit) ? { ad: "bahce" } : { ad: "dal" });
             }}
           />
         );
