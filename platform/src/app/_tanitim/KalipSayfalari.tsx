@@ -1,0 +1,344 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PAKETLER } from "@/lib/icerik/paketler";
+import { KALIP_ADRESLERI, KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
+import {
+  kalipKomsulari,
+  kalipListesi,
+  kalipSayfalari,
+  kalipSayfasiMetni,
+  type KalipSayfasi,
+} from "@/lib/tanitim/kaliplar";
+import { jsonLdMetni, kalipSayfasiVerisi, yolIziVerisi } from "@/lib/tanitim/yapisalVeri";
+import { AltBilgi, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./Iskelet";
+import { ORTAK_OG } from "../paylasim";
+import { YaprakDugme } from "./YaprakDugme";
+import "../tanitim.css";
+
+/* /ingilizce/kaliplar (liste) ve /ingilizce/kaliplar/i-am (kalıp): metinlerin hepsi paketten. */
+
+const SAGDAN_SOLA = new Set(["ar"]);
+
+function kalipVerisi(kod: string) {
+  const dil = HAZIR_DILLER.find((d) => d.kod === kod);
+  const paket = PAKETLER[`tr>${kod}`];
+  const adresler = KALIP_ADRESLERI[kod];
+  if (!dil || !paket || !adresler || !KALIP_SAYFALI_DILLER.includes(kod)) notFound();
+  const sayfalar = kalipSayfalari(paket, adresler);
+  const listeAdresi = `/${dil.adres}/kaliplar`;
+  const hedef = { lang: kod, dir: SAGDAN_SOLA.has(kod) ? ("rtl" as const) : ("ltr" as const) };
+  return { dil, paket, sayfalar, listeAdresi, hedef };
+}
+
+function sayfaBul(kod: string, slug: string) {
+  const v = kalipVerisi(kod);
+  const sayfa = v.sayfalar.find((s) => s.slug === slug);
+  if (!sayfa) notFound();
+  return { ...v, sayfa, metin: kalipSayfasiMetni(v.dil, sayfa) };
+}
+
+/** Derlemede üretilecek kalıp adresleri. */
+export function kalipParametreleri(kod: string): { kalip: string }[] {
+  return kalipVerisi(kod).sayfalar.map((s) => ({ kalip: s.slug }));
+}
+
+/** Dil başına kalıp sitemap'i (/ingilizce/kaliplar/sitemap.xml); robots.txt hepsini listeler. */
+export function kalipSitemap(kod: string, site: string, zaman: Date) {
+  const { sayfalar, listeAdresi, dil } = kalipVerisi(kod);
+  return [
+    { url: `${site}${listeAdresi}`, lastModified: zaman, changeFrequency: "monthly" as const, priority: 0.7 },
+    ...sayfalar
+      .filter((s) => kalipSayfasiMetni(dil, s).dizinle)
+      .map((s) => ({
+        url: `${site}${listeAdresi}/${s.slug}`,
+        lastModified: zaman,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
+  ];
+}
+
+function listeMetni(ad: string, sayi: number) {
+  return {
+    baslik: `${ad} kalıpları: örnek cümleler ve Türkçesi`,
+    aciklama: `${sayi.toLocaleString("tr-TR")} ${ad} kalıbı, seviye seviye: her kalıp sekiz örnek cümle ve Türkçe çevirisiyle. Ücretsiz alıştır, kayıt gerekmez.`,
+  };
+}
+
+export function kalipListesiMetadata(kod: string): Metadata {
+  const { dil, sayfalar, listeAdresi } = kalipVerisi(kod);
+  const m = listeMetni(dil.ad, sayfalar.length);
+  return {
+    title: m.baslik,
+    description: m.aciklama,
+    alternates: { canonical: listeAdresi },
+    openGraph: { ...ORTAK_OG, url: listeAdresi, title: `${m.baslik} · Pollangu`, description: m.aciklama },
+  };
+}
+
+export async function kalipSayfasiMetadata(kod: string, slug: string): Promise<Metadata> {
+  const { metin, listeAdresi, sayfa } = sayfaBul(kod, slug);
+  const adres = `${listeAdresi}/${sayfa.slug}`;
+  return {
+    title: metin.baslik,
+    description: metin.aciklama,
+    alternates: { canonical: adres },
+    robots: metin.dizinle ? undefined : { index: false, follow: true },
+    openGraph: { ...ORTAK_OG, url: adres, title: `${metin.baslik} · Pollangu`, description: metin.aciklama },
+  };
+}
+
+function YolIzi({ adimlar }: { adimlar: [string, string][] }) {
+  return (
+    <nav aria-label="Yol izi" className="kalip-yolizi">
+      <ol>
+        {adimlar.map(([ad, href], i) => (
+          <li key={href}>
+            {i < adimlar.length - 1 ? <Link href={href}>{ad}</Link> : <span aria-current="page">{ad}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function Kahraman({
+  yolIzi,
+  ust,
+  children,
+  alt,
+}: {
+  yolIzi: [string, string][];
+  ust: React.ReactNode;
+  children: React.ReactNode;
+  alt?: React.ReactNode;
+}) {
+  return (
+    <section className="kahraman">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-28 pb-36 text-center md:pt-32 md:pb-44">
+        <YolIzi adimlar={yolIzi} />
+        <p className="rozet mt-5">{ust}</p>
+        <h1 className="mt-5 font-marka text-[2.4rem] leading-[1.02] text-white sm:text-6xl">{children}</h1>
+        {alt}
+      </div>
+      <Cimen />
+    </section>
+  );
+}
+
+/** /ingilizce/kaliplar: seviye → bölüm → kalıp bağlantıları. */
+export function KalipListesiSayfasi({ kod }: { kod: string }) {
+  const { dil, paket, sayfalar, listeAdresi, hedef } = kalipVerisi(kod);
+  const liste = kalipListesi(paket, sayfalar);
+  const yolIzi: [string, string][] = [
+    ["Pollangu", "/"],
+    [dil.ad, `/${dil.adres}`],
+    ["Kalıplar", listeAdresi],
+  ];
+  return (
+    <div className="tanitim">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdMetni({ "@context": "https://schema.org", ...yolIziVerisi(yolIzi) }) }}
+      />
+      <UstBar baglantilar={liste.map((s, i) => [`#seviye-${i + 1}`, s.ad])} baslaAdres={`/app?dil=${kod}`} />
+      <main>
+        <Kahraman
+          yolIzi={yolIzi}
+          ust={
+            <>
+              <Bayrak dil={dil} /> {sayfalar.length.toLocaleString("tr-TR")} kalıp · {liste.length} seviye
+            </>
+          }
+          alt={
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+              Her kalıp bir çiçeğin ortası: sekiz örnek cümle ve Türkçesiyle. Bir kalıba dokun, cümlelerini gör.
+            </p>
+          }
+        >
+          {dil.ad} kalıpları
+        </Kahraman>
+        <section className="bolum-acik py-20">
+          <div className="mx-auto max-w-5xl space-y-14 px-5">
+            {liste.map((sv, i) => (
+              <div key={sv.ad} id={`seviye-${i + 1}`} className="scroll-mt-24">
+                <h2 className="flex items-baseline gap-3 font-marka text-4xl text-teal">
+                  {sv.ad} <span className="cef">{sv.cef}</span>
+                </h2>
+                <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {sv.bolumler.map((b, bi) => (
+                    <div key={`${b.ad}-${bi}`}>
+                      <h3 className="font-marka text-xl text-pembe">{b.ad}</h3>
+                      <ul className="mt-2 space-y-1">
+                        {b.kaliplar.map((k, ki) => (
+                          <li key={`${k.slug}-${ki}`}>
+                            <Link href={`${listeAdresi}/${k.slug}`} className="kalip-baglanti" {...hedef}>
+                              {k.kalip}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+      <AltBilgi />
+    </div>
+  );
+}
+
+function KalipBaglantisi({ k, href, hedef }: { k: { kalip: string }; href: string; hedef: object }) {
+  return (
+    <Link href={href} className="kalip-baglanti" {...hedef}>
+      {k.kalip}
+    </Link>
+  );
+}
+
+/** /ingilizce/kaliplar/i-am: kalıp, örnek cümleler, Türkçesi, okunuş; komşu kalıplar. */
+export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string }) {
+  const { dil, paket, sayfalar, listeAdresi, hedef, sayfa, metin } = sayfaBul(kod, slug);
+  const komsu = kalipKomsulari(paket, sayfalar, sayfa.slug);
+  const adres = `${listeAdresi}/${sayfa.slug}`;
+  const yolIzi: [string, string][] = [
+    ["Pollangu", "/"],
+    [dil.ad, `/${dil.adres}`],
+    ["Kalıplar", listeAdresi],
+    [sayfa.kalip, adres],
+  ];
+  const basla = `/app?dil=${kod}`;
+  const cefler = [...new Set(sayfa.cicekler.map((c) => c.cef))];
+  return (
+    <div className="tanitim">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdMetni(
+            kalipSayfasiVerisi({
+              ad: dil.ad,
+              kod,
+              dilAdresi: dil.adres,
+              adres,
+              baslik: metin.baslik,
+              aciklama: metin.aciklama,
+              cefler,
+              yolIzi,
+            }),
+          ),
+        }}
+      />
+      <UstBar baglantilar={[["#cumleler", "Örnek cümleler"]]} baslaAdres={basla} />
+      <main>
+        <Kahraman
+          yolIzi={yolIzi}
+          ust={
+            <>
+              <Bayrak dil={dil} /> {metin.seviyeler} · {metin.cumleSayisi} örnek cümle
+            </>
+          }
+          alt={
+            <div className="mt-8 flex flex-col items-center gap-3">
+              {sayfa.kalipOkunus && <p className="text-lg text-white/80">Okunuşu: {sayfa.kalipOkunus}</p>}
+              <YaprakDugme href={basla}>Bu çiçekle başla</YaprakDugme>
+            </div>
+          }
+        >
+          {dil.ad} <span {...hedef}>“{sayfa.kalip}”</span> kalıbı
+        </Kahraman>
+
+        <section id="cumleler" className="bolum-acik py-20">
+          <div className="mx-auto max-w-4xl space-y-14 px-5">
+            {sayfa.cicekler.map((c) => (
+              <Cicek
+                key={`${c.seviye}-${c.sira}`}
+                c={c}
+                sayfa={sayfa}
+                hedef={hedef}
+                coklu={sayfa.cicekler.length > 1}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="bolum-teal relative overflow-hidden pt-16 pb-40">
+          <div className="relative z-10 mx-auto max-w-4xl px-5 text-white">
+            {komsu.bolum.length > 0 && (
+              <>
+                <h2 className="font-marka text-3xl text-krem">Aynı bölümden: {sayfa.cicekler[0]!.bolum}</h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {komsu.bolum.map((k) => (
+                    <li key={k.slug}>
+                      <KalipBaglantisi k={k} href={`${listeAdresi}/${k.slug}`} hedef={hedef} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <nav aria-label="Önceki ve sonraki kalıp" className="mt-10 flex flex-wrap justify-between gap-4">
+              {komsu.onceki ? (
+                <Link href={`${listeAdresi}/${komsu.onceki.slug}`} className="kalip-komsu">
+                  ← <span {...hedef}>{komsu.onceki.kalip}</span>
+                </Link>
+              ) : (
+                <span />
+              )}
+              {komsu.sonraki && (
+                <Link href={`${listeAdresi}/${komsu.sonraki.slug}`} className="kalip-komsu">
+                  <span {...hedef}>{komsu.sonraki.kalip}</span> →
+                </Link>
+              )}
+            </nav>
+            <p className="mt-10 text-center">
+              <Link href={listeAdresi} className="dugme-cizgi">
+                Tüm {dil.ad} kalıpları
+              </Link>
+            </p>
+          </div>
+          <Cimen />
+        </section>
+      </main>
+      <AltBilgi />
+    </div>
+  );
+}
+
+function Cicek({
+  c,
+  sayfa,
+  hedef,
+  coklu,
+}: {
+  c: KalipSayfasi["cicekler"][number];
+  sayfa: KalipSayfasi;
+  hedef: { lang: string; dir: "rtl" | "ltr" };
+  coklu: boolean;
+}) {
+  return (
+    <div>
+      <h2 className="flex flex-wrap items-baseline gap-3 font-marka text-3xl text-teal">
+        {coklu ? `${c.seviyeAd} seviyesinde` : "Örnek cümleler"} <span className="cef">{c.cef}</span>
+        <span className="text-xl text-pembe">{c.bolum}</span>
+      </h2>
+      <div className="ornek-cicek mt-8">
+        <p className={`ornek-gobek${sayfa.kalip.length > 24 ? " uzun" : ""}`}>
+          <span {...hedef}>{sayfa.kalip}</span>
+          {sayfa.kalipOkunus && <small>{sayfa.kalipOkunus}</small>}
+        </p>
+        <ol className="ornek-yapraklar">
+          {c.cumleler.map((y) => (
+            <li key={y.cumle}>
+              <b {...hedef}>{y.cumle}</b>
+              {y.okunus && <small className="ornek-okunus">{y.okunus}</small>}
+              <span>{y.ceviri}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}

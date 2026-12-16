@@ -1115,3 +1115,66 @@ a.dil-cip:not(.dil-cip-buyuk):hover {
   font-family: var(--font-marka);
   font-size: 1rem;
 }
+
+/* ---------- Kalıp sayfaları (/ingilizce/kaliplar) ---------- */
+.kalip-yolizi ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+  color: rgb(255 255 255 / 0.7);
+}
+.kalip-yolizi li + li::before {
+  content: "›";
+  margin-right: 0.5rem;
+  color: rgb(255 255 255 / 0.45);
+}
+.kalip-yolizi a:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kalip-baglanti {
+  display: inline-block;
+  border-radius: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  color: var(--color-teal);
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.kalip-baglanti:hover {
+  background: var(--pa);
+}
+.bolum-teal .kalip-baglanti {
+  background: rgb(255 255 255 / 0.12);
+  color: white;
+}
+.bolum-teal .kalip-baglanti:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+.kalip-komsu {
+  font-family: var(--font-marka);
+  font-size: 1.25rem;
+  color: var(--krm);
+}
+.kalip-komsu:hover,
+.kalip-tumu:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.kalip-tumu {
+  font-family: var(--font-marka);
+  font-size: 1.3rem;
+  color: var(--color-pembe);
+}
+.ornek-gobek span {
+  max-width: 22rem;
+  text-wrap: balance;
+}
+/* Uzun kalıp (B2–C1) dairede sıkışmasın: yuvarlatılmış kutu. */
+.ornek-gobek.uzun {
+  min-height: auto;
+  border-radius: 2rem;
+  padding: 1.25rem 1.75rem;
+}
