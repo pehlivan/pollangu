@@ -3,9 +3,9 @@
 Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tarzı dil öğrenme sitesidir. Merkezde bir kelime/kalıp, etrafında 8 yaprak kelime; öğrenci cümle kurar. Kullanıcı Türkçe konuşur: **kullanıcıyla Türkçe yaz.**
 
 ## Yayın
-- 2026-12-11'den beri pollangu.com (ve www → pollangu.com, 308) Vercel'deki yeni siteyi (`platform/`) gösterir. GoDaddy DNS: A @ 216.198.79.1, CNAME www → Vercel'in verdiği vercel-dns adresi. GitHub Pages kapatıldı, `CNAME` dosyası kaldırıldı. Kökteki eski statik dosyalar artık yayında değil (yol haritası 6. adımda silinecek).
+- 2026-12-11'den beri pollangu.com (ve www → pollangu.com, 308) Vercel'deki yeni siteyi (`platform/`) gösterir. DNS Cloudflare'de (Search Console doğrulaması da Cloudflare üzerinden yapıldı): A @ 216.198.79.1, CNAME www → Vercel'in verdiği vercel-dns adresi. GitHub Pages kapatıldı, `CNAME` dosyası kaldırıldı. Kökteki eski statik dosyalar artık yayında değil (yol haritası 6. adımda silinecek).
 - Derleme adımı yok; `index.html` + `css/` + `js/` + `img/`. Yerelde test: `python3 -m http.server`.
-- DNS (GoDaddy): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
+- DNS (Cloudflare): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
 
 ## Dosyalar
 - `index.html` — iskelet; `css/style.css`; `js/data.js` (yalnızca `const LV=[...]` ders verisi); `js/app.js` (tüm mantık/UI); `img/` (WebP görseller).
@@ -20,7 +20,7 @@ Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tar
 - Ekran klavyesi (`lib/uygulama/ekranKlavyesi.ts`, `_uyg/EkranKlavyesi.tsx`): yalnız Latin dışı alfabelerde (ar, ru) yazma kutusunun altında, varsayılan açık ("⌨ Klavye" ile kapanır, tercih `pl-ekran-klavyesi`). Arapça alfabe sırası + hemzeli harfler + isteğe bağlı harekeler; Rusça ЙЦУКЕН. Açıkken telefon klavyesi açılmaz (`inputMode="none"`), bilgisayar klavyesi standart Arapça / ЙЦУКЕН düzenine göre yazar. Kurstaki her Arapça harfin klavyede olduğunu test kontrol eder.
 
 ## Yeni platform (yapım aşamasında) — `platform/`
-Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. pollangu.com Vercel'e geçti (GoDaddy'de yalnız A/CNAME değişti; MX/TXT'ye dokunma). Eski `#/…` adresleri `/` sayfasında `/app`'e yönlenir.
+Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. pollangu.com Vercel'e geçti (DNS'te yalnız A/CNAME değişti; DNS Cloudflare'de, MX/TXT'ye dokunma). Eski `#/…` adresleri `/` sayfasında `/app`'e yönlenir.
 Rotalar: `/` tanıtım, `/giris`, `/app` öğrenme, `/admin` yönetim. Ayrıntı: `platform/README.md`, `platform/CLAUDE.md`. CI: `.github/workflows/platform.yml`.
 Yol haritası:
 1. Temel: iskelet, içerik şeması, cevap/ilerleme çekirdeği, testler, CI ✅
