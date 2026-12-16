@@ -5,7 +5,11 @@ import { Suspense } from "react";
 import { oturumKullanicisi } from "@/lib/oturum/sunucu";
 import { CikisDugmesi, GirisFormu } from "./GirisFormu";
 
-export const metadata: Metadata = { title: "Giriş" };
+export const metadata: Metadata = {
+  title: "Giriş",
+  // Arama sonuçlarında ana sayfa ve dil sayfaları çıksın; bağlantılar yine izlenir.
+  robots: { index: false, follow: true },
+};
 
 /** Yalnızca kendi sitemizdeki bir yola dönülür (açık yönlendirme olmasın). */
 const guvenliYol = (y: unknown) => (typeof y === "string" && /^\/(?![/\\])/.test(y) ? y : "/app");

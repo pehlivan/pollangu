@@ -9,7 +9,11 @@ import "./lig.css";
 import "./rozet.css";
 import "./karsilama.css";
 
-export const metadata: Metadata = { title: "Öğren" };
+export const metadata: Metadata = {
+  title: "Öğren",
+  // Uygulama ekranı aramada çıkmaz (ana sayfa ve dil sayfaları çıkar); bağlantılar yine izlenir.
+  robots: { index: false, follow: true },
+};
 
 /**
  * Öğrenme uygulaması. İlerleme misafir modunda tarayıcıda (localStorage) tutulur;

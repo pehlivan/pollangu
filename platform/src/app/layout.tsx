@@ -1,34 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { PAKETLER } from "@/lib/icerik/paketler";
+import { belirtmeHali, dilListesi, hazirDiller } from "@/lib/tanitim/diller";
+import { ORTAK_OG, PAYLASIM_GORSELI } from "./paylasim";
 import "./globals.css";
 
-/*
- * Paylaşım (link önizleme) görseli. X, WhatsApp, Facebook önizlemeyi adrese göre uzun süre
- * önbellekte tutar; görsel değişince dosyaya yeni numara ver ki yeni adres yeni görsel getirsin.
- * Üretmek için: scripts/og-gorseli.mjs
- */
-const PAYLASIM_GORSELI = {
-  url: "/img/paylasim-2.jpg",
-  width: 1200,
-  height: 630,
-  alt: "Pollangu: Dili ezberleme, çiçek gibi büyüt. Çiçek Yöntemi ile ücretsiz İngilizce, A1’den C1’e.",
-};
+/* Varsayılan başlık ve açıklama aranan kelimeleri içerir; dil sayısı ve adları yayındaki paketlerden. */
+const DILLER = hazirDiller(PAKETLER).map((d) => d.ad);
+const BASLIK = `Ücretsiz Dil Öğren: Çiçek Yöntemiyle ${DILLER.length} Dil · Pollangu`;
+const ACIKLAMA = `${dilListesi([...DILLER.slice(0, -1), belirtmeHali(DILLER.at(-1) ?? "")])} ücretsiz öğren. Bir kalıp, sekiz cümle: ezberlemeden konuş.`;
+
+/* Search Console doğrulama kodu Vercel ortam değişkeninden (yoksa etiket basılmaz). */
+const GSC = process.env.NEXT_PUBLIC_GSC_DOGRULAMA?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pollangu.com"),
-  title: { default: "Pollangu — Çiçek Yöntemiyle dil öğren", template: "%s · Pollangu" },
-  description:
-    "Bir cümle kalıbı, sekiz yeni kullanım. Çiçek Yöntemi ile dili ezberlemeden, kullanarak öğren. Ücretsiz.",
+  title: { default: BASLIK, template: "%s · Pollangu" },
+  description: ACIKLAMA,
   applicationName: "Pollangu",
   openGraph: {
-    type: "website",
-    locale: "tr_TR",
-    siteName: "Pollangu",
+    ...ORTAK_OG,
     url: "/",
-    title: "Pollangu — Çiçek Yöntemiyle dil öğren",
-    description: "Bir cümle kalıbı, sekiz yeni kullanım. Dili ezberlemeden, kullanarak öğren. Ücretsiz.",
-    images: [PAYLASIM_GORSELI],
+    title: BASLIK,
+    description: ACIKLAMA,
   },
   twitter: { card: "summary_large_image", images: [PAYLASIM_GORSELI] },
+  ...(GSC ? { verification: { google: GSC } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#327585" };

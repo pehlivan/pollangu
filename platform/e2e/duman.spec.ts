@@ -127,3 +127,54 @@ test("yönetim alt sayfaları ve CSV girişsiz açılmaz", async ({ page, reques
   }
   expect((await request.get("/admin/kullanicilar/csv")).status()).toBe(401);
 });
+
+test("dil sayfası: başlık, kanonik adres, yapısal veri, örnek çiçek; 'Bu dille başla' o dili seçer", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/ispanyolca");
+  await expect(page).toHaveTitle("Ücretsiz İspanyolca Öğren: Çiçek Yöntemi · Pollangu");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ücretsiz İspanyolca öğren");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://pollangu.com/ispanyolca");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://pollangu.com/ispanyolca");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /İspanyolcayı ücretsiz öğren/);
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(ld).toMatchObject({ "@type": "Course", inLanguage: "es", isAccessibleForFree: true });
+  // Örnek çiçek sunucudan metin olarak gelir; hedef dil metni lang ile işaretli (İ/I kuralı).
+  await expect(page.locator('#ornek b[lang="es"]').first()).toHaveText("Soy estudiante");
+  await expect(page.locator("#ornek li")).toHaveCount(8);
+  await expect(page.locator("#seviyeler .asama")).toHaveCount(5);
+
+  await page.getByRole("link", { name: "Bu dille başla" }).first().click();
+  await expect(page).toHaveURL(/\/app$/);
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await expect(page.getByRole("button", { name: /İspanyolca/ })).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("Arapça dil sayfası sağdan sola ve okunuşlu; tanıtımda 7 dil bağlantısı", async ({ page }) => {
+  await page.goto("/arapca");
+  await expect(page.locator('#ornek b[lang="ar"]').first()).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("#ornek .ornek-okunus").first()).not.toBeEmpty();
+  await page.goto("/");
+  const diller = page.locator("footer .dil-cip");
+  await expect(diller).toHaveCount(7);
+  await expect(page.locator("footer")).not.toContainText("yakında");
+  await expect(page.getByText(/İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Rusça ve Arapça/)).toBeAttached();
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(ld["@graph"].map((x: { "@type": string }) => x["@type"])).toEqual(["WebSite", "Organization"]);
+});
+
+test("sitemap dil sayfalarını içerir, /app ve /giris dizine eklenmez", async ({ page, request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("https://pollangu.com/rusca");
+  expect(xml).toContain("<lastmod>");
+  expect(xml).not.toContain("https://pollangu.com/app");
+  expect(xml).not.toContain("https://pollangu.com/giris");
+  for (const adres of ["/app", "/giris"]) {
+    await page.goto(adres);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+  }
+  await page.goto("/gizlilik");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://pollangu.com/gizlilik");
+});
