@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
+import { DIL_ADRESLERI } from "@/lib/tanitim/diller";
+import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
+import { SITE } from "@/lib/tanitim/yapisalVeri";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
-    sitemap: "https://pollangu.com/sitemap.xml",
+    // Ana sitemap ve dil başına kalıp sitemap'leri (Search Console'da dil dil izlenir).
+    sitemap: [
+      `${SITE}/sitemap.xml`,
+      ...KALIP_SAYFALI_DILLER.map((kod) => `${SITE}/${DIL_ADRESLERI[kod]}/kaliplar/sitemap.xml`),
+    ],
   };
 }

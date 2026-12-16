@@ -3,9 +3,9 @@
 Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tarzı dil öğrenme sitesidir. Merkezde bir kelime/kalıp, etrafında 8 yaprak kelime; öğrenci cümle kurar. Kullanıcı Türkçe konuşur: **kullanıcıyla Türkçe yaz.**
 
 ## Yayın
-- 2026-12-11'den beri pollangu.com (ve www → pollangu.com, 308) Vercel'deki yeni siteyi (`platform/`) gösterir. GoDaddy DNS: A @ 216.198.79.1, CNAME www → Vercel'in verdiği vercel-dns adresi. GitHub Pages kapatıldı, `CNAME` dosyası kaldırıldı. Kökteki eski statik dosyalar artık yayında değil (yol haritası 6. adımda silinecek).
+- 2026-12-11'den beri pollangu.com (ve www → pollangu.com, 308) Vercel'deki yeni siteyi (`platform/`) gösterir. DNS Cloudflare'de (Search Console doğrulaması da Cloudflare üzerinden yapıldı): A @ 216.198.79.1, CNAME www → Vercel'in verdiği vercel-dns adresi. GitHub Pages kapatıldı, `CNAME` dosyası kaldırıldı. Kökteki eski statik dosyalar artık yayında değil (yol haritası 6. adımda silinecek).
 - Derleme adımı yok; `index.html` + `css/` + `js/` + `img/`. Yerelde test: `python3 -m http.server`.
-- DNS (GoDaddy): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
+- DNS (Cloudflare): MX/TXT (Yandex mail) kayıtlarına DOKUNMA.
 
 ## Dosyalar
 - `index.html` — iskelet; `css/style.css`; `js/data.js` (yalnızca `const LV=[...]` ders verisi); `js/app.js` (tüm mantık/UI); `img/` (WebP görseller).
@@ -20,7 +20,7 @@ Pollangu (pollangu.com), "Flower Method" ile çalışan, ücretsiz, Duolingo tar
 - Ekran klavyesi (`lib/uygulama/ekranKlavyesi.ts`, `_uyg/EkranKlavyesi.tsx`): yalnız Latin dışı alfabelerde (ar, ru) yazma kutusunun altında, varsayılan açık ("⌨ Klavye" ile kapanır, tercih `pl-ekran-klavyesi`). Arapça alfabe sırası + hemzeli harfler + isteğe bağlı harekeler; Rusça ЙЦУКЕН. Açıkken telefon klavyesi açılmaz (`inputMode="none"`), bilgisayar klavyesi standart Arapça / ЙЦУКЕН düzenine göre yazar. Kurstaki her Arapça harfin klavyede olduğunu test kontrol eder.
 
 ## Yeni platform (yapım aşamasında) — `platform/`
-Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. pollangu.com Vercel'e geçti (GoDaddy'de yalnız A/CNAME değişti; MX/TXT'ye dokunma). Eski `#/…` adresleri `/` sayfasında `/app`'e yönlenir.
+Karar: Next.js 16 + TypeScript, Vercel'de yayın, Firebase (Auth + Firestore) arka uç. pollangu.com Vercel'e geçti (DNS'te yalnız A/CNAME değişti; DNS Cloudflare'de, MX/TXT'ye dokunma). Eski `#/…` adresleri `/` sayfasında `/app`'e yönlenir.
 Rotalar: `/` tanıtım, `/giris`, `/app` öğrenme, `/admin` yönetim. Ayrıntı: `platform/README.md`, `platform/CLAUDE.md`. CI: `.github/workflows/platform.yml`.
 Yol haritası:
 1. Temel: iskelet, içerik şeması, cevap/ilerleme çekirdeği, testler, CI ✅
@@ -43,6 +43,7 @@ Yol haritası:
 - Kelime Bahçem (`platform/src/lib/kelime/`): çiçeğin 8 yaprağı tamamlanınca o çiçeğin kelimeleri koleksiyona eklenir (anahtar = lemma, kopya yok). Sözlük `npm run kelime:aktar` ile cümlelerden üretilir (`icerik/kelimeler-tr-en.json`: tür, IPA, çiçek → kelimeler). Anlamlar YALNIZ `icerik/kaynak/kelimeler.xlsx` ("Türkçe anlam" vb. sütunlar, "Tür" düzeltmesi) dosyasından gelir; boşsa "Anlam henüz eklenmedi" yazar, asla tahmin edilmez. Tekrar XP/ilerlemeye dokunmaz.
 - Bildirimler (`platform/src/lib/bildirim/`): web push, FCM (firebase-admin) ile; yeni sır yok (VAPID public key kodda). Profilde "Bildirimler" anahtarı yalnız girişliye; izin yalnız dokununca istenir. `public/sw.js` yalnız push gösterir, dokununca `/app`. Vercel Cron (`platform/vercel.json`, Hobby: günde bir, saat içinde herhangi bir dakika): `/api/bildirim/sabah` 07:00 UTC (10:00 TR, o gün başlayan özel gün rozeti varsa; bayramda yalnız ilk gün), `/api/bildirim/aksam` 16:00 UTC (19:00 TR, `streak.last` bugün değilse; günde en fazla bir). Uç noktalar `CRON_SECRET` ister (Vercel env). Geçersiz FCM belirteçleri gönderimde silinir. iPhone'da yalnız ana ekrana eklenince çalışır. Çıkışta bu cihazın aboneliği silinir.
 - Yenilikler (`platform/src/lib/yenilik/yenilikler.ts`): güncelleme duyuruları, en yenisi başta (`id` = yayın günü). Son duyuru /app açılışında bir kez kart olarak çıkar (özet kartından sonra; görülen id `pl-yenilik-goruldu`, cihaz başına), hiç çalışmamış yeni kullanıcı görmüş sayılır; Profil → "Yenilikler" hepsini gösterir; deneme `/app?yenilik=1`. Admin `/admin/duyuru`: son duyuruyu web push ile gönderir (onay kutusu + düğme, aboneye duyuru başına bir kez, `bildirim/durum.d`), işlem kaydına yazılır; e-posta için doğrulanmış adresler (BCC) ve hazır metin. Yeni güncellemede listenin başına öğe ekle.
+- Kalıp sayfaları (SEO, `lib/tanitim/kaliplar.ts`, `_tanitim/KalipSayfalari.tsx`): `/<dil>/kaliplar` liste ve `/<dil>/kaliplar/<slug>` kalıp; metinler yalnız paketten. Aynı kalıp birden çok çiçekte geçerse tek sayfa. Adresler kalıcıdır: `icerik/kalip-adresleri-tr-<dil>.json` (`npm run kalip:adres`); içerik aktarımından sonra çalıştır. Kalkan kalıbın eski slug'ı `yonlendirmeler`'e boş düşer, hedefi elle yazılır (test denetler). Yayındaki diller `KALIP_SAYFALI_DILLER` (şimdilik `en`) + dil klasöründe `kaliplar/` rotası; dil başına sitemap `/<dil>/kaliplar/sitemap.xml` (robots.txt listeler).
 - Konuşma/dinleme Web Speech API (Chrome/Edge en iyi; Firefox yok).
 
 ## Tasarım

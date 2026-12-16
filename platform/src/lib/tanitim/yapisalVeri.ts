@@ -48,3 +48,48 @@ export function kursVerisi(k: { ad: string; kod: string; adres: string; aciklama
 
 /** `<script type="application/ld+json">` içeriği; `<` kaçırılır (XSS'e karşı). */
 export const jsonLdMetni = (veri: unknown): string => JSON.stringify(veri).replace(/</g, "\\u003c");
+
+/** Yol izi (breadcrumb): [ad, site içi adres] sırasıyla. */
+export function yolIziVerisi(adimlar: [string, string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: adimlar.map(([name, adres], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${SITE}${adres}`,
+    })),
+  };
+}
+
+/** Kalıp sayfası: örnek cümlelerden oluşan ücretsiz öğrenme kaynağı; dilin kursunun parçası. */
+export function kalipSayfasiVerisi(k: {
+  ad: string;
+  kod: string;
+  dilAdresi: string;
+  adres: string;
+  baslik: string;
+  aciklama: string;
+  cefler: string[];
+  yolIzi: [string, string][];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: k.baslik,
+        description: k.aciklama,
+        url: `${SITE}${k.adres}`,
+        inLanguage: [k.kod, "tr"],
+        learningResourceType: "Örnek cümleler",
+        educationalLevel: k.cefler.join(", "),
+        teaches: k.ad,
+        isAccessibleForFree: true,
+        isPartOf: { "@type": "Course", name: `Ücretsiz ${k.ad} kursu`, url: `${SITE}/${k.dilAdresi}` },
+        provider: ORGANIZASYON,
+      },
+      yolIziVerisi(k.yolIzi),
+    ],
+  };
+}

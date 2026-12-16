@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { dilSayfasiMetni, ornekCicek, seviyeOzetleri } from "@/lib/tanitim/diller";
+import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
 import { jsonLdMetni, kursVerisi } from "@/lib/tanitim/yapisalVeri";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { Belir } from "./Belir";
@@ -43,6 +44,7 @@ export function DilSayfasi({ kod }: { kod: string }) {
   const toplamCumle = seviyeler.reduce((t, s) => t + s.cumle, 0);
   const basla = `/app?dil=${kod}`;
   const hedef = { lang: kod, dir: cicek.yon };
+  const kalipListesi = KALIP_SAYFALI_DILLER.includes(kod) ? `/${dil.adres}/kaliplar` : undefined;
 
   return (
     <div className="tanitim">
@@ -110,6 +112,13 @@ export function DilSayfasi({ kod }: { kod: string }) {
                 ))}
               </ol>
             </div>
+            {kalipListesi && (
+              <p className="mt-10 text-center">
+                <Link href={kalipListesi} className="kalip-tumu">
+                  Tüm {dil.ad} kalıpları ve örnek cümleleri →
+                </Link>
+              </p>
+            )}
           </div>
         </section>
 

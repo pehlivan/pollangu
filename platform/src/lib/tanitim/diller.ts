@@ -1,20 +1,9 @@
 import type { DersPaketi } from "@/lib/icerik/sema";
 import { kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
 import { DILLER } from "@/lib/uygulama/yardimci";
+import { DIL_ADRESLERI } from "./dilAdresleri";
 
-/**
- * Tanıtımdaki dil sayfalarının adresleri (pollangu.com/ingilizce …), sitedeki sırayla.
- * Hangi dillerin gösterileceğini yayındaki paketler belirler (`hazirDiller`); burada yalnız adres durur.
- */
-export const DIL_ADRESLERI: Record<string, string> = {
-  en: "ingilizce",
-  es: "ispanyolca",
-  de: "almanca",
-  fr: "fransizca",
-  it: "italyanca",
-  ru: "rusca",
-  ar: "arapca",
-};
+export { DIL_ADRESLERI };
 
 /** Sağdan sola yazılan hedef diller. */
 const SAGDAN_SOLA = new Set(["ar"]);
