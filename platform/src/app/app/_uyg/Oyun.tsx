@@ -50,6 +50,8 @@ import { Okunus } from "./Okunus";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
+/** Konuşmada doğru cevap, mikrofon bırakıldıktan bu kadar sonra geri okunur (iPhone'da hemen okunursa duyulmuyor). */
+const KONUSMA_ONAY_GECIKMESI_MS = 600;
 
 const BECERI_ADLARI: [Beceri, string][] = BECERI_SIRASI.map((b) => [b, BECERI_ADI[b]]);
 
@@ -171,7 +173,15 @@ function Oyun({
   }, []);
 
   const sonra = (f: () => void, ms: number) => zamanlayicilar.current.push(window.setTimeout(f, ms));
-  useEffect(() => () => zamanlayicilar.current.forEach(clearTimeout), []);
+  // Konuşmada doğru cevabın gecikmeli geri okuması (sıradaki "Söyle" ya da çıkış iptal eder).
+  const onayZamani = useRef(0);
+  useEffect(
+    () => () => {
+      zamanlayicilar.current.forEach(clearTimeout);
+      clearTimeout(onayZamani.current);
+    },
+    [],
+  );
 
   // Son oynanan çiçeği hatırla ("Çiçek" sekmesi buradan devam eder).
   useEffect(() => guncelle((x) => ({ ...x, last: { lv: sv, k } })), [sv, k]);
@@ -224,10 +234,13 @@ function Oyun({
         setTamBonus(tb);
       }
       setKazanc((g) => g + xp + bonus + tb);
-      // Konuşmada da doğru cümle geri okunur (öğrenci doğrusunu duyar); sıradaki "Söyle" önce okumayı durdurur.
+      // Doğru cümle geri okunur (öğrenci doğru telaffuzu duyar). Konuşmada mikrofon bırakılınca okunur:
+      // iPhone mikrofonu kapatırken hemen başlayan sesi çalmıyor. Sıradaki "Söyle" bekleyen okumayı iptal eder.
       if (kayit.auto !== false) {
         setOnayOkunuyor(true);
-        soyle(tam, ses, () => setOnayOkunuyor(false));
+        const oku = () => soyle(tam, ses, () => setOnayOkunuyor(false));
+        if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
+        else oku();
       }
       setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus });
     } else
@@ -371,6 +384,11 @@ function Oyun({
 
   const konus = () => {
     if (kilit.current) return;
+    if (onayZamani.current) {
+      clearTimeout(onayZamani.current);
+      onayZamani.current = 0;
+      setOnayOkunuyor(false);
+    }
     setGeri({ ok: true, s: "", m: "Mikrofon açılıyor…" });
     dinle(
       ses,

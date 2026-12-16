@@ -505,12 +505,25 @@ test("konuşma: doğru cevap geri okunur, sıradaki cümlede mikrofon yine açı
     await page.getByRole("button", { name: /Söyle/ }).click();
     await expect(page.locator(".fbox .ft")).toHaveText(cumle);
     await expect(page.locator(".fbox.ok")).toBeVisible();
-    // Gerçek öğrenci gibi bir an bekle (otomatik okuma 60 ms sonra başlar).
-    await page.waitForTimeout(250);
+    // Doğru cümle mikrofon bırakılınca (600 ms sonra) geri okunur; öğrenci dinleyip sonra söyler.
+    await expect.poll(okunanSayisi).toBe(once + i + 1);
   }
   expect(await page.evaluate(() => (window as unknown as { __mikrofon: number }).__mikrofon)).toBe(3);
   // Doğru cevap hoparlörden geri okunur (öğrenci doğrusunu duyar); mikrofon yine her seferinde açılır.
   expect(await okunanSayisi()).toBe(once + 3);
+  // Okuma beklerken hemen yeniden "Söyle": bekleyen okuma iptal edilir, mikrofonla çakışmaz.
+  const soyle = async () => {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    const cumle = [...cevaplar].find(([k]) => k.endsWith(`|${tr}`))![1];
+    await page.evaluate((c) => ((window as unknown as { __soyle: string }).__soyle = c), cumle);
+    await page.getByRole("button", { name: /Söyle/ }).click();
+    await expect(page.locator(".fbox .ft")).toHaveText(cumle);
+  };
+  await soyle();
+  await soyle();
+  await expect.poll(okunanSayisi).toBe(once + 4);
+  await page.waitForTimeout(800);
+  expect(await okunanSayisi()).toBe(once + 4);
   expect(hatalar).toEqual([]);
 });
 
