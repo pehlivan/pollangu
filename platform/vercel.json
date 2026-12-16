@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/bildirim/sabah", "schedule": "0 7 * * *" },
+    { "path": "/api/bildirim/aksam", "schedule": "0 16 * * *" }
+  ]
+}

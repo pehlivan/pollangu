@@ -69,7 +69,8 @@ export const rozetBul = (id: string): Rozet | undefined => ROZETLER.find((b) => 
 
 const ayGun = (s: string) => s.slice(5, 10);
 
-function pencerede(w: NonNullable<Kural["window"]>, bugun: string): boolean {
+/** Özel gün penceresi bu günü ("YYYY-AA-GG") kapsıyor mu (bildirimler de kullanır). */
+export function pencerede(w: NonNullable<Kural["window"]>, bugun: string): boolean {
   const d = ayGun(bugun);
   let from: string | null | undefined;
   let to: string | null | undefined;

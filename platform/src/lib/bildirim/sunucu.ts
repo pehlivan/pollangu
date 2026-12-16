@@ -1,0 +1,157 @@
+import "server-only";
+import { FieldValue, type DocumentReference } from "firebase-admin/firestore";
+import type { Message } from "firebase-admin/messaging";
+import { adminDb, adminMessaging } from "@/lib/firebase/admin";
+import { gunNoTz, gunTarihi } from "@/lib/admin/zaman";
+import {
+  aksamGonderimleri,
+  belirtecler,
+  BILDIRIM_BAGLANTISI,
+  GECERSIZ_BELIRTEC_HATALARI,
+  sabahGonderimleri,
+  type Abone,
+  type BildirimDurumu,
+  type Gonderim,
+} from "./bildirim";
+
+/**
+ * Bildirim gönderimi (firebase-admin + FCM). Vercel Cron uç noktaları (`/api/bildirim/aksam`,
+ * `/api/bildirim/sabah`) çağırır; aboneler `users/{uid}/bildirim/ayar` belgelerinden bulunur.
+ * Gönderilen gün `users/{uid}/bildirim/durum`'a yazılır: cron iki kez tetiklense de günde bir mesaj.
+ */
+
+export type Tur = "aksam" | "sabah";
+export type Sonuc = { bugun: string; aday: number; gonderilen: number; basarisiz: number; silinen: number };
+
+/** Türkiye saatine göre bugün ("YYYY-AA-GG"). */
+export const bugunTr = (ms = Date.now()) => gunTarihi(gunNoTz(ms));
+
+/** Saat (sn): hatırlatma gün bitince, özel gün bildirimi akşama kadar anlamını yitirir. */
+const OMUR: Record<Tur, number> = { aksam: 5 * 3600, sabah: 10 * 3600 };
+
+async function aboneler(): Promise<Abone[]> {
+  const db = adminDb();
+  if (!db) throw new Error("servis-hesabi-yok");
+  const s = await db.collectionGroup("bildirim").get();
+  const m = new Map<string, { ayar?: unknown; durum?: BildirimDurumu; ref: DocumentReference }>();
+  for (const d of s.docs) {
+    const sahip = d.ref.parent.parent;
+    if (!sahip || sahip.parent.id !== "users") continue;
+    const g = m.get(sahip.id) ?? { ref: sahip };
+    if (d.id === "ayar") g.ayar = d.data();
+    else if (d.id === "durum") g.durum = d.data() as BildirimDurumu;
+    m.set(sahip.id, g);
+  }
+  const liste = [...m.entries()]
+    .map(([uid, g]) => ({ uid, ref: g.ref, durum: g.durum ?? {}, belirtecler: belirtecler(g.ayar) }))
+    .filter((a) => a.belirtecler.length);
+  // Seri (streak) ana belgede; yalnız abonelerinki okunur.
+  const sonuc: Abone[] = [];
+  for (let i = 0; i < liste.length; i += 100) {
+    const parca = liste.slice(i, i + 100);
+    const belgeler = await db.getAll(...parca.map((a) => a.ref));
+    belgeler.forEach((b, j) => {
+      const a = parca[j]!;
+      const streak = b.get("streak") as Abone["streak"] | undefined;
+      sonuc.push({ uid: a.uid, belirtecler: a.belirtecler, durum: a.durum, streak });
+    });
+  }
+  return sonuc;
+}
+
+/** Mesajları gönderir; gönderilen günü işaretler, geçersiz belirteçleri siler. */
+async function gonder(gonderimler: Gonderim[], aboneMap: Map<string, Abone>, tur: Tur, bugun: string) {
+  const db = adminDb();
+  const fcm = adminMessaging();
+  if (!db || !fcm) throw new Error("servis-hesabi-yok");
+  const isler: { uid: string; cihaz: string; mesaj: Message }[] = [];
+  for (const g of gonderimler) {
+    for (const b of aboneMap.get(g.uid)?.belirtecler ?? []) {
+      isler.push({
+        uid: g.uid,
+        cihaz: b.cihaz,
+        mesaj: {
+          token: b.t,
+          // Yalnız veri: bildirimi service worker (public/sw.js) kendisi gösterir ve dokununca /app'i açar.
+          data: { baslik: g.mesaj.baslik, govde: g.mesaj.govde, link: BILDIRIM_BAGLANTISI, tur },
+          webpush: { headers: { TTL: String(OMUR[tur]), Urgency: "normal" } },
+        },
+      });
+    }
+  }
+  let gonderilen = 0;
+  let basarisiz = 0;
+  const silinecek = new Map<string, string[]>();
+  const ulasan = new Set<string>();
+  for (let i = 0; i < isler.length; i += 500) {
+    const parca = isler.slice(i, i + 500);
+    const cevap = await fcm.sendEach(parca.map((p) => p.mesaj));
+    cevap.responses.forEach((r, j) => {
+      const is = parca[j]!;
+      if (r.success) {
+        gonderilen++;
+        ulasan.add(is.uid);
+        return;
+      }
+      basarisiz++;
+      if (r.error && GECERSIZ_BELIRTEC_HATALARI.has(r.error.code)) {
+        silinecek.set(is.uid, [...(silinecek.get(is.uid) ?? []), is.cihaz]);
+      } else {
+        console.error("bildirim", tur, r.error?.code);
+      }
+    });
+  }
+  const alan = tur === "aksam" ? "h" : "o";
+  const yazici = db.bulkWriter();
+  for (const uid of ulasan) {
+    void yazici.set(db.doc(`users/${uid}/bildirim/durum`), { [alan]: bugun }, { merge: true });
+  }
+  for (const [uid, cihazlar] of silinecek) {
+    const ref = db.doc(`users/${uid}/bildirim/ayar`);
+    void yazici.update(ref, Object.fromEntries(cihazlar.map((c) => [`c.${c}`, FieldValue.delete()])));
+  }
+  await yazici.close();
+  return { gonderilen, basarisiz, silinen: [...silinecek.values()].reduce((t, l) => t + l.length, 0) };
+}
+
+/** Akşam hatırlatması ya da sabah özel gün bildirimi. */
+export async function bildirimleriGonder(tur: Tur, ms = Date.now()): Promise<Sonuc> {
+  const bugun = bugunTr(ms);
+  const liste = await aboneler();
+  const gonderimler = tur === "aksam" ? aksamGonderimleri(liste, bugun) : sabahGonderimleri(liste, bugun);
+  const aboneMap = new Map(liste.map((a) => [a.uid, a]));
+  const s = gonderimler.length
+    ? await gonder(gonderimler, aboneMap, tur, bugun)
+    : { gonderilen: 0, basarisiz: 0, silinen: 0 };
+  return { bugun, aday: gonderimler.length, ...s };
+}
+
+/** Profildeki "Deneme bildirimi": yalnız kullanıcının kendi cihazlarına. */
+export async function denemeGonder(uid: string): Promise<number> {
+  const db = adminDb();
+  const fcm = adminMessaging();
+  if (!db || !fcm) throw new Error("servis-hesabi-yok");
+  const liste = belirtecler((await db.doc(`users/${uid}/bildirim/ayar`).get()).data());
+  if (!liste.length) return 0;
+  const cevap = await fcm.sendEach(
+    liste.map((b) => ({
+      token: b.t,
+      data: {
+        baslik: "Pollangu bildirimleri açık 🌸",
+        govde: "Hatırlatmalar bu cihaza böyle gelecek.",
+        link: BILDIRIM_BAGLANTISI,
+        tur: "deneme",
+      },
+      webpush: { headers: { TTL: "600" } },
+    })),
+  );
+  const gecersiz = liste.filter((_, i) => {
+    const e = cevap.responses[i]?.error;
+    return e && GECERSIZ_BELIRTEC_HATALARI.has(e.code);
+  });
+  if (gecersiz.length)
+    await db
+      .doc(`users/${uid}/bildirim/ayar`)
+      .update(Object.fromEntries(gecersiz.map((b) => [`c.${b.cihaz}`, FieldValue.delete()])));
+  return cevap.successCount;
+}

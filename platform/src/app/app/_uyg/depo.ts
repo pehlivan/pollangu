@@ -210,6 +210,11 @@ const sahipYaz = (uid: string | null) => {
  * kullanıcının profilini/ilerlemesini görmez; ilerleme hesapta durur, girişte geri gelir.
  */
 export async function cikisaHazirla(): Promise<void> {
+  // Bu cihaz çıkıştan sonra önceki hesabın bildirimlerini almasın (en çok 4 sn beklenir).
+  await Promise.race([
+    import("./bildirim").then((b) => b.cikistaBildirimKapat()).catch(() => {}),
+    new Promise((r) => setTimeout(r, 4000)),
+  ]);
   const bosalt = aktifBosalt;
   if (bosalt) await Promise.race([bosalt().catch(() => {}), new Promise((r) => setTimeout(r, 4000))]);
   aktifBosalt = null;
