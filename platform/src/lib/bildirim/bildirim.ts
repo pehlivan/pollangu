@@ -26,7 +26,8 @@ export const BILDIRIM_BAGLANTISI = "/app";
 
 export type Cihaz = { t: string; z: number };
 export type BildirimAyari = { c?: Record<string, Cihaz> };
-export type BildirimDurumu = { h?: string; o?: string };
+/** Son gönderimler: h akşam günü, o sabah günü, d son "Yenilikler" duyurusunun kimliği. */
+export type BildirimDurumu = { h?: string; o?: string; d?: string };
 export type Mesaj = { baslik: string; govde: string };
 
 const GUN_MS = 864e5;
@@ -240,4 +241,14 @@ export function cronYetkili(baslik: string | null, sir: string | undefined): boo
   let fark = 0;
   for (let i = 0; i < beklenen.length; i++) fark |= baslik.charCodeAt(i) ^ beklenen.charCodeAt(i);
   return fark === 0;
+}
+
+/** "Yenilikler" duyurusu: bu duyuruyu henüz almamış her aboneye bir mesaj. */
+export function duyuruGonderimleri(
+  aboneler: Abone[],
+  duyuru: { id: string; baslik: string; govde: string },
+): Gonderim[] {
+  return aboneler
+    .filter((a) => a.durum.d !== duyuru.id)
+    .map((a) => ({ uid: a.uid, mesaj: { baslik: duyuru.baslik, govde: duyuru.govde } }));
 }

@@ -29,7 +29,8 @@ export default function AdminDuzeni({ children }: LayoutProps<"/admin">) {
           <Menu />
         </Suspense>
         <div className="adm-yan-alt">
-          Kullanıcılara hiçbir mesaj otomatik gönderilmez. <Link href="/app">Uygulamaya dön →</Link>
+          Kullanıcılara hiçbir mesaj otomatik gönderilmez; duyuru yalnız onayınla.{" "}
+          <Link href="/app">Uygulamaya dön →</Link>
         </div>
       </aside>
       <main className="adm-ana">{children}</main>

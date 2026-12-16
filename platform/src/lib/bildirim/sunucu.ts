@@ -8,6 +8,7 @@ import { haftaSirasi } from "@/lib/lig/lig";
 import { gecmisTablolar } from "@/lib/lig/sunucu";
 import {
   aksamGonderimleri,
+  duyuruGonderimleri,
   belirtecler,
   BILDIRIM_BAGLANTISI,
   haftalikAday,
@@ -34,7 +35,7 @@ export type Sonuc = { bugun: string; aday: number; gonderilen: number; basarisiz
 export const bugunTr = (ms = Date.now()) => gunTarihi(gunNoTz(ms));
 
 /** Saat (sn): hatırlatma gün bitince, özel gün bildirimi akşama kadar anlamını yitirir. */
-const OMUR: Record<Tur, number> = { aksam: 5 * 3600, sabah: 10 * 3600 };
+const OMUR: Record<Tur | "duyuru", number> = { aksam: 5 * 3600, sabah: 10 * 3600, duyuru: 3 * 86400 };
 
 async function aboneler(): Promise<Abone[]> {
   const db = adminDb();
@@ -67,7 +68,12 @@ async function aboneler(): Promise<Abone[]> {
 }
 
 /** Mesajları gönderir; gönderilen günü işaretler, geçersiz belirteçleri siler. */
-async function gonder(gonderimler: Gonderim[], aboneMap: Map<string, Abone>, tur: Tur, bugun: string) {
+async function gonder(
+  gonderimler: Gonderim[],
+  aboneMap: Map<string, Abone>,
+  tur: Tur | "duyuru",
+  isaret: { alan: keyof BildirimDurumu; deger: string },
+) {
   const db = adminDb();
   const fcm = adminMessaging();
   if (!db || !fcm) throw new Error("servis-hesabi-yok");
@@ -108,10 +114,9 @@ async function gonder(gonderimler: Gonderim[], aboneMap: Map<string, Abone>, tur
       }
     });
   }
-  const alan = tur === "aksam" ? "h" : "o";
   const yazici = db.bulkWriter();
   for (const uid of ulasan) {
-    void yazici.set(db.doc(`users/${uid}/bildirim/durum`), { [alan]: bugun }, { merge: true });
+    void yazici.set(db.doc(`users/${uid}/bildirim/durum`), { [isaret.alan]: isaret.deger }, { merge: true });
   }
   for (const [uid, cihazlar] of silinecek) {
     const ref = db.doc(`users/${uid}/bildirim/ayar`);
@@ -162,7 +167,7 @@ export async function bildirimleriGonder(tur: Tur, ms = Date.now()): Promise<Son
   const gonderimler = tur === "aksam" ? aksamGonderimleri(liste, bugun) : sabahGonderimleri(liste, bugun);
   const aboneMap = new Map(liste.map((a) => [a.uid, a]));
   const s = gonderimler.length
-    ? await gonder(gonderimler, aboneMap, tur, bugun)
+    ? await gonder(gonderimler, aboneMap, tur, { alan: tur === "aksam" ? "h" : "o", deger: bugun })
     : { gonderilen: 0, basarisiz: 0, silinen: 0 };
   return { bugun, aday: gonderimler.length, ...s };
 }
@@ -195,4 +200,20 @@ export async function denemeGonder(uid: string): Promise<number> {
       .doc(`users/${uid}/bildirim/ayar`)
       .update(Object.fromEntries(gecersiz.map((b) => [`c.${b.cihaz}`, FieldValue.delete()])));
   return cevap.successCount;
+}
+
+/** Yönetim panelinden "Yenilikler" duyurusu: aboneye duyuru başına bir kez (`durum.d` = duyuru kimliği). */
+export async function duyuruGonder(duyuru: { id: string; baslik: string; govde: string }) {
+  const liste = await aboneler();
+  const gonderimler = duyuruGonderimleri(liste, duyuru);
+  const s = gonderimler.length
+    ? await gonder(gonderimler, new Map(liste.map((a) => [a.uid, a])), "duyuru", { alan: "d", deger: duyuru.id })
+    : { gonderilen: 0, basarisiz: 0, silinen: 0 };
+  return { abone: liste.length, aday: gonderimler.length, ...s };
+}
+
+/** Bildirim abonesi sayısı ve bu duyuruyu henüz almamış olanlar (gönderimden önce gösterilir). */
+export async function duyuruAdaylari(id: string) {
+  const liste = await aboneler();
+  return { abone: liste.length, aday: liste.filter((a) => a.durum.d !== id).length };
 }

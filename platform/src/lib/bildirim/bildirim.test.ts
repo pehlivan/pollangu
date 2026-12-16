@@ -6,6 +6,7 @@ import {
   belirtecler,
   bugunBaslayanOzelGun,
   cronYetkili,
+  duyuruGonderimleri,
   gunEkle,
   haftalikAday,
   haftalikMesaj,
@@ -208,5 +209,17 @@ describe("iosMu", () => {
     expect(iosMu("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 5)).toBe(true);
     expect(iosMu("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 0)).toBe(false);
     expect(iosMu("Mozilla/5.0 (Linux; Android 14)")).toBe(false);
+  });
+});
+
+describe("duyuruGonderimleri", () => {
+  const d = { id: "2026-12-16", baslik: "Yeni", govde: "Neler yeni" };
+  it("duyuruyu almamış her aboneye bir kez", () => {
+    const g = duyuruGonderimleri(
+      [abone("a"), abone("b", { durum: { d: "2026-12-16" } }), abone("c", { durum: { d: "2026-11-01", h: BUGUN } })],
+      d,
+    );
+    expect(g.map((x) => x.uid)).toEqual(["a", "c"]);
+    expect(g[0]!.mesaj).toEqual({ baslik: "Yeni", govde: "Neler yeni" });
   });
 });

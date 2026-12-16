@@ -1,0 +1,81 @@
+/**
+ * "Yenilikler": kullanıcılara duyurulan güncellemeler. En yenisi en üstte. Yeni bir duyuru için
+ * listenin başına bir öğe ekle (`id` = yayın günü, "YYYY-AA-GG"; her duyuruda farklı olmalı).
+ * Uygulama açılınca son duyuru bir kez kart olarak gösterilir (görülen `id` localStorage'da);
+ * yönetim panelindeki "Duyuru" sayfası aynı metni web push ile ve e-posta taslağı olarak kullanır.
+ */
+
+export type YenilikMaddesi = { simge: string; baslik: string; metin: string };
+export type Yenilik = {
+  id: string;
+  baslik: string;
+  /** Bildirim ve e-posta konusu için kısa özet (en fazla ~120 harf). */
+  ozet: string;
+  maddeler: YenilikMaddesi[];
+};
+
+export const YENILIKLER: readonly Yenilik[] = [
+  {
+    id: "2026-12-16",
+    baslik: "Pollangu'da neler yeni?",
+    ozet: "7 dil, rozetler, lig, Kelime Bahçem ve hatırlatma bildirimleri geldi 🌸",
+    maddeler: [
+      {
+        simge: "🌍",
+        baslik: "7 dil",
+        metin:
+          "İngilizcenin yanında İspanyolca, Almanca, Fransızca, İtalyanca, Arapça ve Rusça. Her dilin ilerlemesi ayrı saklanır; Arapça ve Rusçada okunuş ve ekran klavyesi var.",
+      },
+      {
+        simge: "🏅",
+        baslik: "Rozetler ve özet kartı",
+        metin:
+          "Çalıştıkça rozet kazan, profilinde sergile. Her pazartesi geçen haftanın, her ayın 1'inde geçen ayın özetini gör.",
+      },
+      {
+        simge: "🏔️",
+        baslik: "Lig",
+        metin: "Haftalık XP ile sıralamaya gir, çiçek avatarını seç. İstersen profilinden gizli kalabilirsin.",
+      },
+      {
+        simge: "🌱",
+        baslik: "Kelime Bahçem",
+        metin: "Tamamladığın her çiçeğin kelimeleri koleksiyonuna eklenir; Profil'den tekrar edebilirsin.",
+      },
+      {
+        simge: "🔔",
+        baslik: "Hatırlatma bildirimleri",
+        metin:
+          "Profil'de Bildirimler'i açarsan o gün çalışmadıysan akşam 19:00'da küçük bir hatırlatma gelir. (iPhone'da siteyi ana ekrana eklemen gerekir.)",
+      },
+      {
+        simge: "🌸",
+        baslik: "Daha adil puan",
+        metin:
+          "Sonraki çiçek 400 puanın 280'ine ulaşınca açılır; puanın hangi beceriden geldiği fark etmez. İkinci denemede doğru yarım XP, arka arkaya 3 doğru +5 bonus.",
+      },
+    ],
+  },
+];
+
+/** En son duyuru. */
+export const sonYenilik = (liste: readonly Yenilik[] = YENILIKLER): Yenilik | undefined => liste[0];
+
+/**
+ * Açılışta kart gösterilsin mi: son duyuru henüz görülmediyse. Hiç çalışmamış yeni kullanıcıya
+ * gösterilmez (onun için her şey zaten yeni); o, kartı görmüş sayılır.
+ */
+export function yenilikGosterilsinMi(
+  gorulen: string | null | undefined,
+  oncedenCalisti: boolean,
+  liste: readonly Yenilik[] = YENILIKLER,
+): boolean {
+  const son = sonYenilik(liste);
+  // Kimlikler tarih olduğundan sıralanabilir: görülen, son duyuru ya da daha yenisiyse gösterilmez.
+  return !!son && oncedenCalisti && (!gorulen || gorulen < son.id);
+}
+
+/** Bildirim ve e-posta için düz metin. */
+export function duzMetin(y: Yenilik): string {
+  return [y.baslik, "", ...y.maddeler.map((m) => `${m.simge} ${m.baslik}: ${m.metin}`)].join("\n");
+}
