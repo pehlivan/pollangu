@@ -64,7 +64,9 @@ export function rozetVitrini(kayit: RozetKaydi | undefined, v: RozetVerisi): Vit
         .map((a) => k[a]!)
         .sort()
         .at(-1);
-      const sayilir = b.rule.op === "gte" && !b.rule.window && b.type !== "haftalik";
+      // "Ara verip dönmek" ilerleme sayılmaz; haftalık ve özel gün rozetleri de çubuksuz.
+      const sayilir =
+        b.rule.op === "gte" && !b.rule.window && b.type !== "haftalik" && b.rule.metric !== "returnGapDays";
       oge = {
         rozet: b,
         gorsel: b.id,
