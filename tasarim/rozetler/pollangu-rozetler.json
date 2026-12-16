@@ -1,0 +1,1218 @@
+{
+  "version": 2,
+  "badges": [
+    {
+      "id": "zirve-cicegi",
+      "name": "Zirve Çiçeği",
+      "type": "haftalik",
+      "group": "Haftalık lig",
+      "tier": "altin",
+      "desc": "Haftanın birincisi oldun. Dağın tepesi bu hafta senin.",
+      "rule": {
+        "metric": "weekRankFinal",
+        "op": "eq",
+        "value": 1,
+        "minPlayers": 5
+      },
+      "ruleText": "Pazartesi sıfırlamasında haftalık ligde 1. sırada olmak (ligde XP kazanmış en az 5 kişi varsa)",
+      "when": "pazartesi",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Altın",
+      "icon": "svg/zirve-cicegi.svg"
+    },
+    {
+      "id": "podyum-cicegi",
+      "name": "Podyum Çiçeği",
+      "type": "haftalik",
+      "group": "Haftalık lig",
+      "tier": "gumus",
+      "desc": "Haftayı ilk üçte bitirdin.",
+      "rule": {
+        "metric": "weekRankFinal",
+        "op": "lte",
+        "value": 3,
+        "minPlayers": 5
+      },
+      "ruleText": "Pazartesi sıfırlamasında haftalık ligde ilk 3 içinde olmak (en az 5 kişilik ligde)",
+      "when": "pazartesi",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Gümüş",
+      "icon": "svg/podyum-cicegi.svg"
+    },
+    {
+      "id": "yukselen-filiz",
+      "name": "Yükselen Filiz",
+      "type": "haftalik",
+      "group": "Haftalık lig",
+      "tier": "bronz",
+      "desc": "Geçen haftaya göre ligde en az 3 basamak yükseldin.",
+      "rule": {
+        "metric": "weekRankGain",
+        "op": "gte",
+        "value": 3
+      },
+      "ruleText": "Haftayı, bir önceki haftanın final sırasından en az 3 sıra yukarıda bitirmek",
+      "when": "pazartesi",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Bronz",
+      "icon": "svg/yukselen-filiz.svg"
+    },
+    {
+      "id": "tam-hafta",
+      "name": "Tam Hafta",
+      "type": "haftalik",
+      "group": "Haftalık düzen",
+      "tier": "gumus",
+      "desc": "Pazartesiden pazara her gün bahçeni suladın.",
+      "rule": {
+        "metric": "weekActiveDays",
+        "op": "gte",
+        "value": 7
+      },
+      "ruleText": "Aynı hafta içinde (pzt–paz) 7 günün 7'sinde en az 1 ders bitirmek",
+      "when": "pazartesi",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Gümüş",
+      "icon": "svg/tam-hafta.svg"
+    },
+    {
+      "id": "aralik-kardeleni",
+      "name": "Aralık Kardeleni",
+      "type": "aylik",
+      "group": "Aralık rozetleri",
+      "tier": "mevsim",
+      "month": 12,
+      "desc": "Kışın ortasında bile açtın: Aralık'ta 20 gün ders yaptın.",
+      "rule": {
+        "metric": "monthActiveDays",
+        "op": "gte",
+        "value": 20
+      },
+      "ruleText": "Aralık ayı içinde en az 20 farklı günde ders bitirmek",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Mevsim",
+      "icon": "svg/aralik-kardeleni.svg"
+    },
+    {
+      "id": "aralik-kis-gunesi",
+      "name": "Kış Güneşi",
+      "type": "aylik",
+      "group": "Aralık rozetleri",
+      "tier": "mevsim",
+      "month": 12,
+      "desc": "Kısa günlerde 4.000 güneş topladın.",
+      "rule": {
+        "metric": "monthXp",
+        "op": "gte",
+        "value": 4000
+      },
+      "ruleText": "Aralık ayı içinde toplam 4.000 güneş (XP) kazanmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Mevsim",
+      "icon": "svg/aralik-kis-gunesi.svg"
+    },
+    {
+      "id": "aralik-kar-buketi",
+      "name": "Kar Buketi",
+      "type": "aylik",
+      "group": "Aralık rozetleri",
+      "tier": "mevsim",
+      "month": 12,
+      "desc": "Aralık'ta 10 çiçek açtırdın.",
+      "rule": {
+        "metric": "monthFlowers",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Aralık ayı içinde 10 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Mevsim",
+      "icon": "svg/aralik-kar-buketi.svg"
+    },
+    {
+      "id": "aralik-yil-sonu",
+      "name": "Yıl Sonu Çamı",
+      "type": "aylik",
+      "group": "Aralık rozetleri",
+      "tier": "mevsim",
+      "month": 12,
+      "desc": "Yılın son yedi gününün hepsinde buradaydın.",
+      "rule": {
+        "metric": "activeDaysBetween",
+        "from": "12-25",
+        "to": "12-31",
+        "op": "gte",
+        "value": 7
+      },
+      "ruleText": "25–31 Aralık arasındaki 7 günün hepsinde en az 1 ders bitirmek",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Mevsim",
+      "icon": "svg/aralik-yil-sonu.svg"
+    },
+    {
+      "id": "yilbasi-cicegi",
+      "name": "Yılbaşı Çiçeği",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "altin",
+      "banner": "YILBAŞI",
+      "desc": "Yeni yıla bahçende bir çiçekle girdin.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "12-31",
+          "to": "01-01"
+        }
+      },
+      "ruleText": "31 Aralık ya da 1 Ocak'ta en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Altın",
+      "icon": "svg/yilbasi-cicegi.svg"
+    },
+    {
+      "id": "anadil-cicegi",
+      "name": "Anadil Çiçeği",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "21 ŞUBAT",
+      "desc": "Dünya Anadili Günü'nde iki dil arasında köprü kurdun.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "02-21",
+          "to": "02-21"
+        }
+      },
+      "ruleText": "21 Şubat Dünya Anadili Günü'nde en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/anadil-cicegi.svg"
+    },
+    {
+      "id": "kalpli-cicek",
+      "name": "Kalpli Çiçek",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "efsane",
+      "banner": "14 ŞUBAT",
+      "desc": "Sevgililer Günü'nü yeni kelimelerle kutladın.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "02-14",
+          "to": "02-14"
+        }
+      },
+      "ruleText": "14 Şubat'ta en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Efsane",
+      "icon": "svg/kalpli-cicek.svg"
+    },
+    {
+      "id": "bayram-sekeri",
+      "name": "Bayram Şekeri",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "BAYRAM",
+      "desc": "Ramazan Bayramı'nda bahçeni tatlandırdın.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "byYear": {
+            "2027": [
+              "03-09",
+              "03-11"
+            ]
+          }
+        }
+      },
+      "ruleText": "Ramazan Bayramı günlerinde en az 1 çiçek açmak (2027: 9–11 Mart; tarih her yıl ayarlanır)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/bayram-sekeri.svg"
+    },
+    {
+      "id": "cocuk-bahcesi",
+      "name": "Çocuk Bahçesi",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "23 NİSAN",
+      "desc": "23 Nisan'da içindeki çocuğu uçurtma gibi uçurdun.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "04-23",
+          "to": "04-23"
+        }
+      },
+      "ruleText": "23 Nisan'da en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/cocuk-bahcesi.svg"
+    },
+    {
+      "id": "bayram-bahcesi",
+      "name": "Bayram Bahçesi",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "BAYRAM",
+      "desc": "Kurban Bayramı'nda bahçeni süsledin.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "byYear": {
+            "2027": [
+              "05-16",
+              "05-19"
+            ]
+          }
+        }
+      },
+      "ruleText": "Kurban Bayramı günlerinde en az 1 çiçek açmak (2027: 16–19 Mayıs; tarih her yıl ayarlanır)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/bayram-bahcesi.svg"
+    },
+    {
+      "id": "diller-bahcesi",
+      "name": "Diller Bahçesi",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "26 EYLÜL",
+      "desc": "Avrupa Diller Günü'nde dünyaya bir çiçek daha ektin.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "09-26",
+          "to": "09-26"
+        }
+      },
+      "ruleText": "26 Eylül Avrupa Diller Günü'nde en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/diller-bahcesi.svg"
+    },
+    {
+      "id": "cumhuriyet-cicegi",
+      "name": "Cumhuriyet Çiçeği",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "ozel",
+      "banner": "29 EKİM",
+      "desc": "Cumhuriyet Bayramı'nda bahçende kırmızı bir çiçek açtı.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "10-29",
+          "to": "10-29"
+        }
+      },
+      "ruleText": "29 Ekim'de en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Özel gün",
+      "icon": "svg/cumhuriyet-cicegi.svg"
+    },
+    {
+      "id": "ogretmenime-cicek",
+      "name": "Öğretmenime Çiçek",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "gumus",
+      "banner": "24 KASIM",
+      "desc": "Öğretmenler Günü'nde öğrendiklerinle bir çiçek verdin.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "from": "11-24",
+          "to": "11-24"
+        }
+      },
+      "ruleText": "24 Kasım'da en az 1 çiçek açmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Gümüş",
+      "icon": "svg/ogretmenime-cicek.svg"
+    },
+    {
+      "id": "pollangu-pastasi",
+      "name": "Pollangu Pastası",
+      "type": "ozelgun",
+      "group": "Özel günler",
+      "tier": "efsane",
+      "banner": "DOĞUM GÜNÜ",
+      "desc": "Pollangu'nun doğum gününde buradaydın.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 1,
+        "window": {
+          "config": "pollanguBirthday"
+        }
+      },
+      "ruleText": "Pollangu'nun doğum gününde en az 1 çiçek açmak (tarihi sen belirleyeceksin)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Efsane",
+      "icon": "svg/pollangu-pastasi.svg"
+    },
+    {
+      "id": "ilk-isik",
+      "name": "İlk Işık",
+      "type": "genel",
+      "group": "İlk gün",
+      "tier": "bronz",
+      "desc": "Bahçende ilk güneş doğdu. Hoş geldin!",
+      "rule": {
+        "metric": "lessonsCompleted",
+        "op": "gte",
+        "value": 1
+      },
+      "ruleText": "İlk dersi bitirmek (ilk yaprak)",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/ilk-isik.svg"
+    },
+    {
+      "id": "ilk-cicek",
+      "name": "İlk Çiçek",
+      "type": "genel",
+      "group": "İlk gün",
+      "tier": "bronz",
+      "desc": "İlk çiçeğin açtı. Sekiz yaprağın hepsi tamam!",
+      "rule": {
+        "metric": "flowersBloomed",
+        "op": "gte",
+        "value": 1
+      },
+      "ruleText": "İlk çiçeği açmak (8/8 yaprak)",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/ilk-cicek.svg"
+    },
+    {
+      "id": "gunun-buketi",
+      "name": "Günün Buketi",
+      "type": "genel",
+      "group": "İlk gün",
+      "tier": "gumus",
+      "desc": "Günlük hedefini tutturdun: bir günde 3 çiçek.",
+      "rule": {
+        "metric": "todayFlowers",
+        "op": "gte",
+        "value": 3
+      },
+      "ruleText": "Bir günde günlük hedefi tutturmak: 3 çiçek (24 yaprak)",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Gümüş",
+      "icon": "svg/gunun-buketi.svg"
+    },
+    {
+      "id": "ilk-damlalar",
+      "name": "İlk Damlalar",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "bronz",
+      "desc": "3 gün üst üste suladın. Yarın da gel!",
+      "rule": {
+        "metric": "streakDays",
+        "op": "gte",
+        "value": 3
+      },
+      "ruleText": "3 günlük sulama serisi",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/ilk-damlalar.svg"
+    },
+    {
+      "id": "yagmur-haftasi",
+      "name": "Yağmur Haftası",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "bronz",
+      "desc": "Bir hafta boyunca hiç kurumadın.",
+      "rule": {
+        "metric": "streakDays",
+        "op": "gte",
+        "value": 7
+      },
+      "ruleText": "7 günlük sulama serisi",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/yagmur-haftasi.svg"
+    },
+    {
+      "id": "yedi-gunluk-hasat",
+      "name": "Yedi Günlük Hasat",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "altin",
+      "desc": "7 gün üst üste günlük hedefini tuttun.",
+      "rule": {
+        "metric": "goalStreakDays",
+        "op": "gte",
+        "value": 7
+      },
+      "ruleText": "7 gün üst üste günlük hedefi (3 çiçek) tutturmak",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Altın",
+      "icon": "svg/yedi-gunluk-hasat.svg"
+    },
+    {
+      "id": "bereketli-ay",
+      "name": "Bereketli Ay",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "gumus",
+      "desc": "30 gün kesintisiz! Toprağın artık bereketli.",
+      "rule": {
+        "metric": "streakDays",
+        "op": "gte",
+        "value": 30
+      },
+      "ruleText": "30 günlük sulama serisi",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Gümüş",
+      "icon": "svg/bereketli-ay.svg"
+    },
+    {
+      "id": "akan-nehir",
+      "name": "Akan Nehir",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "altin",
+      "desc": "100 gündür akıyorsun. Durdurulamazsın.",
+      "rule": {
+        "metric": "streakDays",
+        "op": "gte",
+        "value": 100
+      },
+      "ruleText": "100 günlük sulama serisi",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Altın",
+      "icon": "svg/akan-nehir.svg"
+    },
+    {
+      "id": "bitmeyen-kaynak",
+      "name": "Bitmeyen Kaynak",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "efsane",
+      "desc": "Bir yıl boyunca her gün. Sen artık bir kaynaksın.",
+      "rule": {
+        "metric": "streakDays",
+        "op": "gte",
+        "value": 365
+      },
+      "ruleText": "365 günlük sulama serisi",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Efsane",
+      "icon": "svg/bitmeyen-kaynak.svg"
+    },
+    {
+      "id": "yeniden-filizlen",
+      "name": "Yeniden Filizlen",
+      "type": "genel",
+      "group": "Sulama serisi",
+      "tier": "gumus",
+      "desc": "Ara verdin ama geri döndün. Kökler hep oradaydı.",
+      "rule": {
+        "metric": "returnGapDays",
+        "op": "gte",
+        "value": 7
+      },
+      "ruleText": "En az 7 gün ara verdikten sonra geri dönüp bir ders bitirmek",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": true,
+      "tierLabel": "Gümüş",
+      "icon": "svg/yeniden-filizlen.svg"
+    },
+    {
+      "id": "ilk-buket",
+      "name": "İlk Buket",
+      "type": "genel",
+      "group": "Açılan çiçek",
+      "tier": "bronz",
+      "desc": "10 çiçek açtırdın, artık bir buketin var.",
+      "rule": {
+        "metric": "flowersBloomed",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Toplam 10 açılan çiçek",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/ilk-buket.svg"
+    },
+    {
+      "id": "cicek-tarhi",
+      "name": "Çiçek Tarhı",
+      "type": "genel",
+      "group": "Açılan çiçek",
+      "tier": "altin",
+      "desc": "100 çiçek! Bahçende sıra sıra renkler var.",
+      "rule": {
+        "metric": "flowersBloomed",
+        "op": "gte",
+        "value": 100
+      },
+      "ruleText": "Toplam 100 açılan çiçek",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Altın",
+      "icon": "svg/cicek-tarhi.svg"
+    },
+    {
+      "id": "butun-bahce",
+      "name": "Bütün Bahçe",
+      "type": "genel",
+      "group": "Açılan çiçek",
+      "tier": "efsane",
+      "desc": "450 çiçeğin hepsi açtı. Tohumdan ormana bütün bahçe senin.",
+      "rule": {
+        "metric": "flowersBloomed",
+        "op": "gte",
+        "value": 450
+      },
+      "ruleText": "450 çiçeğin hepsini açmak (5 seviye × 90)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Efsane",
+      "icon": "svg/butun-bahce.svg"
+    },
+    {
+      "id": "seviye-tohum",
+      "name": "Tohum Yolu",
+      "type": "genel",
+      "group": "Seviye",
+      "tier": "bronz",
+      "desc": "Tohum (A1) seviyesinde açtığın çiçekler. 4 kademe: 10, 30, 60 ve 90 çiçek.",
+      "rule": {
+        "metric": "levelFlowers",
+        "key": "tohum",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Tohum seviyesinde 10 / 30 / 60 / 90 çiçek açmak (her kademe ayrı kutlanır)",
+      "stages": [
+        {
+          "value": 10,
+          "tier": "bronz",
+          "title": "Ekildi",
+          "tierLabel": "Bronz"
+        },
+        {
+          "value": 30,
+          "tier": "gumus",
+          "title": "Büyüyor",
+          "tierLabel": "Gümüş"
+        },
+        {
+          "value": 60,
+          "tier": "altin",
+          "title": "Hasat",
+          "tierLabel": "Altın"
+        },
+        {
+          "value": 90,
+          "tier": "efsane",
+          "title": "Toprağı Yardın",
+          "tierLabel": "Efsane"
+        }
+      ],
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": [
+        "svg/seviye-tohum-1.svg",
+        "svg/seviye-tohum-2.svg",
+        "svg/seviye-tohum-3.svg",
+        "svg/seviye-tohum-4.svg"
+      ]
+    },
+    {
+      "id": "seviye-filiz",
+      "name": "Filiz Yolu",
+      "type": "genel",
+      "group": "Seviye",
+      "tier": "bronz",
+      "desc": "Filiz (A2) seviyesinde açtığın çiçekler. 4 kademe: 10, 30, 60 ve 90 çiçek.",
+      "rule": {
+        "metric": "levelFlowers",
+        "key": "filiz",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Filiz seviyesinde 10 / 30 / 60 / 90 çiçek açmak (her kademe ayrı kutlanır)",
+      "stages": [
+        {
+          "value": 10,
+          "tier": "bronz",
+          "title": "Ekildi",
+          "tierLabel": "Bronz"
+        },
+        {
+          "value": 30,
+          "tier": "gumus",
+          "title": "Büyüyor",
+          "tierLabel": "Gümüş"
+        },
+        {
+          "value": 60,
+          "tier": "altin",
+          "title": "Hasat",
+          "tierLabel": "Altın"
+        },
+        {
+          "value": 90,
+          "tier": "efsane",
+          "title": "Yapraklandın",
+          "tierLabel": "Efsane"
+        }
+      ],
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": [
+        "svg/seviye-filiz-1.svg",
+        "svg/seviye-filiz-2.svg",
+        "svg/seviye-filiz-3.svg",
+        "svg/seviye-filiz-4.svg"
+      ]
+    },
+    {
+      "id": "seviye-cicek",
+      "name": "Çiçek Yolu",
+      "type": "genel",
+      "group": "Seviye",
+      "tier": "bronz",
+      "desc": "Çiçek (B1) seviyesinde açtığın çiçekler. 4 kademe: 10, 30, 60 ve 90 çiçek.",
+      "rule": {
+        "metric": "levelFlowers",
+        "key": "cicek",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Çiçek seviyesinde 10 / 30 / 60 / 90 çiçek açmak (her kademe ayrı kutlanır)",
+      "stages": [
+        {
+          "value": 10,
+          "tier": "bronz",
+          "title": "Ekildi",
+          "tierLabel": "Bronz"
+        },
+        {
+          "value": 30,
+          "tier": "gumus",
+          "title": "Büyüyor",
+          "tierLabel": "Gümüş"
+        },
+        {
+          "value": 60,
+          "tier": "altin",
+          "title": "Hasat",
+          "tierLabel": "Altın"
+        },
+        {
+          "value": 90,
+          "tier": "efsane",
+          "title": "Tam Açtın",
+          "tierLabel": "Efsane"
+        }
+      ],
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": [
+        "svg/seviye-cicek-1.svg",
+        "svg/seviye-cicek-2.svg",
+        "svg/seviye-cicek-3.svg",
+        "svg/seviye-cicek-4.svg"
+      ]
+    },
+    {
+      "id": "seviye-agac",
+      "name": "Ağaç Yolu",
+      "type": "genel",
+      "group": "Seviye",
+      "tier": "bronz",
+      "desc": "Ağaç (B2) seviyesinde açtığın çiçekler. 4 kademe: 10, 30, 60 ve 90 çiçek.",
+      "rule": {
+        "metric": "levelFlowers",
+        "key": "agac",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Ağaç seviyesinde 10 / 30 / 60 / 90 çiçek açmak (her kademe ayrı kutlanır)",
+      "stages": [
+        {
+          "value": 10,
+          "tier": "bronz",
+          "title": "Ekildi",
+          "tierLabel": "Bronz"
+        },
+        {
+          "value": 30,
+          "tier": "gumus",
+          "title": "Büyüyor",
+          "tierLabel": "Gümüş"
+        },
+        {
+          "value": 60,
+          "tier": "altin",
+          "title": "Hasat",
+          "tierLabel": "Altın"
+        },
+        {
+          "value": 90,
+          "tier": "efsane",
+          "title": "Kök Saldın",
+          "tierLabel": "Efsane"
+        }
+      ],
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": [
+        "svg/seviye-agac-1.svg",
+        "svg/seviye-agac-2.svg",
+        "svg/seviye-agac-3.svg",
+        "svg/seviye-agac-4.svg"
+      ]
+    },
+    {
+      "id": "seviye-orman",
+      "name": "Orman Yolu",
+      "type": "genel",
+      "group": "Seviye",
+      "tier": "bronz",
+      "desc": "Orman (C1) seviyesinde açtığın çiçekler. 4 kademe: 10, 30, 60 ve 90 çiçek.",
+      "rule": {
+        "metric": "levelFlowers",
+        "key": "orman",
+        "op": "gte",
+        "value": 10
+      },
+      "ruleText": "Orman seviyesinde 10 / 30 / 60 / 90 çiçek açmak (her kademe ayrı kutlanır)",
+      "stages": [
+        {
+          "value": 10,
+          "tier": "bronz",
+          "title": "Ekildi",
+          "tierLabel": "Bronz"
+        },
+        {
+          "value": 30,
+          "tier": "gumus",
+          "title": "Büyüyor",
+          "tierLabel": "Gümüş"
+        },
+        {
+          "value": 60,
+          "tier": "altin",
+          "title": "Hasat",
+          "tierLabel": "Altın"
+        },
+        {
+          "value": 90,
+          "tier": "efsane",
+          "title": "Orman Oldun",
+          "tierLabel": "Efsane"
+        }
+      ],
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": [
+        "svg/seviye-orman-1.svg",
+        "svg/seviye-orman-2.svg",
+        "svg/seviye-orman-3.svg",
+        "svg/seviye-orman-4.svg"
+      ]
+    },
+    {
+      "id": "gunesli-sabah",
+      "name": "Güneşli Sabah",
+      "type": "genel",
+      "group": "Güneş (toplam XP)",
+      "tier": "bronz",
+      "desc": "1.000 güneşi geçtin.",
+      "rule": {
+        "metric": "totalXp",
+        "op": "gte",
+        "value": 1000
+      },
+      "ruleText": "Toplam 1.000 güneş (XP)",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/gunesli-sabah.svg"
+    },
+    {
+      "id": "ogle-gunesi",
+      "name": "Öğle Güneşi",
+      "type": "genel",
+      "group": "Güneş (toplam XP)",
+      "tier": "gumus",
+      "desc": "5.000 güneş! Bahçen tam tepeden ışık alıyor.",
+      "rule": {
+        "metric": "totalXp",
+        "op": "gte",
+        "value": 5000
+      },
+      "ruleText": "Toplam 5.000 güneş (XP)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Gümüş",
+      "icon": "svg/ogle-gunesi.svg"
+    },
+    {
+      "id": "altin-gunes",
+      "name": "Altın Güneş",
+      "type": "genel",
+      "group": "Güneş (toplam XP)",
+      "tier": "altin",
+      "desc": "15.000 güneş topladın.",
+      "rule": {
+        "metric": "totalXp",
+        "op": "gte",
+        "value": 15000
+      },
+      "ruleText": "Toplam 15.000 güneş (XP)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Altın",
+      "icon": "svg/altin-gunes.svg"
+    },
+    {
+      "id": "gunes-bahcesi",
+      "name": "Güneş Bahçesi",
+      "type": "genel",
+      "group": "Güneş (toplam XP)",
+      "tier": "efsane",
+      "desc": "50.000 güneş. Bahçen artık kendi ışığını yayıyor.",
+      "rule": {
+        "metric": "totalXp",
+        "op": "gte",
+        "value": 50000
+      },
+      "ruleText": "Toplam 50.000 güneş (XP)",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Efsane",
+      "icon": "svg/gunes-bahcesi.svg"
+    },
+    {
+      "id": "kelime-fidani",
+      "name": "Kelime Fidanı",
+      "type": "genel",
+      "group": "Kelime Bahçem",
+      "tier": "bronz",
+      "desc": "Kelime bahçende 100 kelime filizlendi.",
+      "rule": {
+        "metric": "vocabCount",
+        "op": "gte",
+        "value": 100
+      },
+      "ruleText": "Kelime Bahçem'de 100 kelime",
+      "when": "ders_sonu",
+      "notify": false,
+      "repeatable": false,
+      "tierLabel": "Bronz",
+      "icon": "svg/kelime-fidani.svg"
+    },
+    {
+      "id": "kelime-korusu",
+      "name": "Kelime Korusu",
+      "type": "genel",
+      "group": "Kelime Bahçem",
+      "tier": "gumus",
+      "desc": "500 kelime! Artık küçük bir koru oldun.",
+      "rule": {
+        "metric": "vocabCount",
+        "op": "gte",
+        "value": 500
+      },
+      "ruleText": "Kelime Bahçem'de 500 kelime",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Gümüş",
+      "icon": "svg/kelime-korusu.svg"
+    },
+    {
+      "id": "kelime-ormani",
+      "name": "Kelime Ormanı",
+      "type": "genel",
+      "group": "Kelime Bahçem",
+      "tier": "altin",
+      "desc": "1.000 kelimelik bir orman büyüttün.",
+      "rule": {
+        "metric": "vocabCount",
+        "op": "gte",
+        "value": 1000
+      },
+      "ruleText": "Kelime Bahçem'de 1.000 kelime",
+      "when": "ders_sonu",
+      "notify": true,
+      "repeatable": false,
+      "tierLabel": "Altın",
+      "icon": "svg/kelime-ormani.svg"
+    }
+  ],
+  "monthThemes": [
+    {
+      "month": 1,
+      "key": "ocak",
+      "ay": "Ocak",
+      "cicek": "Kış Yasemini",
+      "mevsim": "Kış",
+      "renk": "#f3cf5e",
+      "ozelGun": "Yılbaşı Çiçeği (1 Ocak)",
+      "rozetler": {
+        "gun": "Ocak Yasemini",
+        "xp": "Kış Güneşi",
+        "cicek": "Ocak Buketi"
+      }
+    },
+    {
+      "month": 2,
+      "key": "subat",
+      "ay": "Şubat",
+      "cicek": "Çiğdem",
+      "mevsim": "Kış",
+      "renk": "#b8a2df",
+      "ozelGun": "Kalpli Çiçek, Anadil Çiçeği",
+      "rozetler": {
+        "gun": "Şubat Çiğdemi",
+        "xp": "Kış Güneşi",
+        "cicek": "Şubat Buketi"
+      }
+    },
+    {
+      "month": 3,
+      "key": "mart",
+      "ay": "Mart",
+      "cicek": "Nergis",
+      "mevsim": "Bahar",
+      "renk": "#f5cf45",
+      "ozelGun": "Bayram Şekeri (2027)",
+      "rozetler": {
+        "gun": "Mart Nergisi",
+        "xp": "Bahar Güneşi",
+        "cicek": "Mart Buketi"
+      }
+    },
+    {
+      "month": 4,
+      "key": "nisan",
+      "ay": "Nisan",
+      "cicek": "Lale",
+      "mevsim": "Bahar",
+      "renk": "#ee5d6c",
+      "ozelGun": "Çocuk Bahçesi",
+      "rozetler": {
+        "gun": "Nisan Lalesi",
+        "xp": "Bahar Güneşi",
+        "cicek": "Nisan Buketi"
+      }
+    },
+    {
+      "month": 5,
+      "key": "mayis",
+      "ay": "Mayıs",
+      "cicek": "Gelincik",
+      "mevsim": "Bahar",
+      "renk": "#ef5a43",
+      "ozelGun": "Bayram Bahçesi (2027)",
+      "rozetler": {
+        "gun": "Mayıs Gelinciği",
+        "xp": "Bahar Güneşi",
+        "cicek": "Mayıs Buketi"
+      }
+    },
+    {
+      "month": 6,
+      "key": "haziran",
+      "ay": "Haziran",
+      "cicek": "Papatya",
+      "mevsim": "Yaz",
+      "renk": "#f4f1e6",
+      "ozelGun": "",
+      "rozetler": {
+        "gun": "Haziran Papatyası",
+        "xp": "Yaz Güneşi",
+        "cicek": "Haziran Buketi"
+      }
+    },
+    {
+      "month": 7,
+      "key": "temmuz",
+      "ay": "Temmuz",
+      "cicek": "Ayçiçeği",
+      "mevsim": "Yaz",
+      "renk": "#f7c12c",
+      "ozelGun": "",
+      "rozetler": {
+        "gun": "Temmuz Ayçiçeği",
+        "xp": "Yaz Güneşi",
+        "cicek": "Temmuz Buketi"
+      }
+    },
+    {
+      "month": 8,
+      "key": "agustos",
+      "ay": "Ağustos",
+      "cicek": "Lavanta",
+      "mevsim": "Yaz",
+      "renk": "#9c88d6",
+      "ozelGun": "",
+      "rozetler": {
+        "gun": "Ağustos Lavantası",
+        "xp": "Yaz Güneşi",
+        "cicek": "Ağustos Buketi"
+      }
+    },
+    {
+      "month": 9,
+      "key": "eylul",
+      "ay": "Eylül",
+      "cicek": "Yıldız Çiçeği",
+      "mevsim": "Güz",
+      "renk": "#8e9ade",
+      "ozelGun": "Diller Bahçesi",
+      "rozetler": {
+        "gun": "Eylül Yıldız Çiçeği",
+        "xp": "Güz Güneşi",
+        "cicek": "Eylül Buketi"
+      }
+    },
+    {
+      "month": 10,
+      "key": "ekim",
+      "ay": "Ekim",
+      "cicek": "Siklamen",
+      "mevsim": "Güz",
+      "renk": "#e2669b",
+      "ozelGun": "Cumhuriyet Çiçeği",
+      "rozetler": {
+        "gun": "Ekim Siklameni",
+        "xp": "Güz Güneşi",
+        "cicek": "Ekim Buketi"
+      }
+    },
+    {
+      "month": 11,
+      "key": "kasim",
+      "ay": "Kasım",
+      "cicek": "Kasımpatı",
+      "mevsim": "Güz",
+      "renk": "#e98b3b",
+      "ozelGun": "Öğretmenime Çiçek",
+      "rozetler": {
+        "gun": "Kasımpatı",
+        "xp": "Güz Güneşi",
+        "cicek": "Kasım Buketi"
+      }
+    },
+    {
+      "month": 12,
+      "key": "aralik",
+      "ay": "Aralık",
+      "cicek": "Kardelen",
+      "mevsim": "Kış",
+      "renk": "#a9d8e6",
+      "ozelGun": "Yılbaşı Çiçeği (31 Aralık)",
+      "rozetler": {
+        "gun": "Aralık Kardeleni",
+        "xp": "Kış Güneşi",
+        "cicek": "Kar Buketi",
+        "ozel": "Yıl Sonu Çamı"
+      }
+    }
+  ]
+}
