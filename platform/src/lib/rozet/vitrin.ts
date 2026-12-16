@@ -5,9 +5,6 @@
 import { anahtardanKimlik, deger, dileBagliMi, ROZET_AYARI, ROZETLER, type Rozet, type RozetVerisi } from "./rozet";
 import type { RozetKaydi } from "./rozetKaydi";
 
-/** Henüz verisi tutulmayan ölçütler: bu rozetler vitrinde gösterilmez (lig sıraları). */
-const SAKLI_OLCUTLER = new Set(["weekRankFinal", "weekRankGain"]);
-
 export type VitrinOgesi = {
   rozet: Rozet;
   /** Görsel kimliği (kademede `id@n`). */
@@ -26,9 +23,8 @@ export type VitrinOgesi = {
 
 export type VitrinGrubu = { ad: string; ogeler: VitrinOgesi[] };
 
-/** Rozet vitrinde görünür mü: lig rozetleri ve tarihi belirlenmemiş doğum günü gizli; ay rozetleri yalnız o ay (ya da kazanıldıysa). */
+/** Rozet vitrinde görünür mü: tarihi belirlenmemiş doğum günü gizli; ay rozetleri yalnız o ay (ya da kazanıldıysa). */
 function gorunur(b: Rozet, ay: number, kazanildi: boolean): boolean {
-  if (SAKLI_OLCUTLER.has(b.rule.metric)) return false;
   if (b.rule.window?.config && !ROZET_AYARI[b.rule.window.config]) return false;
   if (b.month && b.month !== ay && !kazanildi) return false;
   return true;
@@ -38,7 +34,7 @@ function gorunur(b: Rozet, ay: number, kazanildi: boolean): boolean {
 const TUR_SIRASI: Record<Rozet["type"], number> = { genel: 0, haftalik: 1, aylik: 2, ozelgun: 3 };
 
 /** Etkin dilde görünen kayıt: dile bağlı rozetlerin anahtarlarından dil öneki atılır, başka dilinkiler düşer. */
-function dildeKayit(kayit: RozetKaydi | undefined, dil: string): Record<string, string> {
+export function dildeKayit(kayit: RozetKaydi | undefined, dil: string): Record<string, string> {
   const o: Record<string, string> = {};
   for (const [a, t] of Object.entries(kayit?.k ?? {})) {
     const on = /^([a-z]{2,3}):/.exec(a);

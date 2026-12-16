@@ -1,8 +1,8 @@
 "use server";
 
-import { ligVerisi } from "@/lib/lig/sunucu";
+import { ligGecmisi, ligVerisi } from "@/lib/lig/sunucu";
 import { oturumKullanicisi } from "@/lib/oturum/sunucu";
-import type { LigTuru, LigVerisi } from "@/lib/lig/lig";
+import type { HaftaSirasi, LigTuru, LigVerisi } from "@/lib/lig/lig";
 
 export type LigCevabi = {
   veri: LigVerisi;
@@ -18,6 +18,21 @@ export async function ligGetir(): Promise<LigCevabi> {
     return { veri, ben: k ? { uid: k.uid, deger: benimSunucuDegerim } : null };
   } catch (e) {
     console.error("ligGetir", (e as Error).message);
+    return null;
+  }
+}
+
+/**
+ * Girişli kullanıcının biten son haftalardaki lig sırası (lig rozetleri ve özet kartı için).
+ * Misafirde boş liste; sunucu hatasında `null` (haftalık denetim sonraki açılışa kalır).
+ */
+export async function gecmisLigGetir(): Promise<HaftaSirasi[] | null> {
+  try {
+    const k = await oturumKullanicisi();
+    if (!k) return [];
+    return await ligGecmisi(k.uid);
+  } catch (e) {
+    console.error("gecmisLigGetir", (e as Error).message);
     return null;
   }
 }

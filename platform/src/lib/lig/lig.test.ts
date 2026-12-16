@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { avatarBul, avatarGecerliMi, avatarOner, AVATARLAR } from "./avatarlar";
 import {
+  gecmisHaftaBaslari,
   gorunenAd,
   guncelSeri,
   haftaBasi,
+  haftaSirasi,
+  haftaTablosu,
+  haftaXp,
   haftalikXp,
   kendiniYerlestir,
   ligAyarCoz,
@@ -109,5 +113,38 @@ describe("sıralama", () => {
     const y = kendiniYerlestir(v.hafta, { uid: "u14", ad: "U14", avatar: "pollangu", deger: 200 }, 150);
     expect(y.sira).toBe(1);
     expect(y.ustSirayaFark).toBeNull();
+  });
+});
+
+describe("geçmiş haftalar", () => {
+  const pzt = gun("2026-12-07");
+  const istat = (x: number, d = pzt) => ({ [d]: { x }, [d + 6]: { x: 1 } });
+  const girdiler = [
+    { uid: "a", istat: istat(99) },
+    { uid: "b", istat: istat(49) },
+    { uid: "c", istat: istat(49) },
+    { uid: "d", istat: istat(9) },
+    { uid: "gizli", gizli: true, istat: istat(500) },
+    { uid: "gecen", istat: istat(300, pzt - 7) },
+    { uid: "yok", istat: undefined },
+  ];
+
+  it("haftanın XP'si pazartesiden pazara 7 gün", () => {
+    expect(haftaXp({ [pzt - 1]: { x: 5 }, [pzt]: { x: 2 }, [pzt + 6]: { x: 3 }, [pzt + 7]: { x: 9 } }, pzt)).toBe(5);
+  });
+
+  it("final sıra: eşit XP aynı sıra; gizliler ve XP'siz olanlar listede değil, oyuncu sayılmaz", () => {
+    const t = haftaTablosu(girdiler, pzt);
+    expect(haftaSirasi(t, "a")).toEqual({ bas: pzt, sira: 1, oyuncu: 4 });
+    expect(haftaSirasi(t, "b")).toEqual({ bas: pzt, sira: 2, oyuncu: 4 });
+    expect(haftaSirasi(t, "c").sira).toBe(2);
+    expect(haftaSirasi(t, "d").sira).toBe(4);
+    expect(haftaSirasi(t, "gizli").sira).toBeNull();
+    expect(haftaSirasi(t, "gecen").sira).toBeNull();
+    expect(haftaSirasi(haftaTablosu(girdiler, pzt - 7), "gecen")).toEqual({ bas: pzt - 7, sira: 1, oyuncu: 1 });
+  });
+
+  it("bu haftadan önceki 6 haftanın pazartesileri", () => {
+    expect(gecmisHaftaBaslari(gun("2026-12-16"))).toEqual([0, 1, 2, 3, 4, 5].map((i) => gun("2026-12-07") - 7 * i));
   });
 });

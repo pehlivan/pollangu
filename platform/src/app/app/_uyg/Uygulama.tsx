@@ -33,7 +33,10 @@ import {
   bulutaBaglan,
   cikisaHazirla,
   guncelle,
+  donemOzetiHazirla,
+  haftalikDenetimBekliyor,
   haftalikRozetDenetle,
+  ozetGorulduMu,
   kayitYaz,
   kelimeleriEkle,
   sifirla,
@@ -41,7 +44,9 @@ import {
   type BulutDurumu,
 } from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
-import { RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
+import { OzetKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
+import { gecmisLigGetir } from "./ligEylem";
+import { ozetDonemi, type DonemOzeti } from "@/lib/rozet/ozet";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
 import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
@@ -217,11 +222,32 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     );
   }, [kayit, paket]);
 
-  // Haftanın ilk açılışında geçen haftanın rozetleri (Tam Hafta) denetlenir; haftada bir kez çalışır.
-  const yuklendi = !!kayit;
+  // Haftanın ilk açılışında geçen haftanın rozetleri (Tam Hafta; girişliyse lig rozetleri) denetlenir,
+  // pazartesi ve ayın 1'inde özet kartı hazırlanır. Geçmiş lig sırası yalnız gerektiğinde istenir.
+  const [ozet, setOzet] = useState<DonemOzeti | null>(null);
+  const yuklendi = !!kayit && !!paket;
+  const hesapBelli = hesap !== undefined;
   useEffect(() => {
-    if (yuklendi) haftalikRozetDenetle();
-  }, [yuklendi]);
+    if (!yuklendi || !hesapBelli || !paket) return;
+    let iptal = false;
+    const simdi = new Date();
+    // Deneme: /app?ozet=hafta ya da ?ozet=ay kartı günü beklemeden gösterir.
+    const zorla = new URLSearchParams(location.search).get("ozet");
+    const donem = ozetDonemi(simdi, zorla === "hafta" || zorla === "ay" ? zorla : undefined);
+    const ozetGerek = !!donem && (!!zorla || !ozetGorulduMu(donem.anahtar));
+    const ligGerek = !!uid && (haftalikDenetimBekliyor() || ozetGerek);
+    (ligGerek ? gecmisLigGetir() : Promise.resolve([])).then((lig) => {
+      if (iptal) return;
+      haftalikRozetDenetle(lig);
+      if (donem && ozetGerek)
+        setOzet(donemOzetiHazirla(paket, simdi, donem, lig ?? undefined, { konusmaYok: konusmaKullanilamaz() }));
+    });
+    return () => {
+      iptal = true;
+    };
+    // Paket yalnız "sıradaki rozet" için okunur; dil değişince yeniden çalışması gerekmez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [yuklendi, hesapBelli, uid]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
   if (!kayit || !paket || (hesap === undefined && !kayit.guest))
@@ -712,6 +738,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         </nav>
       )}
       <RozetKutlama />
+      {ozet && <OzetKarti ozet={ozet} onKapat={() => setOzet(null)} />}
       {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>

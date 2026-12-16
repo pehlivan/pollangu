@@ -126,6 +126,31 @@ describe("rozet kaydı", () => {
     expect(haftalikRozetler({ xp: 0, done: {}, rozet: r.kayit }, pzt).yeniler).toEqual([]);
   });
 
+  it("lig rozetleri: final sıra ve oyuncu sayısı geçen haftadan, yükseliş önceki haftaya göre", () => {
+    const pzt = new Date(2026, 11, 21, 9);
+    const gecenPzt = gunNo(new Date(2026, 11, 14));
+    const g = (): RozetGirdisi => ({ xp: 0, done: {}, rozet: { k: {}, w: "2026-W51" } });
+    const lig = (sira: number | null, oyuncu: number, onceki?: number) => [
+      { bas: gecenPzt, sira, oyuncu },
+      { bas: gecenPzt - 7, sira: onceki ?? null, oyuncu },
+    ];
+    const birinci = haftalikRozetler(g(), pzt, lig(1, 5, 4));
+    expect(birinci.yeniler.sort()).toEqual(["podyum-cicegi", "yukselen-filiz", "zirve-cicegi"]);
+    expect(birinci.kayit.k["zirve-cicegi-2026-W51"]).toBe("2026-12-21");
+    // 5 kişiden az ligde Zirve ve Podyum yok; yükseliş yine sayılır.
+    expect(haftalikRozetler(g(), pzt, lig(1, 4, 6)).yeniler).toEqual(["yukselen-filiz"]);
+    expect(haftalikRozetler(g(), pzt, lig(3, 8, 5)).yeniler).toEqual(["podyum-cicegi"]);
+    // Listede değilse (gizli ya da XP'siz) lig rozeti yok.
+    expect(haftalikRozetler(g(), pzt, lig(null, 8, 9)).yeniler).toEqual([]);
+    expect(haftalikRozetler(g(), pzt, []).kayit.w).toBe("2026-W52");
+  });
+
+  it("sunucu hatasında (lig null) hafta işaretlenmez, sonraki açılışta yeniden denenir", () => {
+    const kayit = { k: {}, w: "2026-W51" };
+    const r = haftalikRozetler({ xp: 0, done: {}, rozet: kayit }, new Date(2026, 11, 21, 9), null);
+    expect(r).toEqual({ kayit, yeniler: [] });
+  });
+
   it("kutlama başlığı kademe adını verir", () => {
     expect(kutlamaBasligi("seviye-tohum@2")).toBe("Büyüyor");
     expect(kutlamaBasligi("ilk-cicek")).toBe("İlk Çiçek");
@@ -135,10 +160,12 @@ describe("rozet kaydı", () => {
 describe("rozet vitrini", () => {
   const v = rozetVerisi({ xp: 1200, done: {} }, paket, simdi);
 
-  it("lig rozetleri gösterilmez, doğum günü ve yeni özel günler görünür; genel rozetler önce", () => {
+  it("lig rozetleri, doğum günü ve yeni özel günler görünür; genel rozetler önce", () => {
     const gruplar = rozetVitrini(undefined, v, "en");
     const idler = gruplar.flatMap((g) => g.ogeler.map((o) => o.rozet.id));
-    expect(idler).not.toContain("zirve-cicegi");
+    expect(idler).toEqual(expect.arrayContaining(["zirve-cicegi", "podyum-cicegi", "yukselen-filiz"]));
+    const zirve = gruplar.flatMap((g) => g.ogeler).find((o) => o.rozet.id === "zirve-cicegi");
+    expect(zirve?.ilerleme).toBeUndefined();
     expect(idler).toEqual(expect.arrayContaining(["pollangu-pastasi", "dayanisma-cicegi", "zafer-defnesi"]));
     expect(idler).toContain("aralik-kardeleni");
     expect(gruplar[0]!.ad).toBe("İlk gün");

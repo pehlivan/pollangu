@@ -6,7 +6,8 @@ import { rozetBul, rozetGorseli } from "@/lib/rozet/rozet";
 import { kutlamaBasligi, rozetVerisi } from "@/lib/rozet/rozetKaydi";
 import { kazanilanSayisi, rozetVitrini, type VitrinOgesi } from "@/lib/rozet/vitrin";
 import type { Kayit } from "@/lib/uygulama/kayit";
-import { kutlamaKapat, useKutlamalar } from "./depo";
+import type { DonemOzeti } from "@/lib/rozet/ozet";
+import { kutlamaKapat, ozetGoruldu, useKutlamalar } from "./depo";
 import { konusmaKullanilamaz } from "./ses";
 
 const tarihYaz = (t: string) =>
@@ -160,6 +161,63 @@ export function RozetKutlama() {
         <p>{b.desc}</p>
         <button className="btn" onClick={kutlamaKapat} autoFocus>
           {sira.length > 1 ? "Sıradaki rozet" : "Devam"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Özet kartı: pazartesi geçen hafta, ayın 1'inde geçen ay. Rozet kutlamaları bitince gösterilir;
+ * kapatılınca bu cihazda o dönem için bir daha çıkmaz.
+ */
+export function OzetKarti({ ozet, onKapat }: { ozet: DonemOzeti; onKapat: () => void }) {
+  const sira = useKutlamalar();
+  if (sira.length) return null;
+  const kapat = () => {
+    ozetGoruldu(ozet.anahtar);
+    onKapat();
+  };
+  return (
+    <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && kapat()} data-testid="ozet-karti">
+      <div className="mc rz-ozet" role="dialog" aria-modal="true" aria-label={ozet.baslik}>
+        <small className="rz-yeni">{ozet.tur === "ay" ? "AYLIK ÖZET" : "HAFTALIK ÖZET"}</small>
+        <h2>{ozet.baslik}</h2>
+        <p className="rz-kademe">{ozet.aralik}</p>
+        <div className="rz-ozet-sayilar">
+          <div>
+            <b data-testid="ozet-rozet">{sayiYaz(ozet.rozetSayisi)}</b>
+            rozet
+          </div>
+          <div>
+            <b>{sayiYaz(ozet.cicek)}</b>
+            çiçek 🌸
+          </div>
+          <div>
+            <b>{sayiYaz(ozet.gunes)}</b>
+            güneş ☀️
+          </div>
+          <div>
+            <b data-testid="ozet-sira">{ozet.enIyiSira ? `${ozet.enIyiSira.sira}.` : "–"}</b>
+            {ozet.enIyiSira ? `ligde en iyi sıra (${ozet.enIyiSira.oyuncu} kişi)` : "ligde sıra yok"}
+          </div>
+        </div>
+        {ozet.rozetler.length > 0 && (
+          <div className="rz-ozet-rozetler">
+            {ozet.rozetler.map((id, i) => (
+              <span key={`${id}-${i}`} title={rozetBul(id)?.name}>
+                <RozetResmi id={id} boyut={52} />
+              </span>
+            ))}
+          </div>
+        )}
+        {ozet.siradaki && (
+          <p className="rz-kural" data-testid="ozet-siradaki">
+            <b>Sıradaki rozet:</b> {ozet.siradaki.ad} · {sayiYaz(ozet.siradaki.kalan)} {ozet.siradaki.birim} kaldı
+          </p>
+        )}
+        <button className="btn" onClick={kapat} autoFocus>
+          Devam
         </button>
       </div>
     </div>
