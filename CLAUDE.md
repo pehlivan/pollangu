@@ -51,7 +51,8 @@ Renkler: teal #327585/#287677, krem #fff6be, pembe #F5829D/#fbb5c8, altın #FFCC
 - Seviye belirleme testi ("Ormana gir") hâlâ eski görünümde.
 - Yazma/konuşmada 2 yanlıştan sonra cümle gösterilir, yaprak XP'siz açılır.
 - Ağaç/Orman Türkçe çevirileri yer yer kalıp-vari; gözden geçirilmeli.
-- Gizlilik politikası sayfası yok; daha fazla dil çifti; oyunlaştırma (rozet, günlük hedef, lig, seviye ödülü).
+- Daha fazla dil çifti; oyunlaştırmada seviye ödülü. (Gizlilik sayfası, günlük hedef, lig, rozetler, özet kartı ve web push bildirimleri 2026-12'de yapıldı.)
+- Bayram rozetleri: sonraki yılların Ramazan/Kurban Bayramı tarihleri (2028 ve sonrası) 2027 içinde `icerik/kaynak/pollangu-rozetler.js` → `rule.window.byYear`'a eklenmeli (`npm run rozet:aktar`).
 - Gerçek Firebase girişi, Safari konuşma ve HTTPS zorunluluğu canlıda test edilmedi.
 
 ## Çalışma şekli
