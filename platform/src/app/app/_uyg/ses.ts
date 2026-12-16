@@ -13,7 +13,11 @@ export type Tanima = {
   onerror: ((e: { error?: string }) => void) | null;
   onstart: (() => void) | null;
   onend: (() => void) | null;
+  continuous?: boolean;
+  interimResults?: boolean;
   start(): void;
+  stop?(): void;
+  abort?(): void;
 };
 type TanimaSinifi = new () => Tanima;
 
@@ -199,10 +203,24 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
   }
 }
 
+/** Açık mikrofon oturumu: tarayıcı nesneyi bellekten atmasın diye tutulur, yenisinden önce kapatılır. */
+let acikTanima: { r: Tanima; sustur: () => void } | null = null;
+/** Mikrofon bu sürede sonuç vermezse oturum kapatılır ve "ses alınamadı" sayılır (ekran takılı kalmasın). */
+export const TANIMA_SURE_SINIRI_MS = 12000;
+
+function kapatTanima(r: Tanima) {
+  try {
+    r.abort?.();
+  } catch {
+    /* zaten kapalı */
+  }
+}
+
 /**
  * Mikrofonu dinler; olası tüm metinleri döner. `hata` hata koduyla (ör. "not-allowed", "no-speech")
  * yalnız bir kez çağrılır; sonuç gelmeden biten dinleme de "no-speech" sayılır.
- * `basladi`: mikrofon gerçekten açılınca.
+ * `basladi`: mikrofon gerçekten açılınca. Sonuç ya da hata gelince oturum hemen kapatılır;
+ * TANIMA_SURE_SINIRI_MS içinde hiçbir şey gelmezse "no-speech" sayılır (ekran takılı kalmaz).
  */
 export function dinle(
   dil: string,
@@ -212,21 +230,45 @@ export function dinle(
 ): boolean {
   const SR = tanimaSinifi();
   if (!SR) return false;
+  // Önceki oturum hâlâ açıksa (Safari sonuçtan sonra da dinlemeyi sürdürebiliyor; Chrome aynı anda
+  // ikinci oturumu sessizce bekletiyor) önce sessizce kapatılır: eski soru için mesaj çıkmaz.
+  acikTanima?.sustur();
   let bitti = false;
+  let r: Tanima | null = null;
+  let sure = 0;
+  const birak = () => {
+    clearTimeout(sure);
+    if (r) {
+      // Sonuç geldi ya da hata oldu: mikrofon hemen bırakılır, sıradaki cümle temiz başlar.
+      kapatTanima(r);
+      if (acikTanima?.r === r) acikTanima = null;
+    }
+  };
   const kapat = (f: () => void) => {
     if (bitti) return;
     bitti = true;
+    birak();
     f();
   };
   try {
     sesiDurdur(); // okuma sürerken mikrofon kendi sesini duymasın
-    const r = new SR();
+    r = new SR();
     r.lang = dil;
     r.maxAlternatives = 3;
-    r.onstart = () => basladi?.();
+    r.continuous = false;
+    r.interimResults = false;
+    r.onstart = () => !bitti && basladi?.();
     r.onresult = (e) => kapat(() => sonuc(Array.from(e.results[0] ?? [], (a) => a.transcript)));
     r.onerror = (e) => kapat(() => hata(e?.error));
     r.onend = () => kapat(() => hata("no-speech"));
+    acikTanima = {
+      r,
+      sustur: () => {
+        bitti = true;
+        birak();
+      },
+    };
+    sure = window.setTimeout(() => kapat(() => hata("no-speech")), TANIMA_SURE_SINIRI_MS);
     r.start();
   } catch {
     kapat(() => hata());

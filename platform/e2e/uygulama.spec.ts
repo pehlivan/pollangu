@@ -434,7 +434,7 @@ test("açılış: karşılama → Keşfet · Öğren · Yarat (tuş, geri, atla)
   expect(hatalar).toEqual([]);
 });
 
-test("konuşma: doğru cevap geri okunmaz, sıradaki cümlede mikrofon yine açılır ve tanır", async ({ page }) => {
+test("konuşma: doğru cevap geri okunur, sıradaki cümlede mikrofon yine açılır ve tanır", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
@@ -467,6 +467,9 @@ test("konuşma: doğru cevap geri okunmaz, sıradaki cümlede mikrofon yine aç�
         removeEventListener() {},
       },
     });
+    // Safari gibi: sonuçtan sonra mikrofon kendiliğinden bırakılmaz; mikrofon meşgulken başlatılan
+    // oturum hiç olay vermez (eskiden ikinci cümlede ekran "Dinliyorum…"da kalıyordu).
+    const mikrofon: { sahibi: unknown } = { sahibi: null };
     class SahteTanima {
       lang = "";
       maxAlternatives = 1;
@@ -475,12 +478,15 @@ test("konuşma: doğru cevap geri okunmaz, sıradaki cümlede mikrofon yine aç�
       onend: (() => void) | null = null;
       onstart: (() => void) | null = null;
       start() {
+        if (mikrofon.sahibi) return;
+        mikrofon.sahibi = this;
         w.__mikrofon++;
         setTimeout(() => this.onstart?.(), 10);
-        setTimeout(() => {
-          this.onresult?.({ results: [[{ transcript: w.__soyle }]] });
-          this.onend?.();
-        }, 50);
+        setTimeout(() => mikrofon.sahibi === this && this.onresult?.({ results: [[{ transcript: w.__soyle }]] }), 50);
+      }
+      abort() {
+        if (mikrofon.sahibi === this) mikrofon.sahibi = null;
+        this.onend?.();
       }
     }
     w.SpeechRecognition = SahteTanima;
@@ -499,12 +505,12 @@ test("konuşma: doğru cevap geri okunmaz, sıradaki cümlede mikrofon yine aç�
     await page.getByRole("button", { name: /Söyle/ }).click();
     await expect(page.locator(".fbox .ft")).toHaveText(cumle);
     await expect(page.locator(".fbox.ok")).toBeVisible();
-    // Gerçek öğrenci gibi bir an bekle (otomatik okuma 60 ms sonra başlardı).
+    // Gerçek öğrenci gibi bir an bekle (otomatik okuma 60 ms sonra başlar).
     await page.waitForTimeout(250);
   }
   expect(await page.evaluate(() => (window as unknown as { __mikrofon: number }).__mikrofon)).toBe(3);
-  // Konuşmada doğru cevap hoparlörden geri okunmaz (mikrofonla çakışmasın).
-  expect(await okunanSayisi()).toBe(once);
+  // Doğru cevap hoparlörden geri okunur (öğrenci doğrusunu duyar); mikrofon yine her seferinde açılır.
+  expect(await okunanSayisi()).toBe(once + 3);
   expect(hatalar).toEqual([]);
 });
 

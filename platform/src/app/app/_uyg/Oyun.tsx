@@ -224,9 +224,8 @@ function Oyun({
         setTamBonus(tb);
       }
       setKazanc((g) => g + xp + bonus + tb);
-      // Konuşmada öğrenci cümleyi zaten söyledi; geri okunmaz. Ayrıca bazı telefonlarda (iPhone Safari,
-      // bazı Android'ler) hoparlörden okuma sonrası ses tanıma sıradaki cümlede hiçbir şey duymuyor.
-      if (kayit.auto !== false && mod !== "speaking") {
+      // Konuşmada da doğru cümle geri okunur (öğrenci doğrusunu duyar); sıradaki "Söyle" önce okumayı durdurur.
+      if (kayit.auto !== false) {
         setOnayOkunuyor(true);
         soyle(tam, ses, () => setOnayOkunuyor(false));
       }
