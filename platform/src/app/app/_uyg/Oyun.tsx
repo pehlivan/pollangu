@@ -26,6 +26,8 @@ import {
   konusmaCalisti,
   konusmaHatasiKaydet,
   konusmaKullanilamaz,
+  mikrofonuAcikTut,
+  mikrofonuBirak,
   sesYokMesaji,
   soyle,
   tanimaHataMesaji,
@@ -185,6 +187,14 @@ function Oyun({
 
   // Son oynanan çiçeği hatırla ("Çiçek" sekmesi buradan devam eder).
   useEffect(() => guncelle((x) => ({ ...x, last: { lv: sv, k } })), [sv, k]);
+
+  // iPhone: Konuşma bölümündeyken mikrofon akışı açık tutulur; yoksa bir ses okunduktan sonra
+  // tanıma hiçbir şey duymuyor (bkz. ses.ts mikrofonuAcikTut). Başka cihazlarda bir şey yapmaz.
+  useEffect(() => {
+    if (mod !== "speaking" || tanisma || bitti) return;
+    mikrofonuAcikTut();
+    return mikrofonuBirak;
+  }, [mod, tanisma, bitti]);
 
   const bitmedi = idx < N;
   const simdiki = ogeler[sira[Math.min(idx, N - 1)]!]!;

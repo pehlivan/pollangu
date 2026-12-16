@@ -137,3 +137,47 @@ describe("mikrofon oturumu", () => {
     vi.useRealTimers();
   });
 });
+
+describe("iPhone'da mikrofonu açık tutma", () => {
+  function kur(ua: string) {
+    const durdurulan: number[] = [];
+    let istek = 0;
+    vi.stubGlobal("navigator", {
+      userAgent: ua,
+      maxTouchPoints: 5,
+      mediaDevices: {
+        getUserMedia: async () => {
+          const n = ++istek;
+          return { getTracks: () => [{ stop: () => durdurulan.push(n) }] };
+        },
+      },
+    });
+    vi.stubGlobal("location", { search: "" });
+    vi.stubGlobal("sessionStorage", { getItem: () => null, setItem() {} });
+    Object.assign(globalThis, { window: globalThis });
+    return { durdurulan, istekSayisi: () => istek };
+  }
+
+  it("iPhone'da Konuşmaya girince bir kez açılır, çıkınca bırakılır", async () => {
+    const { durdurulan, istekSayisi } = kur(UA.iphoneChrome);
+    const { mikrofonuAcikTut, mikrofonuBirak } = await import("./ses");
+    mikrofonuAcikTut();
+    mikrofonuAcikTut();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(istekSayisi()).toBe(1);
+    mikrofonuBirak();
+    expect(durdurulan).toEqual([1]);
+    vi.unstubAllGlobals();
+  });
+
+  it("bilgisayarda ve Android'de hiçbir şey yapmaz", async () => {
+    const { istekSayisi } = kur(UA.winChrome);
+    const { mikrofonuAcikTut, mikrofonuBirak, iosMu } = await import("./ses");
+    expect(iosMu(UA.android)).toBe(false);
+    mikrofonuAcikTut();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(istekSayisi()).toBe(0);
+    mikrofonuBirak();
+    vi.unstubAllGlobals();
+  });
+});

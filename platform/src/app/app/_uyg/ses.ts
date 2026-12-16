@@ -203,6 +203,58 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
   }
 }
 
+/**
+ * iPhone/iPad (WebKit): sayfada bir ses okununca telefon "yalnız çalma" ses moduna geçer ve ses tanıma
+ * sağırlaşır (dinliyor ama hiçbir şey tanımıyor). Konuşma bölümündeyken mikrofon akışı açık tutulursa
+ * telefon "kayıt ve çalma" modunda kalır: hem geri okuma çalar hem tanıma çalışır.
+ * Deneme için `?iosmik=0` bu davranışı kapatır (oturum boyunca hatırlanır).
+ */
+export function iosMu(ua = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return ua.includes("Macintosh") && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1;
+}
+
+function iosMikrofonKapali(): boolean {
+  try {
+    const p = new URLSearchParams(location.search).get("iosmik");
+    if (p !== null) sessionStorage.setItem("pl-iosmik", p);
+    return sessionStorage.getItem("pl-iosmik") === "0";
+  } catch {
+    return false;
+  }
+}
+
+let tutulanAkis: MediaStream | null = null;
+let akisIstegi: Promise<void> | null = null;
+let akisIstendi = false;
+
+/** iPhone'da Konuşma bölümüne girince çağrılır: mikrofon akışını açık tutar (başka cihazlarda bir şey yapmaz). */
+export function mikrofonuAcikTut(): void {
+  if (typeof window === "undefined" || !iosMu() || iosMikrofonKapali()) return;
+  akisIstendi = true;
+  if (tutulanAkis || akisIstegi || !navigator.mediaDevices?.getUserMedia) return;
+  akisIstegi = navigator.mediaDevices
+    .getUserMedia({ audio: true })
+    .then((a) => {
+      // Bu arada bölümden çıkıldıysa hemen bırak.
+      if (!akisIstendi) a.getTracks().forEach((t) => t.stop());
+      else tutulanAkis = a;
+    })
+    .catch(() => {
+      /* izin yoksa tanıma kendi hatasını gösterir */
+    })
+    .finally(() => {
+      akisIstegi = null;
+    });
+}
+
+/** Konuşma bölümünden çıkınca mikrofon akışı bırakılır. */
+export function mikrofonuBirak(): void {
+  akisIstendi = false;
+  tutulanAkis?.getTracks().forEach((t) => t.stop());
+  tutulanAkis = null;
+}
+
 /** Açık mikrofon oturumu: tarayıcı nesneyi bellekten atmasın diye tutulur, yenisinden önce kapatılır. */
 let acikTanima: { r: Tanima; sustur: () => void } | null = null;
 /** Mikrofon bu sürede sonuç vermezse oturum kapatılır ve "ses alınamadı" sayılır (ekran takılı kalmasın). */
