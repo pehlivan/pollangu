@@ -2,7 +2,20 @@ import "server-only";
 import { adminDb } from "@/lib/firebase/admin";
 import { kullaniciVerisi } from "@/lib/admin/sunucu/veri";
 import { gunNoTz } from "@/lib/admin/zaman";
-import { haftaBasi, haftalikXp, ligAyarCoz, siralamaKur, type LigAyari, type LigTuru, type LigVerisi } from "./lig";
+import {
+  gecmisHaftaBaslari,
+  haftaBasi,
+  haftaSirasi,
+  haftalikXp,
+  haftaTablosu,
+  ligAyarCoz,
+  siralamaKur,
+  type HaftaSirasi,
+  type HaftaTablosu,
+  type LigAyari,
+  type LigTuru,
+  type LigVerisi,
+} from "./lig";
 
 /**
  * Lig verisi sunucuda (firebase-admin) kurulur: kullanıcı belgeleri yönetici paneliyle aynı
@@ -13,7 +26,8 @@ import { haftaBasi, haftalikXp, ligAyarCoz, siralamaKur, type LigAyari, type Lig
 const SURE_MS = 5 * 60 * 1000;
 let onbellek: { zaman: number; veri: Promise<Lig> } | null = null;
 
-type Lig = { veri: LigVerisi; kisi: Map<string, Record<LigTuru, number>> };
+/** `gecmis`: biten son haftaların tabloları (lig rozetleri ve özet kartı; yeniden eskiye). */
+type Lig = { veri: LigVerisi; kisi: Map<string, Record<LigTuru, number>>; gecmis: HaftaTablosu[] };
 
 async function ayarlar(): Promise<Map<string, LigAyari>> {
   const db = adminDb();
@@ -39,7 +53,11 @@ async function topla(): Promise<Lig> {
       if (!a.g) kisi.set(o.uid, deger);
       return { uid: o.uid, ad: o.ad, ayar: a, deger };
     });
-  return { veri: siralamaKur(girdiler, haftaBasi(bugun), anlik.zaman), kisi };
+  const bulut = anlik.kullanicilar
+    .filter((o) => o.bulut)
+    .map((o) => ({ uid: o.uid, gizli: !!ayar.get(o.uid)?.g, istat: o.istat }));
+  const gecmis = gecmisHaftaBaslari(bugun).map((bas) => haftaTablosu(bulut, bas));
+  return { veri: siralamaKur(girdiler, haftaBasi(bugun), anlik.zaman), kisi, gecmis };
 }
 
 function lig(): Promise<Lig> {
@@ -56,4 +74,10 @@ function lig(): Promise<Lig> {
 export async function ligVerisi(uid: string | null) {
   const l = await lig();
   return { veri: l.veri, benimSunucuDegerim: uid ? (l.kisi.get(uid) ?? null) : null };
+}
+
+/** Kullanıcının biten son haftalardaki sırası (yeniden eskiye). Servis hesabı yoksa hata fırlatır. */
+export async function ligGecmisi(uid: string): Promise<HaftaSirasi[]> {
+  const l = await lig();
+  return l.gecmis.map((t) => haftaSirasi(t, uid));
 }

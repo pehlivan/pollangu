@@ -22,7 +22,9 @@ import { xpUygula } from "@/lib/uygulama/beceri";
 import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } from "@/lib/kelime/bahce";
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
-import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
+import { ligAyarCoz, type HaftaSirasi, type LigAyari } from "@/lib/lig/lig";
+import { donemOzeti, type Donem } from "@/lib/rozet/ozet";
+import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
@@ -404,11 +406,42 @@ export function dersSonuRozetDenetle(paket: PaketIskeleti, secenek?: PuanSeceneg
   if (yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...yeniler]);
 }
 
-/** Haftanın ilk açılışı: geçen haftanın rozetleri (Tam Hafta). */
-export function haftalikRozetDenetle() {
+/**
+ * Haftanın ilk açılışı: geçen haftanın rozetleri (Tam Hafta, lig rozetleri). `lig`: girişliyse
+ * sunucunun geçmiş sıraları (misafirde boş); `null` sunucu hatasıdır, denetim sonraki açılışa kalır.
+ */
+export function haftalikRozetDenetle(lig?: HaftaSirasi[] | null) {
   const k = oku();
-  const r = haftalikRozetler(k, new Date());
+  const r = haftalikRozetler(k, new Date(), lig);
   if (r.kayit === k.rozet) return;
   guncelle((x) => ({ ...x, rozet: r.kayit }));
   if (r.yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...r.yeniler]);
+}
+
+/** Haftalık denetim bu hafta yapılmadıysa `true` (geçmiş lig sırası gerekir). */
+export const haftalikDenetimBekliyor = () => oku().rozet?.w !== isoHafta(new Date());
+
+/* ---- Özet kartı: pazartesi geçen hafta, ayın 1'inde geçen ay; bu cihazda dönem başına bir kez. ---- */
+const OZET_ANAHTARI = "pl-ozet-goruldu";
+export function ozetGorulduMu(anahtar: string): boolean {
+  try {
+    return localStorage.getItem(OZET_ANAHTARI) === anahtar;
+  } catch {
+    return true;
+  }
+}
+/** Kaydın güncel hâliyle dönem özeti (bkz. lib/rozet/ozet.ts). */
+export const donemOzetiHazirla = (
+  paket: PaketIskeleti,
+  simdi: Date,
+  donem: Donem,
+  lig?: HaftaSirasi[],
+  secenek?: PuanSecenegi,
+) => donemOzeti(oku(), paket, simdi, donem, lig, secenek);
+export function ozetGoruldu(anahtar: string) {
+  try {
+    localStorage.setItem(OZET_ANAHTARI, anahtar);
+  } catch {
+    /* gizli sekme: kart yine kapanır */
+  }
 }

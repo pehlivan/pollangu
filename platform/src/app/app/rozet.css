@@ -167,3 +167,44 @@
     font-size: 0.85rem;
   }
 }
+
+/* Özet kartı (pazartesi geçen hafta, ayın 1'i geçen ay). */
+.pl-uyg .rz-ozet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+}
+.pl-uyg .rz-ozet-sayilar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 10px 0;
+}
+.pl-uyg .rz-ozet-sayilar div {
+  background: #f3f8f6;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.pl-uyg .rz-ozet-sayilar b {
+  display: block;
+  font:
+    400 1.6rem "Fjalla One",
+    sans-serif;
+  color: #287677;
+}
+.pl-uyg .rz-ozet-rozetler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.pl-uyg .rz-ozet .rz-ozet-rozetler img {
+  width: 52px;
+  height: 52px;
+}

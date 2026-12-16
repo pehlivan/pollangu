@@ -149,3 +149,52 @@ export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDe
     zirveyeFark: sira <= ZIRVE_SAYISI || onuncu === null ? null : onuncu - ben.deger + 1,
   };
 }
+
+/* ---- Geçmiş haftalar (lig rozetleri ve özet kartı) ----
+ * Haftanın final sırası saklanmaz: günlük XP 120 gün tutulduğu (`istat`) için geçmiş haftaların
+ * tablosu aynı veriden yeniden kurulur. Oyuncu = o hafta XP kazanmış ve sıralamada görünen kişi.
+ */
+
+/** Rozetler ve özet kartı için geriye dönük hesaplanan hafta sayısı. */
+export const GECMIS_HAFTA = 6;
+
+/** `bas` pazartesisiyle başlayan haftanın (7 gün) XP'si. */
+export function haftaXp(istat: Istat | undefined, bas: number): number {
+  let t = 0;
+  for (const [g, v] of Object.entries(istat ?? {})) {
+    const n = Number(g);
+    if (n >= bas && n < bas + 7) t += Math.max(0, Math.round(v?.x ?? 0));
+  }
+  return t;
+}
+
+/** Bir haftanın tablosu: herkesin XP'si (sıra hesabı için) ve listede olanların değerleri. */
+export type HaftaTablosu = { bas: number; xp: Map<string, number>; degerler: number[] };
+
+/** Kullanıcının geçmiş bir haftadaki yeri. Listede değilse (gizli ya da XP'siz) `sira: null`. */
+export type HaftaSirasi = { bas: number; sira: number | null; oyuncu: number };
+
+/** Biten haftanın tablosunu kurar. Gizli olanlar ve o hafta XP kazanmayanlar listeye girmez. */
+export function haftaTablosu(
+  girdiler: { uid: string; gizli?: boolean; istat: Istat | undefined }[],
+  bas: number,
+): HaftaTablosu {
+  const xp = new Map<string, number>();
+  for (const g of girdiler) {
+    if (g.gizli) continue;
+    const x = haftaXp(g.istat, bas);
+    if (x > 0) xp.set(g.uid, x);
+  }
+  return { bas, xp, degerler: [...xp.values()].sort((a, b) => b - a) };
+}
+
+/** Kullanıcının o haftaki sırası (eşit XP'de aynı sıra) ve oyuncu sayısı. */
+export function haftaSirasi(t: HaftaTablosu, uid: string): HaftaSirasi {
+  const ben = t.xp.get(uid);
+  const sira = ben === undefined ? null : t.degerler.filter((v) => v > ben).length + 1;
+  return { bas: t.bas, sira, oyuncu: t.degerler.length };
+}
+
+/** Bu haftadan önceki `GECMIS_HAFTA` haftanın pazartesileri, yeniden eskiye. */
+export const gecmisHaftaBaslari = (bugun: number) =>
+  Array.from({ length: GECMIS_HAFTA }, (_, i) => haftaBasi(bugun) - 7 * (i + 1));

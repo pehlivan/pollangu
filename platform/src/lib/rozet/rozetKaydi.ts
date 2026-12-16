@@ -13,6 +13,7 @@ import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
 import { cicekActiMi, gunDizesi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
+import type { HaftaSirasi } from "@/lib/lig/lig";
 import type { Istat } from "@/lib/uygulama/istat";
 import { isoHafta, kayitAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
 
@@ -97,8 +98,8 @@ function etkinGunler(g: RozetGirdisi): number[] {
 }
 
 /**
- * checkBadges girdisi. `simdi` kullanıcının yerel saati. Haftalık lig sıraları (weekRank*) henüz
- * saklanmıyor: o rozetler (Zirve, Podyum, Yükselen Filiz) şimdilik verilmez.
+ * checkBadges girdisi. `simdi` kullanıcının yerel saati. Haftalık lig sıraları (weekRank*) yalnız
+ * pazartesi denetiminde, sunucunun geriye dönük hesabından gelir (`haftalikRozetler`).
  */
 export function rozetVerisi(
   g: RozetGirdisi,
@@ -156,24 +157,44 @@ export function dersSonuRozetleri(g: RozetGirdisi, paket: PaketIskeleti, simdi: 
 }
 
 /**
- * Pazartesi denetimi (haftada bir, haftanın ilk açılışında): geçen haftanın etkin gün sayısıyla
- * "Tam Hafta". Lig sıraları saklanmadığı için lig rozetleri şimdilik verilmez.
+ * Geçen haftanın lig değerleri: final sıra, oyuncu sayısı ve önceki haftaya göre yükseliş.
+ * `lig` sunucunun geriye dönük hesabıdır (yeniden eskiye, `bas` = pazartesi gün numarası).
  */
-export function haftalikRozetler(g: RozetGirdisi, simdi: Date): RozetSonucu {
+export function gecenHaftaLigi(lig: HaftaSirasi[] | undefined, gecenPzt: number): Partial<RozetVerisi> {
+  const gecen = lig?.find((h) => h.bas === gecenPzt);
+  if (!gecen) return {};
+  const onceki = lig?.find((h) => h.bas === gecenPzt - 7);
+  const o: Partial<RozetVerisi> = { weekPlayers: gecen.oyuncu };
+  if (gecen.sira) o.weekRankFinal = gecen.sira;
+  if (gecen.sira && onceki?.sira) o.weekRankGain = onceki.sira - gecen.sira;
+  return o;
+}
+
+/**
+ * Pazartesi denetimi (haftada bir, haftanın ilk açılışında): geçen haftanın etkin gün sayısıyla
+ * "Tam Hafta", lig sırasıyla Zirve, Podyum ve Yükselen Filiz. `lig`: girişliyse sunucudan gelen
+ * geçmiş sıralar (misafirde boş); `null` sunucu hatasıdır: hafta işaretlenmez, sonraki açılışta
+ * yeniden denenir.
+ */
+export function haftalikRozetler(g: RozetGirdisi, simdi: Date, lig?: HaftaSirasi[] | null): RozetSonucu {
   const eski = g.rozet ?? { k: {} };
   const hafta = isoHafta(simdi);
-  if (eski.w === hafta) return { kayit: eski, yeniler: [] };
-  const bugun = gunNo(simdi);
-  const haftaGunu = (simdi.getDay() + 6) % 7; // pazartesi 0
-  const gecenPzt = bugun - haftaGunu - 7;
+  if (eski.w === hafta || lig === null) return { kayit: eski, yeniler: [] };
+  const gecenPzt = gecenPazartesi(simdi);
   const etkin = new Set(etkinGunler(g));
   let weekActiveDays = 0;
   for (let d = gecenPzt; d < gecenPzt + 7; d++) if (etkin.has(d)) weekActiveDays++;
   const kayit: RozetKaydi = { ...eski, w: hafta };
   // Geçen haftanın anahtarıyla kaydedilir (rozet o haftaya aittir).
   const gecen = new Date(simdi.getTime() - 7 * 864e5);
-  const ids = eski.w ? rozetleriDenetle({ today: gunDizesi(simdi), weekActiveDays }, "pazartesi") : [];
+  const v: RozetVerisi = { today: gunDizesi(simdi), weekActiveDays, ...gecenHaftaLigi(lig, gecenPzt) };
+  const ids = eski.w ? rozetleriDenetle(v, "pazartesi") : [];
   return kaydet(kayit, ids, simdi, g.lang || "en", gecen);
+}
+
+/** Geçen haftanın pazartesisinin gün numarası (yerel saat). */
+export function gecenPazartesi(simdi: Date): number {
+  return gunNo(simdi) - ((simdi.getDay() + 6) % 7) - 7;
 }
 
 function kaydet(kayit: RozetKaydi, ids: string[], simdi: Date, dil: string, anahtarTarihi = simdi): RozetSonucu {
