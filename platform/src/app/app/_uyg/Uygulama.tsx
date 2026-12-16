@@ -724,8 +724,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!
             </p>
             <p>
-              <b>Çiçeği açtır:</b> sonraki çiçeğe geçmek için dört becerinin her biri en az yarısına dolmalı ve çiçek
-              400 XP&apos;nin en az 280&apos;ine ulaşmalı. 360&apos;ı geçersen çiçek tam açar: +20 bonus!
+              <b>Çiçeği açtır:</b> sonraki çiçeğe geçmek için çiçek 400 puanın en az 280&apos;ine ulaşmalı; puanın hangi
+              beceriden geldiği fark etmez. 360&apos;ı geçersen çiçek tam açar: +20 bonus!
             </p>
             <p>
               <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
