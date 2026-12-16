@@ -1,9 +1,9 @@
 # Pollangu rozetleri v2
 
-43 rozet: 4 haftalık, 4 Aralık, 10 özel gün, 25 genel. Seviye rozetleri 4 kademeli (10/30/60/90 çiçek), toplam 58 görsel.
+47 rozet: 4 haftalık, 4 Aralık, 14 özel gün, 25 genel. Seviye rozetleri 4 kademeli (10/30/60/90 çiçek), toplam 62 görsel.
 
-- pollangu-rozetler.js: tek dosya, tüm görseller gömülü (Claude Code'a bunu yükle)
-- claude-code-talimati.txt: Claude Code'a yapıştırılacak talimat
+- pollangu-rozetler.js: tek dosya, tüm görseller gömülü
+- claude-code-talimati.txt: uygulama talimatı
 - pollangu-rozetler.json: katalog
 - svg/: her rozetin ayrı SVG dosyası (seviye rozetlerinde -1..-4 kademe)
 - ornek-sayfa.html: örnek sayfa
@@ -24,10 +24,14 @@
 | Bayram Şekeri | Özel gün | Özel günler | Ramazan Bayramı günlerinde en az 1 çiçek açmak (2027: 9–11 Mart; tarih her yıl ayarlanır) | Özel gün |
 | Çocuk Bahçesi | Özel gün | Özel günler | 23 Nisan'da en az 1 çiçek açmak | Özel gün |
 | Bayram Bahçesi | Özel gün | Özel günler | Kurban Bayramı günlerinde en az 1 çiçek açmak (2027: 16–19 Mayıs; tarih her yıl ayarlanır) | Özel gün |
+| Dayanışma Çiçeği | Özel gün | Özel günler | 1 Mayıs'ta en az 1 çiçek açmak | Özel gün |
+| Genç Filiz | Özel gün | Özel günler | 19 Mayıs'ta en az 1 çiçek açmak | Özel gün |
+| Birlik Bahçesi | Özel gün | Özel günler | 15 Temmuz'da en az 1 çiçek açmak | Özel gün |
+| Zafer Defnesi | Özel gün | Özel günler | 30 Ağustos'ta en az 1 çiçek açmak | Özel gün |
 | Diller Bahçesi | Özel gün | Özel günler | 26 Eylül Avrupa Diller Günü'nde en az 1 çiçek açmak | Özel gün |
 | Cumhuriyet Çiçeği | Özel gün | Özel günler | 29 Ekim'de en az 1 çiçek açmak | Özel gün |
 | Öğretmenime Çiçek | Özel gün | Özel günler | 24 Kasım'da en az 1 çiçek açmak | Gümüş |
-| Pollangu Pastası | Özel gün | Özel günler | Pollangu'nun doğum gününde en az 1 çiçek açmak (tarihi sen belirleyeceksin) | Efsane |
+| Pollangu Pastası | Özel gün | Özel günler | 12 Aralık'ta, Pollangu'nun doğum gününde en az 1 çiçek açmak | Efsane |
 | İlk Işık | Genel | İlk gün | İlk dersi bitirmek (ilk yaprak) | Bronz |
 | İlk Çiçek | Genel | İlk gün | İlk çiçeği açmak (8/8 yaprak) | Bronz |
 | Günün Buketi | Genel | İlk gün | Bir günde günlük hedefi tutturmak: 3 çiçek (24 yaprak) | Gümüş |
@@ -54,4 +58,4 @@
 | Kelime Korusu | Genel | Kelime Bahçem | Kelime Bahçem'de 500 kelime | Gümüş |
 | Kelime Ormanı | Genel | Kelime Bahçem | Kelime Bahçem'de 1.000 kelime | Altın |
 
-Varsayımlar ekran görüntülerinden doğrulandı: güneş = toplam XP, 1 çiçek = 8 yaprak, her seviye 90 çiçek, günlük hedef 3 çiçek. Bayram tarihleri (2027: 9-11 Mart, 16-19 Mayıs) Diyanet takviminden teyit edilmeli.
+Puan mantığı ekran görüntülerinden: güneş = toplam XP, 1 çiçek = 8 yaprak, her seviye 90 çiçek, günlük hedef 3 çiçek. Bayram tarihleri 2027 resmi tatil takvimiyle doğrulandı (9-11 Mart, 16-19 Mayıs); her yıl yenisi eklenmeli.
