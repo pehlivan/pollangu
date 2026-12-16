@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ORTAK_OG } from "../paylasim";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
   description: "Pollangu hangi bilgileri neden saklar, kimlerle paylaşır ve bunları nasıl silebilirsin.",
+  alternates: { canonical: "/gizlilik" },
+  openGraph: {
+    ...ORTAK_OG,
+    url: "/gizlilik",
+    title: "Gizlilik Politikası · Pollangu",
+    description: "Pollangu hangi bilgileri neden saklar, kimlerle paylaşır ve bunları nasıl silebilirsin.",
+  },
 };
 
 const GUNCELLEME = "13 Aralık 2026";

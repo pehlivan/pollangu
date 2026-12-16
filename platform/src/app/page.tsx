@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { dilListesi } from "@/lib/tanitim/diller";
+import { anaSayfaVerisi, jsonLdMetni } from "@/lib/tanitim/yapisalVeri";
 import { Belir } from "./_tanitim/Belir";
+import { AltBilgi, Baslik, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./_tanitim/Iskelet";
 import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
 import { MiniOyun } from "./_tanitim/MiniOyun";
 import { YaprakDugme } from "./_tanitim/YaprakDugme";
@@ -61,7 +64,7 @@ const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode 
   {
     ad: "Yazma",
     xp: 15,
-    metin: "Türkçesini gör, İngilizce cümleyi kendin yaz.",
+    metin: "Türkçesini gör, cümleyi öğrendiğin dilde kendin yaz.",
     ikon: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Zm9.5-13.5 4 4" />,
   },
   {
@@ -93,7 +96,7 @@ const SSS = [
   },
   {
     s: "Hangi dilleri öğretiyor?",
-    c: "Şu an Türkçe konuşanlar için İngilizce var. İspanyolca, Fransızca, Arapça ve Rusça yolda.",
+    c: `Türkçe konuşanlar için ${dilListesi(HAZIR_DILLER.map((d) => d.ad))}. Her dilde A1'den C1'e beş seviye var; dilini uygulamanın başında seçersin, istediğin zaman değiştirebilirsin.`,
   },
   {
     s: "Hiç İngilizce bilmiyorum, nereden başlamalıyım?",
@@ -130,6 +133,7 @@ export default function TanitimSayfasi() {
       {/* Eski sitenin adresleri (#/bahce, #/cicek/2/5…) uygulamaya gider. Hash sunucuya gelmediği
           için bu yönlendirme tarayıcıda, sayfa boyanmadan önce yapılır. */}
       <script dangerouslySetInnerHTML={{ __html: ESKI_ADRES_BETIGI }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdMetni(anaSayfaVerisi()) }} />
       <Belir />
       <UstBar />
       <main>
@@ -138,52 +142,11 @@ export default function TanitimSayfasi() {
         <Dene />
         <Beceriler />
         <Hikaye />
+        <Diller />
         <Sorular />
         <Davet />
       </main>
       <AltBilgi />
-    </div>
-  );
-}
-
-function Marka() {
-  return (
-    <Link href="/" className="flex items-center gap-2" aria-label="Pollangu ana sayfa">
-      <Image src="/img/cicek-logo.webp" alt="" width={30} height={48} className="h-10 w-auto" />
-      <span className="font-marka text-[2rem] leading-none text-white">pollangu</span>
-    </Link>
-  );
-}
-
-function UstBar() {
-  return (
-    <header className="ustbar">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <Marka />
-        <div className="hidden items-center gap-8 font-marka text-lg tracking-wide text-white/85 md:flex">
-          <a href="#dene">Dene</a>
-          <a href="#beceriler">Beceriler</a>
-          <a href="#hikaye">Seviyeler</a>
-          <a href="#sss">SSS</a>
-        </div>
-        <div className="flex items-center gap-4">
-          <Link href="/giris" className="hidden font-marka text-lg text-white/90 hover:text-white sm:block">
-            Giriş yap
-          </Link>
-          <YaprakDugme href="/app" kucuk>
-            Başla
-          </YaprakDugme>
-        </div>
-      </nav>
-    </header>
-  );
-}
-
-function Cimen() {
-  return (
-    <div className="cimen" aria-hidden>
-      <div className="cimen-arka" />
-      <div className="cimen-on" />
     </div>
   );
 }
@@ -208,8 +171,8 @@ function Kahraman() {
             <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-lg text-white/85 md:mx-0">
-            Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile
-            İngilizceyi ezberlemeden, kullanarak öğrenirsin.
+            Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile yeni bir
+            dili ezberlemeden, kullanarak öğrenirsin.
           </p>
           <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row md:items-center">
             <YaprakDugme href="/app">Hemen başla</YaprakDugme>
@@ -253,18 +216,6 @@ function Koy() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Baslik({ ust, baslik, alt, koyu = false }: { ust: string; baslik: string; alt?: string; koyu?: boolean }) {
-  return (
-    <div className="mx-auto max-w-2xl text-center" data-belir>
-      <p className={`font-marka text-xl tracking-wide ${koyu ? "text-pembe" : "text-krem"}`}>{ust}</p>
-      <h2 className={`mt-1 font-marka text-5xl leading-none sm:text-6xl ${koyu ? "text-teal" : "text-white"}`}>
-        {baslik}
-      </h2>
-      {alt && <p className={`mt-4 text-lg ${koyu ? "text-teal-koyu/80" : "text-white/80"}`}>{alt}</p>}
-    </div>
   );
 }
 
@@ -390,6 +341,32 @@ function Hikaye() {
   );
 }
 
+/** Hazır diller: her biri kendi sayfasına gider (liste paketlerden üretilir). */
+function Diller() {
+  return (
+    <section id="diller" className="bolum-acik pt-24">
+      <div className="mx-auto max-w-4xl px-5">
+        <Baslik
+          koyu
+          ust="Diller"
+          baslik={`${HAZIR_DILLER.length} dil, aynı yöntem`}
+          alt="Hangi dili öğrenmek istersin?"
+        />
+        <ul className="mt-10 flex flex-wrap justify-center gap-3" data-belir>
+          {HAZIR_DILLER.map((d) => (
+            <li key={d.kod}>
+              <Link href={`/${d.adres}`} className="dil-cip dil-cip-buyuk">
+                <Bayrak dil={d} />
+                {d.ad}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Sorular() {
   return (
     <section id="sss" className="bolum-acik py-24">
@@ -442,58 +419,5 @@ function Davet() {
       </div>
       <Cimen />
     </section>
-  );
-}
-
-const DILLER = [
-  ["usa", "İngilizce", true],
-  ["spain", "İspanyolca", false],
-  ["fr", "Fransızca", false],
-  ["arb", "Arapça", false],
-  ["rs", "Rusça", false],
-] as const;
-
-function AltBilgi() {
-  return (
-    <footer className="altbilgi">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
-        <div>
-          <Marka />
-          <p className="mt-3 max-w-sm text-white/70">Çiçek Yöntemi ile ücretsiz dil öğren. Learn Naturally.</p>
-        </div>
-        <div>
-          <h3 className="font-marka text-xl text-krem">Pollangu</h3>
-          <ul className="mt-3 space-y-2 text-white/80">
-            <li>
-              <Link href="/app">Öğrenmeye başla</Link>
-            </li>
-            <li>
-              <Link href="/giris">Giriş yap</Link>
-            </li>
-            <li>
-              <a href="#sss">Sık sorulanlar</a>
-            </li>
-            <li>
-              <Link href="/gizlilik">Gizlilik Politikası</Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-marka text-xl text-krem">Diller</h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {DILLER.map(([b, ad, acik]) => (
-              <li key={b} className={`dil-cip${acik ? "" : " yakinda"}`}>
-                <Image src={`/img/flag-${b}.webp`} alt="" width={24} height={16} className="h-4 w-auto rounded-sm" />
-                {ad}
-                {!acik && <small>yakında</small>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <p className="border-t border-white/10 py-5 text-center text-sm text-white/50">
-        © 2026 Pollangu · Learn Naturally
-      </p>
-    </footer>
   );
 }

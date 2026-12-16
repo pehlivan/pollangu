@@ -934,6 +934,105 @@ html:has(.tanitim) {
 .dil-cip.yakinda {
   opacity: 0.8;
 }
+.dil-cip-buyuk {
+  background: var(--color-teal);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-marka);
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+a.dil-cip-buyuk:hover {
+  background: var(--t4);
+}
+a.dil-cip:not(.dil-cip-buyuk):hover {
+  background: rgb(255 255 255 / 0.22);
+}
+/* Görseli olmayan bayraklar (uygulamadaki .fl-de/.fl-it ile aynı renkler). */
+.bayrak-css {
+  display: inline-block;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  vertical-align: -2px;
+}
+.bayrak-de {
+  background: linear-gradient(#3b3b3b 0 33%, #d85a5a 33% 66%, #f6d87a 66%);
+}
+.bayrak-it {
+  background: linear-gradient(90deg, #4aa56a 0 33%, #f4f4f4 33% 66%, #d85a5a 66%);
+}
+.rozet img,
+.rozet .bayrak-css {
+  display: inline-block;
+  margin-right: 0.35rem;
+  vertical-align: -2px;
+}
+
+/* ---------- Dil sayfası: örnek çiçek (metin olarak) ---------- */
+.ornek-cicek {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+}
+.ornek-gobek {
+  display: grid;
+  place-items: center;
+  min-width: 9.5rem;
+  min-height: 9.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffbe0, var(--krm) 60%, #f9ecac);
+  box-shadow:
+    0 0 0 0.6rem var(--p2),
+    0 0 0 1.1rem var(--pa),
+    0 1rem 2rem rgb(0 0 0 / 0.12);
+  font-family: var(--font-marka);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-teal);
+  text-align: center;
+}
+.ornek-gobek small {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: rgb(53 84 106 / 0.7);
+}
+.ornek-yapraklar {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  counter-reset: yaprak;
+}
+.ornek-yapraklar li {
+  display: grid;
+  gap: 0.15rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+  background: var(--pa);
+  padding: 0.9rem 1.1rem;
+}
+.ornek-yapraklar li:nth-child(even) {
+  background: #e3f1f1;
+}
+.ornek-yapraklar b {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--color-teal);
+}
+.ornek-yapraklar b[dir="rtl"] {
+  text-align: right;
+}
+.ornek-okunus {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: rgb(53 84 106 / 0.65);
+}
+.ornek-yapraklar span {
+  color: rgb(53 84 106 / 0.85);
+}
 
 /* ---------- Küçük ekranlar ---------- */
 @media (max-width: 1023px) {
