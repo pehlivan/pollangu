@@ -434,6 +434,80 @@ test("açılış: karşılama → Keşfet · Öğren · Yarat (tuş, geri, atla)
   expect(hatalar).toEqual([]);
 });
 
+test("konuşma: doğru cevap geri okunmaz, sıradaki cümlede mikrofon yine açılır ve tanır", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    const w = window as unknown as {
+      __soyle: string;
+      __okunan: string[];
+      __mikrofon: number;
+      webkitSpeechRecognition: unknown;
+      SpeechRecognition: unknown;
+    };
+    w.__okunan = [];
+    w.__mikrofon = 0;
+    // Sahte ses: okunanları kaydeder (ses listesi boş: tarayıcının varsayılan sesi okur).
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speaking: false,
+        pending: false,
+        paused: false,
+        speak(u: SpeechSynthesisUtterance) {
+          w.__okunan.push(u.text);
+          setTimeout(() => u.onend?.call(u, new Event("end") as never), 30);
+        },
+        cancel() {},
+        pause() {},
+        resume() {},
+        getVoices: () => [],
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    });
+    class SahteTanima {
+      lang = "";
+      maxAlternatives = 1;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onstart: (() => void) | null = null;
+      start() {
+        w.__mikrofon++;
+        setTimeout(() => this.onstart?.(), 10);
+        setTimeout(() => {
+          this.onresult?.({ results: [[{ transcript: w.__soyle }]] });
+          this.onend?.();
+        }, 50);
+      }
+    }
+    w.SpeechRecognition = SahteTanima;
+    w.webkitSpeechRecognition = SahteTanima;
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Konuşma" }).click();
+  const okunanSayisi = () => page.evaluate(() => (window as unknown as { __okunan: string[] }).__okunan.length);
+  const once = await okunanSayisi();
+  for (let i = 0; i < 3; i++) {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    const cumle = [...cevaplar].find(([k]) => k.endsWith(`|${tr}`))![1];
+    await page.evaluate((c) => ((window as unknown as { __soyle: string }).__soyle = c), cumle);
+    await page.getByRole("button", { name: /Söyle/ }).click();
+    await expect(page.locator(".fbox .ft")).toHaveText(cumle);
+    await expect(page.locator(".fbox.ok")).toBeVisible();
+    // Gerçek öğrenci gibi bir an bekle (otomatik okuma 60 ms sonra başlardı).
+    await page.waitForTimeout(250);
+  }
+  expect(await page.evaluate(() => (window as unknown as { __mikrofon: number }).__mikrofon)).toBe(3);
+  // Konuşmada doğru cevap hoparlörden geri okunmaz (mikrofonla çakışmasın).
+  expect(await okunanSayisi()).toBe(once);
+  expect(hatalar).toEqual([]);
+});
+
 test("dinleme: doğru cevabın okunuşu bitmeden sıradaki cümle başlamaz, sesler üst üste binmez", async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
