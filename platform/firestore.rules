@@ -28,6 +28,18 @@ service cloud.firestore {
           && request.resource.data.k is map && request.resource.data.k.size() <= 5000;
       }
 
+      // Rozetler: kazanılan rozetler (k: anahtar → tarih, en fazla 2000), günlük yaprak sayısı
+      // (y: gün → yaprak, en fazla 70 gün), son etkin gün (s) ve son haftalık denetim (w). Yalnızca sahibi.
+      match /rozet/{belge} {
+        allow read, delete: if sahip(uid) && belge == 'kayit';
+        allow create, update: if sahip(uid) && belge == 'kayit'
+          && request.resource.data.keys().hasOnly(['k', 'y', 's', 'w'])
+          && request.resource.data.k is map && request.resource.data.k.size() <= 2000
+          && (yok(request.resource.data, 'y') || (request.resource.data.y is map && request.resource.data.y.size() <= 70))
+          && tamsayi(request.resource.data, 's', 0, 1000000)
+          && metin(request.resource.data, 'w', 10);
+      }
+
       // Lig ayarı: seçilen çiçek avatarı (a) ve "Sıralamada görünme" (g). Yalnızca sahibi okur/yazar;
       // sıralama sunucuda (firebase-admin) kurulur, başkasının belgesi istemciden okunamaz.
       match /lig/{belge} {

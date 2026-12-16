@@ -218,6 +218,39 @@ describe("users/{uid}/kelime/bahce (Kelime Bahçem)", () => {
   });
 });
 
+describe("users/{uid}/rozet/kayit (rozetler)", () => {
+  const kayit = { k: { ilk_isik: "2026-12-16", "seri@1": "2026-12-16" }, y: { "20438": 8 }, s: 20438, w: "2026-W51" };
+
+  it("sahibi yazar, okur ve siler", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), kayit));
+    await assertSucceeds(getDoc(doc(db("ayse"), "users/ayse/rozet/kayit")));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {} }));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), "users/ayse/rozet/kayit")));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), kayit));
+    await assertFails(getDoc(doc(db("mehmet"), "users/ayse/rozet/kayit")));
+    await assertFails(setDoc(doc(db("mehmet"), "users/ayse/rozet/kayit"), kayit));
+    await assertFails(getDoc(doc(db(), "users/ayse/rozet/kayit")));
+  });
+
+  it("başka belge adı, bilinmeyen alan, yanlış türler ve sınır aşımı reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/baska"), kayit));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { ...kayit, xp: 1 }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { y: {} }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: "x" }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, s: -1 }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, w: "çok-uzun-bir-hafta" }));
+    const y: Record<string, number> = {};
+    for (let i = 0; i < 71; i++) y[String(20000 + i)] = 8;
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, y }));
+    const k: Record<string, string> = {};
+    for (let i = 0; i < 2001; i++) k[`r${i}`] = "2026-12-16";
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k }));
+  });
+});
+
 describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
   it("sahibi yazar, okur ve siler", async () => {
     await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "doktor", g: false }));

@@ -23,6 +23,8 @@ import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } fr
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
 import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
+import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
+import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
 import {
   TAM_BONUSU,
@@ -237,6 +239,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sonKelime = "";
   let ligYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonLig = "";
+  let rozetYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonRozet = "";
 
   /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
   const gonder = (): Promise<void> => {
@@ -271,6 +275,16 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
       yazmalar.push(
         ligYazici(JSON.parse(lig)).catch(() => {
           sonLig = "";
+        }),
+      );
+    }
+    // Rozetler de ayrı belgede; kural yayında değilse yalnız yerelde kalır.
+    const rozet = JSON.stringify(oku().rozet ?? {});
+    if (rozetYazici && rozet !== sonRozet && rozet !== "{}") {
+      sonRozet = rozet;
+      yazmalar.push(
+        rozetYazici(JSON.parse(rozet)).catch(() => {
+          sonRozet = "";
         }),
       );
     }
@@ -317,7 +331,12 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const bulutLig = await getDoc(ligBelge)
       .then((a) => (a.exists() ? ligAyarCoz(a.data()) : {}))
       .catch(() => null);
+    const rozetBelge = doc(firebaseDb(), "users", uid, "rozet", "kayit");
+    const bulutRozet = await getDoc(rozetBelge)
+      .then((a) => (a.exists() ? rozetKaydiCoz(a.data()) : { k: {} }))
+      .catch(() => null);
     if (bitti) return;
+    if (bulutRozet) rozetYazici = (veri) => setDoc(rozetBelge, veri);
     if (bulutLig) ligYazici = (veri) => setDoc(ligBelge, veri);
     if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
     if (bulutKelime) kelimeYazici = (veri) => setDoc(kelimeBelge, veri);
@@ -328,6 +347,7 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     // Misafirken toplanan kelimeler hesaptakilerle birleşir; hiçbir kelime kaybolmaz.
     if (bulutKelime) birlesik.kelime = bahceBirlestir(yerel.kelime, bulutKelime);
     // Bu cihazda avatar seçilmediyse hesaptaki avatar/gizlilik gelir; seçildiyse bu cihazınki yazılır.
+    if (bulutRozet) birlesik.rozet = rozetKaydiBirlestir(yerel.rozet, bulutRozet);
     if (bulutLig && Object.keys(bulutLig).length && !yerel.lig?.a) birlesik.lig = { ...yerel.lig, ...bulutLig };
     sahipYaz(uid);
     yaz(birlesik);
@@ -349,4 +369,41 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     document.removeEventListener("visibilitychange", gizlendi);
     removeEventListener("pagehide", sayfaKapandi);
   };
+}
+
+/* ---- Rozetler: kazanılınca kutlama sırasına girer (Uygulama ekranın üstünde sırayla gösterir). ---- */
+let kutlamaSirasi: string[] = [];
+const kutlamaDinleyicileri = new Set<() => void>();
+const kutlamaYayinla = (yeni: string[]) => {
+  kutlamaSirasi = yeni;
+  kutlamaDinleyicileri.forEach((f) => f());
+};
+const kutlamaAbone = (f: () => void) => {
+  kutlamaDinleyicileri.add(f);
+  return () => kutlamaDinleyicileri.delete(f);
+};
+const BOS: string[] = [];
+/** Kutlanmayı bekleyen rozetler (kimlik, kademe @n ile). */
+export const useKutlamalar = () => useSyncExternalStore(kutlamaAbone, () => kutlamaSirasi, () => BOS);
+/** İlk kutlamayı kapatır (sıradaki gösterilir). */
+export const kutlamaKapat = () => kutlamaYayinla(kutlamaSirasi.slice(1));
+
+/** Ders sonu: rozetleri denetler, yenileri kaydedip kutlama sırasına ekler. */
+export function dersSonuRozetDenetle(paket: PaketIskeleti, secenek?: PuanSecenegi) {
+  let yeniler: string[] = [];
+  guncelle((k) => {
+    const r = dersSonuRozetleri(k, paket, new Date(), secenek);
+    yeniler = r.yeniler;
+    return { ...k, rozet: r.kayit };
+  });
+  if (yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...yeniler]);
+}
+
+/** Haftanın ilk açılışı: geçen haftanın rozetleri (Tam Hafta). */
+export function haftalikRozetDenetle() {
+  const k = oku();
+  const r = haftalikRozetler(k, new Date());
+  if (r.kayit === k.rozet) return;
+  guncelle((x) => ({ ...x, rozet: r.kayit }));
+  if (r.yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...r.yeniler]);
 }
