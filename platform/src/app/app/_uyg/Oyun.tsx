@@ -18,7 +18,7 @@ import {
   dogruXp,
   seriIlerlet,
 } from "@/lib/uygulama/beceri";
-import { beceriSay, cicekSonucu, dogruCevap, guncelle, xpDus } from "./depo";
+import { beceriSay, cicekSonucu, dogruCevap, dersSonuRozetDenetle, guncelle, xpDus } from "./depo";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -239,6 +239,7 @@ function Oyun({
       });
     if (idx + 1 >= N)
       sonra(() => {
+        dersSonuRozetDenetle(paket, secenek);
         if (ilk) {
           guncelle((x) => ({ ...x, seeded: 1 }));
           onIlkBitti();

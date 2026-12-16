@@ -384,7 +384,12 @@ const kutlamaAbone = (f: () => void) => {
 };
 const BOS: string[] = [];
 /** Kutlanmayı bekleyen rozetler (kimlik, kademe @n ile). */
-export const useKutlamalar = () => useSyncExternalStore(kutlamaAbone, () => kutlamaSirasi, () => BOS);
+export const useKutlamalar = () =>
+  useSyncExternalStore(
+    kutlamaAbone,
+    () => kutlamaSirasi,
+    () => BOS,
+  );
 /** İlk kutlamayı kapatır (sıradaki gösterilir). */
 export const kutlamaKapat = () => kutlamaYayinla(kutlamaSirasi.slice(1));
 

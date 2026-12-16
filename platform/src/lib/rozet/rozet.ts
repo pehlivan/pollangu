@@ -88,7 +88,8 @@ function pencerede(w: NonNullable<Kural["window"]>, bugun: string): boolean {
   return from <= to ? d >= from && d <= to : d >= from || d <= to;
 }
 
-function deger(r: Kural, v: RozetVerisi): number | undefined {
+/** Kuralın ölçtüğü güncel değer (ilerleme çubuğu için de kullanılır). */
+export function deger(r: Kural, v: RozetVerisi): number | undefined {
   if (r.metric === "activeDaysBetween") {
     const y = v.today.slice(0, 4);
     const lo = `${y}-${r.from}`;

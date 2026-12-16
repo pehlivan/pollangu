@@ -13,7 +13,7 @@ import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
 import { cicekActiMi, gunDizesi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { Istat } from "@/lib/uygulama/istat";
-import { isoHafta, rozetAnahtari, rozetBul, rozetleriDenetle, type RozetAni, type RozetVerisi } from "./rozet";
+import { isoHafta, rozetAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
 
 export type RozetKaydi = { k: Record<string, string>; y?: Record<string, number>; s?: number; w?: string };
 

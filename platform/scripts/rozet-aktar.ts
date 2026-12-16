@@ -18,7 +18,11 @@ type Kitaplik = {
 const k = require("../icerik/kaynak/pollangu-rozetler.js") as Kitaplik;
 
 const katalog = {
-  BADGES: k.BADGES.map(({ icon: _icon, ...b }) => b),
+  BADGES: k.BADGES.map((b) => {
+    const o: Record<string, unknown> = { ...b };
+    delete o.icon; // görseller ayrı SVG dosyası olarak yazılır
+    return o;
+  }),
   MONTH_THEMES: k.MONTH_THEMES,
 };
 writeFileSync(resolve(import.meta.dirname, "../src/lib/rozet/katalog.json"), JSON.stringify(katalog, null, 1) + "\n");
