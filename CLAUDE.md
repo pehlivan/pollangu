@@ -57,4 +57,5 @@ Renkler: teal #327585/#287677, krem #fff6be, pembe #F5829D/#fbb5c8, altın #FFCC
 - Gerçek Firebase girişi, Safari konuşma ve HTTPS zorunluluğu canlıda test edilmedi.
 
 ## Çalışma şekli
+- **Güncelleme duyurusu iş akışı:** Kullanıcı yaptığı güncellemeyi sohbette anlatır. Claude bunu kısa maddelere çevirir (simge + başlık + 1–2 cümle) ve `platform/src/lib/yenilik/yenilikler.ts` listesinin başına bugünün tarihiyle ekler. Bu tek ekleme uygulama içi kartı, Profil → Yenilikler'i ve `/admin/duyuru` (push + e-posta metni) sayfasını günceller. İstenirse Gmail'de e-posta taslağı da hazırlanır. Sonra kontroller çalıştırılır, PR açılır. Önemli duyurularda (yeni özellik, kural değişikliği) birleştirmeden önce metin kullanıcıya gösterilir ve onayı beklenir; küçük düzeltmeler (yazım vb.) CI geçince birleştirilir. Push'u kullanıcı yayından sonra `/admin/duyuru`'dan kendisi gönderir; Claude göndermez.
 Değişiklikten sonra `node --check js/app.js js/data.js`, veri tutarlılığı (Tam cümle = Kalıp+Kelime, tekrar eden çiçek yok) ve mümkünse jsdom/Playwright ile smoke test. Küçük, anlaşılır commit'ler; branch'te çalış, main'e PR ile.
