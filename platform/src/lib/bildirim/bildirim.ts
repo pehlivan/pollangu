@@ -1,0 +1,161 @@
+/**
+ * Web push bildirimlerinin saf kuralları (sunucu ve istemci ortak; Firebase'e dokunmaz).
+ * Gönderim `sunucu.ts`'te, abonelik istemcide (`app/app/_uyg/bildirim.ts`).
+ *
+ * Firestore:
+ * - `users/{uid}/bildirim/ayar`  { c: { <cihaz>: { t: FCM belirteci, z: ms } } } — yalnız sahibi okur/yazar.
+ * - `users/{uid}/bildirim/durum` { h: son hatırlatma günü, o: son özel gün bildirimi günü } — yalnız sunucu yazar.
+ */
+import { ROZETLER, pencerede, type Rozet } from "@/lib/rozet/rozet";
+
+/** Firebase konsolu → Cloud Messaging → Web Push sertifikası (herkese açık anahtar; sır değildir). */
+export const VAPID_ANAHTARI = "BBLl9ez7AGDQNn8CfLO9m3erDtia-VU4de1B2Okr8eysw84rAxkip-17BCQ4hIa6KX5NOyXLwzEfQLkTdcM6jac";
+
+/** Bir hesapta en fazla bu kadar cihaz abone olur (kural da aynı sınırı uygular). */
+export const AZAMI_CIHAZ = 10;
+export const AZAMI_BELIRTEC = 1000;
+
+/** Bildirime dokununca açılan sayfa. */
+export const BILDIRIM_BAGLANTISI = "/app";
+
+export type Cihaz = { t: string; z: number };
+export type BildirimAyari = { c?: Record<string, Cihaz> };
+export type BildirimDurumu = { h?: string; o?: string };
+export type Mesaj = { baslik: string; govde: string };
+
+const GUN_MS = 864e5;
+const gunNo = (tarih: string) => Math.round(Date.parse(tarih + "T00:00:00Z") / GUN_MS);
+const tarih = (gun: number) => new Date(gun * GUN_MS).toISOString().slice(0, 10);
+/** "YYYY-AA-GG" + n gün. */
+export const gunEkle = (t: string, n: number) => tarih(gunNo(t) + n);
+
+/** Belgedeki geçerli cihaz belirteçleri (bozuk girdiler atlanır). */
+export function belirtecler(ayar: unknown): { cihaz: string; t: string }[] {
+  const c = (ayar as BildirimAyari | undefined)?.c;
+  if (!c || typeof c !== "object") return [];
+  return Object.entries(c)
+    .filter(([, v]) => v && typeof v.t === "string" && v.t.length > 0 && v.t.length <= AZAMI_BELIRTEC)
+    .map(([cihaz, v]) => ({ cihaz, t: v.t }));
+}
+
+/**
+ * Akşam hatırlatmasında sayılacak seri: bugün çalışmamış kullanıcının serisi ancak dün
+ * çalıştıysa hâlâ sürüyordur; daha eskiyse seri bozulmuştur (0).
+ */
+export function suregelenSeri(streak: { n?: number; last?: string } | undefined, bugun: string): number {
+  if (!streak?.last || typeof streak.n !== "number") return 0;
+  if (streak.last === bugun) return streak.n;
+  return streak.last === gunEkle(bugun, -1) ? streak.n : 0;
+}
+
+/** O gün çalıştı mı (seri bugün sayıldı mı)? */
+export const bugunCalistiMi = (streak: { last?: string } | undefined, bugun: string) => streak?.last === bugun;
+
+const SERILI: [string, string][] = [
+  ["💧 {n} günlük serin bekliyor", "Bugün bir yaprak sula, serin bozulmasın."],
+  ["Bahçen susadı 🌱", "{n} gündür buradasın. Bugün de 5 dakika ayır, serin devam etsin."],
+  ["Serin tehlikede 💧", "Gün bitmeden bir çiçek aç, {n} günlük emeğin korunsun."],
+];
+const SERISIZ: [string, string][] = [
+  ["Bahçen seni bekliyor 🌸", "Bugün birkaç yaprak sulamaya ne dersin? 5 dakika yeter."],
+  ["Bir çiçek, birkaç cümle 🌱", "Kaldığın yerden devam et, yeni kelimeler seni bekliyor."],
+  ["Pollangu'dan selam ☀️", "Bugünkü güneşini topladın mı? Hadi bir çiçek açalım."],
+];
+const OZEL_GUN: [string, string] = [
+  "Bugün {gun} 🎉",
+  "Bugüne özel {rozet} rozeti seni bekliyor. Bir çiçek açman yeter!",
+];
+
+const doldur = (s: string, d: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (m, k: string) => (k in d ? String(d[k]) : m));
+
+/** Akşam hatırlatması. Metin her gün listede sırayla değişir; seri 2+ ise seri metinleri. */
+export function hatirlatmaMesaji(seri: number, bugun: string): Mesaj {
+  const liste = seri >= 2 ? SERILI : SERISIZ;
+  const [b, g] = liste[((gunNo(bugun) % liste.length) + liste.length) % liste.length]!;
+  return { baslik: doldur(b, { n: seri }), govde: doldur(g, { n: seri }) };
+}
+
+/** Özel günlerin bildirimde geçen adları (rozet kimliği → gün). */
+export const OZEL_GUN_ADLARI: Record<string, string> = {
+  "yilbasi-cicegi": "yılbaşı gecesi",
+  "anadil-cicegi": "Dünya Anadili Günü",
+  "kalpli-cicek": "Sevgililer Günü",
+  "bayram-sekeri": "Ramazan Bayramı",
+  "cocuk-bahcesi": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı",
+  "bayram-bahcesi": "Kurban Bayramı",
+  "dayanisma-cicegi": "Emek ve Dayanışma Günü",
+  "genc-filiz": "19 Mayıs Gençlik ve Spor Bayramı",
+  "birlik-bahcesi": "Demokrasi ve Millî Birlik Günü",
+  "zafer-defnesi": "Zafer Bayramı",
+  "diller-bahcesi": "Avrupa Diller Günü",
+  "cumhuriyet-cicegi": "Cumhuriyet Bayramı",
+  "ogretmenime-cicek": "Öğretmenler Günü",
+  "pollangu-pastasi": "Pollangu'nun doğum günü",
+};
+
+/**
+ * Bugün başlayan özel gün rozeti: penceresi bugünü kapsayıp dünü kapsamayan ilk rozet.
+ * Böylece birkaç günlük bayramlarda bildirim yalnız ilk gün gider.
+ */
+export function bugunBaslayanOzelGun(bugun: string, rozetler: Rozet[] = ROZETLER): Rozet | undefined {
+  const dun = gunEkle(bugun, -1);
+  return rozetler.find(
+    (r) => r.type === "ozelgun" && r.rule.window && pencerede(r.rule.window, bugun) && !pencerede(r.rule.window, dun),
+  );
+}
+
+export function ozelGunMesaji(r: Rozet): Mesaj {
+  const d = { gun: OZEL_GUN_ADLARI[r.id] ?? r.name, rozet: r.name };
+  return { baslik: doldur(OZEL_GUN[0], d), govde: doldur(OZEL_GUN[1], d) };
+}
+
+export type Abone = {
+  uid: string;
+  belirtecler: { cihaz: string; t: string }[];
+  durum: BildirimDurumu;
+  streak?: { n?: number; last?: string };
+};
+export type Gonderim = { uid: string; mesaj: Mesaj };
+
+/**
+ * Akşam (19:00): bugün çalışmamış ve bugün hatırlatma almamış abonelere birer mesaj.
+ * Sabah özel gün bildirimi almış olmak bunu değiştirmez.
+ */
+export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] {
+  return aboneler
+    .filter((a) => a.belirtecler.length && a.durum.h !== bugun && !bugunCalistiMi(a.streak, bugun))
+    .map((a) => ({ uid: a.uid, mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun) }));
+}
+
+/** Sabah (10:00): bugün bir özel gün başlıyorsa, bugün henüz almamış her aboneye. */
+export function sabahGonderimleri(aboneler: Abone[], bugun: string, rozetler: Rozet[] = ROZETLER): Gonderim[] {
+  const r = bugunBaslayanOzelGun(bugun, rozetler);
+  if (!r) return [];
+  const mesaj = ozelGunMesaji(r);
+  return aboneler.filter((a) => a.belirtecler.length && a.durum.o !== bugun).map((a) => ({ uid: a.uid, mesaj }));
+}
+
+/** FCM'nin "bu belirteç artık geçersiz" hataları: bu belirteçler silinir. */
+export const GECERSIZ_BELIRTEC_HATALARI = new Set([
+  "messaging/registration-token-not-registered",
+  "messaging/invalid-registration-token",
+]);
+
+/** iPhone/iPad: web push yalnız ana ekrana eklenmiş (standalone) uygulamada çalışır. */
+export function iosMu(ua: string, dokunmaNoktasi = 0): boolean {
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && dokunmaNoktasi > 1);
+}
+
+/**
+ * Vercel Cron isteği mi? Vercel her cron isteğine `Authorization: Bearer <CRON_SECRET>` ekler.
+ * Sır tanımlı değilse (ya da 16 karakterden kısaysa) hiçbir istek kabul edilmez.
+ */
+export function cronYetkili(baslik: string | null, sir: string | undefined): boolean {
+  if (!sir || sir.length < 16 || !baslik) return false;
+  const beklenen = `Bearer ${sir}`;
+  if (baslik.length !== beklenen.length) return false;
+  let fark = 0;
+  for (let i = 0; i < beklenen.length; i++) fark |= baslik.charCodeAt(i) ^ beklenen.charCodeAt(i);
+  return fark === 0;
+}

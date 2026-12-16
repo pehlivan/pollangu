@@ -7,7 +7,17 @@ import {
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import { bulutBelgesi, kayitBirlestir, bosKayit, type Kayit } from "../src/lib/uygulama/kayit";
-import { deleteDoc, doc, getDoc, getDocs, collection, setDoc, setLogLevel } from "firebase/firestore";
+import {
+  deleteDoc,
+  deleteField,
+  doc,
+  getDoc,
+  getDocs,
+  collection,
+  setDoc,
+  setLogLevel,
+  updateDoc,
+} from "firebase/firestore";
 
 let ortam: RulesTestEnvironment;
 
@@ -272,6 +282,52 @@ describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "asci", xp: 999 }));
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "x".repeat(25) }));
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { g: "evet" }));
+  });
+});
+
+describe("users/{uid}/bildirim (web push abonelikleri)", () => {
+  const ayar = (uid = "ayse") => `users/${uid}/bildirim/ayar`;
+  const cihaz = (t = "fcm-belirteci") => ({ t, z: 1765900000000 });
+
+  it("sahibi abone olur, cihaz ekler/çıkarır, okur ve siler", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), ayar()), { c: { telefon: cihaz() } }));
+    await assertSucceeds(setDoc(doc(db("ayse"), ayar()), { c: { bilgisayar: cihaz("b") } }, { merge: true }));
+    await assertSucceeds(updateDoc(doc(db("ayse"), ayar()), { "c.telefon": deleteField() }));
+    await assertSucceeds(getDoc(doc(db("ayse"), ayar())));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), ayar())));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz, silemez", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), ayar()), { c: { telefon: cihaz() } }));
+    await assertFails(getDoc(doc(db("mehmet"), ayar())));
+    await assertFails(setDoc(doc(db("mehmet"), ayar()), { c: { x: cihaz() } }));
+    await assertFails(deleteDoc(doc(db("mehmet"), ayar())));
+    await assertFails(getDoc(doc(db(), ayar())));
+    await assertFails(setDoc(doc(db(), ayar()), { c: {} }));
+  });
+
+  it("başka belge adı, bilinmeyen alan, harita olmayan c ve 10'dan fazla cihaz reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/bildirim/baska"), { c: {} }));
+    await assertFails(setDoc(doc(db("ayse"), ayar()), { c: {}, x: 1 }));
+    await assertFails(setDoc(doc(db("ayse"), ayar()), { c: "belirtec" }));
+    const on = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`c${i}`, cihaz()]));
+    await assertSucceeds(setDoc(doc(db("ayse"), ayar()), { c: on }));
+    await assertFails(setDoc(doc(db("ayse"), ayar()), { c: { ...on, c10: cihaz() } }));
+  });
+
+  it("gönderim durumunu (durum) yalnız sunucu yazar; sahibi okur, başkası okuyamaz", async () => {
+    const durum = "users/ayse/bildirim/durum";
+    await ortam.withSecurityRulesDisabled(async (c) => {
+      await setDoc(doc(c.firestore(), durum), { h: "2026-12-16" });
+    });
+    await assertSucceeds(getDoc(doc(db("ayse"), durum)));
+    await assertFails(getDoc(doc(db("mehmet"), durum)));
+    await assertFails(setDoc(doc(db("ayse"), durum), { h: "2026-12-17" }));
+    await assertFails(deleteDoc(doc(db("ayse"), durum)));
+  });
+
+  it("aboneler istemciden listelenemez", async () => {
+    await assertFails(getDocs(collection(db("ayse"), "users/mehmet/bildirim")));
   });
 });
 

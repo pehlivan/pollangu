@@ -58,6 +58,7 @@ import { odagiKoru, useKlavyeDuzeni } from "./klavye";
 import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
+import { BildirimKarti } from "./BildirimKarti";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
@@ -200,6 +201,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   useEffect(() => {
     if (!uid) return;
     return bulutaBaglan(uid, setBulut);
+  }, [uid]);
+  // Bildirimler bu cihazda açıksa FCM belirteci tazelenir (açık değilse hiçbir şey yüklenmez).
+  useEffect(() => {
+    if (uid) void import("./bildirim").then((b) => b.bildirimTazele(uid));
   }, [uid]);
 
   // İçerik değiştiyse artık var olmayan cümlelerin kaydını temizle (açılmış seviyeler açık kalır).
@@ -1307,6 +1312,7 @@ function Profil({
           </span>
         </button>
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
+        {hesap && <BildirimKarti uid={hesap.uid} />}
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
           <span className="kb-profil-ikon" aria-hidden>
             🌱
