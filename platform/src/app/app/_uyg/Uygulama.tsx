@@ -59,6 +59,8 @@ import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./se
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { BildirimKarti } from "./BildirimKarti";
+import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
+import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
@@ -253,6 +255,22 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     // Paket yalnız "sıradaki rozet" için okunur; dil değişince yeniden çalışması gerekmez.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yuklendi, hesapBelli, uid]);
+
+  // Yenilikler: son duyuru bu cihazda görülmediyse açılışta bir kez (özet kartından sonra).
+  // Hiç çalışmamış yeni kullanıcı görmüş sayılır. Deneme: /app?yenilik=1.
+  const [yenilik, setYenilik] = useState<"son" | "tumu" | null>(null);
+  const calisti = !!kayit && oncedenCalisti(kayit);
+  useEffect(() => {
+    if (!yuklendi) return;
+    const gorulen = gorulenYenilik();
+    const zorla = !!new URLSearchParams(location.search).get("yenilik");
+    const goster = zorla || (gorulen !== undefined && yenilikGosterilsinMi(gorulen, calisti));
+    if (!goster && gorulen !== undefined && !calisti && sonYenilik()) yenilikGoruldu(sonYenilik()!.id);
+    // Durum kart verisi gibi bir sonraki adımda kurulur (efekt içinde eşzamanlı setState yok).
+    if (goster) void Promise.resolve().then(() => setYenilik((y) => y ?? "son"));
+    // Yalnız açılışta bir kez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [yuklendi]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
   if (!kayit || !paket || (hesap === undefined && !kayit.guest))
@@ -659,6 +677,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           <Profil
             onKelimeler={() => git({ ad: "kelimeler" })}
             onRozetler={() => git({ ad: "rozetler" })}
+            onYenilikler={() => setYenilik("tumu")}
             onAvatar={() => setAvatarSec(true)}
             onLig={() => git({ ad: "lig" })}
             paket={paket}
@@ -744,6 +763,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       )}
       <RozetKutlama />
       {ozet && <OzetKarti ozet={ozet} onKapat={() => setOzet(null)} />}
+      {!ozet && yenilik && <YenilikKarti tumu={yenilik === "tumu"} onKapat={() => setYenilik(null)} />}
       {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
@@ -1247,11 +1267,13 @@ function Profil({
   onSifirla,
   onKelimeler,
   onRozetler,
+  onYenilikler,
   onAvatar,
   onLig,
 }: {
   onKelimeler: () => void;
   onRozetler: () => void;
+  onYenilikler: () => void;
   onAvatar: () => void;
   onLig: () => void;
   paket: PaketIskeleti;
@@ -1313,6 +1335,26 @@ function Profil({
         </button>
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         {hesap && <BildirimKarti uid={hesap.uid} />}
+        <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">
+          <span className="kb-profil-ikon" aria-hidden>
+            ✨
+          </span>
+          <span>
+            <small>WHAT&apos;S NEW</small>
+            <b>Yenilikler</b>
+          </span>
+          <span className="kb-profil-say">
+            <b>
+              {sonYenilik()
+                ? new Date(sonYenilik()!.id + "T12:00:00Z").toLocaleDateString("tr-TR", {
+                    day: "numeric",
+                    month: "short",
+                  })
+                : "–"}
+            </b>
+            <small>son</small>
+          </span>
+        </button>
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
           <span className="kb-profil-ikon" aria-hidden>
             🌱

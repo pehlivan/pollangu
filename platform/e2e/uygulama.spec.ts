@@ -29,6 +29,11 @@ test.beforeEach(async ({ page }, info) => {
       // Birden çok rozet sırayla gösterilir; hepsi kapanana kadar.
       while (await k.isVisible()) await k.getByRole("button").click();
     });
+  // Yenilikler kartı daha önce çalışmış kullanıcıya açılışta çıkar; yalnız kendi testinde görünür.
+  if (!info.title.startsWith("yenilik"))
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("pl-yenilik-goruldu")) localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    });
   if (!info.title.startsWith("tanışma"))
     await page.addInitScript(() => {
       if (!localStorage.getItem("pl-tanisma")) localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
@@ -1199,4 +1204,30 @@ test("tanışma: İspanyolcada tanışma ve okunuş yok, çiçek doğrudan Dinle
   await expect(page.locator(".om-okunus")).toHaveCount(0);
   await expect(page.getByTestId("gobek")).toHaveCount(0);
   expect(hatalar).toEqual([]);
+});
+
+test("yenilik: eski öğrenciye son duyuru açılışta bir kez çıkar, Profil'den tekrar açılır", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  const kart = page.getByTestId("yenilik-karti");
+  await expect(kart).toBeVisible();
+  await expect(kart.getByRole("listitem").first()).toBeVisible();
+  await kart.getByRole("button").click();
+  await expect(kart).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByTestId("seviyeler")).toBeVisible();
+  await expect(kart).toHaveCount(0);
+  await page.getByTestId("nav-profil").click();
+  await page.getByTestId("yenilikler-ac").click();
+  await expect(kart).toBeVisible();
+});
+
+test("yenilik: hiç çalışmamış yeni kullanıcıya gösterilmez", async ({ page }) => {
+  await page.goto("/app");
+  await page.waitForTimeout(800);
+  await expect(page.getByTestId("yenilik-karti")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("pl-yenilik-goruldu"))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });

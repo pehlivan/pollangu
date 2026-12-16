@@ -208,3 +208,56 @@
   width: 52px;
   height: 52px;
 }
+
+/* Yenilikler kartı (açılışta son duyuru bir kez; Profil'den tümü). */
+.pl-uyg .yn-kart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+}
+.pl-uyg .yn-kaydir {
+  overflow-y: auto;
+  width: 100%;
+  margin: 6px 0 10px;
+}
+.pl-uyg .yn-duyuru + .yn-duyuru {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cfe3df;
+}
+.pl-uyg .yn-tarih {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+  margin-bottom: 6px;
+}
+.pl-uyg .yn-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.pl-uyg .yn-liste li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #f3f8f6;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+.pl-uyg .yn-liste b {
+  display: block;
+  color: #287677;
+}
+.pl-uyg .yn-simge {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}

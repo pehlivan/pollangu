@@ -3,6 +3,8 @@
 import { refresh, revalidatePath } from "next/cache";
 import { z } from "zod";
 import { adminAuth } from "@/lib/firebase/admin";
+import { duyuruGonder } from "@/lib/bildirim/sunucu";
+import { sonYenilik } from "@/lib/yenilik/yenilikler";
 import { FILTRE_ALANLARI, HAZIR_GRUPLAR } from "@/lib/admin/filtre";
 import { adminZorunlu } from "@/lib/admin/sunucu/yetki";
 import { onbellegiBosalt } from "@/lib/admin/sunucu/veri";
@@ -22,8 +24,9 @@ import { etiketleriCoz, KampanyaSema, NotSema, SegmentSema } from "@/lib/admin/y
 
 /**
  * Yönetici işlemleri. Her eylem önce sunucuda admin yetkisini doğrular (Server Action'lar herkese
- * açık uç noktalardır), girdiyi doğrular, yapar ve işlem kaydına yazar. Hiçbiri kullanıcıya mesaj göndermez
- * ve kullanıcının öğrenme verisini (users/{uid}) değiştirmez.
+ * açık uç noktalardır), girdiyi doğrular, yapar ve işlem kaydına yazar. Kullanıcıya mesaj yalnız
+ * `duyuruGonderEylem` gönderir (yöneticinin onay kutusu ve düğmesiyle); hiçbiri öğrenme verisini
+ * (users/{uid}) değiştirmez.
  */
 
 export type Sonuc = { hata?: string; tamam?: string };
@@ -151,4 +154,32 @@ export async function kampanyaSilEylem(id: string) {
   await kampanyaSil(i);
   await islemKaydet(admin, "kampanya-sil", i);
   revalidatePath("/admin/kampanyalar");
+}
+
+const DuyuruSema = z.object({
+  id: z.string(),
+  baslik: z.string().trim().min(2, "Başlık en az 2 karakter").max(60),
+  govde: z.string().trim().min(2, "Metin en az 2 karakter").max(160),
+  onay: z.literal("on", { error: "Göndermek için onay kutusunu işaretle" }),
+});
+
+/** "Yenilikler" duyurusunu web push ile gönderir: yalnız son duyuru, aboneye bir kez. */
+export async function duyuruGonderEylem(_: Sonuc, form: FormData): Promise<Sonuc> {
+  const admin = await adminZorunlu();
+  const g = DuyuruSema.safeParse(Object.fromEntries(form));
+  if (!g.success) return { hata: g.error.issues[0]!.message };
+  if (g.data.id !== sonYenilik()?.id) return { hata: "Duyuru değişmiş; sayfayı yenile" };
+  try {
+    const s = await duyuruGonder({ id: g.data.id, baslik: g.data.baslik, govde: g.data.govde });
+    await islemKaydet(admin, "duyuru-gonder", g.data.id, {
+      aday: s.aday,
+      gonderilen: s.gonderilen,
+      basarisiz: s.basarisiz,
+    });
+    revalidatePath("/admin/duyuru");
+    return { tamam: `${s.aday} kişiye gönderildi (${s.gonderilen} cihaz, ${s.basarisiz} başarısız)` };
+  } catch (e) {
+    console.error("duyuru", (e as Error).message);
+    return { hata: "Gönderilemedi (servis hesabı ya da FCM hatası)" };
+  }
 }
