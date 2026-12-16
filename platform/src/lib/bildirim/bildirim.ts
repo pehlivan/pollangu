@@ -4,9 +4,15 @@
  *
  * Firestore:
  * - `users/{uid}/bildirim/ayar`  { c: { <cihaz>: { t: FCM belirteci, z: ms } } } — yalnız sahibi okur/yazar.
- * - `users/{uid}/bildirim/durum` { h: son hatırlatma günü, o: son özel gün bildirimi günü } — yalnız sunucu yazar.
+ * - `users/{uid}/bildirim/durum` { h: son hatırlatma günü, o: son sabah bildirimi günü } — yalnız sunucu yazar.
+ *
+ * Sabah bildirimi: özel gün başlıyorsa o günün rozeti; pazartesi ayrıca geçen haftanın rozetleri
+ * (Zirve, Podyum, Yükselen Filiz, Tam Hafta). İkisi aynı güne düşerse tek mesajda birleşir.
  */
-import { ROZETLER, pencerede, type Rozet } from "@/lib/rozet/rozet";
+import type { HaftaSirasi } from "@/lib/lig/lig";
+import { ROZETLER, isoHafta, pencerede, rozetBul, rozetleriDenetle, type Rozet } from "@/lib/rozet/rozet";
+import { gecenHaftaLigi } from "@/lib/rozet/rozetKaydi";
+import type { Istat } from "@/lib/uygulama/istat";
 
 /** Firebase konsolu → Cloud Messaging → Web Push sertifikası (herkese açık anahtar; sır değildir). */
 export const VAPID_ANAHTARI = "BBLl9ez7AGDQNn8CfLO9m3erDtia-VU4de1B2Okr8eysw84rAxkip-17BCQ4hIa6KX5NOyXLwzEfQLkTdcM6jac";
@@ -110,11 +116,79 @@ export function ozelGunMesaji(r: Rozet): Mesaj {
   return { baslik: doldur(OZEL_GUN[0], d), govde: doldur(OZEL_GUN[1], d) };
 }
 
+/* ---- Pazartesi: geçen haftanın rozetleri ---- */
+
+/** Bildirimde öncelik sırası (başlık ilk rozetten). */
+export const HAFTALIK_ROZETLER = ["zirve-cicegi", "podyum-cicegi", "yukselen-filiz", "tam-hafta"] as const;
+
+/** Pazartesi mi ("YYYY-AA-GG")? */
+export const pazartesiMi = (bugun: string) => new Date(bugun + "T12:00:00Z").getUTCDay() === 1;
+
+export type HaftalikAday = { ids: string[]; sira?: number; kazanc?: number };
+
+/**
+ * Pazartesi sabahı bir abonenin geçen haftada kazandığı ve henüz almadığı rozetler. Kurallar
+ * uygulamadaki pazartesi denetimiyle aynıdır (rozetleriDenetle). Uygulama bu haftanın denetimini
+ * zaten yaptıysa (`w` bu hafta) ya da hiç yapmadıysa (`w` yok: ilk açılış rozet vermez) boş döner.
+ * Etkin gün = günlük istatistikte XP ya da cevap olan gün.
+ */
+export function haftalikAday(
+  g: { istat?: Istat; w?: string; lig?: HaftaSirasi[] },
+  bugun: string,
+): HaftalikAday | undefined {
+  if (!pazartesiMi(bugun) || !g.w || g.w === isoHafta(new Date(bugun + "T12:00:00Z"))) return undefined;
+  const gecenPzt = gunNo(bugun) - 7;
+  let weekActiveDays = 0;
+  for (let d = gecenPzt; d < gecenPzt + 7; d++) {
+    const v = g.istat?.[String(d)];
+    if (v && ((v.x ?? 0) > 0 || Object.keys(v.b ?? {}).length)) weekActiveDays++;
+  }
+  const lig = gecenHaftaLigi(g.lig, gecenPzt);
+  const ids = rozetleriDenetle({ today: bugun, weekActiveDays, ...lig }, "pazartesi");
+  if (!ids.length) return undefined;
+  ids.sort(
+    (a, b) =>
+      HAFTALIK_ROZETLER.indexOf(a as (typeof HAFTALIK_ROZETLER)[number]) -
+      HAFTALIK_ROZETLER.indexOf(b as (typeof HAFTALIK_ROZETLER)[number]),
+  );
+  return { ids, sira: lig.weekRankFinal, kazanc: lig.weekRankGain };
+}
+
+const HAFTALIK_MESAJ: Record<string, [string, string]> = {
+  "zirve-cicegi": ["Zirve Çiçeği senin! 🏔️", "Geçen haftayı ligde 1. bitirdin."],
+  "podyum-cicegi": ["Podyum Çiçeği senin! 🏅", "Geçen haftayı ligde {sira}. bitirdin."],
+  "yukselen-filiz": ["Yükselen Filiz 🌱", "Geçen hafta ligde {kazanc} basamak yükseldin."],
+  "tam-hafta": ["Tam Hafta! 🌸", "Geçen hafta 7 günün hepsinde bahçeni suladın."],
+};
+
+/** "A", "A ve B", "A, B ve C". */
+const listele = (l: string[]) => (l.length < 2 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} ve ${l.at(-1)}`);
+
+/**
+ * Pazartesi mesajı: başlık en değerli rozetten; birden çok rozet varsa hepsi sayılır. Aynı gün
+ * özel gün de başlıyorsa gövdeye eklenir (kullanıcıya sabah tek bildirim gider).
+ */
+export function haftalikMesaj(a: HaftalikAday, ozelGun?: Rozet): Mesaj {
+  const ilk = a.ids[0]!;
+  const [b, g] = HAFTALIK_MESAJ[ilk] ?? [rozetBul(ilk)?.name ?? "Yeni rozet", ""];
+  const d = { sira: a.sira ?? "", kazanc: a.kazanc ?? "" };
+  let govde =
+    a.ids.length > 1
+      ? `Geçen hafta ${a.ids.length} rozet kazandın: ${listele(a.ids.map((i) => rozetBul(i)?.name ?? i))}.`
+      : doldur(g, d);
+  govde += " Rozetini almak için uygulamayı aç.";
+  if (ozelGun)
+    govde += ` Bugün ayrıca ${OZEL_GUN_ADLARI[ozelGun.id] ?? ozelGun.name}: bir çiçek aç, ${ozelGun.name} da senin olsun!`;
+  return { baslik: doldur(b, d), govde };
+}
+
 export type Abone = {
   uid: string;
   belirtecler: { cihaz: string; t: string }[];
   durum: BildirimDurumu;
   streak?: { n?: number; last?: string };
+  /** Pazartesi sabahı: geçen haftanın henüz alınmamış rozetleri (sunucu doldurur). */
+  haftalik?: HaftalikAday;
 };
 export type Gonderim = { uid: string; mesaj: Mesaj };
 
@@ -128,12 +202,20 @@ export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] 
     .map((a) => ({ uid: a.uid, mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun) }));
 }
 
-/** Sabah (10:00): bugün bir özel gün başlıyorsa, bugün henüz almamış her aboneye. */
+/**
+ * Sabah (10:00), bugün henüz sabah bildirimi almamış abonelere: geçen haftanın rozeti varsa onun
+ * mesajı (özel gün de varsa içinde), yoksa bugün başlayan özel günün mesajı.
+ */
 export function sabahGonderimleri(aboneler: Abone[], bugun: string, rozetler: Rozet[] = ROZETLER): Gonderim[] {
   const r = bugunBaslayanOzelGun(bugun, rozetler);
-  if (!r) return [];
-  const mesaj = ozelGunMesaji(r);
-  return aboneler.filter((a) => a.belirtecler.length && a.durum.o !== bugun).map((a) => ({ uid: a.uid, mesaj }));
+  const ozel = r && ozelGunMesaji(r);
+  const out: Gonderim[] = [];
+  for (const a of aboneler) {
+    if (!a.belirtecler.length || a.durum.o === bugun) continue;
+    if (a.haftalik?.ids.length) out.push({ uid: a.uid, mesaj: haftalikMesaj(a.haftalik, r) });
+    else if (ozel) out.push({ uid: a.uid, mesaj: ozel });
+  }
+  return out;
 }
 
 /** FCM'nin "bu belirteç artık geçersiz" hataları: bu belirteçler silinir. */

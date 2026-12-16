@@ -81,3 +81,8 @@ export async function ligGecmisi(uid: string): Promise<HaftaSirasi[]> {
   const l = await lig();
   return l.gecmis.map((t) => haftaSirasi(t, uid));
 }
+
+/** Biten son haftaların tabloları (pazartesi rozet bildirimi için). Servis hesabı yoksa hata fırlatır. */
+export async function gecmisTablolar(): Promise<HaftaTablosu[]> {
+  return (await lig()).gecmis;
+}

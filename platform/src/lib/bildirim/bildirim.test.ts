@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { ROZETLER } from "@/lib/rozet/rozet";
+import type { Istat } from "@/lib/uygulama/istat";
 import {
   aksamGonderimleri,
   belirtecler,
   bugunBaslayanOzelGun,
   cronYetkili,
   gunEkle,
+  haftalikAday,
+  haftalikMesaj,
   hatirlatmaMesaji,
   iosMu,
   OZEL_GUN_ADLARI,
@@ -119,6 +122,70 @@ describe("sabahGonderimleri", () => {
     );
     expect(g.map((x) => x.uid)).toEqual(["a"]);
     expect(g[0]!.mesaj.baslik).toBe("Bugün Cumhuriyet Bayramı 🎉");
+  });
+});
+
+describe("pazartesi: geçen haftanın rozetleri", () => {
+  const PZT = "2026-12-21";
+  const gun = (t: string) => String(Math.round(Date.parse(t + "T00:00:00Z") / 864e5));
+  const gecenPzt = Number(gun("2026-12-14"));
+  const yediGun = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [String(gecenPzt + i), { x: 10 }]));
+  const lig = (sira: number | null, oyuncu: number, onceki: number | null = null) => [
+    { bas: gecenPzt, sira, oyuncu },
+    { bas: gecenPzt - 7, sira: onceki, oyuncu },
+  ];
+
+  it("lig ve Tam Hafta rozetleri, değer sırasıyla; uygulamadakiyle aynı kurallar", () => {
+    expect(haftalikAday({ istat: yediGun, w: "2026-W51", lig: lig(1, 6, 5) }, PZT)).toEqual({
+      ids: ["zirve-cicegi", "podyum-cicegi", "yukselen-filiz", "tam-hafta"],
+      sira: 1,
+      kazanc: 4,
+    });
+    // 5 kişiden az ligde Zirve/Podyum yok; 6 gün çalışan Tam Hafta almaz.
+    const alti: Istat = { ...yediGun };
+    delete alti[String(gecenPzt + 3)];
+    expect(haftalikAday({ istat: alti, w: "2026-W51", lig: lig(1, 4) }, PZT)).toBeUndefined();
+    // Yalnız cevap sayacı olan gün de etkin sayılır.
+    alti[String(gecenPzt + 3)] = { b: { "0l": [1, 0, 0, 0, 0, 10] } };
+    expect(haftalikAday({ istat: alti, w: "2026-W51" }, PZT)?.ids).toEqual(["tam-hafta"]);
+  });
+
+  it("pazartesi değilse, uygulama bu haftayı zaten denetlediyse ya da hiç denetlemediyse yok", () => {
+    const g = { istat: yediGun, lig: lig(1, 6) };
+    expect(haftalikAday({ ...g, w: "2026-W51" }, "2026-12-22")).toBeUndefined();
+    expect(haftalikAday({ ...g, w: "2026-W52" }, PZT)).toBeUndefined();
+    expect(haftalikAday(g, PZT)).toBeUndefined();
+  });
+
+  it("mesaj: tek rozet kendi metniyle, çok rozet sayılarak; özel gün aynı mesaja eklenir", () => {
+    expect(haftalikMesaj({ ids: ["podyum-cicegi"], sira: 3 })).toEqual({
+      baslik: "Podyum Çiçeği senin! 🏅",
+      govde: "Geçen haftayı ligde 3. bitirdin. Rozetini almak için uygulamayı aç.",
+    });
+    const m = haftalikMesaj({ ids: ["zirve-cicegi", "podyum-cicegi", "tam-hafta"], sira: 1 });
+    expect(m.baslik).toBe("Zirve Çiçeği senin! 🏔️");
+    expect(m.govde).toMatch(/^Geçen hafta 3 rozet kazandın: Zirve Çiçeği, Podyum Çiçeği ve Tam Hafta\./);
+    const ozel = ROZETLER.find((r) => r.id === "ogretmenime-cicek")!;
+    expect(haftalikMesaj({ ids: ["tam-hafta"] }, ozel).govde).toContain("Bugün ayrıca Öğretmenler Günü");
+  });
+
+  it("sabah: haftalık rozeti olana onun mesajı, öbürlerine özel gün; günde bir mesaj", () => {
+    // Öğretmenler Günü sabahı (haftalik alanını sunucu yalnız pazartesi doldurur; burada elle verildi).
+    const ogretmen = "2027-11-24";
+    const g = sabahGonderimleri(
+      [
+        abone("a", { haftalik: { ids: ["tam-hafta"] } }),
+        abone("b"),
+        abone("c", { haftalik: { ids: ["tam-hafta"] }, durum: { o: ogretmen } }),
+      ],
+      ogretmen,
+    );
+    expect(g.map((x) => [x.uid, x.mesaj.baslik])).toEqual([
+      ["a", "Tam Hafta! 🌸"],
+      ["b", "Bugün Öğretmenler Günü 🎉"],
+    ]);
+    // Özel gün yokken yalnız haftalık rozeti olana.
+    expect(sabahGonderimleri([abone("a", { haftalik: { ids: ["tam-hafta"] } }), abone("b")], BUGUN)).toHaveLength(1);
   });
 });
 
