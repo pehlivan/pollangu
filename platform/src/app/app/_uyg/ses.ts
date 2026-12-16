@@ -88,6 +88,14 @@ let oncekiniBitir: (() => void) | null = null;
 // Chrome, referansı tutulmayan konuşmanın `onend`ini bazen hiç göndermez; o yüzden saklanır.
 let aktif: SpeechSynthesisUtterance | null = null;
 
+function okuyorMu(): boolean {
+  try {
+    return speechSynthesis.speaking || speechSynthesis.pending;
+  } catch {
+    return false;
+  }
+}
+
 /** Süren okumayı durdurur. */
 export function sesiDurdur() {
   const f = oncekiniBitir;
@@ -144,7 +152,8 @@ export function soyle(metin: string, dil: string, bitince?: () => void): boolean
     baslat = window.setTimeout(() => {
       if (!bitti && aktif === u) {
         // Chrome masaüstünde sentezleyici bazen "duraklatılmış" kalır; speak() o zaman sessizdir.
-        speechSynthesis.resume();
+        // iPhone'da resume() ses oturumunu açık tutup sonraki mikrofonu sağır edebiliyor: orada çağrılmaz.
+        if (!iosMu()) speechSynthesis.resume();
         speechSynthesis.speak(u);
       }
     }, 60);
@@ -303,7 +312,9 @@ export function dinle(
     f();
   };
   try {
-    sesiDurdur(); // okuma sürerken mikrofon kendi sesini duymasın
+    // Okuma sürerken mikrofon kendi sesini duymasın. Okuma yoksa cancel() çağrılmaz:
+    // iPhone'da mikrofon açılırken yapılan cancel() tanımayı sağır edebiliyor (12 Aralık öncesi böyleydi).
+    if (aktif || oncekiniBitir || okuyorMu()) sesiDurdur();
     r = new SR();
     r.lang = dil;
     r.maxAlternatives = 3;
