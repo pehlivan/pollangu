@@ -13,7 +13,11 @@ export type Tanima = {
   onerror: ((e: { error?: string }) => void) | null;
   onstart: (() => void) | null;
   onend: (() => void) | null;
+  continuous?: boolean;
+  interimResults?: boolean;
   start(): void;
+  stop?(): void;
+  abort?(): void;
 };
 type TanimaSinifi = new () => Tanima;
 
@@ -84,6 +88,14 @@ let oncekiniBitir: (() => void) | null = null;
 // Chrome, referansı tutulmayan konuşmanın `onend`ini bazen hiç göndermez; o yüzden saklanır.
 let aktif: SpeechSynthesisUtterance | null = null;
 
+function okuyorMu(): boolean {
+  try {
+    return speechSynthesis.speaking || speechSynthesis.pending;
+  } catch {
+    return false;
+  }
+}
+
 /** Süren okumayı durdurur. */
 export function sesiDurdur() {
   const f = oncekiniBitir;
@@ -140,7 +152,8 @@ export function soyle(metin: string, dil: string, bitince?: () => void): boolean
     baslat = window.setTimeout(() => {
       if (!bitti && aktif === u) {
         // Chrome masaüstünde sentezleyici bazen "duraklatılmış" kalır; speak() o zaman sessizdir.
-        speechSynthesis.resume();
+        // iPhone'da resume() ses oturumunu açık tutup sonraki mikrofonu sağır edebiliyor: orada çağrılmaz.
+        if (!iosMu()) speechSynthesis.resume();
         speechSynthesis.speak(u);
       }
     }, 60);
@@ -200,9 +213,75 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
 }
 
 /**
+ * iPhone/iPad (WebKit): sayfada bir ses okununca telefon "yalnız çalma" ses moduna geçer ve ses tanıma
+ * sağırlaşır (dinliyor ama hiçbir şey tanımıyor). Konuşma bölümündeyken mikrofon akışı açık tutulursa
+ * telefon "kayıt ve çalma" modunda kalır: hem geri okuma çalar hem tanıma çalışır.
+ * Deneme için `?iosmik=0` bu davranışı kapatır (oturum boyunca hatırlanır).
+ */
+export function iosMu(ua = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
+  if (/iPhone|iPad|iPod/.test(ua)) return true;
+  return ua.includes("Macintosh") && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1;
+}
+
+function iosMikrofonKapali(): boolean {
+  try {
+    const p = new URLSearchParams(location.search).get("iosmik");
+    if (p !== null) sessionStorage.setItem("pl-iosmik", p);
+    return sessionStorage.getItem("pl-iosmik") === "0";
+  } catch {
+    return false;
+  }
+}
+
+let tutulanAkis: MediaStream | null = null;
+let akisIstegi: Promise<void> | null = null;
+let akisIstendi = false;
+
+/** iPhone'da Konuşma bölümüne girince çağrılır: mikrofon akışını açık tutar (başka cihazlarda bir şey yapmaz). */
+export function mikrofonuAcikTut(): void {
+  if (typeof window === "undefined" || !iosMu() || iosMikrofonKapali()) return;
+  akisIstendi = true;
+  if (tutulanAkis || akisIstegi || !navigator.mediaDevices?.getUserMedia) return;
+  akisIstegi = navigator.mediaDevices
+    .getUserMedia({ audio: true })
+    .then((a) => {
+      // Bu arada bölümden çıkıldıysa hemen bırak.
+      if (!akisIstendi) a.getTracks().forEach((t) => t.stop());
+      else tutulanAkis = a;
+    })
+    .catch(() => {
+      /* izin yoksa tanıma kendi hatasını gösterir */
+    })
+    .finally(() => {
+      akisIstegi = null;
+    });
+}
+
+/** Konuşma bölümünden çıkınca mikrofon akışı bırakılır. */
+export function mikrofonuBirak(): void {
+  akisIstendi = false;
+  tutulanAkis?.getTracks().forEach((t) => t.stop());
+  tutulanAkis = null;
+}
+
+/** Açık mikrofon oturumu: tarayıcı nesneyi bellekten atmasın diye tutulur, yenisinden önce kapatılır. */
+let acikTanima: { r: Tanima; sustur: () => void } | null = null;
+/** Mikrofon bu sürede sonuç vermezse oturum kapatılır ve "ses alınamadı" sayılır (ekran takılı kalmasın). */
+export const TANIMA_SURE_SINIRI_MS = 12000;
+
+function kapatTanima(r: Tanima) {
+  try {
+    r.abort?.();
+  } catch {
+    /* zaten kapalı */
+  }
+}
+
+/**
  * Mikrofonu dinler; olası tüm metinleri döner. `hata` hata koduyla (ör. "not-allowed", "no-speech")
  * yalnız bir kez çağrılır; sonuç gelmeden biten dinleme de "no-speech" sayılır.
- * `basladi`: mikrofon gerçekten açılınca.
+ * `basladi`: mikrofon gerçekten açılınca. Sonuç ya da hata gelince oturum hemen kapatılır;
+ * TANIMA_SURE_SINIRI_MS içinde hiçbir şey gelmezse "no-speech" sayılır (ekran takılı kalmaz).
  */
 export function dinle(
   dil: string,
@@ -212,21 +291,47 @@ export function dinle(
 ): boolean {
   const SR = tanimaSinifi();
   if (!SR) return false;
+  // Önceki oturum hâlâ açıksa (Safari sonuçtan sonra da dinlemeyi sürdürebiliyor; Chrome aynı anda
+  // ikinci oturumu sessizce bekletiyor) önce sessizce kapatılır: eski soru için mesaj çıkmaz.
+  acikTanima?.sustur();
   let bitti = false;
+  let r: Tanima | null = null;
+  let sure = 0;
+  const birak = () => {
+    clearTimeout(sure);
+    if (r) {
+      // Sonuç geldi ya da hata oldu: mikrofon hemen bırakılır, sıradaki cümle temiz başlar.
+      kapatTanima(r);
+      if (acikTanima?.r === r) acikTanima = null;
+    }
+  };
   const kapat = (f: () => void) => {
     if (bitti) return;
     bitti = true;
+    birak();
     f();
   };
   try {
-    sesiDurdur(); // okuma sürerken mikrofon kendi sesini duymasın
-    const r = new SR();
+    // Okuma sürerken mikrofon kendi sesini duymasın. Okuma yoksa cancel() çağrılmaz:
+    // iPhone'da mikrofon açılırken yapılan cancel() tanımayı sağır edebiliyor (12 Aralık öncesi böyleydi).
+    if (aktif || oncekiniBitir || okuyorMu()) sesiDurdur();
+    r = new SR();
     r.lang = dil;
     r.maxAlternatives = 3;
-    r.onstart = () => basladi?.();
+    r.continuous = false;
+    r.interimResults = false;
+    r.onstart = () => !bitti && basladi?.();
     r.onresult = (e) => kapat(() => sonuc(Array.from(e.results[0] ?? [], (a) => a.transcript)));
     r.onerror = (e) => kapat(() => hata(e?.error));
     r.onend = () => kapat(() => hata("no-speech"));
+    acikTanima = {
+      r,
+      sustur: () => {
+        bitti = true;
+        birak();
+      },
+    };
+    sure = window.setTimeout(() => kapat(() => hata("no-speech")), TANIMA_SURE_SINIRI_MS);
     r.start();
   } catch {
     kapat(() => hata());

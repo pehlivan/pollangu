@@ -26,6 +26,8 @@ import {
   konusmaCalisti,
   konusmaHatasiKaydet,
   konusmaKullanilamaz,
+  mikrofonuAcikTut,
+  mikrofonuBirak,
   sesYokMesaji,
   soyle,
   tanimaHataMesaji,
@@ -50,6 +52,8 @@ import { Okunus } from "./Okunus";
 
 /** Yazma/konuşmada bu kadar yanlıştan sonra doğru cümle gösterilir, yaprak XP'siz açılır. */
 const DENEME_HAKKI = 2;
+/** Konuşmada doğru cevap, mikrofon bırakıldıktan bu kadar sonra geri okunur (iPhone'da hemen okunursa duyulmuyor). */
+const KONUSMA_ONAY_GECIKMESI_MS = 600;
 
 const BECERI_ADLARI: [Beceri, string][] = BECERI_SIRASI.map((b) => [b, BECERI_ADI[b]]);
 
@@ -171,10 +175,26 @@ function Oyun({
   }, []);
 
   const sonra = (f: () => void, ms: number) => zamanlayicilar.current.push(window.setTimeout(f, ms));
-  useEffect(() => () => zamanlayicilar.current.forEach(clearTimeout), []);
+  // Konuşmada doğru cevabın gecikmeli geri okuması (sıradaki "Söyle" ya da çıkış iptal eder).
+  const onayZamani = useRef(0);
+  useEffect(
+    () => () => {
+      zamanlayicilar.current.forEach(clearTimeout);
+      clearTimeout(onayZamani.current);
+    },
+    [],
+  );
 
   // Son oynanan çiçeği hatırla ("Çiçek" sekmesi buradan devam eder).
   useEffect(() => guncelle((x) => ({ ...x, last: { lv: sv, k } })), [sv, k]);
+
+  // iPhone: Konuşma bölümündeyken mikrofon akışı açık tutulur; yoksa bir ses okunduktan sonra
+  // tanıma hiçbir şey duymuyor (bkz. ses.ts mikrofonuAcikTut). Başka cihazlarda bir şey yapmaz.
+  useEffect(() => {
+    if (mod !== "speaking" || tanisma || bitti) return;
+    mikrofonuAcikTut();
+    return mikrofonuBirak;
+  }, [mod, tanisma, bitti]);
 
   const bitmedi = idx < N;
   const simdiki = ogeler[sira[Math.min(idx, N - 1)]!]!;
@@ -224,11 +244,13 @@ function Oyun({
         setTamBonus(tb);
       }
       setKazanc((g) => g + xp + bonus + tb);
-      // Konuşmada öğrenci cümleyi zaten söyledi; geri okunmaz. Ayrıca bazı telefonlarda (iPhone Safari,
-      // bazı Android'ler) hoparlörden okuma sonrası ses tanıma sıradaki cümlede hiçbir şey duymuyor.
-      if (kayit.auto !== false && mod !== "speaking") {
+      // Doğru cümle geri okunur (öğrenci doğru telaffuzu duyar). Konuşmada mikrofon bırakılınca okunur:
+      // iPhone mikrofonu kapatırken hemen başlayan sesi çalmıyor. Sıradaki "Söyle" bekleyen okumayı iptal eder.
+      if (kayit.auto !== false) {
         setOnayOkunuyor(true);
-        soyle(tam, ses, () => setOnayOkunuyor(false));
+        const oku = () => soyle(tam, ses, () => setOnayOkunuyor(false));
+        if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
+        else oku();
       }
       setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus });
     } else
@@ -372,6 +394,11 @@ function Oyun({
 
   const konus = () => {
     if (kilit.current) return;
+    if (onayZamani.current) {
+      clearTimeout(onayZamani.current);
+      onayZamani.current = 0;
+      setOnayOkunuyor(false);
+    }
     setGeri({ ok: true, s: "", m: "Mikrofon açılıyor…" });
     dinle(
       ses,
