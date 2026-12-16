@@ -1,6 +1,14 @@
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { ROZETLER, ROZET_AYARI, isoHafta, rozetAnahtari, rozetleriDenetle, type RozetVerisi } from "./rozet";
+import {
+  ROZETLER,
+  anahtardanKimlik,
+  isoHafta,
+  kayitAnahtari,
+  rozetAnahtari,
+  rozetleriDenetle,
+  type RozetVerisi,
+} from "./rozet";
 
 const require = createRequire(import.meta.url);
 type Kitaplik = {
@@ -16,15 +24,28 @@ function rastgele(tohum: number) {
 }
 
 describe("rozet kuralları kitaplıkla birebir aynı", () => {
-  it("43 rozet, 5'i kademeli", () => {
-    expect(ROZETLER).toHaveLength(43);
+  it("47 rozet, 5'i kademeli", () => {
+    expect(ROZETLER).toHaveLength(47);
     expect(ROZETLER.filter((b) => b.stages)).toHaveLength(5);
   });
 
   it("2000 rastgele durumda checkBadges ile aynı sonuç", () => {
     const r = rastgele(42);
     const n = (k: number) => Math.floor(r() * k);
-    const gunler = ["2026-12-25", "2026-12-31", "2027-01-01", "2027-02-14", "2027-03-10", "2027-05-18", "2027-07-01"];
+    const gunler = [
+      "2026-12-12",
+      "2026-12-25",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-02-14",
+      "2027-03-10",
+      "2027-05-01",
+      "2027-05-18",
+      "2027-05-19",
+      "2027-07-01",
+      "2027-07-15",
+      "2027-08-30",
+    ];
     for (let i = 0; i < 2000; i++) {
       const today = gunler[n(gunler.length)]!;
       const v: RozetVerisi = {
@@ -52,15 +73,25 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
     }
   });
 
-  it("doğum günü rozeti ayar boşken kapalı", () => {
-    const v = { today: "2027-03-15", todayFlowers: 1 };
-    expect(rozetleriDenetle(v)).not.toContain("pollangu-pastasi");
-    ROZET_AYARI.pollanguBirthday = "03-15";
-    kitaplik.CONFIG.pollanguBirthday = "03-15";
-    expect(rozetleriDenetle(v)).toContain("pollangu-pastasi");
-    expect(rozetleriDenetle(v)).toEqual(kitaplik.checkBadges(v));
-    ROZET_AYARI.pollanguBirthday = null;
-    kitaplik.CONFIG.pollanguBirthday = null;
+  it("özel günler: 12 Aralık doğum günü, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos", () => {
+    const gun = (today: string) => rozetleriDenetle({ today, todayFlowers: 1 }, "ders_sonu");
+    expect(gun("2026-12-12")).toContain("pollangu-pastasi");
+    expect(gun("2026-12-13")).not.toContain("pollangu-pastasi");
+    expect(gun("2027-05-01")).toContain("dayanisma-cicegi");
+    expect(gun("2027-05-19")).toEqual(expect.arrayContaining(["genc-filiz", "bayram-bahcesi"]));
+    expect(gun("2027-07-15")).toContain("birlik-bahcesi");
+    expect(gun("2027-08-30")).toContain("zafer-defnesi");
+    expect(rozetleriDenetle({ today: "2027-08-30", todayFlowers: 0 })).not.toContain("zafer-defnesi");
+  });
+
+  it("dile bağlı rozetlerin anahtarında dil kodu", () => {
+    const d = new Date(2026, 11, 16);
+    expect(kayitAnahtari("seviye-tohum@2", d, "en")).toBe("en:seviye-tohum@2");
+    expect(kayitAnahtari("ilk-buket", d, "ru")).toBe("ru:ilk-buket");
+    expect(kayitAnahtari("gunesli-sabah", d, "ru")).toBe("gunesli-sabah");
+    expect(kayitAnahtari("kelime-fidani", d, "ru")).toBe("kelime-fidani");
+    expect(anahtardanKimlik("en:seviye-tohum@2")).toBe("seviye-tohum@2");
+    expect(anahtardanKimlik("tam-hafta-2026-W51")).toBe("tam-hafta");
   });
 
   it("kayıt anahtarları aynı", () => {

@@ -150,10 +150,25 @@ export function rozetAnahtari(id: string, tarih: Date = new Date()): string {
   return id;
 }
 
-/** Kayıt anahtarından rozet kimliği (yıl/hafta eki atılır; kademe @n korunur). */
+/**
+ * Dile bağlı rozetler (açılan çiçek ve seviye yolları): sayım etkin dilden yapılır, her dil için ayrı
+ * kazanılır; kayıt anahtarının başında dil kodu olur ("en:seviye-tohum@2"). Öbürleri (güneş, seri,
+ * özel gün, Kelime Bahçem…) bütün diller için ortaktır.
+ */
+const DILE_BAGLI_OLCUTLER = new Set(["flowersBloomed", "levelFlowers"]);
+export const dileBagliMi = (id: string): boolean => DILE_BAGLI_OLCUTLER.has(rozetBul(id)?.rule.metric ?? "");
+
+/** Sitenin kayıt anahtarı: badgeKey + dile bağlı rozette dil öneki. */
+export function kayitAnahtari(id: string, tarih: Date, dil: string): string {
+  const a = rozetAnahtari(id, tarih);
+  return dileBagliMi(id) ? `${dil}:${a}` : a;
+}
+
+/** Kayıt anahtarından rozet kimliği (dil öneki, yıl/hafta eki atılır; kademe @n korunur). */
 export function anahtardanKimlik(anahtar: string): string {
-  if (anahtar.includes("@")) return anahtar;
-  return anahtar.replace(/-\d{4}(-W\d{2})?$/, "");
+  const a = anahtar.replace(/^[a-z]{2,3}:/, "");
+  if (a.includes("@")) return a;
+  return a.replace(/-\d{4}(-W\d{2})?$/, "");
 }
 
 /** Görsel yolu: kademeli rozetin düz kimliği ilk kademeyi gösterir. */

@@ -299,6 +299,98 @@
    "tierLabel": "Özel gün"
   },
   {
+   "id": "dayanisma-cicegi",
+   "name": "Dayanışma Çiçeği",
+   "type": "ozelgun",
+   "group": "Özel günler",
+   "tier": "ozel",
+   "banner": "1 MAYIS",
+   "desc": "Emek ve Dayanışma Günü'nde bahçene emek verdin.",
+   "rule": {
+    "metric": "todayFlowers",
+    "op": "gte",
+    "value": 1,
+    "window": {
+     "from": "05-01",
+     "to": "05-01"
+    }
+   },
+   "ruleText": "1 Mayıs'ta en az 1 çiçek açmak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": true,
+   "tierLabel": "Özel gün"
+  },
+  {
+   "id": "genc-filiz",
+   "name": "Genç Filiz",
+   "type": "ozelgun",
+   "group": "Özel günler",
+   "tier": "ozel",
+   "banner": "19 MAYIS",
+   "desc": "Gençlik ve Spor Bayramı'nda koşar adım bir çiçek açtın.",
+   "rule": {
+    "metric": "todayFlowers",
+    "op": "gte",
+    "value": 1,
+    "window": {
+     "from": "05-19",
+     "to": "05-19"
+    }
+   },
+   "ruleText": "19 Mayıs'ta en az 1 çiçek açmak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": true,
+   "tierLabel": "Özel gün"
+  },
+  {
+   "id": "birlik-bahcesi",
+   "name": "Birlik Bahçesi",
+   "type": "ozelgun",
+   "group": "Özel günler",
+   "tier": "ozel",
+   "banner": "15 TEMMUZ",
+   "desc": "Demokrasi ve Milli Birlik Günü'nde çiçeğini diğerlerinin yanına ektin.",
+   "rule": {
+    "metric": "todayFlowers",
+    "op": "gte",
+    "value": 1,
+    "window": {
+     "from": "07-15",
+     "to": "07-15"
+    }
+   },
+   "ruleText": "15 Temmuz'da en az 1 çiçek açmak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": true,
+   "tierLabel": "Özel gün"
+  },
+  {
+   "id": "zafer-defnesi",
+   "name": "Zafer Defnesi",
+   "type": "ozelgun",
+   "group": "Özel günler",
+   "tier": "ozel",
+   "banner": "30 AĞUSTOS",
+   "desc": "Zafer Bayramı'nda çiçeğin defne tacını taktı.",
+   "rule": {
+    "metric": "todayFlowers",
+    "op": "gte",
+    "value": 1,
+    "window": {
+     "from": "08-30",
+     "to": "08-30"
+    }
+   },
+   "ruleText": "30 Ağustos'ta en az 1 çiçek açmak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": true,
+   "tierLabel": "Özel gün"
+  },
+  {
    "id": "diller-bahcesi",
    "name": "Diller Bahçesi",
    "type": "ozelgun",
@@ -373,17 +465,18 @@
    "type": "ozelgun",
    "group": "Özel günler",
    "tier": "efsane",
-   "banner": "DOĞUM GÜNÜ",
+   "banner": "12 ARALIK",
    "desc": "Pollangu'nun doğum gününde buradaydın.",
    "rule": {
     "metric": "todayFlowers",
     "op": "gte",
     "value": 1,
     "window": {
-     "config": "pollanguBirthday"
+     "from": "12-12",
+     "to": "12-12"
     }
    },
-   "ruleText": "Pollangu'nun doğum gününde en az 1 çiçek açmak (tarihi sen belirleyeceksin)",
+   "ruleText": "12 Aralık'ta, Pollangu'nun doğum gününde en az 1 çiçek açmak",
    "when": "ders_sonu",
    "notify": true,
    "repeatable": true,
@@ -1039,7 +1132,7 @@
    "cicek": "Gelincik",
    "mevsim": "Bahar",
    "renk": "#ef5a43",
-   "ozelGun": "Bayram Bahçesi (2027)",
+   "ozelGun": "Dayanışma Çiçeği, Bayram Bahçesi (2027), Genç Filiz",
    "rozetler": {
     "gun": "Mayıs Gelinciği",
     "xp": "Bahar Güneşi",
@@ -1067,7 +1160,7 @@
    "cicek": "Ayçiçeği",
    "mevsim": "Yaz",
    "renk": "#f7c12c",
-   "ozelGun": "",
+   "ozelGun": "Birlik Bahçesi",
    "rozetler": {
     "gun": "Temmuz Ayçiçeği",
     "xp": "Yaz Güneşi",
@@ -1081,7 +1174,7 @@
    "cicek": "Lavanta",
    "mevsim": "Yaz",
    "renk": "#9c88d6",
-   "ozelGun": "",
+   "ozelGun": "Zafer Defnesi",
    "rozetler": {
     "gun": "Ağustos Lavantası",
     "xp": "Yaz Güneşi",
@@ -1137,7 +1230,7 @@
    "cicek": "Kardelen",
    "mevsim": "Kış",
    "renk": "#a9d8e6",
-   "ozelGun": "Yılbaşı Çiçeği (31 Aralık)",
+   "ozelGun": "Pollangu Pastası (12 Aralık), Yılbaşı Çiçeği (31 Aralık)",
    "rozetler": {
     "gun": "Aralık Kardeleni",
     "xp": "Kış Güneşi",

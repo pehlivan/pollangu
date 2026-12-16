@@ -32,7 +32,7 @@ export function RozetlerKarti({ kayit, onAc }: { kayit: Kayit; onAc: () => void 
         <b>Rozetler</b>
       </span>
       <span className="kb-profil-say">
-        <b>{kazanilanSayisi(kayit.rozet)}</b>
+        <b>{kazanilanSayisi(kayit.rozet, kayit.lang || "en")}</b>
         <small>rozet</small>
       </span>
     </button>
@@ -42,7 +42,7 @@ export function RozetlerKarti({ kayit, onAc }: { kayit: Kayit; onAc: () => void 
 export function Rozetler({ paket, kayit, onGeri }: { paket: PaketIskeleti; kayit: Kayit; onGeri: () => void }) {
   const [secili, setSecili] = useState<VitrinOgesi | null>(null);
   const v = rozetVerisi(kayit, paket, new Date(), { konusmaYok: konusmaKullanilamaz() });
-  const gruplar = rozetVitrini(kayit.rozet, v);
+  const gruplar = rozetVitrini(kayit.rozet, v, kayit.lang || "en");
   return (
     <div className="rz" data-testid="rozetler">
       <div className="kb-ust">
@@ -55,7 +55,7 @@ export function Rozetler({ paket, kayit, onGeri }: { paket: PaketIskeleti; kayit
         </div>
         <div className="kb-ozet">
           <span className="kb-say">
-            <b data-testid="rozet-toplam">{kazanilanSayisi(kayit.rozet)}</b>
+            <b data-testid="rozet-toplam">{kazanilanSayisi(kayit.rozet, kayit.lang || "en")}</b>
             <small>kazanılan</small>
           </span>
         </div>

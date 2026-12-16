@@ -65,6 +65,7 @@ describe("rozet kaydı", () => {
     cicekAc(g, 0);
     const r2 = dersSonuRozetleri({ ...g, rozet: r1.kayit }, paket, simdi);
     expect(r2.yeniler).toEqual(["ilk-cicek"]);
+    expect(r2.kayit.k["en:ilk-cicek"]).toBe("2026-12-16");
     expect(r2.kayit.y?.[bugun]).toBe(8);
   });
 
@@ -81,6 +82,22 @@ describe("rozet kaydı", () => {
       goalStreakDays: 1,
       monthActiveDays: 1,
     });
+  });
+
+  it("açılan çiçek rozetleri her dil için ayrı kazanılır, öbürleri ortak", () => {
+    const g: RozetGirdisi = {
+      xp: 0,
+      done: {},
+      lang: "ru",
+      rozet: { k: { "en:ilk-cicek": "2026-12-01", "ilk-isik": "2026-12-01" } },
+    };
+    cicekAc(g, 0);
+    const r = dersSonuRozetleri(g, paket, simdi);
+    expect(r.yeniler).toEqual(["ilk-cicek"]);
+    expect(Object.keys(r.kayit.k).sort()).toEqual(["en:ilk-cicek", "ilk-isik", "ru:ilk-cicek"]);
+    const en = rozetVitrini(r.kayit, rozetVerisi(g, paket, simdi), "es").flatMap((x) => x.ogeler);
+    expect(en.find((o) => o.rozet.id === "ilk-cicek")?.sayi).toBe(0);
+    expect(en.find((o) => o.rozet.id === "ilk-isik")?.sayi).toBe(1);
   });
 
   it("7 gün ara verip dönen Yeniden Filizlen alır", () => {
@@ -118,11 +135,11 @@ describe("rozet kaydı", () => {
 describe("rozet vitrini", () => {
   const v = rozetVerisi({ xp: 1200, done: {} }, paket, simdi);
 
-  it("lig rozetleri ve tarihi belirlenmemiş doğum günü gösterilmez; genel rozetler önce", () => {
-    const gruplar = rozetVitrini(undefined, v);
+  it("lig rozetleri gösterilmez, doğum günü ve yeni özel günler görünür; genel rozetler önce", () => {
+    const gruplar = rozetVitrini(undefined, v, "en");
     const idler = gruplar.flatMap((g) => g.ogeler.map((o) => o.rozet.id));
     expect(idler).not.toContain("zirve-cicegi");
-    expect(idler).not.toContain("pollangu-pastasi");
+    expect(idler).toEqual(expect.arrayContaining(["pollangu-pastasi", "dayanisma-cicegi", "zafer-defnesi"]));
     expect(idler).toContain("aralik-kardeleni");
     expect(gruplar[0]!.ad).toBe("İlk gün");
     expect(gruplar.at(-1)!.ad).toBe("Özel günler");
@@ -130,22 +147,25 @@ describe("rozet vitrini", () => {
 
   it("aralık dışında ay rozetleri gizli (kazanılmadıysa)", () => {
     const ocak = rozetVerisi({ xp: 0, done: {} }, paket, new Date(2027, 0, 5, 12));
-    const idler = rozetVitrini(undefined, ocak).flatMap((g) => g.ogeler.map((o) => o.rozet.id));
+    const idler = rozetVitrini(undefined, ocak, "en").flatMap((g) => g.ogeler.map((o) => o.rozet.id));
     expect(idler).not.toContain("aralik-kardeleni");
-    const kazanmis = rozetVitrini({ k: { "aralik-kardeleni-2026": "2026-12-28" } }, ocak).flatMap((g) => g.ogeler);
+    const kazanmis = rozetVitrini({ k: { "aralik-kardeleni-2026": "2026-12-28" } }, ocak, "en").flatMap(
+      (g) => g.ogeler,
+    );
     expect(kazanmis.find((o) => o.rozet.id === "aralik-kardeleni")?.tarih).toBe("2026-12-28");
   });
 
   it("kademe, tekrar sayısı ve ilerleme", () => {
     const kayit = {
       k: {
-        "seviye-tohum@1": "2026-12-01",
+        "en:seviye-tohum@1": "2026-12-01",
+        "ru:seviye-tohum@3": "2026-12-02",
         "tam-hafta-2026-W49": "2026-12-07",
         "tam-hafta-2026-W50": "2026-12-14",
         "gunesli-sabah": "2026-12-10",
       },
     };
-    const ogeler = rozetVitrini(kayit, { ...v, levelFlowers: { tohum: 14 } }).flatMap((g) => g.ogeler);
+    const ogeler = rozetVitrini(kayit, { ...v, levelFlowers: { tohum: 14 } }, "en").flatMap((g) => g.ogeler);
     const bul = (id: string) => ogeler.find((o) => o.rozet.id === id)!;
     expect(bul("seviye-tohum")).toMatchObject({
       kademe: 1,

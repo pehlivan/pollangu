@@ -2,7 +2,7 @@
  * Profildeki "Rozetler" vitrini: kazanılanlar renkli, kazanılmayanlar kilitli; kademeli rozette en
  * yüksek kademe + sonrakine ilerleme, tekrarlananlarda ×sayı, sayılabilen şartlarda ilerleme çubuğu.
  */
-import { deger, ROZET_AYARI, ROZETLER, type Rozet, type RozetVerisi } from "./rozet";
+import { anahtardanKimlik, deger, dileBagliMi, ROZET_AYARI, ROZETLER, type Rozet, type RozetVerisi } from "./rozet";
 import type { RozetKaydi } from "./rozetKaydi";
 
 /** Henüz verisi tutulmayan ölçütler: bu rozetler vitrinde gösterilmez (lig sıraları). */
@@ -37,8 +37,21 @@ function gorunur(b: Rozet, ay: number, kazanildi: boolean): boolean {
 /** Vitrin sırası: genel rozetler önce, sonra haftalık, ayın rozetleri ve özel günler. */
 const TUR_SIRASI: Record<Rozet["type"], number> = { genel: 0, haftalik: 1, aylik: 2, ozelgun: 3 };
 
-export function rozetVitrini(kayit: RozetKaydi | undefined, v: RozetVerisi): VitrinGrubu[] {
-  const k = kayit?.k ?? {};
+/** Etkin dilde görünen kayıt: dile bağlı rozetlerin anahtarlarından dil öneki atılır, başka dilinkiler düşer. */
+function dildeKayit(kayit: RozetKaydi | undefined, dil: string): Record<string, string> {
+  const o: Record<string, string> = {};
+  for (const [a, t] of Object.entries(kayit?.k ?? {})) {
+    const on = /^([a-z]{2,3}):/.exec(a);
+    if (!on) {
+      if (!dileBagliMi(anahtardanKimlik(a))) o[a] = t;
+    } else if (on[1] === dil) o[a.slice(on[0].length)] = t;
+  }
+  return o;
+}
+
+/** Vitrin `dil` (etkin dil) için kurulur: açılan çiçek ve seviye rozetleri o dilin rozetleridir. */
+export function rozetVitrini(kayit: RozetKaydi | undefined, v: RozetVerisi, dil: string): VitrinGrubu[] {
+  const k = dildeKayit(kayit, dil);
   const anahtarlar = Object.keys(k);
   const ay = Number(v.today.slice(5, 7));
   const gruplar = new Map<string, VitrinOgesi[]>();
@@ -85,5 +98,6 @@ export function rozetVitrini(kayit: RozetKaydi | undefined, v: RozetVerisi): Vit
   return [...gruplar].map(([ad, ogeler]) => ({ ad, ogeler }));
 }
 
-/** Kazanılan rozet sayısı (tekrarlar ve kademeler dahil). */
-export const kazanilanSayisi = (kayit: RozetKaydi | undefined) => Object.keys(kayit?.k ?? {}).length;
+/** Etkin dilde görünen kazanılmış rozet sayısı (tekrarlar ve kademeler dahil). */
+export const kazanilanSayisi = (kayit: RozetKaydi | undefined, dil: string) =>
+  Object.keys(dildeKayit(kayit, dil)).length;

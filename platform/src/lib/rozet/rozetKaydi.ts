@@ -2,7 +2,8 @@
  * Rozet kaydı ve rozet verisinin (checkBadges girdisi) sitenin kaydından kurulması.
  *
  * Kayıt (`Kayit.rozet`; girişliyse `users/{uid}/rozet/kayit` belgesi, misafirde localStorage):
- * - k: kazanılan rozetler, kayıt anahtarı (rozetAnahtari) → kazanma tarihi (YYYY-AA-GG)
+ * - k: kazanılan rozetler, kayıt anahtarı (kayitAnahtari: badgeKey, dile bağlı rozette "en:" önekli)
+ *   → kazanma tarihi (YYYY-AA-GG)
  * - y: gün numarası → o gün sulanan yaprak sayısı (son YAPRAK_GUN_SINIRI gün). Günlük hedef serisi,
  *   ayın çiçekleri ve aktif günler buradan hesaplanır (done yalnız son sulama gününü tutar).
  * - s: son etkin gün numarası ("Yeniden Filizlen": ara kaç gün sürdü)
@@ -13,7 +14,7 @@ import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
 import { cicekActiMi, gunDizesi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { Istat } from "@/lib/uygulama/istat";
-import { isoHafta, rozetAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
+import { isoHafta, kayitAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
 
 export type RozetKaydi = { k: Record<string, string>; y?: Record<string, number>; s?: number; w?: string };
 
@@ -68,6 +69,8 @@ export function rozetKaydiBirlestir(a: RozetKaydi | undefined, b: RozetKaydi | u
 
 /** Rozet verisinin dayandığı kayıt alanları. */
 export type RozetGirdisi = Ilerleme & {
+  /** Etkin dil (dile bağlı rozetlerin anahtarı için); yoksa "en". */
+  lang?: string;
   kelime?: Record<string, unknown>;
   istat?: Istat;
   rozet?: RozetKaydi;
@@ -149,7 +152,7 @@ export function dersSonuRozetleri(g: RozetGirdisi, paket: PaketIskeleti, simdi: 
   const ara = eski.s && eski.s < bugun ? bugun - eski.s : undefined;
   const kayit: RozetKaydi = { ...eski, y, s: bugun };
   const v = rozetVerisi({ ...g, rozet: kayit }, paket, simdi, secenek, ara ? { returnGapDays: ara } : {});
-  return kaydet(kayit, rozetleriDenetle(v, "ders_sonu"), simdi);
+  return kaydet(kayit, rozetleriDenetle(v, "ders_sonu"), simdi, g.lang || "en");
 }
 
 /**
@@ -170,15 +173,15 @@ export function haftalikRozetler(g: RozetGirdisi, simdi: Date): RozetSonucu {
   // Geçen haftanın anahtarıyla kaydedilir (rozet o haftaya aittir).
   const gecen = new Date(simdi.getTime() - 7 * 864e5);
   const ids = eski.w ? rozetleriDenetle({ today: gunDizesi(simdi), weekActiveDays }, "pazartesi") : [];
-  return kaydet(kayit, ids, simdi, gecen);
+  return kaydet(kayit, ids, simdi, g.lang || "en", gecen);
 }
 
-function kaydet(kayit: RozetKaydi, ids: string[], simdi: Date, anahtarTarihi = simdi): RozetSonucu {
+function kaydet(kayit: RozetKaydi, ids: string[], simdi: Date, dil: string, anahtarTarihi = simdi): RozetSonucu {
   const k = { ...kayit.k };
   const yeniler: string[] = [];
   const t = gunDizesi(simdi);
   for (const id of ids) {
-    const a = rozetAnahtari(id, anahtarTarihi);
+    const a = kayitAnahtari(id, anahtarTarihi, dil);
     if (k[a] || Object.keys(k).length >= AZAMI_ROZET) continue;
     k[a] = t;
     yeniler.push(id);
