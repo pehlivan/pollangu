@@ -5,3 +5,6 @@ package-lock.json
 playwright-report
 test-results
 coverage
+icerik/kaynak/*.js
+src/lib/rozet/katalog.json
+public/img/rozet
