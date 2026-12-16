@@ -3,10 +3,15 @@ import { FieldValue, type DocumentReference } from "firebase-admin/firestore";
 import type { Message } from "firebase-admin/messaging";
 import { adminDb, adminMessaging } from "@/lib/firebase/admin";
 import { gunNoTz, gunTarihi } from "@/lib/admin/zaman";
+import { kullaniciVerisi } from "@/lib/admin/sunucu/veri";
+import { haftaSirasi } from "@/lib/lig/lig";
+import { gecmisTablolar } from "@/lib/lig/sunucu";
 import {
   aksamGonderimleri,
   belirtecler,
   BILDIRIM_BAGLANTISI,
+  haftalikAday,
+  pazartesiMi,
   GECERSIZ_BELIRTEC_HATALARI,
   sabahGonderimleri,
   type Abone,
@@ -18,6 +23,8 @@ import {
  * Bildirim gönderimi (firebase-admin + FCM). Vercel Cron uç noktaları (`/api/bildirim/aksam`,
  * `/api/bildirim/sabah`) çağırır; aboneler `users/{uid}/bildirim/ayar` belgelerinden bulunur.
  * Gönderilen gün `users/{uid}/bildirim/durum`'a yazılır: cron iki kez tetiklense de günde bir mesaj.
+ * Pazartesi sabahı abonelerin geçen haftası (lig sırası, etkin günler) da hesaplanır: kazanılan ama
+ * uygulamada henüz alınmamış haftalık rozetler bildirilir (rozetin kaydı yine uygulamada yapılır).
  */
 
 export type Tur = "aksam" | "sabah";
@@ -114,10 +121,44 @@ async function gonder(gonderimler: Gonderim[], aboneMap: Map<string, Abone>, tur
   return { gonderilen, basarisiz, silinen: [...silinecek.values()].reduce((t, l) => t + l.length, 0) };
 }
 
-/** Akşam hatırlatması ya da sabah özel gün bildirimi. */
+/**
+ * Pazartesi: her abonenin geçen haftada kazandığı haftalık rozetler. Lig tabloları ve günlük
+ * istatistikler ligin önbelleğinden gelir; ek olarak abonelerin rozet kaydı (`w`) okunur.
+ */
+async function haftalikRozetleriEkle(liste: Abone[], bugun: string) {
+  const db = adminDb();
+  if (!db || !liste.length) return;
+  const [tablolar, anlik] = await Promise.all([gecmisTablolar(), kullaniciVerisi()]);
+  const istat = new Map(anlik.kullanicilar.map((o) => [o.uid, o.istat]));
+  for (let i = 0; i < liste.length; i += 100) {
+    const parca = liste.slice(i, i + 100);
+    const kayitlar = await db.getAll(...parca.map((a) => db.doc(`users/${a.uid}/rozet/kayit`)));
+    kayitlar.forEach((k, j) => {
+      const a = parca[j]!;
+      const w = k.get("w");
+      a.haftalik = haftalikAday(
+        {
+          istat: istat.get(a.uid),
+          w: typeof w === "string" ? w : undefined,
+          lig: tablolar.map((t) => haftaSirasi(t, a.uid)),
+        },
+        bugun,
+      );
+    });
+  }
+}
+
+/** Akşam hatırlatması ya da sabah bildirimi (özel gün; pazartesi ayrıca geçen haftanın rozetleri). */
 export async function bildirimleriGonder(tur: Tur, ms = Date.now()): Promise<Sonuc> {
   const bugun = bugunTr(ms);
   const liste = await aboneler();
+  if (tur === "sabah" && pazartesiMi(bugun)) {
+    // Hesap başarısız olursa özel gün bildirimi yine gider.
+    await haftalikRozetleriEkle(
+      liste.filter((a) => a.durum.o !== bugun),
+      bugun,
+    ).catch((e) => console.error("bildirim haftalik", (e as Error).message));
+  }
   const gonderimler = tur === "aksam" ? aksamGonderimleri(liste, bugun) : sabahGonderimleri(liste, bugun);
   const aboneMap = new Map(liste.map((a) => [a.uid, a]));
   const s = gonderimler.length
