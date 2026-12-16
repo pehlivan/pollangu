@@ -21,8 +21,14 @@ function hataTopla(page: Page) {
 
 // Yapraklar çimende sürekli sallanır; hareketi azaltınca tıklamalar sabit öğeye gider.
 // Tohum tanışması ayrı testlerde sınanır; öbür testlerde atlanır (bkz. lib/uygulama/tanisma.ts).
+// Rozet kutlaması ders sonunda ekranı kaplar; rozet testleri dışında kendiliğinden kapatılır.
 test.beforeEach(async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  if (!info.title.startsWith("rozet"))
+    await page.addLocatorHandler(page.getByTestId("rozet-kutlama"), async (k) => {
+      // Birden çok rozet sırayla gösterilir; hepsi kapanana kadar.
+      while (await k.isVisible()) await k.getByRole("button").click();
+    });
   if (!info.title.startsWith("tanışma"))
     await page.addInitScript(() => {
       if (!localStorage.getItem("pl-tanisma")) localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
@@ -69,6 +75,55 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
   await page.reload();
   await expect(page.getByTestId("xp")).toHaveText(String(yaprak * 15 + Math.floor(yaprak / 3) * 5));
   await expect(page.getByTestId("seri")).toHaveText("1");
+  expect(hatalar).toEqual([]);
+});
+
+test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıda kural ve tarih", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await page.getByRole("button", { name: "Başla" }).click();
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  const yaprak = await page.locator(".crown-pin, .ccard").count();
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  for (let i = 0; i < yaprak; i++) {
+    const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${kalip}|${tr}`)!.slice(kalip.length).trim());
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+    await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15 + Math.floor((i + 1) / 3) * 5));
+  }
+  const kutlama = page.getByTestId("rozet-kutlama");
+  await expect(kutlama).toContainText("YENİ ROZET");
+  await expect(kutlama.getByRole("heading")).toHaveText("İlk Işık");
+  await expect(kutlama.locator("img")).toHaveAttribute("src", "/img/rozet/ilk-isik.svg");
+  await kutlama.getByRole("button", { name: "Devam" }).click();
+  await expect(kutlama).toBeHidden();
+  await page.getByRole("button", { name: "Sonra" }).click();
+
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await expect(page.getByTestId("rozetler-ac")).toContainText("1");
+  await page.getByTestId("rozetler-ac").click();
+  await expect(page.getByTestId("rozet-toplam")).toHaveText("1");
+  await expect(page.getByTestId("rozet-ilk-isik")).not.toHaveClass(/kilitli/);
+  await expect(page.getByTestId("rozet-ilk-cicek")).toHaveClass(/kilitli/);
+  await expect(page.getByTestId("rozet-seviye-tohum").locator("img")).toHaveAttribute(
+    "src",
+    "/img/rozet/seviye-tohum-1-kilitli.svg",
+  );
+  await page.getByTestId("rozet-ilk-isik").click();
+  const ayrinti = page.getByRole("dialog", { name: "İlk Işık" });
+  await expect(ayrinti).toContainText("İlk dersi bitirmek");
+  await expect(ayrinti).toContainText("Kazandığın gün:");
+  await ayrinti.getByRole("button", { name: "Tamam" }).click();
+
+  // Kayıt kalıcı; ikinci kez kutlanmaz.
+  await page.reload();
+  await expect(page.getByTestId("rozet-kutlama")).toHaveCount(0);
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(Object.keys(kayit.rozet.k)).toEqual(["ilk-isik"]);
   expect(hatalar).toEqual([]);
 });
 

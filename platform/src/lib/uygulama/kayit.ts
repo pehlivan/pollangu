@@ -3,6 +3,7 @@ import { doneBirlestir, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import { puanBirlestir, puanlarCoz } from "@/lib/ogrenme/cicekPuani";
 import type { Istat } from "@/lib/uygulama/istat";
 import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
+import { rozetKaydiCoz, type RozetKaydi } from "@/lib/rozet/rozetKaydi";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 
 /**
@@ -45,6 +46,11 @@ export type Kayit = Ilerleme & {
    * girişliyse ayrı `users/{uid}/lig/ayar` belgesiyle eşitlenir (bkz. `lib/lig/lig.ts`).
    */
   lig?: LigAyari;
+  /**
+   * Rozetler (bkz. `lib/rozet/rozetKaydi.ts`). Ana belgeye yazılmaz; girişliyse ayrı
+   * `users/{uid}/rozet/kayit` belgesiyle eşitlenir.
+   */
+  rozet?: RozetKaydi;
   /**
    * Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → o dilin kurs alanları). Üst düzeydeki
    * `done`, `last`, `placement*` her zaman etkin dilin (`lang`) kursudur; dil değişince
@@ -117,6 +123,7 @@ export function kayitCoz(ham: unknown): Kayit | null {
   }
   if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
   if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
+  if (k.rozet !== undefined) k.rozet = rozetKaydiCoz(k.rozet);
   if (k.kurslar !== undefined) {
     const kurslar = kurslarCoz(k.kurslar);
     if (kurslar) k.kurslar = kurslar;

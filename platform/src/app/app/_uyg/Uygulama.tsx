@@ -33,6 +33,7 @@ import {
   bulutaBaglan,
   cikisaHazirla,
   guncelle,
+  haftalikRozetDenetle,
   kayitYaz,
   kelimeleriEkle,
   sifirla,
@@ -40,6 +41,7 @@ import {
   type BulutDurumu,
 } from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
+import { RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
 import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
@@ -133,6 +135,7 @@ type Ekran =
   | { ad: "profil" }
   | { ad: "lig" }
   | { ad: "kelimeler" }
+  | { ad: "rozetler" }
   | { ad: "kelimeTekrar" };
 
 type Sekme = "bahce" | "bugun" | "lig" | "profil";
@@ -144,6 +147,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   lig: "lig",
   profil: "profil",
   kelimeler: "profil",
+  rozetler: "profil",
   kelimeTekrar: "profil",
 };
 
@@ -212,6 +216,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       () => {},
     );
   }, [kayit, paket]);
+
+  // Haftanın ilk açılışında geçen haftanın rozetleri (Tam Hafta) denetlenir; haftada bir kez çalışır.
+  const yuklendi = !!kayit;
+  useEffect(() => {
+    if (yuklendi) haftalikRozetDenetle();
+  }, [yuklendi]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
   if (!kayit || !paket || (hesap === undefined && !kayit.guest))
@@ -607,6 +617,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             onBahce={() => git({ ad: "bahce" })}
           />
         );
+      case "rozetler":
+        return <Rozetler paket={paket} kayit={kayit} onGeri={() => git({ ad: "profil" })} />;
       case "lig":
         return <Lig paket={paket} kayit={kayit} hesap={hesap ?? null} onAvatar={() => setAvatarSec(true)} />;
       case "kelimeTekrar":
@@ -615,6 +627,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return (
           <Profil
             onKelimeler={() => git({ ad: "kelimeler" })}
+            onRozetler={() => git({ ad: "rozetler" })}
             onAvatar={() => setAvatarSec(true)}
             onLig={() => git({ ad: "lig" })}
             paket={paket}
@@ -698,6 +711,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           ))}
         </nav>
       )}
+      <RozetKutlama />
       {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
@@ -1200,10 +1214,12 @@ function Profil({
   onDil,
   onSifirla,
   onKelimeler,
+  onRozetler,
   onAvatar,
   onLig,
 }: {
   onKelimeler: () => void;
+  onRozetler: () => void;
   onAvatar: () => void;
   onLig: () => void;
   paket: PaketIskeleti;
@@ -1263,6 +1279,7 @@ function Profil({
             <small>görünürlük</small>
           </span>
         </button>
+        <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
           <span className="kb-profil-ikon" aria-hidden>
             🌱

@@ -1,0 +1,169 @@
+/*
+ * Rozetler: profil altındaki rozet vitrini, rozet ayrıntısı ve kazanınca kutlama.
+ * Görseller 64–96 px (SVG). Kilitli rozet gri görsel + soluk metin.
+ */
+.pl-uyg .rz {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #fff;
+  padding-bottom: 24px;
+}
+.pl-uyg .rz-grup h3 {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--kb-krem);
+  margin: 4px 0 8px;
+}
+.pl-uyg .rz-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+.pl-uyg .rz-oge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.55);
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.pl-uyg .rz-oge:hover {
+  transform: translateY(-3px);
+}
+.pl-uyg .rz-oge b {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+.pl-uyg .rz-oge small {
+  font-size: 0.7rem;
+  color: var(--t2);
+}
+.pl-uyg .rz-oge.kilitli {
+  background: rgb(255 255 255 / 0.82);
+}
+.pl-uyg .rz-oge.kilitli b {
+  color: #64748b;
+}
+.pl-uyg .rz-resim {
+  position: relative;
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+.pl-uyg .rz-resim img {
+  width: 100%;
+  height: 100%;
+}
+.pl-uyg .rz-sayi {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffcc4d;
+  color: #3b2f00;
+  font:
+    800 0.75rem "Inter Variable",
+    sans-serif;
+  font-style: normal;
+}
+.pl-uyg .rz-cubuk {
+  display: block;
+  width: 80%;
+  height: 6px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.pl-uyg .rz-cubuk.genis {
+  width: 100%;
+  height: 8px;
+  margin: 8px 0 0;
+}
+.pl-uyg .rz-cubuk i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #5db0b0, #327585);
+}
+.pl-uyg .rz-mc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+}
+.pl-uyg .rz-mc img {
+  width: 96px;
+  height: 96px;
+}
+.pl-uyg .uyg-modal .rz-kademe {
+  margin: 0;
+  font-weight: 700;
+  color: #327585;
+}
+.pl-uyg .uyg-modal .rz-kural {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.pl-uyg .uyg-modal .rz-tarih {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+.pl-uyg .rz-yeni {
+  font:
+    800 0.7rem "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.16em;
+  color: #f5829d;
+}
+.pl-uyg .rz-parilti {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  margin: 4px 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6be 0%, #fff6be 45%, transparent 70%);
+  animation: rz-belir 0.6s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.pl-uyg .rz-kutlama {
+  z-index: 60;
+}
+@keyframes rz-belir {
+  from {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-uyg .rz-parilti {
+    animation: none;
+  }
+}
+@media (max-width: 480px) {
+  .pl-uyg .rz-izgara {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pl-uyg .rz-resim {
+    width: 64px;
+    height: 64px;
+  }
+  .pl-uyg .rz-oge b {
+    font-size: 0.85rem;
+  }
+}
