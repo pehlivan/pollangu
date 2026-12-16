@@ -224,7 +224,9 @@ function Oyun({
         setTamBonus(tb);
       }
       setKazanc((g) => g + xp + bonus + tb);
-      if (kayit.auto !== false) {
+      // Konuşmada öğrenci cümleyi zaten söyledi; geri okunmaz. Ayrıca bazı telefonlarda (iPhone Safari,
+      // bazı Android'ler) hoparlörden okuma sonrası ses tanıma sıradaki cümlede hiçbir şey duymuyor.
+      if (kayit.auto !== false && mod !== "speaking") {
         setOnayOkunuyor(true);
         soyle(tam, ses, () => setOnayOkunuyor(false));
       }
