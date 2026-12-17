@@ -6,6 +6,13 @@ import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { kisiselIstat } from "@/lib/uygulama/kisiselIstat";
 import { konusmaKullanilamaz } from "./ses";
+import { seviyeAcikMi } from "@/lib/ogrenme/ilerleme";
+import { ilerlemeKarti } from "@/lib/paylasim/kart";
+import { DILLER } from "@/lib/uygulama/yardimci";
+import { PaylasDugmesi } from "./PaylasDugmesi";
+import { guncelSeri } from "@/lib/lig/lig";
+
+const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 
 const GUN_ADI = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 const gunAdi = (gun: number) => GUN_ADI[(new Date(gun * 864e5).getUTCDay() + 6) % 7]!;
@@ -128,6 +135,29 @@ export function Istatistik({ paket, kayit, onGeri }: { paket: PaketIskeleti; kay
             ? `En çok zorlandığın beceri: ${BECERI_ADI[zayif.beceri]} (${sayi(zayif.dogru)} doğru, ${sayi(zayif.yanlis)} yanlış). Bir sonraki çiçekte bu yaprağa biraz daha zaman ayır.`
             : "Becerilerini karşılaştırmak için biraz daha çalışman gerekiyor."}
         </p>
+      </section>
+
+      <section className="ist-kart ist-paylas">
+        <PaylasDugmesi
+          className="btn pink"
+          etiket="İlerlemeni paylaş"
+          kart={() => {
+            let lv = 0;
+            paket.seviyeler.forEach((_, i) => {
+              if (seviyeAcikMi(paket, kayit, i)) lv = i;
+            });
+            const s = paket.seviyeler[lv]!;
+            return ilerlemeKarti({
+              dilAdi: DILLER[paket.hedefDil]?.ad ?? paket.hedefDil,
+              seviyeAd: s.ad,
+              cef: s.cef,
+              gorsel: `/img/stage-${ASAMA_GORSEL[lv] ?? "forest"}-3.webp`,
+              xp: kayit.xp,
+              cicek: r.kalip,
+              seri: guncelSeri(kayit.streak, bugun),
+            });
+          }}
+        />
       </section>
 
       <section className="ist-kart ist-kutular">

@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }, info) => {
   if (!info.title.startsWith("rozet"))
     await page.addLocatorHandler(page.getByTestId("rozet-kutlama"), async (k) => {
       // Birden çok rozet sırayla gösterilir; hepsi kapanana kadar.
-      while (await k.isVisible()) await k.getByRole("button").click();
+      while (await k.isVisible()) await k.getByRole("button", { name: /Devam|Sıradaki/ }).click();
     });
   // Yenilikler kartı daha önce çalışmış kullanıcıya açılışta çıkar; yalnız kendi testinde görünür.
   if (!info.title.startsWith("yenilik"))
@@ -592,7 +592,7 @@ test("dinleme: doğru cevabın okunuşu bitmeden sıradaki cümle başlamaz, ses
   // Elle "Dinle": aynı cümle bir kez okunur, ardından kendiliğinden tekrar başlamaz
   const once = (await kayit()).length;
   await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await page.waitForTimeout(1500);
   expect((await kayit()).length).toBe(once + 1);
   expect(hatalar).toEqual([]);
@@ -923,7 +923,7 @@ test("ses: cihazda dilin sesi yoksa nedeni yazılır; mikrofon hataları anlaş�
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await page.locator(".gpcard").first().click();
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await expect(page.locator(".fbox .fs")).toContainText("Arapça okuma sesi yüklü değil");
   expect(await page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual([]);
 
@@ -977,7 +977,7 @@ test("ses: dilin sesi varsa o ses açıkça seçilir", async ({ page }) => {
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await page.locator(".gpcard").first().click();
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual(["ar-EG"]);
 });
 
@@ -1462,5 +1462,52 @@ test("solan çiçekler: 10 gün sulanmayan çiçek susar, Bugün'den sulanınca 
   await page.getByRole("button", { name: "Bugün" }).last().click();
   await expect(page.getByTestId("gunluk")).toBeVisible();
   await expect(page.getByTestId("susayan-cicek")).toHaveCount(0);
+  expect(hatalar).toEqual([]);
+});
+
+test("paylaşım kartı: İstatistiklerim'den ilerleme görseli paylaş menüsüne, yoksa indirmeye gider", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 640, lang: "en", guest: 1, seeded: 1, done: {}, streak: { n: 3, last: "2000-01-01" } }),
+      );
+    const w = window as unknown as { __paylasilan: unknown; __paylasimYok?: boolean };
+    if (sessionStorage.getItem("paylasim-yok")) return;
+    Object.assign(navigator, {
+      canShare: (v: ShareData) => !!v.files?.length,
+      share: async (v: ShareData) => {
+        const f = v.files![0]!;
+        const bmp = await createImageBitmap(f);
+        w.__paylasilan = { ad: f.name, tur: f.type, en: bmp.width, boy: bmp.height, metin: v.text };
+      },
+    });
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await page.getByTestId("istatistik-ac").click();
+  await page.getByRole("button", { name: /İlerlemeni paylaş/ }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __paylasilan: unknown }).__paylasilan))
+    .toEqual({
+      ad: "pollangu-ilerleme-ingilizce-tohum.png",
+      tur: "image/png",
+      en: 1080,
+      boy: 1350,
+      metin: expect.stringContaining("Tohum (A1)"),
+    });
+
+  // Paylaşım API'si yoksa görsel indirilir.
+  await page.evaluate(() => sessionStorage.setItem("paylasim-yok", "1"));
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await page.getByTestId("istatistik-ac").click();
+  const indirme = page.waitForEvent("download");
+  await page.getByRole("button", { name: /İlerlemeni paylaş/ }).click();
+  expect((await indirme).suggestedFilename()).toBe("pollangu-ilerleme-ingilizce-tohum.png");
+  await expect(page.getByRole("status")).toHaveText(/Görsel indirildi/);
   expect(hatalar).toEqual([]);
 });

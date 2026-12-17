@@ -9,6 +9,8 @@ import type { Kayit } from "@/lib/uygulama/kayit";
 import type { DonemOzeti } from "@/lib/rozet/ozet";
 import { kutlamaKapat, ozetGoruldu, useKutlamalar } from "./depo";
 import { konusmaKullanilamaz } from "./ses";
+import { ozetKarti, rozetKarti } from "@/lib/paylasim/kart";
+import { PaylasDugmesi } from "./PaylasDugmesi";
 
 const tarihYaz = (t: string) =>
   new Date(`${t}T12:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
@@ -129,6 +131,7 @@ function RozetAyrinti({ oge, onKapat }: { oge: VitrinOgesi; onKapat: () => void 
             ? `${oge.sayi > 1 ? `${oge.sayi} kez kazandın · son: ` : "Kazandığın gün: "}${tarihYaz(oge.tarih)}`
             : "Henüz kazanılmadı"}
         </p>
+        {!kilitli && <PaylasDugmesi kart={() => rozetKarti(oge.gorsel)} />}
         <button className="btn" onClick={onKapat}>
           Tamam
         </button>
@@ -159,6 +162,7 @@ export function RozetKutlama() {
           </p>
         )}
         <p>{b.desc}</p>
+        <PaylasDugmesi kart={() => rozetKarti(id)} />
         <button className="btn" onClick={kutlamaKapat} autoFocus>
           {sira.length > 1 ? "Sıradaki rozet" : "Devam"}
         </button>
@@ -216,6 +220,7 @@ export function OzetKarti({ ozet, onKapat }: { ozet: DonemOzeti; onKapat: () => 
             <b>Sıradaki rozet:</b> {ozet.siradaki.ad} · {sayiYaz(ozet.siradaki.kalan)} {ozet.siradaki.birim} kaldı
           </p>
         )}
+        <PaylasDugmesi kart={() => ozetKarti(ozet)} />
         <button className="btn" onClick={kapat} autoFocus>
           Devam
         </button>
