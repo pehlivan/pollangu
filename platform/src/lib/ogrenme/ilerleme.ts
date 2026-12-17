@@ -7,7 +7,8 @@ export type Ilerleme = {
   xp: number;
   /** Tamamlanan cümleler: ilerleme anahtarı → 1 */
   done: Record<string, 1 | true | number>;
-  streak?: { n: number; last: string };
+  /** Günlük seri. `d`: seri dondurmanın son kapattığı gün (bkz. `seriGuncelle`). */
+  streak?: { n: number; last: string; d?: string };
   /** Seviye belirleme testinin açtığı en yüksek seviye. */
   placementLevel?: number;
   /** Çiçek başına dört becerinin puanı ("4 yaprak" kuralı, bkz. `cicekPuani.ts`). */
@@ -96,13 +97,48 @@ export function kalipAcikMi(
 /** Yerel tarih (YYYY-AA-GG). */
 export const gunDizesi = (d: Date): string => d.toLocaleDateString("sv-SE");
 
-/** Günlük seriyi günceller: dün çalıştıysa +1, bugün zaten sayıldıysa aynı, aksi halde 1. */
+/**
+ * Seri dondurma: serinin arasında tek bir kaçırılan gün, `DONDURMA_ARALIGI` günde bir kez kendiliğinden
+ * kapatılır. Dondurulan gün seriye eklenmez ama seri kopmaz; kapatılan gün `streak.d`'de saklanır.
+ */
+export const DONDURMA_ARALIGI = 7;
+
+/** "YYYY-AA-GG" tarihini `n` gün kaydırır. */
+export const tarihKaydir = (t: string, n: number): string =>
+  new Date(Date.parse(`${t}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** Dondurma `gun`'ü kapatabilir mi (son dondurmanın üzerinden en az `DONDURMA_ARALIGI` gün geçti mi)? */
+export const dondurmaHazirMi = (seri: Ilerleme["streak"], gun: string): boolean =>
+  !seri?.d || seri.d <= tarihKaydir(gun, -DONDURMA_ARALIGI);
+
+/** Dondurma bir sonraki ne zaman hazır olur (`bugun`'den kaç gün sonra; hazırsa 0). */
+export function dondurmayaKalan(seri: Ilerleme["streak"], bugun: string): number {
+  if (dondurmaHazirMi(seri, bugun)) return 0;
+  return Math.round((Date.parse(tarihKaydir(seri!.d!, DONDURMA_ARALIGI)) - Date.parse(bugun)) / 864e5);
+}
+
+/**
+ * Şu an süren seri: bugün ya da dün çalışıldıysa `n`; yalnız dün kaçırıldıysa ve dondurma dünü
+ * kapatabiliyorsa yine `n` (bugün çalışınca dondurma kullanılır); aksi halde 0.
+ */
+export function suregelenSeri(seri: Ilerleme["streak"], bugun: string): number {
+  if (!seri?.last || !seri.n) return 0;
+  const dun = tarihKaydir(bugun, -1);
+  if (seri.last === bugun || seri.last === dun) return seri.n;
+  return seri.last === tarihKaydir(bugun, -2) && dondurmaHazirMi(seri, dun) ? seri.n : 0;
+}
+
+/** Günlük seriyi günceller: dün çalıştıysa +1 (dün dondurmayla kapanabiliyorsa da), bugün sayıldıysa aynı, aksi halde 1. */
 export function seriGuncelle(seri: Ilerleme["streak"], simdi: Date): NonNullable<Ilerleme["streak"]> {
   const bugun = gunDizesi(simdi);
-  const dun = gunDizesi(new Date(simdi.getTime() - 864e5));
+  const dun = tarihKaydir(bugun, -1);
   const s = seri ?? { n: 0, last: "" };
   if (s.last === bugun) return s;
-  return { n: s.last === dun ? s.n + 1 : 1, last: bugun };
+  const onceki = s.d ? { d: s.d } : {};
+  if (s.last === dun) return { n: s.n + 1, last: bugun, ...onceki };
+  if (s.n > 0 && s.last === tarihKaydir(bugun, -2) && dondurmaHazirMi(s, dun))
+    return { n: s.n + 1, last: bugun, d: dun };
+  return { n: 1, last: bugun, ...onceki };
 }
 
 /**

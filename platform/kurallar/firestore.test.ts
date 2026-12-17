@@ -100,12 +100,18 @@ describe("users/{uid} alan doğrulaması", () => {
     await assertFails(yaz({ done: {} }));
   });
 
+  it("seri dondurmanın günü (streak.d) yazılabilir", async () => {
+    await assertSucceeds(yaz({ ...tam, streak: { n: 6, last: "2026-12-10", d: "2026-12-09" } }));
+  });
+
   it("bilinmeyen alan ve bozuk türler reddedilir", async () => {
     await assertFails(yaz({ ...tam, rol: "admin" }));
     await assertFails(yaz({ ...tam, done: [] }));
     await assertFails(yaz({ ...tam, mode: "hile" }));
     await assertFails(yaz({ ...tam, placementLevel: 9 }));
     await assertFails(yaz({ ...tam, streak: { n: -1, last: "2026-12-10" } }));
+    await assertFails(yaz({ ...tam, streak: { n: 3, last: "2026-12-10", x: 1 } }));
+    await assertFails(yaz({ ...tam, streak: { n: 3, last: "2026-12-10", d: "2026-12-09-uzun-metin" } }));
     await assertFails(yaz({ ...tam, last: { lv: 1, k: 2, x: 1 } }));
     await assertFails(yaz({ ...tam, profile: { u: "x".repeat(41) } }));
     await assertFails(yaz({ ...tam, guest: "evet" }));

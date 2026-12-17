@@ -38,9 +38,11 @@ describe("belirtecler", () => {
 });
 
 describe("suregelenSeri", () => {
-  it("dün çalıştıysa seri sürer, daha eskiyse bozulmuştur", () => {
+  it("dün çalıştıysa seri sürer, daha eskiyse bozulmuştur (dondurma tek günü kapatır)", () => {
     expect(suregelenSeri({ n: 5, last: "2026-12-15" }, BUGUN)).toBe(5);
-    expect(suregelenSeri({ n: 5, last: "2026-12-14" }, BUGUN)).toBe(0);
+    expect(suregelenSeri({ n: 5, last: "2026-12-14" }, BUGUN)).toBe(5);
+    expect(suregelenSeri({ n: 5, last: "2026-12-14", d: "2026-12-12" }, BUGUN)).toBe(0);
+    expect(suregelenSeri({ n: 5, last: "2026-12-13" }, BUGUN)).toBe(0);
     expect(suregelenSeri({ n: 5, last: BUGUN }, BUGUN)).toBe(5);
     expect(suregelenSeri(undefined, BUGUN)).toBe(0);
   });

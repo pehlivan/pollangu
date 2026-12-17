@@ -10,6 +10,7 @@
  * (Zirve, Podyum, Yükselen Filiz, Tam Hafta). İkisi aynı güne düşerse tek mesajda birleşir.
  */
 import type { HaftaSirasi } from "@/lib/lig/lig";
+import { suregelenSeri as seriSuruyor } from "@/lib/ogrenme/ilerleme";
 import { ROZETLER, isoHafta, pencerede, rozetBul, rozetleriDenetle, type Rozet } from "@/lib/rozet/rozet";
 import { gecenHaftaLigi } from "@/lib/rozet/rozetKaydi";
 import type { Istat } from "@/lib/uygulama/istat";
@@ -49,10 +50,10 @@ export function belirtecler(ayar: unknown): { cihaz: string; t: string }[] {
  * Akşam hatırlatmasında sayılacak seri: bugün çalışmamış kullanıcının serisi ancak dün
  * çalıştıysa hâlâ sürüyordur; daha eskiyse seri bozulmuştur (0).
  */
-export function suregelenSeri(streak: { n?: number; last?: string } | undefined, bugun: string): number {
+export function suregelenSeri(streak: { n?: number; last?: string; d?: string } | undefined, bugun: string): number {
   if (!streak?.last || typeof streak.n !== "number") return 0;
-  if (streak.last === bugun) return streak.n;
-  return streak.last === gunEkle(bugun, -1) ? streak.n : 0;
+  // Dün kaçırıldıysa ve seri dondurma dünü kapatabiliyorsa seri hâlâ sürüyor (bkz. ilerleme.ts).
+  return seriSuruyor({ n: streak.n, last: streak.last, d: typeof streak.d === "string" ? streak.d : undefined }, bugun);
 }
 
 /** O gün çalıştı mı (seri bugün sayıldı mı)? */

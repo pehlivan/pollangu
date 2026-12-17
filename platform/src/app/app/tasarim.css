@@ -2356,3 +2356,9 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   font-weight: 800;
   color: #2b7a8c;
 }
+/* Seri dondurma bilgisi (Bugün → günlük seri kartı). */
+.pl-uyg .bg-kart .bg-dondurma {
+  font-size: 0.62rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}

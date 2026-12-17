@@ -37,7 +37,11 @@ describe("seri", () => {
   it("bugün ya da dün sulandıysa geçerli", () => {
     expect(guncelSeri({ n: 5, last: "2026-12-11" }, gun("2026-12-11"))).toBe(5);
     expect(guncelSeri({ n: 5, last: "2026-12-10" }, gun("2026-12-11"))).toBe(5);
-    expect(guncelSeri({ n: 5, last: "2026-12-09" }, gun("2026-12-11"))).toBe(0);
+    // Yalnız dün kaçırıldıysa seri dondurma korur; son dondurma 7 günden yeniyse korumaz.
+    expect(guncelSeri({ n: 5, last: "2026-12-09" }, gun("2026-12-11"))).toBe(5);
+    expect(guncelSeri({ n: 5, last: "2026-12-09", d: "2026-12-05" }, gun("2026-12-11"))).toBe(0);
+    expect(guncelSeri({ n: 5, last: "2026-12-08" }, gun("2026-12-11"))).toBe(0);
+    expect(guncelSeri({ n: 5, last: "2026-12-12" }, gun("2026-12-11"))).toBe(0);
     expect(guncelSeri(undefined, gun("2026-12-11"))).toBe(0);
   });
 });

@@ -1511,3 +1511,45 @@ test("paylaşım kartı: İstatistiklerim'den ilerleme görseli paylaş menüsü
   await expect(page.getByRole("status")).toHaveText(/Görsel indirildi/);
   expect(hatalar).toEqual([]);
 });
+
+test("seri dondurma: dün kaçırılınca seri korunur, Bugün'de dondurma durumu görünür", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const gunSonra = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE");
+  };
+  await page.goto("/app");
+  await page.evaluate(
+    (s) =>
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 90, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+      ),
+    { n: 5, last: gunSonra(-2) },
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.locator(".bg-mesaj")).toContainText("5 günlük serini koruyor");
+  await expect(page.getByTestId("dondurma")).toHaveText("🧊 dondurma hazır");
+
+  // Bugün bir yaprak sulayınca seri 6 olur, dondurma kullanılır.
+  await page.getByRole("button", { name: "Bahçe" }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${kalip}|${tr}`)!.slice(kalip.length).trim());
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("seri")).toHaveText("6");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.streak).toEqual({ n: 6, last: gunSonra(0), d: gunSonra(-1) });
+
+  // Mobilde oyun ekranında alt menü gizli: yeniden yükleyince bahçeye dönülür.
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.locator(".bg-mesaj")).toContainText("seri dondurma serini korudu");
+  await expect(page.getByTestId("dondurma")).toHaveText("🧊 6 gün sonra");
+  expect(hatalar).toEqual([]);
+});

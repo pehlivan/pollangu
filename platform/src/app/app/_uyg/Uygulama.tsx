@@ -763,6 +763,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               beceriden geldiği fark etmez. 360&apos;ı geçersen çiçek tam açar: +20 bonus!
             </p>
             <p>
+              <b>Seri ve dondurma:</b> her gün bir yaprak sulamak serini büyütür. Bir gün kaçırırsan 🧊 seri dondurma o
+              günü kendiliğinden kapatır (7 günde bir). Tamamlanan çiçekler 7 gün tekrar edilmezse susar 💧,
+              yapraklarının yarısını sulayınca canlanır.
+            </p>
+            <p>
               <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
               cümleyi söyle. Klavyede 1-8 kelime seçer, R cümleyi tekrar dinletir.
             </p>

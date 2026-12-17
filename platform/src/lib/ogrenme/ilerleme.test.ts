@@ -9,8 +9,12 @@ import {
   ilerlemeBirlestir,
   kalipAcikMi,
   ogeBittiMi,
+  dondurmaHazirMi,
+  dondurmayaKalan,
   seriGuncelle,
   seviyeAcikMi,
+  suregelenSeri,
+  tarihKaydir,
   type Ilerleme,
 } from "./ilerleme";
 
@@ -91,6 +95,53 @@ describe("seri", () => {
   it("aynı gün değişmez", () => expect(seriGuncelle({ n: 3, last: "2026-01-02" }, gun("2026-01-02")).n).toBe(3));
   it("gün atlanınca sıfırdan başlar", () =>
     expect(seriGuncelle({ n: 9, last: "2025-12-30" }, gun("2026-01-02")).n).toBe(1));
+});
+
+describe("seri dondurma", () => {
+  const gun = (s: string) => new Date(`${s}T12:00:00`);
+  it("tek kaçırılan gün dondurmayla kapanır, kapanan gün saklanır", () =>
+    expect(seriGuncelle({ n: 5, last: "2026-01-03" }, gun("2026-01-05"))).toEqual({
+      n: 6,
+      last: "2026-01-05",
+      d: "2026-01-04",
+    }));
+  it("7 gün dolmadan ikinci dondurma yok, seri baştan başlar", () =>
+    expect(seriGuncelle({ n: 6, last: "2026-01-08", d: "2026-01-04" }, gun("2026-01-10"))).toEqual({
+      n: 1,
+      last: "2026-01-10",
+      d: "2026-01-04",
+    }));
+  it("7 gün sonra yeniden hazır", () =>
+    expect(seriGuncelle({ n: 8, last: "2026-01-10", d: "2026-01-04" }, gun("2026-01-12"))).toEqual({
+      n: 9,
+      last: "2026-01-12",
+      d: "2026-01-11",
+    }));
+  it("iki gün kaçırılınca dondurma yetmez", () =>
+    expect(seriGuncelle({ n: 5, last: "2026-01-02" }, gun("2026-01-05")).n).toBe(1));
+  it("ardışık günde dondurma kaydı korunur", () =>
+    expect(seriGuncelle({ n: 2, last: "2026-01-04", d: "2026-01-01" }, gun("2026-01-05"))).toEqual({
+      n: 3,
+      last: "2026-01-05",
+      d: "2026-01-01",
+    }));
+  it("süren seri: dün kaçırıldıysa ve dondurma hazırsa seri yaşıyor", () => {
+    expect(suregelenSeri({ n: 4, last: "2026-01-05" }, "2026-01-05")).toBe(4);
+    expect(suregelenSeri({ n: 4, last: "2026-01-04" }, "2026-01-05")).toBe(4);
+    expect(suregelenSeri({ n: 4, last: "2026-01-03" }, "2026-01-05")).toBe(4);
+    expect(suregelenSeri({ n: 4, last: "2026-01-03", d: "2026-01-01" }, "2026-01-05")).toBe(0);
+    expect(suregelenSeri({ n: 4, last: "2026-01-02" }, "2026-01-05")).toBe(0);
+    expect(suregelenSeri(undefined, "2026-01-05")).toBe(0);
+  });
+  it("dondurmaya kalan gün", () => {
+    expect(dondurmayaKalan(undefined, "2026-01-05")).toBe(0);
+    expect(dondurmayaKalan({ n: 3, last: "2026-01-05", d: "2026-01-04" }, "2026-01-05")).toBe(6);
+    expect(dondurmayaKalan({ n: 3, last: "2026-01-05", d: "2025-12-29" }, "2026-01-05")).toBe(0);
+  });
+  it("tarih kaydırma ay ve yıl sınırını geçer", () => {
+    expect(tarihKaydir("2026-01-01", -1)).toBe("2025-12-31");
+    expect(dondurmaHazirMi({ n: 1, last: "x", d: "2025-12-29" }, "2026-01-05")).toBe(true);
+  });
 });
 
 describe("birleştirme ve aşama", () => {

@@ -104,8 +104,9 @@ service cloud.firestore {
       && bayrak(d, 'guest') && bayrak(d, 'seeded') && bayrak(d, 'auto')
       // Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → kurs); en fazla 8 dil (src/lib/uygulama/kayit.ts).
       && (yok(d, 'kurslar') || (d.kurslar is map && d.kurslar.size() <= 8))
-      && (yok(d, 'streak') || (d.streak is map && d.streak.keys().hasOnly(['n', 'last'])
-            && tamsayi(d.streak, 'n', 0, 100000) && metin(d.streak, 'last', 10)))
+      // Seri; `d`: seri dondurmanın son kapattığı gün (src/lib/ogrenme/ilerleme.ts).
+      && (yok(d, 'streak') || (d.streak is map && d.streak.keys().hasOnly(['n', 'last', 'd'])
+            && tamsayi(d.streak, 'n', 0, 100000) && metin(d.streak, 'last', 10) && metin(d.streak, 'd', 10)))
       && (yok(d, 'last') || (d.last is map && d.last.keys().hasOnly(['lv', 'k'])
             && tamsayi(d.last, 'lv', 0, 4) && tamsayi(d.last, 'k', 0, 1000)))
       && (yok(d, 'profile') || (d.profile is map && d.profile.keys().hasOnly(['u', 'a', 'j'])
