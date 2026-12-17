@@ -41,7 +41,7 @@ test("bilinmeyen kalıp ve henüz yayında olmayan dil bulunamaz", async ({ page
   await page.goto("/ingilizce/kaliplar/boyle-bir-kalip-yok");
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
   await expect(page.locator(".ornek-yapraklar")).toHaveCount(0);
-  const r = await page.request.get("/ispanyolca/kaliplar/estoy");
+  const r = await page.request.get("/almanca/kaliplar/ich-bin");
   expect(r.status()).toBe(404);
 });
 
@@ -53,4 +53,35 @@ test("sitemap ve robots kalıp sayfalarını listeler", async ({ request }) => {
   expect(sm).toContain("<loc>https://pollangu.com/ingilizce/kaliplar/i-am</loc>");
   const ana = await (await request.get("/sitemap.xml")).text();
   expect(ana).toContain("<loc>https://pollangu.com/ingilizce/kaliplar</loc>");
+});
+
+test("İspanyolca kalıp sayfaları: liste, kalıp, lang, sitemap ve robots", async ({ page, request }) => {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(e.message));
+  await page.goto("/ispanyolca");
+  await page.getByRole("link", { name: /Tüm İspanyolca kalıpları/ }).click();
+  await expect(page).toHaveURL(/\/ispanyolca\/kaliplar$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("İspanyolca kalıpları");
+  // Listede çiçek başına bir bağlantı (450); aynı kalıp birden çok çiçekte geçerse tek sayfa (446).
+  await expect(page.locator(".kalip-baglanti")).toHaveCount(450);
+  await page.locator('a[href="/ispanyolca/kaliplar/estoy"]').first().click();
+  await expect(page).toHaveURL(/\/ispanyolca\/kaliplar\/estoy$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("İspanyolca “Estoy” kalıbı");
+  const cumleler = page.locator(".ornek-yapraklar li:visible");
+  await expect(cumleler).toHaveCount(8);
+  await expect(cumleler.first().locator("b")).toHaveAttribute("lang", "es");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://pollangu.com/ispanyolca/kaliplar/estoy",
+  );
+  await expect(page.getByRole("link", { name: "Bu çiçekle başla" })).toHaveAttribute("href", "/app?dil=es");
+
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://pollangu.com/ispanyolca/kaliplar/sitemap.xml");
+  const sm = await (await request.get("/ispanyolca/kaliplar/sitemap.xml")).text();
+  expect(sm.match(/<loc>/g)).toHaveLength(447);
+  expect(sm).toContain("<loc>https://pollangu.com/ispanyolca/kaliplar/estoy</loc>");
+  const ana = await (await request.get("/sitemap.xml")).text();
+  expect(ana).toContain("<loc>https://pollangu.com/ispanyolca/kaliplar</loc>");
+  expect(hatalar).toEqual([]);
 });
