@@ -5,6 +5,7 @@ import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { grupBasligi } from "@/lib/icerik/yardimci";
 import { bugunkuXp, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_CICEK } from "@/lib/ogrenme/gunluk";
 import { kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
+import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { konusmaKullanilamaz } from "./ses";
 
@@ -36,6 +37,9 @@ export function Bugun({
   const seviye = paket.seviyeler[hedef.lv]!;
   const kalip = seviye.kaliplar[hedef.k]!;
   const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);
+  const susayan = susayanCicekler(paket, kayit, gunNo(simdi));
+  const ilkSusayan = susayan[0];
+  const susayanKalip = ilkSusayan && paket.seviyeler[ilkSusayan.lv]!.kaliplar[ilkSusayan.k]!;
   const kalan = o.hedef - o.yaprak;
   const bugunStr = simdi.toLocaleDateString("sv-SE");
   const seriBugun = kayit.streak?.last === bugunStr;
@@ -132,6 +136,27 @@ export function Bugun({
             </i>
           </div>
         </div>
+        {ilkSusayan && susayanKalip && (
+          <button
+            className={`bg-susayan ${ilkSusayan.durum}`}
+            onClick={() => onDevam(ilkSusayan.lv, ilkSusayan.k)}
+            data-testid="susayan-cicek"
+          >
+            <span className="bg-susayan-ikon" aria-hidden>
+              {ilkSusayan.durum === "soldu" ? "🥀" : "💧"}
+            </span>
+            <span className="bg-susayan-yazi">
+              <small>
+                {susayan.length > 1 ? `${susayan.length} ÇİÇEĞİN SUSADI` : "BİR ÇİÇEĞİN SUSADI"} • TEKRAR ZAMANI
+              </small>
+              <b lang={dil}>{susayanKalip.kalip}</b>
+              <span>{ilkSusayan.gecen} gündür sulanmadı. Yapraklarının yarısını sula, yeniden canlansın.</span>
+            </span>
+            <span className="bg-susayan-git" aria-hidden>
+              Sula →
+            </span>
+          </button>
+        )}
         <div className="bg-dugmeler">
           <button className="btn" onClick={() => onDevam(hedef.lv, hedef.k)}>
             {biten ? "Kaldığın yerden devam et" : "Çiçeğe başla"}

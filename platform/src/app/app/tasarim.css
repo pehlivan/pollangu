@@ -2287,3 +2287,72 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   font-size: 1rem;
   margin-left: -6px;
 }
+
+/* Solan çiçekler (lib/ogrenme/solma.ts): bir süredir tekrar edilmeyen tamamlanmış çiçek. */
+.pl-uyg .gpcard.susadi .gpe img {
+  filter: saturate(0.55);
+}
+.pl-uyg .gpcard.soldu {
+  background: #f3efe9;
+}
+.pl-uyg .gpcard.soldu .gpe img {
+  filter: grayscale(0.85) sepia(0.3);
+  opacity: 0.8;
+}
+.pl-uyg .gp-susadi {
+  color: #2b7a8c;
+  font-weight: 700;
+}
+.pl-uyg .gpcard.soldu .gp-susadi {
+  color: #9a6b4f;
+}
+.pl-uyg .bg-susayan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 16px;
+  border-radius: 1.5rem;
+  background: #e6f4f6;
+  color: #35546a;
+  border: 2px dashed #5db0b0;
+  text-align: left;
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.pl-uyg .bg-susayan:hover {
+  transform: translateY(-3px);
+}
+.pl-uyg .bg-susayan.soldu {
+  background: #f6efe8;
+  border-color: #c9a58a;
+}
+.pl-uyg .bg-susayan-ikon {
+  font-size: 1.8rem;
+}
+.pl-uyg .bg-susayan-yazi {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.pl-uyg .bg-susayan-yazi small {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #2b7a8c;
+}
+.pl-uyg .bg-susayan-yazi b {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+.pl-uyg .bg-susayan-yazi span {
+  font-size: 0.78rem;
+}
+.pl-uyg .bg-susayan-git {
+  flex: none;
+  font-weight: 800;
+  color: #2b7a8c;
+}

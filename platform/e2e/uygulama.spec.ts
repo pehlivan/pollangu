@@ -1428,3 +1428,39 @@ test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yava�
   expect(son?.metin).toBe(cumle);
   expect(hatalar).toEqual([]);
 });
+
+test("solan çiçekler: 10 gün sulanmayan çiçek susar, Bugün'den sulanınca canlanır", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  await page.goto("/app");
+  await page.evaluate((ilk) => {
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    const done = Object.fromEntries(ilk.ogeler.map((o) => [`0|${ilk.grup}|${ilk.kalip} ${o.kelime}`, bugun - 10]));
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 200, lang: "en", guest: 1, seeded: 1, done }));
+  }, ilk);
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  const kart = page.getByTestId("susayan-cicek");
+  await expect(kart).toContainText("BİR ÇİÇEĞİN SUSADI");
+  await expect(kart).toContainText("10 gündür");
+  await page.getByRole("button", { name: "Bahçe" }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await expect(page.locator(".gpcard").first()).toHaveAttribute("data-tazelik", "susadi");
+  await expect(page.locator(".gpcard").first()).toContainText("Susadı");
+  await expect(page.locator(".gpcard").nth(1)).not.toHaveAttribute("data-tazelik", /./);
+
+  // Yaprakların yarısı yeniden sulanınca (bugünün tarihi) çiçek canlanır.
+  await page.evaluate((ilk) => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    ilk.ogeler.slice(0, 4).forEach((o) => (k.done[`0|${ilk.grup}|${ilk.kalip} ${o.kelime}`] = bugun));
+    localStorage.setItem("pollangu", JSON.stringify(k));
+  }, ilk);
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("gunluk")).toBeVisible();
+  await expect(page.getByTestId("susayan-cicek")).toHaveCount(0);
+  expect(hatalar).toEqual([]);
+});

@@ -110,6 +110,15 @@ describe("aksamGonderimleri", () => {
     expect(g.map((x) => x.uid)).toEqual(["serili", "yeni", "sabahAldi"]);
     expect(g[0]!.mesaj.baslik + g[0]!.mesaj.govde).toContain("4");
   });
+  it("susayan çiçek varsa mesaj onları anar (serili ve serisiz)", () => {
+    const g = aksamGonderimleri(
+      [abone("serili", { streak: { n: 4, last: "2026-12-15" }, susayan: 3 }), abone("yeni", { susayan: 1 })],
+      BUGUN,
+    );
+    expect(g[0]!.mesaj.baslik).toBe("💧 4 günlük serin ve 3 susamış çiçeğin var");
+    expect(g[1]!.mesaj.baslik + g[1]!.mesaj.govde).toMatch(/1 çiçe/);
+    expect(g[1]!.mesaj.baslik + g[1]!.mesaj.govde).not.toContain("{");
+  });
 });
 
 describe("sabahGonderimleri", () => {

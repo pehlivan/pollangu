@@ -51,6 +51,7 @@ import { paketIskeletiYukle, sozlukYukle } from "./icerik";
 import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { cicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import { cicekTazeligi } from "@/lib/ogrenme/solma";
 import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
@@ -544,6 +545,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               const d = cicekDurumu(kayit.puan, sv, p, secenek);
               const g = grupBasligi(p.grup);
               const yeniGrup = k === 0 || grupBasligi(seviye.kaliplar[k - 1]!.grup) !== g;
+              const taze = cicekTazeligi(kayit, sv, p, gunNo(new Date()))?.durum;
+              const susadi = taze === "susadi" || taze === "soldu";
               return (
                 <div key={`${p.grup}¦${p.kalip}`} style={{ display: "contents" }}>
                   {yeniGrup && (
@@ -551,7 +554,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                       {g}
                     </h3>
                   )}
-                  <button className={`gpcard${acik ? "" : " lock"}`} disabled={!acik} onClick={() => oyna(k)}>
+                  <button
+                    className={`gpcard${acik ? "" : " lock"}${susadi ? ` ${taze}` : ""}`}
+                    disabled={!acik}
+                    onClick={() => oyna(k)}
+                    data-tazelik={taze}
+                  >
                     <span className="gpe">
                       {acik ? (
                         // eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG
@@ -569,6 +577,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     <span className="gpt" lang={hedef}>
                       {kalipGosterimi(p.kalip)}
                       <small lang="tr" className="gp-yaprak">
+                        {susadi && (
+                          <span
+                            className="gp-susadi"
+                            title="Bir süredir tekrar etmedin: yapraklarının yarısını sula, canlansın"
+                          >
+                            {taze === "soldu" ? "🥀 Soldu · " : "💧 Susadı · "}
+                          </span>
+                        )}
                         {d.tam ? "Tam açtı ✨ " : d.acti ? "Açtı · " : ""}
                         {d.toplam}/{d.enFazla} XP
                         <span className="gp-noktalar" aria-hidden>

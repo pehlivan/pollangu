@@ -5,6 +5,7 @@ import { adminDb, adminMessaging } from "@/lib/firebase/admin";
 import { gunNoTz, gunTarihi } from "@/lib/admin/zaman";
 import { kullaniciVerisi } from "@/lib/admin/sunucu/veri";
 import { haftaSirasi } from "@/lib/lig/lig";
+import { susayanSayisi } from "@/lib/ogrenme/solma";
 import { gecmisTablolar } from "@/lib/lig/sunucu";
 import {
   aksamGonderimleri,
@@ -37,7 +38,8 @@ export const bugunTr = (ms = Date.now()) => gunTarihi(gunNoTz(ms));
 /** Saat (sn): hatırlatma gün bitince, özel gün bildirimi akşama kadar anlamını yitirir. */
 const OMUR: Record<Tur | "duyuru", number> = { aksam: 5 * 3600, sabah: 10 * 3600, duyuru: 3 * 86400 };
 
-async function aboneler(): Promise<Abone[]> {
+async function aboneler(ms = Date.now()): Promise<Abone[]> {
+  const bugunNo = gunNoTz(ms);
   const db = adminDb();
   if (!db) throw new Error("servis-hesabi-yok");
   const s = await db.collectionGroup("bildirim").get();
@@ -61,7 +63,9 @@ async function aboneler(): Promise<Abone[]> {
     belgeler.forEach((b, j) => {
       const a = parca[j]!;
       const streak = b.get("streak") as Abone["streak"] | undefined;
-      sonuc.push({ uid: a.uid, belirtecler: a.belirtecler, durum: a.durum, streak });
+      // Susayan çiçekler (aralıklı tekrar) etkin dilin `done` tarihlerinden; belge zaten okunuyor.
+      const susayan = susayanSayisi(b.get("done") as Record<string, unknown> | undefined, bugunNo);
+      sonuc.push({ uid: a.uid, belirtecler: a.belirtecler, durum: a.durum, streak, susayan });
     });
   }
   return sonuc;
@@ -156,7 +160,7 @@ async function haftalikRozetleriEkle(liste: Abone[], bugun: string) {
 /** Akşam hatırlatması ya da sabah bildirimi (özel gün; pazartesi ayrıca geçen haftanın rozetleri). */
 export async function bildirimleriGonder(tur: Tur, ms = Date.now()): Promise<Sonuc> {
   const bugun = bugunTr(ms);
-  const liste = await aboneler();
+  const liste = await aboneler(ms);
   if (tur === "sabah" && pazartesiMi(bugun)) {
     // Hesap başarısız olursa özel gün bildirimi yine gider.
     await haftalikRozetleriEkle(
