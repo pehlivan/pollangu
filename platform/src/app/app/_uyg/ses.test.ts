@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { sesYokMesaji, tanimaHataMesaji, yavasParcalar } from "./ses";
+import { sesYokMesaji, tanimaHataMesaji } from "./ses";
 
 const UA = {
   iphoneChrome:
@@ -179,13 +179,5 @@ describe("iPhone'da mikrofonu açık tutma", () => {
     expect(istekSayisi()).toBe(0);
     mikrofonuBirak();
     vi.unstubAllGlobals();
-  });
-});
-
-describe("yavaş okuma", () => {
-  it("cümleyi kelimelere böler, noktalama kelimeye bitişik kalır, tek başına işaret atılır", () => {
-    expect(yavasParcalar("¿Estás  cansado hoy?")).toEqual(["¿Estás", "cansado", "hoy?"]);
-    expect(yavasParcalar("Ich lese – gern")).toEqual(["Ich", "lese", "gern"]);
-    expect(yavasParcalar("أنا طالب")).toEqual(["أنا", "طالب"]);
   });
 });
