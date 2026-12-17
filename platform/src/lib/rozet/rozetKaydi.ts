@@ -12,7 +12,7 @@
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
-import { cicekActiMi, gunDizesi, type Ilerleme } from "@/lib/ogrenme/ilerleme";
+import { cicekActiMi, gunDizesi, suregelenSeri, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { HaftaSirasi } from "@/lib/lig/lig";
 import type { Istat } from "@/lib/uygulama/istat";
 import { isoHafta, kayitAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
@@ -110,8 +110,7 @@ export function rozetVerisi(
 ): RozetVerisi {
   const bugun = gunNo(simdi);
   const today = gunDizesi(simdi);
-  const dun = gunDizesi(new Date(simdi.getTime() - 864e5));
-  const streakDays = g.streak && (g.streak.last === today || g.streak.last === dun) ? g.streak.n : 0;
+  const streakDays = suregelenSeri(g.streak, today);
   const { toplam, seviyeler } = acilanCicekler(g, paket, secenek);
   const y = g.rozet?.y ?? {};
   let goalStreakDays = 0;

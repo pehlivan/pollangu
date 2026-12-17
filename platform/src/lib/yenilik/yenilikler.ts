@@ -16,6 +16,41 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-17",
+    baslik: "Bahçende yeni neler var?",
+    ozet: "İstatistiklerin, konuşma ipuçları, solan çiçekler, seri dondurma ve paylaşım kartları 🌸",
+    maddeler: [
+      {
+        simge: "📊",
+        baslik: "İstatistiklerim",
+        metin:
+          "Profil'de bu haftaki doğru cevapların, son 7 günün XP'si ve en çok zorlandığın beceri. Nerede olduğunu bir bakışta gör.",
+      },
+      {
+        simge: "🎤",
+        baslik: "Konuşmada ipucu",
+        metin:
+          "Cümleyi söylerken tutmayan kelimeler artık işaretleniyor. 🐢 düğmesiyle cümleyi yavaş dinleyip bir kez daha dene.",
+      },
+      {
+        simge: "💧",
+        baslik: "Solan çiçekler",
+        metin:
+          "Tamamladığın bir çiçeği 7 gün tekrar etmezsen susar, 21 günde solar. Yapraklarının yarısını sula, yeniden canlansın.",
+      },
+      {
+        simge: "🧊",
+        baslik: "Seri dondurma",
+        metin: "Bir gün kaçırırsan serin bozulmaz: dondurma o günü kendiliğinden kapatır (7 günde bir).",
+      },
+      {
+        simge: "📤",
+        baslik: "Paylaş",
+        metin: "Yeni rozetini, haftalık özetini ya da seviyeni görsel olarak arkadaşlarınla paylaş.",
+      },
+    ],
+  },
+  {
     id: "2026-12-16",
     baslik: "Pollangu'da neler yeni?",
     ozet: "7 dil, rozetler, lig, Kelime Bahçem ve hatırlatma bildirimleri geldi 🌸",

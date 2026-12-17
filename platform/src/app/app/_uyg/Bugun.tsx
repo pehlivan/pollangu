@@ -4,7 +4,8 @@ import Image from "next/image";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { grupBasligi } from "@/lib/icerik/yardimci";
 import { bugunkuXp, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_CICEK } from "@/lib/ogrenme/gunluk";
-import { kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
+import { dondurmaHazirMi, dondurmayaKalan, kalipBitenSayisi, tarihKaydir } from "@/lib/ogrenme/ilerleme";
+import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { konusmaKullanilamaz } from "./ses";
 
@@ -36,11 +37,20 @@ export function Bugun({
   const seviye = paket.seviyeler[hedef.lv]!;
   const kalip = seviye.kaliplar[hedef.k]!;
   const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);
+  const susayan = susayanCicekler(paket, kayit, gunNo(simdi));
+  const ilkSusayan = susayan[0];
+  const susayanKalip = ilkSusayan && paket.seviyeler[ilkSusayan.lv]!.kaliplar[ilkSusayan.k]!;
   const kalan = o.hedef - o.yaprak;
   const bugunStr = simdi.toLocaleDateString("sv-SE");
   const seriBugun = kayit.streak?.last === bugunStr;
   const xpBugun = bugunkuXp(kayit.bugun, bugunStr);
   const seri = kayit.streak?.n ?? 0;
+  // Seri dondurma (bkz. ilerleme.ts): dün kaçırıldıysa bugün çalışınca seri korunur.
+  const dun = tarihKaydir(bugunStr, -1);
+  const korundu = seriBugun && kayit.streak?.d === dun;
+  const koruyor =
+    !seriBugun && seri > 0 && kayit.streak?.last === tarihKaydir(bugunStr, -2) && dondurmaHazirMi(kayit.streak, dun);
+  const dondurmaKalan = dondurmayaKalan(kayit.streak, bugunStr);
   const ad = kayit.profile?.u;
   // Halka: r=52 → çevre ≈ 326,7
   const cevre = 2 * Math.PI * 52;
@@ -83,13 +93,16 @@ export function Bugun({
           {ad ? `, ${ad}` : ""}!
         </h2>
         <p className="bg-mesaj">
-          {o.tamam
-            ? "Bugünkü hedef tamam! Bahçen pırıl pırıl. Devam etmek istersen en çok XP konuşmada: yaprak başına +20."
-            : o.yaprak === 0
-              ? seri && !seriBugun
-                ? `Serin ${seri} gün. Bugün bir yaprak aç, seri devam etsin.`
-                : "Bugün ilk yaprağını aç, bahçeni sula."
-              : `Harika gidiyorsun! Hedefe ${kalan} yaprak kaldı.`}
+          {korundu && "Dün ara verdin ama 🧊 seri dondurma serini korudu. "}
+          {koruyor
+            ? `Dün ara verdin; 🧊 seri dondurma ${seri} günlük serini koruyor. Bugün bir yaprak sula, seri devam etsin.`
+            : o.tamam
+              ? "Bugünkü hedef tamam! Bahçen pırıl pırıl. Devam etmek istersen en çok XP konuşmada: yaprak başına +20."
+              : o.yaprak === 0
+                ? seri && !seriBugun
+                  ? `Serin ${seri} gün. Bugün bir yaprak aç, seri devam etsin.`
+                  : "Bugün ilk yaprağını aç, bahçeni sula."
+                : `Harika gidiyorsun! Hedefe ${kalan} yaprak kaldı.`}
         </p>
 
         <div className="bg-kartlar">
@@ -97,6 +110,13 @@ export function Bugun({
             <span aria-hidden>💧</span>
             <b data-testid="bugun-seri">{seri}</b>
             <small>günlük seri</small>
+            <small
+              className="bg-dondurma"
+              data-testid="dondurma"
+              title="Seri dondurma: kaçırılan tek bir günü 7 günde bir kendiliğinden kapatır"
+            >
+              🧊 {dondurmaKalan ? `${dondurmaKalan} gün sonra` : "dondurma hazır"}
+            </small>
           </div>
           <div className="bg-kart xp">
             <span aria-hidden>☀️</span>
@@ -132,6 +152,27 @@ export function Bugun({
             </i>
           </div>
         </div>
+        {ilkSusayan && susayanKalip && (
+          <button
+            className={`bg-susayan ${ilkSusayan.durum}`}
+            onClick={() => onDevam(ilkSusayan.lv, ilkSusayan.k)}
+            data-testid="susayan-cicek"
+          >
+            <span className="bg-susayan-ikon" aria-hidden>
+              {ilkSusayan.durum === "soldu" ? "🥀" : "💧"}
+            </span>
+            <span className="bg-susayan-yazi">
+              <small>
+                {susayan.length > 1 ? `${susayan.length} ÇİÇEĞİN SUSADI` : "BİR ÇİÇEĞİN SUSADI"} • TEKRAR ZAMANI
+              </small>
+              <b lang={dil}>{susayanKalip.kalip}</b>
+              <span>{ilkSusayan.gecen} gündür sulanmadı. Yapraklarının yarısını sula, yeniden canlansın.</span>
+            </span>
+            <span className="bg-susayan-git" aria-hidden>
+              Sula →
+            </span>
+          </button>
+        )}
         <div className="bg-dugmeler">
           <button className="btn" onClick={() => onDevam(hedef.lv, hedef.k)}>
             {biten ? "Kaldığın yerden devam et" : "Çiçeğe başla"}

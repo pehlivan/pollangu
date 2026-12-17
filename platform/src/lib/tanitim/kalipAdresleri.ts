@@ -14,4 +14,4 @@ export const KALIP_ADRESLERI: Record<string, KalipAdresDosyasi> = { en, es, de, 
  * Kalıp sayfaları yayında olan diller. Her dil önce önizlemede denenir; Search Console'da dizine girmesi
  * izlendikten sonra sıradaki eklenir (dil klasöründe `kaliplar/` rotası da olmalı).
  */
-export const KALIP_SAYFALI_DILLER = ["en"];
+export const KALIP_SAYFALI_DILLER = ["en", "es"];

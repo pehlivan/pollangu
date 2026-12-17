@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }, info) => {
   if (!info.title.startsWith("rozet"))
     await page.addLocatorHandler(page.getByTestId("rozet-kutlama"), async (k) => {
       // Birden çok rozet sırayla gösterilir; hepsi kapanana kadar.
-      while (await k.isVisible()) await k.getByRole("button").click();
+      while (await k.isVisible()) await k.getByRole("button", { name: /Devam|Sıradaki/ }).click();
     });
   // Yenilikler kartı daha önce çalışmış kullanıcıya açılışta çıkar; yalnız kendi testinde görünür.
   if (!info.title.startsWith("yenilik"))
@@ -592,7 +592,7 @@ test("dinleme: doğru cevabın okunuşu bitmeden sıradaki cümle başlamaz, ses
   // Elle "Dinle": aynı cümle bir kez okunur, ardından kendiliğinden tekrar başlamaz
   const once = (await kayit()).length;
   await page.waitForTimeout(800);
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await page.waitForTimeout(1500);
   expect((await kayit()).length).toBe(once + 1);
   expect(hatalar).toEqual([]);
@@ -923,7 +923,7 @@ test("ses: cihazda dilin sesi yoksa nedeni yazılır; mikrofon hataları anlaş�
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await page.locator(".gpcard").first().click();
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await expect(page.locator(".fbox .fs")).toContainText("Arapça okuma sesi yüklü değil");
   expect(await page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual([]);
 
@@ -977,7 +977,7 @@ test("ses: dilin sesi varsa o ses açıkça seçilir", async ({ page }) => {
   await page.goto("/app");
   await page.getByTestId("seviyeler").getByRole("listitem").first().click();
   await page.locator(".gpcard").first().click();
-  await page.getByRole("button", { name: "Dinle" }).click();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as { okunan: string[] }).okunan)).toEqual(["ar-EG"]);
 });
 
@@ -1323,4 +1323,233 @@ test("yenilik: hiç çalışmamış yeni kullanıcıya gösterilmez", async ({ p
   await page.waitForTimeout(800);
   await expect(page.getByTestId("yenilik-karti")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("pl-yenilik-goruldu"))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("İstatistiklerim: haftalık özet, 7 günlük XP ve en zayıf beceri profilde", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.evaluate(() => {
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    localStorage.setItem(
+      "pollangu",
+      JSON.stringify({
+        xp: 300,
+        lang: "en",
+        guest: 1,
+        seeded: 1,
+        done: {},
+        // Okuma 4/14 ile en zayıf; dinleme 12/12.
+        istat: { [bugun]: { x: 120, b: { "0l": [12, 0, 0, 0, 0, 300], "0r": [4, 8, 2, 0, 0, 120] } } },
+      }),
+    );
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await expect(page.getByTestId("istatistik-ac")).toContainText("120");
+  await page.getByTestId("istatistik-ac").click();
+  await expect(page.getByTestId("ist-manset")).toContainText("Bu hafta 16 doğru cevap verdin");
+  await expect(page.getByTestId("ist-zayif")).toContainText("Okuma");
+  await expect(page.getByTitle(/: 120 XP$/)).toBeVisible();
+  await page.getByRole("button", { name: "Profile dön" }).click();
+  await expect(page.getByTestId("istatistik-ac")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yavaş okur", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    const w = window as unknown as {
+      __soyle: string;
+      __okunan: { metin: string; hiz: number }[];
+      webkitSpeechRecognition: unknown;
+      SpeechRecognition: unknown;
+    };
+    w.__okunan = [];
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speaking: false,
+        pending: false,
+        paused: false,
+        speak(u: SpeechSynthesisUtterance) {
+          w.__okunan.push({ metin: u.text, hiz: u.rate });
+          setTimeout(() => u.onend?.call(u, new Event("end") as never), 30);
+        },
+        cancel() {},
+        pause() {},
+        resume() {},
+        getVoices: () => [],
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    });
+    class SahteTanima {
+      lang = "";
+      maxAlternatives = 1;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onstart: (() => void) | null = null;
+      start() {
+        setTimeout(() => this.onstart?.(), 10);
+        setTimeout(() => this.onresult?.({ results: [[{ transcript: w.__soyle }]] }), 50);
+      }
+      abort() {
+        this.onend?.();
+      }
+    }
+    w.SpeechRecognition = SahteTanima;
+    w.webkitSpeechRecognition = SahteTanima;
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Konuşma" }).click();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const cumle = [...cevaplar].find(([k]) => k.endsWith(`|${tr}`))![1];
+  const kelimeler = cumle.split(" ");
+  // Son kelime yerine bambaşka bir kelime duyuldu.
+  const duyulan = [...kelimeler.slice(0, -1), "zebra"].join(" ");
+  await page.evaluate((c) => ((window as unknown as { __soyle: string }).__soyle = c), duyulan);
+  await page.getByRole("button", { name: /Söyle/ }).click();
+  const fark = page.getByTestId("konusma-fark");
+  await expect(fark).toBeVisible();
+  await expect(fark.locator(".tutmadi")).toHaveText([kelimeler.at(-1)!]);
+  await expect(page.locator(".fbox.no .fs")).toContainText("Duyduğum: “" + duyulan);
+
+  await page.getByRole("button", { name: "Yavaş dinle" }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __okunan: { hiz: number }[] }).__okunan.at(-1)?.hiz))
+    .toBeCloseTo(0.6);
+  const son = await page.evaluate(() => (window as unknown as { __okunan: { metin: string }[] }).__okunan.at(-1));
+  expect(son?.metin).toBe(cumle);
+  expect(hatalar).toEqual([]);
+});
+
+test("solan çiçekler: 10 gün sulanmayan çiçek susar, Bugün'den sulanınca canlanır", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  await page.goto("/app");
+  await page.evaluate((ilk) => {
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    const done = Object.fromEntries(ilk.ogeler.map((o) => [`0|${ilk.grup}|${ilk.kalip} ${o.kelime}`, bugun - 10]));
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 200, lang: "en", guest: 1, seeded: 1, done }));
+  }, ilk);
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  const kart = page.getByTestId("susayan-cicek");
+  await expect(kart).toContainText("BİR ÇİÇEĞİN SUSADI");
+  await expect(kart).toContainText("10 gündür");
+  await page.getByRole("button", { name: "Bahçe" }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await expect(page.locator(".gpcard").first()).toHaveAttribute("data-tazelik", "susadi");
+  await expect(page.locator(".gpcard").first()).toContainText("Susadı");
+  await expect(page.locator(".gpcard").nth(1)).not.toHaveAttribute("data-tazelik", /./);
+
+  // Yaprakların yarısı yeniden sulanınca (bugünün tarihi) çiçek canlanır.
+  await page.evaluate((ilk) => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    ilk.ogeler.slice(0, 4).forEach((o) => (k.done[`0|${ilk.grup}|${ilk.kalip} ${o.kelime}`] = bugun));
+    localStorage.setItem("pollangu", JSON.stringify(k));
+  }, ilk);
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("gunluk")).toBeVisible();
+  await expect(page.getByTestId("susayan-cicek")).toHaveCount(0);
+  expect(hatalar).toEqual([]);
+});
+
+test("paylaşım kartı: İstatistiklerim'den ilerleme görseli paylaş menüsüne, yoksa indirmeye gider", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 640, lang: "en", guest: 1, seeded: 1, done: {}, streak: { n: 3, last: "2000-01-01" } }),
+      );
+    const w = window as unknown as { __paylasilan: unknown; __paylasimYok?: boolean };
+    if (sessionStorage.getItem("paylasim-yok")) return;
+    Object.assign(navigator, {
+      canShare: (v: ShareData) => !!v.files?.length,
+      share: async (v: ShareData) => {
+        const f = v.files![0]!;
+        const bmp = await createImageBitmap(f);
+        w.__paylasilan = { ad: f.name, tur: f.type, en: bmp.width, boy: bmp.height, metin: v.text };
+      },
+    });
+  });
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await page.getByTestId("istatistik-ac").click();
+  await page.getByRole("button", { name: /İlerlemeni paylaş/ }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __paylasilan: unknown }).__paylasilan))
+    .toEqual({
+      ad: "pollangu-ilerleme-ingilizce-tohum.png",
+      tur: "image/png",
+      en: 1080,
+      boy: 1350,
+      metin: expect.stringContaining("Tohum (A1)"),
+    });
+
+  // Paylaşım API'si yoksa görsel indirilir.
+  await page.evaluate(() => sessionStorage.setItem("paylasim-yok", "1"));
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await page.getByTestId("istatistik-ac").click();
+  const indirme = page.waitForEvent("download");
+  await page.getByRole("button", { name: /İlerlemeni paylaş/ }).click();
+  expect((await indirme).suggestedFilename()).toBe("pollangu-ilerleme-ingilizce-tohum.png");
+  await expect(page.getByRole("status")).toHaveText(/Görsel indirildi/);
+  expect(hatalar).toEqual([]);
+});
+
+test("seri dondurma: dün kaçırılınca seri korunur, Bugün'de dondurma durumu görünür", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  const gunSonra = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE");
+  };
+  await page.goto("/app");
+  await page.evaluate(
+    (s) =>
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 90, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+      ),
+    { n: 5, last: gunSonra(-2) },
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.locator(".bg-mesaj")).toContainText("5 günlük serini koruyor");
+  await expect(page.getByTestId("dondurma")).toHaveText("🧊 dondurma hazır");
+
+  // Bugün bir yaprak sulayınca seri 6 olur, dondurma kullanılır.
+  await page.getByRole("button", { name: "Bahçe" }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${kalip}|${tr}`)!.slice(kalip.length).trim());
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("seri")).toHaveText("6");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.streak).toEqual({ n: 6, last: gunSonra(0), d: gunSonra(-1) });
+
+  // Mobilde oyun ekranında alt menü gizli: yeniden yükleyince bahçeye dönülür.
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.locator(".bg-mesaj")).toContainText("seri dondurma serini korudu");
+  await expect(page.getByTestId("dondurma")).toHaveText("🧊 6 gün sonra");
+  expect(hatalar).toEqual([]);
 });

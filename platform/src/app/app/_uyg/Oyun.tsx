@@ -5,6 +5,7 @@ import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
+import { kelimeFarki, tutmayanSayisi, type KelimeDurumu } from "@/lib/ogrenme/konusmaFarki";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
 import { cicekAnahtari, cicekDurumu, onerilenBeceri, TAM_BONUSU, type CicekDurumu } from "@/lib/ogrenme/cicekPuani";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
@@ -30,6 +31,7 @@ import {
   mikrofonuBirak,
   sesYokMesaji,
   soyle,
+  YAVAS_HIZ,
   tanimaHataMesaji,
   tanimaSinifi,
 } from "./ses";
@@ -66,7 +68,16 @@ const ALT_BASLIK: Record<Beceri, string> = {
 
 /** xp: kazanılan (+) ya da kaybedilen (−) XP; bonus: 3'lü seri bonusu. */
 /** okunus: tam cümlenin Türk harfleriyle okunuşu (Arapça), cümlenin altında gösterilir. */
-type Geri = { ok: boolean; s: string; m: string; xp?: number; bonus?: number; okunus?: string };
+type Geri = {
+  ok: boolean;
+  s: string;
+  m: string;
+  xp?: number;
+  bonus?: number;
+  okunus?: string;
+  /** Konuşmada yanlış: beklenen cümlenin kelimeleri, tutmayanlar işaretli. */
+  fark?: KelimeDurumu[];
+};
 
 /**
  * Arka arkaya ilk denemede doğru sayısı. Çiçekten çiçeğe geçerken korunur (sayfa açık kaldıkça);
@@ -202,12 +213,16 @@ function Oyun({
   // Bu yaprağın cümlesi okundu mu (elle dinletildiyse kendiliğinden bir daha okunmaz).
   const okunanIdx = useRef(-1);
   /** Cümleyi okur; cihazda bu dilin sesi yoksa sessiz kalmak yerine nedenini söyler. */
-  const oku = (metin: string) => {
-    if (!soyle(metin, ses)) setGeri({ ok: false, s: "", m: sesYokMesaji(ses) });
+  const oku = (metin: string, hiz?: number) => {
+    if (!soyle(metin, ses, undefined, hiz)) setGeri({ ok: false, s: "", m: sesYokMesaji(ses) });
   };
   const dinlet = () => {
     okunanIdx.current = idx;
     oku(cumle);
+  };
+  const yavasDinlet = () => {
+    okunanIdx.current = idx;
+    oku(cumle, YAVAS_HIZ);
   };
 
   /** Yaprağı açar. `ceza`: bu açılışa yol açan son yanlışta düşen XP (gösterilir). */
@@ -372,11 +387,19 @@ function Oyun({
       return;
     }
     setDeneme(deneme + 1);
+    const fark = duyulan !== undefined ? kelimeFarki(cumle, duyulan) : undefined;
+    const kac = fark ? tutmayanSayisi(fark) : 0;
     setGeri({
       ok: false,
       s: "",
-      m: duyulan !== undefined ? `Duyduğum: ${duyulan}` : "Neredeyse! Bir kez daha dene.",
+      m:
+        duyulan === undefined
+          ? "Neredeyse! Bir kez daha dene."
+          : duyulan
+            ? `Duyduğum: “${duyulan}”. ${kac === 1 ? "İşaretli kelime" : "İşaretli kelimeler"} tutmadı; 🐢 ile yavaş dinleyip bir kez daha söyle.`
+            : "Hiçbir şey duyamadım. 🐢 ile yavaş dinleyip bir kez daha söyle.",
       xp: -ceza,
+      fark,
     });
   };
 
@@ -585,6 +608,9 @@ function Oyun({
               </span>
               Listen
             </button>
+            <button className="lbtn yavas" onClick={yavasDinlet} aria-label="Yavaş dinle" title="Yavaş dinle">
+              🐢
+            </button>
           </div>
         )}
         {!tanisma && (
@@ -664,6 +690,15 @@ function Oyun({
                 {geri.s && geri.okunus && okunusModu(dil) !== "yok" && (
                   <p className="fo">
                     <Okunus metin={geri.okunus} dil={dil} testId="okunus" />
+                  </p>
+                )}
+                {geri.fark && (
+                  <p className="konusma-fark" lang={dil} dir={yon} data-testid="konusma-fark">
+                    {geri.fark.map((f, i) => (
+                      <span key={i} className={f.tuttu ? undefined : "tutmadi"}>
+                        {f.kelime}
+                      </span>
+                    ))}
                   </p>
                 )}
                 <p className="fs">{geri.m}</p>

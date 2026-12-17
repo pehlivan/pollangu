@@ -11,6 +11,7 @@
  * Profilde "Sıralamada görünme" seçilirse kullanıcı hiçbir listede yer almaz.
  */
 import type { Istat } from "@/lib/uygulama/istat";
+import { suregelenSeri } from "@/lib/ogrenme/ilerleme";
 import { avatarGecerliMi, VARSAYILAN_AVATAR } from "./avatarlar";
 
 export const LIG_TURLERI = ["hafta", "seri", "cicek"] as const;
@@ -58,10 +59,18 @@ export function haftalikXp(istat: Istat | undefined, bugun: number): number {
 /** "YYYY-AA-GG" gün dizesi. */
 const tarih = (gun: number) => new Date(gun * GUN_MS).toISOString().slice(0, 10);
 
-/** Güncel seri: son sulama bugün ya da dünse kayıtlı seri, değilse kırılmıştır (0). */
-export function guncelSeri(seri: { n?: unknown; last?: unknown } | undefined | null, bugun: number): number {
+/**
+ * Güncel seri: son sulama bugün ya da dünse (ya da yalnız dün kaçırılıp seri dondurma dünü kapatabiliyorsa)
+ * kayıtlı seri, değilse kırılmıştır (0).
+ */
+export function guncelSeri(
+  seri: { n?: unknown; last?: unknown; d?: unknown } | undefined | null,
+  bugun: number,
+): number {
   if (!seri || typeof seri.last !== "string" || typeof seri.n !== "number") return 0;
-  return seri.last >= tarih(bugun - 1) && seri.last <= tarih(bugun) ? Math.max(0, Math.round(seri.n)) : 0;
+  if (seri.last > tarih(bugun)) return 0;
+  const n = Math.max(0, Math.round(seri.n));
+  return suregelenSeri({ n, last: seri.last, d: typeof seri.d === "string" ? seri.d : undefined }, tarih(bugun));
 }
 
 /**

@@ -261,3 +261,7 @@
   font-size: 1.3rem;
   line-height: 1.2;
 }
+/* Paylaş düğmesi (PaylasDugmesi): pencerede bir alttaki düğmeyle arasında boşluk. */
+.pl-uyg .mc [data-testid="paylas"] {
+  margin-bottom: 10px;
+}

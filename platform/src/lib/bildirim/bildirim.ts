@@ -10,6 +10,7 @@
  * (Zirve, Podyum, Yükselen Filiz, Tam Hafta). İkisi aynı güne düşerse tek mesajda birleşir.
  */
 import type { HaftaSirasi } from "@/lib/lig/lig";
+import { suregelenSeri as seriSuruyor } from "@/lib/ogrenme/ilerleme";
 import { ROZETLER, isoHafta, pencerede, rozetBul, rozetleriDenetle, type Rozet } from "@/lib/rozet/rozet";
 import { gecenHaftaLigi } from "@/lib/rozet/rozetKaydi";
 import type { Istat } from "@/lib/uygulama/istat";
@@ -49,10 +50,10 @@ export function belirtecler(ayar: unknown): { cihaz: string; t: string }[] {
  * Akşam hatırlatmasında sayılacak seri: bugün çalışmamış kullanıcının serisi ancak dün
  * çalıştıysa hâlâ sürüyordur; daha eskiyse seri bozulmuştur (0).
  */
-export function suregelenSeri(streak: { n?: number; last?: string } | undefined, bugun: string): number {
+export function suregelenSeri(streak: { n?: number; last?: string; d?: string } | undefined, bugun: string): number {
   if (!streak?.last || typeof streak.n !== "number") return 0;
-  if (streak.last === bugun) return streak.n;
-  return streak.last === gunEkle(bugun, -1) ? streak.n : 0;
+  // Dün kaçırıldıysa ve seri dondurma dünü kapatabiliyorsa seri hâlâ sürüyor (bkz. ilerleme.ts).
+  return seriSuruyor({ n: streak.n, last: streak.last, d: typeof streak.d === "string" ? streak.d : undefined }, bugun);
 }
 
 /** O gün çalıştı mı (seri bugün sayıldı mı)? */
@@ -68,6 +69,16 @@ const SERISIZ: [string, string][] = [
   ["Bir çiçek, birkaç cümle 🌱", "Kaldığın yerden devam et, yeni kelimeler seni bekliyor."],
   ["Pollangu'dan selam ☀️", "Bugünkü güneşini topladın mı? Hadi bir çiçek açalım."],
 ];
+/** Susayan çiçek varsa (bkz. `lib/ogrenme/solma.ts`) akşam hatırlatmasının gövdesi bununla değişir. */
+const SUSAYAN: [string, string][] = [
+  ["Bahçende {s} çiçek susadı 💧", "Birkaç yaprak sula, çiçeklerin yeniden canlansın."],
+  ["{s} çiçeğin seni bekliyor 💧", "Bir süredir tekrar etmedin. 5 dakikalık bir tekrar onları canlandırır."],
+];
+const SUSAYAN_SERILI: [string, string] = [
+  "💧 {n} günlük serin ve {s} susamış çiçeğin var",
+  "Bugün birkaç yaprak sula: hem serin sürsün hem çiçeklerin canlansın.",
+];
+
 const OZEL_GUN: [string, string] = [
   "Bugün {gun} 🎉",
   "Bugüne özel {rozet} rozeti seni bekliyor. Bir çiçek açman yeter!",
@@ -76,8 +87,17 @@ const OZEL_GUN: [string, string] = [
 const doldur = (s: string, d: Record<string, string | number>) =>
   s.replace(/\{(\w+)\}/g, (m, k: string) => (k in d ? String(d[k]) : m));
 
-/** Akşam hatırlatması. Metin her gün listede sırayla değişir; seri 2+ ise seri metinleri. */
-export function hatirlatmaMesaji(seri: number, bugun: string): Mesaj {
+/**
+ * Akşam hatırlatması. Metin her gün listede sırayla değişir; seri 2+ ise seri metinleri.
+ * Susayan çiçek (`susayan`) varsa onları anan metin seçilir.
+ */
+export function hatirlatmaMesaji(seri: number, bugun: string, susayan = 0): Mesaj {
+  if (susayan > 0) {
+    const [b, g] =
+      seri >= 2 ? SUSAYAN_SERILI : SUSAYAN[((gunNo(bugun) % SUSAYAN.length) + SUSAYAN.length) % SUSAYAN.length]!;
+    const d = { n: seri, s: susayan };
+    return { baslik: doldur(b, d), govde: doldur(g, d) };
+  }
   const liste = seri >= 2 ? SERILI : SERISIZ;
   const [b, g] = liste[((gunNo(bugun) % liste.length) + liste.length) % liste.length]!;
   return { baslik: doldur(b, { n: seri }), govde: doldur(g, { n: seri }) };
@@ -188,6 +208,8 @@ export type Abone = {
   belirtecler: { cihaz: string; t: string }[];
   durum: BildirimDurumu;
   streak?: { n?: number; last?: string };
+  /** Etkin dildeki susayan/solan çiçek sayısı (akşam hatırlatması için, sunucu doldurur). */
+  susayan?: number;
   /** Pazartesi sabahı: geçen haftanın henüz alınmamış rozetleri (sunucu doldurur). */
   haftalik?: HaftalikAday;
 };
@@ -200,7 +222,7 @@ export type Gonderim = { uid: string; mesaj: Mesaj };
 export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] {
   return aboneler
     .filter((a) => a.belirtecler.length && a.durum.h !== bugun && !bugunCalistiMi(a.streak, bugun))
-    .map((a) => ({ uid: a.uid, mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun) }));
+    .map((a) => ({ uid: a.uid, mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0) }));
 }
 
 /**

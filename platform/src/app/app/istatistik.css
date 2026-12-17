@@ -1,0 +1,155 @@
+/*
+ * İstatistiklerim (Profil → İstatistiklerim): haftalık özet, son 7 günün XP çubukları,
+ * beceri başarıları. Tek seri: çubuklar markanın pembesi, metin her zaman mürekkep renginde.
+ */
+.pl-uyg .ist {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+.pl-uyg .ist-kart {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 1.5rem;
+  padding: 16px 18px;
+  box-shadow: 0 18px 34px -20px rgb(0 0 0 / 0.5);
+}
+.pl-uyg .ist-kart h3 {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+.pl-uyg .ist-manset {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.pl-uyg .ist-manset b {
+  color: var(--p3);
+}
+.pl-uyg .ist-kutular {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pl-uyg .ist-kutular > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 1rem;
+  background: #f1f7f8;
+  text-align: center;
+}
+.pl-uyg .ist-kutular small {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--t2);
+}
+.pl-uyg .ist-kutular b {
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.35rem;
+}
+.pl-uyg .ist-grafik {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  height: 150px;
+}
+.pl-uyg .ist-sutun {
+  display: grid;
+  grid-template-rows: 18px 1fr 20px;
+  align-items: end;
+  text-align: center;
+  font-size: 0.72rem;
+}
+.pl-uyg .ist-deger {
+  color: var(--ink);
+}
+.pl-uyg .ist-cubuk-alan {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid #d6e3e7;
+}
+.pl-uyg .ist-cubuk-alan i {
+  display: block;
+  width: min(28px, 70%);
+  min-height: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--p2);
+}
+.pl-uyg .ist-sutun.ist-bugun .ist-cubuk-alan i {
+  background: var(--p1);
+}
+.pl-uyg .ist-sutun:hover .ist-cubuk-alan i {
+  background: var(--p3);
+}
+.pl-uyg .ist-gun {
+  align-self: center;
+  color: var(--t2);
+}
+.pl-uyg .ist-sutun.ist-bugun .ist-gun {
+  color: var(--ink);
+  font-weight: 700;
+}
+.pl-uyg .ist-beceriler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pl-uyg .ist-beceriler li {
+  display: grid;
+  grid-template-columns: 78px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.pl-uyg .ist-b-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #e8f0f2;
+  overflow: hidden;
+}
+.pl-uyg .ist-b-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--t2);
+}
+.pl-uyg .ist-beceriler li.zayif .ist-b-ad {
+  font-weight: 700;
+}
+.pl-uyg .ist-beceriler li.zayif .ist-b-bar i {
+  background: var(--yellow);
+}
+.pl-uyg .ist-b-oran {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pl-uyg .ist-not {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--t2);
+}
+.pl-uyg .ist-paylas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pl-uyg .paylas-durum {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--t2);
+  text-align: center;
+}
