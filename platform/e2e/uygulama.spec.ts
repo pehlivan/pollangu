@@ -1324,3 +1324,34 @@ test("yenilik: hiç çalışmamış yeni kullanıcıya gösterilmez", async ({ p
   await expect(page.getByTestId("yenilik-karti")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("pl-yenilik-goruldu"))).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
+
+test("İstatistiklerim: haftalık özet, 7 günlük XP ve en zayıf beceri profilde", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.evaluate(() => {
+    const d = new Date();
+    const bugun = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    localStorage.setItem(
+      "pollangu",
+      JSON.stringify({
+        xp: 300,
+        lang: "en",
+        guest: 1,
+        seeded: 1,
+        done: {},
+        // Okuma 4/14 ile en zayıf; dinleme 12/12.
+        istat: { [bugun]: { x: 120, b: { "0l": [12, 0, 0, 0, 0, 300], "0r": [4, 8, 2, 0, 0, 120] } } },
+      }),
+    );
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "Profil" }).last().click();
+  await expect(page.getByTestId("istatistik-ac")).toContainText("120");
+  await page.getByTestId("istatistik-ac").click();
+  await expect(page.getByTestId("ist-manset")).toContainText("Bu hafta 16 doğru cevap verdin");
+  await expect(page.getByTestId("ist-zayif")).toContainText("Okuma");
+  await expect(page.getByTitle(/: 120 XP$/)).toBeVisible();
+  await page.getByRole("button", { name: "Profile dön" }).click();
+  await expect(page.getByTestId("istatistik-ac")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

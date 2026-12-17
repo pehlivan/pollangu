@@ -64,6 +64,7 @@ import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
 import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
+import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -94,6 +95,7 @@ type Ekran =
   | { ad: "lig" }
   | { ad: "kelimeler" }
   | { ad: "rozetler" }
+  | { ad: "istatistik" }
   | { ad: "kelimeTekrar" };
 
 type Sekme = "bahce" | "bugun" | "lig" | "profil";
@@ -106,6 +108,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   profil: "profil",
   kelimeler: "profil",
   rozetler: "profil",
+  istatistik: "profil",
   kelimeTekrar: "profil",
 };
 
@@ -629,6 +632,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "rozetler":
         return <Rozetler paket={paket} kayit={kayit} onGeri={() => git({ ad: "profil" })} />;
+      case "istatistik":
+        return <Istatistik paket={paket} kayit={kayit} onGeri={() => git({ ad: "profil" })} />;
       case "lig":
         return <Lig paket={paket} kayit={kayit} hesap={hesap ?? null} onAvatar={() => setAvatarSec(true)} />;
       case "kelimeTekrar":
@@ -638,6 +643,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           <Profil
             onKelimeler={() => git({ ad: "kelimeler" })}
             onRozetler={() => git({ ad: "rozetler" })}
+            onIstatistik={() => git({ ad: "istatistik" })}
             onYenilikler={() => setYenilik("tumu")}
             onAvatar={() => setAvatarSec(true)}
             onLig={() => git({ ad: "lig" })}
@@ -1228,12 +1234,14 @@ function Profil({
   onSifirla,
   onKelimeler,
   onRozetler,
+  onIstatistik,
   onYenilikler,
   onAvatar,
   onLig,
 }: {
   onKelimeler: () => void;
   onRozetler: () => void;
+  onIstatistik: () => void;
   onYenilikler: () => void;
   onAvatar: () => void;
   onLig: () => void;
@@ -1294,6 +1302,7 @@ function Profil({
             <small>görünürlük</small>
           </span>
         </button>
+        <IstatistikKarti kayit={kayit} onAc={onIstatistik} />
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         {hesap && <BildirimKarti uid={hesap.uid} />}
         <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">

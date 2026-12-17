@@ -8,6 +8,7 @@ import "./kelime.css";
 import "./lig.css";
 import "./rozet.css";
 import "./karsilama.css";
+import "./istatistik.css";
 
 export const metadata: Metadata = {
   title: "Öğren",
