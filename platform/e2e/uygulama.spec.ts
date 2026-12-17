@@ -1426,7 +1426,7 @@ test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yava�
   const okunan = () =>
     page.evaluate((n) => (window as unknown as { __okunan: { metin: string; hiz: number }[] }).__okunan.slice(n), once);
   await expect.poll(async () => (await okunan()).map((o) => o.metin)).toEqual(kelimeler);
-  for (const o of await okunan()) expect(o.hiz).toBeCloseTo(0.6);
+  for (const o of await okunan()) expect(o.hiz).toBeCloseTo(0.75);
   expect(hatalar).toEqual([]);
 });
 

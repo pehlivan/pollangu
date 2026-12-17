@@ -29,7 +29,7 @@ export function tanimaSinifi(): TanimaSinifi | null {
 
 const HIZ = 0.9;
 /** "🐢 Yavaş dinle": öğrencinin kelimeleri tek tek duyabileceği hız. */
-export const YAVAS_HIZ = 0.6;
+export const YAVAS_HIZ = 0.75;
 
 /** Yavaş okumanın parçaları: kelimeler (noktalama bitişik kalır). */
 export function yavasParcalar(metin: string): string[] {
