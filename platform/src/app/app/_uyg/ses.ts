@@ -28,6 +28,8 @@ export function tanimaSinifi(): TanimaSinifi | null {
 }
 
 const HIZ = 0.9;
+/** "🐢 Yavaş dinle": öğrencinin kelimeleri tek tek duyabileceği hız. */
+export const YAVAS_HIZ = 0.6;
 
 /** Tarayıcının ses listesi (Chrome'da sonradan yüklenir: `voiceschanged`). */
 function sesler(): SpeechSynthesisVoice[] {
@@ -113,7 +115,7 @@ export function sesiDurdur() {
  * Metni sesli okur; önceki okumayı keser, asla üst üste okumaz.
  * `bitince`: okuma bittiğinde (ya da kesildiğinde/okunamadığında) yalnız bir kez çağrılır.
  */
-export function soyle(metin: string, dil: string, bitince?: () => void): boolean {
+export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HIZ): boolean {
   sesiDurdur();
   if (!sesVarMi(dil)) {
     bitince?.();
@@ -122,7 +124,7 @@ export function soyle(metin: string, dil: string, bitince?: () => void): boolean
   let bitti = false;
   let baslat = 0;
   // Tarayıcı bitişi bildirmezse akış takılmasın.
-  const yedek = window.setTimeout(() => bitir(), okumaSuresiMs(metin, HIZ) + 1500);
+  const yedek = window.setTimeout(() => bitir(), okumaSuresiMs(metin, hiz) + 1500);
   const bitir = () => {
     if (bitti) return;
     bitti = true;
@@ -143,7 +145,7 @@ export function soyle(metin: string, dil: string, bitince?: () => void): boolean
     // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
     const v = sesSec(dil);
     if (v) u.voice = v;
-    u.rate = HIZ;
+    u.rate = hiz;
     u.onend = bitir;
     u.onerror = bitir;
     aktif = u;

@@ -2264,3 +2264,26 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
 .pl-uyg .okunuslu.onde .om-yazi:lang(ar) {
   font-size: 0.95em;
 }
+
+/* Konuşma geri bildirimi: beklenen cümle, tanımanın yakalamadığı kelimeler altı çizili pembe. */
+.pl-uyg .fbox .konusma-fark {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.35em;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-marka);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.pl-uyg .fbox .konusma-fark .tutmadi {
+  color: #c2185b;
+  text-decoration: underline wavy #f5829d;
+  text-underline-offset: 0.2em;
+}
+/* 🐢 Yavaş dinle: "Listen" düğmesinin yanında küçük kare düğme. */
+.pl-uyg .tcard .lbtn.yavas {
+  padding: 8px 10px;
+  font-size: 1rem;
+  margin-left: -6px;
+}

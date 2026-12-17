@@ -1355,3 +1355,76 @@ test("İstatistiklerim: haftalık özet, 7 günlük XP ve en zayıf beceri profi
   await expect(page.getByTestId("istatistik-ac")).toBeVisible();
   expect(hatalar).toEqual([]);
 });
+
+test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yavaş okur", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    const w = window as unknown as {
+      __soyle: string;
+      __okunan: { metin: string; hiz: number }[];
+      webkitSpeechRecognition: unknown;
+      SpeechRecognition: unknown;
+    };
+    w.__okunan = [];
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speaking: false,
+        pending: false,
+        paused: false,
+        speak(u: SpeechSynthesisUtterance) {
+          w.__okunan.push({ metin: u.text, hiz: u.rate });
+          setTimeout(() => u.onend?.call(u, new Event("end") as never), 30);
+        },
+        cancel() {},
+        pause() {},
+        resume() {},
+        getVoices: () => [],
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    });
+    class SahteTanima {
+      lang = "";
+      maxAlternatives = 1;
+      onresult: ((e: unknown) => void) | null = null;
+      onerror: (() => void) | null = null;
+      onend: (() => void) | null = null;
+      onstart: (() => void) | null = null;
+      start() {
+        setTimeout(() => this.onstart?.(), 10);
+        setTimeout(() => this.onresult?.({ results: [[{ transcript: w.__soyle }]] }), 50);
+      }
+      abort() {
+        this.onend?.();
+      }
+    }
+    w.SpeechRecognition = SahteTanima;
+    w.webkitSpeechRecognition = SahteTanima;
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Konuşma" }).click();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  const cumle = [...cevaplar].find(([k]) => k.endsWith(`|${tr}`))![1];
+  const kelimeler = cumle.split(" ");
+  // Son kelime yerine bambaşka bir kelime duyuldu.
+  const duyulan = [...kelimeler.slice(0, -1), "zebra"].join(" ");
+  await page.evaluate((c) => ((window as unknown as { __soyle: string }).__soyle = c), duyulan);
+  await page.getByRole("button", { name: /Söyle/ }).click();
+  const fark = page.getByTestId("konusma-fark");
+  await expect(fark).toBeVisible();
+  await expect(fark.locator(".tutmadi")).toHaveText([kelimeler.at(-1)!]);
+  await expect(page.locator(".fbox.no .fs")).toContainText("Duyduğum: “" + duyulan);
+
+  await page.getByRole("button", { name: "Yavaş dinle" }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __okunan: { hiz: number }[] }).__okunan.at(-1)?.hiz))
+    .toBeCloseTo(0.6);
+  const son = await page.evaluate(() => (window as unknown as { __okunan: { metin: string }[] }).__okunan.at(-1));
+  expect(son?.metin).toBe(cumle);
+  expect(hatalar).toEqual([]);
+});
