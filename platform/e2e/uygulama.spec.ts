@@ -1420,12 +1420,13 @@ test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yava�
   await expect(fark.locator(".tutmadi")).toHaveText([kelimeler.at(-1)!]);
   await expect(page.locator(".fbox.no .fs")).toContainText("Duyduğum: “" + duyulan);
 
+  // Yavaş dinleme: cümle kelime kelime, düşük hızla okunur.
+  const once = await page.evaluate(() => (window as unknown as { __okunan: unknown[] }).__okunan.length);
   await page.getByRole("button", { name: "Yavaş dinle" }).click();
-  await expect
-    .poll(() => page.evaluate(() => (window as unknown as { __okunan: { hiz: number }[] }).__okunan.at(-1)?.hiz))
-    .toBeCloseTo(0.6);
-  const son = await page.evaluate(() => (window as unknown as { __okunan: { metin: string }[] }).__okunan.at(-1));
-  expect(son?.metin).toBe(cumle);
+  const okunan = () =>
+    page.evaluate((n) => (window as unknown as { __okunan: { metin: string; hiz: number }[] }).__okunan.slice(n), once);
+  await expect.poll(async () => (await okunan()).map((o) => o.metin)).toEqual(kelimeler);
+  for (const o of await okunan()) expect(o.hiz).toBeCloseTo(0.6);
   expect(hatalar).toEqual([]);
 });
 

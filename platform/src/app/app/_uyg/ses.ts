@@ -31,6 +31,11 @@ const HIZ = 0.9;
 /** "🐢 Yavaş dinle": öğrencinin kelimeleri tek tek duyabileceği hız. */
 export const YAVAS_HIZ = 0.6;
 
+/** Yavaş okumanın parçaları: kelimeler (noktalama bitişik kalır). */
+export function yavasParcalar(metin: string): string[] {
+  return metin.split(/\s+/).filter((k) => /[\p{L}\p{N}]/u.test(k));
+}
+
 /** Tarayıcının ses listesi (Chrome'da sonradan yüklenir: `voiceschanged`). */
 function sesler(): SpeechSynthesisVoice[] {
   try {
@@ -88,7 +93,7 @@ export function sesYokMesaji(dil: string, ua = tarayici()): string {
 // Süren okumanın bitiş işlevi: yeni okuma başlarken öncekini kapatır (asla üst üste okunmaz).
 let oncekiniBitir: (() => void) | null = null;
 // Chrome, referansı tutulmayan konuşmanın `onend`ini bazen hiç göndermez; o yüzden saklanır.
-let aktif: SpeechSynthesisUtterance | null = null;
+let aktif: SpeechSynthesisUtterance[] | null = null;
 
 function okuyorMu(): boolean {
   try {
@@ -124,7 +129,10 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
   let bitti = false;
   let baslat = 0;
   // Tarayıcı bitişi bildirmezse akış takılmasın.
-  const yedek = window.setTimeout(() => bitir(), okumaSuresiMs(metin, hiz) + 1500);
+  const yedek = window.setTimeout(
+    () => bitir(),
+    okumaSuresiMs(metin, hiz) + (hiz < HIZ ? yavasParcalar(metin).length * 400 : 0) + 1500,
+  );
   const bitir = () => {
     if (bitti) return;
     bitti = true;
@@ -139,24 +147,33 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
   oncekiniBitir = bitir;
   try {
     // Rusça vurgu işareti (´) bazı seslerde ayrı bir ses gibi okunur; okumada atılır.
-    const u = new SpeechSynthesisUtterance(metin.replace(/\u0301/g, ""));
-    u.lang = dil;
+    const temiz = metin.replace(/\u0301/g, "");
+    // Yavaş okumada yalnız `rate` düşürmek bazı seslerde (iPhone, Google çevrim içi sesleri)
+    // neredeyse duyulmaz; o yüzden cümle kelime kelime, aralarda durarak okunur.
+    const yavas = hiz < HIZ ? yavasParcalar(temiz) : [];
+    const parcalar = yavas.length ? yavas : [temiz];
     // Ses açıkça seçilmezse bazı masaüstü tarayıcılar varsayılan (ör. İngilizce) sesle okur;
     // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
     const v = sesSec(dil);
-    if (v) u.voice = v;
-    u.rate = hiz;
-    u.onend = bitir;
-    u.onerror = bitir;
-    aktif = u;
+    const sozler = parcalar.map((parca, i) => {
+      const u = new SpeechSynthesisUtterance(parca);
+      u.lang = dil;
+      if (v) u.voice = v;
+      u.rate = hiz;
+      u.onerror = bitir;
+      if (i === parcalar.length - 1) u.onend = bitir;
+      return u;
+    });
+    aktif = sozler;
     // cancel() ardından hemen speak() bazı tarayıcılarda eski sesi kesemeden yenisini başlatır
     // (üst üste binme); kısa bir ara bunu önler.
     baslat = window.setTimeout(() => {
-      if (!bitti && aktif === u) {
+      if (!bitti && aktif === sozler) {
         // Chrome masaüstünde sentezleyici bazen "duraklatılmış" kalır; speak() o zaman sessizdir.
         // iPhone'da resume() ses oturumunu açık tutup sonraki mikrofonu sağır edebiliyor: orada çağrılmaz.
         if (!iosMu()) speechSynthesis.resume();
-        speechSynthesis.speak(u);
+        // Hepsi hemen kuyruğa girer: iPhone ilk dokunuştan sonra gelen speak()'i yutabilir.
+        for (const u of sozler) speechSynthesis.speak(u);
       }
     }, 60);
   } catch {
