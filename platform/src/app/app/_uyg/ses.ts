@@ -1,6 +1,6 @@
 "use client";
 
-import { okumaSuresiMs } from "@/lib/uygulama/okuma";
+import { okumaSuresiMs, seseUygun, yavasParcalar } from "@/lib/uygulama/okuma";
 
 /** Web Speech API sarmalayıcıları (Chrome/Edge en iyi; Firefox'ta tanıma yok). */
 
@@ -30,11 +30,6 @@ export function tanimaSinifi(): TanimaSinifi | null {
 const HIZ = 0.9;
 /** "🐢 Yavaş dinle": öğrencinin kelimeleri tek tek duyabileceği hız. */
 export const YAVAS_HIZ = 0.75;
-
-/** Yavaş okumanın parçaları: kelimeler (noktalama bitişik kalır). */
-export function yavasParcalar(metin: string): string[] {
-  return metin.split(/\s+/).filter((k) => /[\p{L}\p{N}]/u.test(k));
-}
 
 /** Tarayıcının ses listesi (Chrome'da sonradan yüklenir: `voiceschanged`). */
 function sesler(): SpeechSynthesisVoice[] {
@@ -149,14 +144,14 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
     // Rusça vurgu işareti (´) bazı seslerde ayrı bir ses gibi okunur; okumada atılır.
     const temiz = metin.replace(/\u0301/g, "");
     // Yavaş okumada yalnız `rate` düşürmek bazı seslerde (iPhone, Google çevrim içi sesleri)
-    // neredeyse duyulmaz; o yüzden cümle kelime kelime, aralarda durarak okunur.
+    // neredeyse duyulmaz; o yüzden cümle ikişer üçer kelimelik gruplarla, aralarda durarak okunur.
     const yavas = hiz < HIZ ? yavasParcalar(temiz) : [];
     const parcalar = yavas.length ? yavas : [temiz];
     // Ses açıkça seçilmezse bazı masaüstü tarayıcılar varsayılan (ör. İngilizce) sesle okur;
     // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
     const v = sesSec(dil);
     const sozler = parcalar.map((parca, i) => {
-      const u = new SpeechSynthesisUtterance(parca);
+      const u = new SpeechSynthesisUtterance(seseUygun(parca, dil));
       u.lang = dil;
       if (v) u.voice = v;
       u.rate = hiz;

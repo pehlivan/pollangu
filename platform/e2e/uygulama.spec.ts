@@ -8,6 +8,7 @@ import trFr from "../icerik/tr-fr.json" with { type: "json" };
 import trIt from "../icerik/tr-it.json" with { type: "json" };
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardimci";
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
+import { yavasParcalar } from "../src/lib/uygulama/okuma";
 import { cicekAnahtari } from "../src/lib/ogrenme/cicekPuani";
 
 function hataTopla(page: Page) {
@@ -1420,12 +1421,12 @@ test("konuşma geri bildirimi: tutmayan kelime işaretlenir, 🐢 cümleyi yava�
   await expect(fark.locator(".tutmadi")).toHaveText([kelimeler.at(-1)!]);
   await expect(page.locator(".fbox.no .fs")).toContainText("Duyduğum: “" + duyulan);
 
-  // Yavaş dinleme: cümle kelime kelime, düşük hızla okunur.
+  // Yavaş dinleme: cümle ikişer üçer kelimelik gruplarla, düşük hızla okunur.
   const once = await page.evaluate(() => (window as unknown as { __okunan: unknown[] }).__okunan.length);
   await page.getByRole("button", { name: "Yavaş dinle" }).click();
   const okunan = () =>
     page.evaluate((n) => (window as unknown as { __okunan: { metin: string; hiz: number }[] }).__okunan.slice(n), once);
-  await expect.poll(async () => (await okunan()).map((o) => o.metin)).toEqual(kelimeler);
+  await expect.poll(async () => (await okunan()).map((o) => o.metin)).toEqual(yavasParcalar(cumle));
   for (const o of await okunan()) expect(o.hiz).toBeCloseTo(0.75);
   expect(hatalar).toEqual([]);
 });
