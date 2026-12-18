@@ -234,3 +234,79 @@
     opacity: 0.85;
   }
 }
+
+/* Soru Turu */
+.pl-uyg {
+  .sb-tur-ust {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    color: #327585;
+  }
+  .sb-soru {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .sb-siklar {
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-sik {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cfe3e6;
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sb-sik:not(:disabled):hover {
+    border-color: #327585;
+  }
+  .sb-sik b {
+    flex: 0 0 auto;
+    color: #327585;
+  }
+  .sb-sik span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sb-sik:disabled {
+    cursor: default;
+  }
+  .sb-sik.dogru {
+    border-color: #2f9e6b;
+    background: #e5f6ec;
+  }
+  .sb-sik.yanlis {
+    border-color: #d64b62;
+    background: #fde8ec;
+  }
+  .sb-sik.soluk {
+    opacity: 0.55;
+  }
+  .sb-aciklama {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #fff6be;
+  }
+  .sb-aciklama.ok b {
+    color: #2f7d58;
+  }
+  .sb-aciklama.no b {
+    color: #b23a50;
+  }
+}

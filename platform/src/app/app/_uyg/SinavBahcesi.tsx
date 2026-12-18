@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { use } from "react";
+import { use, useState } from "react";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { SinavOyunu } from "./Oyun";
-import { sinavTurBitti } from "./depo";
+import { sinavGuncelle, sinavTurBitti } from "./depo";
 import {
+  cevapYaz,
   flowerTamamMi,
   SINAV_SEVIYESI,
   siradaki,
@@ -22,6 +23,9 @@ import {
   YDS_SINAV_TARIHI,
   ydsSeviyesi,
   ydsYukle,
+  SIKLAR,
+  type Sik,
+  type YdsSoru,
   type YdsVerisi,
 } from "@/lib/sinav/yds";
 
@@ -243,5 +247,118 @@ export function YdsFlower(p: {
         onGeri: p.onGeri,
       }}
     />
+  );
+}
+
+/** Soru ve şıkların dili (İ/I kuralı için `lang`): çeviri sorularında biri Türkçedir. */
+const soruDili = (q: YdsSoru) => (q.tip.startsWith("Türkçe") ? "tr" : "en");
+const sikDili = (q: YdsSoru) => (q.tip === "İngilizce → Türkçe" ? "tr" : "en");
+const bugun = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+/**
+ * Soru Turu: Flower'ın 3 sorusu sırayla, 5 şıkla. Seçimden sonra doğru şık yeşil, yanlış seçim kırmızı,
+ * açıklama görünür. Yanlış puan düşürmez (YDS'de de yanlış doğruyu götürmez); son cevap kaydedilir.
+ */
+export function YdsSoruTuru(p: { no: number; onFlower: (no: number) => void; onGeri: () => void }) {
+  const v = use(ydsYukle());
+  const flower = v.flowerlar[p.no - 1]!;
+  const sorular = v.sorular.filter((q) => q.flower === p.no);
+  const [i, setI] = useState(0);
+  const [secim, setSecim] = useState<Sik | null>(null);
+  const [dogrular, setDogrular] = useState<boolean[]>([]);
+  const bitti = i >= sorular.length;
+  const sonraki = v.flowerlar[p.no] ?? null;
+
+  if (bitti) {
+    const d = dogrular.filter(Boolean).length;
+    return (
+      <div className="sb-ekran" data-testid="yds-tur-sonuc">
+        <div className="scard">
+          <div className="eyebrow">{flower.soru_turu.toLocaleUpperCase("tr")} BİTTİ</div>
+          <h2 data-testid="yds-tur-ozet">
+            {d}/{sorular.length}
+          </h2>
+          <p>
+            {d === sorular.length
+              ? "Hepsi doğru! Bu kalıp sınavda seni bekliyor. 🌸"
+              : "Yanlışlar puan düşürmez. Açıklamalara göz atıp bir sonraki Flower'a geçebilirsin."}
+          </p>
+          {sonraki && (
+            <button className="btn" onClick={() => p.onFlower(sonraki.no)} data-testid="yds-siradaki-flower">
+              Sıradaki Flower →
+            </button>
+          )}
+          <button className="btn ghost" onClick={p.onGeri}>
+            YDS Bahçesi&apos;ne dön
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const q = sorular[i]!;
+  const sec = (h: Sik) => {
+    if (secim) return;
+    const dogru = h === q.dogru;
+    setSecim(h);
+    setDogrular((x) => [...x, dogru]);
+    sinavGuncelle((s) => cevapYaz(s, q.id, h, dogru, bugun()));
+  };
+  const devam = () => {
+    setSecim(null);
+    setI(i + 1);
+    window.scrollTo(0, 0);
+  };
+  return (
+    <div className="sb-ekran" data-testid="yds-soru-turu">
+      <button className="gback" onClick={p.onGeri}>
+        ‹ YDS Bahçesi
+      </button>
+      <div className="sb-kutu">
+        <div className="sb-tur-ust">
+          <span>
+            {flower.soru_turu} · Flower {flower.no}
+          </span>
+          <b>
+            {i + 1}/{sorular.length}
+          </b>
+        </div>
+        <small className="sb-kucuk">{q.tip}</small>
+        <p className="sb-soru" lang={soruDili(q)} data-testid="yds-soru">
+          {q.soru}
+        </p>
+        <ul className="sb-siklar">
+          {SIKLAR.map((h) => {
+            const durum = !secim ? "" : h === q.dogru ? " dogru" : h === secim ? " yanlis" : " soluk";
+            return (
+              <li key={h}>
+                <button
+                  className={`sb-sik${durum}`}
+                  onClick={() => sec(h)}
+                  disabled={!!secim}
+                  aria-pressed={secim === h}
+                  data-sik={h}
+                >
+                  <b>{h}</b>
+                  <span lang={sikDili(q)}>{q.siklar[h]}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {secim && (
+          <div className={`sb-aciklama ${secim === q.dogru ? "ok" : "no"}`} aria-live="polite">
+            <b>{secim === q.dogru ? "Doğru! 🌸" : `Doğru cevap: ${q.dogru}`}</b>
+            <p>{q.aciklama}</p>
+            <button className="btn" onClick={devam} data-testid="yds-devam">
+              {i + 1 < sorular.length ? "Sonraki soru →" : "Sonucu gör"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
