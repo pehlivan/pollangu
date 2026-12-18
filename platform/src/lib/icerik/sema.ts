@@ -13,6 +13,10 @@ export const OgeSema = z.object({
   okunus: z.string().trim().min(1).optional(),
   /** Yalnız yaprağın (chip) okunuşu (Rusça/Arapça Tohum, tanışma ve chip'lerde): "studEnt". */
   kelimeOkunus: z.string().trim().min(1).optional(),
+  /** Sınav Flower'larında: aynı anlamın başka yapıyla söylenişi (doğru cevaptan sonra gösterilir). */
+  alternatif: z.string().trim().min(1).optional(),
+  /** Sınav Flower'larında (diyalog): karşı tarafın cümlesi, Türkçe anlamın üstünde gösterilir. */
+  karsi: z.string().trim().min(1).optional(),
 });
 
 /** Harf damlası: tanışmada gösterilen yeni harf ve okunuşu (Р = r). */
