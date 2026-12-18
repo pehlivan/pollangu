@@ -63,3 +63,156 @@
     cursor: default;
   }
 }
+
+/* YDS ana ekranı */
+.pl-uyg {
+  .sb-ekran {
+    display: grid;
+    gap: 14px;
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 0 0 24px;
+  }
+  .sb-ekran > .gback {
+    justify-self: start;
+  }
+  .sb-gun {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffcc4d;
+    color: #35546a;
+    font-weight: 800;
+  }
+  .sb-kucuk {
+    font-size: 0.85rem;
+    color: rgb(53 84 106 / 0.75);
+  }
+  .sb-kutu {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 22px;
+    background: #fff;
+    color: #334155;
+  }
+  .sb-kutu h3 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: #327585;
+  }
+  .sb-kutu h3 small {
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: rgb(53 84 106 / 0.6);
+  }
+  .sb-kutu p {
+    margin: 0;
+  }
+  .sb-kalip {
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.25rem;
+    color: #287677;
+    overflow-wrap: anywhere;
+  }
+  .sb-harita {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-tur {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 14px;
+    background: #f1f7f8;
+    font-size: 0.85rem;
+  }
+  .sb-tur.kapali img {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
+  .sb-tur b {
+    color: #327585;
+  }
+  .sb-liste {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-liste li {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .sb-satir {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: #f1f7f8;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sb-satir:hover {
+    background: #e3f1f1;
+  }
+  .sb-durum {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #cfe3e6;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #327585;
+  }
+  .sb-durum.yarim {
+    border-color: #fbb5c8;
+  }
+  .sb-durum.tamam {
+    background: #327585;
+    border-color: #327585;
+    color: #fff;
+  }
+  .sb-satir-ic {
+    display: grid;
+    min-width: 0;
+  }
+  .sb-satir-ic small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgb(53 84 106 / 0.7);
+  }
+  .sb-tur-dugme {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #fce5e9;
+    color: #c2456b;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}

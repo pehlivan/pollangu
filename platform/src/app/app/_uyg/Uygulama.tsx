@@ -67,7 +67,7 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
-import { SinavBahceleri } from "./SinavBahcesi";
+import { SinavBahceleri, YdsBahcesi } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -99,7 +99,10 @@ type Ekran =
   | { ad: "rozetler" }
   | { ad: "istatistik" }
   | { ad: "kelimeTekrar" }
-  | { ad: "yds" };
+  | { ad: "yds" }
+  | { ad: "ydsFlower"; no: number; tur: number }
+  | { ad: "ydsTur"; no: number; tur: number }
+  | { ad: "ydsHasat" };
 
 type Sekme = "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
@@ -114,6 +117,9 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   istatistik: "profil",
   kelimeTekrar: "profil",
   yds: "bahce",
+  ydsFlower: "bahce",
+  ydsTur: "bahce",
+  ydsHasat: "bahce",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
@@ -282,6 +288,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const oyna = (k: number, ilk?: boolean) => {
     setTur((t) => t + 1);
     git({ ad: "oyun", k, ilk, tur: tur + 1 });
+  };
+  // YDS: her açılış yeni bir tur (aynı Flower'a dönünce bileşen baştan kurulur).
+  const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number) => {
+    setTur((t) => t + 1);
+    git({ ad, no, tur: tur + 1 });
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -631,6 +642,18 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onCicek={(k) => oyna(k)}
               onSeviye={() => git({ ad: "seviye" })}
               onKelimeBahcem={() => git({ ad: "kelimeler" })}
+            />
+          </Suspense>
+        );
+      case "yds":
+        return (
+          <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>
+            <YdsBahcesi
+              kayit={kayit}
+              onGeri={() => git({ ad: "bahce" })}
+              onFlower={(no) => ydsGit("ydsFlower", no)}
+              onTur={(no) => ydsGit("ydsTur", no)}
+              onHasat={() => git({ ad: "ydsHasat" })}
             />
           </Suspense>
         );
