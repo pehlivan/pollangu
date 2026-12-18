@@ -5,6 +5,7 @@ import type { Istat } from "@/lib/uygulama/istat";
 import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
 import { rozetKaydiCoz, type RozetKaydi } from "@/lib/rozet/rozetKaydi";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
+import { sinavCoz, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -51,6 +52,12 @@ export type Kayit = Ilerleme & {
    * `users/{uid}/rozet/kayit` belgesiyle eşitlenir.
    */
   rozet?: RozetKaydi;
+  /**
+   * Sınav Bahçeleri ilerlemesi (bkz. `lib/sinav/ilerleme.ts`). Dil kurslarından ayrıdır: seviye,
+   * "Açılan çiçek", sulama serisi, XP ve lig buna bakmaz. Ana belgeye yazılmaz; girişliyse ayrı
+   * `users/{uid}/sinav/yds` belgesiyle eşitlenir.
+   */
+  sinav?: { yds?: SinavIlerlemesi };
   /**
    * Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → o dilin kurs alanları). Üst düzeydeki
    * `done`, `last`, `placement*` her zaman etkin dilin (`lang`) kursudur; dil değişince
@@ -124,6 +131,11 @@ export function kayitCoz(ham: unknown): Kayit | null {
   if (k.kelime !== undefined) k.kelime = bahceCoz(k.kelime);
   if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
   if (k.rozet !== undefined) k.rozet = rozetKaydiCoz(k.rozet);
+  if (k.sinav !== undefined) {
+    const yds = sinavCoz((k.sinav as Record<string, unknown> | null)?.yds);
+    if (Object.keys(yds).length) k.sinav = { yds };
+    else delete k.sinav;
+  }
   if (k.kurslar !== undefined) {
     const kurslar = kurslarCoz(k.kurslar);
     if (kurslar) k.kurslar = kurslar;
