@@ -7,11 +7,15 @@ import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { SinavOyunu } from "./Oyun";
 import { sinavGuncelle, sinavTurBitti } from "./depo";
 import {
+  cevapOku,
   cevapYaz,
+  enZayifTurler,
   flowerTamamMi,
   SINAV_SEVIYESI,
   siradaki,
   soruTuruSonucu,
+  TAHMIN_ESIGI,
+  tahminiPuan,
   turBittiMi,
   turCicegi,
   turOranlari,
@@ -357,6 +361,124 @@ export function YdsSoruTuru(p: { no: number; onFlower: (no: number) => void; onG
               {i + 1 < sorular.length ? "Sonraki soru →" : "Sonucu gör"}
             </button>
           </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hasat kartı: soru türü başına doğru oranı, en zayıf iki türün Flower'ları ve (en az 30 cevapla)
+ * tahmini puan aralığı. Resmi puan değildir.
+ */
+export function YdsHasat(p: { kayit: Kayit; onFlower: (no: number) => void; onGeri: () => void }) {
+  const v = use(ydsYukle());
+  const s = p.kayit.sinav?.yds ?? {};
+  const oranlar = turOranlari(s, v);
+  const zayif = enZayifTurler(oranlar, 2);
+  const tahmin = tahminiPuan(s);
+  const cevapSayisi = Object.keys(s.c ?? {}).length;
+  // Zayıf türün Flower'ları: önce yanlışı olanlar, sonra hiç çözülmemişler; en fazla 4.
+  const onerilen = (tur: string) =>
+    v.flowerlar
+      .filter((f) => f.yds_soru_turu === tur)
+      .map((f) => {
+        const c = v.sorular.filter((q) => q.flower === f.no).map((q) => cevapOku(s, q.id));
+        const yanlis = c.filter((x) => x && !x.dogru).length;
+        const bos = c.filter((x) => !x).length;
+        return { f, puan: yanlis * 10 + bos };
+      })
+      .filter((x) => x.puan > 0)
+      .sort((a, b) => b.puan - a.puan || a.f.no - b.f.no)
+      .slice(0, 4)
+      .map((x) => x.f);
+  return (
+    <div className="sb-ekran" data-testid="yds-hasat">
+      <button className="gback" onClick={p.onGeri}>
+        ‹ YDS Bahçesi
+      </button>
+      <div className="scard sb-ust">
+        <div className="eyebrow">HASAT KARTI</div>
+        <h2>Ne topladın?</h2>
+        <p className="sb-kucuk">{cevapSayisi} Soru Turu cevabına göre.</p>
+      </div>
+
+      <div className="sb-kutu" data-testid="yds-tahmin">
+        <h3>Tahmini puan</h3>
+        {tahmin ? (
+          <>
+            <p className="sb-tahmin">
+              <b>
+                {tahmin.alt}–{tahmin.ust}
+              </b>{" "}
+              / 100
+            </p>
+            <p className="sb-kucuk">
+              Resmi puan değildir. YDS 80 sorudur, her doğru 1,25 puan; doğru oranın 100 ile çarpılıp ±5 aralık verilir.
+              Soru Turları gerçek sınavdan kısadır.
+            </p>
+          </>
+        ) : (
+          <p className="sb-kucuk">
+            Tahmin için en az {TAHMIN_ESIGI} cevap gerekir ({cevapSayisi}/{TAHMIN_ESIGI}). Soru Turlarına devam et.
+          </p>
+        )}
+      </div>
+
+      <div className="sb-kutu">
+        <h3>Soru türlerine göre</h3>
+        <ul className="sb-oranlar">
+          {oranlar.map((o) => {
+            const d = turCicegi(o.oran);
+            return (
+              <li key={o.tur} className={`sb-tur ${d}`} data-durum={d}>
+                <span>{turAdi(o.tur)}</span>
+                <span className="sb-cubuk" aria-hidden>
+                  <i style={{ width: `${Math.round((o.oran ?? 0) * 100)}%` }} />
+                </span>
+                <b>
+                  {yuzde(o.oran)}
+                  <small>
+                    {" "}
+                    ({o.dogru}/{o.cevaplanan})
+                  </small>
+                </b>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="sb-kutu" data-testid="yds-zayif">
+        <h3>Bunları tekrar et</h3>
+        {zayif.length ? (
+          zayif.map((o) => {
+            const fl = onerilen(o.tur);
+            return (
+              <div key={o.tur} className="sb-zayif">
+                <p>
+                  <b>{turAdi(o.tur)}</b> · {yuzde(o.oran)}
+                </p>
+                {fl.length ? (
+                  <ul className="sb-liste">
+                    {fl.map((f) => (
+                      <li key={f.no}>
+                        <button className="sb-satir" onClick={() => p.onFlower(f.no)}>
+                          <span>
+                            Flower {f.no} · {f.konu}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="sb-kucuk">Bu türde yanlışın kalmadı. 🌸</p>
+                )}
+              </div>
+            );
+          })
+        ) : (
+          <p className="sb-kucuk">Henüz Soru Turu cevabın yok. İlk Flower&apos;ı bitirip Soru Turu&apos;nu çöz.</p>
         )}
       </div>
     </div>

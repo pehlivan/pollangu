@@ -310,3 +310,53 @@
     color: #b23a50;
   }
 }
+
+/* Hasat kartı */
+.pl-uyg {
+  .sb-tahmin {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.4rem;
+  }
+  .sb-tahmin b {
+    font-size: 2.4rem;
+    color: #327585;
+  }
+  .sb-oranlar {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-oranlar li {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .sb-cubuk {
+    height: 10px;
+    border-radius: 6px;
+    background: #e6eef0;
+    overflow: hidden;
+  }
+  .sb-cubuk i {
+    display: block;
+    height: 100%;
+    background: #327585;
+  }
+  .sb-tur.yari .sb-cubuk i {
+    background: #ffcc4d;
+  }
+  .sb-tur.kapali .sb-cubuk i {
+    background: #f5829d;
+  }
+  .sb-oranlar small {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+  .sb-zayif p {
+    margin: 6px 0;
+  }
+}
