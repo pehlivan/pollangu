@@ -67,6 +67,7 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
+import { SinavBahceleri } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -97,7 +98,8 @@ type Ekran =
   | { ad: "kelimeler" }
   | { ad: "rozetler" }
   | { ad: "istatistik" }
-  | { ad: "kelimeTekrar" };
+  | { ad: "kelimeTekrar" }
+  | { ad: "yds" };
 
 type Sekme = "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
@@ -111,6 +113,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   rozetler: "profil",
   istatistik: "profil",
   kelimeTekrar: "profil",
+  yds: "bahce",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
@@ -529,7 +532,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           />
         );
       case "bahce":
-        return <Bahce paket={paket} kayit={kayit} aktif={sv} onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))} />;
+        return (
+          <Bahce
+            paket={paket}
+            kayit={kayit}
+            aktif={sv}
+            onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))}
+            onYds={() => git({ ad: "yds" })}
+          />
+        );
       case "seviye":
         return (
           <div className="gwrap">
@@ -1158,11 +1169,13 @@ function Bahce({
   kayit,
   aktif,
   onSeviye,
+  onYds,
 }: {
   paket: PaketIskeleti;
   kayit: Kayit;
   aktif: number;
   onSeviye: (k: number) => void;
+  onYds: () => void;
 }) {
   const tamCicek = (sv: number) =>
     paket.seviyeler[sv]!.kaliplar.filter((p) => kalipBitenSayisi(kayit, sv, p) === p.ogeler.length).length;
@@ -1240,6 +1253,7 @@ function Bahce({
           );
         })}
       </div>
+      <SinavBahceleri kayit={kayit} onYds={onYds} />
     </div>
   );
 }

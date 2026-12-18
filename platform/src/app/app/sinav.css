@@ -1,0 +1,65 @@
+/* Sınav Bahçeleri (YDS): Bahçe bölümü, YDS ana ekranı, Soru Turu, Hasat kartı. */
+.pl-uyg {
+  .sb-bolum {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .sb-ayrac {
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.35);
+    margin: 6px 12px 2px;
+  }
+  .sb-bolum h3 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #fff6be;
+    text-align: center;
+  }
+  .sb-not {
+    margin: -6px 0 2px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .sb-simge {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #fff6be;
+    font-size: 30px;
+  }
+  .sb-etiket {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #ffcc4d;
+    color: #35546a;
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    vertical-align: 2px;
+  }
+  .sb-yakinda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sb-yakinda span {
+    padding: 12px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.35);
+    color: rgb(53 84 106 / 0.75);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: default;
+  }
+}
