@@ -189,6 +189,29 @@ export function ligAyarla(degisim: LigAyari) {
 export const sinavGuncelle = (f: (s: SinavIlerlemesi) => SinavIlerlemesi) =>
   guncelle((k) => ({ ...k, sinav: { ...k.sinav, yds: f(k.sinav?.yds ?? {}) } }));
 
+const bugunDizesi = () => gunDizesi(new Date());
+
+/** Sınav Flower'ında doğru yaprak: yalnız sınav ilerlemesine yazılır (XP, seri, "Açılan çiçek" değişmez). */
+export const sinavDogru = (anahtar: string) =>
+  sinavGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
+
+/** Sınav Flower'ında cümlenin beceri sonucu (çiçek puanı); bonus XP verilmez. */
+export const sinavCicekSonucu = (
+  sv: number,
+  kalip: KalipIskeleti,
+  ogeIndeksi: number,
+  beceri: Beceri,
+  sonuc: CumleSonucu,
+) =>
+  sinavGuncelle((s) => {
+    const p = sonucYaz(s.p, sv, kalip, ogeIndeksi, beceri, sonuc);
+    return p === s.p ? s : { ...s, p };
+  });
+
+/** Sınav Flower'ının bir turu bitti: o Flower'ın Soru Turu açılır. */
+export const sinavTurBitti = (flowerNo: number) =>
+  sinavGuncelle((s) => ({ ...s, b: { ...s.b, [flowerNo]: s.b?.[flowerNo] ?? gunNo(new Date()) }, t: bugunDizesi() }));
+
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
 

@@ -3,8 +3,27 @@
 import Image from "next/image";
 import { use } from "react";
 import type { Kayit } from "@/lib/uygulama/kayit";
-import { flowerTamamMi, siradaki, soruTuruSonucu, turBittiMi, turCicegi, turOranlari } from "@/lib/sinav/ilerleme";
-import { kalanGun, turAdi, YDS_BOLUMLERI, YDS_SINAV_TARIHI, ydsYukle, type YdsVerisi } from "@/lib/sinav/yds";
+import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
+import { SinavOyunu } from "./Oyun";
+import { sinavTurBitti } from "./depo";
+import {
+  flowerTamamMi,
+  SINAV_SEVIYESI,
+  siradaki,
+  soruTuruSonucu,
+  turBittiMi,
+  turCicegi,
+  turOranlari,
+} from "@/lib/sinav/ilerleme";
+import {
+  kalanGun,
+  turAdi,
+  YDS_BOLUMLERI,
+  YDS_SINAV_TARIHI,
+  ydsSeviyesi,
+  ydsYukle,
+  type YdsVerisi,
+} from "@/lib/sinav/yds";
 
 /*
  * Sınav Bahçeleri (YDS). Dil kurslarından ayrı bir yan yol: ilerlemesi `kayit.sinav.yds`'de durur,
@@ -178,5 +197,51 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
         </div>
       ))}
     </div>
+  );
+}
+
+const seviyeOnbellegi = new WeakMap<YdsVerisi, { seviye: Seviye; paket: PaketIskeleti }>();
+/** Sınav Flower'ları ders bileşenine tek bir seviye (İngilizce) olarak verilir. */
+function ydsDersi(v: YdsVerisi) {
+  let d = seviyeOnbellegi.get(v);
+  if (!d) {
+    const seviye = ydsSeviyesi(v);
+    d = { seviye, paket: { kaynakDil: "tr", hedefDil: "en", seviyeler: [seviye] } };
+    seviyeOnbellegi.set(v, d);
+  }
+  return d;
+}
+
+/** Sınav Flower'ı: mevcut Flower ders bileşeni, sınav verisi ve sınav ilerlemesiyle. */
+export function YdsFlower(p: {
+  kayit: Kayit;
+  no: number;
+  onSoruTuru: () => void;
+  onTekrar: () => void;
+  onGeri: () => void;
+}) {
+  const v = use(ydsYukle());
+  const { seviye, paket } = ydsDersi(v);
+  const yok = () => {};
+  return (
+    <SinavOyunu
+      paket={paket}
+      seviye={seviye}
+      kayit={p.kayit}
+      sv={SINAV_SEVIYESI}
+      k={p.no - 1}
+      onIlkBitti={yok}
+      onCicek={yok}
+      onSeviye={p.onGeri}
+      onKelimeBahcem={yok}
+      sinav={{
+        etiket: `YDS • Flower ${p.no} / ${v.flowerlar.length}`,
+        ilerleme: p.kayit.sinav?.yds ?? {},
+        onTurBitti: () => sinavTurBitti(p.no),
+        onSoruTuru: p.onSoruTuru,
+        onTekrar: p.onTekrar,
+        onGeri: p.onGeri,
+      }}
+    />
   );
 }

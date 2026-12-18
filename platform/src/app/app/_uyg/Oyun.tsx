@@ -19,7 +19,17 @@ import {
   dogruXp,
   seriIlerlet,
 } from "@/lib/uygulama/beceri";
-import { beceriSay, cicekSonucu, dogruCevap, dersSonuRozetDenetle, guncelle, xpDus } from "./depo";
+import {
+  beceriSay,
+  cicekSonucu,
+  dogruCevap,
+  dersSonuRozetDenetle,
+  guncelle,
+  sinavCicekSonucu,
+  sinavDogru,
+  xpDus,
+} from "./depo";
+import type { SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -77,6 +87,8 @@ type Geri = {
   okunus?: string;
   /** Konuşmada yanlış: beklenen cümlenin kelimeleri, tutmayanlar işaretli. */
   fark?: KelimeDurumu[];
+  /** Sınav Flower'ı: aynı anlamın başka yapıyla söylenişi. */
+  alt?: string;
 };
 
 /**
@@ -84,6 +96,21 @@ type Geri = {
  * yanlış cevap sıfırlar. Günlük sulama serisinden (💧) ayrıdır.
  */
 let cevapSerisi = 0;
+
+/**
+ * Sınav Flower'ı (YDS): aynı ders akışı, başka veri kaynağı. İlerleme yalnız sınav deposuna yazılır;
+ * XP, ceza, cevap serisi, sulama serisi, istatistik (lig), rozet ve "son çiçek" değişmez.
+ */
+export type SinavDersi = {
+  /** Üst etiket: "YDS • Flower 40 / 90". */
+  etiket: string;
+  ilerleme: SinavIlerlemesi;
+  /** Tur (8 yaprak) bitti: Soru Turu açılır. */
+  onTurBitti: () => void;
+  onSoruTuru: () => void;
+  onTekrar: () => void;
+  onGeri: () => void;
+};
 
 type Props = {
   paket: PaketIskeleti;
@@ -96,12 +123,19 @@ type Props = {
   onCicek: (k: number) => void;
   onSeviye: () => void;
   onKelimeBahcem: () => void;
+  /** Verilirse sınav Flower'ı olarak oynanır (bkz. `SinavDersi`). */
+  sinav?: SinavDersi;
 };
 
 /** Seviye içeriğini bekler (Suspense), sonra oyunu açar. */
 export function OyunYukleyici(p: Props) {
   const seviye = use(seviyeYukle(p.paket, p.sv));
   return <Oyun {...p} seviye={seviye} />;
+}
+
+/** Sınav Flower'ı: içerik hazır gelir (sınav verisi), ders aynı bileşenle oynanır. */
+export function SinavOyunu(p: Props & { seviye: Seviye; sinav: SinavDersi }) {
+  return <Oyun {...p} />;
 }
 
 function Oyun({
@@ -115,8 +149,11 @@ function Oyun({
   onCicek,
   onSeviye,
   onKelimeBahcem,
+  sinav,
 }: Props & { seviye: Seviye }) {
   const kalip = seviye.kaliplar[k]!;
+  // Puan ve tamamlanan yapraklar: sınavda sınav ilerlemesinden, yoksa dil kursundan.
+  const ilerleme = sinav ? { xp: 0, done: sinav.ilerleme.d ?? {}, puan: sinav.ilerleme.p } : kayit;
   const ogeler = kalip.ogeler;
   const dil = paket.hedefDil;
   const ses = SES_DILLERI[dil] ?? dil;
@@ -134,7 +171,7 @@ function Oyun({
   const [konusmaYok, setKonusmaYok] = useState(konusmaKullanilamaz);
   const secenek = { konusmaYok };
   const [mod, setMod] = useState<Beceri>(() => {
-    const m = onerilenBeceri(cicekDurumu(kayit.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
+    const m = onerilenBeceri(cicekDurumu(ilerleme.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
     return m === "speaking" && konusmaYok ? "writing" : m;
   });
   // Bu turda verilen "tam açtı" bonusu (bitiş ekranında gösterilir).
@@ -154,8 +191,8 @@ function Oyun({
   const cAnahtar = cicekAnahtari(sv, kalip);
   const [tanisma, setTanisma] = useState<"ilk" | "tekrar" | null>(() =>
     tanismaVarMi(dil) &&
-    kalipBitenSayisi(kayit, sv, kalip) === 0 &&
-    !kayit.puan?.[cAnahtar] &&
+    kalipBitenSayisi(ilerleme, sv, kalip) === 0 &&
+    !ilerleme.puan?.[cAnahtar] &&
     !tanismaGorulduMu(dil, cAnahtar)
       ? "ilk"
       : null,
@@ -197,7 +234,10 @@ function Oyun({
   );
 
   // Son oynanan çiçeği hatırla ("Çiçek" sekmesi buradan devam eder).
-  useEffect(() => guncelle((x) => ({ ...x, last: { lv: sv, k } })), [sv, k]);
+  // Sınav Flower'ı dil kursunun "son çiçeği" sayılmaz.
+  useEffect(() => {
+    if (!sinav) guncelle((x) => ({ ...x, last: { lv: sv, k } }));
+  }, [sv, k, sinav]);
 
   // iPhone: Konuşma bölümündeyken mikrofon akışı açık tutulur; yoksa bir ses okunduktan sonra
   // tanıma hiçbir şey duymuyor (bkz. ses.ts mikrofonuAcikTut). Başka cihazlarda bir şey yapmaz.
@@ -235,25 +275,33 @@ function Oyun({
     setDeneme(0);
     kilit.current = false;
     // İlk denemede doğru: tam XP ve seri büyür; sonraki denemede doğru: yarım XP.
-    const xp = dogru ? dogruXp(mod, deneme) : 0;
-    const { seri, bonus } = seriIlerlet(cevapSerisi, dogru && deneme === 0);
+    // Sınav Flower'ı XP vermez, cevap serisine ve istatistiğe (lige) sayılmaz.
+    const xp = dogru && !sinav ? dogruXp(mod, deneme) : 0;
+    const { seri, bonus } = sinav ? { seri: cevapSerisi, bonus: 0 } : seriIlerlet(cevapSerisi, dogru && deneme === 0);
     cevapSerisi = seri;
-    beceriSay(
-      sv,
-      mod,
-      {
-        [dogru ? "dogru" : "atlanan"]: 1,
-        saniye: adimSn(),
-        baslanan: basladi.current ? 0 : 1,
-        biten: idx + 1 >= N ? 1 : 0,
-      },
-      xp + bonus,
-    );
+    if (!sinav)
+      beceriSay(
+        sv,
+        mod,
+        {
+          [dogru ? "dogru" : "atlanan"]: 1,
+          saniye: adimSn(),
+          baslanan: basladi.current ? 0 : 1,
+          biten: idx + 1 >= N ? 1 : 0,
+        },
+        xp + bonus,
+      );
     basladi.current = true;
     if (dogru) {
-      dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
-      // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez.
-      const tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek);
+      // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez (sınavda yok).
+      let tb = 0;
+      if (sinav) {
+        sinavDogru(ilerlemeAnahtari(sv, kalip, o));
+        sinavCicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
+      } else {
+        dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
+        tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek);
+      }
       if (tb) {
         beceriSay(sv, mod, {}, tb);
         setTamBonus(tb);
@@ -267,7 +315,7 @@ function Oyun({
         if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
         else oku();
       }
-      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus });
+      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus, alt: o.alternatif });
     } else
       setGeri({
         ok: false,
@@ -275,9 +323,15 @@ function Oyun({
         m: "Doğrusu bu. Bir sonraki yaprağa geçelim.",
         xp: ceza ? -ceza : undefined,
         okunus: o.okunus,
+        alt: o.alternatif,
       });
     if (idx + 1 >= N)
       sonra(() => {
+        if (sinav) {
+          sinav.onTurBitti();
+          setBitti(true);
+          return;
+        }
         dersSonuRozetDenetle(paket, secenek);
         if (ilk) {
           guncelle((x) => ({ ...x, seeded: 1 }));
@@ -363,7 +417,7 @@ function Oyun({
     else {
       const ceza = yanlisCeza();
       setDeneme(deneme + 1);
-      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: -ceza });
+      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: ceza ? -ceza : undefined });
       setYanlis(i);
       sonra(() => setYanlis(null), 400);
     }
@@ -371,6 +425,8 @@ function Oyun({
 
   /** Yanlış cevap: becerinin yarısı kadar XP düşer (lig puanı da), cevap serisi sıfırlanır. */
   const yanlisCeza = () => {
+    // Sınav Flower'ında yanlış XP düşürmez (YDS'de de yanlış doğruyu götürmez).
+    if (sinav) return 0;
     const ceza = YANLIS_CEZASI[mod];
     xpDus(ceza);
     beceriSay(sv, mod, { yanlis: 1, saniye: adimSn() }, -ceza);
@@ -398,7 +454,7 @@ function Oyun({
           : duyulan
             ? `Duyduğum: “${duyulan}”. ${kac === 1 ? "İşaretli kelime" : "İşaretli kelimeler"} tutmadı; 🐢 ile yavaş dinleyip bir kez daha söyle.`
             : "Hiçbir şey duyamadım. 🐢 ile yavaş dinleyip bir kez daha söyle.",
-      xp: -ceza,
+      xp: ceza ? -ceza : undefined,
       fark,
     });
   };
@@ -482,11 +538,42 @@ function Oyun({
     return () => document.removeEventListener("keydown", f);
   }, []);
 
+  if (bitti && sinav) {
+    const durum = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
+    const oneriHam = onerilenBeceri(durum);
+    const oneri = oneriHam === "speaking" && konusmaYok ? "writing" : oneriHam;
+    return (
+      <div className="gwrap kb-bitti">
+        <div className="scard" data-testid="yds-flower-bitti">
+          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
+            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
+          </div>
+          <div className="eyebrow">{durum.acti ? "ÇİÇEK AÇTI! 🌸" : "TUR BİTTİ"}</div>
+          <h2>{BECERI_ADI[mod]} turunu bitirdin!</h2>
+          <p>
+            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı {BECERI_ADI[mod].toLowerCase()} ile
+            geçtin. Şimdi bu kalıbın sınavdaki hâlini dene: 3 soruluk Soru Turu.
+          </p>
+          <Yapraklar durum={durum} />
+          <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-soru-turuna-gec">
+            Soru Turu&apos;na geç →
+          </button>
+          <button className="btn pink" onClick={sinav.onTekrar}>
+            {oneri ? `${BECERI_ADI[oneri]} ile devam et` : "Tekrar oyna"}
+          </button>
+          <button className="btn ghost" onClick={sinav.onGeri}>
+            YDS Bahçesi&apos;ne dön
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (bitti) {
-    const durum = cicekDurumu(kayit.puan, sv, kalip, secenek);
+    const durum = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
     const sonrakiVar = k + 1 < seviye.kaliplar.length;
     const sonraki = sonrakiVar && kalipAcikMi(paket, kayit, sv, k + 1, secenek);
-    const tamam = kalipBitenSayisi(kayit, sv, kalip) === N;
+    const tamam = kalipBitenSayisi(ilerleme, sv, kalip) === N;
     const oneriHam = onerilenBeceri(durum);
     const oneri = oneriHam === "speaking" && konusmaYok ? "writing" : oneriHam;
     return (
@@ -560,7 +647,7 @@ function Oyun({
     );
   }
 
-  const durumSimdi = cicekDurumu(kayit.puan, sv, kalip, secenek);
+  const durumSimdi = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
   const chipDuzeni = okunusDuzeni(dil, sv, k, "chip");
   const konusmaDuzeni = simdiki.okunus ? okunusDuzeni(dil, sv, k, "konusma") : "yok";
   const gizli = mod === "listening" && bitmedi;
@@ -587,7 +674,7 @@ function Oyun({
     <div className="oyun2">
       <div className="o2-ust">
         <div className="rbadge">
-          {seviye.ad} • Çiçek {k + 1} / {seviye.kaliplar.length} <i>•</i>{" "}
+          {sinav ? sinav.etiket : `${seviye.ad} • Çiçek ${k + 1} / ${seviye.kaliplar.length}`} <i>•</i>{" "}
           {tanisma ? `${dinlenen.length} / ${N} Yaprak Dinlendi` : `${acilan.length} / ${N} Yaprak Doldu`}
         </div>
         <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
@@ -595,6 +682,11 @@ function Oyun({
         {!tanisma && (
           <div className="tcard">
             <div>
+              {simdiki.karsi && bitmedi && (
+                <p className="karsi-taraf" lang={dil} data-testid="karsi-taraf">
+                  💬 {simdiki.karsi}
+                </p>
+              )}
               <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
               <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
                 {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
@@ -702,6 +794,11 @@ function Oyun({
                   </p>
                 )}
                 <p className="fs">{geri.m}</p>
+                {geri.s && geri.alt && (
+                  <p className="fs alt-soyleyis">
+                    Başka söyleyiş: <span lang={dil}>{geri.alt}</span>
+                  </p>
+                )}
               </div>
               <div className="xp-rozetler">
                 {geri.xp ? (

@@ -67,7 +67,7 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
-import { SinavBahceleri, YdsBahcesi } from "./SinavBahcesi";
+import { SinavBahceleri, YdsBahcesi, YdsFlower } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -654,6 +654,18 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onFlower={(no) => ydsGit("ydsFlower", no)}
               onTur={(no) => ydsGit("ydsTur", no)}
               onHasat={() => git({ ad: "ydsHasat" })}
+            />
+          </Suspense>
+        );
+      case "ydsFlower":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+            <YdsFlower
+              kayit={kayit}
+              no={ekran.no}
+              onSoruTuru={() => ydsGit("ydsTur", ekran.no)}
+              onTekrar={() => ydsGit("ydsFlower", ekran.no)}
+              onGeri={() => git({ ad: "yds" })}
             />
           </Suspense>
         );

@@ -216,3 +216,21 @@
     cursor: pointer;
   }
 }
+
+/* Sınav Flower'ı: diyalogda karşı tarafın cümlesi ve başka söyleyiş */
+.pl-uyg {
+  .karsi-taraf {
+    margin: 0 0 6px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fff6be;
+    color: #35546a;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .alt-soyleyis {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+}
