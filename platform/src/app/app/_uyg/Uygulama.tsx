@@ -651,7 +651,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>
             <YdsBahcesi
               kayit={kayit}
-              onGeri={() => git({ ad: "kovan" })}
+              onGeri={() => git({ ad: "sinavlar" })}
               onFlower={(no) => ydsGit("ydsFlower", no)}
               onTur={(no) => ydsGit("ydsTur", no)}
               onHasat={() => git({ ad: "ydsHasat" })}
