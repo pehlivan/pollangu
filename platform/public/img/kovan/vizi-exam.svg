@@ -1,30 +1,16 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vızı">
-<defs>
-<radialGradient id="vexambody" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFE48A"/><stop offset=".55" stop-color="#FFC93C"/><stop offset="1" stop-color="#F2A516"/></radialGradient>
-<radialGradient id="vexamhead" cx="36%" cy="28%" r="78%"><stop offset="0" stop-color="#FFEDB0"/><stop offset=".6" stop-color="#FFD24F"/><stop offset="1" stop-color="#F5B021"/></radialGradient>
-<linearGradient id="vexamwing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#BFEDEA" stop-opacity=".75"/></linearGradient>
-<radialGradient id="vexamblush" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F27BA5" stop-opacity=".85"/><stop offset="1" stop-color="#F27BA5" stop-opacity="0"/></radialGradient>
-<clipPath id="vexambclip"><ellipse cx="100" cy="128" rx="44" ry="40"/></clipPath>
-</defs><ellipse cx="100" cy="192" rx="42" ry="6" fill="#183238" opacity=".12"/><g opacity=".95">
-<path d="M84 96 C56 60 30 66 34 90 C38 112 66 112 86 104 Z" fill="url(#vexamwing)" stroke="#9FD9D6" stroke-width="2" transform="rotate(0 86 100)"/>
-<path d="M116 96 C144 60 170 66 166 90 C162 112 134 112 114 104 Z" fill="url(#vexamwing)" stroke="#9FD9D6" stroke-width="2" transform="rotate(0 114 100)"/>
-<path d="M50 80 C58 74 68 76 74 84" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9" transform="rotate(0 86 100)"/>
-<path d="M150 80 C142 74 132 76 126 84" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9" transform="rotate(0 114 100)"/>
-</g><ellipse cx="100" cy="128" rx="44" ry="40" fill="url(#vexambody)"/>
-<g clip-path="url(#vexambclip)" fill="#2A4F5A">
-<path d="M52 122 Q100 108 148 122 L148 136 Q100 122 52 136 Z"/>
-<path d="M56 148 Q100 136 144 148 L144 162 Q100 150 56 162 Z"/>
-</g>
-<path d="M100 168 L94 178 Q100 184 106 178 Z" fill="#2A4F5A"/>
-<ellipse cx="84" cy="112" rx="14" ry="7" fill="#FFFFFF" opacity=".35" transform="rotate(-20 84 112)"/><path d="M62 128 Q67.0 145.0 72 150" stroke="#2A4F5A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="72" cy="150" r="5.5" fill="#FFD24F" stroke="#2A4F5A" stroke-width="2"/><path d="M138 128 Q133.0 145.0 128 150" stroke="#2A4F5A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="128" cy="150" r="5.5" fill="#FFD24F" stroke="#2A4F5A" stroke-width="2"/><path d="M88 42 Q80 22 70 18" stroke="#2A4F5A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<path d="M112 42 Q120 22 130 18" stroke="#2A4F5A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<circle cx="69" cy="17" r="6" fill="#F27BA5"/><circle cx="131" cy="17" r="6" fill="#F27BA5"/>
-<circle cx="67" cy="15" r="2" fill="#FFFFFF" opacity=".8"/><circle cx="129" cy="15" r="2" fill="#FFFFFF" opacity=".8"/>
-<circle cx="100" cy="76" r="36" fill="url(#vexamhead)"/>
-<ellipse cx="86" cy="58" rx="12" ry="6" fill="#FFFFFF" opacity=".45" transform="rotate(-25 86 58)"/>
-<circle cx="74" cy="88" r="9" fill="url(#vexamblush)"/><circle cx="126" cy="88" r="9" fill="url(#vexamblush)"/>
-<ellipse cx="83" cy="74" rx="6.5" ry="8" fill="#2A4F5A"/><ellipse cx="111" cy="74" rx="6.5" ry="8" fill="#2A4F5A"/>
-<circle cx="85.5" cy="71" r="2.4" fill="#FFFFFF"/><circle cx="113.5" cy="71" r="2.4" fill="#FFFFFF"/><path d="M91 87 Q100 96 109 87" stroke="#2A4F5A" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(64 136) rotate(-6)"><rect x="0" y="0" width="72" height="50" rx="6" fill="#FFFFFF" stroke="#E6DCCB" stroke-width="2"/>
-<path d="M10 14 h44 M10 25 h52 M10 36 h36" stroke="#9FB9BD" stroke-width="3" stroke-linecap="round"/>
-<circle cx="60" cy="38" r="6" fill="#9EE6C9"/><path d="M57 38 l2.5 2.5 4 -5" stroke="#183238" stroke-width="2" fill="none" stroke-linecap="round"/></g>
-<g transform="translate(140 118) rotate(35)"><rect x="0" y="0" width="9" height="40" rx="2" fill="#FFC93C" stroke="#2A4F5A" stroke-width="1.6"/><rect x="0" y="0" width="9" height="7" rx="2" fill="#F27BA5"/><path d="M0 40 L4.5 50 L9 40 Z" fill="#F3D9B1" stroke="#2A4F5A" stroke-width="1.6" stroke-linejoin="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Vızı">
+<defs><clipPath id="vexam-govde"><ellipse cx="100" cy="134" rx="35" ry="32"/></clipPath></defs>
+
+<path d="M90 48 Q86 36 77 29 M110 48 Q114 36 123 29" stroke="#2F5D62" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="76" cy="28" r="6" fill="#2F5D62"/><circle cx="124" cy="28" r="6" fill="#2F5D62"/>
+<g fill="#E8F3F3"><ellipse cx="52" cy="127" rx="19" ry="13" transform="rotate(10 52 127)"/><ellipse cx="148" cy="127" rx="19" ry="13" transform="rotate(-10 148 127)"/><ellipse cx="50" cy="102" rx="27" ry="19" transform="rotate(-12 50 102)"/><ellipse cx="150" cy="102" rx="27" ry="19" transform="rotate(12 150 102)"/></g><g fill="#CFE6E8" opacity=".7"><ellipse cx="60" cy="115" rx="16" ry="4"/><ellipse cx="140" cy="115" rx="16" ry="4"/></g>
+<path d="M95 163 L100 175 L105 163 Z" fill="#2F5D62" stroke="#2F5D62" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="100" cy="134" rx="35" ry="32" fill="#FFD35C"/>
+<g clip-path="url(#vexam-govde)" fill="#2F5D62"><rect x="60" y="118" width="80" height="10"/><rect x="60" y="141" width="80" height="10"/></g>
+<ellipse cx="100" cy="106" rx="26" ry="6" fill="#F3B546"/>
+<circle cx="100" cy="76" r="36" fill="#FFD35C"/>
+<ellipse cx="85" cy="75" rx="4.2" ry="5" fill="#2F5D62"/><ellipse cx="115" cy="75" rx="4.2" ry="5" fill="#2F5D62"/>
+<circle cx="78" cy="86" r="6.5" fill="#F5937E" opacity=".85"/><circle cx="122" cy="86" r="6.5" fill="#F5937E" opacity=".85"/>
+<path d="M93 84 Q100 90 107 84" stroke="#2F5D62" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-8 128 150)"><rect x="112" y="128" width="32" height="40" rx="4" fill="#fff" stroke="#2F5D62" stroke-width="2.5"/><rect x="121" y="124" width="14" height="7" rx="2.5" fill="#2F5D62"/><path d="M118 140 h20 M118 148 h20 M118 156 h13" stroke="#CFE6E8" stroke-width="3" stroke-linecap="round"/><path d="M132 156 l3 3 l6 -7" stroke="#2F9E6B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
