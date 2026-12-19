@@ -22,7 +22,62 @@ export type SinavIlerlemesi = {
   c?: Record<string, string>;
   /** Son çalışma günü (YYYY-AA-GG). */
   t?: string;
+  /** Zorlandıklarım (Petek Defteri): girdi id → kayıt (bkz. defter.ts). */
+  z?: Record<string, ZorlukKaydi>;
 };
+
+/** Neden listede: Soru Turu'nda yanlış, Oku'da 2. denemede, elle işaret. */
+export type ZorlukNedeni = "s" | "o" | "m";
+/** `z` kaydı: g = son değişiklik günü (gün no), d = art arda "Hatırladım", k = neden. */
+export type ZorlukKaydi = { g: number; d: number; k: ZorlukNedeni };
+
+/** Art arda bu kadar "Hatırladım" denen girdi listeden çıkar. */
+export const ZORLUK_CIKIS = 2;
+/** `z` en fazla bu kadar kayıt tutar (Firestore kuralı da aynı sınırı denetler). */
+export const ZORLUK_AZAMI = 500;
+
+/** Ham `z` alanını süzer. */
+export function zorlukCoz(ham: unknown): Record<string, ZorlukKaydi> | undefined {
+  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return undefined;
+  const o: Record<string, ZorlukKaydi> = {};
+  for (const [id, v] of Object.entries(ham)) {
+    if (!v || typeof v !== "object") continue;
+    const { g, d, k } = v as Record<string, unknown>;
+    if (
+      typeof g === "number" &&
+      Number.isInteger(g) &&
+      typeof d === "number" &&
+      Number.isInteger(d) &&
+      d >= 0 &&
+      (k === "s" || k === "o" || k === "m")
+    )
+      o[id] = { g, d: Math.min(d, ZORLUK_CIKIS), k };
+  }
+  return Object.keys(o).length ? o : undefined;
+}
+
+/** İki cihazın `z` kaydını birleştirir: girdi başına son değiştirilen (g büyük) kalır; aynı gün büyük d. */
+export function zorlukBirlestir(
+  a: Record<string, ZorlukKaydi> | undefined,
+  b: Record<string, ZorlukKaydi> | undefined,
+): Record<string, ZorlukKaydi> | undefined {
+  if (!a) return b;
+  if (!b) return a;
+  const o = { ...a };
+  for (const [id, y] of Object.entries(b)) {
+    const x = o[id];
+    if (!x || y.g > x.g || (y.g === x.g && y.d > x.d)) o[id] = y;
+  }
+  return zorlukSinirla(o);
+}
+
+/** Sınırı aşarsa önce listeden çıkmış en eski kayıtlar atılır. */
+export function zorlukSinirla(z: Record<string, ZorlukKaydi>): Record<string, ZorlukKaydi> {
+  const e = Object.entries(z);
+  if (e.length <= ZORLUK_AZAMI) return z;
+  e.sort(([, x], [, y]) => Number(x.d < ZORLUK_CIKIS) - Number(y.d < ZORLUK_CIKIS) || x.g - y.g);
+  return Object.fromEntries(e.slice(e.length - ZORLUK_AZAMI));
+}
 
 const tamsayiHaritasi = (ham: unknown): Record<string, number> | undefined => {
   if (!ham || typeof ham !== "object" || Array.isArray(ham)) return undefined;
@@ -51,6 +106,8 @@ export function sinavCoz(ham: unknown): SinavIlerlemesi {
     if (Object.keys(c).length) o.c = c;
   }
   if (typeof h.t === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.t)) o.t = h.t;
+  const z = zorlukCoz(h.z);
+  if (z) o.z = zorlukSinirla(z);
   return o;
 }
 
@@ -71,6 +128,8 @@ export function sinavBirlestir(yerel: SinavIlerlemesi, bulut: SinavIlerlemesi | 
   if (Object.keys(c).length) o.c = c;
   const t = [yerel.t, bulut.t].filter(Boolean).sort().at(-1);
   if (t) o.t = t;
+  const z = zorlukBirlestir(bulut.z, yerel.z);
+  if (z) o.z = z;
   return o;
 }
 
