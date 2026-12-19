@@ -46,3 +46,15 @@ test("YDS sitemap ve robots; /yds/kaliplar listeye yönlenir", async ({ request,
   await page.goto("/yds/kaliplar");
   await expect(page).toHaveURL(/\/yds#kaliplar$/);
 });
+
+test("ana sayfadan geçişte YDS kural kutusu ve kartlar görünür kalır (belirme animasyonu)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator('#sinavlar a[href="/yds"]').click();
+  await expect(page).toHaveURL(/\/yds$/);
+  await page.locator('a[href="/yds/kaliplar/scientists-have-long-debated"]').click();
+  await expect(page).toHaveURL(/scientists-have-long-debated$/);
+  const kural = page.locator(".yds-kural:visible");
+  await kural.scrollIntoViewIfNeeded();
+  await expect.poll(() => kural.evaluate((o) => getComputedStyle(o).opacity)).toBe("1");
+});
