@@ -406,3 +406,38 @@
     color: rgb(255 255 255 / 0.85);
   }
 }
+
+/* Sınavlar listesi */
+.pl-uyg {
+  .kv-sinavlar .sb-satir {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .kv-sinavlar .sb-satir-ic {
+    grid-column: 1;
+  }
+  .kv-sinavlar .sb-satir > b {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 1.6rem;
+    color: #327585;
+  }
+  .kv-sinav-ad {
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.3rem;
+    color: #2a4f5a;
+  }
+  .kv-sinavlar .sb-satir.soluk {
+    background: rgb(255 255 255 / 0.45);
+    opacity: 0.75;
+    cursor: default;
+  }
+  .kv-sinavlar .sb-satir.soluk small {
+    font-weight: 700;
+    color: #2a4f5a;
+  }
+}

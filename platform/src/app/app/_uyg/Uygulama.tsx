@@ -67,7 +67,7 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
-import { KovanEkrani } from "./Kovan";
+import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -101,6 +101,7 @@ type Ekran =
   | { ad: "istatistik" }
   | { ad: "kelimeTekrar" }
   | { ad: "kovan" }
+  | { ad: "sinavlar" }
   | { ad: "yds" }
   | { ad: "ydsFlower"; no: number; tur: number }
   | { ad: "ydsTur"; no: number; tur: number }
@@ -119,6 +120,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   istatistik: "profil",
   kelimeTekrar: "profil",
   kovan: "kovan",
+  sinavlar: "kovan",
   yds: "kovan",
   ydsFlower: "kovan",
   ydsTur: "kovan",
@@ -641,7 +643,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           </Suspense>
         );
       case "kovan":
-        return <KovanEkrani onSinavlar={() => git({ ad: "yds" })} />;
+        return <KovanEkrani onSinavlar={() => git({ ad: "sinavlar" })} />;
+      case "sinavlar":
+        return <SinavlarEkrani onGeri={() => git({ ad: "kovan" })} onYds={() => git({ ad: "yds" })} />;
       case "yds":
         return (
           <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>

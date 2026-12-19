@@ -41,3 +41,43 @@ export function KovanEkrani({ onSinavlar }: { onSinavlar: () => void }) {
     </div>
   );
 }
+/** Sınavlar ekranı: YDS açık, IELTS ve TOEFL yakında. */
+export function SinavlarEkrani({ onGeri, onYds }: { onGeri: () => void; onYds: () => void }) {
+  return (
+    <div className="sb-ekran kv-ekran" data-testid="sinavlar">
+      <button className="gback" onClick={onGeri}>
+        ‹ Kovan
+      </button>
+      <div className="kv-bant">
+        <div>
+          <h2>Sınavlar</h2>
+          <p>Sınav kalıplarını Flower&apos;larla çalış</p>
+        </div>
+        <Image src="/img/kovan/vizi-exam.svg" alt="Vızı" width={96} height={96} unoptimized />
+      </div>
+      <ul className="sb-liste kv-sinavlar">
+        <li>
+          <button className="sb-satir" onClick={onYds} data-testid="sinav-yds">
+            <span className="kv-sinav-ad">YDS Bahçesi</span>
+            <span className="sb-satir-ic">
+              <small>90 sınav Flower&apos;ı ve Soru Turları · B1 ve üstü için</small>
+            </span>
+            <b aria-hidden>›</b>
+          </button>
+        </li>
+        <li>
+          <div className="sb-satir soluk" aria-disabled="true">
+            <span className="kv-sinav-ad">IELTS</span>
+            <small>Yakında</small>
+          </div>
+        </li>
+        <li>
+          <div className="sb-satir soluk" aria-disabled="true">
+            <span className="kv-sinav-ad">TOEFL</span>
+            <small>Yakında</small>
+          </div>
+        </li>
+      </ul>
+    </div>
+  );
+}
