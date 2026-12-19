@@ -104,7 +104,7 @@ type Ekran =
   | { ad: "ydsTur"; no: number; tur: number }
   | { ad: "ydsHasat" };
 
-type Sekme = "bahce" | "bugun" | "lig" | "profil";
+type Sekme = "kovan" | "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   bahce: "bahce",
   seviye: "bahce",
@@ -116,10 +116,10 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   rozetler: "profil",
   istatistik: "profil",
   kelimeTekrar: "profil",
-  yds: "bahce",
-  ydsFlower: "bahce",
-  ydsTur: "bahce",
-  ydsHasat: "bahce",
+  yds: "kovan",
+  ydsFlower: "kovan",
+  ydsTur: "kovan",
+  ydsHasat: "kovan",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
@@ -781,13 +781,19 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         <nav className="uyg-nav">
           {(
             [
-              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
+              ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "yds" })],
               ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
+              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
               ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
               ["profil", "/img/pp.webp", "Profil", () => git({ ad: "profil" })],
             ] as const
           ).map(([s, img, ad, f]) => (
-            <button key={s} className={s === sekme ? "on" : ""} onClick={f} data-testid={`nav-${s}`}>
+            <button
+              key={s}
+              className={`${s === sekme ? "on" : ""}${s === "bahce" ? " merkez" : ""}`.trim()}
+              onClick={f}
+              data-testid={`nav-${s}`}
+            >
               <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
               {ad}
             </button>
