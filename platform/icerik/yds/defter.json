@@ -1,0 +1,1316 @@
+{
+ "surum": 1,
+ "guncelleme": "2026-12-19",
+ "turler": {
+  "kelime": "Kelime",
+  "phrasal": "Phrasal verb",
+  "dilbilgisi": "Dilbilgisi",
+  "baglac": "Bağlaç ve edat",
+  "kalip": "Kalıp",
+  "sohbet": "Sohbet kalıbı"
+ },
+ "girdiler": [
+  {
+   "id": "f001",
+   "tur": "kelime",
+   "en": "due to",
+   "tr": "…den kaynaklanan, …nedeniyle",
+   "aciklama": "due to, bir sonucun sebebini verir: “…den kaynaklanıyor, …nedeniyle”.",
+   "ornek": "This decline is largely due to rising costs.",
+   "ornek_tr": "Bu düşüş büyük ölçüde artan maliyetlerden kaynaklanıyor.",
+   "flower": 1,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f002",
+   "tur": "kelime",
+   "en": "lead to",
+   "tr": "yol açmak, sebep olmak",
+   "aciklama": "lead to, sebepten sonuca gider: “…e yol açtı”.",
+   "ornek": "This led to a sharp rise in prices.",
+   "ornek_tr": "Bu, fiyatlarda keskin bir artışa yol açtı.",
+   "flower": 2,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f003",
+   "tur": "kelime",
+   "en": "as a result of",
+   "tr": "…sonucunda",
+   "aciklama": "Cümleye sebeple başlar, sonucu söyler: “…sonucunda”.",
+   "ornek": "As a result of the drought, many crops failed.",
+   "ornek_tr": "Kuraklık sonucunda birçok ürün yetişmedi.",
+   "flower": 3,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f004",
+   "tur": "kelime",
+   "en": "indicate",
+   "tr": "göstermek, işaret etmek",
+   "aciklama": "Araştırmanın bulgusunu aktarır: “…gösteriyor, …e işaret ediyor”.",
+   "ornek": "The results indicate a strong link between sleep and memory.",
+   "ornek_tr": "Sonuçlar uyku ile hafıza arasında güçlü bir bağ olduğunu gösteriyor.",
+   "flower": 4,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f005",
+   "tur": "kelime",
+   "en": "attempt to",
+   "tr": "…meye çalışmak, girişmek",
+   "aciklama": "attempt to, bir şeyi yapmaya çalışmaktır. Present perfect, zamanı söylenmemiş ya da hâlâ süren çabayı gösterir.",
+   "ornek": "Researchers have attempted to explain this pattern.",
+   "ornek_tr": "Araştırmacılar bu örüntüyü açıklamaya çalıştı.",
+   "flower": 5,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f006",
+   "tur": "kelime",
+   "en": "aim to",
+   "tr": "…meyi amaçlamak",
+   "aciklama": "Çalışmanın amacını söyler: “…meyi amaçlıyor”.",
+   "ornek": "The study aims to identify the main causes.",
+   "ornek_tr": "Çalışma başlıca sebepleri belirlemeyi amaçlıyor.",
+   "flower": 6,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f007",
+   "tur": "kelime",
+   "en": "debate",
+   "tr": "tartışmak",
+   "aciklama": "Uzun süredir süren bir tartışmayı anlatır: “uzun süredir tartışıyor”.",
+   "ornek": "Scientists have long debated the origin of language.",
+   "ornek_tr": "Bilim insanları dilin kökenini uzun süredir tartışıyor.",
+   "flower": 7,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f008",
+   "tur": "kelime",
+   "en": "involve",
+   "tr": "içermek, kapsamak, gerektirmek",
+   "aciklama": "Bir işin içerdiğini ya da gerektirdiğini söyler: “içerir, gerektirir”.",
+   "ornek": "This process involves several stages.",
+   "ornek_tr": "Bu süreç birkaç aşamadan oluşur.",
+   "flower": 8,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f009",
+   "tur": "kelime",
+   "en": "significant",
+   "tr": "önemli, kayda değer",
+   "aciklama": "Ölçülebilir, kayda değer bir değişikliği bildirir: “…de önemli bir artış / düşüş oldu”.",
+   "ornek": "There has been a significant increase in demand.",
+   "ornek_tr": "Talepte önemli bir artış oldu.",
+   "flower": 9,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f010",
+   "tur": "kelime",
+   "en": "crucial",
+   "tr": "hayati, kritik",
+   "aciklama": "Bir şeyin hayati önemde olduğunu vurgular: “kritik, hayati”.",
+   "ornek": "This is a crucial step in the process.",
+   "ornek_tr": "Bu, süreçte kritik bir adım.",
+   "flower": 10,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f011",
+   "tur": "kelime",
+   "en": "relatively",
+   "tr": "görece, nispeten",
+   "aciklama": "relatively, bir şeyin başka şeylere göre ölçüsünü verir: “görece, nispeten”.",
+   "ornek": "The effect was relatively small.",
+   "ornek_tr": "Etki görece küçüktü.",
+   "flower": 11,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f012",
+   "tur": "kelime",
+   "en": "largely",
+   "tr": "büyük ölçüde",
+   "aciklama": "largely, “büyük ölçüde, çoğunlukla” demektir; bir yargının çoğu için geçerli olduğunu söyler.",
+   "ornek": "The evidence is largely consistent with earlier findings.",
+   "ornek_tr": "Kanıtlar büyük ölçüde önceki bulgularla tutarlı.",
+   "flower": 12,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f013",
+   "tur": "phrasal",
+   "en": "carry out",
+   "tr": "yürütmek, gerçekleştirmek",
+   "aciklama": "carry out, bir işi “yapmak, yürütmek, gerçekleştirmek” demektir: araştırma, anket, deney, test.",
+   "ornek": "The team carried out a detailed survey.",
+   "ornek_tr": "Ekip ayrıntılı bir anket yaptı.",
+   "flower": 13,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f014",
+   "tur": "phrasal",
+   "en": "put forward",
+   "tr": "ileri sürmek, öne sürmek",
+   "aciklama": "put forward, bir fikir, öneri ya da kuram “ortaya atmak, önermek” demektir.",
+   "ornek": "The committee put forward a new proposal.",
+   "ornek_tr": "Komite yeni bir öneri ortaya koydu.",
+   "flower": 14,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f015",
+   "tur": "phrasal",
+   "en": "rule out",
+   "tr": "dışlamak, olasılığı ortadan kaldırmak",
+   "aciklama": "rule out, bir olasılığı “dışlamak, ihtimal dışı bırakmak” demektir.",
+   "ornek": "Officials have ruled out any delay.",
+   "ornek_tr": "Yetkililer herhangi bir gecikme ihtimalini dışladı.",
+   "flower": 15,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f016",
+   "tur": "phrasal",
+   "en": "phase out",
+   "tr": "aşamalı olarak kaldırmak",
+   "aciklama": "phase out, bir şeyi “aşamalı olarak kaldırmak” demektir; tersi phase in: aşamalı olarak başlatmak.",
+   "ornek": "The company is phasing out plastic packaging.",
+   "ornek_tr": "Şirket plastik ambalajı aşamalı olarak kaldırıyor.",
+   "flower": 16,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f017",
+   "tur": "phrasal",
+   "en": "come up with",
+   "tr": "bulmak, ortaya çıkarmak (fikir, çözüm)",
+   "aciklama": "come up with, bir fikir, çözüm ya da plan “bulmak, ortaya çıkarmak” demektir.",
+   "ornek": "We need to come up with a better solution.",
+   "ornek_tr": "Daha iyi bir çözüm bulmamız gerekiyor.",
+   "flower": 17,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f018",
+   "tur": "phrasal",
+   "en": "call off",
+   "tr": "iptal etmek",
+   "aciklama": "call off, bir etkinliği “iptal etmek” demektir (= cancel).",
+   "ornek": "The concert was called off because of the storm.",
+   "ornek_tr": "Konser fırtına yüzünden iptal edildi.",
+   "flower": 18,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f019",
+   "tur": "dilbilgisi",
+   "en": "By the time the rescue team arrived",
+   "aciklama": "By the time + geçmiş zaman (past simple) gelirse, ana cümledeki eylem ondan önce bitmiştir: ana cümle past perfect olur.",
+   "ornek": "By the time the rescue team arrived, the fire had spread to the roof.",
+   "ornek_tr": "Kurtarma ekibi geldiğinde yangın çatıya sıçramıştı.",
+   "flower": 19,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f020",
+   "tur": "dilbilgisi",
+   "en": "Since the factory opened",
+   "aciklama": "Since + başlangıç anı (past simple ya da tarih) gelirse ana cümle present perfect olur: o andan bugüne süren durum.",
+   "ornek": "Since the factory opened, the town has grown rapidly.",
+   "ornek_tr": "Fabrika açıldığından beri kasaba hızla büyüdü.",
+   "flower": 20,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f021",
+   "tur": "dilbilgisi",
+   "en": "By next year",
+   "aciklama": "By + gelecek zaman ifadesi, “en geç o zamana kadar” bitmiş olacak bir eylemi anlatır: future perfect.",
+   "ornek": "By next year, the bridge will have been completed.",
+   "ornek_tr": "Gelecek yıla kadar köprü tamamlanmış olacak.",
+   "flower": 21,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f022",
+   "tur": "dilbilgisi",
+   "en": "For the past decade, prices have been",
+   "aciklama": "For / over / during the past (last) + süre, geçmişte başlayıp bugüne dek süren durumu anlatır; süreç vurgusu varsa present perfect continuous olur.",
+   "ornek": "For the past decade, prices have been rising steadily.",
+   "ornek_tr": "Son on yıldır fiyatlar istikrarlı biçimde artıyor.",
+   "flower": 22,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f023",
+   "tur": "dilbilgisi",
+   "en": "The bridge is being",
+   "aciklama": "Şu anda (ya da bu dönemde) birine yaptırılan, sürmekte olan iş: present continuous edilgen.",
+   "ornek": "The bridge is being repaired this month.",
+   "ornek_tr": "Köprü bu ay onarılıyor.",
+   "flower": 23,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f024",
+   "tur": "dilbilgisi",
+   "en": "The results were",
+   "aciklama": "Geçmişte belli bir zamanda yapılmış iş, yapan önemli değilse: past simple edilgen.",
+   "ornek": "The results were published last year.",
+   "ornek_tr": "Sonuçlar geçen yıl yayımlandı.",
+   "flower": 24,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f025",
+   "tur": "dilbilgisi",
+   "en": "It is estimated that",
+   "aciklama": "Tahmin, söylenti, inanış bildiren edilgen: It is estimated / said / believed / thought / reported that …",
+   "ornek": "It is estimated that over a million people visited the city.",
+   "ornek_tr": "Şehri bir milyondan fazla kişinin ziyaret ettiği tahmin ediliyor.",
+   "flower": 25,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f026",
+   "tur": "dilbilgisi",
+   "en": "The new rules are expected to",
+   "aciklama": "be expected to, bir şeyin olmasının beklendiğini söyler: “…mesi bekleniyor”.",
+   "ornek": "The new rules are expected to reduce traffic.",
+   "ornek_tr": "Yeni kuralların trafiği azaltması bekleniyor.",
+   "flower": 26,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f027",
+   "tur": "dilbilgisi",
+   "en": "The scientist who",
+   "aciklama": "who, insanı tanımlayan sıfat cümlesi kurar; ardından gelen cümle hangi kişiden söz edildiğini belirtir.",
+   "ornek": "The scientist who discovered the virus won an award.",
+   "ornek_tr": "Virüsü keşfeden bilim insanı bir ödül kazandı.",
+   "flower": 27,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f028",
+   "tur": "dilbilgisi",
+   "en": "The city where",
+   "aciklama": "where, yeri tanımlayan sıfat cümlesi kurar (= in which).",
+   "ornek": "The city where I grew up has changed a lot.",
+   "ornek_tr": "Büyüdüğüm şehir çok değişti.",
+   "flower": 28,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f029",
+   "tur": "dilbilgisi",
+   "en": "Most of the people interviewed",
+   "aciklama": "Kısaltılmış sıfat cümlesi: who were interviewed yerine yalnız V3 kullanılır (edilgen).",
+   "ornek": "Most of the people interviewed supported the plan.",
+   "ornek_tr": "Görüşülen kişilerin çoğu planı destekledi.",
+   "flower": 29,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f030",
+   "tur": "dilbilgisi",
+   "en": "The method used in the study",
+   "aciklama": "used in the study bir kısaltılmış sıfat cümlesidir; cümlenin asıl fiili ondan sonra gelir.",
+   "ornek": "The method used in the study was widely criticised.",
+   "ornek_tr": "Çalışmada kullanılan yöntem çok eleştirildi.",
+   "flower": 30,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f031",
+   "tur": "dilbilgisi",
+   "en": "If the government had acted earlier",
+   "aciklama": "Üçüncü tip koşul: geçmişte gerçekleşmemiş bir şey ve onun hayalî sonucu.",
+   "ornek": "If the government had acted earlier, fewer people would have lost their homes.",
+   "ornek_tr": "Hükümet daha erken harekete geçseydi daha az insan evini kaybederdi.",
+   "flower": 31,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f032",
+   "tur": "dilbilgisi",
+   "en": "Unless we reduce emissions",
+   "aciklama": "unless = if … not: “…medikçe, …mezse”.",
+   "ornek": "Unless we reduce emissions, temperatures will keep rising.",
+   "ornek_tr": "Emisyonları azaltmazsak sıcaklıklar artmaya devam edecek.",
+   "flower": 32,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f033",
+   "tur": "dilbilgisi",
+   "en": "Provided that funding is available",
+   "aciklama": "provided (that), sonucun bir şarta bağlı olduğunu söyler: “…mesi şartıyla”.",
+   "ornek": "Provided that funding is available, the project will start in May.",
+   "ornek_tr": "Fon bulunması şartıyla proje mayısta başlayacak.",
+   "flower": 33,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f034",
+   "tur": "dilbilgisi",
+   "en": "Had I known about the delay",
+   "aciklama": "Devrik koşul: If I had known yerine Had I known; if düşer, had başa gelir.",
+   "ornek": "Had I known about the delay, I would have taken a later train.",
+   "ornek_tr": "Gecikmeyi bilseydim daha sonraki trene binerdim.",
+   "flower": 34,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f035",
+   "tur": "dilbilgisi",
+   "en": "The company decided to",
+   "aciklama": "decide, ardından to + V1 alan fiillerdendir.",
+   "ornek": "The company decided to expand into Asia.",
+   "ornek_tr": "Şirket Asya'ya açılmaya karar verdi.",
+   "flower": 35,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f036",
+   "tur": "dilbilgisi",
+   "en": "Many people avoid",
+   "aciklama": "avoid, ardından V-ing alan fiillerdendir: “…mekten kaçınmak”.",
+   "ornek": "Many people avoid talking about money.",
+   "ornek_tr": "Birçok insan para hakkında konuşmaktan kaçınır.",
+   "flower": 36,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f037",
+   "tur": "dilbilgisi",
+   "en": "The castle may have been",
+   "aciklama": "may / might / could have + V3, geçmişe dair bir olasılık bildirir: “…miş olabilir”.",
+   "ornek": "The castle may have been built in the 15th century.",
+   "ornek_tr": "Kale 15. yüzyılda inşa edilmiş olabilir.",
+   "flower": 37,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f038",
+   "tur": "dilbilgisi",
+   "en": "Students are not allowed to",
+   "aciklama": "be (not) allowed to, izin verilip verilmediğini söyler: “…mesine izin verilmiyor”.",
+   "ornek": "Students are not allowed to use phones during the exam.",
+   "ornek_tr": "Öğrencilerin sınavda telefon kullanmasına izin verilmiyor.",
+   "flower": 38,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f039",
+   "tur": "baglac",
+   "en": "Although the new drug proved effective in trials",
+   "aciklama": "Although, beklentiye ters düşen iki durumu bağlar: “…mesine rağmen”.",
+   "ornek": "Although the new drug proved effective in trials, doctors remain cautious about its side effects.",
+   "ornek_tr": "Yeni ilaç denemelerde etkili olsa da doktorlar yan etkileri konusunda temkinli.",
+   "flower": 39,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f040",
+   "tur": "baglac",
+   "en": "Despite",
+   "aciklama": "Despite, zıtlık bildirir ama ardından cümle değil isim öbeği ya da V-ing alır: “…e rağmen”.",
+   "ornek": "Despite the heavy rain, the match continued.",
+   "ornek_tr": "Şiddetli yağmura rağmen maç devam etti.",
+   "flower": 40,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f041",
+   "tur": "baglac",
+   "en": "While some experts welcome the plan",
+   "aciklama": "While, burada iki tarafı karşılaştırıp zıtlık kurar: “bazıları … iken, diğerleri …”.",
+   "ornek": "While some experts welcome the plan, others fear it will fail.",
+   "ornek_tr": "Bazı uzmanlar planı memnuniyetle karşılarken diğerleri başarısız olacağından korkuyor.",
+   "flower": 41,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f042",
+   "tur": "baglac",
+   "en": "Even though he trained every day",
+   "aciklama": "Even though, although'un daha güçlü hâlidir: gerçek bir durum, ama beklenen sonuç çıkmamış.",
+   "ornek": "Even though he trained every day, he did not win the race.",
+   "ornek_tr": "Her gün antrenman yapmasına rağmen yarışı kazanamadı.",
+   "flower": 42,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f043",
+   "tur": "baglac",
+   "en": "Since the roads were icy",
+   "aciklama": "Cümle başındaki Since (ve As), “çünkü / …dığı için” anlamında, bilinen bir sebebi verir.",
+   "ornek": "Since the roads were icy, many schools stayed closed.",
+   "ornek_tr": "Yollar buzlu olduğu için birçok okul kapalı kaldı.",
+   "flower": 43,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f044",
+   "tur": "baglac",
+   "en": "The city built new bike lanes so that",
+   "aciklama": "so that, bir eylemin amacını ayrı bir özneyle verir: “…sin diye, …mesi için”.",
+   "ornek": "The city built new bike lanes so that more people would cycle.",
+   "ornek_tr": "Şehir daha çok insan bisiklete binsin diye yeni bisiklet yolları yaptı.",
+   "flower": 44,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f045",
+   "tur": "baglac",
+   "en": "In order to reduce costs",
+   "aciklama": "In order to, amacı fiille verir: “…mek için”.",
+   "ornek": "In order to reduce costs, the company cut its staff.",
+   "ornek_tr": "Maliyetleri azaltmak için şirket personel sayısını azalttı.",
+   "flower": 45,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f046",
+   "tur": "baglac",
+   "en": "The exam was so difficult that",
+   "aciklama": "so … that, bir şeyin derecesinin bir sonuç doğurduğunu söyler: “o kadar … ki …”.",
+   "ornek": "The exam was so difficult that half the students failed.",
+   "ornek_tr": "Sınav o kadar zordu ki öğrencilerin yarısı kaldı.",
+   "flower": 46,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f047",
+   "tur": "baglac",
+   "en": "It was such a long journey that",
+   "aciklama": "such … that, derece + sonuç anlatır ama arada bir isim öbeği vardır.",
+   "ornek": "It was such a long journey that we arrived exhausted.",
+   "ornek_tr": "O kadar uzun bir yolculuktu ki bitkin vardık.",
+   "flower": 47,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f048",
+   "tur": "baglac",
+   "en": "The more you practise",
+   "aciklama": "İki şeyin birlikte arttığını ya da azaldığını söyler: “ne kadar çok …, o kadar …”.",
+   "ornek": "The more you practise, the more confident you become.",
+   "ornek_tr": "Ne kadar çok pratik yaparsan o kadar özgüvenli olursun.",
+   "flower": 48,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f049",
+   "tur": "baglac",
+   "en": "As soon as the results were announced",
+   "aciklama": "As soon as, bir eylemin hemen ardından diğerinin olduğunu söyler: “…ir …mez”.",
+   "ornek": "As soon as the results were announced, shares rose sharply.",
+   "ornek_tr": "Sonuçlar açıklanır açıklanmaz hisseler hızla yükseldi.",
+   "flower": 49,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f050",
+   "tur": "baglac",
+   "en": "Once the software is installed",
+   "aciklama": "Once, “…ince, …dikten sonra” demektir: biri tamamlanınca diğeri olur.",
+   "ornek": "Once the software is installed, the system restarts.",
+   "ornek_tr": "Yazılım kurulduktan sonra sistem yeniden başlar.",
+   "flower": 50,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f051",
+   "tur": "baglac",
+   "en": "Not only did the storm damage homes",
+   "aciklama": "Not only … but also, iki şeyi vurgulayarak ekler: “sadece … değil, aynı zamanda …”. Cümle başındaysa devrik olur.",
+   "ornek": "Not only did the storm damage homes, but it also cut power for days.",
+   "ornek_tr": "Fırtına yalnızca evlere zarar vermekle kalmadı, günlerce elektriği de kesti.",
+   "flower": 51,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f052",
+   "tur": "baglac",
+   "en": "Whereas earlier studies focused on adults",
+   "aciklama": "Whereas, iki gerçeği karşılaştırıp farkı vurgular: “…ken, oysa”.",
+   "ornek": "Whereas earlier studies focused on adults, this one examines children.",
+   "ornek_tr": "Önceki çalışmalar yetişkinlere odaklanırken bu çalışma çocukları inceliyor.",
+   "flower": 52,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f053",
+   "tur": "kalip",
+   "en": "It is widely believed that",
+   "aciklama": "It is widely believed that, genel bir inanışı aktarır: “…dığına yaygın olarak inanılıyor”.",
+   "ornek": "It is widely believed that regular exercise reduces stress.",
+   "ornek_tr": "Düzenli egzersizin stresi azalttığına yaygın olarak inanılıyor.",
+   "flower": 53,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f054",
+   "tur": "kalip",
+   "en": "It is no longer possible to",
+   "aciklama": "no longer, eskiden olan bir durumun artık olmadığını söyler: “artık … değil”.",
+   "ornek": "It is no longer possible to ignore the problem.",
+   "ornek_tr": "Sorunu görmezden gelmek artık mümkün değil.",
+   "flower": 54,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f055",
+   "tur": "kalip",
+   "en": "There is growing evidence that",
+   "aciklama": "There is growing evidence that, bir görüşü destekleyen kanıtların arttığını söyler.",
+   "ornek": "There is growing evidence that sleep affects memory.",
+   "ornek_tr": "Uykunun hafızayı etkilediğine dair kanıtlar artıyor.",
+   "flower": 55,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f056",
+   "tur": "kalip",
+   "en": "No matter how hard they tried",
+   "aciklama": "No matter how, ne yapılırsa yapılsın sonucun değişmediğini söyler: “ne kadar … -se de”.",
+   "ornek": "No matter how hard they tried, they couldn't fix the machine.",
+   "ornek_tr": "Ne kadar uğraşsalar da makineyi tamir edemediler.",
+   "flower": 56,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f057",
+   "tur": "kalip",
+   "en": "As long as you follow the rules",
+   "aciklama": "As long as, bir şart koşar: “…diği sürece, …mesi şartıyla”.",
+   "ornek": "As long as you follow the rules, you will be safe.",
+   "ornek_tr": "Kurallara uyduğun sürece güvende olursun.",
+   "flower": 57,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f058",
+   "tur": "kalip",
+   "en": "The number of people who",
+   "aciklama": "The number of bir sayıdan söz eder, bu yüzden fiili tekildir: “…ların sayısı”.",
+   "ornek": "The number of people who live alone has doubled.",
+   "ornek_tr": "Yalnız yaşayan insanların sayısı iki katına çıktı.",
+   "flower": 58,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f059",
+   "tur": "kalip",
+   "en": "Contrary to popular belief",
+   "aciklama": "Contrary to popular belief, yaygın bir yanlışı düzeltir: “sanılanın aksine”.",
+   "ornek": "Contrary to popular belief, bats are not blind.",
+   "ornek_tr": "Sanılanın aksine yarasalar kör değildir.",
+   "flower": 59,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f060",
+   "tur": "kalip",
+   "en": "It is essential that",
+   "aciklama": "It is essential that, bir şeyin mutlaka yapılması gerektiğini söyler: “…mesi şarttır”.",
+   "ornek": "It is essential that every patient receives care.",
+   "ornek_tr": "Her hastanın bakım alması şart.",
+   "flower": 60,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f061",
+   "tur": "kalip",
+   "en": "Far from being a failure",
+   "aciklama": "Far from, beklenenin tam tersinin olduğunu vurgular: “…mak şöyle dursun, aksine”.",
+   "ornek": "Far from being a failure, the project was a great success.",
+   "ornek_tr": "Proje başarısız olmak bir yana büyük bir başarıydı.",
+   "flower": 61,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f062",
+   "tur": "kalip",
+   "en": "Regardless of their age",
+   "aciklama": "Regardless of, bir etkenin sonucu değiştirmediğini söyler: “…ne olursa olsun, …den bağımsız olarak”.",
+   "ornek": "Regardless of their age, all members pay the same fee.",
+   "ornek_tr": "Yaşlarına bakılmaksızın tüm üyeler aynı ücreti öder.",
+   "flower": 62,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f063",
+   "tur": "kalip",
+   "en": "It can be inferred from the passage that",
+   "aciklama": "Çıkarım sorusu: cevap metinde açıkça yazmaz, ama metindeki bilgilerden kesin olarak anlaşılır.",
+   "ornek": "It can be inferred from the passage that prices will continue to rise.",
+   "ornek_tr": "Parçadan fiyatların artmaya devam edeceği çıkarılabilir.",
+   "flower": 63,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f064",
+   "tur": "kalip",
+   "en": "According to the passage",
+   "aciklama": "According to the passage, metinde doğrudan yazan bir ayrıntıyı sorar.",
+   "ornek": "According to the passage, bee populations are declining.",
+   "ornek_tr": "Parçaya göre arı popülasyonları azalıyor.",
+   "flower": 64,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f065",
+   "tur": "kalip",
+   "en": "The passage mainly deals with",
+   "aciklama": "Ana fikir sorusu: metnin bütününün konusu sorulur: “metin esas olarak … ele alıyor”.",
+   "ornek": "The passage mainly deals with the history of coffee.",
+   "ornek_tr": "Parça esas olarak kahvenin tarihini ele alıyor.",
+   "flower": 65,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f066",
+   "tur": "kalip",
+   "en": "The word \"it\" in the passage refers to",
+   "aciklama": "Gönderim sorusu: it, they, this, which gibi kelimenin metinde neyi işaret ettiği sorulur.",
+   "ornek": "The word \"it\" in the passage refers to the new policy.",
+   "ornek_tr": "Parçadaki \"it\" sözcüğü yeni politikayı kastediyor.",
+   "flower": 66,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f067",
+   "tur": "kalip",
+   "en": "The author mentions the study in order to",
+   "aciklama": "Amaç sorusu: yazarın bir bilgiyi neden verdiği sorulur.",
+   "ornek": "The author mentions the study in order to support the main argument.",
+   "ornek_tr": "Yazar çalışmadan ana iddiayı desteklemek için söz ediyor.",
+   "flower": 67,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f068",
+   "tur": "kalip",
+   "en": "The author's attitude towards the new policy is",
+   "aciklama": "Tutum sorusu: yazarın bir konuya bakışı sorulur (destekliyor mu, eleştiriyor mu?).",
+   "ornek": "The author's attitude towards the new policy is critical.",
+   "ornek_tr": "Yazarın yeni politikaya karşı tutumu eleştirel.",
+   "flower": 68,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f069",
+   "tur": "kalip",
+   "en": "The author's tone can best be described as",
+   "aciklama": "Ton sorusu: metnin genel üslubu sorulur.",
+   "ornek": "The author's tone can best be described as objective.",
+   "ornek_tr": "Yazarın üslubu en iyi tarafsız olarak tanımlanabilir.",
+   "flower": 69,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f070",
+   "tur": "kalip",
+   "en": "It is clear from the passage that",
+   "aciklama": "It is clear from the passage that, metinde açıkça desteklenen bir sonucu sorar.",
+   "ornek": "It is clear from the passage that the plan has not worked.",
+   "ornek_tr": "Parçadan planın işe yaramadığı açıkça anlaşılıyor.",
+   "flower": 70,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f071",
+   "tur": "sohbet",
+   "en": "That's a fair point, but",
+   "aciklama": "That's a fair point, but, karşı tarafa kısmen hak verip kendi görüşünü sunar.",
+   "ornek": "That's a fair point, but it includes all the materials.",
+   "ornek_tr": "Haklısın ama tüm materyaller dahil.",
+   "flower": 71,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f072",
+   "tur": "sohbet",
+   "en": "Are you saying that",
+   "aciklama": "Are you saying that, karşı tarafın ne demek istediğini netleştirmek için sorulur: “…mi demek istiyorsun?”",
+   "ornek": "Are you saying that we should cancel the trip?",
+   "ornek_tr": "Geziyi iptal etmemiz gerektiğini mi söylüyorsun?",
+   "flower": 72,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f073",
+   "tur": "sohbet",
+   "en": "I couldn't agree more;",
+   "aciklama": "I couldn't agree more, “tamamen katılıyorum” demektir; olumsuz görünse de anlamı olumludur.",
+   "ornek": "I couldn't agree more; the city needs more green space.",
+   "ornek_tr": "Sonuna kadar katılıyorum; şehrin daha çok yeşil alana ihtiyacı var.",
+   "flower": 73,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f074",
+   "tur": "sohbet",
+   "en": "Why don't we",
+   "aciklama": "Why don't we, bir öneri sunar: “neden … yapmıyoruz?” = “…elim mi?”",
+   "ornek": "Why don't we visit both this weekend?",
+   "ornek_tr": "Neden bu hafta sonu ikisini de gezmiyoruz?",
+   "flower": 74,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f075",
+   "tur": "sohbet",
+   "en": "I'm not so sure, because",
+   "aciklama": "I'm not so sure, kibarca katılmama bildirir; because ile gerekçe verilir.",
+   "ornek": "I'm not so sure, because the data is quite old.",
+   "ornek_tr": "Pek emin değilim, çünkü veriler oldukça eski.",
+   "flower": 75,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f076",
+   "tur": "sohbet",
+   "en": "What makes you think",
+   "aciklama": "What makes you think, bir görüşün gerekçesini sorar: “neden öyle düşünüyorsun?”",
+   "ornek": "What makes you think prices will drop?",
+   "ornek_tr": "Neden fiyatların düşeceğini düşünüyorsun?",
+   "flower": 76,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f077",
+   "tur": "sohbet",
+   "en": "If I were you, I'd",
+   "aciklama": "If I were you, I'd, tavsiye verir: “senin yerinde olsam …”.",
+   "ornek": "If I were you, I'd talk to the teacher.",
+   "ornek_tr": "Senin yerinde olsam öğretmenle konuşurdum.",
+   "flower": 77,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f078",
+   "tur": "sohbet",
+   "en": "I wish I had",
+   "aciklama": "I wish + past perfect, geçmişteki bir pişmanlığı anlatır: “keşke … olsaydım”.",
+   "ornek": "I wish I had bought a ticket.",
+   "ornek_tr": "Keşke bilet alsaydım.",
+   "flower": 78,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f079",
+   "tur": "kalip",
+   "en": "It was only after",
+   "aciklama": "It was only after … that, bir şeyin ancak başka bir şeyden sonra olduğunu vurgular: “ancak … sonra”.",
+   "ornek": "It was only after the war ended that the city began to grow.",
+   "ornek_tr": "Şehir ancak savaş bittikten sonra büyümeye başladı.",
+   "flower": 79,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f080",
+   "tur": "kalip",
+   "en": "No sooner had",
+   "aciklama": "No sooner had … than, bir eylemin hemen ardından diğerinin olduğunu vurgular: “…ir …mez”.",
+   "ornek": "No sooner had the meeting started than the lights went out.",
+   "ornek_tr": "Toplantı başlar başlamaz ışıklar söndü.",
+   "flower": 80,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f081",
+   "tur": "kalip",
+   "en": "Hardly anyone",
+   "aciklama": "Hardly anyone, “neredeyse hiç kimse” demektir (= very few people).",
+   "ornek": "Hardly anyone came to the concert.",
+   "ornek_tr": "Konsere neredeyse kimse gelmedi.",
+   "flower": 81,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f082",
+   "tur": "kalip",
+   "en": "The film was not as good as",
+   "aciklama": "not as … as, eşitsizlik kurar: “… kadar … değil”.",
+   "ornek": "The film was not as good as the book.",
+   "ornek_tr": "Film kitap kadar iyi değildi.",
+   "flower": 82,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f083",
+   "tur": "kalip",
+   "en": "It is unlikely that",
+   "aciklama": "It is unlikely that, bir şeyin olma ihtimalinin düşük olduğunu söyler: “…mesi pek olası değil”.",
+   "ornek": "It is unlikely that the plan will succeed.",
+   "ornek_tr": "Planın başarılı olması pek olası değil.",
+   "flower": 83,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f084",
+   "tur": "kalip",
+   "en": "It was too late to",
+   "aciklama": "too … to, bir şeyin aşırılığı yüzünden olmadığını söyler: “…mek için fazla …”.",
+   "ornek": "It was too late to catch the last bus.",
+   "ornek_tr": "Son otobüse yetişmek için çok geçti.",
+   "flower": 84,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f085",
+   "tur": "kalip",
+   "en": "This finding",
+   "aciklama": "This finding, önceki cümledeki bulguya geri gönderim yapar; paragraf içinde bağlantıyı kurar.",
+   "ornek": "This finding surprised many researchers.",
+   "ornek_tr": "Bu bulgu birçok araştırmacıyı şaşırttı.",
+   "flower": 85,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f086",
+   "tur": "kalip",
+   "en": "However",
+   "aciklama": "However, önceki cümleye zıt bir bilgi getirir: “ancak, bununla birlikte”.",
+   "ornek": "However, the plan had one serious weakness.",
+   "ornek_tr": "Ancak planın ciddi bir zayıf noktası vardı.",
+   "flower": 86,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f087",
+   "tur": "kalip",
+   "en": "In addition",
+   "aciklama": "In addition, aynı yönde yeni bir bilgi ekler: “ayrıca, buna ek olarak”.",
+   "ornek": "In addition, the new system saves energy.",
+   "ornek_tr": "Ayrıca yeni sistem enerji tasarrufu sağlıyor.",
+   "flower": 87,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f088",
+   "tur": "kalip",
+   "en": "For this reason",
+   "aciklama": "For this reason, önceki cümleyi sebep, yeni cümleyi sonuç yapar: “bu nedenle”.",
+   "ornek": "For this reason, many cities banned cars from the centre.",
+   "ornek_tr": "Bu nedenle birçok şehir merkeze araç girişini yasakladı.",
+   "flower": 88,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f089",
+   "tur": "kalip",
+   "en": "One of the main reasons for this is",
+   "aciklama": "One of the main reasons for this is, önceki cümlede söylenen duruma bir sebep verir.",
+   "ornek": "One of the main reasons for this is the lack of funding.",
+   "ornek_tr": "Bunun başlıca nedenlerinden biri fon eksikliği.",
+   "flower": 89,
+   "kaynak": "flower"
+  },
+  {
+   "id": "f090",
+   "tur": "kalip",
+   "en": "There are several ways to",
+   "aciklama": "There are several ways to, bir paragrafın konu cümlesi olarak yolları sıralamaya başlar.",
+   "ornek": "There are several ways to reduce stress at work.",
+   "ornek_tr": "İş yerinde stresi azaltmanın birkaç yolu var.",
+   "flower": 90,
+   "kaynak": "flower"
+  },
+  {
+   "id": "w-look-into",
+   "tur": "phrasal",
+   "en": "look into",
+   "tr": "araştırmak, incelemek",
+   "flower": 2,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-take-after",
+   "tur": "phrasal",
+   "en": "take after",
+   "tr": "(aileden birine) benzemek",
+   "flower": 2,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-give-up",
+   "tur": "phrasal",
+   "en": "give up",
+   "tr": "vazgeçmek, bırakmak",
+   "flower": 2,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-run-out-of",
+   "tur": "phrasal",
+   "en": "run out of",
+   "tr": "tükenmek, …si bitmek",
+   "flower": 2,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-give-in",
+   "tur": "phrasal",
+   "en": "give in",
+   "tr": "pes etmek, boyun eğmek",
+   "flower": 13,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-fall-through",
+   "tur": "phrasal",
+   "en": "fall through",
+   "tr": "suya düşmek, gerçekleşmemek",
+   "flower": 13,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-drop-by",
+   "tur": "phrasal",
+   "en": "drop by",
+   "tr": "uğramak",
+   "flower": 13,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-look-after",
+   "tur": "phrasal",
+   "en": "look after",
+   "tr": "bakmak, ilgilenmek",
+   "flower": 14,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-run-into",
+   "tur": "phrasal",
+   "en": "run into",
+   "tr": "rastlamak, karşılaşmak",
+   "flower": 14,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-get-over",
+   "tur": "phrasal",
+   "en": "get over",
+   "tr": "atlatmak, üstesinden gelmek",
+   "flower": 14,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-take-off",
+   "tur": "phrasal",
+   "en": "take off",
+   "tr": "havalanmak; çıkarmak",
+   "flower": 14,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-rule-over",
+   "tur": "phrasal",
+   "en": "rule over",
+   "tr": "yönetmek, hüküm sürmek",
+   "flower": 15,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-call-on",
+   "tur": "phrasal",
+   "en": "call on",
+   "tr": "ziyaret etmek; çağrıda bulunmak",
+   "flower": 15,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-look-up-to",
+   "tur": "phrasal",
+   "en": "look up to",
+   "tr": "saygı duymak, örnek almak",
+   "flower": 15,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-fall-for",
+   "tur": "phrasal",
+   "en": "fall for",
+   "tr": "âşık olmak; kanmak",
+   "flower": 16,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-go-off",
+   "tur": "phrasal",
+   "en": "go off",
+   "tr": "patlamak, çalmak (alarm); bozulmak",
+   "flower": 16,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-put-up-with",
+   "tur": "phrasal",
+   "en": "put up with",
+   "tr": "katlanmak",
+   "flower": 17,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-get-away-with",
+   "tur": "phrasal",
+   "en": "get away with",
+   "tr": "yanına kâr kalmak",
+   "flower": 17,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-catch-up-with",
+   "tur": "phrasal",
+   "en": "catch up with",
+   "tr": "yetişmek, arayı kapatmak",
+   "flower": 17,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-look-down-on",
+   "tur": "phrasal",
+   "en": "look down on",
+   "tr": "küçümsemek, tepeden bakmak",
+   "flower": 17,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-turn-up",
+   "tur": "phrasal",
+   "en": "turn up",
+   "tr": "gelmek, ortaya çıkmak",
+   "flower": 18,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-bring-up",
+   "tur": "phrasal",
+   "en": "bring up",
+   "tr": "yetiştirmek; gündeme getirmek",
+   "flower": 18,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-instead-of",
+   "tur": "baglac",
+   "en": "instead of",
+   "tr": "…yerine",
+   "flower": 1,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-in-spite-of",
+   "tur": "baglac",
+   "en": "in spite of",
+   "tr": "…e rağmen",
+   "flower": 1,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-apart-from",
+   "tur": "baglac",
+   "en": "apart from",
+   "tr": "…dışında; …in yanı sıra",
+   "flower": 1,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-as-well-as",
+   "tur": "baglac",
+   "en": "as well as",
+   "tr": "…in yanı sıra, hem de",
+   "flower": 1,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-except-for",
+   "tur": "baglac",
+   "en": "except for",
+   "tr": "…hariç",
+   "flower": 3,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-unlike",
+   "tur": "baglac",
+   "en": "unlike",
+   "tr": "…in aksine",
+   "flower": 3,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-consist-of",
+   "tur": "kelime",
+   "en": "consist of",
+   "tr": "…den oluşmak",
+   "flower": 4,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-belong-to",
+   "tur": "kelime",
+   "en": "belong to",
+   "tr": "…e ait olmak",
+   "flower": 4,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-refer-to",
+   "tur": "kelime",
+   "en": "refer to",
+   "tr": "…e değinmek, …i kastetmek",
+   "flower": 4,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-rely-on",
+   "tur": "kelime",
+   "en": "rely on",
+   "tr": "…e güvenmek, dayanmak",
+   "flower": 4,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-avoid",
+   "tur": "kelime",
+   "en": "avoid",
+   "tr": "kaçınmak (+ -ing)",
+   "flower": 5,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-deny",
+   "tur": "kelime",
+   "en": "deny",
+   "tr": "inkâr etmek, reddetmek (+ -ing)",
+   "flower": 5,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-suggest",
+   "tur": "kelime",
+   "en": "suggest",
+   "tr": "önermek; işaret etmek (+ -ing)",
+   "flower": 5,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-insist-on",
+   "tur": "kelime",
+   "en": "insist on",
+   "tr": "…de ısrar etmek",
+   "flower": 6,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-result-in",
+   "tur": "kelime",
+   "en": "result in",
+   "tr": "…ile sonuçlanmak, yol açmak",
+   "flower": 6,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-complain-about",
+   "tur": "kelime",
+   "en": "complain about",
+   "tr": "…den şikâyet etmek",
+   "flower": 7,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-depend-on",
+   "tur": "kelime",
+   "en": "depend on",
+   "tr": "…e bağlı olmak",
+   "flower": 7,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-object-to",
+   "tur": "kelime",
+   "en": "object to",
+   "tr": "…e itiraz etmek",
+   "flower": 7,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-intend-to",
+   "tur": "kelime",
+   "en": "intend to",
+   "tr": "…meye niyet etmek",
+   "flower": 8,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-refuse-to",
+   "tur": "kelime",
+   "en": "refuse to",
+   "tr": "…meyi reddetmek",
+   "flower": 8,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-decide-to",
+   "tur": "kelime",
+   "en": "decide to",
+   "tr": "…meye karar vermek",
+   "flower": 8,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-sensitive",
+   "tur": "kelime",
+   "en": "sensitive",
+   "tr": "hassas, duyarlı",
+   "flower": 9,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-significance",
+   "tur": "kelime",
+   "en": "significance",
+   "tr": "önem, anlam",
+   "flower": 9,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-crude",
+   "tur": "kelime",
+   "en": "crude",
+   "tr": "ham, kaba",
+   "flower": 10,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-relative",
+   "tur": "kelime",
+   "en": "relative",
+   "tr": "göreli; akraba",
+   "flower": 11,
+   "kaynak": "soru-turu"
+  },
+  {
+   "id": "w-enlarge",
+   "tur": "kelime",
+   "en": "enlarge",
+   "tr": "büyütmek, genişletmek",
+   "flower": 12,
+   "kaynak": "soru-turu"
+  }
+ ]
+}

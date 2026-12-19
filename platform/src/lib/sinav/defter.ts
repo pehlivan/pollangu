@@ -1,0 +1,209 @@
+import { z } from "zod";
+import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
+import {
+  okumadaZorlanan,
+  SINAV_SEVIYESI,
+  soruTuruSonucu,
+  ydsAdimDurumu,
+  zorlukSinirla,
+  ZORLUK_CIKIS,
+  type SinavIlerlemesi,
+  type ZorlukKaydi,
+  type ZorlukNedeni,
+} from "./ilerleme";
+
+export { ZORLUK_CIKIS, type ZorlukKaydi, type ZorlukNedeni };
+import type { YdsVerisi } from "./yds";
+
+/*
+ * Petek Defteri: YDS'de öğrenilen kelime, phrasal verb, kalıp ve bağlaçlar. Kaynak:
+ * icerik/yds/defter.json (büyümeye açık: girdiler id ile bulunur, sıraya ya da sayıya güvenilmez).
+ * Bir girdinin deftere girmesi için ayrıca bir şey kaydedilmez; ilerlemeden (p, c) hesaplanır:
+ * ana girdi (kaynak "flower") o Flower'ın Öğren adımı bitince, ek girdi (kaynak "soru-turu") o
+ * Flower'ın Soru Turu bitince. "Zorlandıklarım" ise ilerlemenin `z` alanında durur.
+ */
+
+const GirdiSema = z.object({
+  /** Kalıcı kimlik: ana girdiler f001–f090, ek girdiler w-<slug>. */
+  id: z.string().trim().min(1),
+  /** Tür anahtarı; tanınmayan tür "Diğer" altında gösterilir. */
+  tur: z.string().trim().min(1),
+  en: z.string().trim().min(1),
+  /** Türkçe karşılık; dilbilgisi/kalıp girdilerinde olmayabilir (yerine açıklama gösterilir). */
+  tr: z.string().trim().min(1).optional(),
+  aciklama: z.string().trim().min(1).optional(),
+  ornek: z.string().trim().min(1).optional(),
+  ornek_tr: z.string().trim().min(1).optional(),
+  flower: z.number().int().min(1),
+  kaynak: z.enum(["flower", "soru-turu"]),
+});
+
+const DefterSema = z.object({
+  surum: z.number().int().min(1),
+  guncelleme: z.string(),
+  turler: z.record(z.string(), z.string()),
+  girdiler: z.array(z.unknown()),
+});
+
+export type DefterGirdisi = z.infer<typeof GirdiSema>;
+export type Defter = { surum: number; turler: Record<string, string>; girdiler: DefterGirdisi[] };
+
+/** Ham defteri süzer: bozuk girdi atlanır (uygulama çökmez), aynı id ikinci kez gelirse ilki kalır. */
+export function defterDogrula(ham: unknown): Defter {
+  const d = DefterSema.parse(ham);
+  const gorulen = new Set<string>();
+  const girdiler: DefterGirdisi[] = [];
+  for (const g of d.girdiler) {
+    const r = GirdiSema.safeParse(g);
+    if (!r.success || gorulen.has(r.data.id)) continue;
+    gorulen.add(r.data.id);
+    girdiler.push(r.data);
+  }
+  return { surum: d.surum, turler: d.turler, girdiler };
+}
+
+let yukleniyor: Promise<Defter> | null = null;
+
+/** Defteri bir kez (tembel) yükler. */
+export function defterYukle(): Promise<Defter> {
+  yukleniyor ??= import("../../../icerik/yds/defter.json").then(
+    (d) => defterDogrula(d.default),
+    (e) => {
+      yukleniyor = null;
+      throw e;
+    },
+  );
+  return yukleniyor;
+}
+
+/** Türün görünen adı; bilinmeyen tür "Diğer". */
+export const turEtiketi = (d: Pick<Defter, "turler">, tur: string): string => d.turler[tur] ?? "Diğer";
+
+/** YDS'ye başlamış mı (ilerlemede herhangi bir iz var mı). */
+export const ydsBasladiMi = (s: SinavIlerlemesi | undefined): boolean => !!s && !!(s.p || s.d || s.b || s.c || s.z);
+
+/** Flower'ın çiçek anahtarı (puan kaydında). */
+const flowerAnahtari = (v: Pick<YdsVerisi, "flowerlar">, no: number): string | null => {
+  const f = v.flowerlar.find((x) => x.no === no);
+  return f ? cicekAnahtari(SINAV_SEVIYESI, f) : null;
+};
+
+/** Toplanan girdiler (defterdeki sırayla): Öğren'i biten Flower'ların ana girdileri, Soru Turu'nu biten Flower'ların ek girdileri. */
+export function toplananlar(s: SinavIlerlemesi, v: YdsVerisi, d: Defter): DefterGirdisi[] {
+  const ogrenBitti = new Map<number, boolean>();
+  const turBitti = new Map<number, boolean>();
+  const ogrenMi = (no: number) => {
+    if (!ogrenBitti.has(no)) {
+      const a = flowerAnahtari(v, no);
+      const f = v.flowerlar.find((x) => x.no === no);
+      ogrenBitti.set(no, !!a && !!f && ydsAdimDurumu(s.p, a, f.yapraklar.length).ogren);
+    }
+    return ogrenBitti.get(no)!;
+  };
+  const turMu = (no: number) => {
+    if (!turBitti.has(no)) {
+      const r = soruTuruSonucu(s, v, no);
+      turBitti.set(no, r.toplam > 0 && r.cevaplanan >= r.toplam);
+    }
+    return turBitti.get(no)!;
+  };
+  return d.girdiler.filter((g) => (g.kaynak === "flower" ? ogrenMi(g.flower) : turMu(g.flower)));
+}
+
+/* ---------- Zorlandıklarım ---------- */
+
+export const NEDEN_METNI: Record<ZorlukNedeni, string> = {
+  s: "Soru Turu'nda yanlış",
+  o: "Oku'da 2. denemede",
+  m: "Senin işaretin",
+};
+
+/**
+ * İlerlemeden çıkan otomatik zorluklar: Soru Turu'nda yanlış cevap verilen Flower'ın girdileri ("s"),
+ * Oku'da ikinci denemede doğru yapılan Flower'ın ana girdisi ("o").
+ */
+export function otomatikZorluklar(s: SinavIlerlemesi, v: YdsVerisi, d: Defter): Map<string, ZorlukNedeni> {
+  const yanlis = new Set(v.sorular.filter((q) => s.c?.[q.id]?.[1] === "0").map((q) => q.flower));
+  const o = new Map<string, ZorlukNedeni>();
+  for (const g of d.girdiler) {
+    if (yanlis.has(g.flower)) o.set(g.id, "s");
+    else if (g.kaynak === "flower") {
+      const f = v.flowerlar.find((x) => x.no === g.flower);
+      if (f && okumadaZorlanan(s.p, cicekAnahtari(SINAV_SEVIYESI, f), f.yapraklar.length).length) o.set(g.id, "o");
+    }
+  }
+  return o;
+}
+
+/**
+ * Otomatik zorlukları ilk görüldükleri anda `z`'ye yazar. Kaydı olan girdiye dokunulmaz: listeden
+ * çıkmış (d = 2) girdi aynı eski hatayla geri gelmez; yalnız yeni bir hata (`zorlukYeniHata`) ya da işaret getirir.
+ */
+export function zorlukDoldur(s: SinavIlerlemesi, v: YdsVerisi, d: Defter, gun: number): SinavIlerlemesi {
+  const yeni: Record<string, ZorlukKaydi> = {};
+  for (const [id, k] of otomatikZorluklar(s, v, d)) if (!s.z?.[id]) yeni[id] = { g: gun, d: 0, k };
+  return Object.keys(yeni).length ? { ...s, z: zorlukSinirla({ ...s.z, ...yeni }) } : s;
+}
+
+/** Yeni bir hata ya da elle işaret: girdiler (yeniden) listeye girer. */
+export function zorlukYeniHata(s: SinavIlerlemesi, ids: string[], k: ZorlukNedeni, gun: number): SinavIlerlemesi {
+  if (!ids.length) return s;
+  return { ...s, z: zorlukSinirla({ ...s.z, ...Object.fromEntries(ids.map((id) => [id, { g: gun, d: 0, k }])) }) };
+}
+
+/** Tekrar kartında cevap: "Hatırladım" sayacı artırır, "Tekrar et" sıfırlar. */
+export function zorlukCevap(s: SinavIlerlemesi, id: string, hatirladi: boolean, gun: number): SinavIlerlemesi {
+  const x = s.z?.[id];
+  if (!x) return s;
+  return { ...s, z: { ...s.z, [id]: { ...x, g: gun, d: hatirladi ? Math.min(x.d + 1, ZORLUK_CIKIS) : 0 } } };
+}
+
+/** Listede mi (kaydı var ve henüz 2 kez art arda hatırlanmadı). */
+export const zorlukta = (s: SinavIlerlemesi, id: string): boolean => {
+  const x = s.z?.[id];
+  return !!x && x.d < ZORLUK_CIKIS;
+};
+
+/**
+ * Zorlandıklarım: toplanan girdilerden listede olanlar. `z`'ye henüz yazılmamış otomatik zorluklar
+ * da sayılır (sayaçlar yazmadan önce de doğru olsun).
+ */
+export function zorlandiklarim(
+  s: SinavIlerlemesi,
+  v: YdsVerisi,
+  d: Defter,
+  toplanan = toplananlar(s, v, d),
+): { girdi: DefterGirdisi; neden: ZorlukNedeni }[] {
+  const oto = otomatikZorluklar(s, v, d);
+  return toplanan.flatMap((g) => {
+    const x = s.z?.[g.id];
+    if (x) return x.d < ZORLUK_CIKIS ? [{ girdi: g, neden: x.k }] : [];
+    const k = oto.get(g.id);
+    return k ? [{ girdi: g, neden: k }] : [];
+  });
+}
+
+/** Ana girdi (Flower'ın kalıbı) ve o Flower'ın bütün girdileri. */
+export const flowerGirdileri = (d: Defter, no: number): DefterGirdisi[] => d.girdiler.filter((g) => g.flower === no);
+export const anaGirdi = (d: Defter, no: number): DefterGirdisi | undefined =>
+  d.girdiler.find((g) => g.flower === no && g.kaynak === "flower");
+
+/** Arama: İngilizce ya da Türkçe (büyük/küçük harf ve Türkçe İ/ı duyarsız). */
+export function defterAra(girdiler: DefterGirdisi[], sorgu: string): DefterGirdisi[] {
+  const q = sorgu.trim().toLocaleLowerCase("tr");
+  if (!q) return girdiler;
+  const k = (t?: string) => (t ?? "").toLocaleLowerCase("tr");
+  const e = (t?: string) => (t ?? "").toLowerCase();
+  const qe = sorgu.trim().toLowerCase();
+  return girdiler.filter(
+    (g) => e(g.en).includes(qe) || k(g.tr).includes(q) || k(g.aciklama).includes(q) || e(g.ornek).includes(qe),
+  );
+}
+
+/** Sayıya 3. tekil iyelik eki: 41'i, 40'ı, 6'sı, 3'ü, 0'ı ("Toplanan 138 girdiden 41'i"). */
+export function sayiEki(n: number): string {
+  const birler = ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
+  const onlar = ["", "u", "si", "u", "ı", "si", "ı", "i", "i", "ı"];
+  const ek = n === 0 ? "ı" : n % 10 ? birler[n % 10]! : n % 100 ? onlar[(n % 100) / 10]! : n % 1000 ? "ü" : "i";
+  return `${n}'${ek}`;
+}

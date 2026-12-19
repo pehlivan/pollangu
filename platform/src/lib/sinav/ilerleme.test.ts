@@ -15,7 +15,10 @@ import {
   tahminiPuan,
   turCicegi,
   turOranlari,
+  okumadaZorlanan,
+  yazilanSayisi,
   ydsAdimDurumu,
+  ydsYazSirasi,
   ydsFlowerBittiMi,
   type SinavIlerlemesi,
 } from "./ilerleme";
@@ -106,15 +109,36 @@ describe("sınav ilerlemesi", () => {
     expect(kayitCoz({ xp: 0, done: {}, sinav: { yds: "bozuk" } })).not.toHaveProperty("sinav");
   });
 
-  it("YDS Flower'ı: Öğren, Oku ve Yaz adımlarının hepsi 8 yaprakta geçince biter", () => {
+  it("YDS Flower'ı: Öğren ve Oku'da 8 yaprağın hepsi, Yaz'da en az 3 yaprak geçince biter", () => {
     const a = "0|G|K";
     expect(ydsAdimDurumu(undefined, a, 8)).toEqual({ ogren: false, reading: false, writing: false });
-    expect(ydsAdimDurumu({ [a]: "22222222.12221222.22222220." }, a, 8)).toEqual({
+    expect(ydsAdimDurumu({ [a]: "22222222.12221220.22000000." }, a, 8)).toEqual({
       ogren: true,
-      reading: true,
+      reading: false,
       writing: false,
     });
-    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.22222220." }, a, 8)).toBe(false);
-    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.21222222." }, a, 8)).toBe(true);
+    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.22000000." }, a, 8)).toBe(false);
+    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.21000200." }, a, 8)).toBe(true);
+    // Önceden 8'ini yazan da bitmiş sayılır.
+    expect(ydsFlowerBittiMi({ [a]: "22222222.22222222.22222222." }, a, 8)).toBe(true);
+    // Az yapraklı Flower'da Yaz eşiği yaprak sayısını geçmez.
+    expect(ydsAdimDurumu({ [a]: "22.22.20." }, a, 2).writing).toBe(false);
+    expect(ydsAdimDurumu({ [a]: "22.22.22." }, a, 2).writing).toBe(true);
+    expect(yazilanSayisi({ [a]: "22222222.22222222.21000200." }, a, 8)).toBe(3);
+  });
+
+  it("Yaz sırası: önce Oku'da zorlanılanlar, sonra tohumlu karışık; aynı gün aynı sıra", () => {
+    const a = "0|G|K";
+    const p = { [a]: "22222222.21221212.00000000." };
+    expect(okumadaZorlanan(p, a, 8)).toEqual([1, 4, 6]);
+    const s1 = ydsYazSirasi(p, a, 8, 5, 20000);
+    expect(s1.slice(0, 3)).toEqual([1, 4, 6]);
+    expect([...s1].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(ydsYazSirasi(p, a, 8, 5, 20000)).toEqual(s1);
+    // Zorlanılan yoksa hepsi karışık; başka gün başka sıra olabilir ama hep 8 yaprak.
+    const s2 = ydsYazSirasi(undefined, a, 8, 5, 20000);
+    expect([...s2].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    const gunler = new Set(Array.from({ length: 10 }, (_, g) => ydsYazSirasi(undefined, a, 8, 5, 20000 + g).join()));
+    expect(gunler.size).toBeGreaterThan(1);
   });
 });

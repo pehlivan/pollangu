@@ -5,7 +5,8 @@ import { use, useState } from "react";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { SinavOyunu } from "./Oyun";
-import { sinavGuncelle, sinavTurBitti } from "./depo";
+import { sinavGuncelle, sinavTurBitti, sinavZorluk } from "./depo";
+import { anaGirdi, defterYukle, flowerGirdileri } from "@/lib/sinav/defter";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
 import {
@@ -238,7 +239,13 @@ export function YdsFlower(p: {
       sinav={{
         etiket: `YDS • Flower ${p.no} / ${v.flowerlar.length}`,
         ilerleme: p.kayit.sinav?.yds ?? {},
+        flowerNo: p.no,
         onTurBitti: () => sinavTurBitti(p.no, cicekAnahtari(SINAV_SEVIYESI, kalip), kalip.ogeler.length),
+        onOkuZor: () =>
+          void defterYukle().then((d) => {
+            const a = anaGirdi(d, p.no);
+            if (a) sinavZorluk([a.id], "o");
+          }),
         ogrenIle: p.ogren,
         not: notlar.get(p.no),
         onSoruTuru: p.onSoruTuru,
@@ -322,6 +329,14 @@ export function YdsSoruTuru(p: {
     setSecim(h);
     setDogrular((x) => [...x, dogru]);
     sinavGuncelle((s) => cevapYaz(s, q.id, h, dogru, bugun()));
+    // Yanlış cevap: bu Flower'ın Petek Defteri girdileri Zorlandıklarım'a girer.
+    if (!dogru)
+      void defterYukle().then((d) =>
+        sinavZorluk(
+          flowerGirdileri(d, p.no).map((g) => g.id),
+          "s",
+        ),
+      );
   };
   const devam = () => {
     setSecim(null);

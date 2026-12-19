@@ -109,18 +109,22 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   // Listen + doğru cevapların okunuşu (hızlı tıklamada bir önceki okuma iptal olabilir).
   expect(okuSesi).toBeGreaterThan(1);
 
-  // 3 · Yaz: sessiz.
+  // 3 · Yaz: sessiz; 3 cümle zorunlu, sonra ara ekran.
   // (Telefonda yazarken sekmeler gizlenir; yazma kutusu görünür.)
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Dinle", exact: true })).toHaveCount(0);
-  for (let i = 0; i < 8; i++) {
+  await expect(page.getByText("Yaz · 0 / 3 zorunlu cümle")).toBeAttached();
+  for (let i = 0; i < 3; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
     await page.getByRole("button", { name: "Kontrol et" }).click();
     await expect(page.getByTestId("xp")).toHaveText("0");
   }
-  await expect(page.getByTestId("yds-flower-bitti")).toContainText("FLOWER TAMAM");
-  await page.getByTestId("yds-soru-turuna-gec").click();
+  const yazBitti = page.getByTestId("yds-yaz-bitti");
+  await expect(yazBitti).toContainText("3 cümleyi yazdın!");
+  await expect(page.getByTestId("yds-yaz-hepsi")).toHaveText("Hepsini yaz (5 cümle kaldı)");
+  await expect(yazBitti).toContainText("Kalan cümleleri istediğin zaman bu Flower'dan yazabilirsin.");
+  await page.getByTestId("yds-yaz-soru-turu").click();
 
   const qs = sorular.filter((q) => q.flower === 1);
   for (const [i, q] of qs.entries()) {
@@ -147,10 +151,61 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await page.getByRole("button", { name: "‹ Kovan" }).click();
   await expect(page.getByTestId("kovan")).toBeVisible();
 
-  // 390 px'te yatay taşma yok.
+  // Petek Defteri: Flower 1'in ana girdisi (Öğren) + Soru Turu girdileri; Soru Turu'nda yanlış → hepsi zorlandığın.
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("5 girdi · 5 zorlandığın");
+  await page.getByTestId("petek-defter").click();
+  await expect(page.getByTestId("defter-toplanan")).toContainText("girdiden 5'i");
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(5);
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("5");
+  await page.getByTestId("defter-ara").fill("NEDENİYLE");
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(1);
+  await expect(page.getByTestId("defter-girdi").locator("b")).toHaveText("due to");
+  await expect(page.getByTestId("defter-girdi").locator("b")).toHaveAttribute("lang", "en");
+  await page.getByTestId("defter-ara").fill("");
+  // 390 px'te yatay taşma yok (Defter ve Kovan).
   await page.setViewportSize({ width: 390, height: 844 });
-  const tasma = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(tasma).toBeLessThanOrEqual(0);
+  const tasmaYok = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await tasmaYok();
+  await page.getByTestId("defter-zorlandiklarim").click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(5);
+  await expect(page.getByTestId("zor-neden").first()).toHaveText("Soru Turu'nda yanlış");
+  await tasmaYok();
+  // Tekrar: "Tekrar et" sayacı sıfırlar, üst üste 2 "Hatırladım" listeden çıkarır.
+  await expect(page.getByTestId("zor-kart")).toContainText("TEKRAR · 1 / 5");
+  await page.getByTestId("zor-cevir").click();
+  await expect(page.getByTestId("zor-anlam")).toBeVisible();
+  await page.getByTestId("zor-tekrar-et").click();
+  for (let i = 1; i < 5; i++) {
+    await page.getByTestId("zor-cevir").click();
+    await page.getByTestId("zor-hatirladim").click();
+  }
+  await expect(page.getByTestId("zor-tur-bitti")).toContainText("Listede 5 girdi kaldı");
+  await page.getByTestId("zor-yeni-tur").click();
+  for (let i = 0; i < 5; i++) {
+    await page.getByTestId("zor-cevir").click();
+    await page.getByTestId("zor-hatirladim").click();
+  }
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(1);
+  await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("1");
+  // Elle işaret: "Zorlandım" listeye geri koyar.
+  await page.locator('[data-testid="defter-girdi"][data-id="w-instead-of"]').getByTestId("defter-zorlandim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
+  await page.getByTestId("defter-zorlandiklarim").click();
+  await expect(page.getByTestId("zor-girdi").filter({ hasText: "instead of" }).getByTestId("zor-neden")).toHaveText(
+    "Senin işaretin",
+  );
+  await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
+  await page.getByRole("button", { name: "‹ Kovan" }).click();
+  await tasmaYok();
+  // Profil satırı; Kelime Bahçem'e YDS girdisi eklenmez.
+  await page.getByTestId("nav-profil").click();
+  await expect(page.getByTestId("profil-defter")).toContainText("5");
+  await expect(page.getByTestId("profil-defter")).toContainText("2 zorlandığın");
+  await page.getByTestId("profil-defter").click();
+  await expect(page.getByTestId("petek-defteri")).toBeVisible();
+  await expect(page.getByTestId("nav-kovan")).toHaveClass(/on/);
 
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
   expect(kayit.xp).toBe(0);
@@ -158,6 +213,8 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   expect(kayit.streak?.n ?? 0).toBe(0);
   expect(Object.keys(kayit.sinav.yds.c)).toHaveLength(qs.length);
   expect(kayit.sinav.yds.b["1"]).toBeTruthy();
+  expect(kayit.sinav.yds.z["w-instead-of"]).toMatchObject({ d: 0, k: "m" });
+  expect(kayit.kelime ?? {}).toEqual({});
   // Mikrofon ve konuşma tanıma hiç; ses yalnız Oku adımında.
   expect(await sesSayaci(page)).toEqual({ mikrofon: 0, tanima: 0, ses: okuSesi });
   expect(hatalar).toEqual([]);
@@ -178,4 +235,58 @@ test("yds: derin bağlantı YDS ana ekranını açar; Soru Turu'ndan 'Flower'ı 
   await page.getByTestId("yds-hatirla").click();
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
   await expect(page.getByTestId("ogren-cumle")).toHaveText(f1.yapraklar[0]!.tam);
+});
+
+test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitirip Soru Turu'na geçer; Petek Defteri başlamamışa boş", async ({
+  page,
+}) => {
+  // Öğren ve Oku bitti; Oku'da 2. yaprak ikinci denemede (puan 1).
+  const anahtar = `0|${f1.grup}|${f1.kalip}`;
+  await page.addInitScript((a) => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    if (!k.sinav)
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ ...k, sinav: { yds: { p: { [a]: "22222222.21222222.00000000." } } } }),
+      );
+  }, anahtar);
+  await page.goto("/app?mod=kovan-yds");
+  await page.getByTestId("yds-basla").click();
+  await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  await expect(page.getByTestId("hedef")).toHaveText(f1.yapraklar[1]!.turkce);
+  await expect(page.getByTestId("yaz-zorlandigin")).toHaveText("Oku'da zorlandığın cümle");
+  await expect(page.getByTestId("yaz-once-yanlis")).toHaveText("Önce yanlış yaptıkların gelir");
+  for (let i = 0; i < 3; i++) {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+  }
+  await page.getByTestId("yds-yaz-hepsi").click();
+  for (let i = 0; i < 5; i++) {
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+  }
+  await expect(page.getByTestId("yds-soru-turu")).toBeVisible();
+  // Oku'da 2. denemede → ana girdi zorlandığın; Defter'de Flower bağlantısı Öğren'i açar.
+  await page.getByTestId("nav-kovan").click();
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("1 girdi · 1 zorlandığın");
+  await page.getByTestId("petek-defter").click();
+  await page.getByTestId("defter-zorlandiklarim").click();
+  await expect(page.getByTestId("zor-neden")).toHaveText("Oku'da 2. denemede");
+  await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
+  await page.getByTestId("defter-flower").click();
+  await expect(page.getByTestId("ogren-adimi")).toBeVisible();
+});
+
+test("yds: Petek Defteri YDS'ye başlamamışta 'YDS çalıştıkça dolar', Profil'de satır yok", async ({ page }) => {
+  await page.goto("/app");
+  await page.getByTestId("nav-kovan").click();
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("YDS çalıştıkça dolar");
+  await page.getByTestId("petek-defter").click();
+  await expect(page.getByTestId("defter-bos")).toBeVisible();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("0");
+  await page.getByTestId("nav-profil").click();
+  await expect(page.getByTestId("istatistik-ac")).toBeVisible();
+  await expect(page.getByTestId("profil-defter")).toHaveCount(0);
 });

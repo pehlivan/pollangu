@@ -28,6 +28,8 @@ import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
+import { zorlukCevap, zorlukDoldur, zorlukYeniHata, type Defter, type ZorlukNedeni } from "@/lib/sinav/defter";
+import type { YdsVerisi } from "@/lib/sinav/yds";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
 import {
   TAM_BONUSU,
@@ -210,14 +212,28 @@ export const sinavCicekSonucu = (
 
 /**
  * Sınav Flower'ının bir turu bitti. Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Flower biter ve
- * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir.
+ * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir; Flower bitti mi döner.
  */
-export const sinavTurBitti = (flowerNo: number, anahtar: string, n: number) =>
+export function sinavTurBitti(flowerNo: number, anahtar: string, n: number): boolean {
   sinavGuncelle((s) =>
     s.b?.[flowerNo] || !ydsFlowerBittiMi(s.p, anahtar, n)
       ? s
       : { ...s, b: { ...s.b, [flowerNo]: gunNo(new Date()) }, t: bugunDizesi() },
   );
+  return oku().sinav?.yds?.b?.[flowerNo] !== undefined;
+}
+
+/** Petek Defteri: girdiler (yeniden) Zorlandıklarım'a girer (yeni hata ya da "Zorlandım" işareti). */
+export const sinavZorluk = (ids: string[], k: ZorlukNedeni) =>
+  sinavGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
+
+/** Zorlandıklarım tekrar kartı: "Hatırladım" (2 kez art arda → listeden çıkar) ya da "Tekrar et". */
+export const sinavZorlukCevap = (id: string, hatirladi: boolean) =>
+  sinavGuncelle((s) => zorlukCevap(s, id, hatirladi, gunNo(new Date())));
+
+/** İlerlemeden çıkan ama henüz yazılmamış otomatik zorlukları kaydeder (ilk görüldüğü gün). */
+export const sinavZorlukDoldur = (v: YdsVerisi, d: Defter) =>
+  sinavGuncelle((s) => zorlukDoldur(s, v, d, gunNo(new Date())));
 
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
@@ -288,6 +304,7 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sonRozet = "";
   let sinavYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonSinav = "";
+  let sinavZsiz = false;
 
   /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
   const gonder = (): Promise<void> => {
@@ -339,10 +356,25 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const sinav = JSON.stringify(oku().sinav?.yds ?? {});
     if (sinavYazici && sinav !== sonSinav && sinav !== "{}") {
       sonSinav = sinav;
+      // `z` (Zorlandıklarım) alanını tanımayan eski kural bütün belgeyi reddeder: o zaman z'siz
+      // yeniden dene ve bu oturumda z'yi buluta gönderme (z yerelde kalır, uygulama çalışmayı sürdürür).
+      const veri = JSON.parse(sinav) as Record<string, unknown>;
+      const zsiz = () => {
+        const { z: _z, ...geri } = veri;
+        void _z;
+        return geri;
+      };
+      const yaz = sinavYazici;
       yazmalar.push(
-        sinavYazici(JSON.parse(sinav)).catch(() => {
-          sonSinav = "";
-        }),
+        (sinavZsiz ? yaz(zsiz()) : yaz(veri))
+          .catch((e) => {
+            if (sinavZsiz || !("z" in veri)) throw e;
+            sinavZsiz = true;
+            return yaz(zsiz());
+          })
+          .catch(() => {
+            sonSinav = "";
+          }),
       );
     }
     return Promise.all(yazmalar).then(() => {});

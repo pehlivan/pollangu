@@ -68,6 +68,7 @@ import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
+import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
 import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -105,7 +106,9 @@ type Ekran =
   | { ad: "yds" }
   | { ad: "ydsFlower"; no: number; tur: number; ogren?: boolean }
   | { ad: "ydsTur"; no: number; tur: number }
-  | { ad: "ydsHasat" };
+  | { ad: "ydsHasat" }
+  | { ad: "defter" }
+  | { ad: "zorlandiklarim" };
 
 type Sekme = "kovan" | "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
@@ -125,6 +128,8 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   ydsFlower: "kovan",
   ydsTur: "kovan",
   ydsHasat: "kovan",
+  defter: "kovan",
+  zorlandiklarim: "kovan",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
@@ -654,7 +659,30 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           </Suspense>
         );
       case "kovan":
-        return <KovanEkrani onSinavlar={() => git({ ad: "sinavlar" })} />;
+        return (
+          <KovanEkrani
+            kayit={kayit}
+            onSinavlar={() => git({ ad: "sinavlar" })}
+            onDefter={() => git({ ad: "defter" })}
+          />
+        );
+      case "defter":
+        return (
+          <Suspense fallback={<p className="sub">Petek Defteri hazırlanıyor…</p>}>
+            <PetekDefteri
+              kayit={kayit}
+              onGeri={() => git({ ad: "kovan" })}
+              onFlower={(no) => ydsGit("ydsFlower", no, true)}
+              onZorlandiklarim={() => git({ ad: "zorlandiklarim" })}
+            />
+          </Suspense>
+        );
+      case "zorlandiklarim":
+        return (
+          <Suspense fallback={<p className="sub">Zorlandıklarım hazırlanıyor…</p>}>
+            <Zorlandiklarim kayit={kayit} onGeri={() => git({ ad: "defter" })} />
+          </Suspense>
+        );
       case "sinavlar":
         return <SinavlarEkrani onGeri={() => git({ ad: "kovan" })} onYds={() => git({ ad: "yds" })} />;
       case "yds":
@@ -736,6 +764,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             onKelimeler={() => git({ ad: "kelimeler" })}
             onRozetler={() => git({ ad: "rozetler" })}
             onIstatistik={() => git({ ad: "istatistik" })}
+            onDefter={() => git({ ad: "defter" })}
             onYenilikler={() => setYenilik("tumu")}
             onAvatar={() => setAvatarSec(true)}
             onLig={() => git({ ad: "lig" })}
@@ -1338,6 +1367,7 @@ function Profil({
   onKelimeler,
   onRozetler,
   onIstatistik,
+  onDefter,
   onYenilikler,
   onAvatar,
   onLig,
@@ -1345,6 +1375,7 @@ function Profil({
   onKelimeler: () => void;
   onRozetler: () => void;
   onIstatistik: () => void;
+  onDefter: () => void;
   onYenilikler: () => void;
   onAvatar: () => void;
   onLig: () => void;
@@ -1406,6 +1437,7 @@ function Profil({
           </span>
         </button>
         <IstatistikKarti kayit={kayit} onAc={onIstatistik} />
+        <DefterProfilKarti kayit={kayit} onAc={onDefter} />
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         {hesap && <BildirimKarti uid={hesap.uid} />}
         <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">
