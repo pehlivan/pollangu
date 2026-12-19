@@ -29,7 +29,15 @@ import {
   sinavDogru,
   xpDus,
 } from "./depo";
-import { ydsAdimDurumu, type SinavIlerlemesi, type YdsAdimi } from "@/lib/sinav/ilerleme";
+import {
+  okumadaZorlanan,
+  ydsAdimDurumu,
+  ydsYazSirasi,
+  YDS_YAZ_ZORUNLU,
+  type SinavIlerlemesi,
+  type YdsAdimi,
+} from "@/lib/sinav/ilerleme";
+import { gunNo } from "@/lib/ogrenme/gunluk";
 import { notParcalari, type YdsNotu } from "@/lib/sinav/yds";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
@@ -104,8 +112,10 @@ export type SinavDersi = {
   /** Üst etiket: "YDS • Flower 40 / 90". */
   etiket: string;
   ilerleme: SinavIlerlemesi;
-  /** Tur (8 yaprak) bitti; Flower'ın bütün adımları tamamsa Soru Turu açılır. */
-  onTurBitti: () => void;
+  /** Flower no (Yaz sırasının tohumu). */
+  flowerNo: number;
+  /** Tur bitti; Flower'ın bütün adımları tamamsa Soru Turu açılır. Flower bitti mi döner. */
+  onTurBitti: () => boolean;
   /** Öğren adımıyla başla ("Flower'ı hatırla"). */
   ogrenIle?: boolean;
   /** Öğren adımında cümlenin altında gösterilen "Kalıbın kuralı". */
@@ -179,7 +189,6 @@ function Oyun({
   const tanisUzun = ogeler.some((o) => o.kelime.replace(/\p{M}/gu, "").length > 24);
   const N = ogeler.length;
 
-  const [sira] = useState(() => karistir(ogeler.map((_, i) => i)));
   const [slot] = useState(() => yaprakSirasi(N));
   const [idx, setIdx] = useState(0);
   const [acilan, setAcilan] = useState<number[]>([]);
@@ -195,6 +204,19 @@ function Oyun({
     const b = m === "speaking" && konusmaYok ? "writing" : m;
     return beceriAdimlari.includes(b) ? b : beceriAdimlari[0]!;
   });
+  // Yaprak sırası. YDS Yaz adımında önce Oku'da zorlanılanlar, sonra tohumlu karışık (ilerleme.ts).
+  const yazSirasi = () =>
+    ydsYazSirasi(ilerleme.puan, cicekAnahtari(sv, kalip), N, sinav?.flowerNo ?? k + 1, gunNo(new Date()));
+  const [sira, setSira] = useState(() =>
+    adimDurumu && mod === "writing" ? yazSirasi() : karistir(ogeler.map((_, i) => i)),
+  );
+  // YDS Yaz: ilk 3 cümle zorunlu; sonra ara ekran ("Soru Turu" ya da "Hepsini yaz").
+  const yazZorunlu = Math.min(YDS_YAZ_ZORUNLU, N);
+  const yazModu = !!adimDurumu && mod === "writing";
+  const [yazHepsi, setYazHepsi] = useState(false);
+  const [yazAra, setYazAra] = useState(false);
+  // Oku'da zorlanılan yapraklar (Yaz'da önce gelir, etiketlenir).
+  const [zorlanilan] = useState(() => (adimDurumu ? okumadaZorlanan(ilerleme.puan, cicekAnahtari(sv, kalip), N) : []));
   // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
   // Mikrofon ve tanışma yine yalnız sesli derste.
   const okumaSesi = sesli || mod === "reading";
@@ -353,11 +375,18 @@ function Oyun({
         okunus: o.okunus,
         alt: o.alternatif,
       });
-    if (idx + 1 >= N)
+    // YDS Yaz: 3. cümleden sonra ara ekran; "Hepsini yaz" ile kalanlar bitince doğrudan Soru Turu.
+    if (sinav && yazModu && !yazHepsi && idx + 1 === yazZorunlu && N > yazZorunlu)
+      sonra(() => {
+        sinav.onTurBitti();
+        setYazAra(true);
+      }, 1700);
+    else if (idx + 1 >= N)
       sonra(() => {
         if (sinav) {
-          sinav.onTurBitti();
-          setBitti(true);
+          const flowerBitti = sinav.onTurBitti();
+          if (yazModu && yazHepsi && flowerBitti) sinav.onSoruTuru();
+          else setBitti(true);
           return;
         }
         dersSonuRozetDenetle(paket, secenek);
@@ -566,6 +595,57 @@ function Oyun({
     return () => document.removeEventListener("keydown", f);
   }, []);
 
+  if (yazAra && sinav) {
+    // YDS Yaz: 3 zorunlu cümle bitti. Flower tamamsa Soru Turu'na geç ya da kalanları yaz.
+    const d = ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
+    const tamam = Object.values(d).every(Boolean);
+    const eksik = beceriAdimlari.find((b) => !d[b as YdsAdimi]);
+    const kalan = N - acilan.length;
+    return (
+      <div className="gwrap kb-bitti">
+        <div className="scard yaz-ara" data-testid="yds-yaz-bitti">
+          <ol className="yaz-adimlar" aria-label="Adımlar">
+            <li className={d.ogren ? "tamam" : ""}>Öğren{d.ogren && " ✓"}</li>
+            <li className={d.reading ? "tamam" : ""}>Oku{d.reading && " ✓"}</li>
+            <li className="tamam">
+              Yaz {yazZorunlu}/{yazZorunlu}
+            </li>
+          </ol>
+          <Image
+            src="/img/kovan/vizi-cheer.svg"
+            alt="Vızı tebrik ediyor"
+            width={120}
+            height={120}
+            unoptimized
+            style={{ margin: "0 auto" }}
+          />
+          <h2>{yazZorunlu} cümleyi yazdın!</h2>
+          {tamam ? (
+            <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-yaz-soru-turu">
+              Sonraki aşamaya geç: Soru Turu
+            </button>
+          ) : (
+            <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
+              {eksik ? `${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →` : "Devam et →"}
+            </button>
+          )}
+          <button
+            className="btn pink"
+            onClick={() => {
+              setYazHepsi(true);
+              setYazAra(false);
+              setGeri(null);
+            }}
+            data-testid="yds-yaz-hepsi"
+          >
+            Hepsini yaz ({kalan} cümle kaldı)
+          </button>
+          <p className="yaz-ara-not">Kalan cümleleri istediğin zaman bu Flower&apos;dan yazabilirsin.</p>
+        </div>
+      </div>
+    );
+  }
+
   if (bitti && sinav) {
     // YDS: Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Soru Turu; değilse sıradaki adım.
     const d = ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
@@ -588,7 +668,7 @@ function Oyun({
               </>
             ) : (
               <>
-                Flower&apos;ın bitmesi için her yaprağın Öğren, Oku ve Yaz adımlarından doğru geçmesi gerekir.
+                Flower&apos;ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az {yazZorunlu} cümlenin de Yaz adımından geçmesi gerekir.
                 {eksik && ` Sıradaki: ${YDS_ADIM_ADI[eksik as YdsAdimi]}.`}
               </>
             )}
@@ -708,6 +788,15 @@ function Oyun({
       return;
     }
     setOgren(false);
+    // YDS Yaz'a geçerken sıra yeniden kurulur: önce Oku'da zorlanılanlar.
+    if (adimDurumu && m === "writing" && mod !== "writing") {
+      setSira(yazSirasi());
+      setIdx(0);
+      setAcilan([]);
+      setYazHepsi(false);
+      setYazAra(false);
+      setGeri(null);
+    }
     modSec(m);
   };
   const chipDuzeni = okunusDuzeni(dil, sv, k, "chip");
@@ -741,15 +830,27 @@ function Oyun({
             ? `${dinlenen.length} / ${N} Yaprak Dinlendi`
             : ogren
               ? `${Math.min(ogrenSira + 1, N)} / ${N} Cümle`
-              : `${acilan.length} / ${N} Yaprak Doldu`}
+              : yazModu && !yazHepsi && N > yazZorunlu
+                ? `Yaz · ${Math.min(acilan.length, yazZorunlu)} / ${yazZorunlu} zorunlu cümle`
+                : `${acilan.length} / ${N} Yaprak Doldu`}
         </div>
         <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
         <p className="gsub">
           {tanisma ? "Yapraklara dokun, dinle" : ogren ? "Cümleleri sırayla gör, kalıbı tanı" : ALT_BASLIK[mod]}
         </p>
+        {yazModu && !ogren && idx === 0 && zorlanilan.length > 0 && (
+          <p className="yaz-bilgi" data-testid="yaz-once-yanlis">
+            Önce Oku&apos;da yanlış yaptıkların gelir.
+          </p>
+        )}
         {!tanisma && !ogren && (
           <div className="tcard">
             <div>
+              {yazModu && bitmedi && zorlanilan.includes(sira[idx]!) && (
+                <p className="yaz-zor" data-testid="yaz-zorlandigin">
+                  Oku&apos;da zorlandığın cümle
+                </p>
+              )}
               {simdiki.karsi && bitmedi && (
                 <p className="karsi-taraf" lang={dil} data-testid="karsi-taraf">
                   💬 {simdiki.karsi}

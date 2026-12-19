@@ -238,6 +238,7 @@ export function YdsFlower(p: {
       sinav={{
         etiket: `YDS • Flower ${p.no} / ${v.flowerlar.length}`,
         ilerleme: p.kayit.sinav?.yds ?? {},
+        flowerNo: p.no,
         onTurBitti: () => sinavTurBitti(p.no, cicekAnahtari(SINAV_SEVIYESI, kalip), kalip.ogeler.length),
         ogrenIle: p.ogren,
         not: notlar.get(p.no),

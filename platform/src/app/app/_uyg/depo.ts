@@ -210,14 +210,16 @@ export const sinavCicekSonucu = (
 
 /**
  * Sınav Flower'ının bir turu bitti. Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Flower biter ve
- * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir.
+ * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir; Flower bitti mi döner.
  */
-export const sinavTurBitti = (flowerNo: number, anahtar: string, n: number) =>
+export function sinavTurBitti(flowerNo: number, anahtar: string, n: number): boolean {
   sinavGuncelle((s) =>
     s.b?.[flowerNo] || !ydsFlowerBittiMi(s.p, anahtar, n)
       ? s
       : { ...s, b: { ...s.b, [flowerNo]: gunNo(new Date()) }, t: bugunDizesi() },
   );
+  return oku().sinav?.yds?.b?.[flowerNo] !== undefined;
+}
 
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
