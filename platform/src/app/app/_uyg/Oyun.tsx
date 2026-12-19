@@ -30,6 +30,7 @@ import {
   xpDus,
 } from "./depo";
 import { ydsAdimDurumu, type SinavIlerlemesi, type YdsAdimi } from "@/lib/sinav/ilerleme";
+import { notParcalari, type YdsNotu } from "@/lib/sinav/yds";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -107,6 +108,8 @@ export type SinavDersi = {
   onTurBitti: () => void;
   /** Öğren adımıyla başla ("Flower'ı hatırla"). */
   ogrenIle?: boolean;
+  /** Öğren adımında cümlenin altında gösterilen "Kalıbın kuralı". */
+  not?: YdsNotu;
   onSoruTuru: () => void;
   onTekrar: () => void;
   onGeri: () => void;
@@ -164,7 +167,7 @@ function Oyun({
   const kalip = seviye.kaliplar[k]!;
   const ogrenVar = adimlar.includes("ogren");
   const beceriAdimlari = adimlar.filter((a): a is Beceri => a !== "ogren");
-  // Dinleme ya da konuşma yoksa (YDS) ders sessizdir: okuma sesi, mikrofon ve tanışma yok.
+  // Dinleme ya da konuşma yoksa (YDS) mikrofon ve tanışma yok; ses yalnız Oku adımında (okumaSesi).
   const sesli = beceriAdimlari.includes("listening") || beceriAdimlari.includes("speaking");
   // Puan ve tamamlanan yapraklar: sınavda sınav ilerlemesinden, yoksa dil kursundan.
   const ilerleme = sinav ? { xp: 0, done: sinav.ilerleme.d ?? {}, puan: sinav.ilerleme.p } : kayit;
@@ -192,6 +195,9 @@ function Oyun({
     const b = m === "speaking" && konusmaYok ? "writing" : m;
     return beceriAdimlari.includes(b) ? b : beceriAdimlari[0]!;
   });
+  // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
+  // Mikrofon ve tanışma yine yalnız sesli derste.
+  const okumaSesi = sesli || mod === "reading";
   // Öğren adımı: 8 cümle sırayla gösterilir (puansız); hepsi görülünce Oku açılır.
   const [ogren, setOgren] = useState(() => !!adimDurumu && (!!sinav?.ogrenIle || !adimDurumu.ogren));
   const [ogrenSira, setOgrenSira] = useState(0);
@@ -331,7 +337,7 @@ function Oyun({
       setKazanc((g) => g + xp + bonus + tb);
       // Doğru cümle geri okunur (öğrenci doğru telaffuzu duyar). Konuşmada mikrofon bırakılınca okunur:
       // iPhone mikrofonu kapatırken hemen başlayan sesi çalmıyor. Sıradaki "Söyle" bekleyen okumayı iptal eder.
-      if (kayit.auto !== false && sesli) {
+      if (kayit.auto !== false && okumaSesi) {
         setOnayOkunuyor(true);
         const oku = () => soyle(tam, ses, () => setOnayOkunuyor(false));
         if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
@@ -551,7 +557,7 @@ function Oyun({
     klavye.current = (e) => {
       if (bitti || tanisma || /INPUT|TEXTAREA/.test((e.target as HTMLElement | null)?.tagName ?? "")) return;
       if (/^[1-9]$/.test(e.key)) sec(+e.key - 1);
-      else if (e.key.toLowerCase() === "r" && sesli) dinlet();
+      else if (e.key.toLowerCase() === "r" && okumaSesi) dinlet();
     };
   });
   useEffect(() => {
@@ -754,7 +760,7 @@ function Oyun({
                 {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
               </p>
             </div>
-            {sesli && (
+            {okumaSesi && (
               <>
                 <button className="lbtn" onClick={dinlet} aria-label="Dinle">
                   <span className="bars">
@@ -801,6 +807,7 @@ function Oyun({
           sira={ogrenSira}
           dil={dil}
           gorulmus={!!adimDurumu?.ogren}
+          not={sinav?.not}
           onGor={(i) => sinavCicekSonucu(sv, kalip, i, "listening", 2)}
           onSonraki={() => setOgrenSira((x) => x + 1)}
           onBitti={() => {
@@ -1041,6 +1048,7 @@ function OgrenAdimi(p: {
   sira: number;
   dil: string;
   gorulmus: boolean;
+  not?: YdsNotu;
   onGor: (i: number) => void;
   onSonraki: () => void;
   onBitti: () => void;
@@ -1091,7 +1099,61 @@ function OgrenAdimi(p: {
           </button>
         )}
       </div>
+      {p.not && <KalipKurali not={p.not} />}
     </div>
+  );
+}
+
+/** Not metni: `*…*` arası İngilizce (lang="en", İ/I kuralı) ve vurgulu. */
+function NotMetni({ metin }: { metin: string }) {
+  return (
+    <>
+      {notParcalari(metin).map((p, i) =>
+        p.en ? (
+          <em key={i} lang="en">
+            {p.metin}
+          </em>
+        ) : (
+          p.metin
+        ),
+      )}
+    </>
+  );
+}
+
+/** YDS Öğren adımı: kalıbın kuralı, yapısı, tuzakları ve sınavda nasıl sorulduğu. */
+function KalipKurali({ not }: { not: YdsNotu }) {
+  return (
+    <section className="kural-kart" data-testid="kalip-kurali" aria-label="Kalıbın kuralı">
+      <h3>📘 Kalıbın kuralı</h3>
+      <p className="kural-ana">
+        <NotMetni metin={not.kural} />
+      </p>
+      <div className="kural-yapi">
+        <small>YAPI</small>
+        {not.yapi.split(/\s+\|\s+/).map((y, i) => (
+          <code key={i} lang="en">
+            {y}
+          </code>
+        ))}
+      </div>
+      <div className="kural-dikkat">
+        <small>⚠️ DİKKAT</small>
+        <ul>
+          {not.dikkat.map((d, i) => (
+            <li key={i}>
+              <NotMetni metin={d} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="kural-sinav">
+        <small>🎯 SINAVDA</small>
+        <p>
+          <NotMetni metin={not.sinavda} />
+        </p>
+      </div>
+    </section>
   );
 }
 

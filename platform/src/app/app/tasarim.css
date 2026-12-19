@@ -139,12 +139,15 @@
     center / contain no-repeat;
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
-.pl-uyg .btn:hover {
-  filter: brightness(1.04);
-  transform: translateY(-2px);
-}
-.pl-uyg .btn:hover::after {
-  transform: rotate(-14deg) scale(1.1);
+/* Kalkma yalnız fareli cihazda: dokunmatikte hover yapışır; imleç kenardaysa düğme kalkıp iner, titrer. */
+@media (hover: hover) {
+  .pl-uyg .btn:hover {
+    filter: brightness(1.04);
+    transform: translateY(-2px);
+  }
+  .pl-uyg .btn:hover::after {
+    transform: rotate(-14deg) scale(1.1);
+  }
 }
 .pl-uyg .btn:active {
   transform: translateY(4px);

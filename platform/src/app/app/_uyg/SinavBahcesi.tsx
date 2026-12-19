@@ -30,6 +30,7 @@ import {
   YDS_BOLUMLERI,
   YDS_SINAV_TARIHI,
   ydsSeviyesi,
+  ydsNotlariYukle,
   ydsYukle,
   SIKLAR,
   type Sik,
@@ -218,6 +219,7 @@ export function YdsFlower(p: {
   ogren?: boolean;
 }) {
   const v = use(ydsYukle());
+  const notlar = use(ydsNotlariYukle());
   const { seviye, paket } = ydsDersi(v);
   const kalip = seviye.kaliplar[p.no - 1]!;
   const yok = () => {};
@@ -238,6 +240,7 @@ export function YdsFlower(p: {
         ilerleme: p.kayit.sinav?.yds ?? {},
         onTurBitti: () => sinavTurBitti(p.no, cicekAnahtari(SINAV_SEVIYESI, kalip), kalip.ogeler.length),
         ogrenIle: p.ogren,
+        not: notlar.get(p.no),
         onSoruTuru: p.onSoruTuru,
         onTekrar: p.onTekrar,
         onGeri: p.onGeri,

@@ -31,6 +31,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+const sesSayaci = (page: Page) =>
+  page.evaluate(() => {
+    const w = window as unknown as { __mikrofon: number; __tanima: number; __ses: number };
+    return { mikrofon: w.__mikrofon, tanima: w.__tanima, ses: w.__ses };
+  });
+
 const f1 = flowers[0]!;
 const cevap = new Map(f1.yapraklar.map((y) => [y.turkce, y.kelime]));
 const tumu = (s: string) => new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
@@ -64,6 +70,13 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await expect(page.getByRole("tab")).toHaveText(["1 · Öğren", "2 · Oku", "3 · Yaz"]);
   await expect(page.getByRole("tab", { name: "2 · Oku" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Dinle", exact: true })).toHaveCount(0);
+  // Kalıbın kuralı: kural, yapı, dikkat ve sınavda; İngilizce parçalar lang="en".
+  const kural = page.getByTestId("kalip-kurali");
+  await expect(kural).toContainText("Kalıbın kuralı");
+  await expect(kural).toContainText("YAPI");
+  await expect(kural).toContainText("DİKKAT");
+  await expect(kural).toContainText("SINAVDA");
+  await expect(kural.locator('em[lang="en"]').first()).toHaveText("due to");
   for (let i = 0; i < 8; i++) {
     await expect(page.getByTestId("ogren-cumle")).toHaveText(f1.yapraklar[i]!.tam);
     await expect(page.getByTestId("ogren-cumle")).toHaveAttribute("lang", "en");
@@ -71,8 +84,15 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
     await page.getByTestId(i < 7 ? "ogren-sonraki" : "ogren-bitti").click();
   }
 
-  // 2 · Oku: doğru yaprağı seç.
+  // Öğren adımı sessiz.
+  expect(await sesSayaci(page)).toEqual({ mikrofon: 0, tanima: 0, ses: 0 });
+
+  // 2 · Oku: doğru yaprağı seç. Normal Flower'lardaki gibi ses var: Listen, 🐢 ve doğru cevap okunur.
   await expect(page.getByRole("tab", { name: /Oku/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("button", { name: "Dinle", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Yavaş dinle" })).toBeVisible();
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
+  await expect.poll(async () => (await sesSayaci(page)).ses).toBeGreaterThan(0);
   for (let i = 0; i < 8; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     await page
@@ -85,9 +105,14 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await expect(page.getByTestId("yds-flower-bitti")).toContainText("Oku adımını bitirdin");
   await page.getByTestId("yds-sonraki-adim").click();
 
-  // 3 · Yaz
+  const okuSesi = (await sesSayaci(page)).ses;
+  // Listen + doğru cevapların okunuşu (hızlı tıklamada bir önceki okuma iptal olabilir).
+  expect(okuSesi).toBeGreaterThan(1);
+
+  // 3 · Yaz: sessiz.
   // (Telefonda yazarken sekmeler gizlenir; yazma kutusu görünür.)
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Dinle", exact: true })).toHaveCount(0);
   for (let i = 0; i < 8; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
@@ -133,11 +158,8 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   expect(kayit.streak?.n ?? 0).toBe(0);
   expect(Object.keys(kayit.sinav.yds.c)).toHaveLength(qs.length);
   expect(kayit.sinav.yds.b["1"]).toBeTruthy();
-  const sayac = await page.evaluate(() => {
-    const w = window as unknown as { __mikrofon: number; __tanima: number; __ses: number };
-    return { mikrofon: w.__mikrofon, tanima: w.__tanima, ses: w.__ses };
-  });
-  expect(sayac).toEqual({ mikrofon: 0, tanima: 0, ses: 0 });
+  // Mikrofon ve konuşma tanıma hiç; ses yalnız Oku adımında.
+  expect(await sesSayaci(page)).toEqual({ mikrofon: 0, tanima: 0, ses: okuSesi });
   expect(hatalar).toEqual([]);
 });
 
