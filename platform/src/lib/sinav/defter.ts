@@ -21,10 +21,12 @@ import type { YdsVerisi } from "./yds";
  * Bir girdinin deftere girmesi için ayrıca bir şey kaydedilmez; ilerlemeden (p, c) hesaplanır:
  * ana girdi (kaynak "flower") o Flower'ın Öğren adımı bitince, ek girdi (kaynak "soru-turu") o
  * Flower'ın Soru Turu bitince. "Zorlandıklarım" ise ilerlemenin `z` alanında durur.
+ * Yaprak girdileri (kaynak "yaprak", icerik/yds/defter-yapraklar.json): Flower'ın yapraklarındaki
+ * kelime ve öbekler; Öğren adımı bitince toplanır, Zorlandıklarım'a yalnız "Zorlandım" ile girer.
  */
 
 const GirdiSema = z.object({
-  /** Kalıcı kimlik: ana girdiler f001–f090, ek girdiler w-<slug>. */
+  /** Kalıcı kimlik: ana girdiler f001–f090, ek girdiler w-<slug>, yaprak girdileri y-<slug>. */
   id: z.string().trim().min(1),
   /** Tür anahtarı; tanınmayan tür "Diğer" altında gösterilir. */
   tur: z.string().trim().min(1),
@@ -32,42 +34,59 @@ const GirdiSema = z.object({
   /** Türkçe karşılık; dilbilgisi/kalıp girdilerinde olmayabilir (yerine açıklama gösterilir). */
   tr: z.string().trim().min(1).optional(),
   aciklama: z.string().trim().min(1).optional(),
+  /** Sözcük türü (isim, fiil, sıfat…); yaprak girdilerinde. */
+  sozcuk: z.string().trim().min(1).optional(),
   ornek: z.string().trim().min(1).optional(),
   ornek_tr: z.string().trim().min(1).optional(),
   flower: z.number().int().min(1),
-  kaynak: z.enum(["flower", "soru-turu"]),
+  kaynak: z.enum(["flower", "soru-turu", "yaprak"]),
 });
 
 const DefterSema = z.object({
   surum: z.number().int().min(1),
   guncelleme: z.string(),
-  turler: z.record(z.string(), z.string()),
+  turler: z.record(z.string(), z.string()).default({}),
   girdiler: z.array(z.unknown()),
 });
 
 export type DefterGirdisi = z.infer<typeof GirdiSema>;
 export type Defter = { surum: number; turler: Record<string, string>; girdiler: DefterGirdisi[] };
 
-/** Ham defteri süzer: bozuk girdi atlanır (uygulama çökmez), aynı id ikinci kez gelirse ilki kalır. */
-export function defterDogrula(ham: unknown): Defter {
+/** Yaprak girdilerinin türü (defter.json'da yoksa). */
+const EK_TURLER: Record<string, string> = { obek: "Kelime öbeği" };
+const KAYNAK_SIRASI = { flower: 0, "soru-turu": 1, yaprak: 2 } as const;
+
+/**
+ * Ham defteri (ve yaprak girdilerini) süzer: bozuk girdi atlanır (uygulama çökmez), aynı id ikinci
+ * kez gelirse ilki kalır. Girdiler Flower'a göre, Flower içinde ana girdi önce sıralanır.
+ */
+export function defterDogrula(ham: unknown, yapraklar?: unknown): Defter {
   const d = DefterSema.parse(ham);
+  const ek = yapraklar === undefined ? null : DefterSema.parse(yapraklar);
   const gorulen = new Set<string>();
   const girdiler: DefterGirdisi[] = [];
-  for (const g of d.girdiler) {
+  for (const g of [...d.girdiler, ...(ek?.girdiler ?? [])]) {
     const r = GirdiSema.safeParse(g);
     if (!r.success || gorulen.has(r.data.id)) continue;
     gorulen.add(r.data.id);
     girdiler.push(r.data);
   }
-  return { surum: d.surum, turler: d.turler, girdiler };
+  girdiler.sort((a, b) => a.flower - b.flower || KAYNAK_SIRASI[a.kaynak] - KAYNAK_SIRASI[b.kaynak]);
+  // defter.json'daki türler önce (çip sırası), yaprak türleri sona.
+  const turler = { ...d.turler };
+  for (const [k, ad] of Object.entries({ ...EK_TURLER, ...ek?.turler })) turler[k] ??= ad;
+  return { surum: d.surum, turler, girdiler };
 }
 
 let yukleniyor: Promise<Defter> | null = null;
 
 /** Defteri bir kez (tembel) yükler. */
 export function defterYukle(): Promise<Defter> {
-  yukleniyor ??= import("../../../icerik/yds/defter.json").then(
-    (d) => defterDogrula(d.default),
+  yukleniyor ??= Promise.all([
+    import("../../../icerik/yds/defter.json"),
+    import("../../../icerik/yds/defter-yapraklar.json"),
+  ]).then(
+    ([d, y]) => defterDogrula(d.default, y.default),
     (e) => {
       yukleniyor = null;
       throw e;
@@ -107,7 +126,7 @@ export function toplananlar(s: SinavIlerlemesi, v: YdsVerisi, d: Defter): Defter
     }
     return turBitti.get(no)!;
   };
-  return d.girdiler.filter((g) => (g.kaynak === "flower" ? ogrenMi(g.flower) : turMu(g.flower)));
+  return d.girdiler.filter((g) => (g.kaynak === "soru-turu" ? turMu(g.flower) : ogrenMi(g.flower)));
 }
 
 /* ---------- Zorlandıklarım ---------- */
@@ -119,13 +138,15 @@ export const NEDEN_METNI: Record<ZorlukNedeni, string> = {
 };
 
 /**
- * İlerlemeden çıkan otomatik zorluklar: Soru Turu'nda yanlış cevap verilen Flower'ın girdileri ("s"),
- * Oku'da ikinci denemede doğru yapılan Flower'ın ana girdisi ("o").
+ * İlerlemeden çıkan otomatik zorluklar: Soru Turu'nda yanlış cevap verilen Flower'ın ana ve Soru Turu
+ * girdileri ("s"), Oku'da ikinci denemede doğru yapılan Flower'ın ana girdisi ("o"). Yaprak girdileri
+ * otomatik girmez (her yanlışta onlarca kelime dolmasın); yalnız "Zorlandım" ile.
  */
 export function otomatikZorluklar(s: SinavIlerlemesi, v: YdsVerisi, d: Defter): Map<string, ZorlukNedeni> {
   const yanlis = new Set(v.sorular.filter((q) => s.c?.[q.id]?.[1] === "0").map((q) => q.flower));
   const o = new Map<string, ZorlukNedeni>();
   for (const g of d.girdiler) {
+    if (g.kaynak === "yaprak") continue;
     if (yanlis.has(g.flower)) o.set(g.id, "s");
     else if (g.kaynak === "flower") {
       const f = v.flowerlar.find((x) => x.no === g.flower);
@@ -192,8 +213,9 @@ export function zorlandiklarim(
   });
 }
 
-/** Ana girdi (Flower'ın kalıbı) ve o Flower'ın bütün girdileri. */
-export const flowerGirdileri = (d: Defter, no: number): DefterGirdisi[] => d.girdiler.filter((g) => g.flower === no);
+/** Ana girdi (Flower'ın kalıbı) ve o Flower'ın Soru Turu girdileri (yaprak girdileri hariç). */
+export const flowerGirdileri = (d: Defter, no: number): DefterGirdisi[] =>
+  d.girdiler.filter((g) => g.flower === no && g.kaynak !== "yaprak");
 export const anaGirdi = (d: Defter, no: number): DefterGirdisi | undefined =>
   d.girdiler.find((g) => g.flower === no && g.kaynak === "flower");
 
