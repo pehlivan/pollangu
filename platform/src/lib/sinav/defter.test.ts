@@ -11,6 +11,7 @@ import {
   otomatikZorluklar,
   toplananlar,
   turEtiketi,
+  sayiEki,
   ydsBasladiMi,
   zorlandiklarim,
   zorlukCevap,
@@ -41,14 +42,18 @@ describe("Petek Defteri verisi", () => {
 
   it("büyümeye açık: bozuk girdi atlanır, aynı id tek kalır, bilinmeyen tür 'Diğer'", () => {
     const ham = structuredClone(defterHam) as { girdiler: unknown[] };
-    ham.girdiler.push({ id: "x" }, { ...defterHam.girdiler[0], tr: "kopya" }, {
-      id: "w-yeni",
-      tur: "deyim",
-      en: "a piece of cake",
-      tr: "çocuk oyuncağı",
-      flower: 2,
-      kaynak: "soru-turu",
-    });
+    ham.girdiler.push(
+      { id: "x" },
+      { ...defterHam.girdiler[0], tr: "kopya" },
+      {
+        id: "w-yeni",
+        tur: "deyim",
+        en: "a piece of cake",
+        tr: "çocuk oyuncağı",
+        flower: 2,
+        kaynak: "soru-turu",
+      },
+    );
     const y = defterDogrula(ham);
     expect(y.girdiler.length).toBe(defterHam.girdiler.length + 1);
     expect(y.girdiler[0]!.tr).toBe(defterHam.girdiler[0]!.tr);
@@ -65,7 +70,11 @@ describe("Toplanan girdiler", () => {
     const ek = d.girdiler.filter((g) => g.flower === 13 && g.kaynak === "soru-turu");
     expect(ek.length).toBeGreaterThan(0);
     const s2: SinavIlerlemesi = { ...s1, c: turCevaplari(13, true) };
-    expect(toplananlar(s2, v, d).map((g) => g.id).sort()).toEqual(["f013", ...ek.map((g) => g.id)].sort());
+    expect(
+      toplananlar(s2, v, d)
+        .map((g) => g.id)
+        .sort(),
+    ).toEqual(["f013", ...ek.map((g) => g.id)].sort());
   });
 
   it("arama İngilizce ve Türkçe, büyük/küçük harf duyarsız", () => {
@@ -137,4 +146,24 @@ describe("Zorlandıklarım", () => {
     const s = zorlukYeniHata({}, ids, "m", 1);
     expect(Object.keys(s.z!)).toHaveLength(ZORLUK_AZAMI);
   });
+});
+
+it("sayı eki", () => {
+  expect([0, 1, 2, 3, 6, 9, 10, 20, 40, 41, 60, 90, 100, 138, 200].map(sayiEki)).toEqual([
+    "0'ı",
+    "1'i",
+    "2'si",
+    "3'ü",
+    "6'sı",
+    "9'u",
+    "10'u",
+    "20'si",
+    "40'ı",
+    "41'i",
+    "60'ı",
+    "90'ı",
+    "100'ü",
+    "138'i",
+    "200'ü",
+  ]);
 });

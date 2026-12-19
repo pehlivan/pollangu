@@ -199,3 +199,11 @@ export function defterAra(girdiler: DefterGirdisi[], sorgu: string): DefterGirdi
     (g) => e(g.en).includes(qe) || k(g.tr).includes(q) || k(g.aciklama).includes(q) || e(g.ornek).includes(qe),
   );
 }
+
+/** Sayıya 3. tekil iyelik eki: 41'i, 40'ı, 6'sı, 3'ü, 0'ı ("Toplanan 138 girdiden 41'i"). */
+export function sayiEki(n: number): string {
+  const birler = ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
+  const onlar = ["", "u", "si", "u", "ı", "si", "ı", "i", "i", "ı"];
+  const ek = n === 0 ? "ı" : n % 10 ? birler[n % 10]! : n % 100 ? onlar[(n % 100) / 10]! : n % 1000 ? "ü" : "i";
+  return `${n}'${ek}`;
+}

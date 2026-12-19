@@ -689,3 +689,232 @@
   font-size: 0.9rem;
   color: #6b7f83;
 }
+
+/* Petek Defteri ve Zorlandıklarım (Kovan) */
+.pl-uyg {
+  .pd-ekran {
+    gap: 10px;
+  }
+  .pd-ust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .pd-zor-dugme,
+  .pd-toplanan {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 16px;
+    text-align: left;
+    font: inherit;
+  }
+  .pd-zor-dugme {
+    background: #f27ba5;
+    color: #fff;
+    cursor: pointer;
+  }
+  .pd-toplanan {
+    background: #fff;
+    color: #183238;
+  }
+  .pd-zor-dugme b,
+  .pd-toplanan b {
+    font-size: 1rem;
+  }
+  .pd-zor-dugme small,
+  .pd-toplanan small {
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .pd-toplanan small {
+    color: #4a6268;
+  }
+  .pd-ara {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 2px solid #e6dccb;
+    border-radius: 14px;
+    background: #fff;
+    color: #183238;
+    font: inherit;
+  }
+  .pd-cipler {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .pd-cip {
+    flex: none;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #183238;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pd-cip.secili {
+    background: #ffcc4d;
+    color: #183238;
+  }
+  .pd-yok,
+  .pd-bilgi {
+    margin: 0;
+    color: rgb(255 255 255 / 0.9);
+    font-size: 0.9rem;
+  }
+  .pd-liste,
+  .pd-zor-liste {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pd-kart,
+  .pd-tekrar {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: #fff;
+    color: #183238;
+    overflow-wrap: anywhere;
+  }
+  .pd-kart {
+    text-align: left;
+  }
+  .pd-kart-ust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .pd-kart-ust b {
+    font-size: 1.05rem;
+  }
+  .pd-etiketler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pd-etiket {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff3d6;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  .pd-etiket.zor {
+    background: #fde4ee;
+    color: #b23a68;
+  }
+  .pd-tr {
+    color: #327585;
+    font-weight: 700;
+  }
+  .pd-aciklama,
+  .pd-ornek-tr,
+  .pd-ipucu {
+    color: #6b7f83;
+    font-size: 0.85rem;
+  }
+  .pd-ornek {
+    font-size: 0.9rem;
+  }
+  .pd-kart-alt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .pd-flower,
+  .pd-isaret {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pd-flower {
+    background: #e8f3f3;
+    color: #287677;
+  }
+  .pd-isaret {
+    background: #fde4ee;
+    color: #b23a68;
+  }
+  .pd-isaret:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .pd-zor-liste li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #fff;
+    color: #183238;
+    overflow-wrap: anywhere;
+  }
+  .pd-zor-liste small {
+    flex: none;
+    color: #6b7f83;
+    font-weight: 800;
+  }
+  .pd-tekrar {
+    justify-items: center;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 22px;
+    text-align: center;
+  }
+  .pd-tekrar-sayac {
+    color: #f27ba5;
+    font-weight: 900;
+  }
+  .pd-tekrar-en {
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+  }
+  .pd-tekrar-dugmeler {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .pd-tekrar-et,
+  .pd-hatirladim {
+    padding: 12px 0;
+    border: 0;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .pd-tekrar-et {
+    background: #fde4ee;
+    color: #b23a68;
+  }
+  .pd-hatirladim {
+    background: #327585;
+    color: #fff8ec;
+  }
+}

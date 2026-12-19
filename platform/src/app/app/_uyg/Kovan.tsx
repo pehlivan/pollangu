@@ -1,15 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import type { Kayit } from "@/lib/uygulama/kayit";
+import { DefterPetegi } from "./PetekDefteri";
 
 /*
  * Kovan: "çiçeklerden bal yapılan yer". Bahçe'nin (konuşma yolu) yanında ayrı alan; ilk sürümde
- * yalnız Sınavlar peteği açık. Buradaki çalışma seviyeyi, sulama serisini, XP'yi ve "Açılan çiçek"
+ * Sınavlar ve Petek Defteri peteği açık. Buradaki çalışma seviyeyi, sulama serisini, XP'yi ve "Açılan çiçek"
  * sayısını değiştirmez.
  */
 
 /** Kovan ana ekranı: bal sarısı başlık, Vızı ve petekler. */
-export function KovanEkrani({ onSinavlar }: { onSinavlar: () => void }) {
+export function KovanEkrani({
+  kayit,
+  onSinavlar,
+  onDefter,
+}: {
+  kayit: Kayit;
+  onSinavlar: () => void;
+  onDefter: () => void;
+}) {
   return (
     <div className="sb-ekran kv-ekran" data-testid="kovan">
       <div className="kv-bant">
@@ -26,6 +36,9 @@ export function KovanEkrani({ onSinavlar }: { onSinavlar: () => void }) {
             <Image src="/img/kovan/petek-sinav.svg" alt="" width={132} height={138} unoptimized />
             <span>Sınavlar</span>
           </button>
+        </li>
+        <li>
+          <DefterPetegi kayit={kayit} onAc={onDefter} />
         </li>
         <li>
           <div className="kv-petek kilitli" aria-disabled="true" data-testid="petek-atolye">
