@@ -12,6 +12,7 @@ import {
   yildizsiz,
 } from "@/lib/tanitim/yds";
 import { jsonLdMetni, kalipSayfasiVerisi, SITE, yolIziVerisi } from "@/lib/tanitim/yapisalVeri";
+import { Belir } from "./Belir";
 import { AltBilgi, Baslik, Cimen, UstBar } from "./Iskelet";
 import { Kahraman } from "./KalipSayfalari";
 import { ORTAK_OG } from "../paylasim";
@@ -109,6 +110,7 @@ export function SinavlarSayfasi() {
   ];
   return (
     <div className="tanitim">
+      <Belir />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdMetni({ "@context": "https://schema.org", ...yolIziVerisi(yolIzi) }) }}
@@ -188,6 +190,7 @@ export function YdsSayfasi() {
   ];
   return (
     <div className="tanitim">
+      <Belir />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -386,6 +389,7 @@ export function YdsKalipSayfasi({ slug }: { slug: string }) {
   ];
   return (
     <div className="tanitim">
+      <Belir />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
