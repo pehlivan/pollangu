@@ -152,10 +152,12 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await expect(page.getByTestId("kovan")).toBeVisible();
 
   // Petek Defteri: Flower 1'in ana girdisi (Öğren) + Soru Turu girdileri; Soru Turu'nda yanlış → hepsi zorlandığın.
-  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("5 girdi · 5 zorlandığın");
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("20 girdi · 5 zorlandığın");
   await page.getByTestId("petek-defter").click();
-  await expect(page.getByTestId("defter-toplanan")).toContainText("girdiden 5'i");
-  await expect(page.getByTestId("defter-girdi")).toHaveCount(5);
+  await expect(page.getByTestId("defter-toplanan")).toContainText("girdiden 20'si");
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(20);
+  // Yaprak kelimeleri ve öbekleri de toplanır; Soru Turu yanlışı onları Zorlandıklarım'a sokmaz.
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="y-strict"]')).toContainText("stricter");
   await expect(page.getByTestId("defter-zor-sayi")).toHaveText("5");
   await page.getByTestId("defter-ara").fill("NEDENİYLE");
   await expect(page.getByTestId("defter-girdi")).toHaveCount(1);
@@ -207,7 +209,7 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await tasmaYok();
   // Profil satırı; Kelime Bahçem'e YDS girdisi eklenmez.
   await page.getByTestId("nav-profil").click();
-  await expect(page.getByTestId("profil-defter")).toContainText("5");
+  await expect(page.getByTestId("profil-defter")).toContainText("20");
   await expect(page.getByTestId("profil-defter")).toContainText("2 zorlandığın");
   await page.getByTestId("profil-defter").click();
   await expect(page.getByTestId("petek-defteri")).toBeVisible();
@@ -285,7 +287,7 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await expect(page.getByTestId("yds-soru-turu")).toBeVisible();
   // Oku'da 2. denemede → ana girdi zorlandığın; Defter'de Flower bağlantısı Öğren'i açar.
   await page.getByTestId("nav-kovan").click();
-  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("1 girdi · 1 zorlandığın");
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("16 girdi · 1 zorlandığın");
   await page.getByTestId("petek-defter").click();
   await page.getByTestId("defter-zorlandiklarim").click();
   await expect(page.getByTestId("zor-neden")).toHaveText("Oku'da 2. denemede");
@@ -293,7 +295,7 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await page.getByTestId("zor-ogrendim").click();
   await expect(page.getByTestId("zor-girdi")).toHaveCount(0);
   await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
-  await page.getByTestId("defter-flower").click();
+  await page.getByTestId("defter-flower").first().click();
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
 });
 

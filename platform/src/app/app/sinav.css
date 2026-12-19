@@ -815,6 +815,10 @@
     font-size: 0.7rem;
     font-weight: 800;
   }
+  .pd-etiket.sozcuk {
+    background: #e8f3f3;
+    color: #287677;
+  }
   .pd-etiket.zor {
     background: #fde4ee;
     color: #b23a68;

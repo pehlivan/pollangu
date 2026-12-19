@@ -202,6 +202,7 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
                   <span className="pd-etiketler">
                     {zorNeden.has(g.id) && <span className="pd-etiket zor">Zorlandım</span>}
                     <span className="pd-etiket">{turEtiketi(d, g.tur)}</span>
+                    {g.sozcuk && <span className="pd-etiket sozcuk">{g.sozcuk}</span>}
                   </span>
                 </div>
                 <span className="pd-tr">{anlam(g)}</span>

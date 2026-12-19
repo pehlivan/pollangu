@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import defterHam from "../../../icerik/yds/defter.json";
+import yaprakHam from "../../../icerik/yds/defter-yapraklar.json";
 import flowerlar from "../../../icerik/yds/flowers.json";
 import sorular from "../../../icerik/yds/soru-turu.json";
 import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
@@ -34,7 +35,7 @@ const turCevaplari = (no: number, dogru: boolean) =>
 describe("Petek Defteri verisi", () => {
   it("138 girdi, id'ler tekil; her Flower'ın bir ana girdisi var, her girdinin Flower'ı var", async () => {
     const y = await defterYukle();
-    expect(y.girdiler.length).toBe(defterHam.girdiler.length);
+    expect(y.girdiler.length).toBe(defterHam.girdiler.length + yaprakHam.girdiler.length);
     for (const g of y.girdiler) expect(g.tr ?? g.aciklama).toBeTruthy();
     expect(new Set(y.girdiler.map((g) => g.id)).size).toBe(y.girdiler.length);
     for (let no = 1; no <= 90; no++) expect(anaGirdi(y, no)?.id).toBe(`f${String(no).padStart(3, "0")}`);
@@ -60,6 +61,41 @@ describe("Petek Defteri verisi", () => {
     expect(y.girdiler[0]!.tr).toBe(defterHam.girdiler[0]!.tr);
     expect(turEtiketi(y, "deyim")).toBe("Diğer");
     expect(turEtiketi(y, "phrasal")).toBe("Phrasal verb");
+  });
+});
+
+describe("Yaprak girdileri (kelime ve öbekler)", () => {
+  const dy = defterDogrula(defterHam, yaprakHam);
+  const yapraklar = dy.girdiler.filter((g) => g.kaynak === "yaprak");
+
+  it("hepsi geçerli; Türkçesi, sözcük türü ve geçtiği yaprak cümlesi var; kalıp girdileriyle aynı İngilizce yok", () => {
+    expect(yapraklar).toHaveLength(yaprakHam.girdiler.length);
+    const ana = new Set(defterHam.girdiler.map((g) => g.en.toLowerCase()));
+    const en = new Set<string>();
+    for (const g of yapraklar) {
+      expect(["kelime", "obek"]).toContain(g.tur);
+      expect(g.tr).toBeTruthy();
+      expect(ana.has(g.en.toLowerCase())).toBe(false);
+      expect(en.has(g.en.toLowerCase())).toBe(false);
+      en.add(g.en.toLowerCase());
+      const f = v.flowerlar[g.flower - 1]!;
+      expect(f.yapraklar.some((y) => y.tam === g.ornek && y.turkce === g.ornek_tr)).toBe(true);
+    }
+    expect(turEtiketi(dy, "obek")).toBe("Kelime öbeği");
+  });
+
+  it("Flower içinde ana girdi önce; Öğren bitince toplanır; Soru Turu yanlışı onları listeye sokmaz", () => {
+    const f1 = dy.girdiler.filter((g) => g.flower === 1);
+    expect(f1[0]!.id).toBe("f001");
+    const s: SinavIlerlemesi = { p: ogrenBitti(1), c: turCevaplari(1, false) };
+    const t = toplananlar(s, v, dy);
+    expect(t.filter((g) => g.kaynak === "yaprak").map((g) => g.en)).toEqual(
+      expect.arrayContaining(["strict", "a lack of", "disease"]),
+    );
+    const zor = zorlandiklarim(s, v, dy, t);
+    expect(zor.some((x) => x.girdi.kaynak === "yaprak")).toBe(false);
+    expect(zor.length).toBe(dy.girdiler.filter((g) => g.flower === 1 && g.kaynak !== "yaprak").length);
+    expect(zorlukta(zorlukYeniHata(s, ["y-strict"], "m", 1), "y-strict")).toBe(true);
   });
 });
 
