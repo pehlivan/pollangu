@@ -89,7 +89,7 @@ export async function kalipSayfasiMetadata(kod: string, slug: string): Promise<M
   };
 }
 
-function YolIzi({ adimlar }: { adimlar: [string, string][] }) {
+export function YolIzi({ adimlar }: { adimlar: [string, string][] }) {
   return (
     <nav aria-label="Yol izi" className="kalip-yolizi">
       <ol>
@@ -103,7 +103,7 @@ function YolIzi({ adimlar }: { adimlar: [string, string][] }) {
   );
 }
 
-function Kahraman({
+export function Kahraman({
   yolIzi,
   ust,
   children,

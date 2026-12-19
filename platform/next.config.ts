@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { DIL_ADRESLERI } from "./src/lib/tanitim/dilAdresleri";
 import { KALIP_ADRESLERI, KALIP_SAYFALI_DILLER } from "./src/lib/tanitim/kalipAdresleri";
+import ydsAdresleri from "./icerik/kalip-adresleri-yds.json";
 
 /** Kaynakta değişen kalıpların eski adresleri yenisine (icerik/kalip-adresleri-tr-<dil>.json). */
 const kalipYonlendirmeleri = KALIP_SAYFALI_DILLER.flatMap((kod) =>
@@ -20,7 +21,17 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Eski statik sitenin adresleri (pollangu.com yeni siteye geçince).
   async redirects() {
-    return [{ source: "/index.html", destination: "/", permanent: true }, ...kalipYonlendirmeleri];
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      ...kalipYonlendirmeleri,
+      // YDS kalıplarının listesi /yds sayfasında.
+      { source: "/yds/kaliplar", destination: "/yds#kaliplar", permanent: true },
+      ...Object.entries(ydsAdresleri.yonlendirmeler as Record<string, string>).map(([eski, yeni]) => ({
+        source: `/yds/kaliplar/${eski}`,
+        destination: `/yds/kaliplar/${yeni}`,
+        permanent: true,
+      })),
+    ];
   },
   turbopack: {
     rules: {
