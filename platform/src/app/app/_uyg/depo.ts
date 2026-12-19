@@ -27,7 +27,7 @@ import { donemOzeti, type Donem } from "@/lib/rozet/ozet";
 import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
-import { sinavBirlestir, sinavCoz, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
+import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
 import {
   TAM_BONUSU,
@@ -208,9 +208,16 @@ export const sinavCicekSonucu = (
     return p === s.p ? s : { ...s, p };
   });
 
-/** Sınav Flower'ının bir turu bitti: o Flower'ın Soru Turu açılır. */
-export const sinavTurBitti = (flowerNo: number) =>
-  sinavGuncelle((s) => ({ ...s, b: { ...s.b, [flowerNo]: s.b?.[flowerNo] ?? gunNo(new Date()) }, t: bugunDizesi() }));
+/**
+ * Sınav Flower'ının bir turu bitti. Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Flower biter ve
+ * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir.
+ */
+export const sinavTurBitti = (flowerNo: number, anahtar: string, n: number) =>
+  sinavGuncelle((s) =>
+    s.b?.[flowerNo] || !ydsFlowerBittiMi(s.p, anahtar, n)
+      ? s
+      : { ...s, b: { ...s.b, [flowerNo]: gunNo(new Date()) }, t: bugunDizesi() },
+  );
 
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);

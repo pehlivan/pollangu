@@ -1,5 +1,5 @@
 import { doneBirlestir } from "@/lib/ogrenme/ilerleme";
-import { puanBirlestir, puanlarCoz, type CicekPuanlari } from "@/lib/ogrenme/cicekPuani";
+import { kayitCozCicek, puanBirlestir, puanlarCoz, type CicekPuanlari } from "@/lib/ogrenme/cicekPuani";
 import { SIKLAR, soruTurleri, YDS_TUR_SORU_SAYISI, type Sik, type YdsVerisi } from "./yds";
 
 /*
@@ -159,3 +159,24 @@ export function enZayifTurler(oranlar: TurOrani[], adet = 2): TurOrani[] {
 export function bugunBittiMi(s: SinavIlerlemesi, v: YdsVerisi, bugun: number): boolean {
   return Object.entries(s.b ?? {}).some(([no, gun]) => gun === bugun && flowerTamamMi(s, v, Number(no)));
 }
+
+/**
+ * YDS Flower'ının adımları: Öğren → Oku → Yaz (konuşma ve dinleme yok). Öğren, puan kaydında
+ * dinleme yerini kullanır (cümle görüldü = 2); böylece yeni alan ve kural gerekmez.
+ */
+export const YDS_ADIMLARI = ["ogren", "reading", "writing"] as const;
+export type YdsAdimi = (typeof YDS_ADIMLARI)[number];
+const ADIM_PUANI = { ogren: "listening", reading: "reading", writing: "writing" } as const;
+
+/** Her adım için: Flower'ın bütün yaprakları o adımdan geçti mi. */
+export function ydsAdimDurumu(p: CicekPuanlari | undefined, anahtar: string, n: number): Record<YdsAdimi, boolean> {
+  const { sonuc } = kayitCozCicek(p?.[anahtar], n);
+  return Object.fromEntries(YDS_ADIMLARI.map((a) => [a, sonuc[ADIM_PUANI[a]].every((x) => x > 0)])) as Record<
+    YdsAdimi,
+    boolean
+  >;
+}
+
+/** YDS Flower'ı bitti: 8 yaprağın her biri Öğren, Oku ve Yaz adımlarından geçti. */
+export const ydsFlowerBittiMi = (p: CicekPuanlari | undefined, anahtar: string, n: number): boolean =>
+  Object.values(ydsAdimDurumu(p, anahtar, n)).every(Boolean);

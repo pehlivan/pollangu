@@ -15,6 +15,8 @@ import {
   tahminiPuan,
   turCicegi,
   turOranlari,
+  ydsAdimDurumu,
+  ydsFlowerBittiMi,
   type SinavIlerlemesi,
 } from "./ilerleme";
 import { ydsDogrula } from "./yds";
@@ -102,5 +104,17 @@ describe("sınav ilerlemesi", () => {
     expect(k.done).toEqual({});
     expect(bulutBelgesi(k)).not.toHaveProperty("sinav");
     expect(kayitCoz({ xp: 0, done: {}, sinav: { yds: "bozuk" } })).not.toHaveProperty("sinav");
+  });
+
+  it("YDS Flower'ı: Öğren, Oku ve Yaz adımlarının hepsi 8 yaprakta geçince biter", () => {
+    const a = "0|G|K";
+    expect(ydsAdimDurumu(undefined, a, 8)).toEqual({ ogren: false, reading: false, writing: false });
+    expect(ydsAdimDurumu({ [a]: "22222222.12221222.22222220." }, a, 8)).toEqual({
+      ogren: true,
+      reading: true,
+      writing: false,
+    });
+    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.22222220." }, a, 8)).toBe(false);
+    expect(ydsFlowerBittiMi({ [a]: "22222222.12221222.21222222." }, a, 8)).toBe(true);
   });
 });

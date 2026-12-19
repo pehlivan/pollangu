@@ -7,6 +7,7 @@ import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { SinavOyunu } from "./Oyun";
 import { sinavGuncelle, sinavTurBitti } from "./depo";
 import { gunNo } from "@/lib/ogrenme/gunluk";
+import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
 import {
   bugunBittiMi,
   cevapOku,
@@ -21,6 +22,7 @@ import {
   turBittiMi,
   turCicegi,
   turOranlari,
+  YDS_ADIMLARI,
 } from "@/lib/sinav/ilerleme";
 import {
   kalanGun,
@@ -212,9 +214,12 @@ export function YdsFlower(p: {
   onSoruTuru: () => void;
   onTekrar: () => void;
   onGeri: () => void;
+  /** "Flower'ı hatırla": Öğren adımıyla aç. */
+  ogren?: boolean;
 }) {
   const v = use(ydsYukle());
   const { seviye, paket } = ydsDersi(v);
+  const kalip = seviye.kaliplar[p.no - 1]!;
   const yok = () => {};
   return (
     <SinavOyunu
@@ -227,10 +232,12 @@ export function YdsFlower(p: {
       onCicek={yok}
       onSeviye={p.onGeri}
       onKelimeBahcem={yok}
+      adimlar={YDS_ADIMLARI}
       sinav={{
         etiket: `YDS • Flower ${p.no} / ${v.flowerlar.length}`,
         ilerleme: p.kayit.sinav?.yds ?? {},
-        onTurBitti: () => sinavTurBitti(p.no),
+        onTurBitti: () => sinavTurBitti(p.no, cicekAnahtari(SINAV_SEVIYESI, kalip), kalip.ogeler.length),
+        ogrenIle: p.ogren,
         onSoruTuru: p.onSoruTuru,
         onTekrar: p.onTekrar,
         onGeri: p.onGeri,
@@ -251,7 +258,13 @@ const bugun = () => {
  * Soru Turu: Flower'ın 3 sorusu sırayla, 5 şıkla. Seçimden sonra doğru şık yeşil, yanlış seçim kırmızı,
  * açıklama görünür. Yanlış puan düşürmez (YDS'de de yanlış doğruyu götürmez); son cevap kaydedilir.
  */
-export function YdsSoruTuru(p: { no: number; onFlower: (no: number) => void; onGeri: () => void }) {
+export function YdsSoruTuru(p: {
+  no: number;
+  onFlower: (no: number) => void;
+  /** "Flower'ı hatırla": bu Flower'ın Öğren adımı. */
+  onHatirla: () => void;
+  onGeri: () => void;
+}) {
   const v = use(ydsYukle());
   const flower = v.flowerlar[p.no - 1]!;
   const sorular = v.sorular.filter((q) => q.flower === p.no);
@@ -326,7 +339,12 @@ export function YdsSoruTuru(p: { no: number; onFlower: (no: number) => void; onG
             {i + 1}/{sorular.length}
           </b>
         </div>
-        <small className="sb-kucuk">{q.tip}</small>
+        <div className="sb-tur-alt">
+          <small className="sb-kucuk">{q.tip}</small>
+          <button className="sb-hatirla" onClick={p.onHatirla} data-testid="yds-hatirla">
+            Flower&apos;ı hatırla
+          </button>
+        </div>
         <p className="sb-soru" lang={soruDili(q)} data-testid="yds-soru">
           {q.soru}
         </p>

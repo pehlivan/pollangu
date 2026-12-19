@@ -29,7 +29,7 @@ import {
   sinavDogru,
   xpDus,
 } from "./depo";
-import type { SinavIlerlemesi } from "@/lib/sinav/ilerleme";
+import { ydsAdimDurumu, type SinavIlerlemesi, type YdsAdimi } from "@/lib/sinav/ilerleme";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -67,8 +67,6 @@ const DENEME_HAKKI = 2;
 /** Konuşmada doğru cevap, mikrofon bırakıldıktan bu kadar sonra geri okunur (iPhone'da hemen okunursa duyulmuyor). */
 const KONUSMA_ONAY_GECIKMESI_MS = 600;
 
-const BECERI_ADLARI: [Beceri, string][] = BECERI_SIRASI.map((b) => [b, BECERI_ADI[b]]);
-
 const ALT_BASLIK: Record<Beceri, string> = {
   reading: "Yaprağı çiçeğe sürükle ya da dokun",
   listening: "Cümleyi dinle, doğru kelimeyi seç",
@@ -105,8 +103,10 @@ export type SinavDersi = {
   /** Üst etiket: "YDS • Flower 40 / 90". */
   etiket: string;
   ilerleme: SinavIlerlemesi;
-  /** Tur (8 yaprak) bitti: Soru Turu açılır. */
+  /** Tur (8 yaprak) bitti; Flower'ın bütün adımları tamamsa Soru Turu açılır. */
   onTurBitti: () => void;
+  /** Öğren adımıyla başla ("Flower'ı hatırla"). */
+  ogrenIle?: boolean;
   onSoruTuru: () => void;
   onTekrar: () => void;
   onGeri: () => void;
@@ -125,7 +125,16 @@ type Props = {
   onKelimeBahcem: () => void;
   /** Verilirse sınav Flower'ı olarak oynanır (bkz. `SinavDersi`). */
   sinav?: SinavDersi;
+  /**
+   * Gösterilecek adımlar (varsayılan: dört beceri). YDS: Öğren → Oku → Yaz; dinleme ve konuşma
+   * olmayınca ses çalınmaz, mikrofon istenmez, tanışma gösterilmez.
+   */
+  adimlar?: readonly Adim[];
 };
+
+/** Ders adımı: dört beceriden biri ya da (yalnız sınavda) puansız "Öğren". */
+export type Adim = Beceri | "ogren";
+const YDS_ADIM_ADI: Record<YdsAdimi, string> = { ogren: "Öğren", reading: "Oku", writing: "Yaz" };
 
 /** Seviye içeriğini bekler (Suspense), sonra oyunu açar. */
 export function OyunYukleyici(p: Props) {
@@ -150,8 +159,13 @@ function Oyun({
   onSeviye,
   onKelimeBahcem,
   sinav,
+  adimlar = BECERI_SIRASI,
 }: Props & { seviye: Seviye }) {
   const kalip = seviye.kaliplar[k]!;
+  const ogrenVar = adimlar.includes("ogren");
+  const beceriAdimlari = adimlar.filter((a): a is Beceri => a !== "ogren");
+  // Dinleme ya da konuşma yoksa (YDS) ders sessizdir: okuma sesi, mikrofon ve tanışma yok.
+  const sesli = beceriAdimlari.includes("listening") || beceriAdimlari.includes("speaking");
   // Puan ve tamamlanan yapraklar: sınavda sınav ilerlemesinden, yoksa dil kursundan.
   const ilerleme = sinav ? { xp: 0, done: sinav.ilerleme.d ?? {}, puan: sinav.ilerleme.p } : kayit;
   const ogeler = kalip.ogeler;
@@ -170,10 +184,17 @@ function Oyun({
   // Konuşma bu cihazda çalışmıyorsa Konuşma yaprağı yerine Yazma sayılır (bkz. cicekPuani.ts).
   const [konusmaYok, setKonusmaYok] = useState(konusmaKullanilamaz);
   const secenek = { konusmaYok };
+  // Öğren adımlı derste (YDS) adımların durumu; yoksa null.
+  const adimDurumu = ogrenVar ? ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N) : null;
   const [mod, setMod] = useState<Beceri>(() => {
+    if (adimDurumu) return beceriAdimlari.find((b) => !adimDurumu[b as YdsAdimi]) ?? beceriAdimlari[0]!;
     const m = onerilenBeceri(cicekDurumu(ilerleme.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
-    return m === "speaking" && konusmaYok ? "writing" : m;
+    const b = m === "speaking" && konusmaYok ? "writing" : m;
+    return beceriAdimlari.includes(b) ? b : beceriAdimlari[0]!;
   });
+  // Öğren adımı: 8 cümle sırayla gösterilir (puansız); hepsi görülünce Oku açılır.
+  const [ogren, setOgren] = useState(() => !!adimDurumu && (!!sinav?.ogrenIle || !adimDurumu.ogren));
+  const [ogrenSira, setOgrenSira] = useState(0);
   // Bu turda verilen "tam açtı" bonusu (bitiş ekranında gösterilir).
   const [tamBonus, setTamBonus] = useState(0);
   const [geri, setGeri] = useState<Geri | null>(null);
@@ -190,6 +211,7 @@ function Oyun({
   // "ilk": ilk tanışma (bitince görüldü sayılır); "tekrar": göbeğe dokunarak açılan salt dinleme görünümü.
   const cAnahtar = cicekAnahtari(sv, kalip);
   const [tanisma, setTanisma] = useState<"ilk" | "tekrar" | null>(() =>
+    sesli &&
     tanismaVarMi(dil) &&
     kalipBitenSayisi(ilerleme, sv, kalip) === 0 &&
     !ilerleme.puan?.[cAnahtar] &&
@@ -309,7 +331,7 @@ function Oyun({
       setKazanc((g) => g + xp + bonus + tb);
       // Doğru cümle geri okunur (öğrenci doğru telaffuzu duyar). Konuşmada mikrofon bırakılınca okunur:
       // iPhone mikrofonu kapatırken hemen başlayan sesi çalmıyor. Sıradaki "Söyle" bekleyen okumayı iptal eder.
-      if (kayit.auto !== false) {
+      if (kayit.auto !== false && sesli) {
         setOnayOkunuyor(true);
         const oku = () => soyle(tam, ses, () => setOnayOkunuyor(false));
         if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
@@ -529,7 +551,7 @@ function Oyun({
     klavye.current = (e) => {
       if (bitti || tanisma || /INPUT|TEXTAREA/.test((e.target as HTMLElement | null)?.tagName ?? "")) return;
       if (/^[1-9]$/.test(e.key)) sec(+e.key - 1);
-      else if (e.key.toLowerCase() === "r") dinlet();
+      else if (e.key.toLowerCase() === "r" && sesli) dinlet();
     };
   });
   useEffect(() => {
@@ -539,28 +561,46 @@ function Oyun({
   }, []);
 
   if (bitti && sinav) {
-    const durum = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
-    const oneriHam = onerilenBeceri(durum);
-    const oneri = oneriHam === "speaking" && konusmaYok ? "writing" : oneriHam;
+    // YDS: Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Soru Turu; değilse sıradaki adım.
+    const d = ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
+    const tamam = Object.values(d).every(Boolean);
+    const eksik = beceriAdimlari.find((b) => !d[b as YdsAdimi]);
+    const adimAdi = YDS_ADIM_ADI[mod as YdsAdimi] ?? BECERI_ADI[mod];
     return (
       <div className="gwrap kb-bitti">
         <div className="scard" data-testid="yds-flower-bitti">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
+            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
           </div>
-          <div className="eyebrow">{durum.acti ? "ÇİÇEK AÇTI! 🌸" : "TUR BİTTİ"}</div>
-          <h2>{BECERI_ADI[mod]} turunu bitirdin!</h2>
+          <div className="eyebrow">{tamam ? "FLOWER TAMAM! 🌸" : "ADIM BİTTİ"}</div>
+          <h2>{adimAdi} adımını bitirdin!</h2>
           <p>
-            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı {BECERI_ADI[mod].toLowerCase()} ile
-            geçtin. Şimdi bu kalıbın sınavdaki hâlini dene: 3 soruluk Soru Turu.
+            {tamam ? (
+              <>
+                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbını Öğren, Oku ve Yaz adımlarıyla geçtin. Şimdi
+                sınavdaki hâlini dene: 3 soruluk Soru Turu.
+              </>
+            ) : (
+              <>
+                Flower&apos;ın bitmesi için her yaprağın Öğren, Oku ve Yaz adımlarından doğru geçmesi gerekir.
+                {eksik && ` Sıradaki: ${YDS_ADIM_ADI[eksik as YdsAdimi]}.`}
+              </>
+            )}
           </p>
-          <Yapraklar durum={durum} />
-          <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-soru-turuna-gec">
-            Soru Turu&apos;na geç →
-          </button>
-          <button className="btn pink" onClick={sinav.onTekrar}>
-            {oneri ? `${BECERI_ADI[oneri]} ile devam et` : "Tekrar oyna"}
-          </button>
+          {tamam ? (
+            <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-soru-turuna-gec">
+              Soru Turu&apos;na geç →
+            </button>
+          ) : (
+            <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
+              {eksik ? `${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →` : "Devam et →"}
+            </button>
+          )}
+          {tamam && (
+            <button className="btn pink" onClick={sinav.onTekrar}>
+              Tekrar çalış
+            </button>
+          )}
           <button className="btn ghost" onClick={sinav.onGeri}>
             YDS Bahçesi&apos;ne dön
           </button>
@@ -648,6 +688,22 @@ function Oyun({
   }
 
   const durumSimdi = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
+  const sekmeler = adimlar.map((m, i) => ({
+    m,
+    ad: adimDurumu ? `${i + 1} · ${YDS_ADIM_ADI[m as YdsAdimi]}` : BECERI_ADI[m as Beceri],
+    on: m === "ogren" ? ogren : !ogren && m === mod,
+    tamam: adimDurumu ? adimDurumu[m as YdsAdimi] : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
+    kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
+  }));
+  const adimSec = (m: Adim) => {
+    if (m === "ogren") {
+      setOgren(true);
+      setOgrenSira(0);
+      return;
+    }
+    setOgren(false);
+    modSec(m);
+  };
   const chipDuzeni = okunusDuzeni(dil, sv, k, "chip");
   const konusmaDuzeni = simdiki.okunus ? okunusDuzeni(dil, sv, k, "konusma") : "yok";
   const gizli = mod === "listening" && bitmedi;
@@ -675,11 +731,17 @@ function Oyun({
       <div className="o2-ust">
         <div className="rbadge">
           {sinav ? sinav.etiket : `${seviye.ad} • Çiçek ${k + 1} / ${seviye.kaliplar.length}`} <i>•</i>{" "}
-          {tanisma ? `${dinlenen.length} / ${N} Yaprak Dinlendi` : `${acilan.length} / ${N} Yaprak Doldu`}
+          {tanisma
+            ? `${dinlenen.length} / ${N} Yaprak Dinlendi`
+            : ogren
+              ? `${Math.min(ogrenSira + 1, N)} / ${N} Cümle`
+              : `${acilan.length} / ${N} Yaprak Doldu`}
         </div>
         <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
-        <p className="gsub">{tanisma ? "Yapraklara dokun, dinle" : ALT_BASLIK[mod]}</p>
-        {!tanisma && (
+        <p className="gsub">
+          {tanisma ? "Yapraklara dokun, dinle" : ogren ? "Cümleleri sırayla gör, kalıbı tanı" : ALT_BASLIK[mod]}
+        </p>
+        {!tanisma && !ogren && (
           <div className="tcard">
             <div>
               {simdiki.karsi && bitmedi && (
@@ -692,31 +754,37 @@ function Oyun({
                 {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
               </p>
             </div>
-            <button className="lbtn" onClick={dinlet} aria-label="Dinle">
-              <span className="bars">
-                <i />
-                <i />
-                <i />
-              </span>
-              Listen
-            </button>
-            <button className="lbtn yavas" onClick={yavasDinlet} aria-label="Yavaş dinle" title="Yavaş dinle">
-              🐢
-            </button>
+            {sesli && (
+              <>
+                <button className="lbtn" onClick={dinlet} aria-label="Dinle">
+                  <span className="bars">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  Listen
+                </button>
+                <button className="lbtn yavas" onClick={yavasDinlet} aria-label="Yavaş dinle" title="Yavaş dinle">
+                  🐢
+                </button>
+              </>
+            )}
           </div>
         )}
         {!tanisma && (
-          <div className="segm" role="tablist">
-            {BECERI_ADLARI.map(([m, ad]) => (
+          <div className={`segm${adimlar.length === 3 ? " uc-adim" : ""}`} role="tablist">
+            {sekmeler.map(({ m, ad, on, tamam, kilitli }) => (
               <button
                 key={m}
-                className={m === mod ? "on" : ""}
+                className={on ? "on" : ""}
                 role="tab"
-                aria-selected={m === mod}
-                onClick={() => modSec(m)}
+                aria-selected={on}
+                disabled={kilitli}
+                title={kilitli ? "Önce Öğren adımındaki 8 cümleyi gör" : undefined}
+                onClick={() => adimSec(m)}
               >
                 {ad}
-                {durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam && (
+                {tamam && (
                   <span className="segm-tik" aria-label="yaprak dolu">
                     ✓
                   </span>
@@ -727,220 +795,300 @@ function Oyun({
         )}
       </div>
 
-      <div className="o2-cicek">
-        {uzunKalip && (
-          <p className="kalip-serit" lang={dil}>
-            <small>KALIP</small>
-            {kalip.kalip.includes("…") ? (
-              kalip.kalip
-            ) : (
-              <>
-                {kalip.kalip} <span className="bosluk">…</span>
-              </>
-            )}
-          </p>
-        )}
-        <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
-          <Cicek
-            kalip={kalip.kalip}
-            konu={grupBasligi(kalip.grup)}
-            dil={dil}
-            n={N}
-            hedef={tanisma ? -1 : bitmedi ? slot[idx]! : -1}
-            yapraklar={
-              tanisma
-                ? ogeler.map((o, i) => ({
-                    yer: i,
-                    etiket: tanisUzun ? String(i + 1) : o.kelime,
-                    okunus: tanisUzun ? undefined : o.kelimeOkunus,
-                    duzen: chipDuzeni,
-                    durum: secili === i ? "secili" : dinlenen.includes(i) ? "dinlendi" : undefined,
-                    aria: [o.kelime, o.kelimeOkunus, o.ceviri].filter(Boolean).join(", "),
-                  }))
-                : acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))
-            }
-            onYaprak={tanisma ? yaprakDinle : undefined}
-            kapaniyor={kapaniyor}
-            onGobek={bitti || !tanismaVarMi(dil) ? undefined : gobekTikla}
-            gobekEtiket={
-              tanisma === "ilk" && dinlenen.length >= TANISMA_ATLA_ESIGI
-                ? "▶ Başla"
-                : tanisma === "tekrar"
-                  ? "↩ Dön"
-                  : undefined
-            }
-          />
-        </div>
-        <div className="fcard" aria-live="polite">
-          {tanisma && secili !== null && <TanismaKarti kalip={kalip} o={ogeler[secili]!} dil={dil} yon={yon} />}
-          {!tanisma && geri && (
-            <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
-              <div>
-                <p className="ft" lang={dil} dir={yon}>
-                  {geri.s}
-                </p>
-                {geri.s && geri.okunus && okunusModu(dil) !== "yok" && (
-                  <p className="fo">
-                    <Okunus metin={geri.okunus} dil={dil} testId="okunus" />
-                  </p>
+      {ogren ? (
+        <OgrenAdimi
+          kalip={kalip}
+          sira={ogrenSira}
+          dil={dil}
+          gorulmus={!!adimDurumu?.ogren}
+          onGor={(i) => sinavCicekSonucu(sv, kalip, i, "listening", 2)}
+          onSonraki={() => setOgrenSira((x) => x + 1)}
+          onBitti={() => {
+            setOgren(false);
+            modSec(beceriAdimlari[0]!);
+          }}
+        />
+      ) : (
+        <>
+          <div className="o2-cicek">
+            {uzunKalip && (
+              <p className="kalip-serit" lang={dil}>
+                <small>KALIP</small>
+                {kalip.kalip.includes("…") ? (
+                  kalip.kalip
+                ) : (
+                  <>
+                    {kalip.kalip} <span className="bosluk">…</span>
+                  </>
                 )}
-                {geri.fark && (
-                  <p className="konusma-fark" lang={dil} dir={yon} data-testid="konusma-fark">
-                    {geri.fark.map((f, i) => (
-                      <span key={i} className={f.tuttu ? undefined : "tutmadi"}>
-                        {f.kelime}
-                      </span>
-                    ))}
-                  </p>
-                )}
-                <p className="fs">{geri.m}</p>
-                {geri.s && geri.alt && (
-                  <p className="fs alt-soyleyis">
-                    Başka söyleyiş: <span lang={dil}>{geri.alt}</span>
-                  </p>
-                )}
-              </div>
-              <div className="xp-rozetler">
-                {geri.xp ? (
-                  <span className={`xpp${geri.xp < 0 ? " eksi" : ""}`} data-testid="geri-xp">
-                    {geri.xp > 0 ? `+${geri.xp}` : `−${-geri.xp}`} XP
-                  </span>
-                ) : null}
-                {geri.bonus ? (
-                  <span className="xpp bonus" title={`Arka arkaya ${SERI_UZUNLUGU} doğru`}>
-                    🔥 Seri +{geri.bonus}
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className={`o2-alt meadow${tanisma ? " tanis-gizli" : ""}`}>
-        {!tanisma && bitmedi && mod === "writing" && (
-          <div className="wpanel">
-            <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
-            <div className="wpanel-ust">
-              <p>
-                {kalip.kalip.includes("…")
-                  ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
-                  : "Kalıp hazır, yalnız devamını yaz."}
               </p>
-              {duzen && (
-                <button
-                  type="button"
-                  className={`ek-ac${ekranKlavyesi ? " secili" : ""}`}
-                  aria-pressed={ekranKlavyesi}
-                  onMouseDown={odagiKoru}
-                  onClick={ekKlavyeDegistir}
-                >
-                  ⌨ Klavye
-                </button>
+            )}
+            <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
+              <Cicek
+                kalip={kalip.kalip}
+                konu={grupBasligi(kalip.grup)}
+                dil={dil}
+                n={N}
+                hedef={tanisma ? -1 : bitmedi ? slot[idx]! : -1}
+                yapraklar={
+                  tanisma
+                    ? ogeler.map((o, i) => ({
+                        yer: i,
+                        etiket: tanisUzun ? String(i + 1) : o.kelime,
+                        okunus: tanisUzun ? undefined : o.kelimeOkunus,
+                        duzen: chipDuzeni,
+                        durum: secili === i ? "secili" : dinlenen.includes(i) ? "dinlendi" : undefined,
+                        aria: [o.kelime, o.kelimeOkunus, o.ceviri].filter(Boolean).join(", "),
+                      }))
+                    : acilan.map((i, s) => ({ yer: slot[s]!, etiket: uzun ? String(i + 1) : ogeler[i]!.kelime }))
+                }
+                onYaprak={tanisma ? yaprakDinle : undefined}
+                kapaniyor={kapaniyor}
+                onGobek={bitti || !tanismaVarMi(dil) ? undefined : gobekTikla}
+                gobekEtiket={
+                  tanisma === "ilk" && dinlenen.length >= TANISMA_ATLA_ESIGI
+                    ? "▶ Başla"
+                    : tanisma === "tekrar"
+                      ? "↩ Dön"
+                      : undefined
+                }
+              />
+            </div>
+            <div className="fcard" aria-live="polite">
+              {tanisma && secili !== null && <TanismaKarti kalip={kalip} o={ogeler[secili]!} dil={dil} yon={yon} />}
+              {!tanisma && geri && (
+                <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
+                  <div>
+                    <p className="ft" lang={dil} dir={yon}>
+                      {geri.s}
+                    </p>
+                    {geri.s && geri.okunus && okunusModu(dil) !== "yok" && (
+                      <p className="fo">
+                        <Okunus metin={geri.okunus} dil={dil} testId="okunus" />
+                      </p>
+                    )}
+                    {geri.fark && (
+                      <p className="konusma-fark" lang={dil} dir={yon} data-testid="konusma-fark">
+                        {geri.fark.map((f, i) => (
+                          <span key={i} className={f.tuttu ? undefined : "tutmadi"}>
+                            {f.kelime}
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                    <p className="fs">{geri.m}</p>
+                    {geri.s && geri.alt && (
+                      <p className="fs alt-soyleyis">
+                        Başka söyleyiş: <span lang={dil}>{geri.alt}</span>
+                      </p>
+                    )}
+                  </div>
+                  <div className="xp-rozetler">
+                    {geri.xp ? (
+                      <span className={`xpp${geri.xp < 0 ? " eksi" : ""}`} data-testid="geri-xp">
+                        {geri.xp > 0 ? `+${geri.xp}` : `−${-geri.xp}`} XP
+                      </span>
+                    ) : null}
+                    {geri.bonus ? (
+                      <span className="xpp bonus" title={`Arka arkaya ${SERI_UZUNLUGU} doğru`}>
+                        🔥 Seri +{geri.bonus}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
               )}
             </div>
-            {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
-            <label className="yaz-kutu" dir={yon}>
-              <span className="yaz-kalip" lang={dil}>
-                {kalip.kalip}
-              </span>
-              <input
-                key={idx}
-                ref={girdi}
-                id="in"
-                className="in"
-                lang={dil}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                autoFocus
-                aria-label={`Cümlenin devamını yaz: ${kalipGosterimi(kalip.kalip)}`}
-                placeholder="…"
-                // Ekran klavyesi açıkken telefonun kendi klavyesi açılmasın.
-                inputMode={ekranKlavyesi ? "none" : undefined}
-                onKeyDown={(e) => e.key === "Enter" && kontrol()}
-              />
-            </label>
-            {ekranKlavyesi && duzen && <EkranKlavyesi duzen={duzen} dil={dil} girdi={girdi} />}
-            <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
-              Kontrol et
-            </button>
           </div>
-        )}
-        {!tanisma && bitmedi && mod === "speaking" && (
-          <div className="wpanel">
-            <small>KONUŞMA BECERİSİ • CÜMLENİ SÖYLE</small>
-            <p>Mikrofona dokun ve cümleyi sesli söyle.</p>
-            {konusmaDuzeni !== "yok" && (
-              <OkunusluMetin
-                metin={cumle}
-                okunus={simdiki.okunus}
-                dil={dil}
-                yon={yon}
-                duzen={konusmaDuzeni}
-                acik={basili === -1}
-                className="konusma-cumle"
-                data-basili={-1}
-                onPointerDown={basmaBasla}
-                onPointerUp={basmaBitti}
-                onPointerLeave={basmaCikti}
-                onContextMenu={(e) => e.preventDefault()}
-              />
-            )}
-            {konusmaYok && (
-              <div className="yp-mesaj" data-testid="konusma-yok">
-                Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da
-                Edge&apos;de açabilirsin.
+
+          <div className={`o2-alt meadow${tanisma ? " tanis-gizli" : ""}`}>
+            {!tanisma && bitmedi && mod === "writing" && (
+              <div className="wpanel">
+                <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
+                <div className="wpanel-ust">
+                  <p>
+                    {kalip.kalip.includes("…")
+                      ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
+                      : "Kalıp hazır, yalnız devamını yaz."}
+                  </p>
+                  {duzen && (
+                    <button
+                      type="button"
+                      className={`ek-ac${ekranKlavyesi ? " secili" : ""}`}
+                      aria-pressed={ekranKlavyesi}
+                      onMouseDown={odagiKoru}
+                      onClick={ekKlavyeDegistir}
+                    >
+                      ⌨ Klavye
+                    </button>
+                  )}
+                </div>
+                {/* Kalıp kutunun başında sabit durur; tüm cümle yazılırsa da kabul edilir. */}
+                <label className="yaz-kutu" dir={yon}>
+                  <span className="yaz-kalip" lang={dil}>
+                    {kalip.kalip}
+                  </span>
+                  <input
+                    key={idx}
+                    ref={girdi}
+                    id="in"
+                    className="in"
+                    lang={dil}
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    autoFocus
+                    aria-label={`Cümlenin devamını yaz: ${kalipGosterimi(kalip.kalip)}`}
+                    placeholder="…"
+                    // Ekran klavyesi açıkken telefonun kendi klavyesi açılmasın.
+                    inputMode={ekranKlavyesi ? "none" : undefined}
+                    onKeyDown={(e) => e.key === "Enter" && kontrol()}
+                  />
+                </label>
+                {ekranKlavyesi && duzen && <EkranKlavyesi duzen={duzen} dil={dil} girdi={girdi} />}
+                <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
+                  Kontrol et
+                </button>
               </div>
             )}
-            <button className="btn pink" onClick={konus}>
-              🎤 Söyle
-            </button>
-            {konusmaYok && (
-              <button className="btn mint" onClick={() => modSec("writing")}>
-                Yazma ile devam et
-              </button>
-            )}
-            <button className="btn ghost" onClick={() => yaprakAc(false)}>
-              Atla
-            </button>
-          </div>
-        )}
-        {!tanisma && bitmedi && (mod === "reading" || mod === "listening") && (
-          <div className={uzun ? "ccards" : "crowns"}>
-            {ogeler.map((o, i) => {
-              const kullanildi = acilan.includes(i);
-              return (
-                <button
-                  key={i}
-                  disabled={kullanildi}
-                  lang={dil}
-                  draggable={!kullanildi}
-                  onClick={() => sec(i)}
-                  onDragStart={(e: DragEvent) => e.dataTransfer.setData("text/plain", String(i))}
-                  className={`${uzun ? "ccard" : "crown-pin"}${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
-                  data-basili={i}
-                  onPointerDown={chipDuzeni === "basili" && o.kelimeOkunus ? basmaBasla : undefined}
-                  onPointerUp={basmaBitti}
-                  onPointerLeave={basmaCikti}
-                >
-                  <span className="cn">{i + 1}</span>
-                  {o.kelimeOkunus && chipDuzeni !== "yok" ? (
-                    <OkunusluMetin
-                      metin={o.kelime}
-                      okunus={o.kelimeOkunus}
-                      dil={dil}
-                      duzen={chipDuzeni}
-                      acik={basili === i}
-                      className="cw"
-                    />
-                  ) : (
-                    <span className="cw">{o.kelime}</span>
-                  )}
+            {!tanisma && bitmedi && mod === "speaking" && (
+              <div className="wpanel">
+                <small>KONUŞMA BECERİSİ • CÜMLENİ SÖYLE</small>
+                <p>Mikrofona dokun ve cümleyi sesli söyle.</p>
+                {konusmaDuzeni !== "yok" && (
+                  <OkunusluMetin
+                    metin={cumle}
+                    okunus={simdiki.okunus}
+                    dil={dil}
+                    yon={yon}
+                    duzen={konusmaDuzeni}
+                    acik={basili === -1}
+                    className="konusma-cumle"
+                    data-basili={-1}
+                    onPointerDown={basmaBasla}
+                    onPointerUp={basmaBitti}
+                    onPointerLeave={basmaCikti}
+                    onContextMenu={(e) => e.preventDefault()}
+                  />
+                )}
+                {konusmaYok && (
+                  <div className="yp-mesaj" data-testid="konusma-yok">
+                    Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da
+                    Edge&apos;de açabilirsin.
+                  </div>
+                )}
+                <button className="btn pink" onClick={konus}>
+                  🎤 Söyle
                 </button>
-              );
-            })}
+                {konusmaYok && (
+                  <button className="btn mint" onClick={() => modSec("writing")}>
+                    Yazma ile devam et
+                  </button>
+                )}
+                <button className="btn ghost" onClick={() => yaprakAc(false)}>
+                  Atla
+                </button>
+              </div>
+            )}
+            {!tanisma && bitmedi && (mod === "reading" || mod === "listening") && (
+              <div className={uzun ? "ccards" : "crowns"}>
+                {ogeler.map((o, i) => {
+                  const kullanildi = acilan.includes(i);
+                  return (
+                    <button
+                      key={i}
+                      disabled={kullanildi}
+                      lang={dil}
+                      draggable={!kullanildi}
+                      onClick={() => sec(i)}
+                      onDragStart={(e: DragEvent) => e.dataTransfer.setData("text/plain", String(i))}
+                      className={`${uzun ? "ccard" : "crown-pin"}${kullanildi ? " used" : ""}${yanlis === i ? " wrong" : ""}`}
+                      data-basili={i}
+                      onPointerDown={chipDuzeni === "basili" && o.kelimeOkunus ? basmaBasla : undefined}
+                      onPointerUp={basmaBitti}
+                      onPointerLeave={basmaCikti}
+                    >
+                      <span className="cn">{i + 1}</span>
+                      {o.kelimeOkunus && chipDuzeni !== "yok" ? (
+                        <OkunusluMetin
+                          metin={o.kelime}
+                          okunus={o.kelimeOkunus}
+                          dil={dil}
+                          duzen={chipDuzeni}
+                          acik={basili === i}
+                          className="cw"
+                        />
+                      ) : (
+                        <span className="cw">{o.kelime}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Öğren adımı (YDS): Flower'ın cümleleri sırayla; kalıp vurgulu, Türkçesi, varsa "Aynı anlam" ve
+ * diyalogda karşı tarafın cümlesi. Ses, mikrofon ve puanlı cevap yok; görülen cümle kaydedilir.
+ */
+function OgrenAdimi(p: {
+  kalip: Seviye["kaliplar"][number];
+  sira: number;
+  dil: string;
+  gorulmus: boolean;
+  onGor: (i: number) => void;
+  onSonraki: () => void;
+  onBitti: () => void;
+}) {
+  const N = p.kalip.ogeler.length;
+  const i = Math.min(p.sira, N - 1);
+  const o = p.kalip.ogeler[i]!;
+  // Görülen cümle bir kez kaydedilir (onGor her çizimde yeni olabilir; yalnız cümle değişince çalışır).
+  const { onGor } = p;
+  useEffect(() => onGor(i), [i]); // eslint-disable-line react-hooks/exhaustive-deps
+  const son = i + 1 >= N;
+  const kalipMetni = p.kalip.kalip.replace(/\s*…\s*$/, "");
+  const tam = tamCumle(p.kalip, o);
+  const bas = tam.startsWith(kalipMetni) ? kalipMetni : "";
+  return (
+    <div className="o2-cicek ogren-adimi" data-testid="ogren-adimi">
+      <div className="ogren-kart">
+        <div className="ogren-ust">
+          <small>CÜMLE</small>
+          <b>
+            {i + 1} / {N}
+          </b>
+        </div>
+        {o.karsi && (
+          <p className="karsi-taraf" lang={p.dil} data-testid="karsi-taraf">
+            💬 {o.karsi}
+          </p>
+        )}
+        <p className="ogren-cumle" lang={p.dil} data-testid="ogren-cumle">
+          {bas && <mark>{bas}</mark>}
+          {tam.slice(bas.length)}
+        </p>
+        <p className="ogren-tr" data-testid="ogren-tr">
+          {o.ceviri}
+        </p>
+        {o.alternatif && (
+          <p className="ogren-alt">
+            <small>AYNI ANLAM</small> <span lang={p.dil}>{o.alternatif}</span>
+          </p>
+        )}
+        {son ? (
+          <button className="btn" onClick={p.onBitti} data-testid="ogren-bitti">
+            Oku adımına geç →
+          </button>
+        ) : (
+          <button className="btn" onClick={p.onSonraki} data-testid="ogren-sonraki">
+            Sıradaki cümle →
+          </button>
         )}
       </div>
     </div>

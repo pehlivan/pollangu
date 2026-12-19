@@ -103,7 +103,7 @@ type Ekran =
   | { ad: "kovan" }
   | { ad: "sinavlar" }
   | { ad: "yds" }
-  | { ad: "ydsFlower"; no: number; tur: number }
+  | { ad: "ydsFlower"; no: number; tur: number; ogren?: boolean }
   | { ad: "ydsTur"; no: number; tur: number }
   | { ad: "ydsHasat" };
 
@@ -306,9 +306,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     git({ ad: "oyun", k, ilk, tur: tur + 1 });
   };
   // YDS: her açılış yeni bir tur (aynı Flower'a dönünce bileşen baştan kurulur).
-  const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number) => {
+  const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number, ogren?: boolean) => {
     setTur((t) => t + 1);
-    git({ ad, no, tur: tur + 1 });
+    git(ad === "ydsFlower" ? { ad, no, tur: tur + 1, ogren } : { ad, no, tur: tur + 1 });
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -675,6 +675,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <YdsFlower
               kayit={kayit}
               no={ekran.no}
+              ogren={ekran.ogren}
               onSoruTuru={() => ydsGit("ydsTur", ekran.no)}
               onTekrar={() => ydsGit("ydsFlower", ekran.no)}
               onGeri={() => git({ ad: "yds" })}
@@ -684,7 +685,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       case "ydsTur":
         return (
           <Suspense key={ekran.tur} fallback={<p className="sub">Sorular hazırlanıyor…</p>}>
-            <YdsSoruTuru no={ekran.no} onFlower={(no) => ydsGit("ydsFlower", no)} onGeri={() => git({ ad: "yds" })} />
+            <YdsSoruTuru
+              no={ekran.no}
+              onFlower={(no) => ydsGit("ydsFlower", no)}
+              onHatirla={() => ydsGit("ydsFlower", ekran.no, true)}
+              onGeri={() => git({ ad: "yds" })}
+            />
           </Suspense>
         );
       case "ydsHasat":
