@@ -8,3 +8,4 @@ coverage
 icerik/kaynak/*.js
 src/lib/rozet/katalog.json
 public/img/rozet
+icerik/yds/*.json

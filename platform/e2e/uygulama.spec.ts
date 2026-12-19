@@ -278,7 +278,9 @@ test("profil formu hatalı alanları gösterir, geçerli profili kaydeder", asyn
   await expect(page.getByText("25 yaş · Öğretmen")).toBeVisible();
 });
 
-test("menü Bahçe · Bugün · Lig · Profil; Bugün günlük hedefi gösterir ve kaldığın yere götürür", async ({ page }) => {
+test("menü Kovan · Bugün · Bahçe · Lig · Profil; Bugün günlük hedefi gösterir ve kaldığın yere götürür", async ({
+  page,
+}) => {
   const hatalar = hataTopla(page);
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))
@@ -286,7 +288,7 @@ test("menü Bahçe · Bugün · Lig · Profil; Bugün günlük hedefi gösterir 
   });
   await page.goto("/app");
   const menu = page.locator(".uyg-nav");
-  await expect(menu.getByRole("button")).toHaveText(["Bahçe", "Bugün", "Lig", "Profil"]);
+  await expect(menu.getByRole("button")).toHaveText(["Kovan", "Bugün", "Bahçe", "Lig", "Profil"]);
   await expect(page.getByTestId("seviyeler")).toBeVisible();
   await menu.getByRole("button", { name: "Bugün" }).click();
   await expect(page.getByTestId("gunluk")).toHaveText("0 / 24 yaprak");

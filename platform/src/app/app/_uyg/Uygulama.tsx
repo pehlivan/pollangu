@@ -67,6 +67,8 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
+import { KovanEkrani, SinavlarEkrani } from "./Kovan";
+import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -97,9 +99,15 @@ type Ekran =
   | { ad: "kelimeler" }
   | { ad: "rozetler" }
   | { ad: "istatistik" }
-  | { ad: "kelimeTekrar" };
+  | { ad: "kelimeTekrar" }
+  | { ad: "kovan" }
+  | { ad: "sinavlar" }
+  | { ad: "yds" }
+  | { ad: "ydsFlower"; no: number; tur: number; ogren?: boolean }
+  | { ad: "ydsTur"; no: number; tur: number }
+  | { ad: "ydsHasat" };
 
-type Sekme = "bahce" | "bugun" | "lig" | "profil";
+type Sekme = "kovan" | "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   bahce: "bahce",
   seviye: "bahce",
@@ -111,6 +119,12 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   rozetler: "profil",
   istatistik: "profil",
   kelimeTekrar: "profil",
+  kovan: "kovan",
+  sinavlar: "kovan",
+  yds: "kovan",
+  ydsFlower: "kovan",
+  ydsTur: "kovan",
+  ydsHasat: "kovan",
 };
 
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
@@ -155,6 +169,17 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const [yardim, setYardim] = useState(false);
   const [avatarSec, setAvatarSec] = useState(false);
   const [tur, setTur] = useState(0);
+  // Derin bağlantı /app?mod=kovan-yds: uygulama doğrudan YDS ana ekranında açılır (Kovan › Sınavlar › YDS).
+  // Kayıt hazır olunca bir kez işlenip adresten silinir.
+  useEffect(() => {
+    if (!kayit) return;
+    const adres = new URL(location.href);
+    if (adres.searchParams.get("mod") !== "kovan-yds") return;
+    adres.searchParams.delete("mod");
+    history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
+    // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
+    void Promise.resolve().then(() => setEkran({ ad: "yds" }));
+  }, [kayit]);
   // undefined: henüz bilinmiyor; null: girişsiz (misafir); nesne: hesapla giriş yapılmış.
   const [hesap, setHesap] = useState<OturumOzeti | undefined>(undefined);
   useEffect(() => {
@@ -279,6 +304,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const oyna = (k: number, ilk?: boolean) => {
     setTur((t) => t + 1);
     git({ ad: "oyun", k, ilk, tur: tur + 1 });
+  };
+  // YDS: her açılış yeni bir tur (aynı Flower'a dönünce bileşen baştan kurulur).
+  const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number, ogren?: boolean) => {
+    setTur((t) => t + 1);
+    git(ad === "ydsFlower" ? { ad, no, tur: tur + 1, ogren } : { ad, no, tur: tur + 1 });
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -623,6 +653,52 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             />
           </Suspense>
         );
+      case "kovan":
+        return <KovanEkrani onSinavlar={() => git({ ad: "sinavlar" })} />;
+      case "sinavlar":
+        return <SinavlarEkrani onGeri={() => git({ ad: "kovan" })} onYds={() => git({ ad: "yds" })} />;
+      case "yds":
+        return (
+          <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>
+            <YdsBahcesi
+              kayit={kayit}
+              onGeri={() => git({ ad: "sinavlar" })}
+              onFlower={(no) => ydsGit("ydsFlower", no)}
+              onTur={(no) => ydsGit("ydsTur", no)}
+              onHasat={() => git({ ad: "ydsHasat" })}
+            />
+          </Suspense>
+        );
+      case "ydsFlower":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+            <YdsFlower
+              kayit={kayit}
+              no={ekran.no}
+              ogren={ekran.ogren}
+              onSoruTuru={() => ydsGit("ydsTur", ekran.no)}
+              onTekrar={() => ydsGit("ydsFlower", ekran.no)}
+              onGeri={() => git({ ad: "yds" })}
+            />
+          </Suspense>
+        );
+      case "ydsTur":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Sorular hazırlanıyor…</p>}>
+            <YdsSoruTuru
+              no={ekran.no}
+              onFlower={(no) => ydsGit("ydsFlower", no)}
+              onHatirla={() => ydsGit("ydsFlower", ekran.no, true)}
+              onGeri={() => git({ ad: "yds" })}
+            />
+          </Suspense>
+        );
+      case "ydsHasat":
+        return (
+          <Suspense fallback={<p className="sub">Hasat hazırlanıyor…</p>}>
+            <YdsHasat kayit={kayit} onFlower={(no) => ydsGit("ydsFlower", no)} onGeri={() => git({ ad: "yds" })} />
+          </Suspense>
+        );
       case "bugun":
         return (
           <Bugun
@@ -731,13 +807,19 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         <nav className="uyg-nav">
           {(
             [
-              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
+              ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "kovan" })],
               ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
+              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
               ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
               ["profil", "/img/pp.webp", "Profil", () => git({ ad: "profil" })],
             ] as const
           ).map(([s, img, ad, f]) => (
-            <button key={s} className={s === sekme ? "on" : ""} onClick={f} data-testid={`nav-${s}`}>
+            <button
+              key={s}
+              className={`${s === sekme ? "on" : ""}${s === "bahce" ? " merkez" : ""}`.trim()}
+              onClick={f}
+              data-testid={`nav-${s}`}
+            >
               <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
               {ad}
             </button>

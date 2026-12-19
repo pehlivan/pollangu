@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Vızı">
+<style>.ks,.kg{transform-box:view-box;animation:vexam-kanat 0.6s ease-in-out infinite alternate}.ks{transform-origin:76px 112px}.kg{transform-origin:124px 112px;animation-name:vexam-kanat2}@keyframes vexam-kanat{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}@keyframes vexam-kanat2{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}.goz{transform-box:view-box;transform-origin:100px 75px;animation:vexam-goz 4.2s infinite}@keyframes vexam-goz{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@media (prefers-reduced-motion:reduce){.ks,.kg,.goz{animation:none}}</style>
+<defs><clipPath id="vexam-govde"><ellipse cx="100" cy="134" rx="35" ry="32"/></clipPath></defs>
+
+<path d="M90 48 Q86 36 77 29 M110 48 Q114 36 123 29" stroke="#2F5D62" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="76" cy="28" r="6" fill="#2F5D62"/><circle cx="124" cy="28" r="6" fill="#2F5D62"/>
+<g class="ks" fill="#E8F3F3"><ellipse cx="52" cy="127" rx="19" ry="13" transform="rotate(10 52 127)"/><ellipse cx="50" cy="102" rx="27" ry="19" transform="rotate(-12 50 102)"/><ellipse cx="60" cy="115" rx="16" ry="4" fill="#CFE6E8" opacity=".7"/></g><g class="kg" fill="#E8F3F3"><ellipse cx="148" cy="127" rx="19" ry="13" transform="rotate(-10 148 127)"/><ellipse cx="150" cy="102" rx="27" ry="19" transform="rotate(12 150 102)"/><ellipse cx="140" cy="115" rx="16" ry="4" fill="#CFE6E8" opacity=".7"/></g>
+<path d="M95 163 L100 175 L105 163 Z" fill="#2F5D62" stroke="#2F5D62" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="100" cy="134" rx="35" ry="32" fill="#FFD35C"/>
+<g clip-path="url(#vexam-govde)" fill="#2F5D62"><rect x="60" y="118" width="80" height="10"/><rect x="60" y="141" width="80" height="10"/></g>
+<ellipse cx="100" cy="106" rx="26" ry="6" fill="#F3B546"/>
+<circle cx="100" cy="76" r="36" fill="#FFD35C"/>
+<g class="goz"><ellipse cx="85" cy="75" rx="4.2" ry="5" fill="#2F5D62"/><ellipse cx="115" cy="75" rx="4.2" ry="5" fill="#2F5D62"/></g>
+<circle cx="78" cy="86" r="6.5" fill="#F5937E" opacity=".85"/><circle cx="122" cy="86" r="6.5" fill="#F5937E" opacity=".85"/>
+<path d="M93 84 Q100 90 107 84" stroke="#2F5D62" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-8 128 150)"><rect x="112" y="128" width="32" height="40" rx="4" fill="#fff" stroke="#2F5D62" stroke-width="2.5"/><rect x="121" y="124" width="14" height="7" rx="2.5" fill="#2F5D62"/><path d="M118 140 h20 M118 148 h20 M118 156 h13" stroke="#CFE6E8" stroke-width="3" stroke-linecap="round"/><path d="M132 156 l3 3 l6 -7" stroke="#2F9E6B" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

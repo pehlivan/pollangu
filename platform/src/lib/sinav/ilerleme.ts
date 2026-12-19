@@ -1,0 +1,182 @@
+import { doneBirlestir } from "@/lib/ogrenme/ilerleme";
+import { kayitCozCicek, puanBirlestir, puanlarCoz, type CicekPuanlari } from "@/lib/ogrenme/cicekPuani";
+import { SIKLAR, soruTurleri, YDS_TUR_SORU_SAYISI, type Sik, type YdsVerisi } from "./yds";
+
+/*
+ * Sınav ilerlemesi (YDS Bahçesi). Dil kurslarının ilerlemesinden tamamen ayrıdır: seviyeyi,
+ * "Açılan çiçek" sayacını, sulama serisini, XP'yi ve ligi değiştirmez. Kayıtta `sinav.yds`
+ * alanında durur; girişliyse ayrı `users/{uid}/sinav/yds` belgesiyle eşitlenir.
+ */
+
+/** Ders bileşenine verilen seviye indeksi (sınav Flower'ları tek seviye sayılır). */
+export const SINAV_SEVIYESI = 0;
+
+export type SinavIlerlemesi = {
+  /** Çiçek puanları (dil kurslarındakiyle aynı biçim; anahtar `0|Grup|Kalıp`). */
+  p?: CicekPuanlari;
+  /** Doğru cevaplanan yapraklar: `0|Grup|tam cümle` → gün numarası. */
+  d?: Record<string, number>;
+  /** Biten Flower turları: Flower no → gün numarası. Soru Turu bununla açılır. */
+  b?: Record<string, number>;
+  /** Soru Turu cevapları: soru id → son seçilen şık + "1" (doğru) ya da "0" (yanlış): "E1". */
+  c?: Record<string, string>;
+  /** Son çalışma günü (YYYY-AA-GG). */
+  t?: string;
+};
+
+const tamsayiHaritasi = (ham: unknown): Record<string, number> | undefined => {
+  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return undefined;
+  const o: Record<string, number> = {};
+  for (const [k, v] of Object.entries(ham)) if (typeof v === "number" && Number.isFinite(v)) o[k] = v;
+  return Object.keys(o).length ? o : undefined;
+};
+
+const CEVAP = new RegExp(`^[${SIKLAR.join("")}][01]$`);
+
+/** Saklanan (yerel ya da bulut) ham veriyi süzer; bozuk alanlar atılır. */
+export function sinavCoz(ham: unknown): SinavIlerlemesi {
+  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return {};
+  const h = ham as Record<string, unknown>;
+  const o: SinavIlerlemesi = {};
+  const p = puanlarCoz(h.p);
+  if (p) o.p = p;
+  const d = tamsayiHaritasi(h.d);
+  if (d) o.d = d;
+  const b = tamsayiHaritasi(h.b);
+  if (b) o.b = b;
+  if (h.c && typeof h.c === "object" && !Array.isArray(h.c)) {
+    const c = Object.fromEntries(
+      Object.entries(h.c).filter((e): e is [string, string] => typeof e[1] === "string" && CEVAP.test(e[1])),
+    );
+    if (Object.keys(c).length) o.c = c;
+  }
+  if (typeof h.t === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.t)) o.t = h.t;
+  return o;
+}
+
+/**
+ * Bu cihazdaki ilerleme ile hesaptakini birleştirir: yapraklar ve biten turlar birleşir,
+ * çiçek puanında her cümlenin en iyisi kalır; aynı sorunun cevabında bu cihazınki (en son) geçer.
+ */
+export function sinavBirlestir(yerel: SinavIlerlemesi, bulut: SinavIlerlemesi | null): SinavIlerlemesi {
+  if (!bulut) return yerel;
+  const o: SinavIlerlemesi = {};
+  const p = puanBirlestir(bulut.p, yerel.p);
+  if (p) o.p = p;
+  const d = doneBirlestir(bulut.d ?? {}, yerel.d ?? {}) as Record<string, number>;
+  if (Object.keys(d).length) o.d = d;
+  const b = { ...bulut.b, ...yerel.b };
+  if (Object.keys(b).length) o.b = b;
+  const c = { ...bulut.c, ...yerel.c };
+  if (Object.keys(c).length) o.c = c;
+  const t = [yerel.t, bulut.t].filter(Boolean).sort().at(-1);
+  if (t) o.t = t;
+  return o;
+}
+
+/** Soru Turu cevabını yazar (son cevap geçerli). */
+export function cevapYaz(s: SinavIlerlemesi, soruId: number, sik: Sik, dogru: boolean, gun: string): SinavIlerlemesi {
+  return { ...s, c: { ...s.c, [soruId]: `${sik}${dogru ? 1 : 0}` }, t: gun };
+}
+
+/** Bir sorunun kayıtlı cevabı. */
+export function cevapOku(s: SinavIlerlemesi, soruId: number): { sik: Sik; dogru: boolean } | null {
+  const c = s.c?.[soruId];
+  return c ? { sik: c[0] as Sik, dogru: c[1] === "1" } : null;
+}
+
+/** Flower'ın bir turu bitti mi (Soru Turu açık mı)? */
+export const turBittiMi = (s: SinavIlerlemesi, flowerNo: number): boolean => s.b?.[flowerNo] !== undefined;
+
+/** Flower'ın Soru Turu sonucu: kaç soru cevaplandı, kaçı doğru. */
+export function soruTuruSonucu(s: SinavIlerlemesi, v: Pick<YdsVerisi, "sorular">, flowerNo: number) {
+  const sorular = v.sorular.filter((q) => q.flower === flowerNo);
+  const cevaplar = sorular.map((q) => cevapOku(s, q.id)).filter((c) => c !== null);
+  return { toplam: sorular.length, cevaplanan: cevaplar.length, dogru: cevaplar.filter((c) => c.dogru).length };
+}
+
+/** Flower tamamlandı mı: turu bitti ve Soru Turu'nun tüm soruları cevaplandı. */
+export function flowerTamamMi(s: SinavIlerlemesi, v: Pick<YdsVerisi, "sorular">, flowerNo: number): boolean {
+  return turBittiMi(s, flowerNo) && soruTuruSonucu(s, v, flowerNo).cevaplanan >= YDS_TUR_SORU_SAYISI;
+}
+
+/**
+ * "Bugünün bahçesi": sıradaki adım. Turu bitmemiş ilk Flower (önce Flower), ya da turu bitmiş ama
+ * Soru Turu yarım kalmış ilk Flower (önce Soru Turu). Hepsi bittiyse `null`.
+ */
+export function siradaki(s: SinavIlerlemesi, v: YdsVerisi): { flower: number; adim: "flower" | "tur" } | null {
+  for (const f of v.flowerlar) {
+    if (!turBittiMi(s, f.no)) return { flower: f.no, adim: "flower" };
+    if (!flowerTamamMi(s, v, f.no)) return { flower: f.no, adim: "tur" };
+  }
+  return null;
+}
+
+export type TurOrani = { tur: string; dogru: number; cevaplanan: number; oran: number | null };
+
+/** YDS soru türü başına Soru Turu doğru oranı (Flower'ın `yds_soru_turu` alanına göre). */
+export function turOranlari(s: SinavIlerlemesi, v: YdsVerisi): TurOrani[] {
+  return soruTurleri(v.flowerlar).map((tur) => {
+    const no = new Set(v.flowerlar.filter((f) => f.yds_soru_turu === tur).map((f) => f.no));
+    const cevaplar = v.sorular
+      .filter((q) => no.has(q.flower))
+      .map((q) => cevapOku(s, q.id))
+      .filter((c) => c !== null);
+    const dogru = cevaplar.filter((c) => c.dogru).length;
+    return { tur, dogru, cevaplanan: cevaplar.length, oran: cevaplar.length ? dogru / cevaplar.length : null };
+  });
+}
+
+/** Soru türü çiçeğinin durumu: %65+ açık, %50–64 yarı açık, altı ya da hiç cevap yoksa kapalı. */
+export function turCicegi(oran: number | null): "acik" | "yari" | "kapali" {
+  if (oran === null) return "kapali";
+  return oran >= 0.65 ? "acik" : oran >= 0.5 ? "yari" : "kapali";
+}
+
+/** Tahmini puan için gereken en az cevap. */
+export const TAHMIN_ESIGI = 30;
+
+/**
+ * Tahmini YDS puan aralığı (resmi değil): doğru oranı × 100 (80 soru × 1,25 puan), ±5 puan.
+ * En az 30 cevap yoksa `null`.
+ */
+export function tahminiPuan(s: SinavIlerlemesi): { alt: number; ust: number; cevap: number } | null {
+  const c = Object.values(s.c ?? {});
+  if (c.length < TAHMIN_ESIGI) return null;
+  const p = (c.filter((x) => x[1] === "1").length / c.length) * 100;
+  return { alt: Math.max(0, Math.round(p - 5)), ust: Math.min(100, Math.round(p + 5)), cevap: c.length };
+}
+
+/** En zayıf iki soru türü (en az bir cevabı olanlar arasında, en düşük oran). */
+export function enZayifTurler(oranlar: TurOrani[], adet = 2): TurOrani[] {
+  return oranlar
+    .filter((o) => o.oran !== null)
+    .sort((a, b) => a.oran! - b.oran! || b.cevaplanan - a.cevaplanan)
+    .slice(0, adet);
+}
+
+/** Günün işi bitti mi: bugün (gün no) turu biten ve Soru Turu da tamamlanmış en az bir Flower var. */
+export function bugunBittiMi(s: SinavIlerlemesi, v: YdsVerisi, bugun: number): boolean {
+  return Object.entries(s.b ?? {}).some(([no, gun]) => gun === bugun && flowerTamamMi(s, v, Number(no)));
+}
+
+/**
+ * YDS Flower'ının adımları: Öğren → Oku → Yaz (konuşma ve dinleme yok). Öğren, puan kaydında
+ * dinleme yerini kullanır (cümle görüldü = 2); böylece yeni alan ve kural gerekmez.
+ */
+export const YDS_ADIMLARI = ["ogren", "reading", "writing"] as const;
+export type YdsAdimi = (typeof YDS_ADIMLARI)[number];
+const ADIM_PUANI = { ogren: "listening", reading: "reading", writing: "writing" } as const;
+
+/** Her adım için: Flower'ın bütün yaprakları o adımdan geçti mi. */
+export function ydsAdimDurumu(p: CicekPuanlari | undefined, anahtar: string, n: number): Record<YdsAdimi, boolean> {
+  const { sonuc } = kayitCozCicek(p?.[anahtar], n);
+  return Object.fromEntries(YDS_ADIMLARI.map((a) => [a, sonuc[ADIM_PUANI[a]].every((x) => x > 0)])) as Record<
+    YdsAdimi,
+    boolean
+  >;
+}
+
+/** YDS Flower'ı bitti: 8 yaprağın her biri Öğren, Oku ve Yaz adımlarından geçti. */
+export const ydsFlowerBittiMi = (p: CicekPuanlari | undefined, anahtar: string, n: number): boolean =>
+  Object.values(ydsAdimDurumu(p, anahtar, n)).every(Boolean);

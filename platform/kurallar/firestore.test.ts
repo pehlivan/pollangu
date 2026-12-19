@@ -267,6 +267,40 @@ describe("users/{uid}/rozet/kayit (rozetler)", () => {
   });
 });
 
+describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {
+  const yds = {
+    p: { "0|Flower 01 | Sebep ve sonuç|This decline is largely due to": "22000000........" },
+    d: { "0|Flower 01 | Sebep ve sonuç|This decline is largely due to rising costs": 20438 },
+    b: { "1": 20438 },
+    c: { "1": "E1", "2": "B0" },
+    t: "2026-12-18",
+  };
+
+  it("sahibi yazar, okur ve siler", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), yds));
+    await assertSucceeds(getDoc(doc(db("ayse"), "users/ayse/sinav/yds")));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { c: {} }));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), "users/ayse/sinav/yds")));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), yds));
+    await assertFails(getDoc(doc(db("mehmet"), "users/ayse/sinav/yds")));
+    await assertFails(setDoc(doc(db("mehmet"), "users/ayse/sinav/yds"), yds));
+    await assertFails(getDoc(doc(db(), "users/ayse/sinav/yds")));
+  });
+
+  it("başka belge adı, bilinmeyen alan (xp), yanlış tür ve sınır aşımı reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/ielts"), yds));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { ...yds, xp: 10 }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { c: "x" }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { t: "çok-uzun-bir-tarih" }));
+    const c: Record<string, string> = {};
+    for (let i = 0; i < 1001; i++) c[String(i)] = "A1";
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { c }));
+  });
+});
+
 describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
   it("sahibi yazar, okur ve siler", async () => {
     await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "doktor", g: false }));

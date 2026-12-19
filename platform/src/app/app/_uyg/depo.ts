@@ -27,6 +27,7 @@ import { donemOzeti, type Donem } from "@/lib/rozet/ozet";
 import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
+import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
 import {
   TAM_BONUSU,
@@ -181,6 +182,43 @@ export function ligAyarla(degisim: LigAyari) {
   guncelle((k) => ({ ...k, lig: { ...k.lig, ...degisim } }));
 }
 
+/**
+ * YDS Bahçesi ilerlemesini değiştirir. Yalnız `sinav.yds` alanına dokunur: XP, seri, seviye,
+ * "Açılan çiçek" ve lig (istatistik) değişmez.
+ */
+export const sinavGuncelle = (f: (s: SinavIlerlemesi) => SinavIlerlemesi) =>
+  guncelle((k) => ({ ...k, sinav: { ...k.sinav, yds: f(k.sinav?.yds ?? {}) } }));
+
+const bugunDizesi = () => gunDizesi(new Date());
+
+/** Sınav Flower'ında doğru yaprak: yalnız sınav ilerlemesine yazılır (XP, seri, "Açılan çiçek" değişmez). */
+export const sinavDogru = (anahtar: string) =>
+  sinavGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
+
+/** Sınav Flower'ında cümlenin beceri sonucu (çiçek puanı); bonus XP verilmez. */
+export const sinavCicekSonucu = (
+  sv: number,
+  kalip: KalipIskeleti,
+  ogeIndeksi: number,
+  beceri: Beceri,
+  sonuc: CumleSonucu,
+) =>
+  sinavGuncelle((s) => {
+    const p = sonucYaz(s.p, sv, kalip, ogeIndeksi, beceri, sonuc);
+    return p === s.p ? s : { ...s, p };
+  });
+
+/**
+ * Sınav Flower'ının bir turu bitti. Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Flower biter ve
+ * Soru Turu açılır (`b`); değilse bir şey değişmez. En güncel kayıtla karar verilir.
+ */
+export const sinavTurBitti = (flowerNo: number, anahtar: string, n: number) =>
+  sinavGuncelle((s) =>
+    s.b?.[flowerNo] || !ydsFlowerBittiMi(s.p, anahtar, n)
+      ? s
+      : { ...s, b: { ...s.b, [flowerNo]: gunNo(new Date()) }, t: bugunDizesi() },
+  );
+
 /** Bu cihazdaki tüm ilerlemeyi siler. */
 export const sifirla = () => yaz(null);
 
@@ -248,6 +286,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sonLig = "";
   let rozetYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonRozet = "";
+  let sinavYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonSinav = "";
 
   /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
   const gonder = (): Promise<void> => {
@@ -292,6 +332,16 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
       yazmalar.push(
         rozetYazici(JSON.parse(rozet)).catch(() => {
           sonRozet = "";
+        }),
+      );
+    }
+    // Sınav (YDS) ilerlemesi de ayrı belgede; kural yayında değilse yalnız yerelde kalır.
+    const sinav = JSON.stringify(oku().sinav?.yds ?? {});
+    if (sinavYazici && sinav !== sonSinav && sinav !== "{}") {
+      sonSinav = sinav;
+      yazmalar.push(
+        sinavYazici(JSON.parse(sinav)).catch(() => {
+          sonSinav = "";
         }),
       );
     }
@@ -342,7 +392,12 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const bulutRozet = await getDoc(rozetBelge)
       .then((a) => (a.exists() ? rozetKaydiCoz(a.data()) : { k: {} }))
       .catch(() => null);
+    const sinavBelge = doc(firebaseDb(), "users", uid, "sinav", "yds");
+    const bulutSinav = await getDoc(sinavBelge)
+      .then((a) => (a.exists() ? sinavCoz(a.data()) : {}))
+      .catch(() => null);
     if (bitti) return;
+    if (bulutSinav) sinavYazici = (veri) => setDoc(sinavBelge, veri);
     if (bulutRozet) rozetYazici = (veri) => setDoc(rozetBelge, veri);
     if (bulutLig) ligYazici = (veri) => setDoc(ligBelge, veri);
     if (bulutIstat) istatYazici = (veri) => setDoc(istatBelge, veri);
@@ -355,6 +410,10 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     if (bulutKelime) birlesik.kelime = bahceBirlestir(yerel.kelime, bulutKelime);
     // Bu cihazda avatar seçilmediyse hesaptaki avatar/gizlilik gelir; seçildiyse bu cihazınki yazılır.
     if (bulutRozet) birlesik.rozet = rozetKaydiBirlestir(yerel.rozet, bulutRozet);
+    if (bulutSinav && Object.keys(bulutSinav).length) {
+      const yds = sinavBirlestir(yerel.sinav?.yds ?? {}, bulutSinav);
+      birlesik.sinav = { ...birlesik.sinav, yds };
+    }
     if (bulutLig && Object.keys(bulutLig).length && !yerel.lig?.a) birlesik.lig = { ...yerel.lig, ...bulutLig };
     sahipYaz(uid);
     yaz(birlesik);

@@ -1,0 +1,12 @@
+<svg width="220" height="231" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg" role="img">
+<defs><linearGradient id="psinavcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE48A"/><stop offset="1" stop-color="#FFC23A"/></linearGradient></defs>
+<polygon points="110.0,12.0 196.6,62.0 196.6,162.0 110.0,212.0 23.4,162.0 23.4,62.0" fill="#E59E14" stroke="#E59E14" stroke-width="16" stroke-linejoin="round"/>
+<polygon points="110.0,4.0 196.6,54.0 196.6,154.0 110.0,204.0 23.4,154.0 23.4,54.0" fill="url(#psinavcg)" stroke="url(#psinavcg)" stroke-width="16" stroke-linejoin="round"/>
+<polygon points="110.0,32.0 175.8,70.0 175.8,146.0 110.0,184.0 44.2,146.0 44.2,70.0" fill="#FFF6D6" stroke="#FFF6D6" stroke-width="14" stroke-linejoin="round"/>
+<path d="M44 56 Q70 30 110 22" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+<path d="M86 196 Q92 196 92 206 Q92 216 86 216 Q80 216 80 206 Q80 200 86 196 Z" fill="#F5B021"/>
+<path d="M124 198 Q128 198 128 204 Q128 210 124 210 Q120 210 120 204 Q120 200 124 198 Z" fill="#F5B021"/>
+<circle cx="84" cy="204" r="2" fill="#FFFFFF" opacity=".7"/><g><g transform="translate(70 70)"><rect x="4" y="6" width="66" height="78" rx="8" fill="#FFFFFF" stroke="#E6DCCB" stroke-width="2.5"/>
+<rect x="24" y="0" width="26" height="14" rx="5" fill="#327585"/>
+<path d="M16 32 h40 M16 46 h40 M16 60 h26" stroke="#B5CACD" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(50 56)"><circle r="7" cx="0" cy="-8" fill="#F27BA5"/><circle r="7" cx="8" cy="0" fill="#F8B9CF"/><circle r="7" cx="0" cy="8" fill="#F27BA5"/><circle r="7" cx="-8" cy="0" fill="#F8B9CF"/><circle r="5" fill="#FFC93C"/></g></g></g></svg>

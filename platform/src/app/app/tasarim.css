@@ -2362,3 +2362,37 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   opacity: 0.85;
   white-space: nowrap;
 }
+
+/* Alt menü: Kovan · Bugün · Bahçe · Lig · Profil. Bahçe ortada, yuvarlak zeminli ve biraz büyük. */
+@media (max-width: 1023.98px) {
+  .pl-uyg .uyg-nav button {
+    min-width: 0;
+  }
+  .pl-uyg .uyg-nav button.merkez {
+    position: relative;
+    opacity: 1;
+  }
+  .pl-uyg .uyg-nav button.merkez img {
+    box-sizing: content-box;
+    width: 34px;
+    height: 34px;
+    margin-top: -22px;
+    padding: 9px;
+    border-radius: 50%;
+    background: #fff6be;
+    border: 3px solid color-mix(in srgb, #35546a 92%, transparent);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  }
+  .pl-uyg .uyg-nav button.merkez:not(.on) {
+    color: rgb(255 255 255 / 0.75);
+  }
+  .pl-uyg .uyg-nav button.merkez.on img {
+    transform: none;
+    background: #ffcc4d;
+  }
+}
+@media (min-width: 1024px) {
+  .pl-uyg .uyg-nav button.merkez {
+    font-size: 1.25rem;
+  }
+}

@@ -9,6 +9,7 @@ import "./lig.css";
 import "./rozet.css";
 import "./karsilama.css";
 import "./istatistik.css";
+import "./sinav.css";
 
 export const metadata: Metadata = {
   title: "Öğren",

@@ -1,0 +1,555 @@
+/* Sınav Bahçeleri (YDS): YDS ana ekranı, Soru Turu, Hasat kartı. */
+/* YDS ana ekranı */
+.pl-uyg {
+  .sb-ekran {
+    display: grid;
+    gap: 14px;
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 0 0 24px;
+  }
+  .sb-ekran > .gback {
+    justify-self: start;
+  }
+  .sb-gun {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #ffcc4d;
+    color: #35546a;
+    font-weight: 800;
+  }
+  .sb-kucuk {
+    font-size: 0.85rem;
+    color: rgb(53 84 106 / 0.75);
+  }
+  .sb-kutu {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 22px;
+    background: #fff;
+    color: #334155;
+  }
+  .sb-kutu h3 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: #327585;
+  }
+  .sb-kutu h3 small {
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-size: 0.75rem;
+    color: rgb(53 84 106 / 0.6);
+  }
+  .sb-kutu p {
+    margin: 0;
+  }
+  .sb-kalip {
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.25rem;
+    color: #287677;
+    overflow-wrap: anywhere;
+  }
+  .sb-harita {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-tur {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 14px;
+    background: #f1f7f8;
+    font-size: 0.85rem;
+  }
+  .sb-tur img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .sb-tur.kapali img {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
+  .sb-tur b {
+    color: #327585;
+  }
+  .sb-liste {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-liste li {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .sb-satir {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: #f1f7f8;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sb-satir:hover {
+    background: #e3f1f1;
+  }
+  .sb-durum {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #cfe3e6;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #327585;
+  }
+  .sb-durum.yarim {
+    border-color: #fbb5c8;
+  }
+  .sb-durum.tamam {
+    background: #327585;
+    border-color: #327585;
+    color: #fff;
+  }
+  .sb-satir-ic {
+    display: grid;
+    min-width: 0;
+  }
+  .sb-satir-ic small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgb(53 84 106 / 0.7);
+  }
+  .sb-tur-dugme {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #fce5e9;
+    color: #c2456b;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+}
+
+/* Sınav Flower'ı: diyalogda karşı tarafın cümlesi ve başka söyleyiş */
+.pl-uyg {
+  .karsi-taraf {
+    margin: 0 0 6px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fff6be;
+    color: #35546a;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .alt-soyleyis {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+}
+
+/* Soru Turu */
+.pl-uyg {
+  .sb-tur-ust {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    color: #327585;
+  }
+  .sb-soru {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .sb-siklar {
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-sik {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cfe3e6;
+    border-radius: 14px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sb-sik:not(:disabled):hover {
+    border-color: #327585;
+  }
+  .sb-sik b {
+    flex: 0 0 auto;
+    color: #327585;
+  }
+  .sb-sik span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sb-sik:disabled {
+    cursor: default;
+  }
+  .sb-sik.dogru {
+    border-color: #2f9e6b;
+    background: #e5f6ec;
+  }
+  .sb-sik.yanlis {
+    border-color: #d64b62;
+    background: #fde8ec;
+  }
+  .sb-sik.soluk {
+    opacity: 0.55;
+  }
+  .sb-aciklama {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #fff6be;
+  }
+  .sb-aciklama.ok b {
+    color: #2f7d58;
+  }
+  .sb-aciklama.no b {
+    color: #b23a50;
+  }
+}
+
+/* Hasat kartı */
+.pl-uyg {
+  .sb-tahmin {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.4rem;
+  }
+  .sb-tahmin b {
+    font-size: 2.4rem;
+    color: #327585;
+  }
+  .sb-oranlar {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-oranlar li {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .sb-cubuk {
+    height: 10px;
+    border-radius: 6px;
+    background: #e6eef0;
+    overflow: hidden;
+  }
+  .sb-cubuk i {
+    display: block;
+    height: 100%;
+    background: #327585;
+  }
+  .sb-tur.yari .sb-cubuk i {
+    background: #ffcc4d;
+  }
+  .sb-tur.kapali .sb-cubuk i {
+    background: #f5829d;
+  }
+  .sb-oranlar small {
+    font-weight: 400;
+    opacity: 0.7;
+  }
+  .sb-zayif p {
+    margin: 6px 0;
+  }
+}
+
+/* Telefonda genel kural `.scard > p`'yi gizler; sınav ekranlarında sayaç ve sonuç metni görünmeli. */
+@media (max-width: 520px) {
+  .pl-uyg .sb-ekran .scard > p {
+    display: block;
+  }
+  .pl-uyg .sb-ekran .scard h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Beyaz kutularda "ghost" düğme beyaz yazıyla kaybolur; sınav ekranlarında teal çerçeveli. */
+.pl-uyg .sb-ekran :is(.sb-kutu, .scard) .btn.ghost {
+  border: 2px solid #327585;
+  color: #327585;
+  background: #fff;
+}
+.pl-uyg .sb-ekran :is(.sb-kutu, .scard) .btn.ghost:hover {
+  background: #eef4f5;
+}
+
+/* Kovan */
+.pl-uyg {
+  .kv-bant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffe48a, #ffc93c);
+    color: #2a4f5a;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  .kv-bant h2 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .kv-bant p {
+    margin: 2px 0 0;
+    font-weight: 700;
+  }
+  .kv-bant img {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+  }
+  .kv-vizi {
+    position: relative;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: #fff;
+    color: #2a4f5a;
+    font-weight: 600;
+  }
+  .kv-petekler {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kv-petek {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    font: inherit;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  button.kv-petek:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .kv-petek img {
+    width: min(100%, 132px);
+    height: auto;
+  }
+  .kv-petek.kilitli {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .kv-petek small {
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff6be;
+  }
+  .kv-not {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+}
+
+/* Sınavlar listesi */
+.pl-uyg {
+  .kv-sinavlar .sb-satir {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 14px 16px;
+    background: #fff;
+  }
+  .kv-sinavlar .sb-satir-ic {
+    grid-column: 1;
+  }
+  .kv-sinavlar .sb-satir > b {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 1.6rem;
+    color: #327585;
+  }
+  .kv-sinav-ad {
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.3rem;
+    color: #2a4f5a;
+  }
+  .kv-sinavlar .sb-satir.soluk {
+    background: rgb(255 255 255 / 0.45);
+    opacity: 0.75;
+    cursor: default;
+  }
+  .kv-sinavlar .sb-satir.soluk small {
+    font-weight: 700;
+    color: #2a4f5a;
+  }
+}
+
+/* Vızı */
+.pl-uyg {
+  .sb-vizi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: #fff6be;
+    text-align: left;
+  }
+  .sb-vizi img {
+    flex: 0 0 auto;
+  }
+  .sb-vizi p {
+    margin: 0;
+    font-weight: 600;
+    color: #2a4f5a;
+  }
+  .sb-vizi-tek {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+/* Soru Turu: "Flower'ı hatırla" */
+.pl-uyg {
+  .sb-tur-alt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .sb-hatirla {
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    color: #327585;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+/* YDS Flower: Öğren adımı */
+.pl-uyg {
+  .ogren-adimi {
+    display: grid;
+    place-items: center;
+    padding: 8px 0 16px;
+  }
+  .ogren-kart {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 560px);
+    padding: 18px;
+    border-radius: 24px;
+    background: #fff;
+    color: #334155;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  .ogren-ust {
+    display: flex;
+    justify-content: space-between;
+    color: #327585;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .ogren-cumle {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #2a4f5a;
+    overflow-wrap: anywhere;
+  }
+  .ogren-cumle mark {
+    padding: 0 3px;
+    border-radius: 6px;
+    background: #fff6be;
+    color: inherit;
+    box-shadow: inset 0 -3px 0 #ffcc4d;
+  }
+  .ogren-tr {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .ogren-alt {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: #f1f7f8;
+  }
+  .ogren-alt small {
+    display: block;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #327585;
+  }
+}
+
+/* YDS Flower: 3 adımlı sekme çubuğu; başlık bandı yazısı sola dayalı. */
+.pl-uyg .oyun2 .segm.uc-adim {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pl-uyg .kv-bant > div {
+  text-align: left;
+}
