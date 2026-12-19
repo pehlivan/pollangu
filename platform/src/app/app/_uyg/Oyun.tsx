@@ -167,7 +167,7 @@ function Oyun({
   const kalip = seviye.kaliplar[k]!;
   const ogrenVar = adimlar.includes("ogren");
   const beceriAdimlari = adimlar.filter((a): a is Beceri => a !== "ogren");
-  // Dinleme ya da konuşma yoksa (YDS) ders sessizdir: okuma sesi, mikrofon ve tanışma yok.
+  // Dinleme ya da konuşma yoksa (YDS) mikrofon ve tanışma yok; ses yalnız Oku adımında (okumaSesi).
   const sesli = beceriAdimlari.includes("listening") || beceriAdimlari.includes("speaking");
   // Puan ve tamamlanan yapraklar: sınavda sınav ilerlemesinden, yoksa dil kursundan.
   const ilerleme = sinav ? { xp: 0, done: sinav.ilerleme.d ?? {}, puan: sinav.ilerleme.p } : kayit;
@@ -195,6 +195,9 @@ function Oyun({
     const b = m === "speaking" && konusmaYok ? "writing" : m;
     return beceriAdimlari.includes(b) ? b : beceriAdimlari[0]!;
   });
+  // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
+  // Mikrofon ve tanışma yine yalnız sesli derste.
+  const okumaSesi = sesli || mod === "reading";
   // Öğren adımı: 8 cümle sırayla gösterilir (puansız); hepsi görülünce Oku açılır.
   const [ogren, setOgren] = useState(() => !!adimDurumu && (!!sinav?.ogrenIle || !adimDurumu.ogren));
   const [ogrenSira, setOgrenSira] = useState(0);
@@ -334,7 +337,7 @@ function Oyun({
       setKazanc((g) => g + xp + bonus + tb);
       // Doğru cümle geri okunur (öğrenci doğru telaffuzu duyar). Konuşmada mikrofon bırakılınca okunur:
       // iPhone mikrofonu kapatırken hemen başlayan sesi çalmıyor. Sıradaki "Söyle" bekleyen okumayı iptal eder.
-      if (kayit.auto !== false && sesli) {
+      if (kayit.auto !== false && okumaSesi) {
         setOnayOkunuyor(true);
         const oku = () => soyle(tam, ses, () => setOnayOkunuyor(false));
         if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
@@ -554,7 +557,7 @@ function Oyun({
     klavye.current = (e) => {
       if (bitti || tanisma || /INPUT|TEXTAREA/.test((e.target as HTMLElement | null)?.tagName ?? "")) return;
       if (/^[1-9]$/.test(e.key)) sec(+e.key - 1);
-      else if (e.key.toLowerCase() === "r" && sesli) dinlet();
+      else if (e.key.toLowerCase() === "r" && okumaSesi) dinlet();
     };
   });
   useEffect(() => {
@@ -757,7 +760,7 @@ function Oyun({
                 {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
               </p>
             </div>
-            {sesli && (
+            {okumaSesi && (
               <>
                 <button className="lbtn" onClick={dinlet} aria-label="Dinle">
                   <span className="bars">
