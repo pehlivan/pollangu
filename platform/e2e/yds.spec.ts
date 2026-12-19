@@ -64,6 +64,13 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   await expect(page.getByRole("tab")).toHaveText(["1 · Öğren", "2 · Oku", "3 · Yaz"]);
   await expect(page.getByRole("tab", { name: "2 · Oku" })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Dinle", exact: true })).toHaveCount(0);
+  // Kalıbın kuralı: kural, yapı, dikkat ve sınavda; İngilizce parçalar lang="en".
+  const kural = page.getByTestId("kalip-kurali");
+  await expect(kural).toContainText("Kalıbın kuralı");
+  await expect(kural).toContainText("YAPI");
+  await expect(kural).toContainText("DİKKAT");
+  await expect(kural).toContainText("SINAVDA");
+  await expect(kural.locator('em[lang="en"]').first()).toHaveText("due to");
   for (let i = 0; i < 8; i++) {
     await expect(page.getByTestId("ogren-cumle")).toHaveText(f1.yapraklar[i]!.tam);
     await expect(page.getByTestId("ogren-cumle")).toHaveAttribute("lang", "en");

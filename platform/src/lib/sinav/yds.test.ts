@@ -2,7 +2,18 @@ import { describe, expect, it } from "vitest";
 import flowerlar from "../../../icerik/yds/flowers.json";
 import sorular from "../../../icerik/yds/soru-turu.json";
 import { tamCumle } from "@/lib/icerik/yardimci";
-import { kalanGun, soruTurleri, turAdi, ydsDogrula, ydsSeviyesi, ydsYukle } from "./yds";
+import notlar from "../../../icerik/yds/notlar.json";
+import {
+  kalanGun,
+  notParcalari,
+  soruTurleri,
+  turAdi,
+  ydsDogrula,
+  ydsNotlariDogrula,
+  ydsNotlariYukle,
+  ydsSeviyesi,
+  ydsYukle,
+} from "./yds";
 
 describe("YDS verisi", () => {
   it("90 Flower, 8'er yaprak, 270 soru; her soruda 5 şık ve geçerli doğru cevap", async () => {
@@ -43,5 +54,31 @@ describe("YDS verisi", () => {
     expect(kalanGun(new Date("2027-03-27T12:00:00Z"), "2027-03-28")).toBe(1);
     expect(kalanGun(new Date("2027-03-27T22:30:00Z"), "2027-03-28")).toBe(0); // TR'de 28 Mart
     expect(kalanGun(new Date("2027-04-01T00:00:00Z"), "2027-03-28")).toBe(0);
+  });
+});
+
+describe("YDS Kalıbın kuralı notları", () => {
+  it("her Flower'ın (1–90) notu var", async () => {
+    const m = await ydsNotlariYukle();
+    expect([...m.keys()].sort((a, b) => a - b)).toEqual(Array.from({ length: 90 }, (_, i) => i + 1));
+  });
+
+  it("bozuk not reddedilir: tekrar, tek * ve boş alan", () => {
+    expect(() => ydsNotlariDogrula([...notlar, notlar[0]])).toThrow(/iki kez/);
+    const tek = structuredClone(notlar);
+    tek[0]!.kural = "*due to edattır";
+    expect(() => ydsNotlariDogrula(tek)).toThrow(/tek \*/);
+    const bos = structuredClone(notlar);
+    bos[0]!.dikkat = [];
+    expect(() => ydsNotlariDogrula(bos)).toThrow();
+  });
+
+  it("not metni İngilizce / Türkçe parçalara ayrılır", () => {
+    expect(notParcalari("*due to* edattır; *because* değil")).toEqual([
+      { metin: "due to", en: true },
+      { metin: " edattır; ", en: false },
+      { metin: "because", en: true },
+      { metin: " değil", en: false },
+    ]);
   });
 });
