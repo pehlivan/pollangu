@@ -168,15 +168,63 @@ export const YDS_ADIMLARI = ["ogren", "reading", "writing"] as const;
 export type YdsAdimi = (typeof YDS_ADIMLARI)[number];
 const ADIM_PUANI = { ogren: "listening", reading: "reading", writing: "writing" } as const;
 
-/** Her adım için: Flower'ın bütün yaprakları o adımdan geçti mi. */
+/** Yaz adımında zorunlu cümle sayısı; kalanlar isteğe bağlı ("Hepsini yaz"). */
+export const YDS_YAZ_ZORUNLU = 3;
+
+/** Bir adımın tamam sayılması için gereken yaprak: Öğren ve Oku'da hepsi, Yaz'da en az 3. */
+export const adimEsigi = (a: YdsAdimi, n: number): number => (a === "writing" ? Math.min(YDS_YAZ_ZORUNLU, n) : n);
+
+/** Her adım için: Flower'ın yaprakları o adımdan yeterince geçti mi (Öğren, Oku: hepsi; Yaz: en az 3). */
 export function ydsAdimDurumu(p: CicekPuanlari | undefined, anahtar: string, n: number): Record<YdsAdimi, boolean> {
   const { sonuc } = kayitCozCicek(p?.[anahtar], n);
-  return Object.fromEntries(YDS_ADIMLARI.map((a) => [a, sonuc[ADIM_PUANI[a]].every((x) => x > 0)])) as Record<
-    YdsAdimi,
-    boolean
-  >;
+  return Object.fromEntries(
+    YDS_ADIMLARI.map((a) => [a, sonuc[ADIM_PUANI[a]].filter((x) => x > 0).length >= adimEsigi(a, n)]),
+  ) as Record<YdsAdimi, boolean>;
 }
 
-/** YDS Flower'ı bitti: 8 yaprağın her biri Öğren, Oku ve Yaz adımlarından geçti. */
+/** Yaz adımında yazılan yaprak sayısı. */
+export const yazilanSayisi = (p: CicekPuanlari | undefined, anahtar: string, n: number): number =>
+  kayitCozCicek(p?.[anahtar], n).sonuc.writing.filter((x) => x > 0).length;
+
+/** Oku adımında zorlanılan yapraklar (ikinci denemede doğru: okuma puanı 1), yaprak sırasıyla. */
+export function okumadaZorlanan(p: CicekPuanlari | undefined, anahtar: string, n: number): number[] {
+  const { sonuc } = kayitCozCicek(p?.[anahtar], n);
+  return sonuc.reading.flatMap((x, i) => (x === 1 ? [i] : []));
+}
+
+/** Tohumlu sözde rastgele sayı üreteci (mulberry32): aynı tohum aynı sırayı verir. */
+function tohumlu(tohum: number) {
+  let a = tohum >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Yaz adımının yaprak sırası: önce Oku'da zorlanılanlar, sonra kalanlar Flower no ve gün ile
+ * tohumlanmış karışık sırada (sayfa yenilenince aynı kalır). İlk `YDS_YAZ_ZORUNLU` yaprak zorunludur.
+ */
+export function ydsYazSirasi(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  flowerNo: number,
+  gun: number,
+): number[] {
+  const zor = okumadaZorlanan(p, anahtar, n);
+  const kalan = Array.from({ length: n }, (_, i) => i).filter((i) => !zor.includes(i));
+  const r = tohumlu(flowerNo * 100003 + gun);
+  for (let i = kalan.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [kalan[i], kalan[j]] = [kalan[j]!, kalan[i]!];
+  }
+  return [...zor, ...kalan];
+}
+
+/** YDS Flower'ı bitti: 8 yaprağın her biri Öğren ve Oku'dan, en az 3'ü Yaz'dan geçti. */
 export const ydsFlowerBittiMi = (p: CicekPuanlari | undefined, anahtar: string, n: number): boolean =>
   Object.values(ydsAdimDurumu(p, anahtar, n)).every(Boolean);
