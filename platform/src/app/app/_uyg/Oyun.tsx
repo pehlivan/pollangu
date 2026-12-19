@@ -217,6 +217,8 @@ function Oyun({
   const yazModu = !!adimDurumu && mod === "writing";
   const [yazHepsi, setYazHepsi] = useState(false);
   const [yazAra, setYazAra] = useState(false);
+  // Bu turda Yaz'da doğru yazılan cümle sayısı (zorunlu 3 bununla sayılır).
+  const [yazDogru, setYazDogru] = useState(0);
   // Oku'da zorlanılan yapraklar (Yaz'da önce gelir, etiketlenir).
   const [zorlanilan] = useState(() => (adimDurumu ? okumadaZorlanan(ilerleme.puan, cicekAnahtari(sv, kalip), N) : []));
   // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
@@ -373,13 +375,17 @@ function Oyun({
       setGeri({
         ok: false,
         s: tam,
-        m: "Doğrusu bu. Bir sonraki yaprağa geçelim.",
+        // Hangi cümlenin doğrusu olduğu yazılır: sıradaki cümle hemen gelir, cevap onunkiyle karışmasın.
+        m: `“${o.ceviri}” cümlesinin doğrusu bu. Sıradaki cümleye geçelim.`,
         xp: ceza ? -ceza : undefined,
         okunus: o.okunus,
         alt: o.alternatif,
       });
-    // YDS Yaz: 3. cümleden sonra ara ekran; "Hepsini yaz" ile kalanlar bitince doğrudan Soru Turu.
-    if (sinav && yazModu && !yazHepsi && idx + 1 === yazZorunlu && N > yazZorunlu)
+    // YDS Yaz: 3 cümle doğru yazılınca ara ekran (2 yanlışla açılan sayılmaz); "Hepsini yaz" ile kalanlar
+    // bitince doğrudan Soru Turu.
+    const yeniYazDogru = yazModu && dogru ? yazDogru + 1 : yazDogru;
+    if (yeniYazDogru !== yazDogru) setYazDogru(yeniYazDogru);
+    if (sinav && yazModu && !yazHepsi && dogru && yeniYazDogru === yazZorunlu && idx + 1 < N)
       sonra(() => {
         sinav.onTurBitti();
         setYazAra(true);
@@ -628,9 +634,13 @@ function Oyun({
               Sonraki aşamaya geç: Soru Turu
             </button>
           ) : (
-            <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
-              {eksik ? `${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →` : "Devam et →"}
-            </button>
+            // Eksik adım başka bir adımsa (ör. Oku) oraya; şu anki adımı (Yaz) önermez.
+            eksik &&
+            eksik !== mod && (
+              <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
+                {`${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →`}
+              </button>
+            )
           )}
           <button
             className="btn pink"
@@ -799,6 +809,7 @@ function Oyun({
       setAcilan([]);
       setYazHepsi(false);
       setYazAra(false);
+      setYazDogru(0);
       setGeri(null);
     }
     modSec(m);
@@ -834,8 +845,8 @@ function Oyun({
             ? `${dinlenen.length} / ${N} Yaprak Dinlendi`
             : ogren
               ? `${Math.min(ogrenSira + 1, N)} / ${N} Cümle`
-              : yazModu && !yazHepsi && N > yazZorunlu
-                ? `Yaz · ${Math.min(acilan.length, yazZorunlu)} / ${yazZorunlu} zorunlu cümle`
+              : yazModu && !yazHepsi && yazDogru < yazZorunlu
+                ? `Yaz · ${Math.min(yazDogru, yazZorunlu)} / ${yazZorunlu} zorunlu cümle`
                 : `${acilan.length} / ${N} Yaprak Doldu`}
         </div>
         <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
