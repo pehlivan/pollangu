@@ -70,7 +70,7 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
         ‹ Bahçe
       </button>
       <div className="scard sb-ust">
-        <div className="eyebrow">SINAV BAHÇESİ • ÜCRETSİZ</div>
+        <div className="eyebrow">KOVAN • SINAVLAR</div>
         <h2>YDS Bahçesi</h2>
         <p>
           {gun > 0 ? (
