@@ -844,7 +844,7 @@ function Oyun({
         </p>
         {yazModu && !ogren && idx === 0 && zorlanilan.length > 0 && (
           <p className="yaz-bilgi" data-testid="yaz-once-yanlis">
-            Önce Oku&apos;da yanlış yaptıkların gelir.
+            Önce yanlış yaptıkların gelir
           </p>
         )}
         {!tanisma && !ogren && (
