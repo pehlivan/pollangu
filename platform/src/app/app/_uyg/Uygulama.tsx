@@ -169,6 +169,17 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const [yardim, setYardim] = useState(false);
   const [avatarSec, setAvatarSec] = useState(false);
   const [tur, setTur] = useState(0);
+  // Derin bağlantı /app?mod=kovan-yds: uygulama doğrudan YDS ana ekranında açılır (Kovan › Sınavlar › YDS).
+  // Kayıt hazır olunca bir kez işlenip adresten silinir.
+  useEffect(() => {
+    if (!kayit) return;
+    const adres = new URL(location.href);
+    if (adres.searchParams.get("mod") !== "kovan-yds") return;
+    adres.searchParams.delete("mod");
+    history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
+    // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
+    void Promise.resolve().then(() => setEkran({ ad: "yds" }));
+  }, [kayit]);
   // undefined: henüz bilinmiyor; null: girişsiz (misafir); nesne: hesapla giriş yapılmış.
   const [hesap, setHesap] = useState<OturumOzeti | undefined>(undefined);
   useEffect(() => {
