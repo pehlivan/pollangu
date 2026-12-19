@@ -561,9 +561,11 @@
       transform 0.16s,
       filter 0.16s;
   }
-  .btn:hover {
-    filter: brightness(1.04);
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
   }
   .btn:active {
     transform: translateY(2px);
