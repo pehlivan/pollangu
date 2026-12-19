@@ -19,6 +19,7 @@ const ANA_BAGLANTILAR: [string, string][] = [
   ["#dene", "Dene"],
   ["#beceriler", "Beceriler"],
   ["#hikaye", "Seviyeler"],
+  ["#sinavlar", "Sınavlar"],
   ["#sss", "SSS"],
 ];
 
@@ -115,6 +116,12 @@ export function AltBilgi() {
             </li>
             <li>
               <Link href="/#sss">Sık sorulanlar</Link>
+            </li>
+            <li>
+              <Link href="/sinavlar">Sınavlar</Link>
+            </li>
+            <li>
+              <Link href="/yds">YDS hazırlık</Link>
             </li>
             <li>
               <Link href="/gizlilik">Gizlilik Politikası</Link>

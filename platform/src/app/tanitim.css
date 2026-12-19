@@ -1178,3 +1178,135 @@ a.dil-cip:not(.dil-cip-buyuk):hover {
   border-radius: 2rem;
   padding: 1.25rem 1.75rem;
 }
+
+/* ---------- Sınavlar ve YDS (/sinavlar, /yds) ---------- */
+.sinav-kartlari {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.sinav-kart {
+  display: grid;
+  gap: 0.4rem;
+  height: 100%;
+  border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
+  background: var(--krm);
+  padding: 1.4rem 1.5rem;
+  color: var(--color-teal-koyu);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+a.sinav-kart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.12);
+}
+.sinav-kart.yakinda {
+  background: rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.85);
+  align-content: start;
+}
+.bolum-acik .sinav-kart.yakinda {
+  background: #eef5f5;
+  color: rgb(53 84 106 / 0.75);
+}
+.sinav-ad {
+  font-family: var(--font-marka);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--color-teal);
+}
+.sinav-kart.yakinda .sinav-ad {
+  color: inherit;
+}
+.sinav-metin {
+  font-size: 0.95rem;
+}
+.sinav-git {
+  margin-top: 0.4rem;
+  font-family: var(--font-marka);
+  font-size: 1.2rem;
+  color: var(--color-pembe);
+}
+.sinav-rozet {
+  justify-self: start;
+  border-radius: 999px;
+  border: 1px dashed currentColor;
+  padding: 0.1rem 0.7rem;
+  font-family: var(--font-marka);
+  font-size: 0.95rem;
+}
+.yds-tur-baglanti,
+.yds-kalip-satir {
+  display: grid;
+  gap: 0.1rem;
+  border-radius: 1rem;
+  background: #f3f9f9;
+  padding: 0.75rem 1rem;
+  transition: background 0.15s;
+}
+.yds-tur-baglanti:hover,
+.yds-kalip-satir:hover {
+  background: var(--pa);
+}
+.yds-tur-baglanti b,
+.yds-kalip-satir b {
+  color: var(--color-teal);
+  font-weight: 600;
+}
+.yds-tur-baglanti span,
+.yds-kalip-satir span {
+  font-size: 0.85rem;
+  color: rgb(53 84 106 / 0.7);
+}
+.yds-kural {
+  margin-top: 1.25rem;
+  border-radius: 1.5rem;
+  background: #f3f9f9;
+  padding: 1.5rem 1.75rem;
+  color: var(--color-teal-koyu);
+}
+.yds-kural em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-teal);
+}
+.yds-yapi {
+  margin-top: 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--krm);
+  padding: 0.6rem 0.9rem;
+}
+.yds-yapi > span:first-child {
+  margin-right: 0.4rem;
+  font-family: var(--font-marka);
+  color: var(--color-pembe);
+}
+.yds-alternatif {
+  font-size: 0.8rem;
+  color: rgb(53 84 106 / 0.7);
+}
+.yds-soru {
+  border-radius: 1.5rem;
+  border: 2px solid #e3f1f1;
+  padding: 1.4rem 1.6rem;
+  color: var(--color-teal-koyu);
+}
+.yds-kelimeler {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.yds-kelimeler > div {
+  border-radius: 1rem;
+  background: #f3f9f9;
+  padding: 0.7rem 1rem;
+}
+.yds-kelimeler dt {
+  font-weight: 600;
+  color: var(--color-teal);
+}
+.yds-kelimeler dd {
+  font-size: 0.9rem;
+  color: rgb(53 84 106 / 0.8);
+}
