@@ -320,3 +320,89 @@
 .pl-uyg .sb-ekran :is(.sb-kutu, .scard) .btn.ghost:hover {
   background: #eef4f5;
 }
+
+/* Kovan */
+.pl-uyg {
+  .kv-bant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ffe48a, #ffc93c);
+    color: #2a4f5a;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  .kv-bant h2 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .kv-bant p {
+    margin: 2px 0 0;
+    font-weight: 700;
+  }
+  .kv-bant img {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+  }
+  .kv-vizi {
+    position: relative;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: #fff;
+    color: #2a4f5a;
+    font-weight: 600;
+  }
+  .kv-petekler {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kv-petek {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 22px;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    font: inherit;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  button.kv-petek:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .kv-petek img {
+    width: min(100%, 132px);
+    height: auto;
+  }
+  .kv-petek.kilitli {
+    opacity: 0.7;
+    cursor: default;
+  }
+  .kv-petek small {
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff6be;
+  }
+  .kv-not {
+    margin: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+}

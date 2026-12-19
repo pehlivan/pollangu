@@ -67,7 +67,7 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
   return (
     <div className="sb-ekran" data-testid="yds-bahcesi">
       <button className="gback" onClick={onGeri}>
-        ‹ Bahçe
+        ‹ Kovan
       </button>
       <div className="scard sb-ust">
         <div className="eyebrow">KOVAN • SINAVLAR</div>

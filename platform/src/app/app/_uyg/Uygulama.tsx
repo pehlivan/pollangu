@@ -67,6 +67,7 @@ import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
+import { KovanEkrani } from "./Kovan";
 import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -99,6 +100,7 @@ type Ekran =
   | { ad: "rozetler" }
   | { ad: "istatistik" }
   | { ad: "kelimeTekrar" }
+  | { ad: "kovan" }
   | { ad: "yds" }
   | { ad: "ydsFlower"; no: number; tur: number }
   | { ad: "ydsTur"; no: number; tur: number }
@@ -116,6 +118,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   rozetler: "profil",
   istatistik: "profil",
   kelimeTekrar: "profil",
+  kovan: "kovan",
   yds: "kovan",
   ydsFlower: "kovan",
   ydsTur: "kovan",
@@ -637,12 +640,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             />
           </Suspense>
         );
+      case "kovan":
+        return <KovanEkrani onSinavlar={() => git({ ad: "yds" })} />;
       case "yds":
         return (
           <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>
             <YdsBahcesi
               kayit={kayit}
-              onGeri={() => git({ ad: "bahce" })}
+              onGeri={() => git({ ad: "kovan" })}
               onFlower={(no) => ydsGit("ydsFlower", no)}
               onTur={(no) => ydsGit("ydsTur", no)}
               onHasat={() => git({ ad: "ydsHasat" })}
@@ -781,7 +786,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         <nav className="uyg-nav">
           {(
             [
-              ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "yds" })],
+              ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "kovan" })],
               ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
               ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
               ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
