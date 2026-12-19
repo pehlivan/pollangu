@@ -116,6 +116,8 @@ export type SinavDersi = {
   flowerNo: number;
   /** Tur bitti; Flower'ın bütün adımları tamamsa Soru Turu açılır. Flower bitti mi döner. */
   onTurBitti: () => boolean;
+  /** Oku'da cümle ikinci denemede doğru: Flower'ın ana girdisi Zorlandıklarım'a girer. */
+  onOkuZor?: () => void;
   /** Öğren adımıyla başla ("Flower'ı hatırla"). */
   ogrenIle?: boolean;
   /** Öğren adımında cümlenin altında gösterilen "Kalıbın kuralı". */
@@ -348,6 +350,7 @@ function Oyun({
       if (sinav) {
         sinavDogru(ilerlemeAnahtari(sv, kalip, o));
         sinavCicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
+        if (mod === "reading" && deneme > 0) sinav.onOkuZor?.();
       } else {
         dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
         tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek);
@@ -668,7 +671,8 @@ function Oyun({
               </>
             ) : (
               <>
-                Flower&apos;ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az {yazZorunlu} cümlenin de Yaz adımından geçmesi gerekir.
+                Flower&apos;ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az {yazZorunlu} cümlenin de Yaz
+                adımından geçmesi gerekir.
                 {eksik && ` Sıradaki: ${YDS_ADIM_ADI[eksik as YdsAdimi]}.`}
               </>
             )}

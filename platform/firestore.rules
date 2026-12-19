@@ -41,15 +41,17 @@ service cloud.firestore {
       }
 
       // Sınav Bahçeleri (YDS) ilerlemesi: dil kurslarından ayrı, yalnızca sahibi (src/lib/sinav/ilerleme.ts).
-      // p: çiçek puanları, d: doğru yapraklar, b: biten Flower turları, c: Soru Turu cevapları, t: son gün.
+      // p: çiçek puanları, d: doğru yapraklar, b: biten Flower turları, c: Soru Turu cevapları, t: son gün,
+      // z: Petek Defteri "Zorlandıklarım" (girdi id → { g: gün, d: art arda doğru, k: neden }).
       match /sinav/{belge} {
         allow read, delete: if sahip(uid) && belge == 'yds';
         allow create, update: if sahip(uid) && belge == 'yds'
-          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 'c', 't'])
+          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 'c', 't', 'z'])
           && (yok(request.resource.data, 'p') || (request.resource.data.p is map && request.resource.data.p.size() <= 200))
           && (yok(request.resource.data, 'd') || (request.resource.data.d is map && request.resource.data.d.size() <= 2000))
           && (yok(request.resource.data, 'b') || (request.resource.data.b is map && request.resource.data.b.size() <= 200))
           && (yok(request.resource.data, 'c') || (request.resource.data.c is map && request.resource.data.c.size() <= 1000))
+          && (yok(request.resource.data, 'z') || (request.resource.data.z is map && request.resource.data.z.size() <= 500))
           && metin(request.resource.data, 't', 10);
       }
 

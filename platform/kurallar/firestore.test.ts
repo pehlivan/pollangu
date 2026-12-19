@@ -274,6 +274,7 @@ describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {
     b: { "1": 20438 },
     c: { "1": "E1", "2": "B0" },
     t: "2026-12-18",
+    z: { f001: { g: 20438, d: 0, k: "s" }, "w-carry-out": { g: 20438, d: 2, k: "m" } },
   };
 
   it("sahibi yazar, okur ve siler", async () => {
@@ -298,6 +299,10 @@ describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {
     const c: Record<string, string> = {};
     for (let i = 0; i < 1001; i++) c[String(i)] = "A1";
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { c }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { z: "x" }));
+    const z: Record<string, unknown> = {};
+    for (let i = 0; i < 501; i++) z[`w-${i}`] = { g: 1, d: 0, k: "m" };
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { z }));
   });
 });
 
