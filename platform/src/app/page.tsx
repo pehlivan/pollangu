@@ -7,6 +7,7 @@ import { Belir } from "./_tanitim/Belir";
 import { AltBilgi, Baslik, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./_tanitim/Iskelet";
 import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
 import { MiniOyun } from "./_tanitim/MiniOyun";
+import { SinavBandi } from "./_tanitim/YdsSayfalari";
 import { YaprakDugme } from "./_tanitim/YaprakDugme";
 import "./tanitim.css";
 
@@ -143,6 +144,7 @@ export default function TanitimSayfasi() {
         <Beceriler />
         <Hikaye />
         <Diller />
+        <SinavBandi />
         <Sorular />
         <Davet />
       </main>

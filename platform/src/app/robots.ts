@@ -6,10 +6,11 @@ import { SITE } from "@/lib/tanitim/yapisalVeri";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] },
-    // Ana sitemap ve dil başına kalıp sitemap'leri (Search Console'da dil dil izlenir).
+    // Ana sitemap, dil başına kalıp sitemap'leri ve YDS (Search Console'da dil dil izlenir).
     sitemap: [
       `${SITE}/sitemap.xml`,
       ...KALIP_SAYFALI_DILLER.map((kod) => `${SITE}/${DIL_ADRESLERI[kod]}/kaliplar/sitemap.xml`),
+      `${SITE}/yds/sitemap.xml`,
     ],
   };
 }
