@@ -192,6 +192,12 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   // Elle işaret: "Zorlandım" listeye geri koyar.
   await page.locator('[data-testid="defter-girdi"][data-id="w-instead-of"]').getByTestId("defter-zorlandim").click();
   await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
+  // "Öğrendim" geri alır; yeniden "Zorlandım" listeye koyar.
+  const insteadOf = page.locator('[data-testid="defter-girdi"][data-id="w-instead-of"]');
+  await insteadOf.getByTestId("defter-ogrendim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("1");
+  await insteadOf.getByTestId("defter-zorlandim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
   await page.getByTestId("defter-zorlandiklarim").click();
   await expect(page.getByTestId("zor-girdi").filter({ hasText: "instead of" }).getByTestId("zor-neden")).toHaveText(
     "Senin işaretin",
@@ -256,13 +262,22 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await expect(page.getByTestId("hedef")).toHaveText(f1.yapraklar[1]!.turkce);
   await expect(page.getByTestId("yaz-zorlandigin")).toHaveText("Oku'da zorlandığın cümle");
   await expect(page.getByTestId("yaz-once-yanlis")).toHaveText("Önce yanlış yaptıkların gelir");
+  // İki yanlış: doğrusu hangi cümleye ait olduğuyla gösterilir, zorunlu 3'e sayılmaz.
+  for (let i = 0; i < 2; i++) {
+    await page.getByLabel(/Cümlenin devamını yaz/).fill("yanlış cevap");
+    await page.getByRole("button", { name: "Kontrol et" }).click();
+  }
+  await expect(page.getByText(`“${f1.yapraklar[1]!.turkce}” cümlesinin doğrusu bu.`)).toBeVisible();
+  await expect(page.getByText("Yaz · 0 / 3 zorunlu cümle")).toBeAttached();
+  await expect(page.getByTestId("hedef")).not.toHaveText(f1.yapraklar[1]!.turkce);
   for (let i = 0; i < 3; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
     await page.getByRole("button", { name: "Kontrol et" }).click();
   }
+  await expect(page.getByTestId("yds-yaz-hepsi")).toHaveText("Hepsini yaz (4 cümle kaldı)");
   await page.getByTestId("yds-yaz-hepsi").click();
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
     await page.getByLabel(/Cümlenin devamını yaz/).fill(cevap.get(tr)!);
     await page.getByRole("button", { name: "Kontrol et" }).click();
@@ -274,6 +289,9 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await page.getByTestId("petek-defter").click();
   await page.getByTestId("defter-zorlandiklarim").click();
   await expect(page.getByTestId("zor-neden")).toHaveText("Oku'da 2. denemede");
+  // "Öğrendim" listeden çıkarır.
+  await page.getByTestId("zor-ogrendim").click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(0);
   await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
   await page.getByTestId("defter-flower").click();
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();

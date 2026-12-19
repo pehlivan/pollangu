@@ -857,6 +857,10 @@
     background: #fde4ee;
     color: #b23a68;
   }
+  .pd-isaret.cikar {
+    background: #e3f4ea;
+    color: #1f7a4d;
+  }
   .pd-isaret:disabled {
     opacity: 0.6;
     cursor: default;
@@ -871,6 +875,9 @@
     background: #fff;
     color: #183238;
     overflow-wrap: anywhere;
+  }
+  .pd-zor-liste b {
+    flex: 1;
   }
   .pd-zor-liste small {
     flex: none;

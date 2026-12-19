@@ -28,7 +28,14 @@ import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
-import { zorlukCevap, zorlukDoldur, zorlukYeniHata, type Defter, type ZorlukNedeni } from "@/lib/sinav/defter";
+import {
+  zorlukCevap,
+  zorlukCikar,
+  zorlukDoldur,
+  zorlukYeniHata,
+  type Defter,
+  type ZorlukNedeni,
+} from "@/lib/sinav/defter";
 import type { YdsVerisi } from "@/lib/sinav/yds";
 import type { KalipIskeleti } from "@/lib/icerik/sema";
 import {
@@ -230,6 +237,10 @@ export const sinavZorluk = (ids: string[], k: ZorlukNedeni) =>
 /** Zorlandıklarım tekrar kartı: "Hatırladım" (2 kez art arda → listeden çıkar) ya da "Tekrar et". */
 export const sinavZorlukCevap = (id: string, hatirladi: boolean) =>
   sinavGuncelle((s) => zorlukCevap(s, id, hatirladi, gunNo(new Date())));
+
+/** "Öğrendim": girdiyi Zorlandıklarım'dan elle çıkarır. */
+export const sinavZorlukCikar = (id: string, k: ZorlukNedeni) =>
+  sinavGuncelle((s) => zorlukCikar(s, id, k, gunNo(new Date())));
 
 /** İlerlemeden çıkan ama henüz yazılmamış otomatik zorlukları kaydeder (ilk görüldüğü gün). */
 export const sinavZorlukDoldur = (v: YdsVerisi, d: Defter) =>
