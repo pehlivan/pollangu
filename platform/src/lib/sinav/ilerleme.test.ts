@@ -3,6 +3,7 @@ import flowerlar from "../../../icerik/yds/flowers.json";
 import sorular from "../../../icerik/yds/soru-turu.json";
 import { bulutBelgesi, kayitCoz, kayitOku } from "@/lib/uygulama/kayit";
 import {
+  bugunBittiMi,
   cevapOku,
   cevapYaz,
   enZayifTurler,
@@ -49,6 +50,14 @@ describe("sınav ilerlemesi", () => {
     expect(soruTuruSonucu(s, v, 1)).toEqual({ toplam: 3, cevaplanan: 3, dogru: 2 });
     expect(flowerTamamMi(s, v, 1)).toBe(true);
     expect(siradaki(s, v)).toEqual({ flower: 2, adim: "flower" });
+  });
+
+  it("günün işi: bugün turu biten Flower'ın Soru Turu da bitince tamam", () => {
+    let s: SinavIlerlemesi = { b: { "1": 500 } };
+    expect(bugunBittiMi(s, v, 500)).toBe(false);
+    s = turCevapla(s, 1, 0);
+    expect(bugunBittiMi(s, v, 500)).toBe(true);
+    expect(bugunBittiMi(s, v, 501)).toBe(false);
   });
 
   it("soru türü oranları, çiçek durumu ve en zayıf türler", () => {

@@ -441,3 +441,28 @@
     color: #2a4f5a;
   }
 }
+
+/* Vızı */
+.pl-uyg {
+  .sb-vizi {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: #fff6be;
+    text-align: left;
+  }
+  .sb-vizi img {
+    flex: 0 0 auto;
+  }
+  .sb-vizi p {
+    margin: 0;
+    font-weight: 600;
+    color: #2a4f5a;
+  }
+  .sb-vizi-tek {
+    display: block;
+    margin: 0 auto;
+  }
+}

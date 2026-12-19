@@ -154,3 +154,8 @@ export function enZayifTurler(oranlar: TurOrani[], adet = 2): TurOrani[] {
     .sort((a, b) => a.oran! - b.oran! || b.cevaplanan - a.cevaplanan)
     .slice(0, adet);
 }
+
+/** Günün işi bitti mi: bugün (gün no) turu biten ve Soru Turu da tamamlanmış en az bir Flower var. */
+export function bugunBittiMi(s: SinavIlerlemesi, v: YdsVerisi, bugun: number): boolean {
+  return Object.entries(s.b ?? {}).some(([no, gun]) => gun === bugun && flowerTamamMi(s, v, Number(no)));
+}

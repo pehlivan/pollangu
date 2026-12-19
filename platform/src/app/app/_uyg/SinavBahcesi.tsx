@@ -6,7 +6,9 @@ import type { Kayit } from "@/lib/uygulama/kayit";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { SinavOyunu } from "./Oyun";
 import { sinavGuncelle, sinavTurBitti } from "./depo";
+import { gunNo } from "@/lib/ogrenme/gunluk";
 import {
+  bugunBittiMi,
   cevapOku,
   cevapYaz,
   enZayifTurler,
@@ -64,6 +66,7 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
   const gun = kalanGun(new Date());
   const oranlar = turOranlari(s, v);
   const tamam = v.flowerlar.filter((f) => flowerTamamMi(s, v, f.no)).length;
+  const dinlen = !sira || bugunBittiMi(s, v, gunNo(new Date()));
   return (
     <div className="sb-ekran" data-testid="yds-bahcesi">
       <button className="gback" onClick={onGeri}>
@@ -91,6 +94,16 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
 
       <div className="sb-kutu" data-testid="yds-bugun">
         <h3>Bugünün bahçesi</h3>
+        {dinlen && (
+          <div className="sb-vizi" data-testid="yds-gunun-isi-bitti">
+            <Image src="/img/kovan/vizi-rest.svg" alt="Vızı" width={72} height={72} unoptimized />
+            <p>
+              {sira
+                ? "Bugünün işi tamam, Vızı dinleniyor. İstersen sıradakiyle devam et."
+                : "Kovan dolu, Vızı dinleniyor."}
+            </p>
+          </div>
+        )}
         {sira && sonraki ? (
           <>
             <p className="sb-flower-ad">
@@ -254,6 +267,17 @@ export function YdsSoruTuru(p: { no: number; onFlower: (no: number) => void; onG
       <div className="sb-ekran" data-testid="yds-tur-sonuc">
         <div className="scard">
           <div className="eyebrow">{flower.soru_turu.toLocaleUpperCase("tr")} BİTTİ</div>
+          {d === sorular.length && (
+            <Image
+              className="sb-vizi-tek"
+              src="/img/kovan/vizi-cheer.svg"
+              alt="Vızı seviniyor"
+              width={110}
+              height={110}
+              unoptimized
+              data-testid="vizi-cheer"
+            />
+          )}
           <h2 data-testid="yds-tur-ozet">
             {d}/{sorular.length}
           </h2>
