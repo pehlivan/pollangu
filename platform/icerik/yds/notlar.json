@@ -1,0 +1,105 @@
+[
+  {
+    "no": 1,
+    "kural": "*due to*, bir sonucun sebebini verir: “…den kaynaklanıyor, …nedeniyle”.",
+    "yapi": "sonuç + be + (largely / mainly / partly) due to + isim öbeği",
+    "dikkat": [
+      "*due to* edattır; ardından cümle gelmez. *due to costs rose* yanlış → *due to the fact that costs rose* ya da *because costs rose*.",
+      "*be* fiilinden sonra en doğalı *due to*'dur; cümle başında *Owing to / Because of …* daha yaygındır.",
+      "*be due to + fiil* başka anlamdır: “…mesi bekleniyor” (*The report is due to be published*)."
+    ],
+    "sinavda": "Şıklarda *because, despite, in spite of, thanks to* birlikte çıkar. Boşluktan sonra isim varsa *due to / because of / owing to*, cümle varsa *because / since*; anlam tersse *despite*. *thanks to* olumlu sonuç içindir."
+  },
+  {
+    "no": 2,
+    "kural": "*lead to*, sebepten sonuca gider: “…e yol açtı”.",
+    "yapi": "sebep + lead (led) to + isim / V-ing",
+    "dikkat": [
+      "Buradaki *to* edattır, mastar değil: *led to close* yanlış → *led to the closure* ya da *led to shops closing*.",
+      "*result in* (sebep → sonuç) ile *result from* (sonuç ← sebep) karışır: *The drought resulted in hunger* = *Hunger resulted from the drought*."
+    ],
+    "sinavda": "Eş anlamlılar bir arada çıkar: *lead to, result in, give rise to, bring about, contribute to*. Yön tuzağına (*in / from*) dikkat."
+  },
+  {
+    "no": 3,
+    "kural": "Cümleye sebeple başlar, sonucu söyler: “…sonucunda”.",
+    "yapi": "As a result of + isim öbeği, + cümle   |   As a result, + cümle",
+    "dikkat": [
+      "*As a result of the drought* (ardından isim) ile *As a result, crops failed* (bağlaç, *of* yok) karışır.",
+      "Aynı yapıda: *because of, owing to, due to, on account of*. Zıt anlam: *despite / in spite of* + isim, *although* + cümle."
+    ],
+    "sinavda": "Boşluktan sonraya bak: isim + virgül → *as a result of / because of*; tam cümle → *because / since*; iki ayrı cümle arasında → *as a result / therefore / consequently*."
+  },
+  {
+    "no": 4,
+    "kural": "Araştırmanın bulgusunu aktarır: “…gösteriyor, …e işaret ediyor”.",
+    "yapi": "The results indicate + isim öbeği   |   + that + cümle",
+    "dikkat": [
+      "Özne-fiil uyumu: *The results indicate*, ama *The result indicates*.",
+      "*suggest* de bu anlamda kullanılır; ama “öneriyor” anlamında *suggest + V-ing* (*suggest to do* yanlış) ve *suggest that he (should) go*."
+    ],
+    "sinavda": "*indicate, suggest, show, reveal, demonstrate, imply* gibi eş anlamlılar şıklarda birlikte çıkar; bulgu bildiren cümlede “gösteriyor” anlamlı olan seçilir."
+  },
+  {
+    "no": 5,
+    "kural": "*attempt to*, bir şeyi yapmaya çalışmaktır. Present perfect, zamanı söylenmemiş ya da hâlâ süren çabayı gösterir.",
+    "yapi": "have / has attempted to + V1   |   an attempt to + V1 / at + V-ing",
+    "dikkat": [
+      "Zaman belliyse (*in 2010, last year*) past simple: *attempted*. *so far, recently, in recent years, over the past decade, since* varsa present perfect.",
+      "*try + V-ing* başka anlamdır: “denemek için yapmak”."
+    ],
+    "sinavda": "Zaman sorularında anahtar ifade (*since, so far, in recent years*) doğru kipi verir. Eş anlamlılar: *try to, seek to, strive to, endeavour to*."
+  },
+  {
+    "no": 6,
+    "kural": "Çalışmanın amacını söyler: “…meyi amaçlıyor”.",
+    "yapi": "aim to + V1   |   aim at + V-ing   |   be aimed at   |   with the aim of + V-ing",
+    "dikkat": [
+      "*aim to identifying* yanlış: *to* ise V1, *at* ise V-ing.",
+      "Özne tekilse fiil -s alır: *The study aims*."
+    ],
+    "sinavda": "Eş anlamlılar: *seek to, set out to, intend to, be designed to*. Edat sorusunda *aim at, with the aim of, in order to* birlikte çıkar."
+  },
+  {
+    "no": 7,
+    "kural": "Uzun süredir süren bir tartışmayı anlatır: “uzun süredir tartışıyor”.",
+    "yapi": "have long + V3 + nesne / whether, how + cümle   |   edilgen: X has long been debated",
+    "dikkat": [
+      "Fiil olarak *debate* doğrudan nesne alır: *debate about the origin* yanlış (*discuss about* da yanlış). İsim olarak *a debate about / over* doğru.",
+      "*long* burada zarftır, *have* ile V3 arasına girer."
+    ],
+    "sinavda": "*have long + V3* present perfect işaretidir. Edat tuzağında *about* içeren şık elenir; *whether / if* ve edilgen yapı da sorulur."
+  },
+  {
+    "no": 8,
+    "kural": "Bir işin içerdiğini ya da gerektirdiğini söyler: “içerir, gerektirir”.",
+    "yapi": "involve + isim / V-ing",
+    "dikkat": [
+      "*involves to heat* yanlış → *involves heating*. *entail* de V-ing alır.",
+      "*consist of* parçalardan oluşmadır (edilgeni ve sürekli hâli yok); *comprise* *of* almaz: *comprises three stages*.",
+      "*be involved in* başka anlamdır: “…de yer almak, …e karışmak”."
+    ],
+    "sinavda": "Fiil + biçim sorulur: *involve, entail, avoid* + V-ing; *aim, attempt, try* + to. Anlamda *involve / require / consist of / comprise* karışır."
+  },
+  {
+    "no": 9,
+    "kural": "Ölçülebilir, kayda değer bir değişikliği bildirir: “…de önemli bir artış / düşüş oldu”.",
+    "yapi": "There has been a significant + increase / drop / change + in + konu",
+    "dikkat": [
+      "Sıfat isimden önce (*a significant increase*); zarf fiili niteler (*increased significantly*).",
+      "Edat: *an increase in demand*, ama miktar için *an increase of 5%*.",
+      "Çoğulda: *There have been significant changes*."
+    ],
+    "sinavda": "*significant / significantly* yan yana çıkar. Eş anlamlı: *considerable, substantial, marked, dramatic, sharp*; zıt: *slight, marginal, negligible*. *since / over the past decade* → present perfect."
+  },
+  {
+    "no": 10,
+    "kural": "Bir şeyin hayati önemde olduğunu vurgular: “kritik, hayati”.",
+    "yapi": "a crucial + isim + in / of / for   |   It is crucial to + V1 / that + cümle",
+    "dikkat": [
+      "a / an tuzağı: *a crucial*, ama *an essential, an important, an indispensable*. Boşluktan önce *a* varsa ünlüyle başlayan sıfatlar elenir.",
+      "Edatlar: *crucial for farmers*, *a crucial step in the process*, *a crucial role in*."
+    ],
+    "sinavda": "Eş anlamlı: *vital, essential, critical, key, pivotal*; zıt: *trivial, minor, negligible*. Öndeki *a / an* ve arkadaki edat genelde tek doğru şıkkı bırakır."
+  }
+]

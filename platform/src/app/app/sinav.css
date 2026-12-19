@@ -538,6 +538,88 @@
     border-radius: 14px;
     background: #f1f7f8;
   }
+  .ogren-adimi {
+    gap: 14px;
+  }
+  .kural-kart {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 560px);
+    padding: 16px 18px 18px;
+    border-radius: 24px;
+    background: #fff6be;
+    color: #334155;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    text-align: left;
+  }
+  .kural-kart h3 {
+    margin: 0;
+    font-family: "Fjalla One", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #287677;
+  }
+  .kural-kart p,
+  .kural-kart ul {
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 500;
+    font-size: 0.98rem;
+  }
+  .kural-kart ul {
+    display: grid;
+    gap: 6px;
+    padding-left: 1.1em;
+  }
+  .kural-kart small {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #327585;
+  }
+  .kural-kart em {
+    padding: 0 2px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.85);
+    font-style: normal;
+    font-weight: 800;
+    color: #287677;
+  }
+  .kural-sinav em {
+    background: #e6f2f3;
+  }
+  .kural-ana {
+    font-size: 1.02rem;
+  }
+  .kural-yapi {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+  .kural-yapi code {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1.5px solid #ffcc4d;
+    font-family: inherit;
+    font-weight: 700;
+    color: #2a4f5a;
+    overflow-wrap: anywhere;
+  }
+  .kural-dikkat {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fde7ee;
+  }
+  .kural-dikkat small {
+    color: #c2416b;
+  }
+  .kural-sinav {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff;
+  }
   .ogren-alt small {
     display: block;
     font-weight: 800;

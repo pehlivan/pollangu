@@ -112,6 +112,54 @@ export function ydsSeviyesi(v: Pick<YdsVerisi, "flowerlar">): Seviye {
   };
 }
 
+const NotSema = z.object({
+  no: z.number().int().min(1).max(YDS_FLOWER_SAYISI),
+  /** Kalıbın ne işe yaradığı. `*…*` arası İngilizcedir. */
+  kural: z.string().trim().min(1),
+  /** Formül: "sonuç + be + due to + isim öbeği". */
+  yapi: z.string().trim().min(1),
+  /** Sık yapılan hatalar ve çeldiriciler. */
+  dikkat: z.array(z.string().trim().min(1)).min(1).max(4),
+  /** YDS'nin bunu nasıl sorduğu. */
+  sinavda: z.string().trim().min(1),
+});
+export type YdsNotu = z.infer<typeof NotSema>;
+
+/** "Kalıbın kuralı" notlarını doğrular: her Flower en çok bir not, `*` işaretleri eşli. */
+export function ydsNotlariDogrula(ham: unknown): Map<number, YdsNotu> {
+  const notlar = z.array(NotSema).parse(ham);
+  const m = new Map<number, YdsNotu>();
+  for (const n of notlar) {
+    if (m.has(n.no)) throw new Error(`YDS notu: Flower ${n.no} iki kez`);
+    for (const metin of [n.kural, n.yapi, n.sinavda, ...n.dikkat])
+      if ((metin.match(/\*/g)?.length ?? 0) % 2) throw new Error(`YDS notu: Flower ${n.no} içinde tek * var`);
+    m.set(n.no, n);
+  }
+  return m;
+}
+
+let notlarYukleniyor: Promise<Map<number, YdsNotu>> | null = null;
+
+/** Notları bir kez (tembel) yükler. */
+export function ydsNotlariYukle(): Promise<Map<number, YdsNotu>> {
+  notlarYukleniyor ??= import("../../../icerik/yds/notlar.json").then(
+    (n) => ydsNotlariDogrula(n.default),
+    (e) => {
+      notlarYukleniyor = null;
+      throw e;
+    },
+  );
+  return notlarYukleniyor;
+}
+
+/** Not metnini düz / İngilizce parçalara ayırır: "*due to* edattır" → [{en:"due to"}, {tr:" edattır"}]. */
+export function notParcalari(metin: string): { metin: string; en: boolean }[] {
+  return metin
+    .split("*")
+    .map((m, i) => ({ metin: m, en: i % 2 === 1 }))
+    .filter((p) => p.metin);
+}
+
 /** Flower listesinin bölümleri (talimattaki sırayla). */
 export const YDS_BOLUMLERI: { ad: string; ilk: number; son: number }[] = [
   { ad: "Kelime", ilk: 1, son: 18 },

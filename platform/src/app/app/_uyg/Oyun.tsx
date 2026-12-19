@@ -30,6 +30,7 @@ import {
   xpDus,
 } from "./depo";
 import { ydsAdimDurumu, type SinavIlerlemesi, type YdsAdimi } from "@/lib/sinav/ilerleme";
+import { notParcalari, type YdsNotu } from "@/lib/sinav/yds";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -107,6 +108,8 @@ export type SinavDersi = {
   onTurBitti: () => void;
   /** Öğren adımıyla başla ("Flower'ı hatırla"). */
   ogrenIle?: boolean;
+  /** Öğren adımında cümlenin altında gösterilen "Kalıbın kuralı". */
+  not?: YdsNotu;
   onSoruTuru: () => void;
   onTekrar: () => void;
   onGeri: () => void;
@@ -801,6 +804,7 @@ function Oyun({
           sira={ogrenSira}
           dil={dil}
           gorulmus={!!adimDurumu?.ogren}
+          not={sinav?.not}
           onGor={(i) => sinavCicekSonucu(sv, kalip, i, "listening", 2)}
           onSonraki={() => setOgrenSira((x) => x + 1)}
           onBitti={() => {
@@ -1041,6 +1045,7 @@ function OgrenAdimi(p: {
   sira: number;
   dil: string;
   gorulmus: boolean;
+  not?: YdsNotu;
   onGor: (i: number) => void;
   onSonraki: () => void;
   onBitti: () => void;
@@ -1091,7 +1096,61 @@ function OgrenAdimi(p: {
           </button>
         )}
       </div>
+      {p.not && <KalipKurali not={p.not} />}
     </div>
+  );
+}
+
+/** Not metni: `*…*` arası İngilizce (lang="en", İ/I kuralı) ve vurgulu. */
+function NotMetni({ metin }: { metin: string }) {
+  return (
+    <>
+      {notParcalari(metin).map((p, i) =>
+        p.en ? (
+          <em key={i} lang="en">
+            {p.metin}
+          </em>
+        ) : (
+          p.metin
+        ),
+      )}
+    </>
+  );
+}
+
+/** YDS Öğren adımı: kalıbın kuralı, yapısı, tuzakları ve sınavda nasıl sorulduğu. */
+function KalipKurali({ not }: { not: YdsNotu }) {
+  return (
+    <section className="kural-kart" data-testid="kalip-kurali" aria-label="Kalıbın kuralı">
+      <h3>📘 Kalıbın kuralı</h3>
+      <p className="kural-ana">
+        <NotMetni metin={not.kural} />
+      </p>
+      <div className="kural-yapi">
+        <small>YAPI</small>
+        {not.yapi.split(/\s+\|\s+/).map((y, i) => (
+          <code key={i} lang="en">
+            {y}
+          </code>
+        ))}
+      </div>
+      <div className="kural-dikkat">
+        <small>⚠️ DİKKAT</small>
+        <ul>
+          {not.dikkat.map((d, i) => (
+            <li key={i}>
+              <NotMetni metin={d} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="kural-sinav">
+        <small>🎯 SINAVDA</small>
+        <p>
+          <NotMetni metin={not.sinavda} />
+        </p>
+      </div>
+    </section>
   );
 }
 
