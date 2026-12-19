@@ -14,10 +14,11 @@ import {
   sayiEki,
   type Defter,
   type DefterGirdisi,
+  type ZorlukNedeni,
 } from "@/lib/sinav/defter";
 import type { SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import { ydsYukle, type YdsVerisi } from "@/lib/sinav/yds";
-import { sinavZorluk, sinavZorlukCevap, sinavZorlukDoldur } from "./depo";
+import { sinavZorluk, sinavZorlukCevap, sinavZorlukCikar, sinavZorlukDoldur } from "./depo";
 
 /*
  * Petek Defteri (Kovan): YDS'de toplanan kelime, phrasal verb, kalıp ve bağlaçlar; Zorlandıklarım ve kısa
@@ -140,7 +141,7 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
   for (const g of toplanan) sayac.set(turAnahtari(g), (sayac.get(turAnahtari(g)) ?? 0) + 1);
   const cipler = [...Object.keys(d.turler), DIGER].filter((t) => sayac.get(t));
   const liste = defterAra(tur ? toplanan.filter((g) => turAnahtari(g) === tur) : toplanan, sorgu);
-  const zorIdler = new Set(zor.map((z) => z.girdi.id));
+  const zorNeden = new Map(zor.map((z) => [z.girdi.id, z.neden]));
 
   return (
     <div className="sb-ekran kv-ekran pd-ekran" data-testid="petek-defteri">
@@ -199,7 +200,7 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
                 <div className="pd-kart-ust">
                   <b lang="en">{g.en}</b>
                   <span className="pd-etiketler">
-                    {zorIdler.has(g.id) && <span className="pd-etiket zor">Zorlandım</span>}
+                    {zorNeden.has(g.id) && <span className="pd-etiket zor">Zorlandım</span>}
                     <span className="pd-etiket">{turEtiketi(d, g.tur)}</span>
                   </span>
                 </div>
@@ -215,14 +216,23 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
                   <button className="pd-flower" onClick={() => onFlower(g.flower)} data-testid="defter-flower">
                     Flower {g.flower} ›
                   </button>
-                  <button
-                    className="pd-isaret"
-                    onClick={() => sinavZorluk([g.id], "m")}
-                    disabled={zorIdler.has(g.id)}
-                    data-testid="defter-zorlandim"
-                  >
-                    {zorIdler.has(g.id) ? "Listede" : "Zorlandım"}
-                  </button>
+                  {zorNeden.has(g.id) ? (
+                    <button
+                      className="pd-isaret cikar"
+                      onClick={() => sinavZorlukCikar(g.id, zorNeden.get(g.id)!)}
+                      data-testid="defter-ogrendim"
+                    >
+                      Öğrendim ✓
+                    </button>
+                  ) : (
+                    <button
+                      className="pd-isaret"
+                      onClick={() => sinavZorluk([g.id], "m")}
+                      data-testid="defter-zorlandim"
+                    >
+                      Zorlandım
+                    </button>
+                  )}
                 </div>
               </li>
             ))}
@@ -259,6 +269,15 @@ function ZorEkrani({ kayit, onGeri, v, d }: ZorProps & { v: YdsVerisi; d: Defter
     setAcik(false);
     setI(i + 1);
   };
+  /** "Öğrendim": listeden çıkar; tekrar sırasından da düşer. */
+  const ogrendim = (id: string, k: ZorlukNedeni) => {
+    sinavZorlukCikar(id, k);
+    const j = sira.indexOf(id);
+    if (j < 0) return;
+    setSira(sira.filter((x) => x !== id));
+    if (j < i) setI(i - 1);
+    else if (j === i) setAcik(false);
+  };
   const yeniTur = () => {
     setSira(liste.map((x) => x.girdi.id));
     setI(0);
@@ -270,7 +289,7 @@ function ZorEkrani({ kayit, onGeri, v, d }: ZorProps & { v: YdsVerisi; d: Defter
       <Bant baslik="Zorlandıklarım" alt="Petek Defteri · kısa tekrar" geri="Petek Defteri" onGeri={onGeri} />
       <p className="pd-bilgi">
         Soru Turu&apos;nda yanlış yaptıkların, Oku&apos;da ilk denemede bilemediklerin ve &quot;Zorlandım&quot;
-        dediklerin burada toplanır. Tekrarda üst üste 2 kez bilince listeden çıkar.
+        dediklerin burada toplanır. Tekrarda üst üste 2 kez bilince ya da &quot;Öğrendim&quot; deyince listeden çıkar.
       </p>
       {liste.length === 0 && sira.length === 0 ? (
         <div className="sb-kutu" data-testid="zor-bos">
@@ -335,6 +354,14 @@ function ZorEkrani({ kayit, onGeri, v, d }: ZorProps & { v: YdsVerisi; d: Defter
               <li key={x.girdi.id} data-testid="zor-girdi">
                 <b lang="en">{x.girdi.en}</b>
                 <small data-testid="zor-neden">{NEDEN_METNI[x.neden]}</small>
+                <button
+                  className="pd-isaret cikar"
+                  onClick={() => ogrendim(x.girdi.id, x.neden)}
+                  aria-label={`${x.girdi.en}: öğrendim, listeden çıkar`}
+                  data-testid="zor-ogrendim"
+                >
+                  Öğrendim ✓
+                </button>
               </li>
             ))}
           </ul>

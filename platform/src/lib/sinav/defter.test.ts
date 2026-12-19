@@ -15,6 +15,7 @@ import {
   ydsBasladiMi,
   zorlandiklarim,
   zorlukCevap,
+  zorlukCikar,
   zorlukDoldur,
   zorlukYeniHata,
   zorlukta,
@@ -126,6 +127,17 @@ describe("Zorlandıklarım", () => {
     expect(zorlukDoldur(s, v, d, 103).z?.f001?.d).toBe(2);
     // Yeni hata ya da elle işaret getirir.
     expect(zorlukta(zorlukYeniHata(s, ["f001"], "m", 104), "f001")).toBe(true);
+  });
+
+  it("'Öğrendim' elle çıkarır; otomatik zorluk da eski hatayla geri gelmez, yeni işaret getirir", () => {
+    let s: SinavIlerlemesi = { p: ogrenBitti(1), c: turCevaplari(1, false) };
+    expect(zorlandiklarim(s, v, d).some((x) => x.girdi.id === "f001")).toBe(true);
+    s = zorlukCikar(s, "f001", "s", 50);
+    expect(s.z?.f001).toEqual({ g: 50, d: 2, k: "s" });
+    expect(zorlandiklarim(s, v, d).some((x) => x.girdi.id === "f001")).toBe(false);
+    expect(zorlukDoldur(s, v, d, 51).z?.f001?.d).toBe(2);
+    s = zorlukCikar(zorlukYeniHata(s, ["f001"], "m", 52), "f001", "m", 53);
+    expect(zorlukta(s, "f001")).toBe(false);
   });
 
   it("z kayıtta saklanır ve iki cihaz arasında birleşir (son değişen kalır)", () => {

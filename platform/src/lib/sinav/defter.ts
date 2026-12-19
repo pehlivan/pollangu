@@ -158,6 +158,15 @@ export function zorlukCevap(s: SinavIlerlemesi, id: string, hatirladi: boolean, 
   return { ...s, z: { ...s.z, [id]: { ...x, g: gun, d: hatirladi ? Math.min(x.d + 1, ZORLUK_CIKIS) : 0 } } };
 }
 
+/**
+ * "Öğrendim": girdiyi elle listeden çıkarır (art arda 2 "Hatırladım" ile aynı sonuç). Henüz z'ye
+ * yazılmamış otomatik zorluk da kaydedilir ki aynı eski hata onu geri getirmesin.
+ */
+export function zorlukCikar(s: SinavIlerlemesi, id: string, k: ZorlukNedeni, gun: number): SinavIlerlemesi {
+  const x = s.z?.[id];
+  return { ...s, z: zorlukSinirla({ ...s.z, [id]: { g: gun, d: ZORLUK_CIKIS, k: x?.k ?? k } }) };
+}
+
 /** Listede mi (kaydı var ve henüz 2 kez art arda hatırlanmadı). */
 export const zorlukta = (s: SinavIlerlemesi, id: string): boolean => {
   const x = s.z?.[id];
