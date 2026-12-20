@@ -187,3 +187,14 @@ export function kalanGun(bugun: Date, tarih = YDS_SINAV_TARIHI): number {
   const sinav = Math.floor(Date.parse(`${tarih}T00:00:00Z`) / 86_400_000);
   return Math.max(0, sinav - gun(bugun));
 }
+
+/**
+ * Vızı'nın sınav iğnesi: "Kalıbın kuralı"nın ilk DİKKAT maddesi (kalıbın ana tuzağı), tek cümleye
+ * indirilmiş. Madde iki cümleyse ve ilk cümle kendi başına yeterince uzunsa (≥ 30 harf) yalnız o alınır.
+ */
+export function sinavIgnesi(not: Pick<YdsNotu, "dikkat">): string {
+  const madde = not.dikkat[0]!;
+  const m = madde.match(/^(.+?[.!?])\s+(?=[A-ZÇĞİÖŞÜ*“"(])/);
+  const ilk = m?.[1];
+  return ilk && ilk.length >= 30 && (ilk.match(/\*/g)?.length ?? 0) % 2 === 0 ? ilk : madde;
+}

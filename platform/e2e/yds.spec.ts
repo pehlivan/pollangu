@@ -159,6 +159,14 @@ test("yds: Kovan › Sınavlar › YDS; Flower Öğren → Oku → Yaz, Soru Tur
   // Yaprak kelimeleri ve öbekleri de toplanır; Soru Turu yanlışı onları Zorlandıklarım'a sokmaz.
   await expect(page.locator('[data-testid="defter-girdi"][data-id="y-strict"]')).toContainText("stricter");
   await expect(page.getByTestId("defter-zor-sayi")).toHaveText("5");
+  // Petek hücresi: zorlandıkların Ham Bal; Öğren + Oku + Yaz + Soru Turu (4 tekrar) Olgunlaşan.
+  await expect(page.getByTestId("defter-asama-ham")).toContainText("5");
+  await expect(page.getByTestId("defter-asama-olgun")).toContainText("15");
+  await expect(page.getByTestId("defter-asama-muhur")).toContainText("0");
+  await page.getByTestId("defter-asama-ham").click();
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(5);
+  await page.getByTestId("defter-asama-ham").click();
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(20);
   await page.getByTestId("defter-ara").fill("NEDENİYLE");
   await expect(page.getByTestId("defter-girdi")).toHaveCount(1);
   await expect(page.getByTestId("defter-girdi").locator("b")).toHaveText("due to");
@@ -265,9 +273,13 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await expect(page.getByTestId("yaz-zorlandigin")).toHaveText("Oku'da zorlandığın cümle");
   await expect(page.getByTestId("yaz-once-yanlis")).toHaveText("Önce yanlış yaptıkların gelir");
   // İki yanlış: doğrusu hangi cümleye ait olduğuyla gösterilir, zorunlu 3'e sayılmaz.
+  // Her yanlışta Vızı kalıbın ilk tuzağını tek notla hatırlatır (Kalıbın kuralı › DİKKAT).
+  const igne = "due to edattır; ardından cümle gelmez.";
   for (let i = 0; i < 2; i++) {
     await page.getByLabel(/Cümlenin devamını yaz/).fill("yanlış cevap");
     await page.getByRole("button", { name: "Kontrol et" }).click();
+    await expect(page.getByTestId("vizi-igne")).toHaveText(`Vızı: ${igne}`);
+    await expect(page.getByTestId("vizi-igne").locator('em[lang="en"]').first()).toHaveText("due to");
   }
   await expect(page.getByText(`“${f1.yapraklar[1]!.turkce}” cümlesinin doğrusu bu.`)).toBeVisible();
   await expect(page.getByText("Yaz · 0 / 3 zorunlu cümle")).toBeAttached();
@@ -295,6 +307,13 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await page.getByTestId("zor-ogrendim").click();
   await expect(page.getByTestId("zor-girdi")).toHaveCount(0);
   await page.getByRole("button", { name: "‹ Petek Defteri" }).click();
+  // Öğren + Oku + Yaz (3) ve listeden çıkış (+2): ana girdi Mühürlü; öbürleri 3 tekrarla Olgunlaşan.
+  await expect(
+    page.locator('[data-testid="defter-girdi"][data-id="f001"]').getByTestId("defter-girdi-asama"),
+  ).toHaveText("Mühürlü");
+  await expect(page.getByTestId("defter-asama-muhur")).toContainText("1");
+  await expect(page.getByTestId("defter-asama-olgun")).toContainText("15");
+  await expect(page.getByTestId("defter-asama-ham")).toContainText("0");
   await page.getByTestId("defter-flower").first().click();
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
 });

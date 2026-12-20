@@ -44,13 +44,15 @@ import {
   type BulutDurumu,
 } from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
-import { OzetKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
+import { AniSatiri, OzetKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
 import { gecmisLigGetir } from "./ligEylem";
 import { ozetDonemi, type DonemOzeti } from "@/lib/rozet/ozet";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
 import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
-import { cicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import { cicekAnahtari, cicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import { aniOku, cicekAniAnahtari } from "@/lib/rozet/ani";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { cicekTazeligi } from "@/lib/ogrenme/solma";
 import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
@@ -582,6 +584,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               const yeniGrup = k === 0 || grupBasligi(seviye.kaliplar[k - 1]!.grup) !== g;
               const taze = cicekTazeligi(kayit, sv, p, gunNo(new Date()))?.durum;
               const susadi = taze === "susadi" || taze === "soldu";
+              const ani =
+                d.tam && ozellikAcik("aniMuhru")
+                  ? aniOku(kayit.rozet?.a, cicekAniAnahtari(kayit.lang || "en", cicekAnahtari(sv, p)))
+                  : null;
               return (
                 <div key={`${p.grup}¦${p.kalip}`} style={{ display: "contents" }}>
                   {yeniGrup && (
@@ -636,6 +642,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     <span className="gpbar">
                       <i style={{ width: `${(d.toplam / d.enFazla) * 100}%` }} />
                     </span>
+                    {ani && <AniSatiri ani={ani} kisa />}
                   </button>
                 </div>
               );

@@ -20,6 +20,9 @@ import {
   zorlukDoldur,
   zorlukYeniHata,
   zorlukta,
+  olgunluk,
+  olgunluklar,
+  tekrarSayisi,
 } from "./defter";
 import { sinavBirlestir, sinavCoz, ZORLUK_AZAMI, type SinavIlerlemesi } from "./ilerleme";
 import { ydsDogrula } from "./yds";
@@ -214,4 +217,59 @@ it("sayı eki", () => {
     "138'i",
     "200'ü",
   ]);
+});
+
+describe("Petek hücresi olgunlaşması", () => {
+  const f1 = anaGirdi(d, 1)!;
+  const adimlar = (ogren: boolean, oku: boolean, yaz: number): SinavIlerlemesi["p"] => ({
+    [anahtar(1)]:
+      `${ogren ? "22222222" : "00000000"}.${oku ? "22222222" : "00000000"}.${"2".repeat(yaz).padEnd(8, "0")}.`,
+  });
+
+  it("eşikler: 0–1 Ham Bal, 2–4 Olgunlaşan, 5+ Mühürlü; Zorlandıklarım'daki girdi hep Ham Bal", () => {
+    expect([0, 1, 2, 4, 5, 7].map((n) => olgunluk(n, false))).toEqual([
+      "ham",
+      "ham",
+      "olgun",
+      "olgun",
+      "muhur",
+      "muhur",
+    ]);
+    expect(olgunluk(7, true)).toBe("ham");
+  });
+
+  it("tekrar sayısı Flower adımlarından: Öğren 1, + Oku 2, + Yaz (3 cümle) 3", () => {
+    expect(tekrarSayisi({}, v, f1)).toBe(0);
+    expect(tekrarSayisi({ p: adimlar(true, false, 0) }, v, f1)).toBe(1);
+    expect(tekrarSayisi({ p: adimlar(true, true, 0) }, v, f1)).toBe(2);
+    expect(tekrarSayisi({ p: adimlar(true, true, 2) }, v, f1)).toBe(2);
+    expect(tekrarSayisi({ p: adimlar(true, true, 3) }, v, f1)).toBe(3);
+  });
+
+  it("Soru Turu bitince +1, hepsi doğruysa +1 daha: Mühürlü", () => {
+    const tam: SinavIlerlemesi = { p: adimlar(true, true, 3), b: { 1: 20000 }, c: turCevaplari(1, true) };
+    expect(tekrarSayisi(tam, v, f1)).toBe(5);
+    const yanlis: SinavIlerlemesi = { ...tam, c: turCevaplari(1, false) };
+    expect(tekrarSayisi(yanlis, v, f1)).toBe(4);
+  });
+
+  it("Zorlandıklarım'dan art arda 2 'Hatırladım' ile çıkan girdi +2 alır; listede kalan sayılmaz", () => {
+    const s: SinavIlerlemesi = { p: adimlar(true, true, 3), b: { 1: 20000 }, c: turCevaplari(1, false) };
+    const listede = { ...s, z: { [f1.id]: { g: 20001, d: 1, k: "s" as const } } };
+    expect(tekrarSayisi(listede, v, f1)).toBe(4);
+    const cikti = zorlukCevap(listede, f1.id, true, 20002);
+    expect(zorlukta(cikti, f1.id)).toBe(false);
+    expect(tekrarSayisi(cikti, v, f1)).toBe(6);
+  });
+
+  it("olgunluklar: toplanan girdilerin aşamaları, zorlandıklar Ham Bal", () => {
+    const s: SinavIlerlemesi = { p: adimlar(true, true, 3), b: { 1: 20000 }, c: turCevaplari(1, false) };
+    const t = toplananlar(s, v, d);
+    const zor = new Set(zorlandiklarim(s, v, d, t).map((x) => x.girdi.id));
+    expect(zor.has(f1.id)).toBe(true);
+    const o = olgunluklar(s, v, t, zor);
+    expect(o.get(f1.id)).toBe("ham");
+    const temiz = olgunluklar({ ...s, c: turCevaplari(1, true) }, v, t, new Set());
+    expect(temiz.get(f1.id)).toBe("muhur");
+  });
 });

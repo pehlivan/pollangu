@@ -11,6 +11,8 @@ import { kutlamaKapat, ozetGoruldu, useKutlamalar } from "./depo";
 import { konusmaKullanilamaz } from "./ses";
 import { ozetKarti, rozetKarti } from "@/lib/paylasim/kart";
 import { PaylasDugmesi } from "./PaylasDugmesi";
+import { aniOku, rozetAniAnahtari, type Ani } from "@/lib/rozet/ani";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 
 const tarihYaz = (t: string) =>
   new Date(`${t}T12:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
@@ -94,12 +96,18 @@ export function Rozetler({ paket, kayit, onGeri }: { paket: PaketIskeleti; kayit
           </div>
         </section>
       ))}
-      {secili && <RozetAyrinti oge={secili} onKapat={() => setSecili(null)} />}
+      {secili && (
+        <RozetAyrinti
+          oge={secili}
+          ani={secili.sayi && ozellikAcik("aniMuhru") ? aniOku(kayit.rozet?.a, rozetAniAnahtari(secili.gorsel)) : null}
+          onKapat={() => setSecili(null)}
+        />
+      )}
     </div>
   );
 }
 
-function RozetAyrinti({ oge, onKapat }: { oge: VitrinOgesi; onKapat: () => void }) {
+function RozetAyrinti({ oge, ani, onKapat }: { oge: VitrinOgesi; ani: Ani | null; onKapat: () => void }) {
   const b = oge.rozet;
   const kilitli = !oge.sayi;
   return (
@@ -131,12 +139,25 @@ function RozetAyrinti({ oge, onKapat }: { oge: VitrinOgesi; onKapat: () => void 
             ? `${oge.sayi > 1 ? `${oge.sayi} kez kazandın · son: ` : "Kazandığın gün: "}${tarihYaz(oge.tarih)}`
             : "Henüz kazanılmadı"}
         </p>
+        {ani && <AniSatiri ani={ani} />}
         {!kilitli && <PaylasDugmesi kart={() => rozetKarti(oge.gorsel)} />}
         <button className="btn" onClick={onKapat}>
           Tamam
         </button>
       </div>
     </div>
+  );
+}
+
+/** Anı mührü: o günün tarihi ve o an çalışılan cümle, tek satır. */
+export function AniSatiri({ ani, kisa }: { ani: Ani; kisa?: boolean }) {
+  return (
+    <span className={`ani-satir${kisa ? " kisa" : ""}`} data-testid="ani-muhru">
+      <span aria-hidden>🔖</span> {tarihYaz(ani.tarih)} ·{" "}
+      <q lang={ani.dil} dir={ani.dil === "ar" ? "rtl" : undefined}>
+        {ani.cumle}
+      </q>
+    </span>
   );
 }
 

@@ -94,10 +94,12 @@ test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıd
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   const yaprak = await page.locator(".crown-pin, .ccard").count();
   await page.getByRole("tab", { name: "Yazma" }).click();
+  let son = "";
   for (let i = 0; i < yaprak; i++) {
     const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
-    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${kalip}|${tr}`)!.slice(kalip.length).trim());
+    son = cevaplar.get(`${kalip}|${tr}`)!;
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(son.slice(kalip.length).trim());
     await page.getByRole("button", { name: "Kontrol et" }).click();
     await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15 + Math.floor((i + 1) / 3) * 5));
   }
@@ -123,7 +125,12 @@ test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıd
   const ayrinti = page.getByRole("dialog", { name: "İlk Işık" });
   await expect(ayrinti).toContainText("İlk dersi bitirmek");
   await expect(ayrinti).toContainText("Kazandığın gün:");
+  // Anı mührü: rozeti kazandıran dersin son cümlesi.
+  await expect(ayrinti.getByTestId("ani-muhru")).toContainText(son);
   await ayrinti.getByRole("button", { name: "Tamam" }).click();
+  await page.getByTestId("rozet-ilk-cicek").click();
+  await expect(page.getByRole("dialog").getByTestId("ani-muhru")).toHaveCount(0);
+  await page.getByRole("dialog").getByRole("button", { name: "Tamam" }).click();
 
   // Kayıt kalıcı; ikinci kez kutlanmaz.
   await page.reload();
@@ -1206,9 +1213,11 @@ test("çiçek puanı: toplam 360'ı geçince çiçek tam açar (+20) ve sonraki 
   await page.locator(".gpcard").first().click();
   // Dolmamış ilk beceri Yazma: çiçek yazma kutusuyla açılır
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  let son = "";
   for (let i = 0; i < ilk.ogeler.length; i++) {
     const tr = (await page.getByTestId("hedef").textContent())!.trim();
-    await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${ilk.kalip}|${tr}`)!);
+    son = cevaplar.get(`${ilk.kalip}|${tr}`)!;
+    await page.getByLabel(/Cümlenin devamını yaz/).fill(son);
     await page.getByRole("button", { name: "Kontrol et" }).click();
     await expect(page.locator(".fbox.ok")).toBeVisible();
   }
@@ -1219,6 +1228,15 @@ test("çiçek puanı: toplam 360'ı geçince çiçek tam açar (+20) ve sonraki 
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
   expect(kayit.xp).toBe(8 * 15 + 2 * 5 + 20);
   expect(kayit.puan[cicekAnahtari(0, ilk)]).toMatch(/!$/);
+  // Anı mührü: çiçeği tam açtıran cümle (sonuncusu) tarihiyle saklanır ve çiçek kartında görünür.
+  expect(kayit.rozet.a[`c:en:${cicekAnahtari(0, ilk)}`]).toMatch(new RegExp(`^\\d{4}-\\d{2}-\\d{2}\\|en\\|`));
+  expect(kayit.rozet.a[`c:en:${cicekAnahtari(0, ilk)}`].split("|").slice(2).join("|")).toBe(son);
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  const ani = page.locator(".gpcard").first().getByTestId("ani-muhru");
+  await expect(ani).toContainText(son);
+  await expect(ani.locator("q")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".gpcard").nth(1).getByTestId("ani-muhru")).toHaveCount(0);
   expect(hatalar).toEqual([]);
 });
 
@@ -1639,16 +1657,19 @@ test("seri dondurma: dün kaçırılınca seri korunur, Bugün'de dondurma durum
     d.setDate(d.getDate() + n);
     return d.toLocaleDateString("sv-SE");
   };
-  await page.goto("/app");
-  await page.evaluate(
-    (s) =>
-      localStorage.setItem(
-        "pollangu",
-        JSON.stringify({ xp: 90, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
-      ),
+  // Kayıt sayfa açılmadan yazılır: açıldıktan sonra yazılırsa yeniden yüklemede uygulamanın kapanış
+  // kaydı (pagehide) onu boş kayıtla ezebilir.
+  await page.addInitScript(
+    (s) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 90, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+        );
+    },
     { n: 5, last: gunSonra(-2) },
   );
-  await page.reload();
+  await page.goto("/app");
   await page.getByRole("button", { name: "Bugün" }).last().click();
   await expect(page.locator(".bg-mesaj")).toContainText("5 günlük serini koruyor");
   await expect(page.getByTestId("dondurma")).toHaveText("🧊 dondurma hazır");

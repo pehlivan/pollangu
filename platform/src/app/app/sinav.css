@@ -929,3 +929,90 @@
     color: #fff8ec;
   }
 }
+
+/* Petek hücresi olgunlaşması (Ham Bal → Olgunlaşan → Mühürlü) ve Vızı'nın sınav iğnesi */
+.pl-uyg {
+  .pd-olgunluk {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .pd-hucre {
+    display: grid;
+    justify-items: center;
+    gap: 1px;
+    padding: 8px 4px 7px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: #fff;
+    color: #183238;
+    font: inherit;
+    cursor: pointer;
+  }
+  .pd-hucre i {
+    width: 22px;
+    height: 20px;
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    background: #fde9a8;
+  }
+  .pd-hucre.olgun i {
+    background: #ffcc4d;
+  }
+  .pd-hucre.muhur i {
+    background: #d9a21b;
+    box-shadow: inset 0 0 0 3px #fff6be;
+  }
+  .pd-hucre b {
+    font-size: 1.05rem;
+  }
+  .pd-hucre small {
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+  .pd-hucre.secili {
+    border-color: #ffcc4d;
+    background: #fff6be;
+  }
+  .pd-olgunluk-not {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: rgb(255 255 255 / 0.9);
+    font-size: 0.78rem;
+  }
+  .pd-etiket.hucre.ham {
+    background: #fff8e0;
+    color: #8a6a12;
+  }
+  .pd-etiket.hucre.olgun {
+    background: #ffe9a3;
+    color: #7a5600;
+  }
+  .pd-etiket.hucre.muhur {
+    background: #d9a21b;
+    color: #fff;
+  }
+  .vizi-igne {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 6px 0 0;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fff6be;
+    color: #183238;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: left;
+  }
+  .vizi-igne img {
+    flex: none;
+  }
+  .vizi-igne b {
+    font-weight: 800;
+  }
+  .vizi-igne em {
+    color: #287677;
+    font-style: normal;
+    font-weight: 800;
+  }
+}

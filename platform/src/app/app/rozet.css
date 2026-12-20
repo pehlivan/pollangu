@@ -265,3 +265,28 @@
 .pl-uyg .mc [data-testid="paylas"] {
   margin-bottom: 10px;
 }
+
+/* Anı mührü: rozet ayrıntısında ve tam açan çiçeğin kartında tek satır */
+.pl-uyg .ani-satir {
+  display: block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #fff6be;
+  color: #183238;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pl-uyg .ani-satir q {
+  font-style: italic;
+}
+.pl-uyg .ani-satir.kisa {
+  grid-column: 1 / -1;
+  padding: 4px 8px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
