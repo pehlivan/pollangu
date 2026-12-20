@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "13 Aralık 2026";
+const GUNCELLEME = "20 Aralık 2026";
 
 export default function GizlilikSayfasi() {
   return (
@@ -87,6 +87,11 @@ export default function GizlilikSayfasi() {
           <li>
             <b>Vercel</b> (barındırma): site Vercel üzerinde çalışır; sunucu kayıtlarında, her web sitesinde olduğu
             gibi, IP adresi ve tarayıcı bilgisi kısa süreli tutulabilir.
+          </li>
+          <li>
+            <b>Vercel Web Analytics</b> (ziyaret istatistiği): hangi sayfaların kaç kez görüntülendiğini çerezsiz ve
+            anonim olarak sayar. Yalnız sayfanın yolu (ör. <code>/app</code>) gönderilir; adın, e-posta adresin ya da
+            hesap kimliğin gönderilmez.
           </li>
           <li>
             <b>Pollangu yöneticileri:</b> destek vermek, siteyi iyileştirmek ve öğrenme istatistiklerini görmek için
