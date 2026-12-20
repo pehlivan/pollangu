@@ -5,7 +5,7 @@
  */
 export const SAYFA_TARIHLERI = {
   /** Tanıtım ana sayfası (`app/page.tsx`). */
-  anaSayfa: "2026-12-19",
+  anaSayfa: "2026-12-20",
   /** 7 dil sayfası (/ingilizce …; `diller.ts`, `DilSayfasi.tsx`). */
   dilSayfalari: "2026-12-16",
   /** Kalıp listeleri ve kalıp sayfaları, dil başına (içerik aktarımı ya da sayfa şablonu). */

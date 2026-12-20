@@ -167,10 +167,13 @@ function Kahraman() {
       </div>
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pt-28 pb-44 md:grid-cols-[1.1fr_1fr] md:pt-36 md:pb-52">
         <div className="text-center md:text-left">
-          <p className="rozet">Ücretsiz · Kayıt gerekmez</p>
-          <h1 className="mt-5 font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[5.2rem]">
-            Dili ezberleme,
-            <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
+          {/* Aranan kelime ("ücretsiz dil öğren") H1'in içinde, rozet görünümünde; markalı cümle büyük başlık. */}
+          <h1>
+            <span className="rozet">Ücretsiz dil öğren</span>{" "}
+            <span className="mt-5 block font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[5.2rem]">
+              Dili ezberleme,
+              <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
+            </span>
           </h1>
           <p className="mx-auto mt-6 max-w-lg text-lg text-white/85 md:mx-0">
             Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile yeni bir
