@@ -7,5 +7,5 @@ import { SITE } from "@/lib/tanitim/yapisalVeri";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("max");
-  return kalipSitemap("es", SITE, new Date());
+  return kalipSitemap("es", SITE);
 }

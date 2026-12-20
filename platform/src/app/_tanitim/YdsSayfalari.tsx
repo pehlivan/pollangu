@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SAYFA_TARIHLERI, sayfaTarihi } from "@/lib/tanitim/sayfaTarihleri";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { turAdi, SIKLAR, type YdsNotu } from "@/lib/sinav/yds";
@@ -322,7 +323,8 @@ export async function ydsKalipMetadata(slug: string): Promise<Metadata> {
 }
 
 /** /yds/sitemap.xml: merkez sayfa ve kalıplar. */
-export function ydsSitemap(zaman: Date) {
+export function ydsSitemap() {
+  const zaman = sayfaTarihi(SAYFA_TARIHLERI.yds);
   const s = (url: string, priority: number) => ({
     url: `${SITE}${url}`,
     lastModified: zaman,

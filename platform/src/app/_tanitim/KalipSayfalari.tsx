@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SAYFA_TARIHLERI, sayfaTarihi } from "@/lib/tanitim/sayfaTarihleri";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PAKETLER } from "@/lib/icerik/paketler";
@@ -44,8 +45,9 @@ export function kalipParametreleri(kod: string): { kalip: string }[] {
 }
 
 /** Dil başına kalıp sitemap'i (/ingilizce/kaliplar/sitemap.xml); robots.txt hepsini listeler. */
-export function kalipSitemap(kod: string, site: string, zaman: Date) {
+export function kalipSitemap(kod: string, site: string) {
   const { sayfalar, listeAdresi, dil } = kalipVerisi(kod);
+  const zaman = sayfaTarihi(SAYFA_TARIHLERI.kalipSayfalari[kod]);
   return [
     { url: `${site}${listeAdresi}`, lastModified: zaman, changeFrequency: "monthly" as const, priority: 0.7 },
     ...sayfalar

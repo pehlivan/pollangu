@@ -262,7 +262,7 @@ function Beceriler() {
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-center text-teal-koyu/65">
+        <p className="mt-8 text-center text-teal-koyu">
           Küçük yazım hataları, büyük-küçük harf ve noktalama seni yanlış saymaz.
         </p>
       </div>

@@ -6,5 +6,5 @@ import { ydsSitemap } from "../_tanitim/YdsSayfalari";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   "use cache";
   cacheLife("max");
-  return ydsSitemap(new Date());
+  return ydsSitemap();
 }
