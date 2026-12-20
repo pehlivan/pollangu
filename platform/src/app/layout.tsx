@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { belirtmeHali, dilListesi, hazirDiller } from "@/lib/tanitim/diller";
 import { ORTAK_OG, PAYLASIM_GORSELI } from "./paylasim";
+import Analitik from "./Analitik";
 import "./globals.css";
 
 /* Varsayılan başlık ve açıklama aranan kelimeleri içerir; dil sayısı ve adları yayındaki paketlerden. */
@@ -27,12 +29,22 @@ export const metadata: Metadata = {
   ...(GSC ? { verification: { google: GSC } } : {}),
 };
 
+/** Analitik betiği (/_vercel/insights) yalnız Vercel'de var; yerelde ve CI'da eklenmez. */
+const VERCELDE = process.env.VERCEL === "1";
+
 export const viewport: Viewport = { themeColor: "#327585" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className="h-full">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {VERCELDE ? (
+          <Suspense fallback={null}>
+            <Analitik />
+          </Suspense>
+        ) : null}
+      </body>
     </html>
   );
 }
