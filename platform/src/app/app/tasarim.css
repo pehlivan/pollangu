@@ -2399,3 +2399,222 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
     font-size: 1.25rem;
   }
 }
+
+/* ---------- Bugün: günlük görevler ve Bahçe sözü ---------- */
+.pl-uyg .bg-gorevler,
+.pl-uyg .bg-soz {
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 14px;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #35546a;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.08);
+  text-align: left;
+}
+.pl-uyg .bg-gorevler h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: #287677;
+}
+.pl-uyg .bg-gorevler ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pl-uyg .bg-gorevler li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 0.9rem;
+  background: #f4f9f9;
+}
+.pl-uyg .bg-gorevler li.tamam {
+  background: #fff6be;
+}
+.pl-uyg .bg-gorevler li.alindi {
+  background: #e9f7ee;
+}
+.pl-uyg .bg-gorev-yazi {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.pl-uyg .bg-gorev-yazi b {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.pl-uyg .bg-gorev-yazi small {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.pl-uyg .bg-gorev-yazi .bg-bar {
+  grid-column: 1 / -1;
+}
+.pl-uyg .bg-gorevler li.alindi .bg-gorev-yazi b {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.pl-uyg .bg-gorev-odul {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+.pl-uyg .bg-gorev-tik {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #34d399;
+  color: #fff;
+  font-weight: 900;
+}
+.pl-uyg .bg-gorev-topla {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #fdc444;
+  color: #5b3b00;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #d79a12;
+  animation: u-yuz 1.6s ease-in-out infinite;
+}
+.pl-uyg .bg-gorev-topla:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #d79a12;
+}
+.pl-uyg .bg-gorev-not,
+.pl-uyg .bg-gorev-hepsi {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+.pl-uyg .bg-gorev-hepsi {
+  opacity: 1;
+  padding: 6px 10px;
+  border-radius: 0.9rem;
+  background: #fde4ec;
+  color: #b03a62;
+  font-weight: 800;
+}
+.pl-uyg .bg-gorev-hepsi.kutla {
+  animation: bg-kutla 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes bg-kutla {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.pl-uyg .bg-soz {
+  background: #fff6be;
+}
+.pl-uyg .bg-soz-ust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pl-uyg .bg-soz-ikon {
+  font-size: 1.6rem;
+}
+.pl-uyg .bg-soz-ust small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.pl-uyg .bg-soz-ust b {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.pl-uyg .bg-soz-gunler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pl-uyg .bg-soz-gunler li {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #c9b45a;
+  background: transparent;
+}
+.pl-uyg .bg-soz-gunler.n30 li {
+  width: 12px;
+  height: 12px;
+}
+.pl-uyg .bg-soz-gunler li.tutuldu {
+  border-color: #2f9e6a;
+  background: #34d399;
+}
+.pl-uyg .bg-soz-gunler li.kacti {
+  border-color: #d8cfa4;
+  background: #e9e2bf;
+}
+.pl-uyg .bg-soz-gunler li.simdi {
+  outline: 2px solid #fa7598;
+  outline-offset: 2px;
+}
+.pl-uyg .bg-soz-not {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.pl-uyg .bg-soz-sec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pl-uyg .bg-soz-sec span {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.pl-uyg .bg-soz-btn {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #327585;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #1f4f5a;
+}
+.pl-uyg .bg-soz-btn:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #1f4f5a;
+}
+@media (max-width: 520px) {
+  .pl-uyg .bg-sol {
+    flex-wrap: wrap;
+  }
+}

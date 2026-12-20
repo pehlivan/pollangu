@@ -24,8 +24,8 @@ function rastgele(tohum: number) {
 }
 
 describe("rozet kuralları kitaplıkla birebir aynı", () => {
-  it("47 rozet, 5'i kademeli", () => {
-    expect(ROZETLER).toHaveLength(47);
+  it("50 rozet, 5'i kademeli", () => {
+    expect(ROZETLER).toHaveLength(50);
     expect(ROZETLER.filter((b) => b.stages)).toHaveLength(5);
   });
 
@@ -67,6 +67,7 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
         weekPlayers: n(10),
         weekRankGain: n(6),
         weekActiveDays: n(8),
+        pledgeKept: [{}, { "7": 1 }, { "14": 1 }, { "30": 1 }][n(4)],
       };
       for (const ne of [undefined, "ders_sonu", "pazartesi"] as const)
         expect(rozetleriDenetle(v, ne)).toEqual(kitaplik.checkBadges(v, ne ? { when: ne } : undefined));
@@ -82,6 +83,14 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
     expect(gun("2027-07-15")).toContain("birlik-bahcesi");
     expect(gun("2027-08-30")).toContain("zafer-defnesi");
     expect(rozetleriDenetle({ today: "2027-08-30", todayFlowers: 0 })).not.toContain("zafer-defnesi");
+  });
+
+  it("Bahçe sözü rozetleri: tutulan sözün uzunluğuna göre, dile bağlı değil", () => {
+    expect(rozetleriDenetle({ today: "2026-12-20", pledgeKept: { "7": 1 } }, "ders_sonu")).toContain("soz-7");
+    expect(rozetleriDenetle({ today: "2026-12-20", pledgeKept: { "14": 1 } }, "ders_sonu")).toEqual(["soz-14"]);
+    expect(rozetleriDenetle({ today: "2026-12-20", pledgeKept: { "30": 1 } }, "ders_sonu")).toEqual(["soz-30"]);
+    expect(rozetleriDenetle({ today: "2026-12-20", pledgeKept: {} }, "ders_sonu")).toEqual([]);
+    expect(kayitAnahtari("soz-14", new Date(2026, 11, 20), "ru")).toBe("soz-14");
   });
 
   it("dile bağlı rozetlerin anahtarında dil kodu", () => {

@@ -265,6 +265,31 @@ describe("users/{uid}/rozet/kayit (rozetler)", () => {
     for (let i = 0; i < 2001; i++) k[`r${i}`] = "2026-12-16";
     await assertFails(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k }));
   });
+
+  it("Bahçe sözü (z) ve görev işareti (g) yazılır", async () => {
+    await assertSucceeds(
+      setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { ...kayit, z: { n: 14, b: 20442 }, g: { d: 20442, a: 15 } }),
+    );
+    for (const n of [7, 30])
+      await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, z: { n, b: 20442 } }));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, g: { d: 20442, a: 0 } }));
+  });
+
+  it("bozuk söz ve görev işareti reddedilir", async () => {
+    const yaz = (veri: Record<string, unknown>) =>
+      setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, ...veri });
+    await assertFails(yaz({ z: { n: 10, b: 20442 } }));
+    await assertFails(yaz({ z: { n: 7 } }));
+    await assertFails(yaz({ z: { n: 7, b: "20442" } }));
+    await assertFails(yaz({ z: { n: 7, b: 5 } }));
+    await assertFails(yaz({ z: { n: 7, b: 20442, x: 1 } }));
+    await assertFails(yaz({ z: 7 }));
+    await assertFails(yaz({ g: { d: 20442, a: 16 } }));
+    await assertFails(yaz({ g: { d: 20442, a: -1 } }));
+    await assertFails(yaz({ g: { d: 20442, a: 1.5 } }));
+    await assertFails(yaz({ g: { d: 20442 } }));
+    await assertFails(yaz({ g: { d: 20442, a: 3, xp: 10 } }));
+  });
 });
 
 describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {

@@ -26,6 +26,8 @@ import { ligAyarCoz, type HaftaSirasi, type LigAyari } from "@/lib/lig/lig";
 import { donemOzeti, type Donem } from "@/lib/rozet/ozet";
 import { isoHafta } from "@/lib/rozet/rozet";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
+import { sozVerilebilir, type SozSuresi } from "@/lib/ogrenme/bahceSozu";
+import { gorevOdulunuAl } from "@/lib/ogrenme/gorevler";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import {
@@ -316,6 +318,7 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sinavYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonSinav = "";
   let sinavZsiz = false;
+  let rozetYenisiz = false;
 
   /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
   const gonder = (): Promise<void> => {
@@ -357,10 +360,26 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const rozet = JSON.stringify(oku().rozet ?? {});
     if (rozetYazici && rozet !== sonRozet && rozet !== "{}") {
       sonRozet = rozet;
+      // `z` (Bahçe sözü) ve `g` (görev işareti) alanlarını tanımayan eski kural bütün belgeyi reddeder:
+      // o zaman bunlarsız yeniden dene ve bu oturumda göndermeyi bırak (yerelde kalır, uygulama çalışır).
+      const veri = JSON.parse(rozet) as Record<string, unknown>;
+      const yenisiz = () => {
+        const { z: _z, g: _g, ...geri } = veri;
+        void _z;
+        void _g;
+        return geri;
+      };
+      const yaz = rozetYazici;
       yazmalar.push(
-        rozetYazici(JSON.parse(rozet)).catch(() => {
-          sonRozet = "";
-        }),
+        (rozetYenisiz ? yaz(yenisiz()) : yaz(veri))
+          .catch((e) => {
+            if (rozetYenisiz || !("z" in veri || "g" in veri)) throw e;
+            rozetYenisiz = true;
+            return yaz(yenisiz());
+          })
+          .catch(() => {
+            sonRozet = "";
+          }),
       );
     }
     // Sınav (YDS) ilerlemesi de ayrı belgede; kural yayında değilse yalnız yerelde kalır.
@@ -523,6 +542,29 @@ export function haftalikRozetDenetle(lig?: HaftaSirasi[] | null) {
   if (r.kayit === k.rozet) return;
   guncelle((x) => ({ ...x, rozet: r.kayit }));
   if (r.yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...r.yeniler]);
+}
+
+/** Bahçe sözü verir (bugün başlar). Süren söz bitmeden yenisi verilmez. */
+export function sozVer(n: SozSuresi) {
+  const bugun = gunNo(new Date());
+  guncelle((k) =>
+    sozVerilebilir(k.rozet?.z, bugun) ? { ...k, rozet: { ...(k.rozet ?? { k: {} }), z: { n, b: bugun } } } : k,
+  );
+}
+
+/**
+ * Günlük görevin ödülünü toplar: +5 güneş, üçü de toplanınca +10 ek. Ödül yalnız toplam XP'ye eklenir
+ * (günlük istatistiğe yazılmaz: lige ve "güneş topla" görevine yansımaz). Verilen XP'yi döndürür.
+ */
+export function gorevOdulu(i: number, secenek: { konusmaYok?: boolean } = {}): { xp: number; hepsi: boolean } {
+  let sonuc = { xp: 0, hepsi: false };
+  guncelle((k) => {
+    const r = gorevOdulunuAl(k, k.rozet?.g, gunNo(new Date()), i, secenek);
+    if (!r.xp || !r.kayit) return k;
+    sonuc = { xp: r.xp, hepsi: r.hepsi };
+    return { ...k, xp: xpUygula(k.xp, r.xp), rozet: { ...(k.rozet ?? { k: {} }), g: r.kayit } };
+  });
+  return sonuc;
 }
 
 /** Haftalık denetim bu hafta yapılmadıysa `true` (geçmiş lig sırası gerekir). */

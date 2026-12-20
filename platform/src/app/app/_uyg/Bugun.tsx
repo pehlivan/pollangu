@@ -7,6 +7,8 @@ import { bugunkuXp, devamHedefi, gunlukOzet, gunNo, GUNLUK_HEDEF_CICEK } from "@
 import { dondurmaHazirMi, dondurmayaKalan, kalipBitenSayisi, tarihKaydir } from "@/lib/ogrenme/ilerleme";
 import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
+import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
+import { BahceSozuKarti, GunlukGorevler } from "./BugunKartlari";
 import { konusmaKullanilamaz } from "./ses";
 
 const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
@@ -32,8 +34,12 @@ export function Bugun({
   onBahce: () => void;
 }) {
   const simdi = new Date();
-  const o = gunlukOzet(kayit, gunNo(simdi));
-  const hedef = devamHedefi(paket, kayit, kayit.last, { konusmaYok: konusmaKullanilamaz() });
+  const gun = gunNo(simdi);
+  const o = gunlukOzet(kayit, gun);
+  const konusmaYok = konusmaKullanilamaz();
+  const hedef = devamHedefi(paket, kayit, kayit.last, { konusmaYok });
+  // Bahçe sözü ilk çiçek açıldıktan sonra çıkar.
+  const sozVar = !!kayit.rozet?.z || acilanCicekler(kayit, paket, { konusmaYok }).toplam > 0;
   const seviye = paket.seviyeler[hedef.lv]!;
   const kalip = seviye.kaliplar[hedef.k]!;
   const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);
@@ -82,6 +88,7 @@ export function Bugun({
           </p>
           <p className="bg-hedef">Günlük hedef: {GUNLUK_HEDEF_CICEK} çiçek</p>
         </div>
+        <GunlukGorevler kayit={kayit} gun={gun} konusmaYok={konusmaYok} />
       </div>
 
       <div className="bg-sag">
@@ -131,6 +138,7 @@ export function Bugun({
             <small>bugünkü çiçek</small>
           </div>
         </div>
+        {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
 
         <div className="bg-devam">
           <Image
