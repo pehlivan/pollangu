@@ -238,3 +238,51 @@ export function sayiEki(n: number): string {
   const ek = n === 0 ? "ı" : n % 10 ? birler[n % 10]! : n % 100 ? onlar[(n % 100) / 10]! : n % 1000 ? "ü" : "i";
   return `${n}'${ek}`;
 }
+
+/* ---------- Petek hücresi olgunlaşması ---------- */
+
+/** Hücre aşaması: Ham Bal → Olgunlaşan → Mühürlü. */
+export type Olgunluk = "ham" | "olgun" | "muhur";
+export const OLGUNLUK_SIRASI: readonly Olgunluk[] = ["ham", "olgun", "muhur"];
+export const OLGUNLUK_ADI: Record<Olgunluk, string> = { ham: "Ham Bal", olgun: "Olgunlaşan", muhur: "Mühürlü" };
+/** Bu kadar tekrarla Olgunlaşan, bu kadarla Mühürlü (0–1 Ham Bal, 2–4 Olgunlaşan, 5+ Mühürlü). */
+export const OLGUN_ESIGI = 2;
+export const MUHUR_ESIGI = 5;
+
+/**
+ * Girdinin tekrar sayısı: yeni alan yok, ilerlemeden hesaplanır. Girdinin Flower'ında geçilen her
+ * adım bir tekrardır: Öğren, Oku, Yaz, Soru Turu'nun bitmesi ve Soru Turu'nun hepsinin doğru olması
+ * (en fazla 5). Zorlandıklarım'dan çıkmış girdide art arda "Hatırladım" sayısı (en fazla 2) eklenir.
+ */
+export function tekrarSayisi(s: SinavIlerlemesi, v: YdsVerisi, g: Pick<DefterGirdisi, "id" | "flower">): number {
+  const f = v.flowerlar.find((x) => x.no === g.flower);
+  if (!f) return 0;
+  const adim = ydsAdimDurumu(s.p, cicekAnahtari(SINAV_SEVIYESI, f), f.yapraklar.length);
+  const tur = soruTuruSonucu(s, v, g.flower);
+  const turBitti = tur.toplam > 0 && tur.cevaplanan >= tur.toplam;
+  const z = s.z?.[g.id];
+  return (
+    Number(adim.ogren) +
+    Number(adim.reading) +
+    Number(adim.writing) +
+    Number(turBitti) +
+    Number(turBitti && tur.dogru === tur.toplam) +
+    (z && z.d >= ZORLUK_CIKIS ? z.d : 0)
+  );
+}
+
+/** Tekrar sayısından aşama. Zorlandıklarım'daki girdi (henüz oturmamış) her zaman Ham Bal'dır. */
+export function olgunluk(tekrar: number, zorlukta: boolean): Olgunluk {
+  if (zorlukta || tekrar < OLGUN_ESIGI) return "ham";
+  return tekrar >= MUHUR_ESIGI ? "muhur" : "olgun";
+}
+
+/** Toplanan girdilerin aşamaları (id → aşama). `zor`: Zorlandıklarım'daki girdi kimlikleri. */
+export function olgunluklar(
+  s: SinavIlerlemesi,
+  v: YdsVerisi,
+  girdiler: DefterGirdisi[],
+  zor: ReadonlySet<string>,
+): Map<string, Olgunluk> {
+  return new Map(girdiler.map((g) => [g.id, olgunluk(tekrarSayisi(s, v, g), zor.has(g.id))]));
+}

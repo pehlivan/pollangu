@@ -10,9 +10,11 @@
  * - w: haftalık (pazartesi) denetimin son yapıldığı ISO hafta
  * - z: Bahçe sözü { n: 7|14|30 gün, b: başlangıç günü } (bkz. lib/ogrenme/bahceSozu.ts)
  * - g: günlük görevlerde "alındı" işareti { d: gün, a: bit maskesi } (bkz. lib/ogrenme/gorevler.ts)
+ * - a: anı mührü, anahtar → "tarih|dil|cümle", en fazla 100 (bkz. ./ani.ts)
  */
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
+import { anilarBirlestir, anilarCoz, type Anilar } from "./ani";
 import { sozCoz, tutulanSoz, type BahceSozu } from "@/lib/ogrenme/bahceSozu";
 import { gorevKaydiBirlestir, gorevKaydiCoz, type GorevKaydi } from "@/lib/ogrenme/gorevler";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
@@ -28,6 +30,7 @@ export type RozetKaydi = {
   w?: string;
   z?: BahceSozu;
   g?: GorevKaydi;
+  a?: Anilar;
 };
 
 export const YAPRAK_GUN_SINIRI = 62;
@@ -56,6 +59,8 @@ export function rozetKaydiCoz(ham: unknown): RozetKaydi {
   if (z) o.z = z;
   const g = gorevKaydiCoz(h.g);
   if (g) o.g = g;
+  const a = anilarCoz(h.a);
+  if (a) o.a = a;
   return o;
 }
 
@@ -88,6 +93,8 @@ export function rozetKaydiBirlestir(a: RozetKaydi | undefined, b: RozetKaydi | u
   if (z) o.z = z;
   const g = gorevKaydiBirlestir(a.g, b.g);
   if (g) o.g = g;
+  const an = anilarBirlestir(a.a, b.a);
+  if (an) o.a = an;
   return o;
 }
 

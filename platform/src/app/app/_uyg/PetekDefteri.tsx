@@ -7,6 +7,10 @@ import {
   defterAra,
   defterYukle,
   NEDEN_METNI,
+  OLGUNLUK_ADI,
+  OLGUNLUK_SIRASI,
+  olgunluklar,
+  type Olgunluk,
   toplananlar,
   turEtiketi,
   ydsBasladiMi,
@@ -18,6 +22,7 @@ import {
 } from "@/lib/sinav/defter";
 import type { SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import { ydsYukle, type YdsVerisi } from "@/lib/sinav/yds";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { sinavZorluk, sinavZorlukCevap, sinavZorlukCikar, sinavZorlukDoldur } from "./depo";
 
 /*
@@ -131,6 +136,12 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
   const zor = useMemo(() => zorlandiklarim(s, v, d, toplanan), [s, v, d, toplanan]);
   const [sorgu, setSorgu] = useState("");
   const [tur, setTur] = useState<string | null>(null);
+  const [asama, setAsama] = useState<Olgunluk | null>(null);
+  const olgunlukAcik = ozellikAcik("petekOlgunlasma");
+  const asamalar = useMemo(
+    () => (olgunlukAcik ? olgunluklar(s, v, toplanan, new Set(zor.map((z) => z.girdi.id))) : null),
+    [olgunlukAcik, s, v, toplanan, zor],
+  );
   // İlerlemeden çıkan otomatik zorluklar ilk görüldükleri gün kaydedilir.
   useEffect(() => {
     sinavZorlukDoldur(v, d);
@@ -140,7 +151,12 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
   const sayac = new Map<string, number>();
   for (const g of toplanan) sayac.set(turAnahtari(g), (sayac.get(turAnahtari(g)) ?? 0) + 1);
   const cipler = [...Object.keys(d.turler), DIGER].filter((t) => sayac.get(t));
-  const liste = defterAra(tur ? toplanan.filter((g) => turAnahtari(g) === tur) : toplanan, sorgu);
+  const asamaSayisi = new Map<Olgunluk, number>();
+  for (const a of asamalar?.values() ?? []) asamaSayisi.set(a, (asamaSayisi.get(a) ?? 0) + 1);
+  const liste = defterAra(
+    toplanan.filter((g) => (!tur || turAnahtari(g) === tur) && (!asama || asamalar?.get(g.id) === asama)),
+    sorgu,
+  );
   const zorNeden = new Map(zor.map((z) => [z.girdi.id, z.neden]));
 
   return (
@@ -193,6 +209,27 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
               </button>
             ))}
           </div>
+          {asamalar && (
+            <div className="pd-olgunluk" role="group" aria-label="Petek hücresi" data-testid="defter-olgunluk">
+              {OLGUNLUK_SIRASI.map((a) => (
+                <button
+                  key={a}
+                  className={`pd-hucre ${a}${asama === a ? " secili" : ""}`}
+                  onClick={() => setAsama(asama === a ? null : a)}
+                  aria-pressed={asama === a}
+                  data-testid={`defter-asama-${a}`}
+                >
+                  <i aria-hidden />
+                  <b>{asamaSayisi.get(a) ?? 0}</b>
+                  <small>{OLGUNLUK_ADI[a]}</small>
+                </button>
+              ))}
+              <p className="pd-olgunluk-not">
+                Her adım ve tekrar hücreyi olgunlaştırır: 0–1 tekrar Ham Bal, 2–4 Olgunlaşan, 5 ve üstü Mühürlü.
+                Zorlandığın girdi, listeden çıkana kadar Ham Bal kalır.
+              </p>
+            </div>
+          )}
           {liste.length === 0 && <p className="pd-yok">Aramana uyan girdi yok.</p>}
           <ul className="pd-liste">
             {liste.map((g) => (
@@ -200,6 +237,11 @@ function DefterEkrani({ kayit, onGeri, onFlower, onZorlandiklarim, v, d }: Defte
                 <div className="pd-kart-ust">
                   <b lang="en">{g.en}</b>
                   <span className="pd-etiketler">
+                    {asamalar?.has(g.id) && (
+                      <span className={`pd-etiket hucre ${asamalar.get(g.id)}`} data-testid="defter-girdi-asama">
+                        {OLGUNLUK_ADI[asamalar.get(g.id)!]}
+                      </span>
+                    )}
                     {zorNeden.has(g.id) && <span className="pd-etiket zor">Zorlandım</span>}
                     <span className="pd-etiket">{turEtiketi(d, g.tur)}</span>
                     {g.sozcuk && <span className="pd-etiket sozcuk">{g.sozcuk}</span>}

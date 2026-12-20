@@ -38,7 +38,8 @@ import {
   type YdsAdimi,
 } from "@/lib/sinav/ilerleme";
 import { gunNo } from "@/lib/ogrenme/gunluk";
-import { notParcalari, type YdsNotu } from "@/lib/sinav/yds";
+import { notParcalari, sinavIgnesi, type YdsNotu } from "@/lib/sinav/yds";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
 import {
@@ -98,6 +99,8 @@ type Geri = {
   alt?: string;
   /** Dinleme'de doğru (YDS dışı): Türkçe anlam üstte büyük, hedef dildeki cümle altta küçük. */
   ters?: boolean;
+  /** YDS'de yanlış: Vızı'nın kalıbın tuzağını hatırlatan tek cümlesi (bkz. `sinavIgnesi`). */
+  igne?: string;
 };
 
 /**
@@ -232,6 +235,8 @@ function Oyun({
   // Bu turda verilen "tam açtı" bonusu (bitiş ekranında gösterilir).
   const [tamBonus, setTamBonus] = useState(0);
   const [geri, setGeri] = useState<Geri | null>(null);
+  // Vızı'nın sınav iğnesi: yalnız YDS'de, yanlış cevaptan sonra (Öğren'deki kartın ilk tuzağı).
+  const igne = sinav?.not && ozellikAcik("viziIgnesi") ? sinavIgnesi(sinav.not) : undefined;
   const [deneme, setDeneme] = useState(0);
   const [kazanc, setKazanc] = useState(0);
   const [bitti, setBitti] = useState(false);
@@ -357,7 +362,7 @@ function Oyun({
         if (mod === "reading" && deneme > 0) sinav.onOkuZor?.();
       } else {
         dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
-        tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek);
+        tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek, tam);
       }
       if (tb) {
         beceriSay(sv, mod, {}, tb);
@@ -391,6 +396,7 @@ function Oyun({
         xp: ceza ? -ceza : undefined,
         okunus: o.okunus,
         alt: o.alternatif,
+        igne,
       });
     // YDS Yaz: 3 cümle doğru yazılınca ara ekran (2 yanlışla açılan sayılmaz); "Hepsini yaz" ile kalanlar
     // bitince doğrudan Soru Turu.
@@ -409,7 +415,7 @@ function Oyun({
           else setBitti(true);
           return;
         }
-        dersSonuRozetDenetle(paket, secenek);
+        dersSonuRozetDenetle(paket, secenek, tam);
         if (ilk) {
           guncelle((x) => ({ ...x, seeded: 1 }));
           onIlkBitti();
@@ -494,7 +500,7 @@ function Oyun({
     else {
       const ceza = yanlisCeza();
       setDeneme(deneme + 1);
-      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: ceza ? -ceza : undefined });
+      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: ceza ? -ceza : undefined, igne });
       setYanlis(i);
       sonra(() => setYanlis(null), 400);
     }
@@ -533,6 +539,7 @@ function Oyun({
             : "Hiçbir şey duyamadım. 🐢 ile yavaş dinleyip bir kez daha söyle.",
       xp: ceza ? -ceza : undefined,
       fark,
+      igne,
     });
   };
 
@@ -1016,6 +1023,15 @@ function Oyun({
                       </p>
                     )}
                     {!geri.ters && <p className="fs">{geri.m}</p>}
+                    {!geri.ok && geri.igne && (
+                      <p className="vizi-igne" data-testid="vizi-igne">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG */}
+                        <img src="/img/kovan/vizi-exam.svg" alt="Vızı" width={28} height={28} />
+                        <span>
+                          <b>Vızı:</b> <NotMetni metin={geri.igne} />
+                        </span>
+                      </p>
+                    )}
                     {geri.s && geri.alt && (
                       <p className="fs alt-soyleyis">
                         Başka söyleyiş: <span lang={dil}>{geri.alt}</span>

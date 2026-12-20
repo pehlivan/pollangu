@@ -290,6 +290,24 @@ describe("users/{uid}/rozet/kayit (rozetler)", () => {
     await assertFails(yaz({ g: { d: 20442 } }));
     await assertFails(yaz({ g: { d: 20442, a: 3, xp: 10 } }));
   });
+
+  it("anı mührü (a) yazılır; harita değilse ya da 100'ü aşarsa reddedilir", async () => {
+    const yaz = (veri: Record<string, unknown>) =>
+      setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, ...veri });
+    await assertSucceeds(
+      yaz({
+        a: {
+          "r:ilk_isik": "2026-12-20|en|I like apples.",
+          "c:en:0|1. Sevdiklerim|I like": "2026-12-20|en|I like apples.",
+        },
+      }),
+    );
+    const a: Record<string, string> = {};
+    for (let i = 0; i < 100; i++) a[`r:x${i}`] = "2026-12-20|en|Hi.";
+    await assertSucceeds(yaz({ a }));
+    await assertFails(yaz({ a: { ...a, "r:fazla": "2026-12-20|en|Hi." } }));
+    await assertFails(yaz({ a: "2026-12-20|en|Hi." }));
+  });
 });
 
 describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {

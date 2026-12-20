@@ -25,6 +25,9 @@ import type { KelimeSozlugu } from "@/lib/kelime/sozluk";
 import { ligAyarCoz, type HaftaSirasi, type LigAyari } from "@/lib/lig/lig";
 import { donemOzeti, type Donem } from "@/lib/rozet/ozet";
 import { isoHafta } from "@/lib/rozet/rozet";
+import { aniEkle, cicekAniAnahtari, rozetAniAnahtari } from "@/lib/rozet/ani";
+import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import { sozVerilebilir, type SozSuresi } from "@/lib/ogrenme/bahceSozu";
 import { gorevOdulunuAl } from "@/lib/ogrenme/gorevler";
@@ -130,6 +133,8 @@ export function cicekSonucu(
   beceri: Beceri,
   sonuc: CumleSonucu,
   secenek?: PuanSecenegi,
+  /** O an çalışılan cümle: çiçek tam açarsa anı mührü olarak saklanır. */
+  cumle?: string,
 ): number {
   let bonus = 0;
   guncelle((k) => {
@@ -139,11 +144,21 @@ export function cicekSonucu(
     if (!d.tam || d.bonusVerildi) return { ...k, puan };
     bonus = TAM_BONUSU;
     puan = bonusIsaretle(puan, sv, kalip);
+    const bugun = gunDizesi(new Date());
+    const dil = k.lang || "en";
     return {
       ...k,
       puan,
       xp: xpUygula(k.xp, bonus),
-      bugun: bugunkuXpEkle(k.bugun, bonus, gunDizesi(new Date())),
+      bugun: bugunkuXpEkle(k.bugun, bonus, bugun),
+      ...(cumle && ozellikAcik("aniMuhru")
+        ? {
+            rozet: {
+              ...(k.rozet ?? { k: {} }),
+              a: aniEkle(k.rozet?.a, cicekAniAnahtari(dil, cicekAnahtari(sv, kalip)), bugun, dil, cumle),
+            },
+          }
+        : {}),
     };
   });
   return bonus;
@@ -302,6 +317,9 @@ export type BulutDurumu = "baglaniyor" | "hazir" | "hata";
  * sonra her değişiklik 4 sn sonra, sekme gizlenince/kapanınca hemen yazılır.
  * Döndürdüğü işlev eşitlemeyi durdurur (bekleyen yazmayı da gönderir).
  */
+/** Rozet belgesinin sonradan eklenen alanları, en yeniden eskiye: kural yayında değilse sırayla atılır. */
+const ROZET_KATMANLARI = [["a"], ["z", "g"]];
+
 export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () => void {
   let bitti = false;
   let zamanlayici: ReturnType<typeof setTimeout> | null = null;
@@ -318,7 +336,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sinavYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonSinav = "";
   let sinavZsiz = false;
-  let rozetYenisiz = false;
+  /** Rozet belgesinde gönderilmeyen yeni alan katmanı (0: hepsi gider; kural yayında değilse artar). */
+  let rozetKatman = 0;
 
   /** Değişenleri yazar; dönen söz tüm yazmalar bitince çözülür. */
   const gonder = (): Promise<void> => {
@@ -360,26 +379,30 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const rozet = JSON.stringify(oku().rozet ?? {});
     if (rozetYazici && rozet !== sonRozet && rozet !== "{}") {
       sonRozet = rozet;
-      // `z` (Bahçe sözü) ve `g` (görev işareti) alanlarını tanımayan eski kural bütün belgeyi reddeder:
-      // o zaman bunlarsız yeniden dene ve bu oturumda göndermeyi bırak (yerelde kalır, uygulama çalışır).
+      // Yeni alanları tanımayan eski kural bütün belgeyi reddeder: önce `a` (anı mührü), sonra `z` (Bahçe
+      // sözü) ve `g` (görev işareti) olmadan yeniden dene; bu oturumda o alanları göndermeyi bırak
+      // (yerelde kalır, uygulama çalışır).
       const veri = JSON.parse(rozet) as Record<string, unknown>;
-      const yenisiz = () => {
-        const { z: _z, g: _g, ...geri } = veri;
-        void _z;
-        void _g;
-        return geri;
+      const katmanli = (n: number) => {
+        const atilan = ROZET_KATMANLARI.slice(0, n).flat();
+        return Object.fromEntries(Object.entries(veri).filter(([k]) => !atilan.includes(k)));
       };
       const yaz = rozetYazici;
+      const dene = (n: number): Promise<void> =>
+        yaz(katmanli(n)).then(
+          () => {
+            rozetKatman = n;
+          },
+          (e) => {
+            const sonraki = ROZET_KATMANLARI.findIndex((c, i) => i >= n && c.some((k) => k in veri));
+            if (sonraki < 0) throw e;
+            return dene(sonraki + 1);
+          },
+        );
       yazmalar.push(
-        (rozetYenisiz ? yaz(yenisiz()) : yaz(veri))
-          .catch((e) => {
-            if (rozetYenisiz || !("z" in veri || "g" in veri)) throw e;
-            rozetYenisiz = true;
-            return yaz(yenisiz());
-          })
-          .catch(() => {
-            sonRozet = "";
-          }),
+        dene(rozetKatman).catch(() => {
+          sonRozet = "";
+        }),
       );
     }
     // Sınav (YDS) ilerlemesi de ayrı belgede; kural yayında değilse yalnız yerelde kalır.
@@ -521,13 +544,24 @@ export const useKutlamalar = () =>
 /** İlk kutlamayı kapatır (sıradaki gösterilir). */
 export const kutlamaKapat = () => kutlamaYayinla(kutlamaSirasi.slice(1));
 
-/** Ders sonu: rozetleri denetler, yenileri kaydedip kutlama sırasına ekler. */
-export function dersSonuRozetDenetle(paket: PaketIskeleti, secenek?: PuanSecenegi) {
+/**
+ * Ders sonu: rozetleri denetler, yenileri kaydedip kutlama sırasına ekler. `cumle`: dersin son cümlesi;
+ * yeni kazanılan her rozete anı mührü olarak yazılır.
+ */
+export function dersSonuRozetDenetle(paket: PaketIskeleti, secenek?: PuanSecenegi, cumle?: string) {
   let yeniler: string[] = [];
   guncelle((k) => {
-    const r = dersSonuRozetleri(k, paket, new Date(), secenek);
+    const simdi = new Date();
+    const r = dersSonuRozetleri(k, paket, simdi, secenek);
     yeniler = r.yeniler;
-    return { ...k, rozet: r.kayit };
+    let kayit = r.kayit;
+    if (cumle && yeniler.length && ozellikAcik("aniMuhru")) {
+      const dil = k.lang || "en";
+      let a = kayit.a;
+      for (const id of yeniler) a = aniEkle(a, rozetAniAnahtari(id), gunDizesi(simdi), dil, cumle);
+      kayit = { ...kayit, a };
+    }
+    return { ...k, rozet: kayit };
   });
   if (yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...yeniler]);
 }

@@ -1,0 +1,40 @@
+/*
+ * Özellik anahtarları (feature flags): yeni parçalar burada açılıp kapanır. Tek kaynak bu dosyadır;
+ * kapatılan parça ekranda görünmez, kayıttaki verisi silinmez (yeniden açılınca kaldığı yerden sürer).
+ *
+ * `katman` ileride kullanılacak erişim düzeyi içindir; bugün yalnız "herkes" vardır (ücretli katman yok).
+ */
+
+export type Katman = "herkes";
+
+export type Ozellik = {
+  /** Açık mı. */
+  acik: boolean;
+  /** Kimin için (bugün hep "herkes"). */
+  katman: Katman;
+  /** Kısa açıklama (yönetim ve geliştirici için). */
+  aciklama: string;
+};
+
+export const OZELLIKLER = {
+  petekOlgunlasma: {
+    acik: true,
+    katman: "herkes",
+    aciklama: "Petek Defteri: girdiler tekrarla Ham Bal → Olgunlaşan → Mühürlü olur; aşama filtresi.",
+  },
+  aniMuhru: {
+    acik: true,
+    katman: "herkes",
+    aciklama: "Rozet kazanılınca ya da çiçek tam açılınca tarih ve o anki cümle anı olarak saklanır.",
+  },
+  viziIgnesi: {
+    acik: true,
+    katman: "herkes",
+    aciklama: "YDS Oku/Yaz'da yanlış cevaptan sonra Vızı'dan kalıbın tuzağını hatırlatan tek not.",
+  },
+} as const satisfies Record<string, Ozellik>;
+
+export type OzellikAdi = keyof typeof OZELLIKLER;
+
+/** Özellik açık mı (bilinmeyen ad kapalı sayılır). */
+export const ozellikAcik = (ad: OzellikAdi): boolean => OZELLIKLER[ad]?.acik === true;

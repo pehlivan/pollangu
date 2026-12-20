@@ -10,6 +10,7 @@ import {
   turAdi,
   ydsDogrula,
   ydsNotlariDogrula,
+  sinavIgnesi,
   ydsNotlariYukle,
   ydsSeviyesi,
   ydsYukle,
@@ -80,5 +81,29 @@ describe("YDS Kalıbın kuralı notları", () => {
       { metin: "because", en: true },
       { metin: " değil", en: false },
     ]);
+  });
+});
+
+describe("Vızı'nın sınav iğnesi", () => {
+  const nm = ydsNotlariDogrula(notlar);
+  it("her Flower için ilk DİKKAT maddesi, çoğunlukla tek cümle; * işaretleri eşli", () => {
+    expect(nm.size).toBe(90);
+    let tekCumle = 0;
+    for (const n of nm.values()) {
+      const i = sinavIgnesi(n);
+      expect(n.dikkat[0]!.startsWith(i)).toBe(true);
+      expect((i.match(/\*/g)?.length ?? 0) % 2).toBe(0);
+      expect(i.length).toBeLessThanOrEqual(150);
+      if (!/[.!?]\s+\S/.test(i)) tekCumle++;
+    }
+    expect(tekCumle).toBeGreaterThanOrEqual(89);
+  });
+
+  it("iki cümlelik maddede ilk cümle alınır; kısa ilk cümle maddeyi bölmez", () => {
+    expect(sinavIgnesi(nm.get(1)!)).toBe("*due to* edattır; ardından cümle gelmez.");
+    expect(sinavIgnesi({ dikkat: ["Kısa cümle. *Bu* ikinci cümle."] })).toBe("Kısa cümle. *Bu* ikinci cümle.");
+    expect(sinavIgnesi({ dikkat: ["Tek cümlelik bir uyarı burada duruyor."] })).toBe(
+      "Tek cümlelik bir uyarı burada duruyor.",
+    );
   });
 });
