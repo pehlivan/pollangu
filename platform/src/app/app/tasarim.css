@@ -2618,3 +2618,119 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
     flex-wrap: wrap;
   }
 }
+
+/* Harcanabilir güneş ve nazik canlandırma (Bugün) */
+.pl-uyg .bg-kart .bg-bakiye {
+  font-size: 0.62rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.pl-uyg .bg-canlandir {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 560px;
+  padding: 12px 14px;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #35546a;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.08);
+  text-align: left;
+}
+.pl-uyg .bg-canlandir img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.pl-uyg .bg-canlandir-yazi {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pl-uyg .bg-canlandir-yazi small {
+  color: #b23a68;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.pl-uyg .bg-canlandir-yazi > b {
+  color: #183238;
+  font-size: 1rem;
+}
+.pl-uyg .bg-canlandir-yazi p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.pl-uyg .bg-canlandir-bakiye b {
+  color: #287677;
+}
+.pl-uyg .bg-canlandir-engel {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #fff6be;
+  color: #5c4a12;
+}
+.pl-uyg .bg-canlandir-btn {
+  justify-self: start;
+  margin-top: 4px;
+}
+.pl-uyg .bg-canlandir-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Gölge lig: "Geçen haftaki sen" (Lig) */
+.pl-uyg .lig-golge {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  margin: 12px auto 0;
+  padding: 12px 14px;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #35546a;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.08);
+  text-align: left;
+}
+.pl-uyg .lig-golge h3 {
+  margin: 0;
+  font-family: var(--font-marka);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: #183238;
+}
+.pl-uyg .lig-golge-satir {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+}
+.pl-uyg .lig-golge-cubuk {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.pl-uyg .lig-golge-cubuk i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--yellow), var(--p1));
+}
+.pl-uyg .lig-golge-satir.gecen .lig-golge-cubuk i {
+  background: #9fb8c2;
+}
+.pl-uyg .lig-golge p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+@media (max-width: 520px) {
+  .pl-uyg .bg-canlandir img {
+    width: 56px;
+    height: 56px;
+  }
+}

@@ -7,7 +7,9 @@ import type { Kayit } from "@/lib/uygulama/kayit";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { tamamlananCicekler } from "@/lib/kelime/bahce";
 import { AVATARLAR, avatarBul, avatarOner } from "@/lib/lig/avatarlar";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import {
+  golgeHafta,
   gorunenAd,
   guncelSeri,
   haftalikXp,
@@ -192,7 +194,44 @@ export function Lig({
       </div>
 
       {cevap === null && <p className="lig-not">Sıralama şu an yüklenemedi; biraz sonra tekrar dene.</p>}
+      {ozellikAcik("golgeLig") && <GolgeLig kayit={kayit} />}
     </div>
+  );
+}
+
+/** Gölge lig: "Geçen haftaki sen". Bu haftanın XP'si ile geçen haftanın aynı gününe kadarki XP. */
+function GolgeLig({ kayit }: { kayit: Kayit }) {
+  const g = golgeHafta(kayit.istat, gunNo(new Date()));
+  const enCok = Math.max(g.bu, g.gecen, 1);
+  const fark = g.bu - g.gecen;
+  return (
+    <section className="lig-golge" data-testid="golge-lig" aria-label="Geçen haftaki sen">
+      <h3>Geçen haftaki sen</h3>
+      <div className="lig-golge-satir">
+        <span>Bu hafta</span>
+        <span className="lig-golge-cubuk">
+          <i style={{ width: `${(g.bu / enCok) * 100}%` }} />
+        </span>
+        <b data-testid="golge-bu">{g.bu} ☀️</b>
+      </div>
+      <div className="lig-golge-satir gecen">
+        <span>Geçen hafta bu zamana kadar</span>
+        <span className="lig-golge-cubuk">
+          <i style={{ width: `${(g.gecen / enCok) * 100}%` }} />
+        </span>
+        <b data-testid="golge-gecen">{g.gecen} ☀️</b>
+      </div>
+      <p data-testid="golge-mesaj">
+        {g.bu === 0 && g.gecen === 0
+          ? "Geçen hafta bu zamana kadar çalışmamıştın. Bugün bir yaprak aç, yeni sen önde başlasın."
+          : fark > 0
+            ? `Geçen haftaki seni ${fark} güneş geçtin! 🌱`
+            : fark === 0
+              ? "Geçen haftaki senle başa baş gidiyorsun."
+              : `Geçen haftaki sene yetişmek için ${-fark} güneş daha.`}
+        {g.gecenTam > 0 && ` Geçen hafta toplam ${g.gecenTam} güneş toplamıştın.`}
+      </p>
+    </section>
   );
 }
 

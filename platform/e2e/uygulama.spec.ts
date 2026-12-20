@@ -10,6 +10,7 @@ import { grupBasligi, ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardi
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 import { yavasParcalar } from "../src/lib/uygulama/okuma";
 import { cicekAnahtari } from "../src/lib/ogrenme/cicekPuani";
+import { gunNo } from "../src/lib/ogrenme/gunluk";
 
 function hataTopla(page: Page) {
   const hatalar: string[] = [];
@@ -1692,5 +1693,105 @@ test("seri dondurma: dün kaçırılınca seri korunur, Bugün'de dondurma durum
   await page.getByRole("button", { name: "Bugün" }).last().click();
   await expect(page.locator(".bg-mesaj")).toContainText("seri dondurma serini korudu");
   await expect(page.getByTestId("dondurma")).toHaveText("🧊 6 gün sonra");
+  expect(hatalar).toEqual([]);
+});
+
+test("canlandırma: dondurmanın kapatamadığı dün 50 güneşle sulanır; seri sürer, toplam XP aynı kalır", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const gunSonra = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE");
+  };
+  const gun = gunNo(new Date());
+  // Dün kaçırıldı; dondurma 3 gün önce kullanıldığı için dünü kapatamaz.
+  await page.addInitScript(
+    (s) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 120, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+        );
+    },
+    { n: 5, last: gunSonra(-2), d: gunSonra(-3) },
+  );
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  const kart = page.getByTestId("canlandirma-karti");
+  await expect(kart).toContainText("5 günlük serinde bir yaprak soldu");
+  await expect(kart.locator("img")).toHaveAttribute("src", "/img/canlandirma.svg");
+  await expect(page.getByTestId("canlandirma-bakiye")).toContainText("120");
+  await expect(page.getByTestId("gunes-bakiye")).toHaveText("120 harcanabilir");
+  await expect(page.getByTestId("canlandirma-engel")).toHaveCount(0);
+  await page.getByTestId("canlandir").click();
+  await expect(kart).toHaveCount(0);
+  await expect(page.locator(".bg-mesaj")).toContainText("Dünü güneşle suladın, serin kurtuldu.");
+  await expect(page.getByTestId("gunes-bakiye")).toHaveText("70 harcanabilir");
+  await expect(page.getByTestId("xp")).toHaveText("120");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.xp).toBe(120);
+  expect(kayit.streak).toEqual({ n: 5, last: gunSonra(-1), d: gunSonra(-3) });
+  expect(kayit.rozet.h).toEqual({ s: 50, c: gun });
+
+  // Bugün bir yaprak sulayınca seri 6 olur; dondurma günü değişmez.
+  await page.getByRole("button", { name: "Bahçe" }).last().click();
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await page.getByRole("tab", { name: "Yazma" }).click();
+  const kalip = (await page.locator(".yaz-kalip").textContent())!.trim();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${kalip}|${tr}`)!.slice(kalip.length).trim());
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.getByTestId("seri")).toHaveText("6");
+  const sonra = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(sonra.streak).toEqual({ n: 6, last: gunSonra(0), d: gunSonra(-3) });
+  expect(hatalar).toEqual([]);
+});
+
+test("canlandırma: bakiye yetmezse kart bilgi verir, düğme kapalı", async ({ page }) => {
+  const gunSonra = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE");
+  };
+  await page.addInitScript(
+    (s) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 30, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+        );
+    },
+    { n: 4, last: gunSonra(-2), d: gunSonra(-2) },
+  );
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("canlandirma-engel")).toContainText("50 güneş gerekiyor, sende 30 var");
+  await expect(page.getByTestId("canlandir")).toBeDisabled();
+});
+
+test("gölge lig: Lig'de 'Geçen haftaki sen' bu haftayı geçen haftanın aynı gününe kadarki XP ile karşılaştırır", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const gun = gunNo(new Date());
+  // Bu hafta bugün 30; geçen hafta aynı gün 40; iki hafta önce sayılmaz.
+  await page.addInitScript(
+    (istat) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem("pollangu", JSON.stringify({ xp: 70, lang: "en", guest: 1, seeded: 1, done: {}, istat }));
+    },
+    { [gun]: { x: 30 }, [gun - 7]: { x: 40 }, [gun - 14]: { x: 500 } },
+  );
+  await page.goto("/app");
+  await page.getByTestId("nav-lig").click();
+  const golge = page.getByTestId("golge-lig");
+  await expect(golge).toContainText("Geçen haftaki sen");
+  await expect(page.getByTestId("golge-bu")).toHaveText("30 ☀️");
+  await expect(page.getByTestId("golge-gecen")).toHaveText("40 ☀️");
+  await expect(page.getByTestId("golge-mesaj")).toContainText("Geçen haftaki sene yetişmek için 10 güneş daha.");
+  await expect(page.getByTestId("golge-mesaj")).toContainText("Geçen hafta toplam 40 güneş toplamıştın.");
   expect(hatalar).toEqual([]);
 });

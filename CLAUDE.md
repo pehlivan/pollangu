@@ -55,6 +55,8 @@ Yol haritası:
 - Petek hücresi olgunlaşması (`lib/sinav/defter.ts` `tekrarSayisi`): yeni alan yok; girdinin Flower'ında Öğren/Oku/Yaz/Soru Turu bitti/Soru Turu hepsi doğru birer tekrar, Zorlandıklarım'dan çıkışta +2. 0–1 Ham Bal, 2–4 Olgunlaşan, 5+ Mühürlü; listedeki girdi hep Ham Bal.
 - Anı mührü (`lib/rozet/ani.ts`): ders sonunda kazanılan rozete ve tam açan çiçeğe tarih + o anki cümle; rozet kaydında `a` (anahtar `r:<rozet>` / `c:<dil>:<çiçek>` → "tarih|dil|cümle", en fazla 100). Pazartesi denetimindeki rozetlere (cümle yok) anı yazılmaz.
 - Vızı'nın sınav iğnesi (`lib/sinav/yds.ts` `sinavIgnesi`): YDS Oku/Yaz'da yanlıştan sonra "Kalıbın kuralı"nın ilk DİKKAT maddesi, tek cümleye indirilmiş; yeni metin yok. Soru Turu'nda zaten açıklama olduğu için orada gösterilmez.
+- Nazik canlandırma (`lib/ogrenme/canlandirma.ts`, bayrak `nazikCanlandirma`): harcanabilir güneş = `xp` − harcanan; harcanan rozet kaydında `h {s: toplam, c: son canlandırma günü}` (users.xp'ye dokunulmaz). Dün kaçırılmış ve otomatik dondurma kapatamıyorsa Bugün'de "Sula ve kurtar" kartı: 50 güneşle `streak.last` = dün (n, d değişmez; lig/XP/rozet etkilenmez), 7 günde bir, yalnız bugün henüz çalışmadan.
+- Gölge lig (`lig.ts` `golgeHafta`, bayrak `golgeLig`): Lig'de "Geçen haftaki sen" kartı; bu haftanın XP'si ile geçen haftanın aynı güne kadarki XP'si (`istat`), yeni kayıt yok.
 - Paylaşım kartları (`lib/paylasim/kart.ts` içerik, `_uyg/PaylasDugmesi.tsx` canvas 1080×1350 PNG): rozet kutlaması, kazanılmış rozet ayrıntısı, özet kartı, İstatistiklerim. Telefonda paylaş menüsü, yoksa indirme. Kartta kişisel veri yok.
 
 ## Tasarım
