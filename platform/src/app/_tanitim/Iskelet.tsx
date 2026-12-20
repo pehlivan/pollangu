@@ -80,7 +80,7 @@ export function Baslik({
       <h2 className={`mt-1 font-marka text-5xl leading-none sm:text-6xl ${koyu ? "text-teal" : "text-white"}`}>
         {baslik}
       </h2>
-      {alt && <p className={`mt-4 text-lg ${koyu ? "text-teal-koyu/80" : "text-white/80"}`}>{alt}</p>}
+      {alt && <p className={`mt-4 text-lg ${koyu ? "text-teal-koyu" : "text-white/80"}`}>{alt}</p>}
     </div>
   );
 }
@@ -142,7 +142,7 @@ export function AltBilgi() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-white/10 py-5 text-center text-sm text-white/50">
+      <p className="border-t border-white/10 py-5 text-center text-sm text-white/75">
         © 2026 Pollangu · Learn Naturally
       </p>
     </footer>

@@ -94,6 +94,12 @@ export default function GizlilikSayfasi() {
             hesap kimliğin gönderilmez.
           </li>
           <li>
+            <b>Cloudflare</b> (alan adı, güvenlik ve sayfa hızı ölçümü): siteye gelen istekler Cloudflare üzerinden
+            geçer. Cloudflare Web Analytics, sayfaların ne kadar hızlı yüklendiğini çerezsiz ölçer; sayfanın adresi,
+            tarayıcı türü ve yükleme süreleri gönderilir, adın, e-posta adresin ya da hesap kimliğin gönderilmez.
+            Cloudflare ayrıca sayfadaki e-posta adreslerini spam botlarından gizler.
+          </li>
+          <li>
             <b>Pollangu yöneticileri:</b> destek vermek, siteyi iyileştirmek ve öğrenme istatistiklerini görmek için
             hesap ve ilerleme bilgilerine erişebilir.
           </li>

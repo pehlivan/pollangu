@@ -59,7 +59,15 @@ export function MiniOyun({ kalip, yapraklar }: { kalip: string; yapraklar: Yapra
   return (
     <div className={`oyun${bitti ? " oyun-bitti" : ""}`}>
       <div className="oyun-ust">
-        <div className="oyun-ilerleme" aria-label={`${biten.length} / ${yapraklar.length} yaprak`}>
+        <div
+          className="oyun-ilerleme"
+          role="progressbar"
+          aria-label="Yapraklar"
+          aria-valuemin={0}
+          aria-valuemax={yapraklar.length}
+          aria-valuenow={biten.length}
+          aria-valuetext={`${biten.length} / ${yapraklar.length} yaprak`}
+        >
           <i style={{ width: `${(biten.length / yapraklar.length) * 100}%` }} />
         </div>
         <span className="oyun-xp">☀️ {xp} XP</span>
