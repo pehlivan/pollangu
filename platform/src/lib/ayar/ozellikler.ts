@@ -32,6 +32,17 @@ export const OZELLIKLER = {
     katman: "herkes",
     aciklama: "YDS Oku/Yaz'da yanlış cevaptan sonra Vızı'dan kalıbın tuzağını hatırlatan tek not.",
   },
+  nazikCanlandirma: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Harcanabilir güneş bakiyesi; dondurmanın kapatamadığı kaçırılan dünü 50 güneşle kapatan 'Sula ve kurtar' kartı.",
+  },
+  golgeLig: {
+    acik: true,
+    katman: "herkes",
+    aciklama: "Lig sekmesinde 'Geçen haftaki sen': bu haftanın XP'si ile geçen haftanın aynı gününe kadarki XP.",
+  },
 } as const satisfies Record<string, Ozellik>;
 
 export type OzellikAdi = keyof typeof OZELLIKLER;

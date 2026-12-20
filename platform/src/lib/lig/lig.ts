@@ -207,3 +207,16 @@ export function haftaSirasi(t: HaftaTablosu, uid: string): HaftaSirasi {
 /** Bu haftadan önceki `GECMIS_HAFTA` haftanın pazartesileri, yeniden eskiye. */
 export const gecmisHaftaBaslari = (bugun: number) =>
   Array.from({ length: GECMIS_HAFTA }, (_, i) => haftaBasi(bugun) - 7 * (i + 1));
+
+/**
+ * Gölge lig ("Geçen haftaki sen"): bu haftanın XP'si (pazartesiden bugüne) ile geçen haftanın aynı
+ * gününe kadarki XP'si ve geçen haftanın tamamı. Yalnız günlük istatistikten; yeni kayıt yok.
+ */
+export function golgeHafta(istat: Istat | undefined, bugun: number): { bu: number; gecen: number; gecenTam: number } {
+  const bas = haftaBasi(bugun);
+  return {
+    bu: haftalikXp(istat, bugun),
+    gecen: haftalikXp(istat, bugun - 7),
+    gecenTam: haftaXp(istat, bas - 7),
+  };
+}

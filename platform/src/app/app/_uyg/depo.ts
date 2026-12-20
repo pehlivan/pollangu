@@ -31,6 +31,7 @@ import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { dersSonuRozetleri, haftalikRozetler, rozetKaydiBirlestir, rozetKaydiCoz } from "@/lib/rozet/rozetKaydi";
 import { sozVerilebilir, type SozSuresi } from "@/lib/ogrenme/bahceSozu";
 import { gorevOdulunuAl } from "@/lib/ogrenme/gorevler";
+import { canlandir } from "@/lib/ogrenme/canlandirma";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import {
@@ -318,7 +319,7 @@ export type BulutDurumu = "baglaniyor" | "hazir" | "hata";
  * Döndürdüğü işlev eşitlemeyi durdurur (bekleyen yazmayı da gönderir).
  */
 /** Rozet belgesinin sonradan eklenen alanları, en yeniden eskiye: kural yayında değilse sırayla atılır. */
-const ROZET_KATMANLARI = [["a"], ["z", "g"]];
+const ROZET_KATMANLARI = [["h"], ["a"], ["z", "g"]];
 
 export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () => void {
   let bitti = false;
@@ -379,8 +380,8 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const rozet = JSON.stringify(oku().rozet ?? {});
     if (rozetYazici && rozet !== sonRozet && rozet !== "{}") {
       sonRozet = rozet;
-      // Yeni alanları tanımayan eski kural bütün belgeyi reddeder: önce `a` (anı mührü), sonra `z` (Bahçe
-      // sözü) ve `g` (görev işareti) olmadan yeniden dene; bu oturumda o alanları göndermeyi bırak
+      // Yeni alanları tanımayan eski kural bütün belgeyi reddeder: önce `h` (harcanan güneş), sonra `a` (anı
+      // mührü), sonra `z` (Bahçe sözü) ve `g` (görev işareti) olmadan yeniden dene; bu oturumda o alanları göndermeyi bırak
       // (yerelde kalır, uygulama çalışır).
       const veri = JSON.parse(rozet) as Record<string, unknown>;
       const katmanli = (n: number) => {
@@ -576,6 +577,22 @@ export function haftalikRozetDenetle(lig?: HaftaSirasi[] | null) {
   if (r.kayit === k.rozet) return;
   guncelle((x) => ({ ...x, rozet: r.kayit }));
   if (r.yeniler.length) kutlamaYayinla([...kutlamaSirasi, ...r.yeniler]);
+}
+
+/**
+ * Nazik canlandırma: 50 güneşle dünü kapatır (seri sürer). Toplam XP değişmez; harcanan sayacı artar.
+ * Şartlar tutmazsa (bakiye, haftalık hak, dondurma) hiçbir şey yapmaz. Yapıldıysa true döner.
+ */
+export function seriyiCanlandir(): boolean {
+  let oldu = false;
+  guncelle((k) => {
+    const simdi = new Date();
+    const r = canlandir(k.streak, k.xp, k.rozet?.h, gunDizesi(simdi), gunNo(simdi));
+    if (!r) return k;
+    oldu = true;
+    return { ...k, streak: r.streak, rozet: { ...(k.rozet ?? { k: {} }), h: r.h } };
+  });
+  return oldu;
 }
 
 /** Bahçe sözü verir (bugün başlar). Süren söz bitmeden yenisi verilmez. */

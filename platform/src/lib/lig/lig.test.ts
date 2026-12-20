@@ -152,3 +152,24 @@ describe("geçmiş haftalar", () => {
     expect(gecmisHaftaBaslari(gun("2026-12-16"))).toEqual([0, 1, 2, 3, 4, 5].map((i) => gun("2026-12-07") - 7 * i));
   });
 });
+
+describe("Gölge lig (geçen haftaki sen)", () => {
+  it("bu hafta pazartesiden bugüne; geçen hafta aynı güne kadar ve tamamı", async () => {
+    const { golgeHafta, haftaBasi } = await import("./lig");
+    const bugun = 20807; // 2026-12-20 pazar
+    const bas = haftaBasi(bugun);
+    const istat = {
+      [bas]: { x: 30 },
+      [bugun]: { x: 20 },
+      [bas - 7]: { x: 40 },
+      [bas - 4]: { x: 25 },
+      [bas - 1]: { x: 100 },
+      [bas - 8]: { x: 999 },
+    } as unknown as Parameters<typeof golgeHafta>[0];
+    // Pazar: geçen hafta aynı gün = geçen pazar, yani bütün hafta.
+    expect(golgeHafta(istat, bugun)).toEqual({ bu: 50, gecen: 165, gecenTam: 165 });
+    // Çarşamba (bas + 2): geçen hafta pazartesi–çarşamba.
+    expect(golgeHafta(istat, bas + 2)).toEqual({ bu: 30, gecen: 40, gecenTam: 165 });
+    expect(golgeHafta(undefined, bugun)).toEqual({ bu: 0, gecen: 0, gecenTam: 0 });
+  });
+});

@@ -5,7 +5,8 @@ import { calisilanGunler, SOZ_SURELERI, sozDurumu, sozVerilebilir } from "@/lib/
 import { GOREV_ODULU, gorevDurumlari, HEPSI_ODULU } from "@/lib/ogrenme/gorevler";
 import { sayiEki } from "@/lib/sinav/defter";
 import type { Kayit } from "@/lib/uygulama/kayit";
-import { gorevOdulu, sozVer } from "./depo";
+import { gorevOdulu, seriyiCanlandir, sozVer } from "./depo";
+import type { CanlandirmaDurumu } from "@/lib/ogrenme/canlandirma";
 
 /** Bugünün 3 görevi (günlük hedefin altında). Biten görevin ödülü "Topla" ile alınır. */
 export function GunlukGorevler({ kayit, gun, konusmaYok }: { kayit: Kayit; gun: number; konusmaYok: boolean }) {
@@ -123,4 +124,46 @@ export function BahceSozuKarti({ kayit, gun }: { kayit: Kayit; gun: number }) {
 function gununde(n: number): string {
   const ek = sayiEki(n);
   return `${ek}${/[ıu]$/.test(ek) ? "nda" : "nde"}`;
+}
+
+/**
+ * Nazik canlandırma kartı: seri yalnız dün kaçırıldığı için kırılacaksa ve otomatik dondurma dünü
+ * kapatamıyorsa çıkar. 50 güneşle dün kapanır; bakiye yetmezse ya da bu hafta kullanıldıysa düğme kapalı.
+ */
+export function CanlandirmaKarti({ durum }: { durum: CanlandirmaDurumu }) {
+  const engel = !durum.hakVar
+    ? `Bu hafta bir kez kurtardın; ${durum.hakaKalan} gün sonra yeniden kullanabilirsin. Bugün bir yaprak sula, yeni serin başlasın.`
+    : !durum.yeterli
+      ? `Kurtarmak için ${durum.bedel} güneş gerekiyor, sende ${durum.bakiye} var. ${durum.bedel - durum.bakiye} güneş daha topladığında kullanabilirsin; bugün bir yaprak sulamak yeni bir seri başlatır.`
+      : null;
+  return (
+    <section className="bg-canlandir" data-testid="canlandirma-karti" aria-label="Seriyi kurtar">
+      {/* eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG */}
+      <img src="/img/canlandirma.svg" alt="" width={72} height={72} />
+      <div className="bg-canlandir-yazi">
+        <small>DÜN BAHÇENİ SULAYAMADIN</small>
+        <b>{durum.seri} günlük serinde bir yaprak soldu</b>
+        <p>
+          Dondurma hakkını bu hafta kullandın. Dünü {durum.bedel} güneşle sulayıp serini kurtarabilirsin; toplam güneşin
+          ve ligdeki yerin değişmez.
+        </p>
+        <p className="bg-canlandir-bakiye" data-testid="canlandirma-bakiye">
+          ☀️ Harcanabilir güneşin: <b>{durum.bakiye}</b>
+        </p>
+        {engel && (
+          <p className="bg-canlandir-engel" data-testid="canlandirma-engel">
+            {engel}
+          </p>
+        )}
+        <button
+          className="btn bg-canlandir-btn"
+          disabled={!!engel}
+          onClick={() => seriyiCanlandir()}
+          data-testid="canlandir"
+        >
+          Sula ve kurtar · {durum.bedel} ☀️
+        </button>
+      </div>
+    </section>
+  );
 }

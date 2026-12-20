@@ -8,7 +8,9 @@ import { dondurmaHazirMi, dondurmayaKalan, kalipBitenSayisi, tarihKaydir } from 
 import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
-import { BahceSozuKarti, GunlukGorevler } from "./BugunKartlari";
+import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler } from "./BugunKartlari";
+import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
 
 const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
@@ -57,6 +59,10 @@ export function Bugun({
   const koruyor =
     !seriBugun && seri > 0 && kayit.streak?.last === tarihKaydir(bugunStr, -2) && dondurmaHazirMi(kayit.streak, dun);
   const dondurmaKalan = dondurmayaKalan(kayit.streak, bugunStr);
+  // Nazik canlandırma ve harcanabilir güneş (bkz. lib/ogrenme/canlandirma.ts).
+  const canlandirmaAcik = ozellikAcik("nazikCanlandirma");
+  const canlandirma = canlandirmaAcik ? canlandirmaDurumu(kayit.streak, kayit.xp, kayit.rozet?.h, bugunStr, gun) : null;
+  const kurtarildi = canlandirmaAcik && !seriBugun && kayit.rozet?.h?.c === gun && kayit.streak?.last === dun;
   const ad = kayit.profile?.u;
   // Halka: r=52 → çevre ≈ 326,7
   const cevre = 2 * Math.PI * 52;
@@ -101,6 +107,7 @@ export function Bugun({
         </h2>
         <p className="bg-mesaj">
           {korundu && "Dün ara verdin ama 🧊 seri dondurma serini korudu. "}
+          {kurtarildi && "Dünü güneşle suladın, serin kurtuldu. 🌱 "}
           {koruyor
             ? `Dün ara verdin; 🧊 seri dondurma ${seri} günlük serini koruyor. Bugün bir yaprak sula, seri devam etsin.`
             : o.tamam
@@ -129,6 +136,15 @@ export function Bugun({
             <span aria-hidden>☀️</span>
             <b>+{xpBugun}</b>
             <small>bugünkü XP</small>
+            {canlandirmaAcik && (
+              <small
+                className="bg-bakiye"
+                data-testid="gunes-bakiye"
+                title="Harcanabilir güneş: toplam güneşinden harcadıkların düşülür; toplam güneşin ve ligin değişmez"
+              >
+                {gunesBakiyesi(kayit.xp, kayit.rozet?.h)} harcanabilir
+              </small>
+            )}
           </div>
           <div className="bg-kart cicek">
             <span aria-hidden>🌸</span>
@@ -138,6 +154,7 @@ export function Bugun({
             <small>bugünkü çiçek</small>
           </div>
         </div>
+        {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
         {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
 
         <div className="bg-devam">

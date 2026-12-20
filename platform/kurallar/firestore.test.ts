@@ -308,6 +308,20 @@ describe("users/{uid}/rozet/kayit (rozetler)", () => {
     await assertFails(yaz({ a: { ...a, "r:fazla": "2026-12-20|en|Hi." } }));
     await assertFails(yaz({ a: "2026-12-20|en|Hi." }));
   });
+
+  it("harcanan güneş (h) yazılır; bozuk sayaç reddedilir", async () => {
+    const yaz = (veri: Record<string, unknown>) =>
+      setDoc(doc(db("ayse"), "users/ayse/rozet/kayit"), { k: {}, ...veri });
+    await assertSucceeds(yaz({ h: { s: 50, c: 20807 } }));
+    await assertSucceeds(yaz({ h: { s: 0 } }));
+    await assertFails(yaz({ h: { s: -50 } }));
+    await assertFails(yaz({ h: { s: 1.5 } }));
+    await assertFails(yaz({ h: { s: "50" } }));
+    await assertFails(yaz({ h: { c: 20807 } }));
+    await assertFails(yaz({ h: { s: 50, c: 5 } }));
+    await assertFails(yaz({ h: { s: 50, c: 20807, xp: 1 } }));
+    await assertFails(yaz({ h: 50 }));
+  });
 });
 
 describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {
