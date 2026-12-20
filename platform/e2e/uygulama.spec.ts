@@ -348,8 +348,68 @@ test("menü Kovan · Bugün · Bahçe · Lig · Profil; Bugün günlük hedefi g
   await expect(page.getByTestId("seviyeler")).toBeVisible();
   await menu.getByRole("button", { name: "Bugün" }).click();
   await expect(page.getByTestId("gunluk")).toHaveText("0 / 24 yaprak");
+  // Günlük görevler hep var; Bahçe sözü ilk çiçek açılmadan çıkmaz.
+  await expect(page.getByTestId("gorev")).toHaveCount(3);
+  await expect(page.getByTestId("gorev-topla")).toHaveCount(0);
+  await expect(page.getByTestId("soz-karti")).toHaveCount(0);
   await page.getByRole("button", { name: "Çiçeğe başla" }).click();
   await expect(page.getByTestId("hedef")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
+test("Bugün: günlük 3 görevin ödülü toplanır (+5, üçü +10); ilk çiçekten sonra Bahçe sözü verilir", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const kalip = trEn.seviyeler[0]!.kaliplar[0]!;
+  const anahtarlar = kalip.ogeler.map((o) => ilerlemeAnahtari(0, kalip, o));
+  await page.goto("/app");
+  const gun = await page.evaluate(() => {
+    const [y, a, g] = new Date().toLocaleDateString("sv-SE").split("-").map(Number);
+    return Math.round(Date.UTC(y!, a! - 1, g!) / 864e5);
+  });
+  const bol = [9, 0, 0, 0, 2, 60];
+  await page.evaluate(
+    ({ anahtarlar, gun, puan, bol }) =>
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({
+          xp: 100,
+          lang: "en",
+          guest: 1,
+          seeded: 1,
+          done: Object.fromEntries(anahtarlar.map((k) => [k, gun])),
+          puan: { [puan]: "22222222.22222222.22222222.22222222" },
+          istat: { [gun]: { x: 100, b: { "0l": bol, "0r": bol, "0w": bol, "0s": bol } } },
+        }),
+      ),
+    { anahtarlar, gun, puan: `0|${kalip.grup}|${kalip.kalip}`, bol },
+  );
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("gorev")).toHaveCount(3);
+  const topla = page.getByTestId("gorev-topla");
+  await expect(topla).toHaveCount(3);
+  await topla.first().click();
+  await expect(page.getByTestId("xp")).toHaveText("105");
+  await expect(topla).toHaveCount(2);
+  await topla.first().click();
+  await topla.first().click();
+  await expect(page.getByTestId("gorev-hepsi")).toBeVisible();
+  await expect(page.getByTestId("xp")).toHaveText("125");
+  // Bahçe sözü: 7 gün seçilir; bugün sulandığı için 1. gün tutuldu.
+  await expect(page.getByTestId("soz-karti")).toBeVisible();
+  await page.getByTestId("soz-sec-7").click();
+  await expect(page.getByTestId("soz-durum")).toHaveText("1. gün • 1/7 gün tutuldu");
+  await expect(page.getByTestId("soz-sec-14")).toHaveCount(0);
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(kayit.rozet.z).toEqual({ n: 7, b: gun });
+  expect(kayit.rozet.g).toEqual({ d: gun, a: 15 });
+  // Yeniden yükleyince ödül yeniden alınmaz.
+  await page.reload();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("gorev-topla")).toHaveCount(0);
+  await expect(page.getByTestId("xp")).toHaveText("125");
   expect(hatalar).toEqual([]);
 });
 

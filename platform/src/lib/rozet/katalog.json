@@ -1066,6 +1066,63 @@
    "notify": true,
    "repeatable": false,
    "tierLabel": "Altın"
+  },
+  {
+   "id": "soz-7",
+   "name": "Yedi Günlük Söz",
+   "type": "genel",
+   "group": "Bahçe sözü",
+   "tier": "bronz",
+   "desc": "Bahçene 7 günlük söz verdin ve her gün tuttun.",
+   "rule": {
+    "metric": "pledgeKept",
+    "key": "7",
+    "op": "gte",
+    "value": 1
+   },
+   "ruleText": "7 günlük Bahçe sözü verip 7 günün hepsinde en az 1 yaprak sulamak",
+   "when": "ders_sonu",
+   "notify": false,
+   "repeatable": false,
+   "tierLabel": "Bronz"
+  },
+  {
+   "id": "soz-14",
+   "name": "On Dört Günlük Söz",
+   "type": "genel",
+   "group": "Bahçe sözü",
+   "tier": "gumus",
+   "desc": "İki hafta boyunca sözünü bir gün bile bozmadın.",
+   "rule": {
+    "metric": "pledgeKept",
+    "key": "14",
+    "op": "gte",
+    "value": 1
+   },
+   "ruleText": "14 günlük Bahçe sözü verip 14 günün hepsinde en az 1 yaprak sulamak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": false,
+   "tierLabel": "Gümüş"
+  },
+  {
+   "id": "soz-30",
+   "name": "Otuz Günlük Söz",
+   "type": "genel",
+   "group": "Bahçe sözü",
+   "tier": "altin",
+   "desc": "Otuz günlük sözünü her gün tuttun. Bahçen sana güveniyor.",
+   "rule": {
+    "metric": "pledgeKept",
+    "key": "30",
+    "op": "gte",
+    "value": 1
+   },
+   "ruleText": "30 günlük Bahçe sözü verip 30 günün hepsinde en az 1 yaprak sulamak",
+   "when": "ders_sonu",
+   "notify": true,
+   "repeatable": false,
+   "tierLabel": "Altın"
   }
  ],
  "MONTH_THEMES": [

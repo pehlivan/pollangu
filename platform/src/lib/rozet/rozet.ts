@@ -63,6 +63,8 @@ export type RozetVerisi = {
   weekPlayers?: number;
   weekRankGain?: number;
   weekActiveDays?: number;
+  /** Bahçe sözü bütün günleriyle tutulduysa { "<gün sayısı>": 1 } (bkz. lib/ogrenme/bahceSozu.ts). */
+  pledgeKept?: Record<string, number>;
 };
 
 export const rozetBul = (id: string): Rozet | undefined => ROZETLER.find((b) => b.id === id.split("@")[0]);

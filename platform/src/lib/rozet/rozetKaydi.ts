@@ -8,16 +8,27 @@
  *   ayın çiçekleri ve aktif günler buradan hesaplanır (done yalnız son sulama gününü tutar).
  * - s: son etkin gün numarası ("Yeniden Filizlen": ara kaç gün sürdü)
  * - w: haftalık (pazartesi) denetimin son yapıldığı ISO hafta
+ * - z: Bahçe sözü { n: 7|14|30 gün, b: başlangıç günü } (bkz. lib/ogrenme/bahceSozu.ts)
+ * - g: günlük görevlerde "alındı" işareti { d: gün, a: bit maskesi } (bkz. lib/ogrenme/gorevler.ts)
  */
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
+import { sozCoz, tutulanSoz, type BahceSozu } from "@/lib/ogrenme/bahceSozu";
+import { gorevKaydiBirlestir, gorevKaydiCoz, type GorevKaydi } from "@/lib/ogrenme/gorevler";
 import { GUNLUK_HEDEF_YAPRAK, CICEK_YAPRAK, gunNo, gununYapraklari } from "@/lib/ogrenme/gunluk";
 import { cicekActiMi, gunDizesi, suregelenSeri, type Ilerleme } from "@/lib/ogrenme/ilerleme";
 import type { HaftaSirasi } from "@/lib/lig/lig";
 import type { Istat } from "@/lib/uygulama/istat";
 import { isoHafta, kayitAnahtari, rozetBul, rozetleriDenetle, type RozetVerisi } from "./rozet";
 
-export type RozetKaydi = { k: Record<string, string>; y?: Record<string, number>; s?: number; w?: string };
+export type RozetKaydi = {
+  k: Record<string, string>;
+  y?: Record<string, number>;
+  s?: number;
+  w?: string;
+  z?: BahceSozu;
+  g?: GorevKaydi;
+};
 
 export const YAPRAK_GUN_SINIRI = 62;
 export const AZAMI_ROZET = 2000;
@@ -41,6 +52,10 @@ export function rozetKaydiCoz(ham: unknown): RozetKaydi {
   }
   if (typeof h.s === "number" && Number.isInteger(h.s)) o.s = h.s;
   if (typeof h.w === "string" && /^\d{4}-W\d{2}$/.test(h.w)) o.w = h.w;
+  const z = sozCoz(h.z);
+  if (z) o.z = z;
+  const g = gorevKaydiCoz(h.g);
+  if (g) o.g = g;
   return o;
 }
 
@@ -65,6 +80,14 @@ export function rozetKaydiBirlestir(a: RozetKaydi | undefined, b: RozetKaydi | u
   if (s) o.s = s;
   const w = [a.w, b.w].filter(Boolean).sort().at(-1);
   if (w) o.w = w;
+  // Söz: daha yeni başlayan kalır.
+  const z = [a.z, b.z]
+    .filter((x): x is BahceSozu => !!x)
+    .sort((x, y) => x.b - y.b)
+    .at(-1);
+  if (z) o.z = z;
+  const g = gorevKaydiBirlestir(a.g, b.g);
+  if (g) o.g = g;
   return o;
 }
 
@@ -135,6 +158,7 @@ export function rozetVerisi(
     monthXp,
     monthFlowers: Math.floor(ayGunleri.reduce((t, [, n]) => t + n, 0) / CICEK_YAPRAK),
     activeDates: etkin,
+    pledgeKept: tutulanSoz(g.rozet?.z, g, bugun),
     ...ekler,
   };
 }

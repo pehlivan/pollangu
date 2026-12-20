@@ -55,6 +55,31 @@ describe("rozet kaydı", () => {
     });
   });
 
+  it("söz (z) ve görev işareti (g): çözülür, birleştirmede yeni söz ve aynı günün işaretleri kalır", () => {
+    expect(rozetKaydiCoz({ k: {}, z: { n: 14, b: bugun }, g: { d: bugun, a: 5 } })).toEqual({
+      k: {},
+      z: { n: 14, b: bugun },
+      g: { d: bugun, a: 5 },
+    });
+    expect(rozetKaydiCoz({ k: {}, z: { n: 10, b: bugun }, g: { d: bugun, a: 99 } })).toEqual({ k: {} });
+    const a = { k: {}, z: { n: 7 as const, b: bugun - 9 }, g: { d: bugun, a: 1 } };
+    const b = { k: {}, z: { n: 30 as const, b: bugun - 1 }, g: { d: bugun, a: 4 } };
+    expect(rozetKaydiBirlestir(a, b)).toMatchObject({ z: { n: 30, b: bugun - 1 }, g: { d: bugun, a: 5 } });
+    expect(rozetKaydiBirlestir(a, { k: {}, g: { d: bugun - 1, a: 15 } })).toMatchObject({ g: { d: bugun, a: 1 } });
+  });
+
+  it("7 günlük söz her gün tutulunca son günün dersinde Yedi Günlük Söz kazanılır", () => {
+    const g: RozetGirdisi = { xp: 50, done: {}, rozet: { k: {}, z: { n: 7, b: bugun - 6 } } };
+    // 6 gün önceki günlerden yalnız rozet kaydının yaprak sayıları kalmış; bugün bir yaprak sulanıyor.
+    g.rozet!.y = Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => [String(bugun - i), 3]));
+    const p = paket.seviyeler[0]!.kaliplar[0]!;
+    g.done[ilerlemeAnahtari(0, p, p.ogeler[0]!)] = bugun;
+    expect(dersSonuRozetleri(g, paket, simdi).yeniler).toContain("soz-7");
+    // Bir gün kaçtıysa rozet yok.
+    delete g.rozet!.y![String(bugun - 3)];
+    expect(dersSonuRozetleri(g, paket, simdi).yeniler).not.toContain("soz-7");
+  });
+
   it("ilk ders: İlk Işık; ilk açılan çiçek: İlk Çiçek; aynı rozet ikinci kez verilmez", () => {
     const g: RozetGirdisi = { xp: 50, done: {} };
     const p = paket.seviyeler[0]!.kaliplar[0]!;
