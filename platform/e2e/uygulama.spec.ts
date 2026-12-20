@@ -167,6 +167,62 @@ test("okuma: yanlış yaprak XP götürür, sonra doğru yarım XP verir; İngil
   expect(metin).not.toContain("İ");
 });
 
+test("dinleme: doğru yaprakta Türkçe anlam üstte büyük, cümle altta küçük", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    const w = window as unknown as { __okunan: string[] };
+    w.__okunan = [];
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speaking: false,
+        pending: false,
+        paused: false,
+        speak(u: SpeechSynthesisUtterance) {
+          w.__okunan.push(u.text);
+          setTimeout(() => u.onend?.call(u, new Event("end") as never), 30);
+        },
+        cancel() {},
+        pause() {},
+        resume() {},
+        getVoices: () => [],
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    });
+  });
+  await page.goto("/app");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  await expect(page.getByRole("tab", { name: "Dinleme" })).toHaveAttribute("aria-selected", "true");
+  await page.getByRole("button", { name: "Dinle", exact: true }).click();
+  const sonOkunan = () => page.evaluate(() => (window as unknown as { __okunan: string[] }).__okunan.at(-1) ?? "");
+  await expect.poll(sonOkunan).not.toBe("");
+  const okunan = await sonOkunan();
+  const kalip = trEn.seviyeler[0]!.kaliplar[0]!;
+  const dogru = kalip.ogeler.findIndex((o) => `${kalip.kalip} ${o.kelime}` === okunan);
+  expect(dogru).toBeGreaterThanOrEqual(0);
+  await page.locator(".crown-pin, .ccard").nth(dogru).click();
+  const ok = page.locator(".fbox.ok");
+  await expect(ok.getByTestId("geri-anlam")).toHaveText(kalip.ogeler[dogru]!.ceviri);
+  await expect(ok.getByTestId("geri-anlam")).toHaveClass("ft");
+  await expect(ok.getByTestId("geri-cumle")).toHaveText(okunan);
+  await expect(ok.getByTestId("geri-cumle")).toHaveClass("fs");
+  await expect(ok.getByTestId("geri-cumle")).toHaveAttribute("lang", "en");
+  await expect(ok.getByTestId("geri-xp")).toHaveText("+5 XP");
+  // Okuma kartı değişmez: cümle üstte büyük
+  await page.getByRole("tab", { name: "Okuma" }).click();
+  const tr = (await page.getByTestId("hedef").textContent())!.trim();
+  await page
+    .locator(".crown-pin, .ccard")
+    .nth(kalip.ogeler.findIndex((o) => o.ceviri === tr))
+    .click();
+  await expect(page.getByTestId("geri-xp")).toHaveText("+10 XP");
+  await expect(page.locator(".fbox.ok").getByTestId("geri-cumle")).toHaveClass("ft");
+  await expect(page.locator(".fbox.ok").getByTestId("geri-anlam")).toHaveCount(0);
+});
+
 test("seviye testi: 15 soru kolaydan zora, 3 konuşma; doğru cevaplar Orman'ı açar", async ({ page }) => {
   // Mikrofon yerine sahte ses tanıyıcı: söylenecek cümleyi window.__soyle'den alır.
   await page.addInitScript(() => {

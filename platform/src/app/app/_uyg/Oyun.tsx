@@ -96,6 +96,8 @@ type Geri = {
   fark?: KelimeDurumu[];
   /** Sınav Flower'ı: aynı anlamın başka yapıyla söylenişi. */
   alt?: string;
+  /** Dinleme'de doğru (YDS dışı): Türkçe anlam üstte büyük, hedef dildeki cümle altta küçük. */
+  ters?: boolean;
 };
 
 /**
@@ -370,7 +372,16 @@ function Oyun({
         if (mod === "speaking") onayZamani.current = window.setTimeout(oku, KONUSMA_ONAY_GECIKMESI_MS);
         else oku();
       }
-      setGeri({ ok: true, s: tam, m: o.ceviri, xp, bonus, okunus: o.okunus, alt: o.alternatif });
+      setGeri({
+        ok: true,
+        s: tam,
+        m: o.ceviri,
+        xp,
+        bonus,
+        okunus: o.okunus,
+        alt: o.alternatif,
+        ters: !sinav && mod === "listening",
+      });
     } else
       setGeri({
         ok: false,
@@ -982,7 +993,12 @@ function Oyun({
               {!tanisma && geri && (
                 <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
                   <div>
-                    <p className="ft" lang={dil} dir={yon}>
+                    {geri.ters && (
+                      <p className="ft" data-testid="geri-anlam">
+                        {geri.m}
+                      </p>
+                    )}
+                    <p className={geri.ters ? "fs" : "ft"} lang={dil} dir={yon} data-testid="geri-cumle">
                       {geri.s}
                     </p>
                     {geri.s && geri.okunus && okunusModu(dil) !== "yok" && (
@@ -999,7 +1015,7 @@ function Oyun({
                         ))}
                       </p>
                     )}
-                    <p className="fs">{geri.m}</p>
+                    {!geri.ters && <p className="fs">{geri.m}</p>}
                     {geri.s && geri.alt && (
                       <p className="fs alt-soyleyis">
                         Başka söyleyiş: <span lang={dil}>{geri.alt}</span>
