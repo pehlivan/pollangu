@@ -16,6 +16,41 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-20",
+    baslik: "Kovan açıldı: YDS'ye Pollangu ile hazırlan",
+    ozet: "Yeni Kovan sekmesinde YDS Bahçesi, Petek Defteri ve Soru Turu; yavaş dinleme daha doğal 🐝",
+    maddeler: [
+      {
+        simge: "🐝",
+        baslik: "Kovan ve YDS Bahçesi",
+        metin:
+          "Alt menüde yeni Kovan sekmesi. Sınavlar › YDS'de 90 sınav kalıbı seni bekliyor: her Flower'da Öğren, Oku, Yaz, sonra 3 soruluk Soru Turu. Sınava kalan günü de görürsün.",
+      },
+      {
+        simge: "📘",
+        baslik: "Kalıbın kuralı",
+        metin:
+          "YDS Flower'larının Öğren adımında her kalıbın kuralı, yapısı, dikkat edilecek tuzaklar ve sınavda nasıl sorulduğu tek kartta.",
+      },
+      {
+        simge: "📒",
+        baslik: "Petek Defteri ve Zorlandıklarım",
+        metin:
+          'Çalıştıkça 570\'ten fazla kelime, öbek ve kalıp defterine eklenir. Zorlandıklarını ayrı listede tekrar et, öğrenince "Öğrendim" de.',
+      },
+      {
+        simge: "🌾",
+        baslik: "Hasat kartı",
+        metin: "Soru Turu'ndaki doğru oranını soru türlerine göre gör; en zayıf iki türün Flower'ları sana önerilir.",
+      },
+      {
+        simge: "🐢",
+        baslik: "Daha doğal yavaş dinleme",
+        metin: "🐢 düğmesi cümleyi artık ikişer üçer kelimelik gruplarla, rahat bir hızla okuyor.",
+      },
+    ],
+  },
+  {
     id: "2026-12-17",
     baslik: "Bahçende yeni neler var?",
     ozet: "İstatistiklerin, konuşma ipuçları, solan çiçekler, seri dondurma ve paylaşım kartları 🌸",
