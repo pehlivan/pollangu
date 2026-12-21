@@ -1786,6 +1786,10 @@ test("gölge lig: Lig'de 'Geçen haftaki sen' bu haftayı geçen haftanın aynı
     { [gun]: { x: 30 }, [gun - 7]: { x: 40 }, [gun - 14]: { x: 500 } },
   );
   await page.goto("/app");
+  // Pazartesi ve ayın 1'inde dönem özeti açılır; Lig düğmesinin önünü kapatmasın.
+  await page.waitForTimeout(800);
+  const ozet = page.getByTestId("ozet-karti");
+  if (await ozet.isVisible()) await ozet.getByRole("button", { name: "Devam" }).click();
   await page.getByTestId("nav-lig").click();
   const golge = page.getByTestId("golge-lig");
   await expect(golge).toContainText("Geçen haftaki sen");
@@ -1794,4 +1798,55 @@ test("gölge lig: Lig'de 'Geçen haftaki sen' bu haftayı geçen haftanın aynı
   await expect(page.getByTestId("golge-mesaj")).toContainText("Geçen haftaki sene yetişmek için 10 güneş daha.");
   await expect(page.getByTestId("golge-mesaj")).toContainText("Geçen hafta toplam 40 güneş toplamıştın.");
   expect(hatalar).toEqual([]);
+});
+
+test("profil: misafirde gizlilik ve hesap silme bağlantısı var, silme düğmesi yok", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+  });
+  await page.goto("/app");
+  await page.getByTestId("nav-profil").click();
+  await expect(page.getByTestId("gizlilik-baglantisi")).toHaveAttribute("href", "/gizlilik");
+  await expect(page.getByRole("link", { name: "Hesap silme" })).toHaveAttribute("href", "/hesap-sil");
+  await expect(page.getByTestId("hesap-sil-ac")).toHaveCount(0);
+  // Misafire yedek kodu yerine hesap oluşturma önerilir; yedek bağlantıları küçük kalır.
+  await expect(page.getByRole("button", { name: "Yedek kodu al" })).toBeVisible();
+  await page.getByTestId("hesap-olustur").click();
+  await expect(page).toHaveURL(/\/giris\?devam=\/app&kayit=1$/);
+  await expect(page.getByText("Zaten hesabın var mı? Giriş yap")).toBeVisible();
+});
+
+test("uygulama (Capacitor): giriş ekranında 'Chrome'da aç' uyarısı yok, Google yerel girişle açılır", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const cagrilar: unknown[] = [];
+    Object.assign(window, {
+      __cagrilar: cagrilar,
+      Capacitor: {
+        isNativePlatform: () => true,
+        getPlatform: () => "android",
+        isPluginAvailable: (ad: string) => ad === "FirebaseAuthentication",
+        Plugins: {
+          FirebaseAuthentication: {
+            signInWithGoogle: async (o: unknown) => {
+              cagrilar.push(o);
+              throw new Error("The user canceled the sign-in flow.");
+            },
+          },
+        },
+      },
+    });
+  });
+  await page.goto("/giris");
+  await expect(page.getByText("Google ile giriş burada çalışmaz")).toHaveCount(0);
+  await page.getByRole("button", { name: "Google ile devam et" }).click();
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __cagrilar: unknown[] }).__cagrilar))
+    .toEqual([{ skipNativeAuth: true }]);
+  // Vazgeçmek hata göstermez (Next'in boş yol duyurucusu da role=alert taşır: yalnız formun içine bakılır).
+  await expect(page.locator(".marka-kart").getByRole("alert")).toHaveCount(0);
+  await expect(page.getByText(/Giriş yapılamadı|iptal edildi/)).toHaveCount(0);
 });

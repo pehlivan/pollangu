@@ -58,7 +58,7 @@ import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaVarMi } from "./ses";
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
@@ -66,6 +66,7 @@ import { BildirimKarti } from "./BildirimKarti";
 import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
 import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
+import { HesapSilFormu } from "@/app/hesap-sil/HesapSilFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
@@ -1030,7 +1031,7 @@ function TestSorusu({
   const [duyulan, setDuyulan] = useState<string[]>([]);
   /** Konuşma sorusunda yazmaya yalnız ses tanıma yoksa ya da iki kez ses alınamazsa izin verilir. */
   const [sesHatasi, setSesHatasi] = useState(0);
-  const [sesVar] = useState(() => tanimaSinifi() !== null);
+  const [sesVar] = useState(() => tanimaVarMi());
   const [geri, setGeri] = useState<{ ok?: boolean; t: string; m?: string } | null>(null);
   const [bitti, setBitti] = useState(false);
   const bitir = (dogru: boolean, ms: number) => {
@@ -1498,62 +1499,69 @@ function Profil({
             <span>
               <b>Misafir modundasın</b>
               <small>
-                İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
-                taşıyabilirsin.
+                İlerlemen yalnız bu cihazda saklanır; cihaz verisini silersen kaybolur. Hesap oluşturursan bu cihazdaki
+                ilerlemen hesabına taşınır ve her cihazda kaldığın yerden devam edersin.
               </small>
             </span>
           )}
         </div>
-        <div className="row">
-          <button
-            className="btn sm mint"
-            onClick={() => {
-              const c = yedekKodu(kayit);
-              setKod(c);
-              navigator.clipboard?.writeText(c).then(
-                () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
-                () => setGeri("Kodu seçip kopyala."),
-              );
-            }}
-          >
-            Yedek kodu al
-          </button>
-          <button
-            className="btn sm"
-            onClick={() => {
-              if (kod === null) {
-                setKod("");
-                return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
-              }
-              const k = yedektenYukle(kod);
-              if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
-              kayitYaz(k);
-              setKod(null);
-              setGeri("Yedek yüklendi.");
-            }}
-          >
-            Yedekten yükle
-          </button>
-        </div>
-        {kod !== null && (
-          <textarea
-            className="in"
-            rows={3}
-            aria-label="Yedek kodu"
-            placeholder="Yedek kodunu buraya yapıştır"
-            value={kod}
-            onChange={(e) => setKod(e.target.value)}
-            onFocus={(e) => e.target.select()}
-            autoFocus
-          />
-        )}
-        <div className="fb">{geri}</div>
         {hesap ? (
           <CikisDugmesi className="btn mint" hazirla={cikisaHazirla} onCikti={onCikti} />
         ) : (
-          <Link className="btn mint" href="/giris?devam=/app">
-            Hesapla giriş yap
-          </Link>
+          <>
+            <Link className="btn" href="/giris?devam=/app&kayit=1" data-testid="hesap-olustur">
+              Hesap oluştur, ilerlemen kaybolmasın
+            </Link>
+            <Link className="btn mint" href="/giris?devam=/app">
+              Hesabım var, giriş yap
+            </Link>
+            {/* Eski misafirler yedek koduyla cihaz taşıyabilsin diye küçük bağlantı olarak kalır. */}
+            <p className="profil-yedek">
+              <button
+                type="button"
+                onClick={() => {
+                  const c = yedekKodu(kayit);
+                  setKod(c);
+                  navigator.clipboard?.writeText(c).then(
+                    () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
+                    () => setGeri("Kodu seçip kopyala."),
+                  );
+                }}
+              >
+                Yedek kodu al
+              </button>
+              {" · "}
+              <button
+                type="button"
+                onClick={() => {
+                  if (kod === null) {
+                    setKod("");
+                    return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+                  }
+                  const k = yedektenYukle(kod);
+                  if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+                  kayitYaz(k);
+                  setKod(null);
+                  setGeri("Yedek yüklendi.");
+                }}
+              >
+                Yedekten yükle
+              </button>
+            </p>
+            {kod !== null && (
+              <textarea
+                className="in"
+                rows={3}
+                aria-label="Yedek kodu"
+                placeholder="Yedek kodunu buraya yapıştır"
+                value={kod}
+                onChange={(e) => setKod(e.target.value)}
+                onFocus={(e) => e.target.select()}
+                autoFocus
+              />
+            )}
+            <div className="fb">{geri}</div>
+          </>
         )}
         <button
           className="btn ghost"
@@ -1561,6 +1569,14 @@ function Profil({
         >
           İlerlemeyi sıfırla
         </button>
+        {hesap && <HesapSilFormu hazirla={cikisaHazirla} dugmeSinifi="btn ghost" />}
+        <p className="profil-yasal">
+          <Link href="/gizlilik" data-testid="gizlilik-baglantisi">
+            Gizlilik Politikası
+          </Link>
+          {" · "}
+          <Link href="/hesap-sil">Hesap silme</Link>
+        </p>
       </div>
     </div>
   );

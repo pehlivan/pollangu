@@ -2734,3 +2734,23 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
     height: 56px;
   }
 }
+
+/* Profil: gizlilik ve hesap silme bağlantıları */
+.pl-uyg .profil-yasal {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  opacity: 0.85;
+}
+.pl-uyg .profil-yasal a {
+  text-decoration: underline;
+}
+.pl-uyg .profil-yedek {
+  margin: 0;
+  font-size: 0.82rem;
+  text-align: center;
+  opacity: 0.85;
+}
+.pl-uyg .profil-yedek button {
+  text-decoration: underline;
+}

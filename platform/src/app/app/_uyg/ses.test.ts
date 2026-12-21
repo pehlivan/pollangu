@@ -181,3 +181,116 @@ describe("iPhone'da mikrofonu açık tutma", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("Android uygulaması (Capacitor) yerel eklentileri", () => {
+  function uygulama(tanima: Record<string, unknown> | null, okuma: Record<string, unknown> | null = null) {
+    const Plugins: Record<string, unknown> = {};
+    if (tanima) Plugins.SpeechRecognition = tanima;
+    if (okuma) Plugins.TextToSpeech = okuma;
+    Object.assign(globalThis, {
+      window: globalThis,
+      // WebView'de tarayıcının tanıma nesnesi görünür ama çalışmaz: kullanılmamalı.
+      SpeechRecognition: class {
+        start() {
+          throw new Error("WebView'de tarayıcı tanıması kullanıldı");
+        }
+      },
+      speechSynthesis: { cancel() {} },
+      Capacitor: {
+        isNativePlatform: () => true,
+        getPlatform: () => "android",
+        isPluginAvailable: (ad: string) => ad in Plugins,
+        Plugins,
+      },
+    });
+    vi.stubGlobal("sessionStorage", { getItem: () => null, setItem() {}, removeItem() {} });
+  }
+  const bekle = () => new Promise((r) => setTimeout(r, 0));
+
+  it("izin istenir, yerel tanımanın sonucu döner", async () => {
+    const istenen: unknown[] = [];
+    uygulama({
+      checkPermissions: async () => ({ speechRecognition: "prompt" }),
+      requestPermissions: async () => ({ speechRecognition: "granted" }),
+      start: async (o: unknown) => {
+        istenen.push(o);
+        return { matches: ["I am ready", "I am Freddy"] };
+      },
+      stop: async () => {},
+    });
+    const { dinle, tanimaVarMi, konusmaKullanilamaz } = await import("./ses");
+    expect(tanimaVarMi()).toBe(true);
+    expect(konusmaKullanilamaz()).toBe(false);
+    const sonuc: unknown[] = [];
+    let basladi = false;
+    expect(
+      dinle(
+        "en-US",
+        (a) => sonuc.push(a),
+        (k) => sonuc.push(`hata:${k}`),
+        () => (basladi = true),
+      ),
+    ).toBe(true);
+    await bekle();
+    await bekle();
+    expect(basladi).toBe(true);
+    expect(istenen[0]).toMatchObject({ language: "en-US", popup: false });
+    expect(sonuc).toEqual([["I am ready", "I am Freddy"]]);
+    vi.unstubAllGlobals();
+  });
+
+  it("izin verilmezse 'not-allowed', mesaj telefon ayarlarını tarif eder", async () => {
+    uygulama({
+      checkPermissions: async () => ({ speechRecognition: "denied" }),
+      requestPermissions: async () => ({ speechRecognition: "denied" }),
+      start: async () => ({ matches: [] }),
+      stop: async () => {},
+    });
+    const { dinle, tanimaHataMesaji } = await import("./ses");
+    const hatalar: unknown[] = [];
+    dinle(
+      "en-US",
+      () => hatalar.push("sonuç"),
+      (k) => hatalar.push(k),
+    );
+    await bekle();
+    await bekle();
+    expect(hatalar).toEqual(["not-allowed"]);
+    expect(tanimaHataMesaji("not-allowed", UA.android, true)).toContain("Uygulamalar › Pollangu › İzinler");
+    expect(tanimaHataMesaji("not-allowed", UA.android, true)).not.toContain("Adres çubuğu");
+    vi.unstubAllGlobals();
+  });
+
+  it("eklenti yoksa WebView'in tanıması denenmez, konuşma kullanılamaz sayılır", async () => {
+    uygulama(null);
+    const { dinle, tanimaVarMi, konusmaKullanilamaz } = await import("./ses");
+    expect(tanimaVarMi()).toBe(false);
+    expect(konusmaKullanilamaz()).toBe(true);
+    expect(
+      dinle(
+        "en-US",
+        () => {},
+        () => {},
+      ),
+    ).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it("sesli okuma yerel eklentiyle, yavaş okumada parça parça ve sırayla", async () => {
+    const okunan: string[] = [];
+    uygulama(null, {
+      speak: async (o: { text: string }) => {
+        okunan.push(o.text);
+      },
+      stop: async () => {},
+    });
+    const { soyle, YAVAS_HIZ } = await import("./ses");
+    let bitti = 0;
+    expect(soyle("I am very tired today", "en-US", () => bitti++, YAVAS_HIZ)).toBe(true);
+    for (let i = 0; i < 6; i++) await bekle();
+    expect(okunan.length).toBeGreaterThan(1);
+    expect(okunan.join(" ")).toBe("I am very tired today");
+    expect(bitti).toBe(1);
+    vi.unstubAllGlobals();
+  });
+});

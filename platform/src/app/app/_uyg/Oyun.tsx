@@ -53,7 +53,7 @@ import {
   soyle,
   YAVAS_HIZ,
   tanimaHataMesaji,
-  tanimaSinifi,
+  tanimaVarMi,
 } from "./ses";
 import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
@@ -583,7 +583,7 @@ function Oyun({
   };
 
   const modSec = (m: Beceri) => {
-    if (m === "speaking" && !tanimaSinifi()) {
+    if (m === "speaking" && !tanimaVarMi()) {
       setGeri({
         ok: false,
         s: "",

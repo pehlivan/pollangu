@@ -13,7 +13,7 @@ export const SAYFA_TARIHLERI = {
   /** /sinavlar, /yds ve YDS kalıp sayfaları (`icerik/yds/`, `YdsSayfalari.tsx`). */
   yds: "2026-12-19",
   /** /gizlilik. */
-  gizlilik: "2026-12-20",
+  gizlilik: "2026-12-21",
 } as const;
 
 /** "2026-12-19" → Date; kalıp sayfası olmayan dil için `undefined` (lastmod yazılmaz). */
