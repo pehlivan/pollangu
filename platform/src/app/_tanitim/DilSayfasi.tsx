@@ -9,6 +9,7 @@ import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
 import { jsonLdMetni, kursVerisi } from "@/lib/tanitim/yapisalVeri";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { Belir } from "./Belir";
+import { DilMotifi, motifZemini } from "./DilMotifi";
 import { AltBilgi, Baslik, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./Iskelet";
 import { ORTAK_OG } from "../paylasim";
 import { YaprakDugme } from "./YaprakDugme";
@@ -67,10 +68,11 @@ export function DilSayfasi({ kod }: { kod: string }) {
         baslaAdres={basla}
       />
       <main>
-        <section className="kahraman">
+        <section className="kahraman" style={motifZemini(kod)}>
+          <DilMotifi kod={kod} />
           <div className="relative z-10 mx-auto max-w-4xl px-5 pt-28 pb-44 text-center md:pt-36 md:pb-52">
             <p className="rozet">
-              <Bayrak dil={dil} /> Ücretsiz · Kayıt gerekmez
+              <Bayrak dil={dil} /> Ücretsiz öğrenmeye başla
             </p>
             <h1 className="mt-5 font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl">{metin.h1}</h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
