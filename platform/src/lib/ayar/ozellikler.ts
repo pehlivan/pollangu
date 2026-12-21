@@ -43,6 +43,12 @@ export const OZELLIKLER = {
     katman: "herkes",
     aciklama: "Lig sekmesinde 'Geçen haftaki sen': bu haftanın XP'si ile geçen haftanın aynı gününe kadarki XP.",
   },
+  celdiriciAvi: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Kovan › YDS: 5 soruluk Çeldirici Avı; yanlış şıkkın neden çeldirici olduğu, takılınan kalıp Petek Defteri'ne.",
+  },
 } as const satisfies Record<string, Ozellik>;
 
 export type OzellikAdi = keyof typeof OZELLIKLER;

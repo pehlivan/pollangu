@@ -72,7 +72,7 @@ import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
-import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
+import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -110,6 +110,7 @@ type Ekran =
   | { ad: "ydsFlower"; no: number; tur: number; ogren?: boolean }
   | { ad: "ydsTur"; no: number; tur: number }
   | { ad: "ydsHasat" }
+  | { ad: "ydsAv"; tur: number }
   | { ad: "defter" }
   | { ad: "zorlandiklarim" };
 
@@ -131,6 +132,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   ydsFlower: "kovan",
   ydsTur: "kovan",
   ydsHasat: "kovan",
+  ydsAv: "kovan",
   defter: "kovan",
   zorlandiklarim: "kovan",
 };
@@ -317,6 +319,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number, ogren?: boolean) => {
     setTur((t) => t + 1);
     git(ad === "ydsFlower" ? { ad, no, tur: tur + 1, ogren } : { ad, no, tur: tur + 1 });
+  };
+  // Çeldirici Avı: her açılış yeni sorularla baştan kurulur.
+  const avaCik = () => {
+    setTur((t) => t + 1);
+    git({ ad: "ydsAv", tur: tur + 1 });
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -702,6 +709,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onFlower={(no) => ydsGit("ydsFlower", no)}
               onTur={(no) => ydsGit("ydsTur", no)}
               onHasat={() => git({ ad: "ydsHasat" })}
+              onAv={avaCik}
             />
           </Suspense>
         );
@@ -727,6 +735,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onHatirla={() => ydsGit("ydsFlower", ekran.no, true)}
               onGeri={() => git({ ad: "yds" })}
             />
+          </Suspense>
+        );
+      case "ydsAv":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Av hazırlanıyor…</p>}>
+            <YdsCeldiriciAvi kayit={kayit} onTekrar={avaCik} onGeri={() => git({ ad: "yds" })} />
           </Suspense>
         );
       case "ydsHasat":

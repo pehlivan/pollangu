@@ -1253,7 +1253,7 @@ function OgrenAdimi(p: {
 }
 
 /** Not metni: `*…*` arası İngilizce (lang="en", İ/I kuralı) ve vurgulu. */
-function NotMetni({ metin }: { metin: string }) {
+export function NotMetni({ metin }: { metin: string }) {
   return (
     <>
       {notParcalari(metin).map((p, i) =>
