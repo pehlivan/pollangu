@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { FirebaseError } from "firebase/app";
 import {
   createUserWithEmailAndPassword,
+  getAdditionalUserInfo,
   getRedirectResult,
   GoogleAuthProvider,
   sendEmailVerification,
@@ -17,6 +18,7 @@ import {
   type User,
   type UserCredential,
 } from "firebase/auth";
+import { kaynakDegeriOku, olayGonder } from "@/lib/olcum/istemci";
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
 import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
@@ -130,7 +132,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     basla(async () => {
       try {
         const sonuc = await getRedirectResult(firebaseAuth());
-        if (sonuc) return tamamla(sonuc.user);
+        if (sonuc) return tamamla(sonuc.user, getAdditionalUserInfo(sonuc)?.isNewUser);
         bildir("yonlendirme-sonucsuz");
         setHata(hataMetni("yonlendirme-sonucsuz"));
       } catch (e) {
@@ -150,7 +152,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
   }
 
   /** Firebase girişi olduktan sonra sunucu oturumunu açar ve uygulamaya geçer. */
-  async function tamamla(user: User) {
+  async function tamamla(user: User, yeni?: boolean) {
     // Şifreyle açılan hesap, e-postası doğrulanmadan oturum açamaz (sunucu da ayrıca reddeder).
     if (user.providerData.some((p) => p.providerId === "password") && !user.emailVerified) {
       await signOut(firebaseAuth());
@@ -174,6 +176,9 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
       setDogrulanmadi(sonuc.hata === "eposta-dogrulanmadi");
       return;
     }
+    // Huni sayacı (kişisel veri yok): Google ile ilk giriş kayıt sayılır, kaynağıyla.
+    if (yeni) olayGonder("kayit_oldu", kaynakDegeriOku());
+    else olayGonder("giris_yapti");
     router.replace(devam);
     router.refresh();
   }
@@ -183,8 +188,8 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     if (google) setBilgi("Açılan Google penceresinde hesabını seç…");
     basla(async () => {
       try {
-        const { user } = await giris();
-        await tamamla(user);
+        const sonuc = await giris();
+        await tamamla(sonuc.user, getAdditionalUserInfo(sonuc)?.isNewUser);
       } catch (e) {
         const kod = (e as FirebaseError).code ?? "bilinmeyen";
         setBilgi(null);
@@ -242,6 +247,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     basla(async () => {
       try {
         const { user } = await createUserWithEmailAndPassword(auth(), e.eposta, sifre);
+        olayGonder("kayit_oldu", kaynakDegeriOku());
         await sendEmailVerification(user, dogrulamaAyari());
         await signOut(auth());
         setKip("giris");

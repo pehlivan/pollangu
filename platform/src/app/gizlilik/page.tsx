@@ -112,8 +112,9 @@ export default function GizlilikSayfasi() {
         <h2>7. Çerezler ve yerel depolama</h2>
         <p>
           Yalnız giriş yaptığında oturumunu açık tutmak için zorunlu bir oturum çerezi (<code>__session</code>)
-          kullanırız. İlerlemen ve tercihlerin (ör. ses ve klavye ayarı) cihazının yerel deposunda tutulur. Reklam,
-          izleme ya da pazarlama çerezi kullanmayız.
+          kullanırız. İlerlemen ve tercihlerin (ör. ses ve klavye ayarı) cihazının yerel deposunda tutulur; adım
+          sayacının bir kez sayılan adımları ve geldiğin bağlantının kampanya etiketi de orada durur. Reklam, izleme ya
+          da pazarlama çerezi kullanmayız.
         </p>
 
         <h2>8. Bilgilerin nerede tutulur, kimler görür</h2>
@@ -130,6 +131,14 @@ export default function GizlilikSayfasi() {
             <b>Vercel Web Analytics</b> (ziyaret istatistiği): hangi sayfaların kaç kez görüntülendiğini çerezsiz ve
             anonim olarak sayar. Yalnız sayfanın yolu (ör. <code>/app</code>) gönderilir; adın, e-posta adresin ya da
             hesap kimliğin gönderilmez.
+          </li>
+          <li>
+            <b>Adım sayacı (kendi sayacımız):</b> kaç kişinin dil seçtiğini, ilk çiçeğe başlayıp bitirdiğini, kayıt
+            olduğunu, giriş yaptığını, ertesi gün geri geldiğini ve Kovan&apos;a ya da YDS Bahçesi&apos;ne ilk kez
+            girdiğini günlük toplam olarak sayarız. Sayaçta kim olduğun, e-posta adresin, hesap kimliğin, IP adresin ya
+            da cihaz kimliğin tutulmaz; yalnız &quot;bugün 12 kişi İspanyolca seçti&quot; gibi bir sayı artar. Siteye
+            bir reklam ya da paylaşım bağlantısıyla geldiysen bağlantıdaki kampanya etiketi (utm_source, utm_medium,
+            utm_campaign) cihazında saklanır ve yalnız kayıt sayısına kaynak olarak eklenir.
           </li>
           <li>
             <b>Cloudflare</b> (alan adı, güvenlik ve sayfa hızı ölçümü): istekler Cloudflare üzerinden geçer. Cloudflare
