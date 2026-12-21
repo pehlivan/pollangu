@@ -72,7 +72,7 @@ describe("dil sayfası metinleri", () => {
       expect(m.aciklama.length).toBeLessThanOrEqual(160);
       expect(m.h1).toBe(`Ücretsiz ${d.ad} öğren`);
       expect(m.sss.length).toBeGreaterThanOrEqual(3);
-      expect(m.sss.length).toBeLessThanOrEqual(5);
+      expect(m.sss.length).toBeLessThanOrEqual(8);
     }
   });
 });

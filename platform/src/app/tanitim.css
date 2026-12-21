@@ -135,6 +135,49 @@ html:has(.tanitim) {
 .bolum-acik {
   background: white;
 }
+.bolum-krem {
+  background: #fffbe2;
+}
+
+/* ---------- Dil sayfası: kolay ve zor yanlar ---------- */
+.dil-kart {
+  border-radius: 1.25rem;
+  background: white;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 6px 24px rgb(40 118 119 / 0.1);
+  border-top: 5px solid var(--cimen);
+}
+.dil-kart.zor {
+  border-top-color: var(--p1);
+}
+.dil-kart h3 {
+  font-family: var(--font-marka);
+  font-size: 1.6rem;
+  color: var(--color-teal);
+}
+.dil-kart ul {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--color-teal-koyu);
+}
+.dil-kart li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.dil-kart li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px 0;
+  background: var(--cimen);
+}
+.dil-kart.zor li::before {
+  background: var(--p1);
+}
 
 /* ---------- Çimen (iki katman, rüzgârda sallanır) ---------- */
 .cimen {
