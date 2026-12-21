@@ -9,6 +9,7 @@ import {
   GoogleAuthProvider,
   sendEmailVerification,
   sendPasswordResetEmail,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
@@ -18,10 +19,13 @@ import {
 } from "firebase/auth";
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
+import { eklentiVar, yerelCagir } from "@/lib/uygulama/kopru";
+import { pollanguUygulamasiMi } from "@/lib/uygulama/yerelKabuk";
 import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
 import { girisHatasiBildir, oturumAc, oturumKapat, type EylemSonucu } from "./eylemler";
 
 const HATALAR: Record<string, string> = {
+  "yerel-google": "Google ile giriş açılamadı. Tekrar dene ya da e-posta ile giriş yap.",
   "auth/invalid-credential":
     "E-posta ya da şifre hatalı. Hesabını Google ile açtıysan yukarıdaki “Google ile devam et” düğmesini kullan.",
   "auth/invalid-email": "Geçerli bir e-posta yaz.",
@@ -82,6 +86,8 @@ function uygulamaIciOku() {
   const ekranda =
     window.matchMedia?.("(display-mode: standalone)").matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  // Pollangu uygulamasında yerel Google girişi varsa engel yok.
+  if (eklentiVar(YEREL_GIRIS)) return (uygulamaIciOnbellek = null);
   return (uygulamaIciOnbellek = ekranda ? null : uygulamaIciTarayici(navigator.userAgent));
 }
 const abonelikYok = () => () => {};
@@ -198,6 +204,8 @@ export function GirisFormu({ devam }: { devam: string }) {
   }
 
   function googleIleGir() {
+    // Pollangu uygulamasında Google web girişi engelli: telefonun yerel hesap seçicisi kullanılır.
+    if (eklentiVar(YEREL_GIRIS)) return calistir(yerelGoogleGirisi, true);
     // Uyarı zaten görünüyor; Google'ın hata sayfasına göndermeyelim.
     if (uygulamaIci) return;
     calistir(() => signInWithPopup(auth(), googleSaglayici()), true);
@@ -399,6 +407,27 @@ export function GirisFormu({ devam }: { devam: string }) {
   );
 }
 
+const YEREL_GIRIS = "FirebaseAuthentication";
+
+/**
+ * Mobil uygulamada Google girişi: yerel eklenti hesabı seçtirir ve Google kimlik belgesini verir,
+ * site aynı belgeyle Firebase'e girer (sonrası web girişiyle aynı: sunucu oturumu açılır).
+ */
+async function yerelGoogleGirisi(): Promise<UserCredential> {
+  let idToken: string | undefined;
+  try {
+    const r = await yerelCagir<{ credential?: { idToken?: string } }>(YEREL_GIRIS, "signInWithGoogle", {});
+    idToken = r.credential?.idToken;
+  } catch (e) {
+    const mesaj = String((e as Error)?.message ?? "").toLowerCase();
+    // Kullanıcı hesap seçiciyi kapattı: hata değil.
+    if (/cancel|iptal/.test(mesaj)) throw { code: "auth/popup-closed-by-user" };
+    throw { code: "yerel-google" };
+  }
+  if (!idToken) throw { code: "yerel-google" };
+  return signInWithCredential(firebaseAuth(), GoogleAuthProvider.credential(idToken));
+}
+
 /** Hesap seçimini her seferinde sor: telefonda birden çok Google hesabı olanlar yanlışına takılmasın. */
 function googleSaglayici() {
   const s = new GoogleAuthProvider();
@@ -412,6 +441,14 @@ function UygulamaIciUyarisi({ ui }: { ui: UygulamaIci }) {
   const adres = typeof window === "undefined" ? "" : window.location.href;
   const chrome = ui.android ? chromeBaglantisi(adres) : null;
   const uygulama = ui.ad === "uygulama" ? "Bu uygulamanın" : `${ui.ad} uygulamasının`;
+  // Pollangu'nun kendi uygulamasının bu sürümünde yerel Google girişi yok: tarayıcıya göndermeyelim.
+  if (pollanguUygulamasiMi(typeof navigator === "undefined" ? "" : navigator.userAgent))
+    return (
+      <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
+        <p className="font-semibold">Google ile giriş uygulamaya çok yakında geliyor</p>
+        <p>Şimdilik e-posta ile giriş yapabilir ya da misafir olarak devam edebilirsin.</p>
+      </div>
+    );
   return (
     <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
       <p className="font-semibold">Google ile giriş burada çalışmaz</p>

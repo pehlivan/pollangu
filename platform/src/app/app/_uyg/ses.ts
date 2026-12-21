@@ -1,6 +1,9 @@
 "use client";
 
+// Mobil uygulamada Web Speech arayüzünü yerel ses motorlarına bağlar (önce yüklenmeli).
+import "./yerelSes";
 import { okumaSuresiMs, seseUygun, yavasParcalar } from "@/lib/uygulama/okuma";
+import { pollanguUygulamasiMi } from "@/lib/uygulama/yerelKabuk";
 
 /** Web Speech API sarmalayıcıları (Chrome/Edge en iyi; Firefox'ta tanıma yok). */
 
@@ -200,6 +203,17 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
       : /FxiOS/.test(ua)
         ? "Firefox"
         : "Safari";
+  // Pollangu uygulamasında izinler tarayıcıda değil telefonun ayarlarında.
+  if (pollanguUygulamasiMi(ua)) {
+    if (kod === "not-allowed")
+      return ios
+        ? "Mikrofon izni kapalı. Ayarlar › Pollangu'dan Mikrofon ve Konuşma Tanıma'yı aç, sonra tekrar dene."
+        : "Mikrofon izni kapalı. Telefonun Ayarlar › Uygulamalar › Pollangu › İzinler bölümünden Mikrofon'u aç, sonra tekrar dene.";
+    if (kod === "service-not-allowed")
+      return "Bu telefonda konuşma tanıma hizmeti bulunamadı. Google uygulamasını güncelleyip tekrar dene ya da Atla'ya bas.";
+    if (kod === "language-not-supported")
+      return "Telefonun konuşma tanıması bu dili desteklemiyor. Atla'ya basabilirsin.";
+  }
   switch (kod) {
     case "not-allowed":
       return ios

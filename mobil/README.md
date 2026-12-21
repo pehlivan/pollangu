@@ -23,7 +23,21 @@ keyPassword=...
 Sonra `npm run android:aab` → `android/app/build/outputs/bundle/release/app-release.aab`.
 Her yüklemede sürüm kodu artmalı (`PL_SURUM_KODU` ortam değişkeni).
 
-## Yapılacaklar (uygulama içinde çalışması için site tarafında)
-- Google girişi: Google, uygulama içi web görünümünde girişi engeller → yerel giriş eklentisi.
-- Sesli okuma (Dinleme) ve konuşma tanıma: Android WebView'de Web Speech yok → yerel eklentiler.
+## Yerel özellikler
+Site (`platform/`) uygulamanın içinde olduğunu `window.Capacitor` köprüsünden anlar (`src/lib/uygulama/kopru.ts`);
+siteye Capacitor paketi eklenmez, eklentiler köprüyle çağrılır. Tarayıcıda hiçbir şey değişmez.
+- **Dinleme / Konuşma:** `@capacitor-community/text-to-speech` ve `speech-recognition`. `platform/src/app/app/_uyg/yerelSes.ts`
+  Web Speech arayüzünü (`speechSynthesis`, `SpeechRecognition`) bunlara bağlar; `ses.ts` değişmeden çalışır.
+- **Google girişi:** site hazır (`GirisFormu.tsx` → `FirebaseAuthentication.signInWithGoogle`, sonra
+  `signInWithCredential`). Uygulamaya eklenti henüz eklenmedi, çünkü `google-services.json` olmadan açılışta çöker.
+  Eklemek için:
+  1. Firebase konsolu (pollangu-397ec) → Proje ayarları → Android uygulaması ekle: paket `com.pollangu.app`.
+  2. SHA-1 parmak izlerini ekle: yükleme anahtarı ve Play Console'daki "Uygulama imzalama" anahtarı.
+  3. `google-services.json` dosyasını `android/app/` içine koy.
+  4. `npm i @capacitor-firebase/authentication@^9`, `android/variables.gradle`'a `rgcfaIncludeGoogle = true`,
+     `capacitor.config.ts` → `plugins.FirebaseAuthentication: { skipNativeAuth: true, providers: ["google.com"] }`.
+  Eklenti yokken uygulamadaki giriş sayfası "Google girişi yakında" der; e-posta ve misafir çalışır.
+
+## Yapılacaklar
+- Google girişi (yukarıdaki adımlar).
 - iOS: Apple Developer hesabı + macOS derlemesi; "Sign in with Apple" zorunlu.
