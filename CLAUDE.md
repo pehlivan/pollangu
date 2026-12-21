@@ -31,7 +31,7 @@ Yol haritası:
 6. Yayın: Vercel ✅, alan adı geçişi ✅, eski dosyaların kaldırılması
 
 ## Mobil uygulama — `mobil/`
-Capacitor 9 kabuğu (Node 24+), paket `com.pollangu.app` (kalıcı), arayüz `https://pollangu.com/app`'ten yüklenir; ayrıntı `mobil/README.md`. Uygulama tarayıcı kimliğine `PollanguApp/` ekler. Site köprüyü `platform/src/lib/uygulama/kopru.ts` ile kullanır (siteye Capacitor paketi eklenmez); uygulamada `_uyg/yerelSes.ts` Web Speech'i yerel seslendirme/tanıma eklentilerine bağlar. Google girişi için `google-services.json` gerekiyor (henüz yok). Play hesabı Mentorise Ltd adına. CI: `.github/workflows/mobil.yml` deneme APK'sı üretir. Simge kaynakları `mobil/kaynak/*.svg`.
+Capacitor 9 kabuğu (Node 24+), paket `com.pollangu.app` (kalıcı), arayüz `https://pollangu.com/app`'ten yüklenir; ayrıntı `mobil/README.md`. Uygulama tarayıcı kimliğine `PollanguApp/` ekler. Site köprüyü `platform/src/lib/uygulama/kopru.ts` ile kullanır (siteye Capacitor paketi eklenmez); uygulamada `_uyg/yerelSes.ts` Web Speech'i yerel seslendirme/tanıma eklentilerine bağlar. Firebase Android uygulaması kayıtlı (`android/app/google-services.json`, herkese açık yapılandırma); Google girişi `@capacitor-firebase/authentication` ile, imza anahtarının SHA-1/SHA-256 parmak izleri Firebase'e eklenmeden çalışmaz. Play hesabı Mentorise Ltd adına. CI: `.github/workflows/mobil.yml` deneme APK'sı üretir. Simge kaynakları `mobil/kaynak/*.svg`.
 
 ## Kesin kurallar
 - **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.

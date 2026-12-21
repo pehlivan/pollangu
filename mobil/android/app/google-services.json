@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "205086310735",
+    "project_id": "pollangu-397ec",
+    "storage_bucket": "pollangu-397ec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205086310735:android:cd0013e11e5a713cbe453a",
+        "android_client_info": {
+          "package_name": "com.pollangu.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "205086310735-0dbocn65jl83e42dd9esr983t6ppp8ld.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDN1F2TqraMPb1CYA4VVbeVJmo4DhIEH7M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "205086310735-0dbocn65jl83e42dd9esr983t6ppp8ld.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

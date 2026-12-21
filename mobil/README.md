@@ -28,16 +28,12 @@ Site (`platform/`) uygulamanın içinde olduğunu `window.Capacitor` köprüsün
 siteye Capacitor paketi eklenmez, eklentiler köprüyle çağrılır. Tarayıcıda hiçbir şey değişmez.
 - **Dinleme / Konuşma:** `@capacitor-community/text-to-speech` ve `speech-recognition`. `platform/src/app/app/_uyg/yerelSes.ts`
   Web Speech arayüzünü (`speechSynthesis`, `SpeechRecognition`) bunlara bağlar; `ses.ts` değişmeden çalışır.
-- **Google girişi:** site hazır (`GirisFormu.tsx` → `FirebaseAuthentication.signInWithGoogle`, sonra
-  `signInWithCredential`). Uygulamaya eklenti henüz eklenmedi, çünkü `google-services.json` olmadan açılışta çöker.
-  Eklemek için:
-  1. Firebase konsolu (pollangu-397ec) → Proje ayarları → Android uygulaması ekle: paket `com.pollangu.app`.
-  2. SHA-1 parmak izlerini ekle: yükleme anahtarı ve Play Console'daki "Uygulama imzalama" anahtarı.
-  3. `google-services.json` dosyasını `android/app/` içine koy.
-  4. `npm i @capacitor-firebase/authentication@^9`, `android/variables.gradle`'a `rgcfaIncludeGoogle = true`,
-     `capacitor.config.ts` → `plugins.FirebaseAuthentication: { skipNativeAuth: true, providers: ["google.com"] }`.
-  Eklenti yokken uygulamadaki giriş sayfası "Google girişi yakında" der; e-posta ve misafir çalışır.
+- **Google girişi:** `@capacitor-firebase/authentication` (`skipNativeAuth`): telefon hesabı seçtirir, site
+  `GirisFormu.tsx` içinde dönen kimlik belgesiyle `signInWithCredential` yapar. Firebase'de Android uygulaması
+  kayıtlı (`android/app/google-services.json`, herkese açık yapılandırma, sır değil). Çalışması için imza
+  anahtarlarının SHA-1 ve SHA-256 parmak izleri Firebase → Proje ayarları → Pollangu Android'e eklenmeli
+  (yükleme anahtarı + Play Console'daki uygulama imzalama anahtarı).
 
 ## Yapılacaklar
-- Google girişi (yukarıdaki adımlar).
+- Google girişi: imza anahtarlarının parmak izleri Firebase'e eklenecek.
 - iOS: Apple Developer hesabı + macOS derlemesi; "Sign in with Apple" zorunlu.

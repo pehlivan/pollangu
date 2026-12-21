@@ -22,6 +22,11 @@ const config: CapacitorConfig = {
     appendUserAgent: "PollanguApp/1.0",
   },
   plugins: {
+    // Google girişi yerelde yapılır, Firebase oturumunu site açar (signInWithCredential).
+    FirebaseAuthentication: {
+      skipNativeAuth: true,
+      providers: ["google.com"],
+    },
     SplashScreen: {
       launchShowDuration: 1200,
       launchAutoHide: true,
