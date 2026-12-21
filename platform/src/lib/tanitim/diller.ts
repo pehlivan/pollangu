@@ -2,6 +2,7 @@ import type { DersPaketi } from "@/lib/icerik/sema";
 import { kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
 import { DILLER } from "@/lib/uygulama/yardimci";
 import { DIL_ADRESLERI } from "./dilAdresleri";
+import { DIL_TANITIMI } from "./dilTanitim";
 
 export { DIL_ADRESLERI };
 
@@ -94,7 +95,7 @@ export type DilSayfasiMetni = {
   sss: { s: string; c: string }[];
 };
 
-/** Dil sayfasının başlık, açıklama ve SSS metinleri; sayılar paketten. */
+/** Dil sayfasının başlık, açıklama ve SSS metinleri; sayılar paketten, dile özgü sorular `dilTanitim.ts`ten. */
 export function dilSayfasiMetni(dil: Pick<DilBilgisi, "kod" | "ad">, paket: DersPaketi): DilSayfasiMetni {
   const ozet = seviyeOzetleri(paket);
   const cicek = ozet.reduce((t, s) => t + s.cicek, 0);
@@ -102,7 +103,9 @@ export function dilSayfasiMetni(dil: Pick<DilBilgisi, "kod" | "ad">, paket: Ders
   const ilk = ozet[0]?.cef ?? "A1";
   const son = ozet.at(-1)?.cef ?? "C1";
   const sayi = (n: number) => n.toLocaleString("tr-TR");
+  const ozgun = DIL_TANITIMI[dil.kod]?.sss ?? [];
   const sss = [
+    ...ozgun,
     {
       s: `Pollangu'da ${dil.ad} öğrenmek ücretsiz mi?`,
       c: `Evet. ${ozet.length} seviyenin tamamı ve dört beceri ücretsiz. Reklam ya da ücretli üyelik yok.`,
@@ -111,21 +114,15 @@ export function dilSayfasiMetni(dil: Pick<DilBilgisi, "kod" | "ad">, paket: Ders
       s: "Hesap açmam gerekiyor mu?",
       c: "Hayır. Misafir olarak hemen başlayabilirsin; ilerlemen bu tarayıcıda saklanır. Hesap açarsan ilerlemen hesabına bağlanır.",
     },
-    {
-      s: `Hiç ${dil.ad} bilmiyorum, nereden başlamalıyım?`,
-      c:
-        dil.kod === "en"
-          ? "“Tohum olarak başla” ile A1 seviyesinden, en temel kalıplardan başlarsın. Biraz biliyorsan “Ormana gir” ile 15 soruluk seviye testini çöz, sana uygun seviyeden devam et."
-          : `Tohum (${ilk}) seviyesinin ilk çiçeğinden, en temel kalıplardan başlarsın. Her çiçek sekiz kısa cümle; bir çiçeği bitirince sıradaki açılır.`,
-    },
-    ...(dil.kod === "ar" || dil.kod === "ru"
-      ? [
+    // İngilizcede başlangıç (seviye testi dahil) dile özgü SSS'de anlatılıyor.
+    ...(dil.kod === "en"
+      ? []
+      : [
           {
-            s: `${dil.kod === "ar" ? "Arap" : "Kiril"} alfabesini bilmem gerekiyor mu?`,
-            c: "Hayır. Her cümlenin altında Türk harfleriyle okunuşu yazar ve yeni harfler çiçek çiçek tanıtılır. Yazarken ekrandaki klavyeyi kullanabilirsin.",
+            s: `Hiç ${dil.ad} bilmiyorum, nereden başlamalıyım?`,
+            c: `Tohum (${ilk}) seviyesinin ilk çiçeğinden, en temel kalıplardan başlarsın. Her çiçek sekiz kısa cümle; bir çiçeği bitirince sıradaki açılır.`,
           },
-        ]
-      : []),
+        ]),
     {
       s: "Konuşma ve dinleme hangi tarayıcıda çalışır?",
       c: "Tarayıcının ses özelliklerini kullanır; en iyi Chrome ve Edge'de çalışır. Firefox konuşmayı desteklemiyor, orada okuma ve yazma ile devam edebilirsin.",
