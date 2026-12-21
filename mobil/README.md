@@ -9,6 +9,10 @@ koddan (`platform/`) gelir. `www/` yalnız internet yokken açılan yedek sayfad
   Yerelde: `npm ci && npm run android:apk` → `android/app/build/outputs/apk/debug/app-debug.apk`
 
 ## Simge ve açılış ekranı
+**Hedef görünüm (kullanıcı kararı, 2026-12-22):** `kaynak/referans-magaza-simgesi.jpg`. Mağaza simgesi ve
+logo bu tarzda olacak: parlak (hafif 3B, ışık yansımalı) sarı gülen yüz; ortasında ince damar çizgisi olan
+iki tonlu pembe yapraklar kareyi dolduruyor; zemin üstte sarı-şeftali, altta turkuaz-yeşil geçişli; köşelerde
+küçük parıltılar. Mevcut `kaynak/simge.svg` (düz teal zemin) geçici; bu tarza göre yeniden çizilecek.
 Kaynak çizimler `kaynak/*.svg`. PNG'ler `assets/` içinde; değiştirince `npm run simgeler`
 Android simge/açılış görsellerini yeniden üretir.
 
