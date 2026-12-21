@@ -101,10 +101,33 @@ test("gizlilik politikası açılır, alt bilgiden bağlantısı var", async ({ 
   await expect(page).toHaveURL(/\/gizlilik$/);
   await expect(page.getByRole("heading", { level: 1, name: "Gizlilik Politikası" })).toBeVisible();
   await expect(page).toHaveTitle(/Gizlilik Politikası/);
-  await expect(page.getByRole("link", { name: "info@pollangu.com" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "info@pollangu.com" }).first()).toHaveAttribute(
     "href",
     "mailto:info@pollangu.com",
   );
+  // Play: veri sorumlusu ve hesap silme yolu metinde.
+  await expect(page.getByText("Mentorise Ltd", { exact: false }).first()).toBeVisible();
+  await page.getByRole("link", { name: "pollangu.com/hesap-sil" }).click();
+  await expect(page).toHaveURL(/\/hesap-sil$/);
+});
+
+test("hesap silme sayfası girişsiz açılır: giriş yolu ve e-posta yolu var", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "Hesap silme" }).click();
+  await expect(page).toHaveURL(/\/hesap-sil$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Hesabını sil" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Giriş yap" })).toHaveAttribute("href", "/giris?devam=/hesap-sil");
+  await expect(page.getByRole("link", { name: "info@pollangu.com" })).toHaveAttribute(
+    "href",
+    /^mailto:info@pollangu\.com/,
+  );
+  // Girişsiz silme formu yok.
+  await expect(page.getByTestId("hesap-sil-ac")).toHaveCount(0);
+});
+
+test("giriş ekranında gizlilik politikası bağlantısı var", async ({ page }) => {
+  await page.goto("/giris");
+  await expect(page.getByRole("link", { name: "Gizlilik Politikası" })).toHaveAttribute("href", "/gizlilik");
 });
 
 test("olmayan sayfa 404 verir", async ({ page }) => {

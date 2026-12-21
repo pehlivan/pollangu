@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { dilSayfasiMetni, ornekCicek, seviyeOzetleri } from "@/lib/tanitim/diller";
+import { DIL_TANITIMI } from "@/lib/tanitim/dilTanitim";
 import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
 import { jsonLdMetni, kursVerisi } from "@/lib/tanitim/yapisalVeri";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
@@ -44,6 +45,7 @@ export function DilSayfasi({ kod }: { kod: string }) {
   const toplamCumle = seviyeler.reduce((t, s) => t + s.cumle, 0);
   const basla = `/app?dil=${kod}`;
   const hedef = { lang: kod, dir: cicek.yon };
+  const tanitim = DIL_TANITIMI[kod];
   const kalipListesi = KALIP_SAYFALI_DILLER.includes(kod) ? `/${dil.adres}/kaliplar` : undefined;
 
   return (
@@ -58,6 +60,7 @@ export function DilSayfasi({ kod }: { kod: string }) {
       <UstBar
         baglantilar={[
           ["#ornek", "Örnek çiçek"],
+          ...(tanitim ? ([["#dil", "Zor mu?"]] as [string, string][]) : []),
           ["#seviyeler", "Seviyeler"],
           ["#sss", "SSS"],
         ]}
@@ -121,6 +124,40 @@ export function DilSayfasi({ kod }: { kod: string }) {
             )}
           </div>
         </section>
+
+        {tanitim && (
+          <section id="dil" className="bolum-krem py-24">
+            <div className="mx-auto max-w-5xl px-5">
+              <Baslik koyu ust="Türkçe konuşanlar için" baslik={`${dil.ad} öğrenmek zor\u00a0mu?`} />
+              <p className="mx-auto mt-6 max-w-3xl text-center text-lg text-teal-koyu" data-belir>
+                {tanitim.giris}
+              </p>
+              <div className="mt-12 grid gap-5 md:grid-cols-2" data-belir>
+                <div className="dil-kart">
+                  <h3>Kolay gelenler</h3>
+                  <ul>
+                    {tanitim.kolay.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="dil-kart zor">
+                  <h3>Zorlayanlar</h3>
+                  <ul>
+                    {tanitim.zor.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              {tanitim.sinavlar.length > 0 && (
+                <p className="mx-auto mt-10 max-w-3xl text-center text-teal-koyu" data-belir>
+                  <b>İlgili sınavlar:</b> {tanitim.sinavlar.join(" ")}
+                </p>
+              )}
+            </div>
+          </section>
+        )}
 
         <section id="seviyeler" className="bolum-teal relative overflow-hidden py-24">
           <div className="mx-auto max-w-6xl px-5">

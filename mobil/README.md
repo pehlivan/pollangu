@@ -28,10 +28,10 @@ Sonra `npm run android:aab` → `android/app/build/outputs/bundle/release/app-re
 Her yüklemede sürüm kodu artmalı (`PL_SURUM_KODU` ortam değişkeni).
 
 ## Yerel özellikler
-Site (`platform/`) uygulamanın içinde olduğunu `window.Capacitor` köprüsünden anlar (`src/lib/uygulama/kopru.ts`);
-siteye Capacitor paketi eklenmez, eklentiler köprüyle çağrılır. Tarayıcıda hiçbir şey değişmez.
-- **Dinleme / Konuşma:** `@capacitor-community/text-to-speech` ve `speech-recognition`. `platform/src/app/app/_uyg/yerelSes.ts`
-  Web Speech arayüzünü (`speechSynthesis`, `SpeechRecognition`) bunlara bağlar; `ses.ts` değişmeden çalışır.
+Site (`platform/`) uygulamanın içinde olduğunu `window.Capacitor` köprüsünden anlar ve eklentileri
+`window.Capacitor.Plugins` üzerinden çağırır (`platform/src/lib/yerel/yerel.ts`); siteye Capacitor paketi
+eklenmez, tarayıcıda hiçbir şey değişmez. Eklentiler burada (`package.json`) kurulu olmalı:
+- **Dinleme / Konuşma:** `@capacitor-community/text-to-speech` ve `speech-recognition` (`ses.ts` bunlara geçer).
 - **Google girişi:** `@capacitor-firebase/authentication` (`skipNativeAuth`): telefon hesabı seçtirir, site
   `GirisFormu.tsx` içinde dönen kimlik belgesiyle `signInWithCredential` yapar. Firebase'de Android uygulaması
   kayıtlı (`android/app/google-services.json`, herkese açık yapılandırma, sır değil). Çalışması için imza

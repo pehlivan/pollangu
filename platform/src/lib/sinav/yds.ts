@@ -49,6 +49,18 @@ const SoruSema = z.object({
   siklar: z.object({ A: z.string(), B: z.string(), C: z.string(), D: z.string(), E: z.string() }).strict(),
   dogru: z.enum(SIKLAR),
   aciklama: z.string().trim().min(1),
+  /** Çeldirici Avı: her yanlış şık için tek cümlelik "neden yanlış" (doğru şıkta yok). */
+  nedenler: z
+    .object({
+      A: z.string().trim().min(1),
+      B: z.string().trim().min(1),
+      C: z.string().trim().min(1),
+      D: z.string().trim().min(1),
+      E: z.string().trim().min(1),
+    })
+    .partial()
+    .strict()
+    .optional(),
 });
 
 export type YdsFlower = z.infer<typeof FlowerSema>;
@@ -71,6 +83,12 @@ export function ydsDogrula(hamFlower: unknown, hamSoru: unknown): YdsVerisi {
   for (const f of flowerlar)
     if (sorular.filter((s) => s.flower === f.no).length !== YDS_TUR_SORU_SAYISI)
       throw new Error(`YDS: Flower ${f.no} için ${YDS_TUR_SORU_SAYISI} soru yok`);
+  for (const s of sorular) {
+    if (!s.nedenler) continue;
+    if (s.nedenler[s.dogru]) throw new Error(`YDS: soru ${s.id} doğru şıkka "neden yanlış" yazılmış`);
+    const eksik = SIKLAR.filter((h) => h !== s.dogru && !s.nedenler![h]);
+    if (eksik.length) throw new Error(`YDS: soru ${s.id} şu şıkların açıklaması eksik: ${eksik.join(", ")}`);
+  }
   return { flowerlar, sorular };
 }
 

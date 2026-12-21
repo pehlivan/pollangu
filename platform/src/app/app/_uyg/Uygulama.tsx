@@ -58,7 +58,7 @@ import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaVarMi } from "./ses";
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
@@ -66,12 +66,13 @@ import { BildirimKarti } from "./BildirimKarti";
 import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
 import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
+import { HesapSilFormu } from "@/app/hesap-sil/HesapSilFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
-import { YdsBahcesi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
+import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
@@ -109,6 +110,7 @@ type Ekran =
   | { ad: "ydsFlower"; no: number; tur: number; ogren?: boolean }
   | { ad: "ydsTur"; no: number; tur: number }
   | { ad: "ydsHasat" }
+  | { ad: "ydsAv"; tur: number }
   | { ad: "defter" }
   | { ad: "zorlandiklarim" };
 
@@ -130,6 +132,7 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   ydsFlower: "kovan",
   ydsTur: "kovan",
   ydsHasat: "kovan",
+  ydsAv: "kovan",
   defter: "kovan",
   zorlandiklarim: "kovan",
 };
@@ -316,6 +319,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number, ogren?: boolean) => {
     setTur((t) => t + 1);
     git(ad === "ydsFlower" ? { ad, no, tur: tur + 1, ogren } : { ad, no, tur: tur + 1 });
+  };
+  // Çeldirici Avı: her açılış yeni sorularla baştan kurulur.
+  const avaCik = () => {
+    setTur((t) => t + 1);
+    git({ ad: "ydsAv", tur: tur + 1 });
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -701,6 +709,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onFlower={(no) => ydsGit("ydsFlower", no)}
               onTur={(no) => ydsGit("ydsTur", no)}
               onHasat={() => git({ ad: "ydsHasat" })}
+              onAv={avaCik}
             />
           </Suspense>
         );
@@ -726,6 +735,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onHatirla={() => ydsGit("ydsFlower", ekran.no, true)}
               onGeri={() => git({ ad: "yds" })}
             />
+          </Suspense>
+        );
+      case "ydsAv":
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Av hazırlanıyor…</p>}>
+            <YdsCeldiriciAvi kayit={kayit} onTekrar={avaCik} onGeri={() => git({ ad: "yds" })} />
           </Suspense>
         );
       case "ydsHasat":
@@ -1030,7 +1045,7 @@ function TestSorusu({
   const [duyulan, setDuyulan] = useState<string[]>([]);
   /** Konuşma sorusunda yazmaya yalnız ses tanıma yoksa ya da iki kez ses alınamazsa izin verilir. */
   const [sesHatasi, setSesHatasi] = useState(0);
-  const [sesVar] = useState(() => tanimaSinifi() !== null);
+  const [sesVar] = useState(() => tanimaVarMi());
   const [geri, setGeri] = useState<{ ok?: boolean; t: string; m?: string } | null>(null);
   const [bitti, setBitti] = useState(false);
   const bitir = (dogru: boolean, ms: number) => {
@@ -1498,62 +1513,69 @@ function Profil({
             <span>
               <b>Misafir modundasın</b>
               <small>
-                İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
-                taşıyabilirsin.
+                İlerlemen yalnız bu cihazda saklanır; cihaz verisini silersen kaybolur. Hesap oluşturursan bu cihazdaki
+                ilerlemen hesabına taşınır ve her cihazda kaldığın yerden devam edersin.
               </small>
             </span>
           )}
         </div>
-        <div className="row">
-          <button
-            className="btn sm mint"
-            onClick={() => {
-              const c = yedekKodu(kayit);
-              setKod(c);
-              navigator.clipboard?.writeText(c).then(
-                () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
-                () => setGeri("Kodu seçip kopyala."),
-              );
-            }}
-          >
-            Yedek kodu al
-          </button>
-          <button
-            className="btn sm"
-            onClick={() => {
-              if (kod === null) {
-                setKod("");
-                return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
-              }
-              const k = yedektenYukle(kod);
-              if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
-              kayitYaz(k);
-              setKod(null);
-              setGeri("Yedek yüklendi.");
-            }}
-          >
-            Yedekten yükle
-          </button>
-        </div>
-        {kod !== null && (
-          <textarea
-            className="in"
-            rows={3}
-            aria-label="Yedek kodu"
-            placeholder="Yedek kodunu buraya yapıştır"
-            value={kod}
-            onChange={(e) => setKod(e.target.value)}
-            onFocus={(e) => e.target.select()}
-            autoFocus
-          />
-        )}
-        <div className="fb">{geri}</div>
         {hesap ? (
           <CikisDugmesi className="btn mint" hazirla={cikisaHazirla} onCikti={onCikti} />
         ) : (
-          <Link className="btn mint" href="/giris?devam=/app">
-            Hesapla giriş yap
-          </Link>
+          <>
+            <Link className="btn" href="/giris?devam=/app&kayit=1" data-testid="hesap-olustur">
+              Hesap oluştur, ilerlemen kaybolmasın
+            </Link>
+            <Link className="btn mint" href="/giris?devam=/app">
+              Hesabım var, giriş yap
+            </Link>
+            {/* Eski misafirler yedek koduyla cihaz taşıyabilsin diye küçük bağlantı olarak kalır. */}
+            <p className="profil-yedek">
+              <button
+                type="button"
+                onClick={() => {
+                  const c = yedekKodu(kayit);
+                  setKod(c);
+                  navigator.clipboard?.writeText(c).then(
+                    () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
+                    () => setGeri("Kodu seçip kopyala."),
+                  );
+                }}
+              >
+                Yedek kodu al
+              </button>
+              {" · "}
+              <button
+                type="button"
+                onClick={() => {
+                  if (kod === null) {
+                    setKod("");
+                    return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+                  }
+                  const k = yedektenYukle(kod);
+                  if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+                  kayitYaz(k);
+                  setKod(null);
+                  setGeri("Yedek yüklendi.");
+                }}
+              >
+                Yedekten yükle
+              </button>
+            </p>
+            {kod !== null && (
+              <textarea
+                className="in"
+                rows={3}
+                aria-label="Yedek kodu"
+                placeholder="Yedek kodunu buraya yapıştır"
+                value={kod}
+                onChange={(e) => setKod(e.target.value)}
+                onFocus={(e) => e.target.select()}
+                autoFocus
+              />
+            )}
+            <div className="fb">{geri}</div>
+          </>
         )}
         <button
           className="btn ghost"
@@ -1561,6 +1583,14 @@ function Profil({
         >
           İlerlemeyi sıfırla
         </button>
+        {hesap && <HesapSilFormu hazirla={cikisaHazirla} dugmeSinifi="btn ghost" />}
+        <p className="profil-yasal">
+          <Link href="/gizlilik" data-testid="gizlilik-baglantisi">
+            Gizlilik Politikası
+          </Link>
+          {" · "}
+          <Link href="/hesap-sil">Hesap silme</Link>
+        </p>
       </div>
     </div>
   );

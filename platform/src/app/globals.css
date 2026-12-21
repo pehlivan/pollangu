@@ -181,12 +181,17 @@ body {
   color: #287677;
 }
 .gizlilik p,
-.gizlilik ul {
+.gizlilik ul,
+.gizlilik ol {
   margin-top: 0.75rem;
   line-height: 1.7;
 }
 .gizlilik ul {
   list-style: disc;
+  padding-left: 1.25rem;
+}
+.gizlilik ol {
+  list-style: decimal;
   padding-left: 1.25rem;
 }
 .gizlilik li + li {

@@ -1,11 +1,19 @@
 "use client";
 
-// Mobil uygulamada Web Speech arayüzünü yerel ses motorlarına bağlar (önce yüklenmeli).
-import "./yerelSes";
 import { okumaSuresiMs, seseUygun, yavasParcalar } from "@/lib/uygulama/okuma";
-import { pollanguUygulamasiMi } from "@/lib/uygulama/yerelKabuk";
+import {
+  yerelOkuma,
+  yerelTanima,
+  yerelTanimaHatasi,
+  yerelUygulamaMi,
+  type YerelOkuma,
+  type YerelTanima,
+} from "@/lib/yerel/yerel";
 
-/** Web Speech API sarmalayıcıları (Chrome/Edge en iyi; Firefox'ta tanıma yok). */
+/**
+ * Web Speech API sarmalayıcıları (Chrome/Edge en iyi; Firefox'ta tanıma yok). Android/iOS
+ * uygulamasında (Capacitor) aynı işlevler yerel eklentileri kullanır (`lib/yerel/yerel.ts`).
+ */
 
 type TanimaSonucu = { transcript: string };
 type TanimaOlayi = { results: ArrayLike<ArrayLike<TanimaSonucu>> };
@@ -28,6 +36,15 @@ export function tanimaSinifi(): TanimaSinifi | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: TanimaSinifi; webkitSpeechRecognition?: TanimaSinifi };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+/**
+ * Konuşma tanıma var mı? Uygulamada yalnız yerel eklenti sayılır: WebView'de tarayıcının
+ * tanıma nesnesi görünse de çalışmaz.
+ */
+export function tanimaVarMi(): boolean {
+  if (yerelUygulamaMi()) return yerelTanima() !== null;
+  return tanimaSinifi() !== null;
 }
 
 const HIZ = 0.9;
@@ -58,6 +75,7 @@ export function sesSec(dil: string): SpeechSynthesisVoice | undefined {
  * `true` sayılır: tarayıcıya bırakılır.
  */
 export function sesVarMi(dil: string): boolean {
+  if (yerelOkuma()) return true;
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   return sesler().length === 0 || sesSec(dil) !== undefined;
 }
@@ -76,8 +94,10 @@ const DIL_ADI: Record<string, string> = {
 const tarayici = () => (typeof navigator === "undefined" ? "" : navigator.userAgent);
 
 /** Cihazda bu dilin okuma sesi yoksa gösterilecek açıklama. */
-export function sesYokMesaji(dil: string, ua = tarayici()): string {
+export function sesYokMesaji(dil: string, ua = tarayici(), yerel = yerelUygulamaMi()): string {
   const ad = DIL_ADI[dil.split("-")[0]!] ?? "Bu dilin";
+  if (yerel)
+    return `Bu cihazda ${ad} okuma sesi yüklü değil, o yüzden ses çıkmıyor. Telefonun Ayarlar › Erişilebilirlik › Metin okuma çıkışı bölümünden bu dilin ses verisini indirebilirsin.`;
   // Edge'de çoğu dilin sesi hazır gelir; Windows'a sonradan eklenen sesleri Chrome çoğu zaman görmez.
   const yer = /Windows/.test(ua)
     ? /Edg\//.test(ua)
@@ -107,6 +127,9 @@ export function sesiDurdur() {
   oncekiniBitir = null;
   aktif = null;
   f?.();
+  void yerelOkuma()
+    ?.stop()
+    .catch(() => {});
   try {
     speechSynthesis.cancel();
   } catch {
@@ -120,6 +143,8 @@ export function sesiDurdur() {
  */
 export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HIZ): boolean {
   sesiDurdur();
+  const yo = yerelOkuma();
+  if (yo) return yerelSoyle(yo, metin, dil, bitince, hiz);
   if (!sesVarMi(dil)) {
     bitince?.();
     return false;
@@ -180,6 +205,35 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
   return true;
 }
 
+/** Uygulamada sesli okuma: parçalar sırayla okunur; `bitince` yalnız bir kez çağrılır. */
+function yerelSoyle(yo: YerelOkuma, metin: string, dil: string, bitince: (() => void) | undefined, hiz: number) {
+  let bitti = false;
+  const temiz = metin.replace(/\u0301/g, "");
+  const yavas = hiz < HIZ ? yavasParcalar(temiz) : [];
+  const parcalar = yavas.length ? yavas : [temiz];
+  const yedek = window.setTimeout(
+    () => bitir(),
+    okumaSuresiMs(metin, hiz) + (hiz < HIZ ? parcalar.length * 400 : 0) + 3000,
+  );
+  const bitir = () => {
+    if (bitti) return;
+    bitti = true;
+    clearTimeout(yedek);
+    if (oncekiniBitir === bitir) oncekiniBitir = null;
+    bitince?.();
+  };
+  oncekiniBitir = bitir;
+  void (async () => {
+    for (const parca of parcalar) {
+      if (bitti) return;
+      await yo.speak({ text: seseUygun(parca, dil), lang: dil, rate: hiz, category: "playback" });
+    }
+  })()
+    .catch(() => {})
+    .finally(bitir);
+  return true;
+}
+
 // Chrome ses listesini sonradan yükler; ilk sorgu boş dönmesin diye erkenden istenir.
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
   try {
@@ -191,7 +245,13 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
 }
 
 /** Konuşma tanıma hata kodunu kullanıcıya anlaşılır bir cümleye çevirir. */
-export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
+export function tanimaHataMesaji(kod?: string, ua = tarayici(), yerel = yerelUygulamaMi()): string {
+  if (yerel && kod === "not-allowed")
+    return iosMu(ua)
+      ? "Mikrofon izni kapalı. Ayarlar › Pollangu bölümünden Mikrofon ve Konuşma Tanıma'yı aç, sonra tekrar dene."
+      : "Mikrofon izni kapalı. Telefonun Ayarlar › Uygulamalar › Pollangu › İzinler bölümünden Mikrofon'u aç, sonra tekrar dene.";
+  if (yerel && kod === "service-not-allowed")
+    return "Bu telefonda konuşma tanıma kullanılamıyor. Google uygulamasının (ya da cihazın ses tanıma hizmetinin) açık olduğundan emin ol; bu arada Atla'ya basabilirsin.";
   // iPadOS Safari kendini Mac gibi tanıtır; dokunmatik Mac yoktur.
   const ios =
     /iPhone|iPad|iPod/.test(ua) ||
@@ -203,17 +263,6 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
       : /FxiOS/.test(ua)
         ? "Firefox"
         : "Safari";
-  // Pollangu uygulamasında izinler tarayıcıda değil telefonun ayarlarında.
-  if (pollanguUygulamasiMi(ua)) {
-    if (kod === "not-allowed")
-      return ios
-        ? "Mikrofon izni kapalı. Ayarlar › Pollangu'dan Mikrofon ve Konuşma Tanıma'yı aç, sonra tekrar dene."
-        : "Mikrofon izni kapalı. Telefonun Ayarlar › Uygulamalar › Pollangu › İzinler bölümünden Mikrofon'u aç, sonra tekrar dene.";
-    if (kod === "service-not-allowed")
-      return "Bu telefonda konuşma tanıma hizmeti bulunamadı. Google uygulamasını güncelleyip tekrar dene ya da Atla'ya bas.";
-    if (kod === "language-not-supported")
-      return "Telefonun konuşma tanıması bu dili desteklemiyor. Atla'ya basabilirsin.";
-  }
   switch (kod) {
     case "not-allowed":
       return ios
@@ -246,6 +295,7 @@ export function tanimaHataMesaji(kod?: string, ua = tarayici()): string {
  * telefon "kayıt ve çalma" modunda kalır: hem geri okuma çalar hem tanıma çalışır.
  * Deneme için `?iosmik=0` bu davranışı kapatır (oturum boyunca hatırlanır).
  */
+
 export function iosMu(ua = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
   if (/iPhone|iPad|iPod/.test(ua)) return true;
   return ua.includes("Macintosh") && typeof navigator !== "undefined" && navigator.maxTouchPoints > 1;
@@ -267,7 +317,7 @@ let akisIstendi = false;
 
 /** iPhone'da Konuşma bölümüne girince çağrılır: mikrofon akışını açık tutar (başka cihazlarda bir şey yapmaz). */
 export function mikrofonuAcikTut(): void {
-  if (typeof window === "undefined" || !iosMu() || iosMikrofonKapali()) return;
+  if (typeof window === "undefined" || !iosMu() || yerelUygulamaMi() || iosMikrofonKapali()) return;
   akisIstendi = true;
   if (tutulanAkis || akisIstegi || !navigator.mediaDevices?.getUserMedia) return;
   akisIstegi = navigator.mediaDevices
@@ -317,6 +367,10 @@ export function dinle(
   hata: (kod?: string) => void,
   basladi?: () => void,
 ): boolean {
+  const yt = yerelTanima();
+  if (yt) return yerelDinle(yt, dil, sonuc, hata, basladi);
+  // Uygulamada eklenti yoksa WebView'in tanıması da çalışmaz.
+  if (yerelUygulamaMi()) return false;
   const SR = tanimaSinifi();
   if (!SR) return false;
   // Önceki oturum hâlâ açıksa (Safari sonuçtan sonra da dinlemeyi sürdürebiliyor; Chrome aynı anda
@@ -367,6 +421,58 @@ export function dinle(
   return true;
 }
 
+/** Uygulamadaki açık yerel dinleme (yenisinden önce sessizce kapatılır). */
+let yerelAcik: { sustur: () => void } | null = null;
+
+/** Uygulamada konuşma tanıma: izin, dinleme, sonuç; `dinle` ile aynı sözleşme. */
+function yerelDinle(
+  yt: YerelTanima,
+  dil: string,
+  sonuc: (alternatifler: string[]) => void,
+  hata: (kod?: string) => void,
+  basladi?: () => void,
+): boolean {
+  yerelAcik?.sustur();
+  acikTanima?.sustur();
+  if (oncekiniBitir || okuyorMu()) sesiDurdur();
+  let bitti = false;
+  let sure = 0;
+  const durdur = () => void yt.stop().catch(() => {});
+  const kapat = (f: () => void) => {
+    if (bitti) return;
+    bitti = true;
+    clearTimeout(sure);
+    if (yerelAcik === oturum) yerelAcik = null;
+    f();
+  };
+  const oturum = {
+    sustur: () => {
+      bitti = true;
+      clearTimeout(sure);
+      durdur();
+    },
+  };
+  yerelAcik = oturum;
+  void (async () => {
+    const izin = await yt.checkPermissions().catch(() => null);
+    if (izin?.speechRecognition !== "granted") {
+      const yeni = await yt.requestPermissions().catch(() => null);
+      if (yeni?.speechRecognition !== "granted") return kapat(() => hata("not-allowed"));
+    }
+    if (bitti) return;
+    // İzin penceresi süreye sayılmaz: süre mikrofon açılınca başlar.
+    sure = window.setTimeout(() => {
+      durdur();
+      kapat(() => hata("no-speech"));
+    }, TANIMA_SURE_SINIRI_MS);
+    basladi?.();
+    const r = await yt.start({ language: dil, maxResults: 3, partialResults: false, popup: false });
+    const al = (r && r.matches ? r.matches : []).filter((m) => typeof m === "string" && m.trim());
+    kapat(() => (al.length ? sonuc(al) : hata("no-speech")));
+  })().catch((e: unknown) => kapat(() => hata(yerelTanimaHatasi(e))));
+  return true;
+}
+
 /** Bu hatalar konuşmanın bu cihazda/oturumda çalışmadığını gösterir (izin yok, mikrofon yok, dil yok). */
 const KALICI_HATALAR = new Set(["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"]);
 /** Arka arkaya bu kadar "ses duyulmadı" da bozuk mikrofon sayılır. */
@@ -404,7 +510,7 @@ export function konusmaCalisti() {
 /** Konuşma bu tarayıcıda yok ya da bu oturumda mikrofon çalışmadı. */
 export function konusmaKullanilamaz(): boolean {
   if (typeof window === "undefined") return false;
-  if (!tanimaSinifi()) return true;
+  if (!tanimaVarMi()) return true;
   try {
     return sessionStorage.getItem(OTURUM_ANAHTARI) === "1";
   } catch {

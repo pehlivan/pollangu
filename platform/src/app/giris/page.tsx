@@ -39,19 +39,29 @@ export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
         </div>
         <div className="marka-kart flex flex-col gap-4 p-5 sm:gap-5 sm:p-8">
           <Suspense fallback={<p className="text-sm text-teal-koyu/60">Yükleniyor…</p>}>
-            <GirisAlani devamSoz={searchParams.then((s) => guvenliYol(s.devam))} />
+            <GirisAlani
+              devamSoz={searchParams.then((s) => guvenliYol(s.devam))}
+              kayitSoz={searchParams.then((s) => s.kayit === "1")}
+            />
           </Suspense>
           <Link href="/app" className="text-center font-marka text-lg text-teal hover:text-pembe">
             Misafir olarak devam et
           </Link>
+          <p className="text-center text-xs text-teal-koyu/70">
+            Giriş yaparak ya da hesap açarak{" "}
+            <Link href="/gizlilik" className="underline hover:text-pembe">
+              Gizlilik Politikası
+            </Link>
+            &apos;nı okuduğunu kabul edersin.
+          </p>
         </div>
       </div>
     </main>
   );
 }
 
-async function GirisAlani({ devamSoz }: { devamSoz: Promise<string> }) {
-  const [devam, kullanici] = await Promise.all([devamSoz, oturumKullanicisi()]);
+async function GirisAlani({ devamSoz, kayitSoz }: { devamSoz: Promise<string>; kayitSoz: Promise<boolean> }) {
+  const [devam, kayit, kullanici] = await Promise.all([devamSoz, kayitSoz, oturumKullanicisi()]);
   if (kullanici) {
     return (
       <div className="flex flex-col gap-3">
@@ -65,5 +75,5 @@ async function GirisAlani({ devamSoz }: { devamSoz: Promise<string> }) {
       </div>
     );
   }
-  return <GirisFormu devam={devam} />;
+  return <GirisFormu devam={devam} kayitIle={kayit} />;
 }
