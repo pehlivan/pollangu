@@ -1,0 +1,43 @@
+name: Mobil
+
+on:
+  pull_request:
+    paths: ["mobil/**", ".github/workflows/mobil.yml"]
+  push:
+    paths: ["mobil/**", ".github/workflows/mobil.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: mobil-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: mobil
+
+jobs:
+  android:
+    name: Android APK (deneme derlemesi)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobil/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npx cap sync android
+      - run: ./gradlew assembleDebug --no-daemon
+        working-directory: mobil/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pollangu-debug-apk
+          path: mobil/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

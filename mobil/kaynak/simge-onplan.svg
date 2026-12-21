@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Pollangu uygulama simgesi: kareyi dolduran gülen çiçek yüzü (yakın plan). -->
+  <defs>
+    <radialGradient id="zemin" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#3f8fa0"/>
+      <stop offset="1" stop-color="#287677"/>
+    </radialGradient>
+    <clipPath id="kare"><rect width="1024" height="1024"/></clipPath>
+  </defs>
+  
+  <g clip-path="url(#kare)">
+    <!-- Yapraklar: yüzün çevresinde, kenarlardan taşan 8 taç yaprak -->
+    <g transform="translate(512 524) scale(0.74)">
+      <g id="yaprakA">
+        <ellipse cx="0" cy="-400" rx="175" ry="200" fill="#F5829D"/>
+        <ellipse cx="0" cy="-330" rx="150" ry="110" fill="#e9708d" opacity="0.6"/>
+      </g>
+      <g id="yaprakB" transform="rotate(45)">
+        <ellipse cx="0" cy="-400" rx="175" ry="200" fill="#fbb5c8"/>
+        <ellipse cx="0" cy="-330" rx="150" ry="110" fill="#f49cb4" opacity="0.6"/>
+      </g>
+      <use href="#yaprakA" transform="rotate(90)"/>
+      <use href="#yaprakB" transform="rotate(90)"/>
+      <use href="#yaprakA" transform="rotate(180)"/>
+      <use href="#yaprakB" transform="rotate(180)"/>
+      <use href="#yaprakA" transform="rotate(270)"/>
+      <use href="#yaprakB" transform="rotate(270)"/>
+      <!-- Yüz -->
+      <circle r="300" fill="#FFCC4D"/>
+      <path d="M -300 0 A 300 300 0 0 0 300 0 A 300 220 0 0 1 -300 0 Z" fill="#f2b632" opacity="0.6"/>
+            <!-- Gözler -->
+      <g fill="#3a3a3a">
+        <ellipse cx="-118" cy="-40" rx="52" ry="74"/>
+        <ellipse cx="118" cy="-40" rx="52" ry="74"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="-100" cy="-68" r="20"/>
+        <circle cx="136" cy="-68" r="20"/>
+        <circle cx="-132" cy="-12" r="9"/>
+        <circle cx="104" cy="-12" r="9"/>
+      </g>
+      <!-- Yanaklar -->
+      <g fill="#F5829D" opacity="0.75">
+        <ellipse cx="-215" cy="70" rx="62" ry="40"/>
+        <ellipse cx="215" cy="70" rx="62" ry="40"/>
+      </g>
+      <!-- Gülümseme -->
+      <path d="M -88 78 Q 0 178 88 78 Q 0 128 -88 78 Z" fill="#3a3a3a" stroke="#3a3a3a" stroke-width="22" stroke-linejoin="round"/>
+      <path d="M -40 128 Q 0 150 40 128 Q 0 118 -40 128 Z" fill="#F5829D"/>
+    </g>
+  </g>
+</svg>
