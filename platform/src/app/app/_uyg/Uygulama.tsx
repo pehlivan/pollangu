@@ -1499,62 +1499,69 @@ function Profil({
             <span>
               <b>Misafir modundasın</b>
               <small>
-                İlerlemen bu tarayıcıda saklanır. Tarayıcı verisini silersen kaybolur. Yedek koduyla başka cihaza
-                taşıyabilirsin.
+                İlerlemen yalnız bu cihazda saklanır; cihaz verisini silersen kaybolur. Hesap oluşturursan bu cihazdaki
+                ilerlemen hesabına taşınır ve her cihazda kaldığın yerden devam edersin.
               </small>
             </span>
           )}
         </div>
-        <div className="row">
-          <button
-            className="btn sm mint"
-            onClick={() => {
-              const c = yedekKodu(kayit);
-              setKod(c);
-              navigator.clipboard?.writeText(c).then(
-                () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
-                () => setGeri("Kodu seçip kopyala."),
-              );
-            }}
-          >
-            Yedek kodu al
-          </button>
-          <button
-            className="btn sm"
-            onClick={() => {
-              if (kod === null) {
-                setKod("");
-                return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
-              }
-              const k = yedektenYukle(kod);
-              if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
-              kayitYaz(k);
-              setKod(null);
-              setGeri("Yedek yüklendi.");
-            }}
-          >
-            Yedekten yükle
-          </button>
-        </div>
-        {kod !== null && (
-          <textarea
-            className="in"
-            rows={3}
-            aria-label="Yedek kodu"
-            placeholder="Yedek kodunu buraya yapıştır"
-            value={kod}
-            onChange={(e) => setKod(e.target.value)}
-            onFocus={(e) => e.target.select()}
-            autoFocus
-          />
-        )}
-        <div className="fb">{geri}</div>
         {hesap ? (
           <CikisDugmesi className="btn mint" hazirla={cikisaHazirla} onCikti={onCikti} />
         ) : (
-          <Link className="btn mint" href="/giris?devam=/app">
-            Hesapla giriş yap
-          </Link>
+          <>
+            <Link className="btn" href="/giris?devam=/app&kayit=1" data-testid="hesap-olustur">
+              Hesap oluştur, ilerlemen kaybolmasın
+            </Link>
+            <Link className="btn mint" href="/giris?devam=/app">
+              Hesabım var, giriş yap
+            </Link>
+            {/* Eski misafirler yedek koduyla cihaz taşıyabilsin diye küçük bağlantı olarak kalır. */}
+            <p className="profil-yedek">
+              <button
+                type="button"
+                onClick={() => {
+                  const c = yedekKodu(kayit);
+                  setKod(c);
+                  navigator.clipboard?.writeText(c).then(
+                    () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
+                    () => setGeri("Kodu seçip kopyala."),
+                  );
+                }}
+              >
+                Yedek kodu al
+              </button>
+              {" · "}
+              <button
+                type="button"
+                onClick={() => {
+                  if (kod === null) {
+                    setKod("");
+                    return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+                  }
+                  const k = yedektenYukle(kod);
+                  if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+                  kayitYaz(k);
+                  setKod(null);
+                  setGeri("Yedek yüklendi.");
+                }}
+              >
+                Yedekten yükle
+              </button>
+            </p>
+            {kod !== null && (
+              <textarea
+                className="in"
+                rows={3}
+                aria-label="Yedek kodu"
+                placeholder="Yedek kodunu buraya yapıştır"
+                value={kod}
+                onChange={(e) => setKod(e.target.value)}
+                onFocus={(e) => e.target.select()}
+                autoFocus
+              />
+            )}
+            <div className="fb">{geri}</div>
+          </>
         )}
         <button
           className="btn ghost"

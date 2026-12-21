@@ -1811,6 +1811,11 @@ test("profil: misafirde gizlilik ve hesap silme bağlantısı var, silme düğme
   await expect(page.getByTestId("gizlilik-baglantisi")).toHaveAttribute("href", "/gizlilik");
   await expect(page.getByRole("link", { name: "Hesap silme" })).toHaveAttribute("href", "/hesap-sil");
   await expect(page.getByTestId("hesap-sil-ac")).toHaveCount(0);
+  // Misafire yedek kodu yerine hesap oluşturma önerilir; yedek bağlantıları küçük kalır.
+  await expect(page.getByRole("button", { name: "Yedek kodu al" })).toBeVisible();
+  await page.getByTestId("hesap-olustur").click();
+  await expect(page).toHaveURL(/\/giris\?devam=\/app&kayit=1$/);
+  await expect(page.getByText("Zaten hesabın var mı? Giriş yap")).toBeVisible();
 });
 
 test("uygulama (Capacitor): giriş ekranında 'Chrome'da aç' uyarısı yok, Google yerel girişle açılır", async ({

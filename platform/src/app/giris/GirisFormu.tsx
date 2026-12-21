@@ -101,9 +101,9 @@ const bildir = (kod: string) => void girisHatasiBildir(kod, tarayiciTuru()).catc
 /** Doğrulama bağlantısı tıklanınca kullanıcı giriş sayfasına döner. */
 const dogrulamaAyari = () => ({ url: `${window.location.origin}/giris` });
 
-export function GirisFormu({ devam }: { devam: string }) {
+export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIle?: boolean }) {
   const router = useRouter();
-  const [kip, setKip] = useState<"giris" | "kayit">("giris");
+  const [kip, setKip] = useState<"giris" | "kayit">(kayitIle ? "kayit" : "giris");
   const [eposta, setEposta] = useState("");
   const [sifre, setSifre] = useState("");
   const [sifre2, setSifre2] = useState("");
