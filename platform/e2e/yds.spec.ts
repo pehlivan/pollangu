@@ -347,7 +347,8 @@ test("yds: Çeldirici Avı 5 soru; tuzak şıkta neden çeldirici, Petek Defteri
     await page.locator(`[data-testid="yds-av"] [data-sik="${sik}"]`).click();
     if (i === 0) {
       await expect(page.getByTestId("yds-av-aciklama")).toContainText("Bu bir çeldiriciydi");
-      await expect(page.getByTestId("yds-av-neden")).not.toBeEmpty();
+      // İçerikteki şık açıklaması (her çeldiricinin kendi cümlesi) gösterilir.
+      await expect(page.getByTestId("yds-av-neden")).toHaveText((q.nedenler as Partial<Record<string, string>>)[sik]!);
     } else {
       await expect(page.getByTestId("yds-av-aciklama")).toContainText("Tuzağa düşmedin");
       await expect(page.getByTestId("yds-av-neden")).toHaveCount(0);

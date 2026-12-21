@@ -33,11 +33,25 @@ describe("çeldirici açıklaması", () => {
       }
   });
 
-  it("kapsam: her çeldirici sayılır (rapor için)", () => {
+  it("her çeldiricinin içerikte kendi açıklaması var; doğru şıkta yok", () => {
     const k = celdiriciKapsami(v, notlar);
-    expect(k.toplam).toBe(v.sorular.length * 4);
-    expect(k.nottan + k.eksik).toBe(k.toplam);
-    console.info(`[çeldirici] ${k.toplam} çeldiricinin ${k.nottan} tanesi nottan, ${k.eksik} tanesi genel açıklamalı`);
+    expect(k).toEqual({ toplam: v.sorular.length * 4, soru: v.sorular.length * 4, not: 0, genel: 0 });
+    for (const q of v.sorular) expect(q.nedenler?.[q.dogru]).toBeUndefined();
+  });
+
+  it("içerikteki açıklama nottan ve genel cümleden önce gelir", () => {
+    const q = v.sorular.find((s) => s.id === 1)!;
+    expect(celdiriciAciklama(q, "A", notlar.get(1))).toEqual({ metin: q.nedenler!.A, kaynak: "soru" });
+    const nedensiz = { ...q, nedenler: undefined };
+    expect(celdiriciAciklama(nedensiz, "A", notlar.get(1))?.kaynak).toBe("not");
+    expect(celdiriciAciklama(nedensiz, "D", notlar.get(1))?.kaynak).toBe("genel");
+  });
+
+  it("düzeltilen şıklar (154E, 225E, 234C)", () => {
+    const sik = (id: number, h: "C" | "E") => v.sorular.find((s) => s.id === id)!.siklar[h];
+    expect(sik(154, "E")).toBe("In case");
+    expect(sik(225, "E")).toBe("I'm not so sure, because the museum closes early");
+    expect(sik(234, "C")).toBe("I wish I had parked closer");
   });
 });
 

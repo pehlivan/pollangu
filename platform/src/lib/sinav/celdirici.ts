@@ -7,14 +7,14 @@ import { SIKLAR, type Sik, type YdsNotu, type YdsSoru, type YdsVerisi } from "./
  * lig yoktur; Soru Turu cevaplarına (Hasat) da yazılmaz. Takılınan Flower'ın girdileri Petek Defteri'ne
  * (Zorlandıklarım) düşer, Soru Turu'ndaki gibi.
  *
- * Şıklara özel açıklama içerikte yok. Açıklama önce "Kalıbın kuralı" notunda (sinavda / dikkat) o şıkkın
- * adıyla geçen cümleden alınır; bulunmazsa soru türüne göre genel bir cümle ve sorunun kendi açıklaması
- * gösterilir (`kaynak: "genel"`). Yeni metin uydurulmaz.
+ * Açıklama önce sorunun `nedenler` alanından (şık başına tek cümle, içerikte) gelir. Yoksa "Kalıbın kuralı"
+ * notunda (sinavda / dikkat) o şıkkın adıyla geçen cümle, o da yoksa soru türüne göre genel bir cümle
+ * gösterilir. Yeni metin uydurulmaz.
  */
 
 export const AV_SORU_SAYISI = 5;
 
-export type CeldiriciAciklamasi = { metin: string; kaynak: "not" | "genel" };
+export type CeldiriciAciklamasi = { metin: string; kaynak: "soru" | "not" | "genel" };
 
 const sade = (t: string) =>
   t
@@ -70,22 +70,24 @@ const GENEL: Record<string, string> = {
 /** Seçilen yanlış şıkkın neden çeldirici olduğu; doğru şıkta `null`. */
 export function celdiriciAciklama(soru: YdsSoru, sik: Sik, not?: YdsNotu): CeldiriciAciklamasi | null {
   if (sik === soru.dogru) return null;
+  const neden = soru.nedenler?.[sik];
+  if (neden) return { metin: neden, kaynak: "soru" };
   const cumle = nottakiCumle(soru.siklar[sik], not);
   if (cumle) return { metin: cumle, kaynak: "not" };
   return { metin: GENEL[soru.tip] ?? "Bu şık cümlenin anlamını tam karşılamıyor.", kaynak: "genel" };
 }
 
-/** Bütün çeldiricilerde nottan açıklama bulunabilen sayısı (içerik planı için). */
+/** Çeldiricilerin açıklama kaynağına göre sayısı (içerik planı için). */
 export function celdiriciKapsami(v: Pick<YdsVerisi, "sorular">, notlar: Map<number, YdsNotu>) {
-  let toplam = 0;
-  let nottan = 0;
+  const k = { toplam: 0, soru: 0, not: 0, genel: 0 };
   for (const q of v.sorular)
     for (const h of SIKLAR) {
-      if (h === q.dogru) continue;
-      toplam++;
-      if (nottakiCumle(q.siklar[h], notlar.get(q.flower))) nottan++;
+      const a = celdiriciAciklama(q, h, notlar.get(q.flower));
+      if (!a) continue;
+      k.toplam++;
+      k[a.kaynak]++;
     }
-  return { toplam, nottan, eksik: toplam - nottan };
+  return k;
 }
 
 function karistir<T>(dizi: T[], rnd: () => number): T[] {
