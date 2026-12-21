@@ -44,6 +44,13 @@ export default function GirisSayfasi({ searchParams }: PageProps<"/giris">) {
           <Link href="/app" className="text-center font-marka text-lg text-teal hover:text-pembe">
             Misafir olarak devam et
           </Link>
+          <p className="text-center text-xs text-teal-koyu/70">
+            Giriş yaparak ya da hesap açarak{" "}
+            <Link href="/gizlilik" className="underline hover:text-pembe">
+              Gizlilik Politikası
+            </Link>
+            &apos;nı okuduğunu kabul edersin.
+          </p>
         </div>
       </div>
     </main>

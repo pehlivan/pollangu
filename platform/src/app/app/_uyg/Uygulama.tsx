@@ -58,7 +58,7 @@ import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { Bugun } from "./Bugun";
 import { Cicek, OyunYukleyici } from "./Oyun";
 import { odagiKoru, useKlavyeDuzeni } from "./klavye";
-import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaSinifi } from "./ses";
+import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaVarMi } from "./ses";
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
@@ -66,6 +66,7 @@ import { BildirimKarti } from "./BildirimKarti";
 import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
 import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
+import { HesapSilFormu } from "@/app/hesap-sil/HesapSilFormu";
 import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
@@ -1030,7 +1031,7 @@ function TestSorusu({
   const [duyulan, setDuyulan] = useState<string[]>([]);
   /** Konuşma sorusunda yazmaya yalnız ses tanıma yoksa ya da iki kez ses alınamazsa izin verilir. */
   const [sesHatasi, setSesHatasi] = useState(0);
-  const [sesVar] = useState(() => tanimaSinifi() !== null);
+  const [sesVar] = useState(() => tanimaVarMi());
   const [geri, setGeri] = useState<{ ok?: boolean; t: string; m?: string } | null>(null);
   const [bitti, setBitti] = useState(false);
   const bitir = (dogru: boolean, ms: number) => {
@@ -1561,6 +1562,14 @@ function Profil({
         >
           İlerlemeyi sıfırla
         </button>
+        {hesap && <HesapSilFormu hazirla={cikisaHazirla} dugmeSinifi="btn ghost" />}
+        <p className="profil-yasal">
+          <Link href="/gizlilik" data-testid="gizlilik-baglantisi">
+            Gizlilik Politikası
+          </Link>
+          {" · "}
+          <Link href="/hesap-sil">Hesap silme</Link>
+        </p>
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ import {
   GoogleAuthProvider,
   sendEmailVerification,
   sendPasswordResetEmail,
+  signInWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   signInWithRedirect,
@@ -19,6 +20,7 @@ import {
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
 import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
+import { yerelGiris, yerelGirisIptalMi, yerelPlatform, yerelUygulamaMi } from "@/lib/yerel/yerel";
 import { girisHatasiBildir, oturumAc, oturumKapat, type EylemSonucu } from "./eylemler";
 
 const HATALAR: Record<string, string> = {
@@ -60,6 +62,8 @@ const YONLENDIRME_ISARETI = "pollangu-google-yonlendirme";
 /** Hata günlüğü için kaba tarayıcı türü (kişisel veri değil). */
 function tarayiciTuru(): string {
   const ua = navigator.userAgent;
+  const yp = yerelPlatform();
+  if (yp) return `pollangu-uygulama:${yp}`;
   const ui = uygulamaIciTarayici(ua);
   if (ui) return `uygulama-ici:${ui.ad}`;
   const cihaz = /iPhone|iPad/.test(ua) ? "ios" : /Android/.test(ua) ? "android" : "masaustu";
@@ -78,6 +82,12 @@ function tarayiciTuru(): string {
 let uygulamaIciOnbellek: UygulamaIci | null | undefined;
 function uygulamaIciOku() {
   if (uygulamaIciOnbellek !== undefined) return uygulamaIciOnbellek;
+  // Pollangu'nun kendi uygulaması: Google girişi yerel eklentiyle yapılır, uyarı gerekmez.
+  // Eklenti yoksa (eski uygulama sürümü) WebView'de Google çalışmaz: uyarı gösterilir.
+  if (yerelUygulamaMi())
+    return (uygulamaIciOnbellek = yerelGiris()
+      ? null
+      : { ad: "uygulama", android: yerelPlatform() === "android", ios: yerelPlatform() === "ios" });
   // Ana ekrana eklenmiş site (PWA) iOS'ta da "Safari/" taşımaz ama uygulama içi tarayıcı değildir.
   const ekranda =
     window.matchMedia?.("(display-mode: standalone)").matches ||
@@ -178,6 +188,8 @@ export function GirisFormu({ devam }: { devam: string }) {
       } catch (e) {
         const kod = (e as FirebaseError).code ?? "bilinmeyen";
         setBilgi(null);
+        // Uygulamada Google penceresinden vazgeçmek hata değil.
+        if (google && yerelGiris() && (kod === "auth/user-cancelled" || yerelGirisIptalMi(e))) return;
         // Art arda tıklamada önceki pencere iptal edilir: kullanıcıya hata değil.
         if (kod === "auth/cancelled-popup-request") return;
         if (google && YONLENDIRMEYE_GEC.has(kod)) {
@@ -200,6 +212,18 @@ export function GirisFormu({ devam }: { devam: string }) {
   function googleIleGir() {
     // Uyarı zaten görünüyor; Google'ın hata sayfasına göndermeyelim.
     if (uygulamaIci) return;
+    const yg = yerelGiris();
+    if (yg) {
+      // Uygulamada: telefonun Google hesabı seçicisi açılır; dönen kimlik belirteciyle web
+      // Firebase'e girilir, sonrası (sunucu oturumu) sitedekiyle aynı.
+      calistir(async () => {
+        const r = await yg.signInWithGoogle({ skipNativeAuth: true });
+        const belirtec = r.credential?.idToken;
+        if (!belirtec) throw Object.assign(new Error("iptal"), { code: "auth/user-cancelled" });
+        return signInWithCredential(auth(), GoogleAuthProvider.credential(belirtec));
+      }, true);
+      return;
+    }
     calistir(() => signInWithPopup(auth(), googleSaglayici()), true);
   }
 
@@ -412,6 +436,13 @@ function UygulamaIciUyarisi({ ui }: { ui: UygulamaIci }) {
   const adres = typeof window === "undefined" ? "" : window.location.href;
   const chrome = ui.android ? chromeBaglantisi(adres) : null;
   const uygulama = ui.ad === "uygulama" ? "Bu uygulamanın" : `${ui.ad} uygulamasının`;
+  if (yerelUygulamaMi())
+    return (
+      <div role="alert" className="rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
+        <p className="font-semibold">Google ile giriş bu uygulama sürümünde yok</p>
+        <p>Uygulamayı güncelle ya da aşağıdan e-postayla giriş yap.</p>
+      </div>
+    );
   return (
     <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
       <p className="font-semibold">Google ile giriş burada çalışmaz</p>
@@ -464,6 +495,10 @@ export function CikisDugmesi({
           try {
             await hazirla?.();
             await signOut(firebaseAuth());
+            // Uygulamada telefonun Google oturumu da kapanır: sonraki girişte hesap seçici yine açılır.
+            await yerelGiris()
+              ?.signOut?.()
+              .catch(() => {});
             await oturumKapat();
             onCikti?.();
             router.refresh();

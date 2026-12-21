@@ -126,6 +126,9 @@ export function AltBilgi() {
             <li>
               <Link href="/gizlilik">Gizlilik Politikası</Link>
             </li>
+            <li>
+              <Link href="/hesap-sil">Hesap silme</Link>
+            </li>
           </ul>
         </div>
         <div>
