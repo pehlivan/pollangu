@@ -139,6 +139,38 @@ html:has(.tanitim) {
   background: #fffbe2;
 }
 
+/* ---------- Dil sayfası: kahramandaki dil motifleri (çimenin arkasında) ---------- */
+.motif-ana {
+  position: absolute;
+  z-index: 4;
+  right: max(1rem, calc(50% - 40rem));
+  bottom: 72px;
+  width: clamp(170px, 26vw, 360px);
+  height: auto;
+  pointer-events: none;
+}
+.motif-kose {
+  position: absolute;
+  z-index: 4;
+  left: max(0rem, calc(50% - 42rem));
+  top: 72px;
+  width: 190px;
+  height: auto;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .motif-kose {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .motif-ana {
+    right: -6px;
+    bottom: 70px;
+  }
+}
+
 /* ---------- Dil sayfası: kolay ve zor yanlar ---------- */
 .dil-kart {
   border-radius: 1.25rem;

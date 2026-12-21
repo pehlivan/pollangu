@@ -130,7 +130,7 @@ export function dilSayfasiMetni(dil: Pick<DilBilgisi, "kod" | "ad">, paket: Ders
   ];
   return {
     baslik: `Ücretsiz ${dil.ad} Öğren: Çiçek Yöntemi`,
-    aciklama: `${belirtmeHali(dil.ad)} ücretsiz öğren: ${ilk}'den ${son}'e ${ozet.length} seviye, ${sayi(cicek)} çiçek, ${sayi(cumle)} cümle. Çiçek Yöntemi ile dinle, oku, yaz ve konuş. Kayıt gerekmez.`,
+    aciklama: `${belirtmeHali(dil.ad)} ücretsiz öğren: ${ilk}'den ${son}'e ${ozet.length} seviye, ${sayi(cicek)} çiçek, ${sayi(cumle)} cümle. Çiçek Yöntemi ile dinle, oku, yaz ve konuş.`,
     h1: `Ücretsiz ${dil.ad} öğren`,
     sss,
   };
