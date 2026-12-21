@@ -4,7 +4,9 @@ import Image from "next/image";
 import { use, useState } from "react";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
-import { SinavOyunu } from "./Oyun";
+import { NotMetni, SinavOyunu } from "./Oyun";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
+import { AV_SORU_SAYISI, avSorulari, celdiriciAciklama } from "@/lib/sinav/celdirici";
 import { sinavGuncelle, sinavTurBitti, sinavZorluk } from "./depo";
 import { anaGirdi, defterYukle, flowerGirdileri } from "@/lib/sinav/defter";
 import { gunNo } from "@/lib/ogrenme/gunluk";
@@ -56,6 +58,8 @@ type YdsBahcesiProps = {
   onFlower: (no: number) => void;
   onTur: (no: number) => void;
   onHasat: () => void;
+  /** Çeldirici Avı (özellik anahtarı `celdiriciAvi`). */
+  onAv?: () => void;
 };
 
 const TUR_GORSEL = { acik: 3, yari: 2, kapali: 1 } as const;
@@ -63,7 +67,7 @@ const yuzde = (oran: number | null) => (oran === null ? "—" : `%${Math.round(o
 const tarihMetni = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 
-function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiProps & { v: YdsVerisi }) {
+function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, onAv, v }: YdsBahcesiProps & { v: YdsVerisi }) {
   const s = kayit.sinav?.yds ?? {};
   const sira = siradaki(s, v);
   const sonraki = sira ? v.flowerlar[sira.flower - 1]! : null;
@@ -133,6 +137,18 @@ function YdsAnaEkran({ kayit, onGeri, onFlower, onTur, onHasat, v }: YdsBahcesiP
           <p>90 Flower&apos;ın hepsi bitti. Hasat kartına bak, zayıf türleri tekrar et. 🌻</p>
         )}
       </div>
+
+      {onAv && ozellikAcik("celdiriciAvi") && (
+        <div className="sb-kutu sb-av" data-testid="yds-av-kutu">
+          <h3>Çeldirici Avı</h3>
+          <p>
+            {AV_SORU_SAYISI} soru, 1–2 dakika. Tuzak şıkları yakala; yanlış seçersen neden çeldirici olduğunu görürsün.
+          </p>
+          <button className="btn pink" onClick={onAv} data-testid="yds-av-basla">
+            Ava çık
+          </button>
+        </div>
+      )}
 
       <div className="sb-kutu">
         <h3>Soru türü haritası</h3>
@@ -390,6 +406,140 @@ export function YdsSoruTuru(p: {
             <b>{secim === q.dogru ? "Doğru! 🌸" : `Doğru cevap: ${q.dogru}`}</b>
             <p>{q.aciklama}</p>
             <button className="btn" onClick={devam} data-testid="yds-devam">
+              {i + 1 < sorular.length ? "Sonraki soru →" : "Sonucu gör"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Çeldirici Avı: Soru Turu sorularından 5 soru (önce yanlış yapılanlar). Yanlış şıkta o şıkkın neden
+ * çeldirici olduğu gösterilir; takılınan Flower Petek Defteri'ne (Zorlandıklarım) düşer. Soru Turu
+ * cevaplarına (Hasat) yazılmaz; puan, XP, seri ya da lig yoktur.
+ */
+export function YdsCeldiriciAvi(p: { kayit: Kayit; onTekrar: () => void; onGeri: () => void }) {
+  const v = use(ydsYukle());
+  const notlar = use(ydsNotlariYukle());
+  const [sorular] = useState(() => avSorulari(v, p.kayit.sinav?.yds ?? {}));
+  const [i, setI] = useState(0);
+  const [secim, setSecim] = useState<Sik | null>(null);
+  const [cevaplar, setCevaplar] = useState<{ q: YdsSoru; sik: Sik }[]>([]);
+
+  if (i >= sorular.length) {
+    const tuzaklar = cevaplar.filter((c) => c.sik !== c.q.dogru);
+    const d = cevaplar.length - tuzaklar.length;
+    return (
+      <div className="sb-ekran" data-testid="yds-av-sonuc">
+        <div className="scard">
+          <div className="eyebrow">ÇELDİRİCİ AVI BİTTİ</div>
+          <h2 data-testid="yds-av-ozet">
+            {d}/{cevaplar.length}
+          </h2>
+          <p>
+            {tuzaklar.length === 0
+              ? "Hiçbir tuzağa düşmedin! 🌸"
+              : "Düştüğün tuzaklar aşağıda. Bu kalıplar Petek Defteri'nde Zorlandıklarım'a eklendi."}
+          </p>
+        </div>
+        {tuzaklar.length > 0 && (
+          <ul className="sb-av-liste" data-testid="yds-av-tuzaklar">
+            {tuzaklar.map(({ q, sik }) => (
+              <li key={q.id} className="sb-kutu">
+                <small className="sb-kucuk">
+                  Flower {q.flower} · {q.tip}
+                </small>
+                <p>
+                  <s lang={sikDili(q)}>{q.siklar[sik]}</s> → <b lang={sikDili(q)}>{q.siklar[q.dogru]}</b>
+                </p>
+                <p>
+                  <NotMetni metin={celdiriciAciklama(q, sik, notlar.get(q.flower))!.metin} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="row">
+          <button className="btn" onClick={p.onTekrar} data-testid="yds-av-yeni">
+            Yeni av
+          </button>
+          <button className="btn ghost" onClick={p.onGeri}>
+            YDS Bahçesi&apos;ne dön
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const q = sorular[i]!;
+  const aciklama = secim ? celdiriciAciklama(q, secim, notlar.get(q.flower)) : null;
+  const sec = (h: Sik) => {
+    if (secim) return;
+    setSecim(h);
+    setCevaplar((c) => [...c, { q, sik: h }]);
+    if (h !== q.dogru)
+      void defterYukle().then((d) =>
+        sinavZorluk(
+          flowerGirdileri(d, q.flower).map((g) => g.id),
+          "s",
+        ),
+      );
+  };
+  return (
+    <div className="sb-ekran" data-testid="yds-av">
+      <button className="gback" onClick={p.onGeri}>
+        ‹ YDS Bahçesi
+      </button>
+      <div className="sb-kutu">
+        <div className="sb-tur-ust">
+          <span>Çeldirici Avı · Flower {q.flower}</span>
+          <b>
+            {i + 1}/{sorular.length}
+          </b>
+        </div>
+        <small className="sb-kucuk">{q.tip}</small>
+        <p className="sb-soru" lang={soruDili(q)} data-testid="yds-soru">
+          {q.soru}
+        </p>
+        <ul className="sb-siklar">
+          {SIKLAR.map((h) => {
+            const durum = !secim ? "" : h === q.dogru ? " dogru" : h === secim ? " yanlis" : " soluk";
+            return (
+              <li key={h}>
+                <button
+                  className={`sb-sik${durum}`}
+                  onClick={() => sec(h)}
+                  disabled={!!secim}
+                  aria-pressed={secim === h}
+                  data-sik={h}
+                >
+                  <b>{h}</b>
+                  <span lang={sikDili(q)}>{q.siklar[h]}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {secim && (
+          <div className={`sb-aciklama ${aciklama ? "no" : "ok"}`} aria-live="polite" data-testid="yds-av-aciklama">
+            <b>{aciklama ? "Bu bir çeldiriciydi 🪤" : "Tuzağa düşmedin! 🌸"}</b>
+            {aciklama && (
+              <p data-testid="yds-av-neden">
+                <NotMetni metin={aciklama.metin} />
+              </p>
+            )}
+            <p>{q.aciklama}</p>
+            <button
+              className="btn"
+              onClick={() => {
+                setSecim(null);
+                setI(i + 1);
+                window.scrollTo(0, 0);
+              }}
+              data-testid="yds-devam"
+            >
               {i + 1 < sorular.length ? "Sonraki soru →" : "Sonucu gör"}
             </button>
           </div>

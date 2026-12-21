@@ -1016,3 +1016,36 @@
     font-weight: 800;
   }
 }
+
+/* Çeldirici Avı */
+.pl-uyg {
+  .sb-av {
+    border: 2px dashed #f5829d;
+  }
+  .sb-av p {
+    margin: 0 0 8px;
+  }
+  .sb-aciklama em {
+    font-style: normal;
+    font-weight: 700;
+    color: #287677;
+  }
+  .sb-av-liste {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sb-av-liste p {
+    margin: 4px 0 0;
+  }
+  .sb-av-liste s {
+    color: #b23a50;
+  }
+  .sb-av-liste em {
+    font-style: normal;
+    font-weight: 700;
+    color: #287677;
+  }
+}

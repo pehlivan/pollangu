@@ -329,3 +329,47 @@ test("yds: Petek Defteri YDS'ye başlamamışta 'YDS çalıştıkça dolar', Pro
   await expect(page.getByTestId("istatistik-ac")).toBeVisible();
   await expect(page.getByTestId("profil-defter")).toHaveCount(0);
 });
+
+test("yds: Çeldirici Avı 5 soru; tuzak şıkta neden çeldirici, Petek Defteri'ne düşer; Hasat, XP ve seri değişmez", async ({
+  page,
+}) => {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(e.message));
+  await page.goto("/app");
+  await kovandanYds(page);
+  await page.getByTestId("yds-av-basla").click();
+  for (let i = 0; i < 5; i++) {
+    const metin = (await page.getByTestId("yds-soru").textContent())!.trim();
+    const q = sorular.find((s) => s.soru === metin)!;
+    expect(q.flower).toBeLessThanOrEqual(2);
+    // İlk soruda tuzağa düşülür, ötekiler doğru.
+    const sik = i === 0 ? (["A", "B", "C", "D", "E"] as const).find((h) => h !== q.dogru)! : q.dogru;
+    await page.locator(`[data-testid="yds-av"] [data-sik="${sik}"]`).click();
+    if (i === 0) {
+      await expect(page.getByTestId("yds-av-aciklama")).toContainText("Bu bir çeldiriciydi");
+      // İçerikteki şık açıklaması (her çeldiricinin kendi cümlesi) gösterilir.
+      await expect(page.getByTestId("yds-av-neden")).toHaveText((q.nedenler as Partial<Record<string, string>>)[sik]!);
+    } else {
+      await expect(page.getByTestId("yds-av-aciklama")).toContainText("Tuzağa düşmedin");
+      await expect(page.getByTestId("yds-av-neden")).toHaveCount(0);
+    }
+    await page.getByTestId("yds-devam").click();
+  }
+  await expect(page.getByTestId("yds-av-ozet")).toHaveText("4/5");
+  await expect(page.getByTestId("yds-av-tuzaklar").getByRole("listitem")).toHaveCount(1);
+  const k = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  expect(k.xp).toBe(0);
+  expect(k.streak).toBeUndefined();
+  // Soru Turu cevaplarına (Hasat) yazılmaz; takılınan Flower Zorlandıklarım'a girer.
+  expect(k.sinav?.yds?.c).toBeUndefined();
+  await expect
+    .poll(
+      async () =>
+        Object.keys((await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!))).sinav?.yds?.z ?? {})
+          .length,
+    )
+    .toBeGreaterThan(0);
+  await page.getByTestId("yds-av-yeni").click();
+  await expect(page.getByTestId("yds-av")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

@@ -31,6 +31,10 @@ describe("YDS verisi", () => {
     const bozuk = structuredClone(flowerlar);
     bozuk[0]!.yapraklar[0]!.tam = "yanlış";
     expect(() => ydsDogrula(bozuk, sorular)).toThrow(/tam cümle/);
+    const dogruyaNeden = sorular.map((q, i) => (i ? q : { ...q, nedenler: { ...q.nedenler, [q.dogru]: "x" } }));
+    expect(() => ydsDogrula(flowerlar, dogruyaNeden)).toThrow(/doğru şıkka/);
+    const eksikNeden = sorular.map((q, i) => (i ? q : { ...q, nedenler: { A: "x" } }));
+    expect(() => ydsDogrula(flowerlar, eksikNeden)).toThrow(/açıklaması eksik/);
   });
 
   it("ders bileşenine seviye olarak çevrilir: tam cümle ve Türkçe korunur", () => {
