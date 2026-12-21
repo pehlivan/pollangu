@@ -34,10 +34,46 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: npm ci
       - run: npx cap sync android
-      - run: ./gradlew assembleDebug --no-daemon
+      # Yükleme anahtarı GitHub gizli değerlerinden gelir (repoda yok). Yoksa yalnız deneme (debug) APK'sı.
+      - name: Yükleme anahtarını hazırla
+        id: anahtar
+        env:
+          PL_KEYSTORE_B64: ${{ secrets.PL_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$PL_KEYSTORE_B64" ]; then
+            echo "$PL_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/pollangu-upload.jks"
+            echo "var=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "var=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deneme APK'sı (anahtar yok)
+        if: steps.anahtar.outputs.var != '1'
+        run: ./gradlew assembleDebug --no-daemon
+        working-directory: mobil/android
+      - name: İmzalı APK ve AAB (Play için)
+        if: steps.anahtar.outputs.var == '1'
+        env:
+          PL_KEYSTORE_DOSYA: ${{ runner.temp }}/pollangu-upload.jks
+          PL_KEYSTORE_SIFRE: ${{ secrets.PL_KEYSTORE_SIFRE }}
+          PL_ANAHTAR_ADI: pollangu
+          PL_ANAHTAR_SIFRE: ${{ secrets.PL_KEYSTORE_SIFRE }}
+          PL_SURUM_KODU: ${{ github.run_number }}
+        run: ./gradlew assembleRelease bundleRelease --no-daemon
         working-directory: mobil/android
       - uses: actions/upload-artifact@v4
         with:
-          name: pollangu-debug-apk
-          path: mobil/android/app/build/outputs/apk/debug/app-debug.apk
+          name: pollangu-apk
+          path: |
+            mobil/android/app/build/outputs/apk/debug/app-debug.apk
+            mobil/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: steps.anahtar.outputs.var == '1'
+        with:
+          name: pollangu-play-aab
+          path: mobil/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+      - name: Anahtar dosyasını sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/pollangu-upload.jks"

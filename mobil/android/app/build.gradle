@@ -43,7 +43,8 @@ android {
     buildTypes {
         release {
             if (ayar('storeFile', 'PL_KEYSTORE_DOSYA')) signingConfig signingConfigs.release
-            minifyEnabled true
+            // Arayüz siteden geliyor, küçültmenin kazancı az; R8 eklenti sınıflarını bozmasın.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

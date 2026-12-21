@@ -37,3 +37,13 @@ siteye Capacitor paketi eklenmez, eklentiler köprüyle çağrılır. Tarayıcı
 ## Yapılacaklar
 - Google girişi: imza anahtarlarının parmak izleri Firebase'e eklenecek.
 - iOS: Apple Developer hesabı + macOS derlemesi; "Sign in with Apple" zorunlu.
+
+## İmza anahtarı
+Yükleme anahtarı 2026-12-21'de oluşturuldu (alias `pollangu`, Mentorise Ltd, 2056'ya kadar). Dosya ve şifre
+repoda yok; sahibinde yedekli. Parmak izleri Firebase'e eklendi:
+- SHA-1 `23:2B:3D:B2:6A:23:60:B2:DF:79:D5:DA:56:51:86:91:04:7D:D5:AB`
+- SHA-256 `66:89:EA:B8:67:37:57:50:7B:D7:DF:6F:FB:2D:E5:E1:0E:68:66:81:FF:33:61:DD:D4:21:E1:01:98:28:CE:5F`
+
+CI imzalı derleme için GitHub gizli değerleri: `PL_KEYSTORE_B64` (jks'nin base64'ü), `PL_KEYSTORE_SIFRE`.
+Yoksa CI yalnız deneme (debug) APK'sı üretir; onda Google girişi çalışmaz.
+Play'e ilk yüklemeden sonra Play Console → Uygulama imzalama'daki anahtarın SHA-1/SHA-256'sı da Firebase'e eklenmeli.
