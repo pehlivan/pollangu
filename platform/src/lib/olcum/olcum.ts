@@ -1,0 +1,157 @@
+/*
+ * Büyüme hunisi sayacı (ücretsiz, kişisel veri yok). Uygulama birkaç adımı sunucuya bildirir
+ * (`/api/olay`); sunucu yalnız günlük toplamı artırır: `olcum/{YYYY-AA-GG}` belgesinde
+ * `s.{olay|değer}` → sayı. Kullanıcı kimliği, e-posta, ad, IP ya da cihaz kimliği saklanmaz.
+ * Firestore kuralına göre bu koleksiyon istemciye kapalıdır; yalnız sunucu (firebase-admin) yazar.
+ *
+ * Bir kez sayılan adımlar (ilk çiçek, ertesi gün dönüş, Kovan/YDS'ye ilk giriş) cihazda
+ * `pl-olcum` anahtarıyla hatırlanır. Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır ve
+ * yalnız kayıt olayına eklenir.
+ */
+
+export const OLAYLAR = [
+  "dil_secti",
+  "ilk_cicek_basladi",
+  "ilk_cicek_bitti",
+  "cicek_bitti",
+  "kayit_oldu",
+  "giris_yapti",
+  "ertesi_gun_dondu",
+  "kovan_ilk",
+  "yds_ilk",
+] as const;
+export type OlayAdi = (typeof OLAYLAR)[number];
+
+export const OLAY_ADI: Record<OlayAdi, string> = {
+  dil_secti: "Dil seçti",
+  ilk_cicek_basladi: "İlk çiçeğe başladı",
+  ilk_cicek_bitti: "İlk çiçeği bitirdi",
+  cicek_bitti: "Çiçek bitirdi",
+  kayit_oldu: "Kayıt oldu",
+  giris_yapti: "Giriş yaptı",
+  ertesi_gun_dondu: "Ertesi gün döndü (D1)",
+  kovan_ilk: "Kovan'a ilk giriş",
+  yds_ilk: "YDS Bahçesi'ne ilk giriş",
+};
+
+/** Değer: küçük harf, rakam, `_`, `-`, `/`, `.` yok (Firestore alan yolu), en fazla 60 karakter. */
+export function degerSuz(ham: unknown, enCok = 60): string {
+  if (typeof ham !== "string") return "";
+  return ham
+    .toLocaleLowerCase("en")
+    .replace(/[^a-z0-9_\-/]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, enCok);
+}
+
+/** Sunucuya gelen gövdeyi doğrular; bilinmeyen olay ya da bozuk gövde `null`. */
+export function olayCoz(govde: unknown): { ad: OlayAdi; deger: string } | null {
+  if (!govde || typeof govde !== "object") return null;
+  const { ad, deger } = govde as { ad?: unknown; deger?: unknown };
+  if (typeof ad !== "string" || !(OLAYLAR as readonly string[]).includes(ad)) return null;
+  return { ad: ad as OlayAdi, deger: degerSuz(deger) };
+}
+
+/** Sayaç anahtarı: "kayit_oldu|google/cpc/kis" ya da yalnız "giris_yapti". */
+export const sayacAnahtari = (ad: OlayAdi, deger: string) => (deger ? `${ad}|${deger}` : ad);
+
+/** Anahtarı geri ayırır. */
+export function anahtarCoz(k: string): { ad: string; deger: string } {
+  const i = k.indexOf("|");
+  return i < 0 ? { ad: k, deger: "" } : { ad: k.slice(0, i), deger: k.slice(i + 1) };
+}
+
+/** Türkiye saatine göre gün (YYYY-AA-GG). */
+export function trGunu(t: Date): string {
+  return new Date(t.getTime() + 3 * 3600_000).toISOString().slice(0, 10);
+}
+
+/** Bir sonraki takvim günü (YYYY-AA-GG). */
+export function sonrakiGun(gun: string): string {
+  return new Date(Date.parse(`${gun}T12:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+}
+
+export type Kaynak = { s: string; m: string; c: string };
+
+/** Adresteki utm_source / utm_medium / utm_campaign; hiçbiri yoksa `null`. */
+export function utmOku(adres: string): Kaynak | null {
+  let u: URL;
+  try {
+    u = new URL(adres);
+  } catch {
+    return null;
+  }
+  const al = (k: string) => degerSuz(u.searchParams.get(k), 30).replace(/\//g, "_");
+  const k = { s: al("utm_source"), m: al("utm_medium"), c: al("utm_campaign") };
+  return k.s || k.m || k.c ? k : null;
+}
+
+/** Kayıt olayının değeri: "kaynak/ortam/kampanya" (boş olan "-"); kaynak yoksa "yok". */
+export const kaynakDegeri = (k: Kaynak | null) => (k ? `${k.s || "-"}/${k.m || "-"}/${k.c || "-"}` : "yok");
+
+/** Cihazda tutulan ölçüm durumu. */
+export type OlcumDurumu = {
+  /** Bir kez gönderilen olaylar. */
+  b?: string[];
+  /** İlk çalışma günü (D1 için). */
+  i?: string;
+  /** Dil başına bilinen tamamlanmış çiçek sayısı (yeni bitenleri saymak için). */
+  c?: Record<string, number>;
+};
+
+/**
+ * Çalışılan günden ertesi gün dönüşü çıkarır: ilk gün kaydedilir; tam ertesi gün çalışılırsa
+ * bir kez `ertesi_gun_dondu`.
+ */
+export function calismaGunu(d: OlcumDurumu, gun: string): { durum: OlcumDurumu; olay: boolean } {
+  if (!d.i) return { durum: { ...d, i: gun }, olay: false };
+  const bir = d.b?.includes("ertesi_gun_dondu");
+  if (!bir && gun === sonrakiGun(d.i)) return { durum: { ...d, b: [...(d.b ?? []), "ertesi_gun_dondu"] }, olay: true };
+  return { durum: d, olay: false };
+}
+
+/**
+ * Tamamlanan çiçek sayısı değişti: ilk gözlemde yalnız taban kaydedilir (eski kullanıcılar için
+ * geçmiş sayılmaz); sonra artış kadar `cicek_bitti`, hiç çiçek bitirmemişken ilk bitişte bir de
+ * `ilk_cicek_bitti`.
+ */
+export function cicekSayisi(
+  d: OlcumDurumu,
+  dil: string,
+  sayi: number,
+): { durum: OlcumDurumu; yeni: number; ilk: boolean } {
+  const onceki = d.c?.[dil];
+  const durum = { ...d, c: { ...d.c, [dil]: sayi } };
+  if (onceki === undefined) return { durum, yeni: 0, ilk: false };
+  if (sayi <= onceki) return { durum: sayi === onceki ? d : durum, yeni: 0, ilk: false };
+  const ilk = onceki === 0 && !d.b?.includes("ilk_cicek_bitti");
+  return {
+    durum: ilk ? { ...durum, b: [...(d.b ?? []), "ilk_cicek_bitti"] } : durum,
+    yeni: Math.min(sayi - onceki, 20),
+    ilk,
+  };
+}
+
+export type OlcumGunu = { gun: string; s: Record<string, number> };
+export type HuniSatiri = { ad: OlayAdi; toplam: number; kirilim: { deger: string; sayi: number }[] };
+
+/** Günlük belgelerden olay başına toplam ve değer kırılımı (çoktan aza); huni sırasıyla. */
+export function huniOzeti(gunler: OlcumGunu[]): HuniSatiri[] {
+  const t = new Map<string, Map<string, number>>();
+  for (const g of gunler)
+    for (const [k, n] of Object.entries(g.s ?? {})) {
+      if (typeof n !== "number") continue;
+      const { ad, deger } = anahtarCoz(k);
+      const m = t.get(ad) ?? new Map<string, number>();
+      m.set(deger, (m.get(deger) ?? 0) + n);
+      t.set(ad, m);
+    }
+  return OLAYLAR.map((ad) => {
+    const m = t.get(ad) ?? new Map<string, number>();
+    const kirilim = [...m]
+      .filter(([d]) => d)
+      .map(([deger, sayi]) => ({ deger, sayi }))
+      .sort((a, b) => b.sayi - a.sayi || a.deger.localeCompare(b.deger));
+    return { ad, toplam: [...m.values()].reduce((a, b) => a + b, 0), kirilim };
+  });
+}
