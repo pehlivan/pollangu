@@ -121,8 +121,8 @@ export function MiniOyun({ kalip, yapraklar }: { kalip: string; yapraklar: Yapra
         <div className="oyun-yan">
           {bitti ? (
             <div className="oyun-sonuc" role="status">
-              <p className="font-marka text-4xl text-white">Çiçeğin açtı! 🌸</p>
-              <p className="mt-2 text-lg text-white/85">
+              <p className="font-marka text-4xl text-murekkep">Çiçeğin açtı! 🌸</p>
+              <p className="mt-2 text-lg text-murekkep2">
                 {yapraklar.length} cümle kurdun, {xp} XP topladın. Uygulamada seni 376 çiçek daha bekliyor.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -170,7 +170,7 @@ export function MiniOyun({ kalip, yapraklar }: { kalip: string; yapraklar: Yapra
           )}
         </div>
         {!bitti && (
-          <p className="relative mt-6 text-center text-sm text-white/85">
+          <p className="relative mt-6 text-center text-sm text-murekkep2">
             Gerçek uygulamada bunu yazarak, dinleyerek ve konuşarak da yapabilirsin.{" "}
             <Link href="/app" className="underline">
               Uygulamaya geç

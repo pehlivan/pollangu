@@ -16,6 +16,24 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-22",
+    baslik: "Pollangu'nun yeni yüzü",
+    ozet: "Yeni logomuzla bahçe de yenilendi: parlak pembe yapraklar, bal sarısı çiçek, gün ışığı renkleri 🌸",
+    maddeler: [
+      {
+        simge: "🌸",
+        baslik: "Yeni çiçeğimiz",
+        metin: "Gülen çiçeğimiz artık yeni logodaki hâliyle: parlak pembe yapraklar, ortada bal sarısı bir yüz.",
+      },
+      {
+        simge: "🎨",
+        baslik: "Gün ışığı renkleri",
+        metin:
+          "Bahçe, dersler, Kovan, Lig ve Profil şeftaliden turkuaza açık bir zeminde. Düğmeler, yapraklar ve kartlar da yenilendi; dersler ve ilerlemen aynı kaldı.",
+      },
+    ],
+  },
+  {
     id: "2026-12-20",
     baslik: "Kovan açıldı: YDS'ye Pollangu ile hazırlan",
     ozet: "Yeni Kovan sekmesinde YDS Bahçesi, Petek Defteri ve Soru Turu; yavaş dinleme daha doğal 🐝",

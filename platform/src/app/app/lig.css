@@ -66,24 +66,24 @@
 .pl-uyg .lig-ust h2 {
   font-family: var(--font-marka);
   font-weight: 400;
-  color: #fff;
+  color: #173f4a;
   font-size: clamp(1.5rem, 4svh, 2.1rem);
   line-height: 1.05;
   margin: 2px 0 0;
 }
 .pl-uyg .lig-ust .eyebrow {
-  color: #35546a;
+  color: #173f4a;
 }
 .pl-uyg .lig-ben-avatar {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  background: rgb(255 255 255 / 0.14);
-  border: 2px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.66);
+  border: 2px solid rgb(255 255 255 / 0.9);
   border-radius: 18px;
   padding: 4px 8px 3px;
-  color: #fff;
+  color: #173f4a;
   cursor: pointer;
 }
 .pl-uyg .lig-ben-avatar small {
@@ -93,7 +93,7 @@
 .pl-uyg .lig-sekme {
   display: flex;
   gap: 6px;
-  background: rgb(0 0 0 / 0.16);
+  background: rgb(255 255 255 / 0.66);
   padding: 4px;
   border-radius: 999px;
 }
@@ -103,21 +103,21 @@
   border-radius: 999px;
   padding: 8px 6px;
   background: none;
-  color: #fff;
+  color: #173f4a;
   font-family: var(--font-marka);
   font-size: 1rem;
   cursor: pointer;
   opacity: 0.8;
 }
 .pl-uyg .lig-sekme button.on {
-  background: #fdc444;
-  color: #35546a;
+  background: #ffd23f;
+  color: #173f4a;
   opacity: 1;
   box-shadow: 0 3px 0 #d9a21f;
 }
 .pl-uyg .lig-not {
   margin: 0;
-  color: rgb(255 255 255 / 0.85);
+  color: #173f4a;
   font-size: 0.82rem;
   text-align: center;
 }
@@ -169,14 +169,14 @@
   gap: 10px;
   padding: 5px 8px;
   border-radius: 14px;
-  color: #35546a;
+  color: #173f4a;
 }
 .pl-uyg .lig-liste li + li {
   margin-top: 2px;
 }
 .pl-uyg .lig-liste li.ben {
-  background: #fff6be;
-  box-shadow: inset 0 0 0 2px #fdc444;
+  background: #fff3c4;
+  box-shadow: inset 0 0 0 2px #ffd23f;
 }
 .pl-uyg .lig-liste li.bos {
   justify-content: center;
@@ -205,7 +205,7 @@
   font-family: var(--font-marka);
   font-weight: 400;
   font-size: 1.05rem;
-  color: #327585;
+  color: #173f4a;
 }
 .pl-uyg .lig-liste b small {
   font-family: var(--font-govde, inherit);
@@ -219,7 +219,7 @@
   background: #fff;
   border-radius: 1.25rem;
   padding: 8px 10px;
-  color: #35546a;
+  color: #173f4a;
   box-shadow: 0 12px 24px -18px rgb(0 0 0 / 0.5);
 }
 .pl-uyg .lig-durum > div {
@@ -243,18 +243,18 @@
   width: auto;
   margin: 0;
   padding: 6px 14px;
-  color: #327585;
-  border-color: #327585;
+  color: #173f4a;
+  border-color: #12b3ae;
 }
 .pl-uyg .lig-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.66);
   border-radius: 1.25rem;
   padding: 8px 10px 8px 14px;
-  color: #fff;
+  color: #173f4a;
 }
 .pl-uyg .lig-cta p {
   margin: 0;
@@ -280,27 +280,27 @@
   font: 700 10px var(--font-govde, sans-serif);
   fill: #fff;
   paint-order: stroke;
-  stroke: #285a62;
+  stroke: #173f4a;
   stroke-width: 3px;
   stroke-linejoin: round;
 }
 .lig-dag .lig-deger {
   font: 700 8.5px var(--font-govde, sans-serif);
-  fill: #fff6be;
+  fill: #fff3c4;
   paint-order: stroke;
-  stroke: #285a62;
+  stroke: #173f4a;
   stroke-width: 2.6px;
   stroke-linejoin: round;
 }
 .lig-dag .lig-no {
   font: 400 10px var(--font-marka, sans-serif);
-  fill: #35546a;
+  fill: #173f4a;
 }
 .lig-dag .lig-no.bos {
   font-size: 12px;
 }
 .lig-dag .lig-etiket.ben .lig-ad {
-  fill: #fdc444;
+  fill: #ffd23f;
 }
 .lig-dag .lig-zipla {
   animation: lig-zipla 2.8s ease-in-out infinite;
@@ -406,7 +406,7 @@
 .pl-uyg .av-secici h3 {
   font-family: var(--font-marka);
   font-weight: 400;
-  color: #327585;
+  color: #173f4a;
   font-size: 1.05rem;
   margin: 6px 0 4px;
   text-align: left;
@@ -428,7 +428,7 @@
   border: 2px solid transparent;
   border-radius: 16px;
   background: #f6fbfb;
-  color: #35546a;
+  color: #173f4a;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
@@ -438,8 +438,8 @@
   transform: translateY(-2px);
 }
 .pl-uyg .av-izgara button.on {
-  border-color: #fdc444;
-  background: #fff6be;
+  border-color: #ffd23f;
+  background: #fff3c4;
 }
 .pl-uyg .av-gorun {
   display: flex;
@@ -452,7 +452,7 @@
 }
 .pl-uyg .av-gorun input {
   margin-top: 2px;
-  accent-color: #327585;
+  accent-color: #12b3ae;
 }
 .pl-uyg .profil-avatar {
   background: none;
@@ -465,8 +465,8 @@
   position: absolute;
   right: -2px;
   bottom: 4px;
-  background: #fdc444;
-  color: #35546a;
+  background: #ffd23f;
+  color: #173f4a;
   border-radius: 999px;
   font-size: 0.68rem;
   font-weight: 700;

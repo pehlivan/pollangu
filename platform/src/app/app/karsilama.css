@@ -11,9 +11,9 @@
   gap: 0.4rem;
   padding: 0.35rem 0.95rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
-  border: 1px solid rgb(255 255 255 / 0.18);
-  color: var(--color-krem, #fff6be);
+  background: rgb(255 255 255 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  color: #d9507c;
   font-family: var(--font-marka);
   font-size: 1.05rem;
   letter-spacing: 0.04em;
@@ -65,7 +65,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  color: #fff;
+  color: #173f4a;
 }
 .pl-uyg .krs-metin > * {
   animation: k-gel 0.6s both cubic-bezier(0.2, 1.1, 0.4, 1);
@@ -83,7 +83,7 @@
   animation-delay: 0.32s;
 }
 .pl-uyg .krs h1 {
-  color: #fff;
+  color: #173f4a;
   font-size: clamp(2.7rem, 9vw, 5.2rem);
   line-height: 0.98;
   text-wrap: balance;
@@ -91,17 +91,17 @@
 .pl-uyg .krs h1 em {
   display: block;
   font-style: normal;
-  color: var(--color-pembe-acik, #fbb5c8);
+  color: #d9507c;
 }
 .pl-uyg .krs-metin p {
   max-width: 30rem;
-  color: rgb(255 255 255 / 0.88);
+  color: #173f4a;
   font-size: 1.05rem;
 }
 .pl-uyg .krs-metin .krs-alt {
   font-family: var(--font-marka);
   font-size: 0.95rem;
-  color: rgb(255 255 255 / 0.6);
+  color: #46636c;
   letter-spacing: 0.03em;
 }
 .pl-uyg .krs-dugmeler {
@@ -196,7 +196,7 @@
   font-family: var(--font-marka);
   font-weight: 400;
   font-size: clamp(1.5rem, 6vw, 2.2rem);
-  color: var(--teal, #327585);
+  color: var(--teal, #173f4a);
   line-height: 1.1;
 }
 .pl-uyg .krs-cumle small {
@@ -290,26 +290,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #fff;
+  color: #173f4a;
 }
 .pl-uyg .tnt-sayac {
   font-family: var(--font-marka);
   font-size: 1.1rem;
   letter-spacing: 0.08em;
-  color: rgb(255 255 255 / 0.75);
+  color: #46636c;
 }
 .pl-uyg .tnt-atla {
   font-family: var(--font-marka);
   font-size: 1.15rem;
-  color: #fff;
+  color: #173f4a;
   padding: 0.35rem 1rem;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.66);
   cursor: pointer;
   transition: background 0.2s;
 }
 .pl-uyg .tnt-atla:hover {
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.66);
 }
 .pl-uyg .tnt-kart {
   display: grid;
@@ -510,7 +510,7 @@
   color: var(--ink);
 }
 .pl-uyg .tnt .btn.ghost.tnt-geri:hover {
-  background: #eef4f5;
+  background: #d8f7f3;
 }
 
 @media (min-width: 760px) {
@@ -562,18 +562,18 @@
   flex-direction: column;
   align-items: center;
   gap: 0.9rem;
-  color: #fff;
+  color: #173f4a;
 }
 .pl-uyg .gsc > * {
   animation: k-gel 0.55s both cubic-bezier(0.2, 1.1, 0.4, 1);
 }
 .pl-uyg .gsc h1 {
-  color: #fff;
+  color: #173f4a;
   font-size: clamp(2.5rem, 8vw, 4rem);
 }
 .pl-uyg .gsc-aciklama {
   max-width: 30rem;
-  color: rgb(255 255 255 / 0.85);
+  color: #173f4a;
 }
 .pl-uyg .gsc-kartlar {
   width: 100%;
@@ -602,16 +602,16 @@
   box-shadow: 0 30px 50px -25px rgb(0 0 0 / 0.55);
 }
 .pl-uyg .gsc-kart.cam {
-  background: rgb(255 255 255 / 0.12);
-  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.9);
   backdrop-filter: blur(10px);
-  color: #fff;
+  color: #173f4a;
 }
 .pl-uyg .gsc-kart h2 {
   font-size: 2rem;
 }
 .pl-uyg .gsc-kart.one h2 {
-  color: var(--teal, #327585);
+  color: var(--teal, #173f4a);
 }
 .pl-uyg .gsc-rozet {
   position: absolute;
@@ -633,7 +633,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e9fbfb;
+  background: #d8f7f3;
 }
 .pl-uyg .gsc-kart.one .gsc-avatar {
   box-shadow: 0 0 0 0 rgb(250 117 152 / 0.45);
@@ -680,8 +680,8 @@
   color: #2f8a8a;
 }
 .pl-uyg .gsc-kart.cam li::before {
-  background: rgb(255 255 255 / 0.2);
-  color: #fff;
+  background: rgb(255 255 255 / 0.66);
+  color: #173f4a;
 }
 .pl-uyg .gsc-kart .btn {
   margin-top: auto;

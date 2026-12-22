@@ -49,7 +49,15 @@ export function Karsilama({ onBasla, onMisafir }: { onBasla: () => void; onMisaf
         <div className="krs-isik" />
         <Image className="krs-ust" src="/img/scene-top.webp" alt="" width={800} height={403} priority />
         <div className="krs-kagit">
-          <Image className="krs-cicek" src="/img/pp.webp" alt="" width={120} height={120} priority />
+          <Image
+            className="krs-cicek"
+            src="/img/cicek-maskot.svg"
+            unoptimized
+            alt=""
+            width={120}
+            height={120}
+            priority
+          />
           <div className="krs-cumle" key={n}>
             <b lang="en">{en}</b>
             <small>{tr}</small>
@@ -205,7 +213,7 @@ export function GirisSecimi({ onMisafir, onGeri }: { onMisafir: () => void; onGe
         <div className="gsc-kart one">
           <span className="gsc-rozet">Önerilen</span>
           <div className="gsc-avatar">
-            <Image src="/img/pp.webp" alt="" width={120} height={120} />
+            <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={120} height={120} />
           </div>
           <h2>Hesapla devam et</h2>
           <ul>

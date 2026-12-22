@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import fjallaLatin from "@fontsource/fjalla-one/files/fjalla-one-latin-400-normal.woff2";
-import fjallaLatinExt from "@fontsource/fjalla-one/files/fjalla-one-latin-ext-400-normal.woff2";
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2";
-import interLatinExt from "@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2";
+import balooLatin from "@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2";
+import balooLatinExt from "@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2";
+import jakartaLatin from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2";
+import jakartaLatinExt from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { belirtmeHali, dilListesi, hazirDiller } from "@/lib/tanitim/diller";
 import { ORTAK_OG, PAYLASIM_GORSELI } from "./paylasim";
@@ -37,16 +37,16 @@ export const metadata: Metadata = {
 /** Analitik betiği (/_vercel/insights) yalnız Vercel'de var; yerelde ve CI'da eklenmez. */
 const VERCELDE = process.env.VERCEL === "1";
 
-export const viewport: Viewport = { themeColor: "#327585" };
+export const viewport: Viewport = { themeColor: "#ffe3a6" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className="h-full">
       <head>
-        {/* Başlık (Fjalla One) ve gövde (Inter) yazı tipleri CSS'i beklemeden insin: LCP metin olduğu için
+        {/* Başlık (Baloo 2) ve gövde (Plus Jakarta Sans) yazı tipleri CSS'i beklemeden insin: LCP metin olduğu için
             yazı tipinin geç keşfi mobilde ilk boyamayı geciktiriyordu (FCP ~2.4 → ~1.0 sn, Lighthouse mobil).
             Türkçe harfler (ı ş ğ İ) latin-ext dosyalarında. */}
-        {[fjallaLatin, fjallaLatinExt, interLatin, interLatinExt].map((href) => (
+        {[balooLatin, balooLatinExt, jakartaLatin, jakartaLatinExt].map((href) => (
           <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
         ))}
       </head>

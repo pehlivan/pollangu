@@ -311,7 +311,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
         type="button"
         disabled={bekliyor}
         onClick={googleIleGir}
-        className="flex items-center justify-center gap-3 rounded-full border-2 border-teal/25 bg-white px-6 py-3 font-marka text-xl text-teal shadow-[0_4px_0_rgb(50_117_133/0.2)] hover:bg-teal/5 disabled:opacity-60"
+        className="flex items-center justify-center gap-3 rounded-full border-2 border-teal/25 bg-white px-6 py-3 font-marka text-xl text-teal shadow-[0_4px_0_rgb(23_63_74/0.12)] hover:bg-teal/5 disabled:opacity-60"
       >
         Google ile devam et
       </button>
@@ -339,7 +339,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
             autoComplete="email"
             value={eposta}
             onChange={(e) => setEposta(e.target.value)}
-            className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
+            className="rounded-2xl border-2 border-teal/15 bg-[#fffaf3] px-4 py-3 font-normal outline-none focus:border-pembe"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-semibold text-teal-koyu">
@@ -351,7 +351,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
             aria-describedby={kip === "kayit" ? "sifre-kurali" : undefined}
             value={sifre}
             onChange={(e) => setSifre(e.target.value)}
-            className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
+            className="rounded-2xl border-2 border-teal/15 bg-[#fffaf3] px-4 py-3 font-normal outline-none focus:border-pembe"
           />
         </label>
         {kip === "kayit" && (
@@ -368,7 +368,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
               autoComplete="new-password"
               value={sifre2}
               onChange={(e) => setSifre2(e.target.value)}
-              className="rounded-2xl border-2 border-teal/15 bg-[#f3f9f9] px-4 py-3 font-normal outline-none focus:border-pembe"
+              className="rounded-2xl border-2 border-teal/15 bg-[#fffaf3] px-4 py-3 font-normal outline-none focus:border-pembe"
             />
           </label>
         )}
@@ -444,13 +444,13 @@ function UygulamaIciUyarisi({ ui }: { ui: UygulamaIci }) {
   const uygulama = ui.ad === "uygulama" ? "Bu uygulamanın" : `${ui.ad} uygulamasının`;
   if (yerelUygulamaMi())
     return (
-      <div role="alert" className="rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
+      <div role="alert" className="rounded-xl bg-[#fff3c4] px-4 py-3 text-sm text-teal-koyu">
         <p className="font-semibold">Google ile giriş bu uygulama sürümünde yok</p>
         <p>Uygulamayı güncelle ya da aşağıdan e-postayla giriş yap.</p>
       </div>
     );
   return (
-    <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff6be] px-4 py-3 text-sm text-teal-koyu">
+    <div role="alert" className="flex flex-col gap-2 rounded-xl bg-[#fff3c4] px-4 py-3 text-sm text-teal-koyu">
       <p className="font-semibold">Google ile giriş burada çalışmaz</p>
       <p>
         {uygulama} içindeki tarayıcıda Google girişe izin vermiyor. Sayfayı {ui.ios ? "Safari’de" : "Chrome’da"} aç,

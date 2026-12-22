@@ -91,7 +91,15 @@ export function Bugun({
               strokeDashoffset={cevre * (1 - o.oran)}
             />
           </svg>
-          <Image className="bg-maskot" src="/img/pp.webp" alt="" width={160} height={160} priority />
+          <Image
+            className="bg-maskot"
+            src="/img/cicek-maskot.svg"
+            unoptimized
+            alt=""
+            width={160}
+            height={160}
+            priority
+          />
         </div>
         <div className="bg-sayilar">
           <p className="bg-sayi" data-testid="gunluk">

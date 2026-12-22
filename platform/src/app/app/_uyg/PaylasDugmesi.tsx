@@ -6,8 +6,8 @@ import { satirlaraBol, SITE_ADRESI, type PaylasimKarti } from "@/lib/paylasim/ka
 /** Kartın boyutu: Instagram/WhatsApp durumuna uygun 4:5. */
 const G = 1080;
 const Y = 1350;
-const MARKA = '"Fjalla One", "Plus Jakarta Sans Variable", sans-serif';
-const GOVDE = '"Inter Variable", system-ui, sans-serif';
+const MARKA = '"Pollangu Baslik", "Plus Jakarta Sans Variable", sans-serif';
+const GOVDE = '"Plus Jakarta Sans Variable", system-ui, sans-serif';
 
 function resimYukle(src: string): Promise<HTMLImageElement | null> {
   return new Promise((coz) => {
@@ -36,23 +36,26 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
   ]).catch(() => {});
   const [gorsel, maskot] = await Promise.all([
     k.gorsel ? resimYukle(k.gorsel) : Promise.resolve(null),
-    resimYukle("/img/pp.webp"),
+    resimYukle("/img/cicek-maskot.svg"),
   ]);
   const cv = document.createElement("canvas");
   cv.width = G;
   cv.height = Y;
   const c = cv.getContext("2d")!;
 
-  // Zemin: markanın teal geçişi.
+  // Zemin: logodaki gibi baldan şeftaliye, oradan turkuaza.
   const zemin = c.createLinearGradient(0, 0, 0, Y);
-  zemin.addColorStop(0, "#4c8fa1");
-  zemin.addColorStop(1, "#327585");
+  zemin.addColorStop(0, "#FFE3A6");
+  zemin.addColorStop(0.26, "#FFD3BC");
+  zemin.addColorStop(0.44, "#FFE9EF");
+  zemin.addColorStop(0.68, "#C6F1E9");
+  zemin.addColorStop(1, "#45DBD1");
   c.fillStyle = zemin;
   c.fillRect(0, 0, G, Y);
 
   // Üst: maskot + "pollangu".
   if (maskot) c.drawImage(maskot, 80, 70, 120, 120);
-  c.fillStyle = "#fff6be";
+  c.fillStyle = "#173F4A";
   c.font = `76px ${MARKA}`;
   c.textBaseline = "middle";
   c.textAlign = "left";
@@ -81,7 +84,7 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
   const kh = Math.min(yukseklik, altSinir - ustSinir);
   const ky = ustSinir + Math.max(0, (altSinir - ustSinir - kh) / 2);
   c.save();
-  c.shadowColor = "rgb(0 0 0 / 0.25)";
+  c.shadowColor = "rgb(23 63 74 / 0.25)";
   c.shadowBlur = 40;
   c.shadowOffsetY = 18;
   c.fillStyle = "#ffffff";
@@ -92,7 +95,7 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
   c.textAlign = "center";
   c.textBaseline = "middle";
   let y = ky + 70;
-  c.fillStyle = "#e97d98";
+  c.fillStyle = "#D9507C";
   c.font = `700 34px ${GOVDE}`;
   c.fillText(k.etiket, G / 2, y);
   y += 40;
@@ -101,14 +104,14 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
     y += resimB + 30;
   } else y += 20;
 
-  c.fillStyle = "#35546a";
+  c.fillStyle = "#173F4A";
   c.font = `84px ${MARKA}`;
   for (const s of baslikSatir) {
     c.fillText(s, G / 2, y + 48);
     y += 96;
   }
   if (altSatir.length) {
-    c.fillStyle = "#458b9e";
+    c.fillStyle = "#46636C";
     c.font = `400 38px ${GOVDE}`;
     y += 20;
     for (const s of altSatir) {
@@ -125,23 +128,23 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
     const kutuG = (kw - 2 * ic - ara * (n - 1)) / n;
     k.sayilar.forEach(([deger, etiket], i) => {
       const x = kx + ic + i * (kutuG + ara);
-      c.fillStyle = "#f1f7f8";
+      c.fillStyle = "#FFF3C4";
       yuvarlakDikdortgen(c, x, y, kutuG, kutuY, 32);
       c.fill();
-      c.fillStyle = "#35546a";
+      c.fillStyle = "#173F4A";
       c.font = `72px ${MARKA}`;
       c.fillText(deger, x + kutuG / 2, y + 66);
-      c.fillStyle = "#458b9e";
+      c.fillStyle = "#46636C";
       c.font = `600 30px ${GOVDE}`;
       c.fillText(etiket, x + kutuG / 2, y + 130);
     });
   }
 
   // Alt: site adresi ve yöntem.
-  c.fillStyle = "#fff6be";
+  c.fillStyle = "#173F4A";
   c.font = `64px ${MARKA}`;
   c.fillText(SITE_ADRESI, G / 2, Y - 130);
-  c.fillStyle = "#ffffff";
+  c.fillStyle = "#173F4A";
   c.font = `500 32px ${GOVDE}`;
   c.fillText("Çiçek Yöntemi ile ücretsiz dil öğren", G / 2, Y - 70);
 

@@ -10,6 +10,7 @@ import "./rozet.css";
 import "./karsilama.css";
 import "./istatistik.css";
 import "./sinav.css";
+import "./yeni-tema.css";
 
 export const metadata: Metadata = {
   title: "Öğren",

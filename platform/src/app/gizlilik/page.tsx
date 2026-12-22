@@ -18,13 +18,13 @@ export const metadata: Metadata = {
 
 const GUNCELLEME = "21 Aralık 2026";
 
-const baglanti = "font-semibold text-[#287677] underline";
+const baglanti = "font-semibold text-[#173f4a] underline";
 
 export default function GizlilikSayfasi() {
   return (
     <main className="marka-zemin flex flex-1 justify-center px-4 py-12">
       <article className="gizlilik relative z-10 w-full max-w-3xl rounded-3xl bg-white p-6 text-slate-800 shadow-xl md:p-10">
-        <h1 className="marka-baslik text-4xl text-[#287677]">Gizlilik Politikası</h1>
+        <h1 className="marka-baslik text-4xl text-[#173f4a]">Gizlilik Politikası</h1>
         <p className="mt-2 text-sm text-slate-500">Son güncelleme: {GUNCELLEME}</p>
 
         <p>
@@ -207,7 +207,7 @@ export default function GizlilikSayfasi() {
         </p>
 
         <p className="mt-8">
-          <Link href="/" className="font-semibold text-[#287677] underline">
+          <Link href="/" className="font-semibold text-[#173f4a] underline">
             Ana sayfaya dön
           </Link>
         </p>

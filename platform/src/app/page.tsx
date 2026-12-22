@@ -170,12 +170,12 @@ function Kahraman() {
           {/* Aranan kelime ("ücretsiz dil öğren") H1'in içinde, rozet görünümünde; markalı cümle büyük başlık. */}
           <h1>
             <span className="rozet">Ücretsiz dil öğren</span>{" "}
-            <span className="mt-5 block font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[5.2rem]">
+            <span className="mt-5 block font-marka text-[2.9rem] leading-[0.98] text-murekkep sm:text-7xl lg:text-[5.2rem]">
               Dili ezberleme,
               <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-lg text-lg text-white/85 md:mx-0">
+          <p className="mx-auto mt-6 max-w-lg text-lg text-murekkep2 md:mx-0">
             Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile yeni bir
             dili ezberlemeden, kullanarak öğrenirsin.
           </p>
@@ -185,13 +185,21 @@ function Kahraman() {
               Hesabım var
             </Link>
           </div>
-          <p className="mt-6 font-marka text-base tracking-wide text-white/65">
+          <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
             A1 → C1 · 5 seviye · {TOPLAM_CICEK} çiçek · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
           </p>
         </div>
         <CicekDemo kalip={KAHRAMAN_KALIP} yapraklar={KAHRAMAN_YAPRAKLAR} />
       </div>
-      <Image src="/img/pp.webp" alt="" width={320} height={320} className="kahraman-maskot" priority />
+      <Image
+        src="/img/cicek-maskot.svg"
+        unoptimized
+        alt=""
+        width={320}
+        height={320}
+        className="kahraman-maskot"
+        priority
+      />
       <Cimen />
     </section>
   );
@@ -246,7 +254,6 @@ function Beceriler() {
     <section id="beceriler" className="bolum-acik py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Baslik
-          koyu
           ust="Dört beceri"
           baslik="Aynı çiçek, dört yol"
           alt="Önce dinle, sonra oku, yaz ve söyle. Amaç konuşmak: en çok XP konuşmadan gelir."
@@ -351,12 +358,7 @@ function Diller() {
   return (
     <section id="diller" className="bolum-acik pt-24">
       <div className="mx-auto max-w-4xl px-5">
-        <Baslik
-          koyu
-          ust="Diller"
-          baslik={`${HAZIR_DILLER.length} dil, aynı yöntem`}
-          alt="Hangi dili öğrenmek istersin?"
-        />
+        <Baslik ust="Diller" baslik={`${HAZIR_DILLER.length} dil, aynı yöntem`} alt="Hangi dili öğrenmek istersin?" />
         <ul className="mt-10 flex flex-wrap justify-center gap-3" data-belir>
           {HAZIR_DILLER.map((d) => (
             <li key={d.kod}>
@@ -376,7 +378,7 @@ function Sorular() {
   return (
     <section id="sss" className="bolum-acik py-24">
       <div className="mx-auto max-w-3xl px-5">
-        <Baslik koyu ust="Sık sorulanlar" baslik="Aklına takılanlar" />
+        <Baslik ust="Sık sorulanlar" baslik="Aklına takılanlar" />
         <div className="mt-12 space-y-3" data-belir>
           {SSS.map((x) => (
             <details key={x.s} className="sss">
@@ -417,7 +419,7 @@ function Davet() {
         <Image src="/img/scene-bot.webp" alt="" width={800} height={337} className="davet-alt" />
         <div className="relative z-10 -mt-2 flex flex-col items-center gap-4">
           <YaprakDugme href="/app">Hemen başla</YaprakDugme>
-          <Link href="/giris" className="font-marka text-lg text-white/85 underline-offset-4 hover:underline">
+          <Link href="/giris" className="font-marka text-lg text-murekkep2 underline-offset-4 hover:underline">
             Giriş yap / Kayıt ol
           </Link>
         </div>

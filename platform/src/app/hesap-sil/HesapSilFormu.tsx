@@ -45,7 +45,7 @@ export function HesapSilFormu({
     return (
       <button
         type="button"
-        className={dugmeSinifi ?? "font-semibold text-[#b23a68] underline"}
+        className={dugmeSinifi ?? "font-semibold text-[#b83e68] underline"}
         onClick={() => setAcik(true)}
         data-testid="hesap-sil-ac"
       >
@@ -75,7 +75,7 @@ export function HesapSilFormu({
 
   return (
     <div
-      className="flex flex-col gap-3 rounded-2xl border-2 border-[#f5829d]/50 bg-[#fff5f7] p-4 text-left text-[#5a2333]"
+      className="flex flex-col gap-3 rounded-2xl border-2 border-[#eb668e]/50 bg-[#fff5f7] p-4 text-left text-[#5a2333]"
       data-testid="hesap-sil-formu"
     >
       <b className="text-base">Hesabını kalıcı olarak sil</b>
@@ -86,7 +86,7 @@ export function HesapSilFormu({
       <label className="flex flex-col gap-1 text-sm font-semibold">
         Onaylamak için kutuya {SILME_ONAYI} yaz
         <input
-          className="rounded-xl border-2 border-[#f5829d]/40 bg-white px-3 py-2 font-normal text-slate-800 outline-none focus:border-[#f5829d]"
+          className="rounded-xl border-2 border-[#eb668e]/40 bg-white px-3 py-2 font-normal text-slate-800 outline-none focus:border-[#eb668e]"
           value={onay}
           onChange={(e) => setOnay(e.target.value)}
           autoComplete="off"
@@ -95,7 +95,7 @@ export function HesapSilFormu({
         />
       </label>
       {hata && (
-        <p role="alert" className="text-sm font-semibold text-[#b23a68]">
+        <p role="alert" className="text-sm font-semibold text-[#b83e68]">
           {hata}
         </p>
       )}
@@ -104,7 +104,7 @@ export function HesapSilFormu({
           type="button"
           disabled={bekliyor}
           onClick={sil}
-          className="rounded-full bg-[#b23a68] px-5 py-2 font-semibold text-white disabled:opacity-60"
+          className="rounded-full bg-[#b83e68] px-5 py-2 font-semibold text-white disabled:opacity-60"
           data-testid="hesap-sil-onayla"
         >
           {bekliyor ? "Siliniyor…" : "Hesabımı kalıcı olarak sil"}
@@ -117,7 +117,7 @@ export function HesapSilFormu({
             setOnay("");
             setHata(null);
           }}
-          className="rounded-full border-2 border-[#287677]/30 px-5 py-2 font-semibold text-[#287677]"
+          className="rounded-full border-2 border-[#173f4a]/30 px-5 py-2 font-semibold text-[#173f4a]"
         >
           Vazgeç
         </button>
