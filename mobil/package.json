@@ -1,0 +1,30 @@
+{
+  "name": "pollangu-mobil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pollangu Android/iOS uygulaması (Capacitor kabuğu; içerik pollangu.com/app'ten gelir).",
+  "scripts": {
+    "esitle": "cap sync",
+    "simgeler": "capacitor-assets generate --android --assetPath assets",
+    "android:apk": "cap sync android && cd android && ./gradlew assembleDebug",
+    "android:aab": "cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^9.0.0",
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor-firebase/authentication": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -30,6 +30,9 @@ Yol haritası:
 5. Admin: kullanıcılar + istatistikler + beceri analitiği + segment/kampanya (PR'da) → içerik → oyunlaştırma ayarları
 6. Yayın: Vercel ✅, alan adı geçişi ✅, eski dosyaların kaldırılması
 
+## Mobil uygulama — `mobil/`
+Capacitor 9 kabuğu (Node 24+), paket `com.pollangu.app` (kalıcı), arayüz `https://pollangu.com/app`'ten yüklenir; ayrıntı `mobil/README.md`. Uygulama tarayıcı kimliğine `PollanguApp/` ekler. Site yerel eklentileri `platform/src/lib/yerel/yerel.ts` köprüsüyle kullanır (aşağıda); uygulama tarafında bu eklentiler `mobil/package.json`'da kurulu olmalı. Firebase Android uygulaması kayıtlı (`android/app/google-services.json`, herkese açık yapılandırma); Google girişi `@capacitor-firebase/authentication` ile, imza anahtarının SHA-1/SHA-256 parmak izleri Firebase'e eklenmeden çalışmaz. Play hesabı Mentorise Ltd adına. CI: `.github/workflows/mobil.yml` deneme APK'sı üretir. Simge kaynakları `mobil/kaynak/*.svg`; mağaza simgesi/logo hedef tarzı `mobil/kaynak/referans-magaza-simgesi.jpg` (parlak gülen çiçek yüzü, sarı→turkuaz geçişli zemin), mevcut SVG bu tarza çevrilecek.
+
 ## Kesin kurallar
 - **İ/I hatası:** İngilizce "I" asla "İ" görünmemeli. Sebep: sayfa `lang="tr"` iken büyük harf dönüşümü. Çözüm: hedef dil kodunu `.core,.petal,.o2,.en,#in,#answer,.gpt` öğelerine `lang` olarak ver (`set()`), CSS'te `font-feature-settings:"locl" 0`. Bunu bozma. Gerçek tarayıcıda Fjalla One ile görsel doğrulama hâlâ yapılmadı.
 - **Gizli anahtar yok:** Firebase web config herkese açıktır (güvenlik Firestore kurallarındadır). Başka hiçbir sır/servis anahtarı repoya girmez.

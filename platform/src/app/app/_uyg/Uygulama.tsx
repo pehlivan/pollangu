@@ -138,6 +138,8 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   zorlandiklarim: "kovan",
 };
 
+/** Yeni cihazda girişli kullanıcının bulut ilerlemesi için en fazla bu kadar beklenir. */
+const BULUT_BEKLEME_MS = 8000;
 const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } : { ad: "dil" });
 
 export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
@@ -205,6 +207,13 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   useEffect(() => {
     if (!uid) return;
     return bulutaBaglan(uid, setBulut);
+  }, [uid]);
+  // Bulut yanıt vermezse açılış ekranında takılı kalınmaz (yerel kayıtla devam edilir).
+  const [bulutSuresiDoldu, setBulutSuresiDoldu] = useState(false);
+  useEffect(() => {
+    if (!uid) return;
+    const t = window.setTimeout(() => setBulutSuresiDoldu(true), BULUT_BEKLEME_MS);
+    return () => clearTimeout(t);
   }, [uid]);
   // Bildirimler bu cihazda açıksa FCM belirteci tazelenir (açık değilse hiçbir şey yüklenmez).
   useEffect(() => {
@@ -287,7 +296,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   }, [yuklendi]);
 
   // Girişli kullanıcı karşılama/giriş seçimini görmez; durum belli olana kadar açılış ekranı kalır.
-  if (!kayit || !paket || (hesap === undefined && !kayit.guest))
+  // Yeni cihazda (yerelde hiç ilerleme yok) bulut ilerlemesi gelmeden "Dilini seç" görünmesin:
+  // eşitleme bitene (ya da hata/süre dolana) kadar açılış ekranı kalır.
+  const bulutBekleniyor =
+    !!kayit && !!hesap && !oncedenCalisti(kayit) && bulut !== "hazir" && bulut !== "hata" && !bulutSuresiDoldu;
+  if (!kayit || !paket || (hesap === undefined && !kayit.guest) || bulutBekleniyor)
     return (
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">

@@ -840,6 +840,20 @@ function Oyun({
     sec(+e.dataTransfer.getData("text/plain"));
   };
   const uzunKalip = kalip.kalip.length > UZUN_KALIP;
+  // Seçmeli beceri (Okuma, Dinleme): yapraklar altta sabit tepside; uzun kalıp tepsinin başlığında.
+  const secmeli = !tanisma && bitmedi && (mod === "reading" || mod === "listening");
+  const kalipSeridi = (
+    <p className="kalip-serit" lang={dil}>
+      <small>KALIP</small>
+      {kalip.kalip.includes("…") ? (
+        kalip.kalip
+      ) : (
+        <>
+          {kalip.kalip} <span className="bosluk">…</span>
+        </>
+      )}
+    </p>
+  );
   // Arapça sağdan sola: cümle, yazma kutusu (kalıp sağda, yazılan solunda) ve yapraklar.
   const yon = dil === "ar" ? "rtl" : undefined;
   // Latin dışı alfabe (Arapça, Rusça): yazma kutusunun altında ekran klavyesi.
@@ -902,7 +916,7 @@ function Oyun({
                     <i />
                     <i />
                   </span>
-                  Listen
+                  <span className="lbtn-yazi">Listen</span>
                 </button>
                 <button className="lbtn yavas" onClick={yavasDinlet} aria-label="Yavaş dinle" title="Yavaş dinle">
                   🐢
@@ -952,18 +966,7 @@ function Oyun({
       ) : (
         <>
           <div className="o2-cicek">
-            {uzunKalip && (
-              <p className="kalip-serit" lang={dil}>
-                <small>KALIP</small>
-                {kalip.kalip.includes("…") ? (
-                  kalip.kalip
-                ) : (
-                  <>
-                    {kalip.kalip} <span className="bosluk">…</span>
-                  </>
-                )}
-              </p>
-            )}
+            {uzunKalip && !secmeli && kalipSeridi}
             <div className="flwr" onDragOver={(e) => e.preventDefault()} onDrop={birak}>
               <Cicek
                 kalip={kalip.kalip}
@@ -1144,7 +1147,8 @@ function Oyun({
                 </button>
               </div>
             )}
-            {!tanisma && bitmedi && (mod === "reading" || mod === "listening") && (
+            {secmeli && uzunKalip && kalipSeridi}
+            {secmeli && (
               <div className={uzun ? "ccards" : "crowns"}>
                 {ogeler.map((o, i) => {
                   const kullanildi = acilan.includes(i);

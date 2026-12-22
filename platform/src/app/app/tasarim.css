@@ -2754,3 +2754,129 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
 .pl-uyg .profil-yedek button {
   text-decoration: underline;
 }
+
+/* ---------- Telefon/tablet: seçmeli beceride (Okuma, Dinleme) kaydırmasız düzen ----------
+   Yapraklar ekranın altındaki çimen tepsisinde, çiçek kalan yüksekliği doldurur, son cevap kartı
+   çiçeğin alt kenarına biner (araya girip seçenekleri aşağı itmez). */
+@media (max-width: 899px) {
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) {
+    display: grid;
+    grid-template-rows: auto minmax(120px, 1fr) auto;
+    min-height: calc(100svh - 160px);
+    gap: 8px;
+    align-items: stretch;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .o2-cicek {
+    position: relative;
+    min-height: 0;
+    justify-content: center;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .flwr,
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .o2-cicek:has(.kalip-serit) .flwr {
+    height: 100%;
+    max-height: 340px;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .fcard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    z-index: 3;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .fbox .ft {
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+  /* Çimen kutusu: yuvarlak köşeli hali korunur, yalnız biraz sıkılaşır */
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .meadow {
+    padding: 38px 10px 14px;
+    background:
+      url("/img/grass.webp") repeat-x top / auto 36px,
+      linear-gradient(transparent 34px, var(--cimen) 34px);
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .o2-ust {
+    gap: 6px;
+  }
+  /* Uzun hedef cümle: metin kartın genişliğini kullanır, Listen yalnız simge olur */
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .tcard > div {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .tcard:has(p.sm) .lbtn-yazi {
+    display: none;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .tcard p.sm {
+    font-size: 1rem;
+    line-height: 1.15;
+    padding-left: 0;
+  }
+  .pl-uyg .oyun2:has(.o2-alt .crowns, .o2-alt .ccards) .tcard {
+    padding-block: 0.45rem;
+  }
+  /* Uzun kalıp tepsinin başlığında, çimenin üstünde ince bir şerit */
+  .pl-uyg .meadow > .kalip-serit {
+    position: relative;
+    z-index: 2;
+    margin: -4px auto 8px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.95rem;
+    box-shadow: none;
+    background: rgb(255 246 190 / 0.92);
+  }
+  .pl-uyg .meadow > .kalip-serit small {
+    display: inline;
+    margin-right: 0.4rem;
+  }
+  /* Uzun seçenekler: iki sütunlu balonlar (sallanma ve kuyruk korunur), numaralı (çiçekteki numarayla eşleşir) */
+  .pl-uyg .meadow .ccards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 8px;
+  }
+  .pl-uyg .meadow .ccard {
+    max-width: none;
+    width: 100%;
+    border-radius: 1rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.12;
+  }
+  .pl-uyg .meadow .ccard .cn {
+    display: inline-grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Dar ekranda üst bar: marka yazısı küçülür, çok darda yerini seviyeye bırakır; rozetler sığsın */
+@media (max-width: 420px) {
+  .pl-uyg .hud-brand b {
+    font-size: 1.2rem;
+  }
+  .pl-uyg .hud-brand img {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 380px) {
+  .pl-uyg .hud-brand b,
+  .pl-uyg .hud-brand i {
+    display: none;
+  }
+  .pl-uyg .hud-brand small {
+    font-family: var(--font-marka);
+    font-size: 1.15rem;
+    opacity: 1;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .pl-uyg .hud-in {
+    padding-inline: 10px;
+  }
+}
