@@ -8,7 +8,7 @@ import {
   IstekSema,
   komut,
   MODEL,
-  sonucAyristir,
+  sonucAyristirAyrinti,
   type GeriBildirimCevabi,
 } from "@/lib/sinav/toeflGeriBildirim";
 
@@ -88,7 +88,7 @@ export async function POST(istek: Request): Promise<Response> {
           { role: "user", content: mesaj },
         ],
         temperature: 0.3,
-        max_tokens: 900,
+        max_tokens: 1500,
         response_format: { type: "json_object" },
       }),
       signal: AbortSignal.timeout(ZAMAN_ASIMI_MS),
@@ -99,10 +99,13 @@ export async function POST(istek: Request): Promise<Response> {
       await geriVer();
       return cevap({ tamam: false, neden: "yok" });
     }
-    const veri = (await r.json()) as { choices?: { message?: { content?: string } }[] };
-    const sonuc = sonucAyristir(veri.choices?.[0]?.message?.content ?? "", g.gorev === "konus");
+    const veri = (await r.json()) as { choices?: { message?: { content?: string }; finish_reason?: string }[] };
+    const secim = veri.choices?.[0];
+    const a = sonucAyristirAyrinti(secim?.message?.content ?? "", g.gorev === "konus");
+    const sonuc = a.sonuc;
     if (!sonuc) {
-      console.error("toefl geri bildirim: şemaya uymayan cevap");
+      // Yalnız alan adları ve bitiş nedeni kayda yazılır (öğrenci metni ya da model cevabı yazılmaz).
+      console.error("toefl geri bildirim: şemaya uymayan cevap", a.sonuc === null ? a.neden : "", secim?.finish_reason);
       await geriVer();
       return cevap({ tamam: false, neden: "yok" });
     }
