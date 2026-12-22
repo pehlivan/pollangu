@@ -1,0 +1,425 @@
+{
+ "surum": 1,
+ "parcalar": [
+  {
+   "no": 1,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "How Honeybees Choose a New Home",
+   "konu": "Arılar yeni yuvayı nasıl seçer",
+   "alan": "Biyoloji",
+   "kaliplar": [
+    "This process is known as",
+    "The decision depends on",
+    "This allows them to"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 2,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "Library Hours During Exams",
+   "konu": "Sınav döneminde kütüphane saatleri",
+   "alan": "Duyuru",
+   "kaliplar": [
+    "Please note that",
+    "Students are required to",
+    "If you have any questions,"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 3,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "How Caves Are Formed",
+   "konu": "Mağaralar nasıl oluşur",
+   "alan": "Jeoloji",
+   "kaliplar": [
+    "A cave is formed when",
+    "Over thousands of years,",
+    "This explains why"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 4,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Why We Forget",
+   "konu": "Neden unuturuz",
+   "alan": "Psikoloji",
+   "kaliplar": [
+    "One explanation is that",
+    "Studies have shown that",
+    "This suggests that"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 5,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "Talking to an Advisor",
+   "konu": "Danışmanla ders seçimi",
+   "alan": "Mesaj",
+   "kaliplar": [
+    "I was wondering if",
+    "Would it be possible to",
+    "I'm afraid"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 6,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Life on the Silk Road",
+   "konu": "İpek Yolu'nda hayat",
+   "alan": "Tarih",
+   "kaliplar": [
+    "It was mainly used for",
+    "Merchants would often",
+    "As trade grew,"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 7,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Why the Moon Has Phases",
+   "konu": "Ay’ın evreleri neden oluşur",
+   "alan": "Astronomi",
+   "kaliplar": [
+    "This is caused by",
+    "This means that",
+    "In other words,"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 8,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "New Rules in the Dorm",
+   "konu": "Yurtta yeni kurallar",
+   "alan": "Duyuru",
+   "kaliplar": [
+    "Starting next week,",
+    "Residents should",
+    "Make sure that"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 9,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "The Oldest Cave Paintings",
+   "konu": "En eski mağara resimleri",
+   "alan": "Sanat tarihi",
+   "kaliplar": [
+    "This painting dates back to",
+    "It is thought that",
+    "What makes it unique is"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 10,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "Coral Reefs in Danger",
+   "konu": "Tehlikedeki mercan resifleri",
+   "alan": "Ekoloji",
+   "kaliplar": [
+    "The reef is home to",
+    "Coral is threatened by",
+    "Coral is highly sensitive to"
+   ],
+   "ilk_surumde": true
+  },
+  {
+   "no": 11,
+   "tur": "Kampüs",
+   "seviye": "B2",
+   "baslik": "Joining a Student Club",
+   "konu": "Öğrenci kulübüne katılmak",
+   "alan": "Afiş / menü",
+   "kaliplar": [
+    "Anyone who wishes to",
+    "is open to",
+    "Don't forget to"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 12,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "Why Coffee Prices Change",
+   "konu": "Kahve fiyatları neden değişir",
+   "alan": "Ekonomi",
+   "kaliplar": [
+    "When demand rises,",
+    "Prices tend to",
+    "Farmers are likely to"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 13,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "How Children Learn to Speak",
+   "konu": "Çocuklar konuşmayı nasıl öğrenir",
+   "alan": "Dilbilim",
+   "kaliplar": [
+    "By the age of two,",
+    "Children are able to",
+    "The ability to"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 14,
+   "tur": "Kampüs",
+   "seviye": "B2",
+   "baslik": "Asking for an Extension",
+   "konu": "Ödev için ek süre istemek",
+   "alan": "E-posta",
+   "kaliplar": [
+    "Is there any chance",
+    "Could you clarify",
+    "That makes sense, so"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 15,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "The Secret of Roman Concrete",
+   "konu": "Roma betonunun sırrı",
+   "alan": "Mimarlık",
+   "kaliplar": [
+    "was made from",
+    "What made it so durable was",
+    "Compared to modern concrete,"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 16,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "Animal Camouflage",
+   "konu": "Hayvanlarda kamuflaj",
+   "alan": "Biyoloji",
+   "kaliplar": [
+    "This enables them to",
+    "Some species have developed",
+    "This strategy is particularly effective"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 17,
+   "tur": "Kampüs",
+   "seviye": "B2",
+   "baslik": "The Sports Center Is Closing",
+   "konu": "Spor merkezi kapanıyor",
+   "alan": "Duyuru",
+   "kaliplar": [
+    "will be closed for",
+    "In the meantime,",
+    "We apologize for"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 18,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "The Printing Press",
+   "konu": "Matbaa",
+   "alan": "Tarih",
+   "kaliplar": [
+    "had a profound impact on",
+    "Before the invention of",
+    "made it possible to"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 19,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "Urban Heat Islands",
+   "konu": "Kentsel ısı adaları",
+   "alan": "Çevre bilimi",
+   "kaliplar": [
+    "Cities tend to be warmer than",
+    "One way to",
+    "This is especially true"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 20,
+   "tur": "Kampüs",
+   "seviye": "B2+",
+   "baslik": "Study Abroad Information",
+   "konu": "Yurt dışı değişim bilgilendirmesi",
+   "alan": "E-posta / form",
+   "kaliplar": [
+    "Applicants must",
+    "The deadline for",
+    "Keep in mind that"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 21,
+   "tur": "Akademik",
+   "seviye": "B2+",
+   "baslik": "Why Music Moves Us",
+   "konu": "Müzik bizi neden etkiler",
+   "alan": "Müzik / Psikoloji",
+   "kaliplar": [
+    "is closely associated with",
+    "This triggers",
+    "Interestingly,"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 22,
+   "tur": "Akademik",
+   "seviye": "B2+",
+   "baslik": "How Wolves Became Dogs",
+   "konu": "Kurtlar nasıl köpek oldu",
+   "alan": "Antropoloji",
+   "kaliplar": [
+    "The earliest evidence of",
+    "are believed to have",
+    "Gradually,"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 23,
+   "tur": "Kampüs",
+   "seviye": "B2+",
+   "baslik": "A Group Project Problem",
+   "konu": "Grup projesinde sorun",
+   "alan": "Mesajlaşma",
+   "kaliplar": [
+    "The way I see it,",
+    "Would you mind if",
+    "Let's not forget that"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 24,
+   "tur": "Akademik",
+   "seviye": "B2+",
+   "baslik": "Why Ice Floats",
+   "konu": "Buz neden yüzer",
+   "alan": "Kimya",
+   "kaliplar": [
+    "Unlike most substances,",
+    "is less dense than",
+    "As a consequence,"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 25,
+   "tur": "Akademik",
+   "seviye": "B2+",
+   "baslik": "Social Media and Friendship",
+   "konu": "Sosyal medya ve arkadaşlık",
+   "alan": "Sosyoloji",
+   "kaliplar": [
+    "Critics argue that",
+    "On the other hand,",
+    "There is little evidence that"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 26,
+   "tur": "Kampüs",
+   "seviye": "C1",
+   "baslik": "Applying for an Internship",
+   "konu": "Staj başvurusu",
+   "alan": "E-posta",
+   "kaliplar": [
+    "I am writing to",
+    "I would appreciate it if",
+    "Thank you for considering"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 27,
+   "tur": "Akademik",
+   "seviye": "C1",
+   "baslik": "Moving Continents",
+   "konu": "Hareket eden kıtalar",
+   "alan": "Jeoloji",
+   "kaliplar": [
+    "is thought to be",
+    "move at a rate of",
+    "This theory accounts for"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 28,
+   "tur": "Akademik",
+   "seviye": "C1",
+   "baslik": "Dating Ancient Objects",
+   "konu": "Eski nesneleri tarihlendirme",
+   "alan": "Arkeoloji",
+   "kaliplar": [
+    "allows scientists to",
+    "is based on the fact that",
+    "can be used to determine"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 29,
+   "tur": "Kampüs",
+   "seviye": "C1",
+   "baslik": "Safety Rules in the Lab",
+   "konu": "Laboratuvarda güvenlik kuralları",
+   "alan": "Kurallar listesi",
+   "kaliplar": [
+    "Under no circumstances should you",
+    "It is your responsibility to",
+    "Failure to"
+   ],
+   "ilk_surumde": false
+  },
+  {
+   "no": 30,
+   "tur": "Akademik",
+   "seviye": "C1",
+   "baslik": "How Search Engines Rank Pages",
+   "konu": "Arama motorları sayfaları nasıl sıralar",
+   "alan": "Bilgisayar bilimi",
+   "kaliplar": [
+    "takes into account",
+    "The underlying idea is that",
+    "To put it simply,"
+   ],
+   "ilk_surumde": false
+  }
+ ]
+}
