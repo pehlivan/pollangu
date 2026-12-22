@@ -43,7 +43,7 @@ Gizlilik politikası: https://pollangu.com/gizlilik
 
 ## Diğer alanlar
 - Kategori: Eğitim
-- E-posta: hello@mentorise.net
+- E-posta: info@pollangu.com
 - Web sitesi: https://pollangu.com
 - Gizlilik politikası: https://pollangu.com/gizlilik
 - Hesap silme: https://pollangu.com/hesap-sil
