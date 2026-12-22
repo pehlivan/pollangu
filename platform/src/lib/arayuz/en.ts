@@ -323,10 +323,14 @@ export const EN: Record<string, string> = {
   "adımını bitirdin!": "step finished!",
   "kalıbını Öğren, Oku ve Yaz adımlarıyla geçtin. Şimdi sınavdaki hâlini dene: 3 soruluk Soru Turu.":
     "pattern done with Learn, Read and Write. Now try it exam-style: a 3-question Question Round.",
-  "kalıbını dört beceriyle çalıştın. Parça'da sıradaki adıma geçebilirsin.":
-    "pattern with all four skills. You can move on to the next step of the Part.",
-  "Flower'ın bitmesi için dört becerinin her birinde 8 yaprağın da dolması gerekir.":
-    "To finish the Flower, all 8 leaves must be filled in each of the four skills.",
+  "kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.":
+    "pattern with Reading, Writing and Speaking. You can move on to the next step of the Part.",
+  "Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde {n} doğru cümle yeter.":
+    "To finish the Flower, {n} correct sentences in each of Reading, Writing and Speaking are enough.",
+  "{a}: {n} doğru! 🌸": "{a}: {n} correct! 🌸",
+  "{a} adımını bitirdin!": "You finished the {a} step!",
+  "{a} adımını tekrar dene": "Try the {a} step again",
+  "Devam et ({n} cümle kaldı)": "Keep going ({n} sentences left)",
   "Flower'ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az":
     "To finish the Flower, every leaf must pass Learn and Read, and at least",
   "cümlenin de Yaz adımından geçmesi gerekir.": "sentences must pass Write.",

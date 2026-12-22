@@ -40,7 +40,7 @@ import {
 } from "@/lib/sinav/ilerleme";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { notParcalari, sinavIgnesi, type YdsNotu } from "@/lib/sinav/yds";
-import { beceriDolu } from "@/lib/sinav/toeflIlerleme";
+import { beceriDolu, beceriEsigi, esikAsildiMi } from "@/lib/sinav/toeflIlerleme";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
@@ -120,8 +120,8 @@ export type SinavDersi = {
   etiket: string;
   ilerleme: Pick<SinavIlerlemesi, "p" | "d">;
   /**
-   * TOEFL Flower'ı: dört beceri ve puansız Öğren; her becerinin 8 yaprağı gerekir (konuşma tanıma
-   * yoksa Konuşma aranmaz). Sonuçlar `kaydet` ile TOEFL ilerlemesine yazılır. Verilmezse YDS akışı.
+   * TOEFL Flower'ı: Okuma, Yazma, Konuşma ve puansız Öğren; her becerinin 4 doğru yaprağı gerekir (4. doğrudan
+   * sonra ara ekran: sıradaki beceri ya da devam; konuşma tanıma yoksa Konuşma aranmaz). Sonuçlar `kaydet` ile TOEFL ilerlemesine yazılır. Verilmezse YDS akışı.
    */
   toefl?: {
     kaydet: {
@@ -243,6 +243,9 @@ function Oyun({
   const [yazAra, setYazAra] = useState(false);
   // Bu turda Yaz'da doğru yazılan cümle sayısı (zorunlu 3 bununla sayılır).
   const [yazDogru, setYazDogru] = useState(0);
+  // TOEFL: becerinin 4. doğrusundan sonra ara ekran; "Devam et" seçilirse bu turda bir daha çıkmaz.
+  const [toeflAra, setToeflAra] = useState(false);
+  const [toeflDevam, setToeflDevam] = useState(false);
   // Oku'da zorlanılan yapraklar (Yaz'da önce gelir, etiketlenir).
   const [zorlanilan] = useState(() => (adimDurumu ? okumadaZorlanan(ilerleme.puan, cicekAnahtari(sv, kalip), N) : []));
   // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
@@ -384,10 +387,13 @@ function Oyun({
         xp + bonus,
       );
     basladi.current = true;
+    let toeflEsik = false;
     if (dogru) {
       // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez (sınavda yok).
       let tb = 0;
       if (sinav) {
+        // TOEFL: kayıttan önce bakılır (bu doğru, becerinin 4. dolu yaprağı mı).
+        toeflEsik = !!toefl && !toeflDevam && esikAsildiMi(ilerleme.puan, cicekAnahtari(sv, kalip), N, mod, i);
         const kaydet = toefl?.kaydet ?? { dogru: sinavDogru, sonuc: sinavCicekSonucu };
         kaydet.dogru(ilerlemeAnahtari(sv, kalip, o));
         kaydet.sonuc(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
@@ -438,6 +444,11 @@ function Oyun({
       sonra(() => {
         sinav.onTurBitti();
         setYazAra(true);
+      }, 1700);
+    else if (sinav && toeflEsik && idx + 1 < N)
+      sonra(() => {
+        sinav.onTurBitti();
+        setToeflAra(true);
       }, 1700);
     else if (idx + 1 >= N)
       sonra(() => {
@@ -659,6 +670,92 @@ function Oyun({
     return () => document.removeEventListener("keydown", f);
   }, []);
 
+  if (toefl && sinav && (toeflAra || bitti)) {
+    // TOEFL: becerinin 4. doğrusu (ara ekran) ya da tur sonu. Flower tamamsa Parça'ya dönülür; değilse
+    // eksik beceri önerilir (önce bu beceriden sonrakiler). Ara ekranda "Devam et" bu becerinin kalanını açar.
+    const tamam = toefl.bittiMi(konusmaYok);
+    const d = beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
+    const esik = beceriEsigi(N);
+    const eksikMi = (b: Beceri) => !(b === "speaking" && konusmaYok) && d[b] < esik;
+    const sonrakiler = beceriAdimlari.slice(beceriAdimlari.indexOf(mod) + 1);
+    const eksik = sonrakiler.find(eksikMi) ?? beceriAdimlari.find(eksikMi);
+    const kalan = N - acilan.length;
+    const beceriyeGec = (b: Beceri) => {
+      setToeflAra(false);
+      setToeflDevam(false);
+      setBitti(false);
+      setGeri(null);
+      setIdx(0);
+      setAcilan([]);
+      setDeneme(0);
+      setSira(karistir(ogeler.map((_, j) => j)));
+      setOgren(false);
+      modSec(b);
+    };
+    return (
+      <div className="gwrap kb-bitti">
+        <div className="scard" data-testid={toeflAra ? "toefl-ara" : "toefl-flower-bitti"}>
+          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
+            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
+          </div>
+          <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
+          <h2>
+            {toeflAra
+              ? tx("{a}: {n} doğru! 🌸", { a: tx(BECERI_ADI[mod]), n: esik })
+              : tx("{a} adımını bitirdin!", { a: tx(BECERI_ADI[mod]) })}
+          </h2>
+          <p>
+            {tamam ? (
+              <>
+                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
+                {tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
+              </>
+            ) : (
+              tx("Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde {n} doğru cümle yeter.", {
+                n: esik,
+              })
+            )}
+          </p>
+          {!tamam && eksik && (
+            <button className="btn" onClick={() => beceriyeGec(eksik)} data-testid="toefl-sonraki-beceri">
+              {eksik === mod
+                ? tx("{a} adımını tekrar dene", { a: tx(BECERI_ADI[eksik]) })
+                : tx("{a} adımına geç →", { a: tx(BECERI_ADI[eksik]) })}
+            </button>
+          )}
+          {tamam && (
+            <button className="btn" onClick={sinav.onGeri} data-testid="toefl-flower-geri">
+              {toefl.geriAdi}
+            </button>
+          )}
+          {toeflAra && (
+            <button
+              className="btn pink"
+              onClick={() => {
+                setToeflAra(false);
+                setToeflDevam(true);
+                setGeri(null);
+              }}
+              data-testid="toefl-devam"
+            >
+              {tx("Devam et ({n} cümle kaldı)", { n: kalan })}
+            </button>
+          )}
+          {!toeflAra && tamam && (
+            <button className="btn pink" onClick={() => beceriyeGec(mod)}>
+              {tx("Tekrar çalış")}
+            </button>
+          )}
+          {!tamam && (
+            <button className="btn ghost" onClick={sinav.onGeri} data-testid="toefl-flower-geri">
+              {toefl.geriAdi}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   if (yazAra && sinav) {
     // YDS Yaz: 3 zorunlu cümle bitti. Flower tamamsa Soru Turu'na geç ya da kalanları yaz.
     const d = ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
@@ -718,52 +815,6 @@ function Oyun({
             {kalan} {tx("cümle kaldı)")}
           </button>
           <p className="yaz-ara-not">{tx("Kalan cümleleri istediğin zaman bu Flower'dan yazabilirsin.")}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (bitti && toefl && sinav) {
-    // TOEFL: Flower'ın dört becerisinin 8'er yaprağı doluysa Flower biter; değilse eksik beceri önerilir.
-    const tamam = toefl.bittiMi(konusmaYok);
-    const d = beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
-    const eksik = beceriAdimlari.find((b) => !(b === "speaking" && konusmaYok) && d[b] < N);
-    return (
-      <div className="gwrap kb-bitti">
-        <div className="scard" data-testid="toefl-flower-bitti">
-          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
-          </div>
-          <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
-          <h2>
-            {tx(BECERI_ADI[mod])} {tx("adımını bitirdin!")}
-          </h2>
-          <p>
-            {tamam ? (
-              <>
-                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
-                {tx("kalıbını dört beceriyle çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
-              </>
-            ) : (
-              <>
-                {tx("Flower'ın bitmesi için dört becerinin her birinde 8 yaprağın da dolması gerekir.")}
-                {eksik && tx(" Sıradaki: {a}.", { a: tx(BECERI_ADI[eksik]) })}
-              </>
-            )}
-          </p>
-          {!tamam && eksik && (
-            <button className="btn" onClick={sinav.onTekrar} data-testid="toefl-sonraki-beceri">
-              {tx("{a} adımına geç →", { a: tx(BECERI_ADI[eksik]) })}
-            </button>
-          )}
-          {tamam && (
-            <button className="btn pink" onClick={sinav.onTekrar}>
-              {tx("Tekrar çalış")}
-            </button>
-          )}
-          <button className={tamam ? "btn" : "btn ghost"} onClick={sinav.onGeri} data-testid="toefl-flower-geri">
-            {toefl.geriAdi}
-          </button>
         </div>
       </div>
     );
@@ -924,7 +975,7 @@ function Oyun({
     tamam: adimDurumu
       ? adimDurumu[m as YdsAdimi]
       : toefl
-        ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= N
+        ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= beceriEsigi(N)
         : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
     kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
   }));

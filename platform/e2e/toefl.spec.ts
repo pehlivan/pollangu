@@ -56,7 +56,7 @@ test("toefl: Parça 1 Oku → kalıplar soru sonrası işaretlenir; adımlar sı
   expect(k.sinav.yds).toBeUndefined();
 });
 
-test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; beş adım sekmesi", async ({ page }) => {
+test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; dinlemesiz dört sekme", async ({ page }) => {
   await page.addInitScript(() => {
     const k = JSON.parse(localStorage.getItem("pollangu")!);
     if (!k.sinav)
@@ -68,9 +68,50 @@ test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; beş ad
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
   await expect(page.getByTestId("ogren-cumle")).toHaveText(p1.flowers[0]!.yapraklar[0]!.tam);
   await expect(page.getByTestId("kalip-kurali")).toBeVisible();
-  await expect(page.locator(".segm.bes-adim button")).toHaveCount(5);
+  await expect(page.locator(".segm button")).toHaveText(["Öğren", "Okuma", "Yazma", "Konuşma"]);
   const w = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(w).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("toefl: Okuma'da 4. doğrudan sonra ara ekran; 'Devam et' ya da sıradaki beceri (Yazma)", async ({ page }) => {
+  const f = p1.flowers[0]!;
+  const anahtar = `0|Parça 1|${f.kalip}`;
+  // Okuma'da 3 yaprak dolu: bir doğru daha 4'e tamamlar.
+  await page.addInitScript((a) => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    if (!k.sinav)
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({
+          ...k,
+          sinav: { toefl: { p: { [a]: "00000000.22200000.00000000.00000000" }, g: { 1: { o: "AAAAA" } } } },
+        }),
+      );
+  }, anahtar);
+  const cevap = new Map(f.yapraklar.map((y) => [y.turkce, y.kelime]));
+  const tumu = (s: string) => new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
+  await page.goto("/app?mod=kovan-toefl");
+  await page.getByTestId("toefl-parca-1").click();
+  await page.getByTestId("toefl-flower-1").click();
+  await page.getByRole("tab", { name: "Okuma" }).click();
+  for (let i = 0; i < 8; i++) {
+    if (await page.getByTestId("toefl-ara").isVisible()) break;
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page
+      .locator(".crowns button:not([disabled]), .ccards button:not([disabled])")
+      .filter({ has: page.locator(".cw", { hasText: tumu(cevap.get(tr)!) }) })
+      .first()
+      .click();
+    await page.waitForTimeout(1900);
+  }
+  const ara = page.getByTestId("toefl-ara");
+  await expect(ara).toContainText("Okuma: 4 doğru!");
+  await expect(page.getByTestId("toefl-devam")).toContainText("cümle kaldı");
+  await expect(page.getByTestId("toefl-sonraki-beceri")).toHaveText("Yazma adımına geç →");
+  await page.getByTestId("toefl-sonraki-beceri").click();
+  // Yazma turu baştan başlar (mobilde yazma kutusu açıkken sekmeler gizlenir).
+  await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
+  await expect(page.locator(".rbadge")).toContainText("0 / 8 Yaprak Doldu");
 });
 
 test("toefl: Dinle → Görev (yazılı konuşma, misafire ipucu kartı) → Soru Turu → Parça tamam", async ({ page }) => {

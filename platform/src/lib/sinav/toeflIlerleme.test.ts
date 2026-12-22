@@ -9,6 +9,7 @@ import {
   cevapDizisiYaz,
   cevaplanan,
   dogruSayisi,
+  esikAsildiMi,
   oranBandi,
   parcaAdimlari,
   parcaGuncelle,
@@ -16,6 +17,7 @@ import {
   siradakiParca,
   toeflBirlestir,
   toeflCoz,
+  toeflFlowerBittiMi,
   toeflTahmini,
   turlarBittiMi,
   type ToeflIlerlemesi,
@@ -99,5 +101,27 @@ describe("tahmini seviye", () => {
     expect(t.dinleme?.veri).toBe(22);
     expect(t.yazma).toMatchObject({ bant: 4, veri: 6 });
     expect(t.konusma).toMatchObject({ bant: 4.5, cefr: "B2" });
+  });
+});
+
+describe("TOEFL Flower bitişi", () => {
+  // Kayıt: "dinleme.okuma.yazma.konuşma", 8'er yaprak.
+  const p = (s: string) => ({ a: s });
+  it("Dinleme aranmaz; Okuma, Yazma, Konuşma'nın her birinde 4 doğru yaprak yeter", () => {
+    expect(toeflFlowerBittiMi(p("00000000.22220000.11110000.00002222"), "a", 8)).toBe(true);
+    expect(toeflFlowerBittiMi(p("22222222.22222222.22222222.22200000"), "a", 8)).toBe(false);
+  });
+  it("konuşma tanıma yoksa Konuşma da aranmaz", () => {
+    expect(toeflFlowerBittiMi(p("00000000.22220000.22220000.00000000"), "a", 8, true)).toBe(true);
+    expect(toeflFlowerBittiMi(p("00000000.22220000.22200000.00000000"), "a", 8, true)).toBe(false);
+  });
+  it("ara ekran: becerinin 4. dolu yaprağı ilk kez gelince", () => {
+    const k = p("00000000.22200000.00000000.00000000");
+    expect(esikAsildiMi(k, "a", 8, "reading", 5)).toBe(true);
+    // Zaten dolu yaprağı yeniden doğru cevaplamak sayıyı artırmaz.
+    expect(esikAsildiMi(k, "a", 8, "reading", 1)).toBe(false);
+    // Eşik zaten aşılmışsa yeniden çıkmaz.
+    expect(esikAsildiMi(p("00000000.22220000.00000000.00000000"), "a", 8, "reading", 6)).toBe(false);
+    expect(esikAsildiMi(k, "a", 8, "writing", 0)).toBe(false);
   });
 });

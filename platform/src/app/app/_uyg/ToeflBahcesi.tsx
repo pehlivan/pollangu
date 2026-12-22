@@ -479,7 +479,7 @@ function toeflDersi(v: ToeflVerisi) {
   return d;
 }
 
-/** TOEFL Flower'ı: Öğren (kalıbın kuralı) + dört beceri; sonuçlar yalnız TOEFL ilerlemesine. */
+/** TOEFL Flower'ı: Öğren (kalıbın kuralı) + Okuma, Yazma, Konuşma; sonuçlar yalnız TOEFL ilerlemesine. */
 export function ToeflFlower(p: {
   kayit: Kayit;
   no: number;
@@ -506,7 +506,7 @@ export function ToeflFlower(p: {
       onCicek={yok}
       onSeviye={p.onGeri}
       onKelimeBahcem={yok}
-      adimlar={["ogren", "listening", "reading", "writing", "speaking"]}
+      adimlar={["ogren", "reading", "writing", "speaking"]}
       sinav={{
         etiket: `TOEFL • Parça ${parcaNo} • Flower ${((p.no - 1) % 3) + 1} / 3`,
         ilerleme: ilerlemesi(p.kayit),

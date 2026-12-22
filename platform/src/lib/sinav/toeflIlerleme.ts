@@ -217,8 +217,47 @@ export function beceriDolu(p: CicekPuanlari | undefined, anahtar: string, n: num
 }
 
 /**
- * TOEFL Flower'ı bitti: dört becerinin her birinde 8 yaprağın hepsi doğru. Konuşma tanıma bu cihazda
- * çalışmıyorsa Konuşma aranmaz (Yazma zaten gerekir; ana Bahçe'deki `konusmaKullanilamaz` kuralı).
+ * TOEFL Flower'ının becerileri: Okuma, Yazma, Konuşma. Dinleme yok (YDS'deki gibi Öğren yeter; Parça'nın
+ * kendi Dinle adımı var).
+ */
+export const TOEFL_FLOWER_BECERILERI: readonly PuanBecerisi[] = ["reading", "writing", "speaking"];
+
+/** Bir becerinin "tamam" sayılması için gereken doğru yaprak sayısı; 4. doğrudan sonra ara ekran çıkar. */
+export const TOEFL_BECERI_ESIGI = 4;
+
+/** Becerinin eşiği (yaprak sayısı 4'ten azsa hepsi). */
+export const beceriEsigi = (n: number) => Math.min(TOEFL_BECERI_ESIGI, n);
+
+/** Bu yaprak bu beceride daha önce doğru cevaplanmış mı. */
+export function yaprakDoluMu(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  beceri: PuanBecerisi,
+  i: number,
+): boolean {
+  return (kayitCozCicek(p?.[anahtar], n).sonuc[beceri][i] ?? 0) > 0;
+}
+
+/**
+ * Bu doğru cevapla beceri eşiğe (4 doğru yaprak) ilk kez ulaşıyor mu: ara ekran ("sıradaki beceriye geç
+ * ya da devam et") bunun üzerine çıkar. Zaten dolu yaprağı yeniden doğru cevaplamak sayıyı artırmaz.
+ */
+export function esikAsildiMi(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  beceri: PuanBecerisi,
+  i: number,
+): boolean {
+  const once = beceriDolu(p, anahtar, n)[beceri];
+  const sonra = once + (yaprakDoluMu(p, anahtar, n, beceri, i) ? 0 : 1);
+  return once < beceriEsigi(n) && sonra >= beceriEsigi(n);
+}
+
+/**
+ * TOEFL Flower'ı bitti: üç becerinin (Okuma, Yazma, Konuşma) her birinde en az 4 doğru yaprak. Konuşma
+ * tanıma bu cihazda çalışmıyorsa Konuşma aranmaz (Yazma zaten gerekir; `konusmaKullanilamaz` kuralı).
  */
 export function toeflFlowerBittiMi(
   p: CicekPuanlari | undefined,
@@ -227,7 +266,7 @@ export function toeflFlowerBittiMi(
   konusmaYok = false,
 ): boolean {
   const d = beceriDolu(p, anahtar, n);
-  return PUAN_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= n);
+  return TOEFL_FLOWER_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= beceriEsigi(n));
 }
 
 /** Parça'nın 5 adımının durumu: tamam mı. */
