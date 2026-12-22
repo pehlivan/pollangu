@@ -27,7 +27,9 @@ export function KovanEkrani({
           <h2>Kovan</h2>
           <p>Çiçeklerden bal yapılan yer</p>
         </div>
-        <Image src="/img/kovan/vizi-hello.svg" alt="Vızı" width={96} height={96} unoptimized />
+        <span className="kv-yuva">
+          <Image src="/img/kovan/vizi-hello.svg" alt="Vızı" width={92} height={92} unoptimized className="kv-uc" />
+        </span>
       </div>
       <p className="kv-vizi">Bahçende açan her çiçek, kovanda bir işe yarar. Hangi peteğe girelim?</p>
       <ul className="kv-petekler">

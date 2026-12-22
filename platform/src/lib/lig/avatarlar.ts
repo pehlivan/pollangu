@@ -1,29 +1,29 @@
 /**
- * Çiçek avatarları. Hepsi markanın gülen çiçeği (pembe yapraklar, sarı yüz, teal sap) üzerine
- * kurulur; yaşa ve mesleğe göre aksesuar, saç/şapka ve küçük renk dokunuşları değişir.
- * Çizim `app/app/_uyg/Avatar.tsx` içindedir; burada yalnız liste ve seçim kuralı durur.
+ * Çiçek avatarları. Hepsi logodaki 8 yapraklı gülen çiçek (pembe yapraklar, bal sarısı yüz, turkuaz sap)
+ * üzerine kurulur; yaşa ve mesleğe göre aksesuar değişir. Çizimler `public/img/avatar/<id>.svg`
+ * (`scripts/gorsel/yerlestir.py` üretir); `zemin` SVG'deki daire zeminiyle aynıdır.
  */
 
 export type AvatarGrubu = "yas" | "meslek";
 export type AvatarTanimi = { id: string; ad: string; grup: AvatarGrubu; aciklama: string; zemin: string };
 
 export const AVATARLAR: readonly AvatarTanimi[] = [
-  { id: "pollangu", ad: "Pollangu", grup: "yas", aciklama: "Bizim çiçeğimiz", zemin: "#e3f6f8" },
-  { id: "tomurcuk", ad: "Tomurcuk", grup: "yas", aciklama: "Çocuk", zemin: "#fff1c9" },
-  { id: "filiz", ad: "Filiz", grup: "yas", aciklama: "Genç", zemin: "#e6f4e1" },
-  { id: "bilge", ad: "Bilge Çiçek", grup: "yas", aciklama: "Büyüklerimiz", zemin: "#f1e8fb" },
-  { id: "ogrenci", ad: "Öğrenci", grup: "meslek", aciklama: "Mezuniyet kepi", zemin: "#e3eefb" },
-  { id: "ogretmen", ad: "Öğretmen", grup: "meslek", aciklama: "Gözlük ve kitap", zemin: "#fdeee3" },
-  { id: "doktor", ad: "Doktor", grup: "meslek", aciklama: "Steteskop", zemin: "#e3f6f8" },
-  { id: "asci", ad: "Aşçı", grup: "meslek", aciklama: "Şef şapkası", zemin: "#fff6be" },
-  { id: "muhendis", ad: "Mühendis", grup: "meslek", aciklama: "Baret", zemin: "#fdeccf" },
-  { id: "yazilimci", ad: "Yazılımcı", grup: "meslek", aciklama: "Dizüstü", zemin: "#e2e8f5" },
-  { id: "sanatci", ad: "Sanatçı", grup: "meslek", aciklama: "Bere ve fırça", zemin: "#fde4ec" },
-  { id: "muzisyen", ad: "Müzisyen", grup: "meslek", aciklama: "Kulaklık ve nota", zemin: "#efe6fb" },
-  { id: "sporcu", ad: "Sporcu", grup: "meslek", aciklama: "Bandana ve madalya", zemin: "#e1f5ec" },
-  { id: "bahcivan", ad: "Bahçıvan", grup: "meslek", aciklama: "Hasır şapka", zemin: "#eef6d9" },
-  { id: "pilot", ad: "Pilot", grup: "meslek", aciklama: "Kaptan şapkası", zemin: "#e0f0fb" },
-  { id: "astronot", ad: "Astronot", grup: "meslek", aciklama: "Uzay kaskı", zemin: "#e6e3f7" },
+  { id: "pollangu", ad: "Pollangu", grup: "yas", aciklama: "Bizim çiçeğimiz", zemin: "#FFE3EC" },
+  { id: "tomurcuk", ad: "Tomurcuk", grup: "yas", aciklama: "Çocuk", zemin: "#FFF3C4" },
+  { id: "filiz", ad: "Filiz", grup: "yas", aciklama: "Genç", zemin: "#D8F7F3" },
+  { id: "bilge", ad: "Bilge Çiçek", grup: "yas", aciklama: "Büyüklerimiz", zemin: "#EFE6FF" },
+  { id: "ogrenci", ad: "Öğrenci", grup: "meslek", aciklama: "Mezuniyet kepi", zemin: "#DDEBFF" },
+  { id: "ogretmen", ad: "Öğretmen", grup: "meslek", aciklama: "Gözlük ve kitap", zemin: "#FFE9D6" },
+  { id: "doktor", ad: "Doktor", grup: "meslek", aciklama: "Steteskop", zemin: "#D8F7F3" },
+  { id: "asci", ad: "Aşçı", grup: "meslek", aciklama: "Şef şapkası", zemin: "#FFF3C4" },
+  { id: "muhendis", ad: "Mühendis", grup: "meslek", aciklama: "Baret", zemin: "#FFEBD2" },
+  { id: "yazilimci", ad: "Yazılımcı", grup: "meslek", aciklama: "Dizüstü", zemin: "#E3E9FF" },
+  { id: "sanatci", ad: "Sanatçı", grup: "meslek", aciklama: "Bere ve fırça", zemin: "#FFE3EC" },
+  { id: "muzisyen", ad: "Müzisyen", grup: "meslek", aciklama: "Kulaklık ve nota", zemin: "#EFE6FF" },
+  { id: "sporcu", ad: "Sporcu", grup: "meslek", aciklama: "Bandana ve top", zemin: "#D8F7F3" },
+  { id: "bahcivan", ad: "Bahçıvan", grup: "meslek", aciklama: "Hasır şapka", zemin: "#EAF7D9" },
+  { id: "pilot", ad: "Pilot", grup: "meslek", aciklama: "Kaptan şapkası", zemin: "#DDEBFF" },
+  { id: "astronot", ad: "Astronot", grup: "meslek", aciklama: "Uzay kaskı", zemin: "#3B3F78" },
 ];
 
 export const VARSAYILAN_AVATAR = "pollangu";

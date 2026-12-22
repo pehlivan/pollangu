@@ -4,49 +4,20 @@
   flex: none;
   overflow: visible;
 }
-.avatar .av-tac {
+.avatar .av-resim {
   transform-box: view-box;
-  transform-origin: 50px 44px;
+  transform-origin: 50px 50px;
 }
-.avatar .av-goz {
-  transform-box: view-box;
-  transform-origin: 50px 42px;
-}
-.av-canli .av-tac {
+.av-canli .av-resim {
   animation: av-salla 4.5s ease-in-out infinite;
-}
-.av-canli .av-goz {
-  animation: av-kirp 5s infinite;
-}
-.av-canli .av-suz {
-  animation: av-suz 3s ease-in-out infinite;
 }
 @keyframes av-salla {
   0%,
   100% {
-    transform: rotate(-5deg);
+    transform: rotate(-3deg);
   }
   50% {
-    transform: rotate(5deg);
-  }
-}
-@keyframes av-kirp {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  95% {
-    transform: scaleY(0.1);
-  }
-}
-@keyframes av-suz {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
+    transform: rotate(3deg);
   }
 }
 
@@ -474,9 +445,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .av-canli .av-tac,
-  .av-canli .av-goz,
-  .av-canli .av-suz,
+  .av-canli .av-resim,
   .lig-dag .lig-zipla,
   .lig-dag .lig-halka,
   .lig-dag .lig-gunes,
