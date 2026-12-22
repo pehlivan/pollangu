@@ -16,6 +16,7 @@ import {
   siradakiParca,
   toeflBirlestir,
   toeflCoz,
+  toeflFlowerBittiMi,
   toeflTahmini,
   turlarBittiMi,
   type ToeflIlerlemesi,
@@ -99,5 +100,18 @@ describe("tahmini seviye", () => {
     expect(t.dinleme?.veri).toBe(22);
     expect(t.yazma).toMatchObject({ bant: 4, veri: 6 });
     expect(t.konusma).toMatchObject({ bant: 4.5, cefr: "B2" });
+  });
+});
+
+describe("TOEFL Flower bitişi", () => {
+  // Kayıt: "dinleme.okuma.yazma.konuşma", 8'er yaprak.
+  const p = (s: string) => ({ a: s });
+  it("Dinleme aranmaz; Okuma, Yazma, Konuşma'nın 8 yaprağı gerekir", () => {
+    expect(toeflFlowerBittiMi(p("00000000.22222222.22222222.22222222"), "a", 8)).toBe(true);
+    expect(toeflFlowerBittiMi(p("22222222.22222222.22222222.22222220"), "a", 8)).toBe(false);
+  });
+  it("konuşma tanıma yoksa Konuşma da aranmaz", () => {
+    expect(toeflFlowerBittiMi(p("00000000.22222222.22222222.00000000"), "a", 8, true)).toBe(true);
+    expect(toeflFlowerBittiMi(p("00000000.22222222.22222220.00000000"), "a", 8, true)).toBe(false);
   });
 });

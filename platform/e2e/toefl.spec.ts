@@ -56,7 +56,7 @@ test("toefl: Parça 1 Oku → kalıplar soru sonrası işaretlenir; adımlar sı
   expect(k.sinav.yds).toBeUndefined();
 });
 
-test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; beş adım sekmesi", async ({ page }) => {
+test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; dinlemesiz dört sekme", async ({ page }) => {
   await page.addInitScript(() => {
     const k = JSON.parse(localStorage.getItem("pollangu")!);
     if (!k.sinav)
@@ -68,7 +68,7 @@ test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; beş ad
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
   await expect(page.getByTestId("ogren-cumle")).toHaveText(p1.flowers[0]!.yapraklar[0]!.tam);
   await expect(page.getByTestId("kalip-kurali")).toBeVisible();
-  await expect(page.locator(".segm.bes-adim button")).toHaveCount(5);
+  await expect(page.locator(".segm button")).toHaveText(["Öğren", "Okuma", "Yazma", "Konuşma"]);
   const w = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(w).toBeLessThanOrEqual(page.viewportSize()!.width);
 });

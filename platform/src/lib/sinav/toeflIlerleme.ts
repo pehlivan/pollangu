@@ -217,8 +217,14 @@ export function beceriDolu(p: CicekPuanlari | undefined, anahtar: string, n: num
 }
 
 /**
- * TOEFL Flower'ı bitti: dört becerinin her birinde 8 yaprağın hepsi doğru. Konuşma tanıma bu cihazda
- * çalışmıyorsa Konuşma aranmaz (Yazma zaten gerekir; ana Bahçe'deki `konusmaKullanilamaz` kuralı).
+ * TOEFL Flower'ının becerileri: Okuma, Yazma, Konuşma. Dinleme yok (YDS'deki gibi Öğren yeter; Parça'nın
+ * kendi Dinle adımı var).
+ */
+export const TOEFL_FLOWER_BECERILERI: readonly PuanBecerisi[] = ["reading", "writing", "speaking"];
+
+/**
+ * TOEFL Flower'ı bitti: üç becerinin (Okuma, Yazma, Konuşma) her birinde 8 yaprağın hepsi doğru. Konuşma
+ * tanıma bu cihazda çalışmıyorsa Konuşma aranmaz (Yazma zaten gerekir; `konusmaKullanilamaz` kuralı).
  */
 export function toeflFlowerBittiMi(
   p: CicekPuanlari | undefined,
@@ -227,7 +233,7 @@ export function toeflFlowerBittiMi(
   konusmaYok = false,
 ): boolean {
   const d = beceriDolu(p, anahtar, n);
-  return PUAN_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= n);
+  return TOEFL_FLOWER_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= n);
 }
 
 /** Parça'nın 5 adımının durumu: tamam mı. */

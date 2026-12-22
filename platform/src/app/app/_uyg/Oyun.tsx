@@ -120,7 +120,7 @@ export type SinavDersi = {
   etiket: string;
   ilerleme: Pick<SinavIlerlemesi, "p" | "d">;
   /**
-   * TOEFL Flower'ı: dört beceri ve puansız Öğren; her becerinin 8 yaprağı gerekir (konuşma tanıma
+   * TOEFL Flower'ı: Okuma, Yazma, Konuşma ve puansız Öğren; her becerinin 8 yaprağı gerekir (konuşma tanıma
    * yoksa Konuşma aranmaz). Sonuçlar `kaydet` ile TOEFL ilerlemesine yazılır. Verilmezse YDS akışı.
    */
   toefl?: {
@@ -724,7 +724,7 @@ function Oyun({
   }
 
   if (bitti && toefl && sinav) {
-    // TOEFL: Flower'ın dört becerisinin 8'er yaprağı doluysa Flower biter; değilse eksik beceri önerilir.
+    // TOEFL: Flower'ın üç becerisinin (Okuma, Yazma, Konuşma) 8'er yaprağı doluysa Flower biter; değilse eksik beceri önerilir.
     const tamam = toefl.bittiMi(konusmaYok);
     const d = beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
     const eksik = beceriAdimlari.find((b) => !(b === "speaking" && konusmaYok) && d[b] < N);
@@ -742,11 +742,11 @@ function Oyun({
             {tamam ? (
               <>
                 <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
-                {tx("kalıbını dört beceriyle çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
+                {tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
               </>
             ) : (
               <>
-                {tx("Flower'ın bitmesi için dört becerinin her birinde 8 yaprağın da dolması gerekir.")}
+                {tx("Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde 8 yaprağın da dolması gerekir.")}
                 {eksik && tx(" Sıradaki: {a}.", { a: tx(BECERI_ADI[eksik]) })}
               </>
             )}
