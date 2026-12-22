@@ -1,0 +1,144 @@
+import { expect, test } from "@playwright/test";
+import veri from "../icerik/toefl/parcalar.json" with { type: "json" };
+
+const p1 = veri.parcalar[0]!;
+const p2 = veri.parcalar[1]!;
+const on = (m: string) => [...m.matchAll(/([A-Za-z'’]*)(_+)/g)].map((x) => x[1]!);
+
+test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
+    localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
+    // Konuşma tanıma bu testte yok: Görev'de yazılı cevaba geçilir.
+    Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });
+  });
+});
+
+const kayit = (page: import("@playwright/test").Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+
+test("toefl: Kovan › Sınavlar'da TOEFL açık, IELTS yakında; derin bağlantı ana ekranı açar", async ({ page }) => {
+  await page.goto("/app?mod=kovan-toefl");
+  await expect(page.getByTestId("toefl-bahcesi")).toBeVisible();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.getByTestId("toefl-tahmin-yok")).toBeVisible();
+  await expect(page.getByText("20 Parça daha yakında")).toBeVisible();
+  await page.getByText("‹ Sınavlar").click();
+  await expect(page.getByTestId("sinav-toefl")).toContainText("10 Parça · dört beceri · B1 ve üstü için");
+  await expect(page.getByTestId("sinavlar").getByText("IELTS")).toBeVisible();
+});
+
+test("toefl: Parça 1 Oku → kalıplar soru sonrası işaretlenir; adımlar sırayla açılır; XP değişmez", async ({
+  page,
+}) => {
+  await page.goto("/app?mod=kovan-toefl");
+  await page.getByTestId("toefl-devam").click();
+  await expect(page.getByTestId("toefl-adim-dinle")).toBeDisabled();
+  await page.getByTestId("toefl-adim-oku").click();
+  await expect(page.locator("mark.tf-kalip")).toHaveCount(0);
+  await page.getByTestId("toefl-sorulara-gec").click();
+  for (const q of p1.oku.sorular) {
+    await page.locator(`.sb-sik[data-sik="${q.dogru}"]`).click();
+    await expect(page.locator(".sb-sik.dogru")).toHaveCount(1);
+    await page.getByTestId("toefl-devam-soru").click();
+  }
+  await expect(page.getByTestId("toefl-sonuc-ozet")).toHaveText("5/5");
+  await expect(page.locator("mark.tf-kalip").first()).toBeVisible();
+  await page.getByTestId("toefl-parcaya-don").click();
+  await expect(page.getByTestId("toefl-flower-1")).toBeEnabled();
+  await expect(page.getByTestId("toefl-adim-dinle")).toBeDisabled();
+  const k = await kayit(page);
+  expect(k.xp).toBe(20);
+  expect(k.sinav.toefl.g["1"].o).toBe(p1.oku.sorular.map((q) => q.dogru).join(""));
+  expect(k.sinav.yds).toBeUndefined();
+});
+
+test("toefl: Flower Öğren ile açılır, kalıbın kuralı görünür; beş adım sekmesi", async ({ page }) => {
+  await page.addInitScript(() => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    if (!k.sinav)
+      localStorage.setItem("pollangu", JSON.stringify({ ...k, sinav: { toefl: { g: { 1: { o: "AAAAA" } } } } }));
+  });
+  await page.goto("/app?mod=kovan-toefl");
+  await page.getByTestId("toefl-parca-1").click();
+  await page.getByTestId("toefl-flower-1").click();
+  await expect(page.getByTestId("ogren-adimi")).toBeVisible();
+  await expect(page.getByTestId("ogren-cumle")).toHaveText(p1.flowers[0]!.yapraklar[0]!.tam);
+  await expect(page.getByTestId("kalip-kurali")).toBeVisible();
+  await expect(page.locator(".segm.bes-adim button")).toHaveCount(5);
+  const w = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(w).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("toefl: Dinle → Görev (yazılı konuşma, misafire ipucu kartı) → Soru Turu → Parça tamam", async ({ page }) => {
+  await page.addInitScript(() => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    if (!k.sinav)
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ ...k, sinav: { toefl: { b: { 1: 1, 2: 1, 3: 1 }, g: { 1: { o: "AAAAA" } } } } }),
+      );
+  });
+  await page.goto("/app?mod=kovan-toefl");
+  await page.getByTestId("toefl-parca-1").click();
+  await page.getByTestId("toefl-adim-dinle").click();
+  await expect(page.getByTestId("toefl-metin")).toHaveCount(0);
+  await page.getByTestId("toefl-sorulara-gec").click();
+  for (const q of p1.dinle.sorular) {
+    await page.locator(`.sb-sik[data-sik="${q.dogru}"]`).click();
+    await page.getByTestId("toefl-devam-soru").click();
+  }
+  await page.getByTestId("toefl-metni-goster").click();
+  await expect(page.getByTestId("toefl-metin")).toBeVisible();
+  await page.getByTestId("toefl-parcaya-don").click();
+
+  await page.getByTestId("toefl-adim-gorev").click();
+  await expect(page.getByTestId("toefl-ipucu")).toBeVisible();
+  await expect(page.getByTestId("toefl-geri-bildirim-al")).toHaveCount(0);
+  for (let i = 0; i < 4; i++) {
+    await page.getByTestId("toefl-konus-basla").click();
+    await page.getByTestId("toefl-konus-yazi").fill("This process is known as teamwork.");
+    await page.getByTestId("toefl-konus-bitir").click();
+    await page.getByTestId("toefl-konus-sonraki").click();
+  }
+  await expect(page.getByTestId("toefl-yaz")).toBeVisible();
+  await expect(page.getByTestId("toefl-model")).toHaveCount(0);
+  await expect(page.getByTestId("toefl-yaz-bitir")).toBeDisabled();
+  await page.getByTestId("toefl-yaz-yazi").fill(Array(25).fill("idea").join(" "));
+  await expect(page.getByTestId("toefl-kelime")).toHaveText("25 kelime · hedef 100+");
+  await page.getByTestId("toefl-model-goster").click();
+  await expect(page.getByTestId("toefl-model")).toBeVisible();
+  await page.getByTestId("toefl-yaz-bitir").click();
+
+  await page.getByTestId("toefl-adim-tur").click();
+  for (const t of p1.soru_turu) {
+    const o = on(t.harf_tamamla.metin);
+    for (let i = 0; i < o.length; i++)
+      await page.getByTestId(`toefl-harf-${i}`).fill(t.harf_tamamla.cevaplar[i]!.slice(o[i]!.length).toUpperCase());
+    await page.getByTestId("toefl-kontrol").click();
+    await expect(page.getByText("Doğru! 🌸")).toBeVisible();
+    await page.getByTestId("toefl-devam-soru").click();
+    // Cümle Kur: yanlış sıra (ters) → "Bu sefer olmadı", doğrusu gösterilir.
+    const n = t.cumle_kur.parcalar.length;
+    for (let i = n - 1; i >= 0; i--) await page.getByTestId(`toefl-parcacik-${i}`).click();
+    await page.getByTestId("toefl-kontrol").click();
+    await page.getByTestId("toefl-devam-soru").click();
+    await page.locator(`.sb-sik[data-sik="${t.cevabi_sec.dogru}"]`).click();
+    await page.getByTestId("toefl-devam-soru").click();
+  }
+  const po = on(p1.parca_turu.metin);
+  for (let i = 0; i < 10; i++)
+    await page.getByTestId(`toefl-harf-${i}`).fill(p1.parca_turu.cevaplar[i]!.slice(po[i]!.length));
+  await page.getByTestId("toefl-kontrol").click();
+  await expect(page.getByTestId("toefl-parca-turu-sonuc")).toHaveText("10/10 doğru");
+  await page.getByTestId("toefl-parca-turu-bitir").click();
+  await expect(page.getByTestId("toefl-tur-ozet")).toContainText("Parça Turu 10/10");
+  const k = await kayit(page);
+  expect(k.xp).toBe(20);
+  expect(k.sinav.toefl.g["1"].t).toBeGreaterThan(0);
+  await page.getByTestId("toefl-siradaki-parca").click();
+  await expect(page.getByTestId("toefl-siradaki")).toContainText(`Parça ${p2.no}`);
+});
