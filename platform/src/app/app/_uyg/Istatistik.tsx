@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { BECERI_ADI } from "@/lib/uygulama/beceri";
@@ -31,12 +32,12 @@ export function IstatistikKarti({ kayit, onAc }: { kayit: Kayit; onAc: () => voi
         📊
       </span>
       <span>
-        <small>MY PROGRESS</small>
-        <b>İstatistiklerim</b>
+        <small>{tx("MY PROGRESS")}</small>
+        <b>{tx("İstatistiklerim")}</b>
       </span>
       <span className="kb-profil-say">
         <b>{sayi(hafta)}</b>
-        <small>XP / 7 gün</small>
+        <small>{tx("XP / 7 gün")}</small>
       </span>
     </button>
   );

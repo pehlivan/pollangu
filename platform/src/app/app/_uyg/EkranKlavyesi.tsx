@@ -1,5 +1,7 @@
 "use client";
 
+import { TURKCE_HARFLER } from "@/lib/icerik/enTr";
+import { tx } from "@/lib/arayuz/dil";
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { fizikselHarf, type KlavyeDuzeni } from "@/lib/uygulama/ekranKlavyesi";
 
@@ -134,7 +136,7 @@ export function EkranKlavyesi(p: { duzen: KlavyeDuzeni; dil: string; girdi: RefO
             onMouseDown={odakKoru}
             onClick={() => setIsaretler(!isaretler)}
           >
-            Harekeler
+            {tx("Harekeler")}
           </button>
         )}
         <button
@@ -144,12 +146,12 @@ export function EkranKlavyesi(p: { duzen: KlavyeDuzeni; dil: string; girdi: RefO
           onMouseDown={odakKoru}
           onClick={() => yaz(" ")}
         >
-          boşluk
+          {tx("boşluk")}
         </button>
         <button
           type="button"
           className="ek-tus ek-yan"
-          aria-label="Sil"
+          aria-label={tx("Sil")}
           onPointerDown={odakKoru}
           onMouseDown={odakKoru}
           onClick={sil}
@@ -158,8 +160,33 @@ export function EkranKlavyesi(p: { duzen: KlavyeDuzeni; dil: string; girdi: RefO
         </button>
       </div>
       <p className="ek-ipucu">
-        Bilgisayar klavyenle de yazabilirsin: tuşlar {p.duzen.fizikselAd} düzene göre harf yazar.
+        {tx("Bilgisayar klavyenle de yazabilirsin: tuşlar")} {p.duzen.fizikselAd} {tx("düzene göre harf yazar.")}
       </p>
+    </div>
+  );
+}
+
+/**
+ * Türkçe harf şeridi (İngilizce → Türkçe kursu): İngilizce klavyede olmayan ç ğ ı İ ö ş ü yazı kutusunun
+ * altında. Telefon klavyesi açık kalır; harfler imlecin olduğu yere girer. Cevap kontrolü bu harfler
+ * olmadan da doğru sayar, şerit doğru yazmak isteyene kolaylıktır.
+ */
+export function TurkceHarfSeridi({ girdi }: { girdi: RefObject<HTMLInputElement | null> }) {
+  const yaz = (h: string) => {
+    const el = girdi.current;
+    if (!el) return;
+    const bas = el.selectionStart ?? el.value.length;
+    el.setRangeText(h, bas, el.selectionEnd ?? bas, "end");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    if (document.activeElement !== el) el.focus();
+  };
+  return (
+    <div className="tr-harfler" role="group" aria-label={tx("Türkçe harfler")}>
+      {TURKCE_HARFLER.map((h) => (
+        <button key={h} type="button" lang="tr" onMouseDown={(e) => e.preventDefault()} onClick={() => yaz(h)}>
+          {h}
+        </button>
+      ))}
     </div>
   );
 }

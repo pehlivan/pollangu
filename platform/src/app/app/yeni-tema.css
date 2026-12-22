@@ -352,3 +352,58 @@
   line-height: 1;
   color: var(--murekkep);
 }
+
+/* Türkçe harf şeridi (İngilizce → Türkçe kursu), yazı kutusunun altında. */
+.pl-uyg .tr-harfler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.pl-uyg .tr-harfler button {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(23, 63, 74, 0.16);
+  background: #fff;
+  color: #173f4a;
+  font: 700 18px/1 var(--font-govde, inherit);
+  cursor: pointer;
+}
+.pl-uyg .tr-harfler button:active {
+  background: #ffd23f;
+}
+
+/* Kalıbın kısa kuralı (İngilizce → Türkçe kursu), çiçeği tanırken. */
+.pl-uyg .kural-notu {
+  margin: 10px auto 0;
+  gap: 6px;
+  padding: 12px 16px 14px;
+  box-shadow: 0 6px 18px rgb(23 63 74 / 0.12);
+}
+.pl-uyg .kural-notu h3 {
+  font-size: 1rem;
+}
+
+/* Karşılamada arayüz dili düğmesi (English · learn Turkish / Türkçe). */
+.pl-uyg .krs-dil {
+  justify-self: center;
+  align-self: center;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  border: 1.5px solid rgba(23, 63, 74, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #173f4a;
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+}
+.pl-uyg .tcard .lbtn.kural-ac[aria-pressed="true"] {
+  background: #ffd23f;
+}
+.pl-uyg .tcard .lbtn.kural-ac {
+  padding: 8px 10px;
+  font-size: 1rem;
+  margin-left: -6px;
+}

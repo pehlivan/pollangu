@@ -14,6 +14,8 @@ export function normalize(s: string): string {
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
       .replace(/\uE000/g, "й")
+      // Türkçe: noktasız ı da i sayılır (İngilizce klavyede ı yok; ç ğ ö ş ü zaten aksan gibi atılır).
+      .replace(/ı/g, "i")
       // Arapça: harekeler, tatvil ve hemze/med işaretleri karşılaştırmada yok sayılır (أ إ آ → ا);
       // ة/ه ve ى/ي karışıklığı da hata sayılmaz. Ekranda harekeler olduğu gibi kalır.
       .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")

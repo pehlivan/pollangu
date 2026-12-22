@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import { useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { rozetBul, rozetGorseli } from "@/lib/rozet/rozet";
@@ -33,12 +34,12 @@ export function RozetlerKarti({ kayit, onAc }: { kayit: Kayit; onAc: () => void 
         🏅
       </span>
       <span>
-        <small>BADGES</small>
-        <b>Rozetler</b>
+        <small>{tx("BADGES")}</small>
+        <b>{tx("Rozetler")}</b>
       </span>
       <span className="kb-profil-say">
         <b>{kazanilanSayisi(kayit.rozet, kayit.lang || "en")}</b>
-        <small>rozet</small>
+        <small>{tx("rozet")}</small>
       </span>
     </button>
   );

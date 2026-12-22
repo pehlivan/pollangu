@@ -1,5 +1,6 @@
 "use client";
 
+import { arayuzDili, tx, yerel } from "@/lib/arayuz/dil";
 import Image from "next/image";
 import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
@@ -57,7 +58,7 @@ import {
 } from "./ses";
 import { seviyeYukle } from "./icerik";
 import { CicekKelimeleri } from "./KelimeBahcem";
-import { EkranKlavyesi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
+import { EkranKlavyesi, TurkceHarfSeridi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
 import { klavyeDuzeni } from "@/lib/uygulama/ekranKlavyesi";
 import {
   DINLENDI_YEDEK_MS,
@@ -259,6 +260,13 @@ function Oyun({
       : null,
   );
   const [dinlenen, setDinlenen] = useState<number[]>([]);
+  // Kalıbın kuralı (İngilizce → Türkçe kursu): yeni çiçekte ilk cevaba kadar açık, sonra "📘" ile açılır.
+  // Kart, açıldığı andaki geri bildirim değişene (sıradaki cevaba) kadar görünür.
+  const [kural, setKural] = useState<{ acik: boolean; geri: Geri | null }>(() => ({
+    acik: !!kalip.not && kalipBitenSayisi(ilerleme, sv, kalip) === 0,
+    geri: null,
+  }));
+  const kuralAcik = kural.acik && kural.geri === geri;
   const [secili, setSecili] = useState<number | null>(null);
   const [kapaniyor, setKapaniyor] = useState(false);
   // Uzun basınca okunuşu gösterilen chip / konuşma cümlesi (XP'ye dokunmaz).
@@ -392,7 +400,7 @@ function Oyun({
         ok: false,
         s: tam,
         // Hangi cümlenin doğrusu olduğu yazılır: sıradaki cümle hemen gelir, cevap onunkiyle karışmasın.
-        m: `“${o.ceviri}” cümlesinin doğrusu bu. Sıradaki cümleye geçelim.`,
+        m: tx("“{ceviri}” cümlesinin doğrusu bu. Sıradaki cümleye geçelim.", { ceviri: o.ceviri }),
         xp: ceza ? -ceza : undefined,
         okunus: o.okunus,
         alt: o.alternatif,
@@ -500,7 +508,7 @@ function Oyun({
     else {
       const ceza = yanlisCeza();
       setDeneme(deneme + 1);
-      setGeri({ ok: false, s: "", m: "Bu değil, tekrar dene.", xp: ceza ? -ceza : undefined, igne });
+      setGeri({ ok: false, s: "", m: tx("Bu değil, tekrar dene."), xp: ceza ? -ceza : undefined, igne });
       setYanlis(i);
       sonra(() => setYanlis(null), 400);
     }
@@ -533,10 +541,13 @@ function Oyun({
       s: "",
       m:
         duyulan === undefined
-          ? "Neredeyse! Bir kez daha dene."
+          ? tx("Neredeyse! Bir kez daha dene.")
           : duyulan
-            ? `Duyduğum: “${duyulan}”. ${kac === 1 ? "İşaretli kelime" : "İşaretli kelimeler"} tutmadı; 🐢 ile yavaş dinleyip bir kez daha söyle.`
-            : "Hiçbir şey duyamadım. 🐢 ile yavaş dinleyip bir kez daha söyle.",
+            ? tx("Duyduğum: “{duyulan}”. {b} tutmadı; 🐢 ile yavaş dinleyip bir kez daha söyle.", {
+                duyulan,
+                b: kac === 1 ? tx("İşaretli kelime") : tx("İşaretli kelimeler"),
+              })
+            : tx("Hiçbir şey duyamadım. 🐢 ile yavaş dinleyip bir kez daha söyle."),
       xp: ceza ? -ceza : undefined,
       fark,
       igne,
@@ -562,7 +573,7 @@ function Oyun({
       onayZamani.current = 0;
       setOnayOkunuyor(false);
     }
-    setGeri({ ok: true, s: "", m: "Mikrofon açılıyor…" });
+    setGeri({ ok: true, s: "", m: tx("Mikrofon açılıyor…") });
     dinle(
       ses,
       (alt) => {
@@ -578,7 +589,7 @@ function Oyun({
         if (konusmaHatasiKaydet(kod)) setKonusmaYok(true);
         setGeri({ ok: false, s: "", m: tanimaHataMesaji(kod) });
       },
-      () => setGeri({ ok: true, s: "", m: "🎙️ Dinliyorum… şimdi söyle." }),
+      () => setGeri({ ok: true, s: "", m: tx("🎙️ Dinliyorum… şimdi söyle.") }),
     );
   };
 
@@ -587,7 +598,9 @@ function Oyun({
       setGeri({
         ok: false,
         s: "",
-        m: "Bu tarayıcı konuşma tanımayı desteklemiyor. Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.",
+        m: tx(
+          "Bu tarayıcı konuşma tanımayı desteklemiyor. Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.",
+        ),
       });
       return;
     }
@@ -631,32 +644,40 @@ function Oyun({
     return (
       <div className="gwrap kb-bitti">
         <div className="scard yaz-ara" data-testid="yds-yaz-bitti">
-          <ol className="yaz-adimlar" aria-label="Adımlar">
-            <li className={d.ogren ? "tamam" : ""}>Öğren{d.ogren && " ✓"}</li>
-            <li className={d.reading ? "tamam" : ""}>Oku{d.reading && " ✓"}</li>
+          <ol className="yaz-adimlar" aria-label={tx("Adımlar")}>
+            <li className={d.ogren ? "tamam" : ""}>
+              {tx("Öğren")}
+              {d.ogren && " ✓"}
+            </li>
+            <li className={d.reading ? "tamam" : ""}>
+              {tx("Oku")}
+              {d.reading && " ✓"}
+            </li>
             <li className="tamam">
-              Yaz {yazZorunlu}/{yazZorunlu}
+              {tx("Yaz")} {yazZorunlu}/{yazZorunlu}
             </li>
           </ol>
           <Image
             src="/img/kovan/vizi-cheer.svg"
-            alt="Vızı tebrik ediyor"
+            alt={tx("Vızı tebrik ediyor")}
             width={120}
             height={120}
             unoptimized
             style={{ margin: "0 auto" }}
           />
-          <h2>{yazZorunlu} cümleyi yazdın!</h2>
+          <h2>
+            {yazZorunlu} {tx("cümleyi yazdın!")}
+          </h2>
           {tamam ? (
             <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-yaz-soru-turu">
-              Sonraki aşamaya geç: Soru Turu
+              {tx("Sonraki aşamaya geç: Soru Turu")}
             </button>
           ) : (
             // Eksik adım başka bir adımsa (ör. Oku) oraya; şu anki adımı (Yaz) önermez.
             eksik &&
             eksik !== mod && (
               <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
-                {`${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →`}
+                {tx("{a} adımına geç →", { a: YDS_ADIM_ADI[eksik as YdsAdimi] })}
               </button>
             )
           )}
@@ -669,9 +690,10 @@ function Oyun({
             }}
             data-testid="yds-yaz-hepsi"
           >
-            Hepsini yaz ({kalan} cümle kaldı)
+            {tx("Hepsini yaz (")}
+            {kalan} {tx("cümle kaldı)")}
           </button>
-          <p className="yaz-ara-not">Kalan cümleleri istediğin zaman bu Flower&apos;dan yazabilirsin.</p>
+          <p className="yaz-ara-not">{tx("Kalan cümleleri istediğin zaman bu Flower'dan yazabilirsin.")}</p>
         </div>
       </div>
     );
@@ -689,38 +711,40 @@ function Oyun({
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
             <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
           </div>
-          <div className="eyebrow">{tamam ? "FLOWER TAMAM! 🌸" : "ADIM BİTTİ"}</div>
-          <h2>{adimAdi} adımını bitirdin!</h2>
+          <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
+          <h2>
+            {adimAdi} {tx("adımını bitirdin!")}
+          </h2>
           <p>
             {tamam ? (
               <>
-                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbını Öğren, Oku ve Yaz adımlarıyla geçtin. Şimdi
-                sınavdaki hâlini dene: 3 soruluk Soru Turu.
+                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
+                {tx("kalıbını Öğren, Oku ve Yaz adımlarıyla geçtin. Şimdi sınavdaki hâlini dene: 3 soruluk Soru Turu.")}
               </>
             ) : (
               <>
-                Flower&apos;ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az {yazZorunlu} cümlenin de Yaz
-                adımından geçmesi gerekir.
-                {eksik && ` Sıradaki: ${YDS_ADIM_ADI[eksik as YdsAdimi]}.`}
+                {tx("Flower'ın bitmesi için her yaprağın Öğren ve Oku adımlarından, en az")} {yazZorunlu}{" "}
+                {tx("cümlenin de Yaz adımından geçmesi gerekir.")}
+                {eksik && tx(" Sıradaki: {a}.", { a: YDS_ADIM_ADI[eksik as YdsAdimi] })}
               </>
             )}
           </p>
           {tamam ? (
             <button className="btn" onClick={sinav.onSoruTuru} data-testid="yds-soru-turuna-gec">
-              Soru Turu&apos;na geç →
+              {tx("Soru Turu'na geç →")}
             </button>
           ) : (
             <button className="btn" onClick={sinav.onTekrar} data-testid="yds-sonraki-adim">
-              {eksik ? `${YDS_ADIM_ADI[eksik as YdsAdimi]} adımına geç →` : "Devam et →"}
+              {eksik ? tx("{a} adımına geç →", { a: YDS_ADIM_ADI[eksik as YdsAdimi] }) : tx("Devam et →")}
             </button>
           )}
           {tamam && (
             <button className="btn pink" onClick={sinav.onTekrar}>
-              Tekrar çalış
+              {tx("Tekrar çalış")}
             </button>
           )}
           <button className="btn ghost" onClick={sinav.onGeri}>
-            YDS Bahçesi&apos;ne dön
+            {tx("YDS Bahçesi'ne dön")}
           </button>
         </div>
       </div>
@@ -740,55 +764,68 @@ function Oyun({
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
             <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
           </div>
-          <div className="eyebrow">{durum.tam ? "TAM AÇTI! 🌸✨" : durum.acti ? "ÇİÇEK AÇTI! 🌸" : "TUR BİTTİ"}</div>
-          <h2>{durum.acti ? "You've completed this flower!" : `${BECERI_ADI[mod]} turunu bitirdin!`}</h2>
+          <div className="eyebrow">
+            {durum.tam ? tx("TAM AÇTI! 🌸✨") : durum.acti ? tx("ÇİÇEK AÇTI! 🌸") : tx("TUR BİTTİ")}
+          </div>
+          <h2>
+            {durum.acti
+              ? tx("You've completed this flower!")
+              : tx("{beceri} turunu bitirdin!", { beceri: tx(BECERI_ADI[mod]) })}
+          </h2>
           <p>
-            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b> kalıbındaki {N} yaprağı {BECERI_ADI[mod].toLowerCase()} ile
-            geçtin.
+            <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
+            {tx("kalıbındaki {n} yaprağı {beceri} ile geçtin.", {
+              n: N,
+              beceri: tx(BECERI_ADI[mod]).toLocaleLowerCase(yerel()),
+            })}
           </p>
           <div className="stats" style={{ gridTemplateColumns: "1fr 1fr" }}>
             <div className="st t1">
-              <small>KAZANILAN XP</small>
+              <small>{tx("KAZANILAN XP")}</small>
               <b>{kazanc < 0 ? `−${-kazanc}` : `+${kazanc}`}</b>
             </div>
             <div className="st t2">
-              <small>TOPLAM XP</small>
+              <small>{tx("TOPLAM XP")}</small>
               <b>{kayit.xp}</b>
             </div>
           </div>
           <Yapraklar durum={durum} />
           {tamBonus > 0 && (
             <div className="yp-mesaj ok" data-testid="tam-bonus">
-              ✨ Çiçek tam açtı: +{tamBonus} bonus XP!
+              {tx("✨ Çiçek tam açtı: +")}
+              {tamBonus} {tx("bonus XP!")}
             </div>
           )}
           {!durum.acti && <div className="yp-mesaj">{eksikMesaji(durum, sonrakiVar, konusmaYok)}</div>}
           {durum.acti && !durum.tam && (
             <div className="yp-mesaj">
-              {durum.tamEsik - durum.toplam} XP daha toplarsan çiçek tam açar: +{TAM_BONUSU} bonus.
+              {tx("{xp} XP daha toplarsan çiçek tam açar: +{bonus} bonus.", {
+                xp: durum.tamEsik - durum.toplam,
+                bonus: TAM_BONUSU,
+              })}
             </div>
           )}
           {sonraki && (
             <button className="btn" onClick={() => onCicek(k + 1)}>
-              Sonraki çiçek →
+              {tx("Sonraki çiçek →")}
             </button>
           )}
           {!sonraki && sonrakiVar && (
             <button className="btn kilitli" disabled data-testid="sonraki-kilitli">
-              🔒 Sonraki çiçek
+              {tx("🔒 Sonraki çiçek")}
             </button>
           )}
           {oneri ? (
             <button className="btn pink" onClick={() => onCicek(k)} data-testid="beceri-devam">
-              {BECERI_ADI[oneri]} ile devam et
+              {tx("{beceri} ile devam et", { beceri: tx(BECERI_ADI[oneri]) })}
             </button>
           ) : (
             <button className="btn pink" onClick={() => onCicek(k)}>
-              Tekrar oyna
+              {tx("Tekrar oyna")}
             </button>
           )}
           <button className="btn ghost" onClick={onSeviye}>
-            Bahçeye dön
+            {tx("Bahçeye dön")}
           </button>
         </div>
         <CicekKelimeleri
@@ -808,7 +845,7 @@ function Oyun({
   const durumSimdi = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
   const sekmeler = adimlar.map((m, i) => ({
     m,
-    ad: adimDurumu ? `${i + 1} · ${YDS_ADIM_ADI[m as YdsAdimi]}` : BECERI_ADI[m as Beceri],
+    ad: adimDurumu ? `${i + 1} · ${YDS_ADIM_ADI[m as YdsAdimi]}` : tx(BECERI_ADI[m as Beceri]),
     on: m === "ogren" ? ogren : !ogren && m === mod,
     tamam: adimDurumu ? adimDurumu[m as YdsAdimi] : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
     kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
@@ -844,7 +881,7 @@ function Oyun({
   const secmeli = !tanisma && bitmedi && (mod === "reading" || mod === "listening");
   const kalipSeridi = (
     <p className="kalip-serit" lang={dil}>
-      <small>KALIP</small>
+      <small>{tx("KALIP")}</small>
       {kalip.kalip.includes("…") ? (
         kalip.kalip
       ) : (
@@ -872,22 +909,29 @@ function Oyun({
     <div className="oyun2">
       <div className="o2-ust">
         <div className="rbadge">
-          {sinav ? sinav.etiket : `${seviye.ad} • Çiçek ${k + 1} / ${seviye.kaliplar.length}`} <i>•</i>{" "}
+          {sinav
+            ? sinav.etiket
+            : tx("{ad} • Çiçek {b} / {length}", { ad: tx(seviye.ad), b: k + 1, length: seviye.kaliplar.length })}{" "}
+          <i>•</i>{" "}
           {tanisma
-            ? `${dinlenen.length} / ${N} Yaprak Dinlendi`
+            ? tx("{a} / {N} Yaprak Dinlendi", { a: dinlenen.length, N })
             : ogren
-              ? `${Math.min(ogrenSira + 1, N)} / ${N} Cümle`
+              ? tx("{a} / {N} Cümle", { a: Math.min(ogrenSira + 1, N), N })
               : yazModu && !yazHepsi && yazDogru < yazZorunlu
-                ? `Yaz · ${Math.min(yazDogru, yazZorunlu)} / ${yazZorunlu} zorunlu cümle`
-                : `${acilan.length} / ${N} Yaprak Doldu`}
+                ? tx("Yaz · {a} / {yazZorunlu} zorunlu cümle", { a: Math.min(yazDogru, yazZorunlu), yazZorunlu })
+                : tx("{a} / {N} Yaprak Doldu", { a: acilan.length, N })}
         </div>
-        <h1 className="gtitle">{tanisma ? "Çiçeği tanı" : "Fill the flower"}</h1>
+        <h1 className="gtitle">{tanisma ? tx("Çiçeği tanı") : tx("Fill the flower")}</h1>
         <p className="gsub">
-          {tanisma ? "Yapraklara dokun, dinle" : ogren ? "Cümleleri sırayla gör, kalıbı tanı" : ALT_BASLIK[mod]}
+          {tanisma
+            ? tx("Yapraklara dokun, dinle")
+            : ogren
+              ? tx("Cümleleri sırayla gör, kalıbı tanı")
+              : tx(ALT_BASLIK[mod])}
         </p>
         {yazModu && !ogren && idx === 0 && zorlanilan.length > 0 && (
           <p className="yaz-bilgi" data-testid="yaz-once-yanlis">
-            Önce yanlış yaptıkların gelir
+            {tx("Önce yanlış yaptıkların gelir")}
           </p>
         )}
         {!tanisma && !ogren && (
@@ -895,7 +939,7 @@ function Oyun({
             <div>
               {yazModu && bitmedi && zorlanilan.includes(sira[idx]!) && (
                 <p className="yaz-zor" data-testid="yaz-zorlandigin">
-                  Oku&apos;da zorlandığın cümle
+                  {tx("Oku'da zorlandığın cümle")}
                 </p>
               )}
               {simdiki.karsi && bitmedi && (
@@ -903,25 +947,42 @@ function Oyun({
                   💬 {simdiki.karsi}
                 </p>
               )}
-              <small>{gizli ? "DİNLE" : "HEDEF ANLAM (TÜRKÇE)"}</small>
+              <small>{gizli ? tx("DİNLE") : tx("HEDEF ANLAM (TÜRKÇE)")}</small>
               <p className={simdiki.ceviri.length > 38 ? "sm" : ""} data-testid="hedef">
-                {!bitmedi ? "Tüm yapraklar açıldı! 🌸" : gizli ? "Cümleyi dinle ve seç" : simdiki.ceviri}
+                {!bitmedi ? tx("Tüm yapraklar açıldı! 🌸") : gizli ? tx("Cümleyi dinle ve seç") : simdiki.ceviri}
               </p>
             </div>
             {okumaSesi && (
               <>
-                <button className="lbtn" onClick={dinlet} aria-label="Dinle">
+                <button className="lbtn" onClick={dinlet} aria-label={tx("Dinle")}>
                   <span className="bars">
                     <i />
                     <i />
                     <i />
                   </span>
-                  <span className="lbtn-yazi">Listen</span>
+                  <span className="lbtn-yazi">{tx("Listen")}</span>
                 </button>
-                <button className="lbtn yavas" onClick={yavasDinlet} aria-label="Yavaş dinle" title="Yavaş dinle">
+                <button
+                  className="lbtn yavas"
+                  onClick={yavasDinlet}
+                  aria-label={tx("Yavaş dinle")}
+                  title={tx("Yavaş dinle")}
+                >
                   🐢
                 </button>
               </>
+            )}
+            {kalip.not && (
+              <button
+                type="button"
+                className="lbtn kural-ac"
+                aria-pressed={kuralAcik}
+                aria-label={tx("Kalıbın kuralı")}
+                title={tx("Kalıbın kuralı")}
+                onClick={() => setKural({ acik: !kuralAcik, geri })}
+              >
+                📘
+              </button>
             )}
           </div>
         )}
@@ -934,12 +995,12 @@ function Oyun({
                 role="tab"
                 aria-selected={on}
                 disabled={kilitli}
-                title={kilitli ? "Önce Öğren adımındaki 8 cümleyi gör" : undefined}
+                title={kilitli ? tx("Önce Öğren adımındaki 8 cümleyi gör") : undefined}
                 onClick={() => adimSec(m)}
               >
                 {ad}
                 {tamam && (
-                  <span className="segm-tik" aria-label="yaprak dolu">
+                  <span className="segm-tik" aria-label={tx("yaprak dolu")}>
                     ✓
                   </span>
                 )}
@@ -971,6 +1032,7 @@ function Oyun({
               <Cicek
                 kalip={kalip.kalip}
                 konu={grupBasligi(kalip.grup)}
+                konuDil={paket.kaynakDil}
                 dil={dil}
                 n={N}
                 hedef={tanisma ? -1 : bitmedi ? slot[idx]! : -1}
@@ -991,15 +1053,16 @@ function Oyun({
                 onGobek={bitti || !tanismaVarMi(dil) ? undefined : gobekTikla}
                 gobekEtiket={
                   tanisma === "ilk" && dinlenen.length >= TANISMA_ATLA_ESIGI
-                    ? "▶ Başla"
+                    ? tx("▶ Başla")
                     : tanisma === "tekrar"
-                      ? "↩ Dön"
+                      ? tx("↩ Dön")
                       : undefined
                 }
               />
             </div>
             <div className="fcard" aria-live="polite">
               {tanisma && secili !== null && <TanismaKarti kalip={kalip} o={ogeler[secili]!} dil={dil} yon={yon} />}
+              {kalip.not && (tanisma || kuralAcik) && <KuralNotu not={kalip.not} />}
               {!tanisma && geri && (
                 <div className={`fbox ${geri.ok ? "ok" : "no"}`}>
                   <div>
@@ -1029,27 +1092,28 @@ function Oyun({
                     {!geri.ok && geri.igne && (
                       <p className="vizi-igne" data-testid="vizi-igne">
                         {/* eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG */}
-                        <img src="/img/kovan/vizi-exam.svg" alt="Vızı" width={28} height={28} />
+                        <img src="/img/kovan/vizi-exam.svg" alt={tx("Vızı")} width={28} height={28} />
                         <span>
-                          <b>Vızı:</b> <NotMetni metin={geri.igne} />
+                          <b>{tx("Vızı:")}</b> <NotMetni metin={geri.igne} />
                         </span>
                       </p>
                     )}
                     {geri.s && geri.alt && (
                       <p className="fs alt-soyleyis">
-                        Başka söyleyiş: <span lang={dil}>{geri.alt}</span>
+                        {tx("Başka söyleyiş:")} <span lang={dil}>{geri.alt}</span>
                       </p>
                     )}
                   </div>
                   <div className="xp-rozetler">
                     {geri.xp ? (
                       <span className={`xpp${geri.xp < 0 ? " eksi" : ""}`} data-testid="geri-xp">
-                        {geri.xp > 0 ? `+${geri.xp}` : `−${-geri.xp}`} XP
+                        {geri.xp > 0 ? `+${geri.xp}` : `−${-geri.xp}`} {tx("XP")}
                       </span>
                     ) : null}
                     {geri.bonus ? (
-                      <span className="xpp bonus" title={`Arka arkaya ${SERI_UZUNLUGU} doğru`}>
-                        🔥 Seri +{geri.bonus}
+                      <span className="xpp bonus" title={tx("Arka arkaya {SERI_UZUNLUGU} doğru", { SERI_UZUNLUGU })}>
+                        {tx("🔥 Seri +")}
+                        {geri.bonus}
                       </span>
                     ) : null}
                   </div>
@@ -1061,12 +1125,12 @@ function Oyun({
           <div className={`o2-alt meadow${tanisma ? " tanis-gizli" : ""}`}>
             {!tanisma && bitmedi && mod === "writing" && (
               <div className="wpanel">
-                <small>YAZMA BECERİSİ • YAPRAĞI YAZ</small>
+                <small>{tx("YAZMA BECERİSİ • YAPRAĞI YAZ")}</small>
                 <div className="wpanel-ust">
                   <p>
                     {kalip.kalip.includes("…")
-                      ? "Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi)."
-                      : "Kalıp hazır, yalnız devamını yaz."}
+                      ? tx("Boşluklara gelenleri sırayla yaz (ya da tüm cümleyi).")
+                      : tx("Kalıp hazır, yalnız devamını yaz.")}
                   </p>
                   {duzen && (
                     <button
@@ -1076,7 +1140,7 @@ function Oyun({
                       onMouseDown={odagiKoru}
                       onClick={ekKlavyeDegistir}
                     >
-                      ⌨ Klavye
+                      {tx("⌨ Klavye")}
                     </button>
                   )}
                 </div>
@@ -1095,7 +1159,7 @@ function Oyun({
                     autoCapitalize="off"
                     spellCheck={false}
                     autoFocus
-                    aria-label={`Cümlenin devamını yaz: ${kalipGosterimi(kalip.kalip)}`}
+                    aria-label={tx("Cümlenin devamını yaz: {a}", { a: kalipGosterimi(kalip.kalip) })}
                     placeholder="…"
                     // Ekran klavyesi açıkken telefonun kendi klavyesi açılmasın.
                     inputMode={ekranKlavyesi ? "none" : undefined}
@@ -1103,15 +1167,16 @@ function Oyun({
                   />
                 </label>
                 {ekranKlavyesi && duzen && <EkranKlavyesi duzen={duzen} dil={dil} girdi={girdi} />}
+                {dil === "tr" && <TurkceHarfSeridi girdi={girdi} />}
                 <button className="btn" onMouseDown={odagiKoru} onClick={kontrol}>
-                  Kontrol et
+                  {tx("Kontrol et")}
                 </button>
               </div>
             )}
             {!tanisma && bitmedi && mod === "speaking" && (
               <div className="wpanel">
-                <small>KONUŞMA BECERİSİ • CÜMLENİ SÖYLE</small>
-                <p>Mikrofona dokun ve cümleyi sesli söyle.</p>
+                <small>{tx("KONUŞMA BECERİSİ • CÜMLENİ SÖYLE")}</small>
+                <p>{tx("Mikrofona dokun ve cümleyi sesli söyle.")}</p>
                 {konusmaDuzeni !== "yok" && (
                   <OkunusluMetin
                     metin={cumle}
@@ -1130,20 +1195,21 @@ function Oyun({
                 )}
                 {konusmaYok && (
                   <div className="yp-mesaj" data-testid="konusma-yok">
-                    Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da
-                    Edge&apos;de açabilirsin.
+                    {tx(
+                      "Mikrofon çalışmıyor gibi. Bu çiçekte Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.",
+                    )}
                   </div>
                 )}
                 <button className="btn pink" onClick={konus}>
-                  🎤 Söyle
+                  {tx("🎤 Söyle")}
                 </button>
                 {konusmaYok && (
                   <button className="btn mint" onClick={() => modSec("writing")}>
-                    Yazma ile devam et
+                    {tx("Yazma ile devam et")}
                   </button>
                 )}
                 <button className="btn ghost" onClick={() => yaprakAc(false)}>
-                  Atla
+                  {tx("Atla")}
                 </button>
               </div>
             )}
@@ -1219,7 +1285,7 @@ function OgrenAdimi(p: {
     <div className="o2-cicek ogren-adimi" data-testid="ogren-adimi">
       <div className="ogren-kart">
         <div className="ogren-ust">
-          <small>CÜMLE</small>
+          <small>{tx("CÜMLE")}</small>
           <b>
             {i + 1} / {N}
           </b>
@@ -1238,16 +1304,16 @@ function OgrenAdimi(p: {
         </p>
         {o.alternatif && (
           <p className="ogren-alt">
-            <small>AYNI ANLAM</small> <span lang={p.dil}>{o.alternatif}</span>
+            <small>{tx("AYNI ANLAM")}</small> <span lang={p.dil}>{o.alternatif}</span>
           </p>
         )}
         {son ? (
           <button className="btn" onClick={p.onBitti} data-testid="ogren-bitti">
-            Oku adımına geç →
+            {tx("Oku adımına geç →")}
           </button>
         ) : (
           <button className="btn" onClick={p.onSonraki} data-testid="ogren-sonraki">
-            Sıradaki cümle →
+            {tx("Sıradaki cümle →")}
           </button>
         )}
       </div>
@@ -1273,16 +1339,26 @@ export function NotMetni({ metin }: { metin: string }) {
   );
 }
 
+/** Kalıbın kısa kuralı (İngilizce → Türkçe kursu): çiçeği tanırken yaprakların altında. */
+function KuralNotu({ not }: { not: string }) {
+  return (
+    <section className="kural-kart kural-notu" data-testid="kural-notu" aria-label={tx("Kalıbın kuralı")}>
+      <h3>{tx("📘 Kalıbın kuralı")}</h3>
+      <p className="kural-ana">{not}</p>
+    </section>
+  );
+}
+
 /** YDS Öğren adımı: kalıbın kuralı, yapısı, tuzakları ve sınavda nasıl sorulduğu. */
 function KalipKurali({ not }: { not: YdsNotu }) {
   return (
-    <section className="kural-kart" data-testid="kalip-kurali" aria-label="Kalıbın kuralı">
-      <h3>📘 Kalıbın kuralı</h3>
+    <section className="kural-kart" data-testid="kalip-kurali" aria-label={tx("Kalıbın kuralı")}>
+      <h3>{tx("📘 Kalıbın kuralı")}</h3>
       <p className="kural-ana">
         <NotMetni metin={not.kural} />
       </p>
       <div className="kural-yapi">
-        <small>YAPI</small>
+        <small>{tx("YAPI")}</small>
         {not.yapi.split(/\s+\|\s+/).map((y, i) => (
           <code key={i} lang="en">
             {y}
@@ -1290,7 +1366,7 @@ function KalipKurali({ not }: { not: YdsNotu }) {
         ))}
       </div>
       <div className="kural-dikkat">
-        <small>⚠️ DİKKAT</small>
+        <small>{tx("⚠️ DİKKAT")}</small>
         <ul>
           {not.dikkat.map((d, i) => (
             <li key={i}>
@@ -1300,7 +1376,7 @@ function KalipKurali({ not }: { not: YdsNotu }) {
         </ul>
       </div>
       <div className="kural-sinav">
-        <small>🎯 SINAVDA</small>
+        <small>{tx("🎯 SINAVDA")}</small>
         <p>
           <NotMetni metin={not.sinavda} />
         </p>
@@ -1336,6 +1412,8 @@ type CicekYapragi = {
 export function Cicek(p: {
   kalip: string;
   konu: string;
+  /** Konu başlığının dili (öğrencinin ana dili; büyük harf o dilin kuralıyla). */
+  konuDil?: string;
   dil: string;
   n: number;
   hedef: number;
@@ -1358,13 +1436,13 @@ export function Cicek(p: {
       <span lang={p.dil} className="core-t" style={{ fontSize: `${boy}cqw` }}>
         {goster}
       </span>
-      {/* Konu başlığı Türkçedir: büyük harf Türkçe kuralıyla (i → İ) ve soldan sağa. */}
+      {/* Konu başlığı öğrencinin ana dilindedir: büyük harf o dilin kuralıyla (Türkçede i → İ, İngilizcede I). */}
       {p.gobekEtiket ? (
-        <span lang="tr" className="core-basla">
+        <span lang={arayuzDili()} className="core-basla">
           {p.gobekEtiket}
         </span>
       ) : (
-        <span lang="tr" className="core-s">
+        <span lang={p.konuDil ?? "tr"} className="core-s">
           {kisalt(p.konu, KONU_SINIRI)}
         </span>
       )}
@@ -1425,7 +1503,7 @@ export function Cicek(p: {
           type="button"
           className="gobek2 dokun"
           onClick={p.onGobek}
-          aria-label={p.gobekEtiket ? p.gobekEtiket.replace(/^\W+/u, "") : "Çiçeği tanı"}
+          aria-label={p.gobekEtiket ? p.gobekEtiket.replace(/^\W+/u, "") : tx("Çiçeği tanı")}
           data-testid="gobek"
         >
           {gobekIci}
@@ -1519,11 +1597,14 @@ function TanismaKarti({
 
 /** Çiçeğin açması için kalan puanı anlatan kısa mesaj: "Çiçeğin 90/280 XP: açması için 190 XP daha." */
 function eksikMesaji(d: CicekDurumu, sonrakiVar: boolean, konusmaYok: boolean): string {
-  const sonu = sonrakiVar ? " Sonra sıradaki çiçek açılır." : "";
+  const sonu = sonrakiVar ? tx(" Sonra sıradaki çiçek açılır.") : "";
   const konusma = konusmaYok
-    ? " Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin."
+    ? tx(" Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.")
     : "";
-  return `Çiçeğin ${d.toplam}/${d.esik} XP: açması için ${d.esik - d.toplam} XP daha. Hangi beceriden topladığın fark etmez.${sonu}${konusma}`;
+  return tx(
+    "Çiçeğin {toplam}/{esik} XP: açması için {c} XP daha. Hangi beceriden topladığın fark etmez.{sonu}{konusma}",
+    { toplam: d.toplam, esik: d.esik, c: d.esik - d.toplam, sonu, konusma },
+  );
 }
 
 /** Dört beceri yaprağı: her biri puan / en fazla; altta çiçeğin toplamı, açma ve tam açma çizgileriyle. */
@@ -1534,11 +1615,11 @@ export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolea
         <div key={b.beceri} className={`yp${b.tamam ? " tamam" : ""}`}>
           <span className="yp-ad">
             {b.tamam ? "✓ " : ""}
-            {BECERI_ADI[b.beceri]}
+            {tx(BECERI_ADI[b.beceri])}
             {b.yerine && (
-              <small className="yp-yerine" title="Mikrofon çalışmadığı için Yazma sayıldı">
+              <small className="yp-yerine" title={tx("Mikrofon çalışmadığı için Yazma sayıldı")}>
                 {" "}
-                (Yazma)
+                {tx("(Yazma)")}
               </small>
             )}
           </span>
@@ -1551,7 +1632,7 @@ export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolea
         </div>
       ))}
       <div className={`yp yp-toplam${durum.acti ? " tamam" : ""}`}>
-        <span className="yp-ad">Çiçek</span>
+        <span className="yp-ad">{tx("Çiçek")}</span>
         <span className="yp-cubuk" aria-hidden>
           <i style={{ width: `${(durum.toplam / durum.enFazla) * 100}%` }} />
           <em style={{ left: `${(durum.esik / durum.enFazla) * 100}%` }} />

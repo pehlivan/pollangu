@@ -32,6 +32,8 @@ export const KalipSema = z.object({
   kalipOkunus: z.string().trim().min(1).optional(),
   /** Bu çiçekte tanıtılan 1-2 harf (Rusça/Arapça). */
   harfDamlasi: z.array(HarfDamlasiSema).max(2).optional(),
+  /** Kalıbın kuralı, öğrencinin ana dilinde kısa not (İngilizce → Türkçe kursu): çiçek açılınca gösterilir. */
+  not: z.string().trim().min(1).optional(),
 });
 
 export const CefSema = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);

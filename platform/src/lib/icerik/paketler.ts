@@ -1,3 +1,4 @@
+import enTr from "../../../icerik/en-tr.json";
 import trAr from "../../../icerik/tr-ar.json";
 import trEn from "../../../icerik/tr-en.json";
 import trDe from "../../../icerik/tr-de.json";
@@ -16,6 +17,8 @@ export const PAKETLER: Record<string, DersPaketi> = {
   "tr>it": DersPaketiSema.parse(trIt),
   "tr>ar": DersPaketiSema.parse(trAr),
   "tr>ru": DersPaketiSema.parse(trRu),
+  // Ana dili İngilizce olanlar için Türkçe (scripts/en-tr-aktar.ts).
+  "en>tr": DersPaketiSema.parse(enTr),
 };
 
 /** Uygulamanın açılışta sayfayla birlikte aldığı paket; öbürleri dil seçilince indirilir. */

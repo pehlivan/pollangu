@@ -1,3 +1,4 @@
+import enTr from "../../../icerik/kelimeler-en-tr.json";
 import trAr from "../../../icerik/kelimeler-tr-ar.json";
 import trEn from "../../../icerik/kelimeler-tr-en.json";
 import trDe from "../../../icerik/kelimeler-tr-de.json";
@@ -16,4 +17,5 @@ export const KELIME_SOZLUKLERI: Record<string, KelimeSozlugu> = {
   "tr>it": KelimeSozluguSema.parse(trIt),
   "tr>ar": KelimeSozluguSema.parse(trAr),
   "tr>ru": KelimeSozluguSema.parse(trRu),
+  "en>tr": KelimeSozluguSema.parse(enTr),
 };
