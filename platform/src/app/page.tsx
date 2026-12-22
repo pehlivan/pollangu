@@ -77,11 +77,11 @@ const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode 
 ];
 
 const SEVIYELER = [
-  { ad: "Tohum", cef: "A1", gorsel: "seed", cicek: 90, cumle: 720, metin: "Kendini tanıt: I am, I want, I can" },
-  { ad: "Filiz", cef: "A2", gorsel: "sprout", cicek: 90, cumle: 720, metin: "Geçmişi anlat, karşılaştır, plan yap" },
-  { ad: "Çiçek", cef: "B1", gorsel: "flower", cicek: 90, cumle: 720, metin: "Deneyimler, edilgen yapı, dilekler" },
-  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Keşke, ikna etmek, iş hayatı" },
-  { ad: "Orman", cef: "C1", gorsel: "forest", cicek: 90, cumle: 720, metin: "Devrik yapılar, deyimler, resmî anlatım" },
+  { ad: "Tohum", cef: "A1", gorsel: "tohum", cicek: 90, cumle: 720, metin: "Kendini tanıt: I am, I want, I can" },
+  { ad: "Filiz", cef: "A2", gorsel: "filiz", cicek: 90, cumle: 720, metin: "Geçmişi anlat, karşılaştır, plan yap" },
+  { ad: "Çiçek", cef: "B1", gorsel: "cicek", cicek: 90, cumle: 720, metin: "Deneyimler, edilgen yapı, dilekler" },
+  { ad: "Ağaç", cef: "B2", gorsel: "agac", cicek: 90, cumle: 720, metin: "Keşke, ikna etmek, iş hayatı" },
+  { ad: "Orman", cef: "C1", gorsel: "orman", cicek: 90, cumle: 720, metin: "Devrik yapılar, deyimler, resmî anlatım" },
 ];
 const TOPLAM_CUMLE = SEVIYELER.reduce((t, s) => t + s.cumle, 0);
 const TOPLAM_CICEK = SEVIYELER.reduce((t, s) => t + s.cicek, 0);
@@ -293,17 +293,15 @@ function Hikaye() {
           {SEVIYELER.map((s, i) => (
             <li key={s.ad} className="asama" data-belir style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
               <div className="asama-gorsel">
-                {[1, 2, 3].map((v) => (
-                  <Image
-                    key={v}
-                    src={`/img/stage-${s.gorsel}-${v}.webp`}
-                    alt=""
-                    width={120}
-                    height={96}
-                    className={`buyume b${v}`}
-                    style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
-                  />
-                ))}
+                <Image
+                  src={`/img/seviye/${s.gorsel}.svg`}
+                  alt=""
+                  width={96}
+                  height={96}
+                  unoptimized
+                  className="seviye-resim"
+                  style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
+                />
               </div>
               <div className="asama-govde">
                 <div className="flex items-baseline justify-between gap-2">

@@ -941,7 +941,7 @@ export const EN: Record<string, string> = {
   Müzisyen: "Musician",
   "Kulaklık ve nota": "Headphones and a note",
   Sporcu: "Athlete",
-  "Bandana ve madalya": "Bandana and medal",
+  "Bandana ve top": "Headband and ball",
   Bahçıvan: "Gardener",
   "Hasır şapka": "Straw hat",
   Pilot: "Pilot",

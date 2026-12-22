@@ -646,6 +646,40 @@
 .pl-uyg .kv-bant > div {
   text-align: left;
 }
+/* Kovan başlığı: Vızı sarı zemine karışmasın diye beyaz, parlayan yuvada uçar. */
+.pl-uyg .kv-bant .kv-yuva {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 40% 35%, #fff 0 62%, #fff6d6 100%);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.45),
+    0 10px 22px -10px rgba(140, 90, 0, 0.55);
+}
+.pl-uyg .kv-bant .kv-yuva img {
+  width: 92px;
+  height: 92px;
+}
+.pl-uyg .kv-uc {
+  animation: vizi-uc 1.1s ease-in-out infinite alternate;
+}
+@keyframes vizi-uc {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-uyg .kv-uc {
+    animation: none;
+  }
+}
 
 /* YDS Yaz: Oku'da zorlanılan cümle etiketi, üst bilgi ve 3 cümleden sonraki ara ekran. */
 .pl-uyg .oyun2 .yaz-zor {

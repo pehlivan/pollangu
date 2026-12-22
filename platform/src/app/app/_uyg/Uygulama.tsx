@@ -95,6 +95,16 @@ const hazirMi = (ana: string, dil: string) => HAZIR.has(`${ana}>${dil}`);
 /** Ana dilin varsayılan kursu: İngilizce konuşana Türkçe, öbürlerine İngilizce. */
 const varsayilanHedef = (ana: string) => (ana === "en" ? "tr" : "en");
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
+/** Bahçe seviye kartlarındaki çizimler (`public/img/seviye/`, yeni görünüm 2. tur). */
+const SEVIYE_SVG = ["tohum", "filiz", "cicek", "agac", "orman"];
+/** Alt menü simgeleri; Profil herkese aynı (ileride kişinin avatarına çevrilebilir). */
+const MENU_SIMGE = {
+  kovan: "/img/menu/kovan.svg",
+  bugun: "/img/menu/bugun.svg",
+  bahce: "/img/menu/bahce.svg",
+  lig: "/img/menu/lig.svg",
+  profil: "/img/menu/profil.svg",
+} as const;
 
 /** Yalnız girişsiz kullanıcının gördüğü açılış ekranları. */
 const GIRIS_ONCESI = new Set(["karsilama", "tanitim", "girisSecimi"]);
@@ -1014,11 +1024,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         <nav className="uyg-nav">
           {(
             [
-              ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "kovan" })],
-              ["bugun", "/img/nv-bugun.svg", tx("Bugün"), () => git({ ad: "bugun" })],
-              ["bahce", "/img/cicek-maskot.svg", tx("Bahçe"), () => git({ ad: "bahce" })],
-              ["lig", "/img/nv-lig.svg", tx("Lig"), () => git({ ad: "lig" })],
-              ["profil", "/img/cicek-maskot.svg", tx("Profil"), () => git({ ad: "profil" })],
+              ["kovan", MENU_SIMGE.kovan, "Kovan", () => git({ ad: "kovan" })],
+              ["bugun", MENU_SIMGE.bugun, tx("Bugün"), () => git({ ad: "bugun" })],
+              ["bahce", MENU_SIMGE.bahce, tx("Bahçe"), () => git({ ad: "bahce" })],
+              ["lig", MENU_SIMGE.lig, tx("Lig"), () => git({ ad: "lig" })],
+              ["profil", MENU_SIMGE.profil, tx("Profil"), () => git({ ad: "profil" })],
             ] as const
           )
             // Kovan (sınavlar, YDS) Türkçe konuşanlar için; İngilizce → Türkçe kursunda yok.
@@ -1030,7 +1040,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 onClick={f}
                 data-testid={`nav-${s}`}
               >
-                <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
+                <Image src={img} alt="" width={s === "bahce" ? 23 : 26} height={26} unoptimized />
                 {ad}
               </button>
             ))}
@@ -1516,7 +1526,6 @@ function Bahce({
         {paket.seviyeler.map((s, k) => {
           const acik = seviyeAcikMi(paket, kayit, k);
           const r = seviyeBitenSayisi(paket, kayit, k) / seviyeToplami(paket, k);
-          const v = r < 0.34 ? 1 : r < 0.67 ? 2 : 3;
           const etkin = k === aktif && acik;
           return (
             <button
@@ -1528,10 +1537,11 @@ function Bahce({
             >
               <Image
                 className="stg"
-                src={`/img/stage-${ASAMA_GORSEL[k] ?? "forest"}-${acik ? v : 1}.webp`}
+                src={`/img/seviye/${SEVIYE_SVG[k] ?? "orman"}.svg`}
                 alt=""
                 width={62}
                 height={62}
+                unoptimized
               />
               <div className="sbody">
                 <div className="sname">

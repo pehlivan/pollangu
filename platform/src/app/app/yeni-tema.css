@@ -202,6 +202,7 @@
 }
 .pl-uyg .uyg-nav img {
   border-radius: 0;
+  object-fit: contain;
 }
 @media (max-width: 1023px) {
   .pl-uyg .uyg-nav button.merkez img {
