@@ -1,52 +1,122 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Pollangu uygulama simgesi: kareyi dolduran gülen çiçek yüzü (yakın plan). -->
+  <!-- Pollangu uygulama simgesi: kareyi dolduran parlak gülen çiçek yüzü (mobil/kaynak/referans-magaza-simgesi.jpg tarzında) -->
   <defs>
-    <radialGradient id="zemin" cx="50%" cy="42%" r="75%">
-      <stop offset="0" stop-color="#3f8fa0"/>
-      <stop offset="1" stop-color="#287677"/>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.38" stop-color="#fcc7a1"/>
+      <stop offset="0.68" stop-color="#8fe3c6"/>
+      <stop offset="1" stop-color="#19d4c6"/>
+    </linearGradient>
+    <radialGradient id="seftali" cx="0.95" cy="0.05" r="0.6">
+      <stop offset="0" stop-color="#fba79a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fba79a" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="kare"><rect width="1024" height="1024"/></clipPath>
+    <radialGradient id="camgobegi" cx="0.02" cy="1" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="koyu" cx="0.5" cy="0.15" r="0.95">
+      <stop offset="0" stop-color="#e2557f"/>
+      <stop offset="0.65" stop-color="#f06f97"/>
+      <stop offset="1" stop-color="#f68fb0"/>
+    </radialGradient>
+    <radialGradient id="acik" cx="0.5" cy="0.15" r="0.95">
+      <stop offset="0" stop-color="#ee86a8"/>
+      <stop offset="0.65" stop-color="#f7a3be"/>
+      <stop offset="1" stop-color="#fbbfd2"/>
+    </radialGradient>
+    <linearGradient id="parilti" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="yuz" cx="0.4" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#fff27e"/>
+      <stop offset="0.55" stop-color="#ffd43f"/>
+      <stop offset="1" stop-color="#f4a321"/>
+    </radialGradient>
+    <filter id="golge" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="yumusak" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="agiz"><path d="M -96 88 C -66 160, 66 160, 96 88 C 42 108, -42 108, -96 88 Z"/></clipPath>
   </defs>
-  <rect width="1024" height="1024" fill="url(#zemin)"/>
-  <g clip-path="url(#kare)">
-    <!-- Yapraklar: yüzün çevresinde, kenarlardan taşan 8 taç yaprak -->
-    <g transform="translate(512 524)">
-      <g id="yaprakA">
-        <ellipse cx="0" cy="-400" rx="175" ry="200" fill="#F5829D"/>
-        <ellipse cx="0" cy="-330" rx="150" ry="110" fill="#e9708d" opacity="0.6"/>
+<rect width="1024" height="1024" fill="url(#zemin)"/><rect width="1024" height="1024" fill="url(#seftali)"/><rect width="1024" height="1024" fill="url(#camgobegi)"/><polygon points="512,512 1403,637 1368,790" fill="#fff" opacity="0.10"/><polygon points="512,512 1221,1066 1114,1181" fill="#fff" opacity="0.10"/><polygon points="512,512 849,1346 699,1392" fill="#fff" opacity="0.10"/><polygon points="512,512 387,1403 234,1368" fill="#fff" opacity="0.10"/><polygon points="512,512 -42,1221 -157,1114" fill="#fff" opacity="0.10"/><polygon points="512,512 -322,849 -368,699" fill="#fff" opacity="0.10"/><polygon points="512,512 -379,387 -344,234" fill="#fff" opacity="0.10"/><polygon points="512,512 -197,-42 -90,-157" fill="#fff" opacity="0.10"/><polygon points="512,512 175,-322 325,-368" fill="#fff" opacity="0.10"/><polygon points="512,512 637,-379 790,-344" fill="#fff" opacity="0.10"/><polygon points="512,512 1066,-197 1181,-90" fill="#fff" opacity="0.10"/><polygon points="512,512 1346,175 1392,325" fill="#fff" opacity="0.10"/><path d="M 110 124 Q 117.28 142.72 136 150 Q 117.28 157.28 110 176 Q 102.72 157.28 84 150 Q 102.72 142.72 110 124 Z" fill="#fff" opacity="0.9"/><path d="M 930 308 Q 936.16 323.84 952 330 Q 936.16 336.16 930 352 Q 923.84 336.16 908 330 Q 923.84 323.84 930 308 Z" fill="#fff6be" opacity="0.9"/><path d="M 70 622 Q 75.04 634.96 88 640 Q 75.04 645.04 70 658 Q 64.96 645.04 52 640 Q 64.96 634.96 70 622 Z" fill="#fff6be" opacity="0.9"/><path d="M 900 876 Q 906.72 893.28 924 900 Q 906.72 906.72 900 924 Q 893.28 906.72 876 900 Q 893.28 893.28 900 876 Z" fill="#fff" opacity="0.9"/><circle cx="190" cy="80" r="9" fill="#fff" opacity="0.8"/><circle cx="960" cy="610" r="8" fill="#fff" opacity="0.7"/><circle cx="80" cy="880" r="10" fill="#fff" opacity="0.6"/><circle cx="840" cy="60" r="7" fill="#fff" opacity="0.8"/><g transform="translate(512 512)">
+      <g>
+        <g transform="rotate(0)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#koyu)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#ec6a92" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#d9497a" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="-58" cy="-442" rx="62" ry="34" transform="rotate(-35 -58 -442)" fill="url(#parilti)" opacity="0.8"/>
       </g>
-      <g id="yaprakB" transform="rotate(45)">
-        <ellipse cx="0" cy="-400" rx="175" ry="200" fill="#fbb5c8"/>
-        <ellipse cx="0" cy="-330" rx="150" ry="110" fill="#f49cb4" opacity="0.6"/>
+      <g>
+        <g transform="rotate(90)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#koyu)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#ec6a92" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#d9497a" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="314" cy="-70" rx="62" ry="34" transform="rotate(-35 314 -70)" fill="url(#parilti)" opacity="0.8"/>
       </g>
-      <use href="#yaprakA" transform="rotate(90)"/>
-      <use href="#yaprakB" transform="rotate(90)"/>
-      <use href="#yaprakA" transform="rotate(180)"/>
-      <use href="#yaprakB" transform="rotate(180)"/>
-      <use href="#yaprakA" transform="rotate(270)"/>
-      <use href="#yaprakB" transform="rotate(270)"/>
-      <!-- Yüz -->
-      <circle r="300" fill="#FFCC4D"/>
-      <path d="M -300 0 A 300 300 0 0 0 300 0 A 300 220 0 0 1 -300 0 Z" fill="#f2b632" opacity="0.6"/>
-            <!-- Gözler -->
-      <g fill="#3a3a3a">
-        <ellipse cx="-118" cy="-40" rx="52" ry="74"/>
-        <ellipse cx="118" cy="-40" rx="52" ry="74"/>
+      <g>
+        <g transform="rotate(180)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#koyu)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#ec6a92" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#d9497a" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="-58" cy="302" rx="62" ry="34" transform="rotate(-35 -58 302)" fill="url(#parilti)" opacity="0.8"/>
       </g>
-      <g fill="#fff">
-        <circle cx="-100" cy="-68" r="20"/>
-        <circle cx="136" cy="-68" r="20"/>
-        <circle cx="-132" cy="-12" r="9"/>
-        <circle cx="104" cy="-12" r="9"/>
+      <g>
+        <g transform="rotate(270)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#koyu)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#ec6a92" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#d9497a" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="-430" cy="-70" rx="62" ry="34" transform="rotate(-35 -430 -70)" fill="url(#parilti)" opacity="0.8"/>
       </g>
-      <!-- Yanaklar -->
-      <g fill="#F5829D" opacity="0.75">
-        <ellipse cx="-215" cy="70" rx="62" ry="40"/>
-        <ellipse cx="215" cy="70" rx="62" ry="40"/>
+      <g>
+        <g transform="rotate(45)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#acik)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#f493b2" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#e8779c" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="205" cy="-333" rx="62" ry="34" transform="rotate(-35 205 -333)" fill="url(#parilti)" opacity="0.8"/>
       </g>
-      <!-- Gülümseme -->
-      <path d="M -88 78 Q 0 178 88 78 Q 0 128 -88 78 Z" fill="#3a3a3a" stroke="#3a3a3a" stroke-width="22" stroke-linejoin="round"/>
-      <path d="M -40 128 Q 0 150 40 128 Q 0 118 -40 128 Z" fill="#F5829D"/>
-    </g>
-  </g>
+      <g>
+        <g transform="rotate(135)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#acik)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#f493b2" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#e8779c" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="205" cy="193" rx="62" ry="34" transform="rotate(-35 205 193)" fill="url(#parilti)" opacity="0.8"/>
+      </g>
+      <g>
+        <g transform="rotate(225)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#acik)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#f493b2" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#e8779c" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="-321" cy="193" rx="62" ry="34" transform="rotate(-35 -321 193)" fill="url(#parilti)" opacity="0.8"/>
+      </g>
+      <g>
+        <g transform="rotate(315)">
+          <ellipse cx="0" cy="-372" rx="168" ry="182" fill="url(#acik)"/>
+          <ellipse cx="0" cy="-352" rx="138" ry="146" fill="#f493b2" opacity="0.5"/>
+          <line x1="0" y1="-292" x2="0" y2="-372" stroke="#e8779c" stroke-width="9" stroke-linecap="round" opacity="0.75"/>
+        </g>
+        <ellipse cx="-321" cy="-333" rx="62" ry="34" transform="rotate(-35 -321 -333)" fill="url(#parilti)" opacity="0.8"/>
+      </g>
+      <circle cx="0" cy="16" r="298" fill="#c43c6a" opacity="0.35" filter="url(#golge)"/>
+      <circle r="292" fill="url(#yuz)"/>
+      <ellipse cx="-118" cy="-176" rx="118" ry="62" transform="rotate(-32 -118 -176)" fill="url(#parilti)"/>
+      <circle cx="-210" cy="-80" r="16" fill="#fff" opacity="0.55"/>
+      <ellipse cx="-104" cy="-28" rx="54" ry="64" fill="#2a2328"/>
+      <ellipse cx="104" cy="-28" rx="54" ry="64" fill="#2a2328"/>
+      <circle cx="-86" cy="-50" r="19" fill="#fff"/><circle cx="-122" cy="-4" r="8" fill="#fff"/>
+      <circle cx="122" cy="-50" r="19" fill="#fff"/><circle cx="86" cy="-4" r="8" fill="#fff"/>
+      <ellipse cx="-198" cy="66" rx="66" ry="40" fill="#f47c74" opacity="0.75" filter="url(#yumusak)"/>
+      <ellipse cx="198" cy="66" rx="66" ry="40" fill="#f47c74" opacity="0.75" filter="url(#yumusak)"/>
+      <path d="M -96 88 C -66 160, 66 160, 96 88 C 42 108, -42 108, -96 88 Z" fill="#2a2328"/>
+      <g clip-path="url(#agiz)"><ellipse cx="0" cy="150" rx="52" ry="30" fill="#f2788c"/></g></g>
 </svg>

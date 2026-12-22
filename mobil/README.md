@@ -12,9 +12,12 @@ koddan (`platform/`) gelir. `www/` yalnız internet yokken açılan yedek sayfad
 **Hedef görünüm (kullanıcı kararı, 2026-12-22):** `kaynak/referans-magaza-simgesi.jpg`. Mağaza simgesi ve
 logo bu tarzda olacak: parlak (hafif 3B, ışık yansımalı) sarı gülen yüz; ortasında ince damar çizgisi olan
 iki tonlu pembe yapraklar kareyi dolduruyor; zemin üstte sarı-şeftali, altta turkuaz-yeşil geçişli; köşelerde
-küçük parıltılar. Mevcut `kaynak/simge.svg` (düz teal zemin) geçici; bu tarza göre yeniden çizilecek.
-Kaynak çizimler `kaynak/*.svg`. PNG'ler `assets/` içinde; değiştirince `npm run simgeler`
-Android simge/açılış görsellerini yeniden üretir.
+küçük parıltılar. `kaynak/simge.svg` bu tarzda çizildi (2026-12-22; önizleme `kaynak/onizleme.png`).
+Çizimler `kaynak/uret.py` ile üretilir (`simge.svg` tam simge, `simge-onplan.svg` uyarlanabilir simgenin
+çiçeği, `simge-zemin.svg` zemini); SVG'leri elle değil bu dosyadan değiştir:
+`python3 kaynak/uret.py kaynak && node kaynak/ciz.js kaynak assets && npm run simgeler`
+(`ciz.js` Playwright ister; `assets/` PNG'lerini ve `www/simge.png`'yi çizer, `npm run simgeler` Android
+simge/açılış görsellerini üretir).
 
 ## Mağaza sürümü (Play)
 Yükleme anahtarı repoya girmez. `android/keystore.properties` (gitignore'da):
