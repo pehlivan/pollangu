@@ -17,6 +17,7 @@ import {
   sabahGonderimleri,
   suregelenSeri,
   type Abone,
+  oneriGosterilsinMi,
 } from "./bildirim";
 
 const BUGUN = "2026-12-16";
@@ -232,5 +233,33 @@ describe("duyuruGonderimleri", () => {
     );
     expect(g.map((x) => x.uid)).toEqual(["a", "c"]);
     expect(g[0]!.mesaj).toEqual({ baslik: "Yeni", govde: "Neler yeni" });
+  });
+});
+
+describe("oneriGosterilsinMi", () => {
+  const temel = {
+    girisli: true,
+    cicekActi: true,
+    destek: "var" as const,
+    acik: false,
+    izin: "default" as const,
+    red: null,
+    gun: 100,
+  };
+  it("girişli, ilk çiçeği açmış ve bildirimi kapalı kullanıcıya gösterilir", () => {
+    expect(oneriGosterilsinMi(temel)).toBe(true);
+  });
+  it("misafire, çiçek açmamışa, desteklemeyen tarayıcıya, açık olana ve izni reddedene gösterilmez", () => {
+    expect(oneriGosterilsinMi({ ...temel, girisli: false })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, cicekActi: false })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, destek: "yok" })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, destek: "ios-ana-ekran" })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, acik: true })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, izin: "denied" })).toBe(false);
+  });
+  it("'Şimdi değil'den sonra 7 gün gizlenir, iki redden sonra bir daha çıkmaz", () => {
+    expect(oneriGosterilsinMi({ ...temel, red: { g: 95, n: 1 } })).toBe(false);
+    expect(oneriGosterilsinMi({ ...temel, red: { g: 93, n: 1 } })).toBe(true);
+    expect(oneriGosterilsinMi({ ...temel, red: { g: 50, n: 2 } })).toBe(false);
   });
 });

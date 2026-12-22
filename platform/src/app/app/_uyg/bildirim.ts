@@ -6,7 +6,7 @@
  * Abonelik `users/{uid}/bildirim/ayar` belgesinde, bu cihazın kimliği altında durur.
  */
 import { istemciBelirteci } from "@/app/giris/eylemler";
-import { iosMu, VAPID_ANAHTARI } from "@/lib/bildirim/bildirim";
+import { iosMu, VAPID_ANAHTARI, type OneriKaydi } from "@/lib/bildirim/bildirim";
 
 const ACIK = "pl-bildirim"; // değer: aboneliğin sahibi uid
 const CIHAZ = "pl-bildirim-cihaz";
@@ -148,3 +148,22 @@ export async function cikistaBildirimKapat(): Promise<void> {
   const uid = yerel.oku(ACIK);
   if (uid) await bildirimKapat(uid);
 }
+
+const ONERI = "pl-bildirim-oneri"; // {"g": gün numarası, "n": kaç kez "Şimdi değil" dendi}
+
+/** Öneri kartı için "Şimdi değil" kaydı (bozuksa yok sayılır). */
+export function oneriRedOku(): OneriKaydi | null {
+  try {
+    const v = JSON.parse(yerel.oku(ONERI) ?? "null") as OneriKaydi | null;
+    return v && typeof v.g === "number" && typeof v.n === "number" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function oneriErtele(gun: number) {
+  yerel.yaz(ONERI, JSON.stringify({ g: gun, n: (oneriRedOku()?.n ?? 0) + 1 }));
+}
+
+export const izinDurumu = (): "default" | "granted" | "denied" =>
+  typeof Notification === "undefined" ? "default" : Notification.permission;

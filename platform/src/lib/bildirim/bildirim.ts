@@ -30,6 +30,8 @@ export type BildirimAyari = { c?: Record<string, Cihaz> };
 /** Son gönderimler: h akşam günü, o sabah günü, d son "Yenilikler" duyurusunun kimliği. */
 export type BildirimDurumu = { h?: string; o?: string; d?: string };
 export type Mesaj = { baslik: string; govde: string };
+/** Yönetim paneli için kullanıcı başına abonelik özeti (ilk/son: cihazların açılış zamanı, ms). */
+export type BildirimKaydi = { cihaz: number; ilk: number | null; son: number | null; durum: BildirimDurumu };
 
 const GUN_MS = 864e5;
 const gunNo = (tarih: string) => Math.round(Date.parse(tarih + "T00:00:00Z") / GUN_MS);
@@ -273,4 +275,27 @@ export function duyuruGonderimleri(
   return aboneler
     .filter((a) => a.durum.d !== duyuru.id)
     .map((a) => ({ uid: a.uid, mesaj: { baslik: duyuru.baslik, govde: duyuru.govde } }));
+}
+
+/** "Şimdi değil" denince öneri kartı bu kadar gün gizlenir; bu kadar kez reddedilince bir daha çıkmaz. */
+export const ONERI_ARA_GUN = 7;
+export const ONERI_AZAMI_RED = 2;
+export type OneriKaydi = { g: number; n: number };
+
+/**
+ * "Akşam hatırlatayım mı?" kartı: girişli, ilk çiçeğini açmış, tarayıcısı web push gösterebilen
+ * ve bildirimi açmamış (izni de reddetmemiş) kullanıcıya. İzin yalnız karttaki düğmeye dokununca istenir.
+ */
+export function oneriGosterilsinMi(d: {
+  girisli: boolean;
+  cicekActi: boolean;
+  destek: "var" | "yok" | "ios-ana-ekran";
+  acik: boolean;
+  izin: "default" | "granted" | "denied";
+  red: OneriKaydi | null;
+  gun: number;
+}): boolean {
+  if (!d.girisli || !d.cicekActi || d.destek !== "var" || d.acik || d.izin === "denied") return false;
+  if (!d.red) return true;
+  return d.red.n < ONERI_AZAMI_RED && d.gun - d.red.g >= ONERI_ARA_GUN;
 }
