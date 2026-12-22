@@ -71,7 +71,7 @@ export function komut(parca: ToeflParca, istek: GeriBildirimIstegi): { sistem: s
     "Kurallar: gorus, destek, uzunluk" + (konus ? ", akicilik" : "") + " Türkçe, her biri en fazla 2 kısa cümle.",
     `kaliplar: tam olarak şu 3 kalıp için, sırayla: ${kaliplar.map((k) => `"${k}"`).join(", ")}. oneri: kalıp kullanılmadıysa öğrencinin metnine uyan tek İngilizce örnek cümle.`,
     "dil: en önemli en fazla 3 dil hatası (yanlış ifade ve doğrusu, İngilizce). Hata yoksa boş dizi.",
-    "bant_alt ve bant_ust: 1–6 arası, 0,5 adımlı, TOEFL 1–6 bant ölçeğine göre tahmin; aralık en fazla 1 bant.",
+    "bant_alt ve bant_ust: JSON sayısı (ör. 3.5), 1 ile 6 arası, 0.5 adımlı, TOEFL 1–6 bant ölçeğine göre tahmin; aralık en fazla 1 bant.",
     konus
       ? "Metin konuşma tanımayla yazıya geçirildi; noktalama ve büyük harf hatalarını sayma. 45 saniyelik bir cevaptır."
       : "Hedef uzunluk 100 kelime ve üstüdür.",
@@ -81,19 +81,90 @@ export function komut(parca: ToeflParca, istek: GeriBildirimIstegi): { sistem: s
   return { sistem, kullanici };
 }
 
-/** Modelin cevabını ayrıştırır (```json çitleri ve baştaki/sondaki metin atlanır); geçersizse null. */
-export function sonucAyristir(ham: string, konus: boolean): GeriBildirimSonucu | null {
+/** Metin alanı: dizeye çevrilir, kırpılır, sınırı aşarsa kesilir (sonuna …). */
+const metinDuzelt = (v: unknown, azami: number): string | undefined => {
+  if (typeof v !== "string" && typeof v !== "number") return undefined;
+  const t = String(v).trim();
+  return t.length > azami ? t.slice(0, azami - 1).trimEnd() + "…" : t;
+};
+
+/** Bant: "2,5" / "2.5" / 2.3 → 0,5'e yuvarlanır, 1–6 arasına sıkıştırılır. */
+const bantDuzelt = (v: unknown): number | undefined => {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v.replace(",", ".")) : NaN;
+  if (!Number.isFinite(n)) return undefined;
+  return Math.min(6, Math.max(1, Math.round(n * 2) / 2));
+};
+
+const dizi = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const nesne = (v: unknown): Record<string, unknown> =>
+  v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : {};
+
+/**
+ * Modelin küçük kusurlarını onarır: sayı yerine yazı, virgüllü ya da 0,5'in katı olmayan bant, ters bant
+ * aralığı, uzun metin, fazla ya da eksik alanlı liste öğesi. Asıl alanlar (görüş, destek, uzunluk, bant) yoksa
+ * şema yine reddeder.
+ */
+export function sonucDuzelt(ham: unknown): unknown {
+  const o = nesne(ham);
+  let alt = bantDuzelt(o.bant_alt);
+  let ust = bantDuzelt(o.bant_ust);
+  alt ??= ust;
+  ust ??= alt;
+  if (alt !== undefined && ust !== undefined && alt > ust) [alt, ust] = [ust, alt];
+  const kaliplar = dizi(o.kaliplar)
+    .map(nesne)
+    .map((k) => {
+      const kalip = metinDuzelt(k.kalip, 80);
+      const oneri = metinDuzelt(k.oneri, 200);
+      const kullanildi = k.kullanildi === true || k.kullanildi === "true";
+      return kalip ? { kalip, kullanildi, ...(oneri ? { oneri } : {}) } : null;
+    })
+    .filter((k) => k !== null)
+    .slice(0, 3);
+  const dil = dizi(o.dil)
+    .map(nesne)
+    .map((d) => ({ yanlis: metinDuzelt(d.yanlis, 200), dogru: metinDuzelt(d.dogru, 200) }))
+    .filter((d) => d.yanlis && d.dogru)
+    .slice(0, 3);
+  const akicilik = metinDuzelt(o.akicilik, 600);
+  return {
+    gorus: metinDuzelt(o.gorus, 600),
+    destek: metinDuzelt(o.destek, 600),
+    kaliplar,
+    dil,
+    uzunluk: metinDuzelt(o.uzunluk, 300),
+    bant_alt: alt,
+    bant_ust: ust,
+    ...(akicilik ? { akicilik } : {}),
+  };
+}
+
+/** Ayrıştırma sonucu: başarısızsa neden (içerik değil, yalnız alan adı ya da "json"), kayıt için. */
+export type Ayristirma = { sonuc: GeriBildirimSonucu } | { sonuc: null; neden: string };
+
+/** Modelin cevabını ayrıştırır (```json çitleri ve baştaki/sondaki metin atlanır, küçük kusurlar onarılır). */
+export function sonucAyristirAyrinti(ham: string, konus: boolean): Ayristirma {
   const bas = ham.indexOf("{");
   const son = ham.lastIndexOf("}");
-  if (bas < 0 || son <= bas) return null;
+  if (bas < 0 || son <= bas) return { sonuc: null, neden: ham.trim() ? "json-yok" : "bos" };
+  let veri: unknown;
   try {
-    const s = SonucSema.safeParse(JSON.parse(ham.slice(bas, son + 1)));
-    if (!s.success) return null;
-    if (!konus) delete s.data.akicilik;
-    return s.data;
+    veri = JSON.parse(ham.slice(bas, son + 1));
   } catch {
-    return null;
+    return { sonuc: null, neden: "json" };
   }
+  const s = SonucSema.safeParse(sonucDuzelt(veri));
+  if (!s.success) {
+    const alanlar = [...new Set(s.error.issues.map((i) => i.path.join(".") || "kok"))];
+    return { sonuc: null, neden: alanlar.join(",") };
+  }
+  if (!konus) delete s.data.akicilik;
+  return { sonuc: s.data };
+}
+
+/** Modelin cevabını ayrıştırır; geçersizse null. */
+export function sonucAyristir(ham: string, konus: boolean): GeriBildirimSonucu | null {
+  return sonucAyristirAyrinti(ham, konus).sonuc;
 }
 
 /** Günlük sayaç alanı: "yyyy-mm-dd" + görev ("2026-12-22|yaz"). */
