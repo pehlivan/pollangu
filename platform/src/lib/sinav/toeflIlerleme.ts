@@ -1,12 +1,12 @@
 import { doneBirlestir } from "@/lib/ogrenme/ilerleme";
 import {
-  cicekDurumu,
+  kayitCozCicek,
+  PUAN_BECERILERI,
   puanBirlestir,
   puanlarCoz,
   type CicekPuanlari,
-  type PuanSecenegi,
+  type PuanBecerisi,
 } from "@/lib/ogrenme/cicekPuani";
-import type { Kalip } from "@/lib/icerik/sema";
 import { zorlukBirlestir, zorlukCoz, zorlukSinirla, type ZorlukKaydi } from "./ilerleme";
 import {
   TOEFL_FLOWER_PARCA_BASINA,
@@ -207,9 +207,28 @@ export function dogruSayisi(dizi: string | undefined, sorular: { dogru: ToeflSik
 /** Flower'ın kalıp indeksi (seviyedeki sıra): Flower no − 1. */
 export const flowerIndeksi = (flowerNo: number) => flowerNo - 1;
 
-/** Flower açtı mı (ana Bahçe'deki gibi: toplam puan ≥ %70). */
-export const toeflFlowerActiMi = (p: CicekPuanlari | undefined, kalip: Kalip, secenek?: PuanSecenegi): boolean =>
-  cicekDurumu(p, TOEFL_SEVIYESI, kalip, secenek).acti;
+/** Her beceride dolan (doğru cevaplanan) yaprak sayısı. */
+export function beceriDolu(p: CicekPuanlari | undefined, anahtar: string, n: number): Record<PuanBecerisi, number> {
+  const { sonuc } = kayitCozCicek(p?.[anahtar], n);
+  return Object.fromEntries(PUAN_BECERILERI.map((b) => [b, sonuc[b].filter((x) => x > 0).length])) as Record<
+    PuanBecerisi,
+    number
+  >;
+}
+
+/**
+ * TOEFL Flower'ı bitti: dört becerinin her birinde 8 yaprağın hepsi doğru. Konuşma tanıma bu cihazda
+ * çalışmıyorsa Konuşma aranmaz (Yazma zaten gerekir; ana Bahçe'deki `konusmaKullanilamaz` kuralı).
+ */
+export function toeflFlowerBittiMi(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  konusmaYok = false,
+): boolean {
+  const d = beceriDolu(p, anahtar, n);
+  return PUAN_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= n);
+}
 
 /** Parça'nın 5 adımının durumu: tamam mı. */
 export function parcaAdimlari(s: ToeflIlerlemesi, parca: ToeflParca): Record<ToeflAdimi, boolean> {

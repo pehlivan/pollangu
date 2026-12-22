@@ -4,6 +4,9 @@ import notlar from "../../../icerik/toefl/notlar.json";
 import program from "../../../icerik/toefl/program.json";
 import {
   bosluklar,
+  cumleDogruMu,
+  cumlelereBol,
+  harfDogruMu,
   flowerParcasi,
   kalipVurgula,
   kelimeSayisi,
@@ -94,5 +97,20 @@ describe("yardımcılar", () => {
     expect(flowerParcasi(1)).toBe(1);
     expect(flowerParcasi(4)).toBe(2);
     expect(flowerParcasi(30)).toBe(10);
+  });
+
+  it("Harf Tamamla, Cümle Kur ve cümle bölme", () => {
+    expect(harfDogruMu("pro", "CESS", "process")).toBe(true);
+    expect(harfDogruMu("pro", "ces", "process")).toBe(false);
+    expect(cumleDogruMu(["the colony", "This process", "is known as"], "This process is known as the colony")).toBe(
+      false,
+    );
+    expect(cumleDogruMu(["this process", "is known as", "swarming"], "This process is known as swarming.")).toBe(true);
+    expect(cumlelereBol("Hi, Dr. Rivera. I was wondering. OK? Yes!")).toEqual([
+      "Hi, Dr. Rivera.",
+      "I was wondering.",
+      "OK?",
+      "Yes!",
+    ]);
   });
 });

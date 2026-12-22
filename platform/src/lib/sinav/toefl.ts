@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Seviye } from "@/lib/icerik/sema";
+import { normalize } from "@/lib/ogrenme/cevap";
 
 /*
  * TOEFL Bahçesi verisi: Parça merkezli sınav çalışması. Her Parça bir okuma metni, 3 Flower (8'er yaprak),
@@ -246,3 +247,18 @@ export function kalipVurgula(m: string, kaliplar: string[]): { metin: string; ka
 
 /** Kelime sayısı (yazma görevi sayacı). */
 export const kelimeSayisi = (m: string) => m.trim().split(/\s+/).filter(Boolean).length;
+
+/** Harf Tamamla / Parça Turu kutusu doğru mu: baş harfler + yazılan, büyük/küçük harf ve noktalama yok sayılır. */
+export const harfDogruMu = (on: string, girilen: string, cevap: string): boolean =>
+  normalize(on + girilen.trim()) === normalize(cevap);
+
+/** Cümle Kur: sıralanan parçalar cevapla aynı mı (noktalama ve büyük/küçük harf yok sayılır). */
+export const cumleDogruMu = (parcalar: string[], cevap: string): boolean =>
+  normalize(parcalar.join(" ")) === normalize(cevap);
+
+/** Metni cümlelere böler (Dinle oynatıcısı cümle cümle okur; duraklatınca kaldığı cümleden sürer). */
+export const cumlelereBol = (m: string): string[] =>
+  m
+    .split(/(?<!\b(?:Dr|Mr|Mrs|Ms|Prof)\.)(?<=[.!?])\s+(?=[A-Z"“'])/)
+    .map((x) => x.trim())
+    .filter(Boolean);
