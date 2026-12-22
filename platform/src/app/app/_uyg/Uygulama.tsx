@@ -790,6 +790,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               oyna(k);
             }}
             onBahce={() => git({ ad: "bahce" })}
+            uid={hesap?.uid}
           />
         );
       case "kelimeler":

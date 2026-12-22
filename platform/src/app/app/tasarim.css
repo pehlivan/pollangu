@@ -2880,3 +2880,14 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
     padding-inline: 10px;
   }
 }
+
+/* ---------- Bugün: "Akşam hatırlatayım mı?" (BildirimOnerisi.tsx) ---------- */
+.pl-uyg .bg-bildirim-oneri {
+  background: #fff6be;
+}
+.pl-uyg .bg-bildirim-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}

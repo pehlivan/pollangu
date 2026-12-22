@@ -18,6 +18,7 @@ import {
   sabahGonderimleri,
   type Abone,
   type BildirimDurumu,
+  type BildirimKaydi,
   type Gonderim,
 } from "./bildirim";
 
@@ -220,4 +221,29 @@ export async function duyuruGonder(duyuru: { id: string; baslik: string; govde: 
 export async function duyuruAdaylari(id: string) {
   const liste = await aboneler();
   return { abone: liste.length, aday: liste.filter((a) => a.durum.d !== id).length };
+}
+
+/** Yönetim paneli: kullanıcı başına bildirim aboneliği (cihaz sayısı, ilk/son açılış) ve son gönderimler. */
+export async function bildirimKayitlari(): Promise<Map<string, BildirimKaydi>> {
+  const db = adminDb();
+  if (!db) throw new Error("servis-hesabi-yok");
+  const s = await db.collectionGroup("bildirim").get();
+  const m = new Map<string, BildirimKaydi>();
+  for (const d of s.docs) {
+    const sahip = d.ref.parent.parent;
+    if (!sahip || sahip.parent.id !== "users") continue;
+    const k = m.get(sahip.id) ?? { cihaz: 0, ilk: null, son: null, durum: {} };
+    if (d.id === "ayar") {
+      const c = (d.get("c") ?? {}) as Record<string, { z?: unknown }>;
+      const gecerli = new Set(belirtecler(d.data()).map((b) => b.cihaz));
+      const zamanlar = Object.entries(c)
+        .filter(([id, v]) => gecerli.has(id) && typeof v?.z === "number")
+        .map(([, v]) => v.z as number);
+      k.cihaz = gecerli.size;
+      k.ilk = zamanlar.length ? Math.min(...zamanlar) : null;
+      k.son = zamanlar.length ? Math.max(...zamanlar) : null;
+    } else if (d.id === "durum") k.durum = d.data() as BildirimDurumu;
+    m.set(sahip.id, k);
+  }
+  return m;
 }

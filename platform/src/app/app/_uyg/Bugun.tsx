@@ -9,6 +9,7 @@ import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
 import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler } from "./BugunKartlari";
+import { BildirimOnerisi } from "./BildirimOnerisi";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
@@ -28,12 +29,15 @@ export function Bugun({
   dil,
   onDevam,
   onBahce,
+  uid,
 }: {
   paket: PaketIskeleti;
   kayit: Kayit;
   dil: string;
   onDevam: (lv: number, k: number) => void;
   onBahce: () => void;
+  /** Girişli kullanıcının kimliği (bildirim önerisi için); misafirde yok. */
+  uid?: string;
 }) {
   const simdi = new Date();
   const gun = gunNo(simdi);
@@ -41,7 +45,8 @@ export function Bugun({
   const konusmaYok = konusmaKullanilamaz();
   const hedef = devamHedefi(paket, kayit, kayit.last, { konusmaYok });
   // Bahçe sözü ilk çiçek açıldıktan sonra çıkar.
-  const sozVar = !!kayit.rozet?.z || acilanCicekler(kayit, paket, { konusmaYok }).toplam > 0;
+  const cicekActi = acilanCicekler(kayit, paket, { konusmaYok }).toplam > 0;
+  const sozVar = !!kayit.rozet?.z || cicekActi;
   const seviye = paket.seviyeler[hedef.lv]!;
   const kalip = seviye.kaliplar[hedef.k]!;
   const biten = kalipBitenSayisi(kayit, hedef.lv, kalip);
@@ -154,6 +159,7 @@ export function Bugun({
             <small>bugünkü çiçek</small>
           </div>
         </div>
+        <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} />
         {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
         {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
 
