@@ -5,7 +5,7 @@
   "description": "Pollangu Android/iOS uygulaması (Capacitor kabuğu; içerik pollangu.com/app'ten gelir).",
   "scripts": {
     "esitle": "cap sync",
-    "simgeler": "capacitor-assets generate --android --assetPath assets",
+    "simgeler": "capacitor-assets generate --android --ios --assetPath assets",
     "android:apk": "cap sync android && cd android && ./gradlew assembleDebug",
     "android:aab": "cap sync android && cd android && ./gradlew bundleRelease"
   },
@@ -16,6 +16,7 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@capacitor/splash-screen": "^9.0.3",
     "@capacitor/status-bar": "^9.0.3"
   },
