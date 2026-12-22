@@ -305,14 +305,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">
           <div style={{ margin: "auto 0", display: "grid", placeItems: "center", gap: 16 }}>
-            <Image
-              className="wordmark"
-              src="/img/logo.webp"
-              alt="pollangu — Learn Naturally"
-              width={300}
-              height={113}
-              priority
-            />
+            <div className="wordmark" role="img" aria-label="pollangu — Learn Naturally">
+              <Image src="/img/cicek-maskot.svg" alt="" width={96} height={96} priority unoptimized />
+              <b>pollangu</b>
+            </div>
             {paketHatasi && (
               <>
                 <p role="alert">Dersler yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</p>
@@ -849,7 +845,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         <header className="uyg-hud">
           <div className="hud-in">
             <button className="hud-brand" aria-label="Bahçe" onClick={() => git({ ad: "bahce" })}>
-              <Image src="/img/pp.webp" alt="" width={40} height={40} />
+              <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={40} height={40} />
               <div>
                 <b>pollangu</b>
                 <i>LEARN NATURALLY</i>
@@ -890,10 +886,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           {(
             [
               ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "kovan" })],
-              ["bugun", "/img/nv-flower.webp", "Bugün", () => git({ ad: "bugun" })],
-              ["bahce", "/img/stage-sprout-2.webp", "Bahçe", () => git({ ad: "bahce" })],
+              ["bugun", "/img/nv-bugun.svg", "Bugün", () => git({ ad: "bugun" })],
+              ["bahce", "/img/cicek-maskot.svg", "Bahçe", () => git({ ad: "bahce" })],
               ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
-              ["profil", "/img/pp.webp", "Profil", () => git({ ad: "profil" })],
+              ["profil", "/img/cicek-maskot.svg", "Profil", () => git({ ad: "profil" })],
             ] as const
           ).map(([s, img, ad, f]) => (
             <button
@@ -915,7 +911,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
           <div className="mc" role="dialog" aria-modal="true" aria-label="Pollangu Rehberi">
-            <Image src="/img/pp.webp" alt="" width={80} height={80} style={{ margin: "0 auto" }} />
+            <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={80} height={80} style={{ margin: "0 auto" }} />
             <h2>Pollangu Rehberi</h2>
             <p>
               Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru
@@ -975,7 +971,7 @@ function Dekor() {
 function Logo({ boyut }: { boyut?: number }) {
   return (
     <div className="logo" style={boyut ? { width: boyut, height: boyut } : undefined}>
-      <Image className="brand-flower" src="/img/pp.webp" alt="Pollangu" width={150} height={150} />
+      <Image className="brand-flower" src="/img/cicek-maskot.svg" unoptimized alt="Pollangu" width={150} height={150} />
     </div>
   );
 }
@@ -1029,7 +1025,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
   );
   return (
     <>
-      <Image className="pp" src="/img/pp.webp" alt="" width={130} height={130} />
+      <Image className="pp" src="/img/cicek-maskot.svg" unoptimized alt="" width={130} height={130} />
       <h2>Dilini seç</h2>
       {hap("n", ana, "Ana dilim")}
       {hap("t", hedef, "Öğrenmek istediğim dil")}
@@ -1336,7 +1332,7 @@ function Bahce({
   return (
     <div className="gwrap">
       <div className="scard">
-        <Image className="spp" src="/img/pp.webp" alt="" width={92} height={92} />
+        <Image className="spp" src="/img/cicek-maskot.svg" unoptimized alt="" width={92} height={92} />
         <div className="eyebrow">YOUR STORY • SENİN BAHÇEN</div>
         <h2>Merhaba{kayit.profile ? `, ${kayit.profile.u}` : ""}! Tohumlarını sulamaya hazır mısın?</h2>
         <p>Her doğru seçim çiçeğinin yapraklarını açar ve seni Tohum aşamasından Orman seviyesine taşır.</p>
