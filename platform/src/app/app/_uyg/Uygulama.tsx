@@ -1,5 +1,6 @@
 "use client";
 
+import { arayuzDiliAyarla, tx, yerel } from "@/lib/arayuz/dil";
 import { GirisSecimi, Karsilama, Tanitim } from "./Karsilama";
 import Image from "next/image";
 import Link from "next/link";
@@ -76,8 +77,12 @@ import { birKez, calistiBugun, cicekleriGor, olayGonder } from "@/lib/olcum/iste
 import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
-const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru"]);
-const hazirMi = (dil: string) => HAZIR.has(`tr>${dil}`);
+const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru", "en>tr"]);
+/** Ana dil: yalnız İngilizce ve Türkçe kurs kaynağıdır; öbür ana diller Türkçe arayüzle Türkçe kaynaktan. */
+const anaDilOf = (k: Kayit | null): "tr" | "en" => (k?.native === "en" ? "en" : "tr");
+const hazirMi = (ana: string, dil: string) => HAZIR.has(`${ana}>${dil}`);
+/** Ana dilin varsayılan kursu: İngilizce konuşana Türkçe, öbürlerine İngilizce. */
+const varsayilanHedef = (ana: string) => (ana === "en" ? "tr" : "en");
 const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 
 /** Yalnız girişsiz kullanıcının gördüğü açılış ekranları. */
@@ -144,6 +149,9 @@ const girisSonrasi = (k: Kayit): Ekran => (oncedenCalisti(k) ? { ad: "bahce" } :
 
 export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const kayit = useKayit();
+  const ana = anaDilOf(kayit);
+  // Arayüz dili alt bileşenlerden önce, bu çizimde ayarlanır (bkz. lib/arayuz/dil.ts).
+  arayuzDiliAyarla(ana);
   // Etkin dilin paketi: varsayılan (İngilizce) sayfayla gelir, öbürleri dil seçilince bir kez indirilir.
   const [paketler, setPaketler] = useState<Record<string, PaketIskeleti>>(() => ({
     [varsayilan.hedefDil]: varsayilan,
@@ -154,17 +162,17 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   useEffect(() => {
     if (!kayit) return;
     // Hazır olmayan bir dil kayıtlıysa varsayılana geçilir; o dilin ilerlemesi saklı kalır.
-    if (!hazirMi(dil)) return void guncelle((k) => kursDegistir(k, varsayilan.hedefDil));
+    if (!hazirMi(ana, dil)) return void guncelle((k) => kursDegistir(k, varsayilanHedef(ana)));
     if (paket) return;
     let iptal = false;
-    paketIskeletiYukle(`tr-${dil}`).then(
+    paketIskeletiYukle(`${ana}-${dil}`).then(
       (p) => !iptal && setPaketler((x) => ({ ...x, [dil]: p })),
       () => !iptal && setPaketHatasi(true),
     );
     return () => {
       iptal = true;
     };
-  }, [kayit, dil, paket, varsayilan.hedefDil]);
+  }, [kayit, ana, dil, paket]);
   // Dil sayfasından gelen /app?dil=es: o dil seçili açılır (öbür dilin ilerlemesi saklı kalır).
   // Parametre bir kez işlenip adresten silinir; yenilemede tekrar geçiş olmaz.
   useEffect(() => {
@@ -174,7 +182,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     if (istenen === null) return;
     adres.searchParams.delete("dil");
     history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
-    if (hazirMi(istenen) && istenen !== (kayit.lang || varsayilan.hedefDil)) guncelle((k) => kursDegistir(k, istenen));
+    if (hazirMi(anaDilOf(kayit), istenen) && istenen !== (kayit.lang || varsayilan.hedefDil))
+      guncelle((k) => kursDegistir(k, istenen));
   }, [kayit, varsayilan.hedefDil]);
   useKlavyeDuzeni();
   const [ekranSecimi, setEkran] = useState<Ekran | null>(null);
@@ -305,18 +314,18 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       <div className="pl-uyg light" data-testid="acilis">
         <main className="uyg-ana">
           <div style={{ margin: "auto 0", display: "grid", placeItems: "center", gap: 16 }}>
-            <div className="wordmark" role="img" aria-label="pollangu — Learn Naturally">
+            <div className="wordmark" role="img" aria-label={tx("pollangu — Learn Naturally")}>
               <Image src="/img/cicek-maskot.svg" alt="" width={96} height={96} priority unoptimized />
-              <b>pollangu</b>
+              <b>{tx("pollangu")}</b>
             </div>
             {paketHatasi && (
               <>
-                <p role="alert">Dersler yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.</p>
+                <p role="alert">{tx("Dersler yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.")}</p>
                 <button className="btn" onClick={() => location.reload()}>
-                  Tekrar dene
+                  {tx("Tekrar dene")}
                 </button>
-                <button className="btn ghost" onClick={() => guncelle((k) => kursDegistir(k, varsayilan.hedefDil))}>
-                  {"İngilizce'ye dön"}
+                <button className="btn ghost" onClick={() => guncelle((k) => kursDegistir(k, varsayilanHedef(ana)))}>
+                  {ana === "en" ? tx("Türkçe'ye dön") : tx("İngilizce'ye dön")}
                 </button>
               </>
             )}
@@ -387,13 +396,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return (
           <>
             <Logo />
-            <div className="tag">Kendi yolunu seç</div>
-            <h2>Ormana dalmaya hazır mısın?</h2>
+            <div className="tag">{tx("Kendi yolunu seç")}</div>
+            <h2>{tx("Ormana dalmaya hazır mısın?")}</h2>
             <div className="list">
               <button className="opt" onClick={() => git({ ad: "tohum" })}>
                 <Image className="stg" src="/img/stage-seed-3.webp" alt="" width={64} height={64} />
                 <span>
-                  Tohum olarak başla<small>İlk kez mi öğreniyorsun? Sıfırdan başla.</small>
+                  {tx("Tohum olarak başla")}
+                  <small>{tx("İlk kez mi öğreniyorsun? Sıfırdan başla.")}</small>
                 </span>
               </button>
               {/* Seviye testi şimdilik yalnız İngilizce. */}
@@ -401,13 +411,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 <button className="opt" onClick={() => git({ ad: "testGiris" })}>
                   <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
                   <span>
-                    Ormana gir<small>15 soruluk testle seviyeni kanıtla.</small>
+                    {tx("Ormana gir")}
+                    <small>{tx("15 soruluk testle seviyeni kanıtla.")}</small>
                   </span>
                 </button>
               )}
             </div>
             <button className="btn ghost" onClick={() => git({ ad: "dil" })}>
-              Geri
+              {tx("Geri")}
             </button>
           </>
         );
@@ -417,11 +428,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <div className="bigcircle">
               <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
             </div>
-            <h2>Tohum olarak başla</h2>
-            <p>İlk kez öğreniyorsan en baştan başlayalım.</p>
+            <h2>{tx("Tohum olarak başla")}</h2>
+            <p>{tx("İlk kez öğreniyorsan en baştan başlayalım.")}</p>
             <div className="row">
               <button className="btn sm pink" onClick={() => git({ ad: "dal" })}>
-                İptal
+                {tx("İptal")}
               </button>
               <button
                 className="btn sm mint"
@@ -431,7 +442,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                   oyna(k < 0 ? 0 : k, true);
                 }}
               >
-                Başla
+                {tx("Başla")}
               </button>
             </div>
           </>
@@ -445,29 +456,35 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               </div>
             </div>
             <div className="iki-m">
-              <div className="tag">Seviye testi</div>
-              <h2>Seviyeni keşfet</h2>
-              <p>Kolaydan zora 15 soru: her seviyeden 3. Bildiğin seviyeler açılır.</p>
+              <div className="tag">{tx("Seviye testi")}</div>
+              <h2>{tx("Seviyeni keşfet")}</h2>
+              <p>{tx("Kolaydan zora 15 soru: her seviyeden 3. Bildiğin seviyeler açılır.")}</p>
               <ul className="test-ozet">
                 <li>
-                  <b>15</b>soru
+                  <b>15</b>
+                  {tx("soru")}
                 </li>
                 <li>
-                  <b>3</b>konuşma
+                  <b>3</b>
+                  {tx("konuşma")}
                 </li>
                 <li>
-                  <b>~6</b>dakika
+                  <b>~6</b>
+                  {tx("dakika")}
                 </li>
               </ul>
               <div className="list">
                 {[
-                  ["🌱", "Tohum'dan Orman'a", "Her seviyeden 3 soru; sorular giderek zorlaşır."],
-                  ["✍️", "Cümle kurma", "Seçmenin yanında cümleyi kendin yazarsın."],
-                  ["🎙️", "3 konuşma sorusu", "Cümleyi mikrofona sesli söylersin."],
+                  ["🌱", "Tohum'dan Orman'a", tx("Her seviyeden 3 soru; sorular giderek zorlaşır.")],
+                  ["✍️", tx("Cümle kurma"), tx("Seçmenin yanında cümleyi kendin yazarsın.")],
+                  ["🎙️", tx("3 konuşma sorusu"), tx("Cümleyi mikrofona sesli söylersin.")],
                   [
                     "🔓",
-                    "Seviye nasıl açılır?",
-                    `Bir seviyenin 3 sorusundan en az ${GECME_SINIRI}'sini, en az biri yazma ya da konuşma olmak üzere doğru yap.`,
+                    tx("Seviye nasıl açılır?"),
+                    tx(
+                      "Bir seviyenin 3 sorusundan en az {GECME_SINIRI}'sini, en az biri yazma ya da konuşma olmak üzere doğru yap.",
+                      { GECME_SINIRI },
+                    ),
                   ],
                 ].map(([em, b, a]) => (
                   <div key={b} className="opt">
@@ -479,12 +496,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                   </div>
                 ))}
               </div>
-              <p className="sub">Süre sınırı yok. Elinden geleni yap.</p>
+              <p className="sub">{tx("Süre sınırı yok. Elinden geleni yap.")}</p>
               <button className="btn" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
-                Teste başla →
+                {tx("Teste başla →")}
               </button>
               <button className="btn ghost" onClick={() => git({ ad: "dal" })}>
-                Geri
+                {tx("Geri")}
               </button>
             </div>
           </div>
@@ -538,10 +555,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               </div>
             </div>
             <div className="iki-m">
-              <div className="tag">Test tamamlandı</div>
-              <h2>{ad[lv]} seviyesindesin!</h2>
+              <div className="tag">{tx("Test tamamlandı")}</div>
+              <h2>
+                {ad[lv]} {tx("seviyesindesin!")}
+              </h2>
               <p>{usta ? ORMAN_USTASI : TEST_YORUMLARI[lv]}</p>
-              <ol className="sonuc-yol" aria-label="Seviyeler">
+              <ol className="sonuc-yol" aria-label={tx("Seviyeler")}>
                 {paket.seviyeler.map((s, i) => (
                   <li key={s.ad} className={i <= lv ? "acik" : ""}>
                     <Image
@@ -550,8 +569,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                       width={64}
                       height={64}
                     />
-                    <b>{s.ad}</b>
-                    <small>{i <= lv ? s.cef : "🔒 Kilitli"}</small>
+                    <b>{tx(s.ad)}</b>
+                    <small>{i <= lv ? s.cef : tx("🔒 Kilitli")}</small>
                     {sonuclar[i] && (
                       <small className={`sonuc-skor${sonuclar[i].gecti ? " gecti" : ""}`}>
                         {sonuclar[i].gecti ? "✓ " : ""}
@@ -562,14 +581,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 ))}
               </ol>
               <p className="sub">
-                Seviyen kaydedildi. Seviyene kadar her bölümün ilk çiçeği açık; bölümdeki sıradaki çiçek, öncekini dört
-                beceriyle açtırınca açılır.
+                {tx(
+                  "Seviyen kaydedildi. Seviyene kadar her bölümün ilk çiçeği açık; bölümdeki sıradaki çiçek, öncekini dört beceriyle açtırınca açılır.",
+                )}
               </p>
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
-                Yolculuğuma başla →
+                {tx("Yolculuğuma başla →")}
               </button>
               <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
-                Testi tekrar çöz
+                {tx("Testi tekrar çöz")}
               </button>
             </div>
           </div>
@@ -578,16 +598,16 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       case "tebrik":
         return (
           <>
-            <h2 style={{ marginTop: 20 }}>Tebrikler!</h2>
+            <h2 style={{ marginTop: 20 }}>{tx("Tebrikler!")}</h2>
             <div className="bigcircle">
               <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
             </div>
-            <h2>Sen bir tohumsun</h2>
+            <h2>{tx("Sen bir tohumsun")}</h2>
             <button className="btn" onClick={() => git({ ad: "profilForm", duzenle: false })}>
-              Profil oluştur
+              {tx("Profil oluştur")}
             </button>
             <button className="btn mint" onClick={() => git({ ad: "bahce" })}>
-              Sonra
+              {tx("Sonra")}
             </button>
           </>
         );
@@ -605,10 +625,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return (
           <div className="gwrap">
             <button className="gback" onClick={() => git({ ad: "bahce" })}>
-              ‹ Bahçe
+              {tx("‹ Bahçe")}
             </button>
             <h2 className="lvh">
-              {seviye.ad} • {seviye.cef}
+              {tx(seviye.ad)} • {seviye.cef}
             </h2>
             {seviye.kaliplar.map((p, k) => {
               const secenek = { konusmaYok: konusmaKullanilamaz() };
@@ -655,19 +675,19 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                         {susadi && (
                           <span
                             className="gp-susadi"
-                            title="Bir süredir tekrar etmedin: yapraklarının yarısını sula, canlansın"
+                            title={tx("Bir süredir tekrar etmedin: yapraklarının yarısını sula, canlansın")}
                           >
-                            {taze === "soldu" ? "🥀 Soldu · " : "💧 Susadı · "}
+                            {taze === "soldu" ? tx("🥀 Soldu · ") : tx("💧 Susadı · ")}
                           </span>
                         )}
-                        {d.tam ? "Tam açtı ✨ " : d.acti ? "Açtı · " : ""}
-                        {d.toplam}/{d.enFazla} XP
+                        {d.tam ? tx("Tam açtı ✨ ") : d.acti ? tx("Açtı · ") : ""}
+                        {d.toplam}/{d.enFazla} {tx("XP")}
                         <span className="gp-noktalar" aria-hidden>
                           {d.beceriler.map((b) => (
                             <i
                               key={b.beceri}
                               className={b.tamam ? "on" : b.puan ? "yarim" : ""}
-                              title={BECERI_ADI[b.beceri]}
+                              title={tx(BECERI_ADI[b.beceri])}
                             />
                           ))}
                         </span>
@@ -685,7 +705,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "oyun":
         return (
-          <Suspense key={ekran.tur} fallback={<p className="sub">Çiçek hazırlanıyor…</p>}>
+          <Suspense key={ekran.tur} fallback={<p className="sub">{tx("Çiçek hazırlanıyor…")}</p>}>
             <OyunYukleyici
               paket={paket}
               kayit={kayit}
@@ -709,7 +729,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "defter":
         return (
-          <Suspense fallback={<p className="sub">Petek Defteri hazırlanıyor…</p>}>
+          <Suspense fallback={<p className="sub">{tx("Petek Defteri hazırlanıyor…")}</p>}>
             <PetekDefteri
               kayit={kayit}
               onGeri={() => git({ ad: "kovan" })}
@@ -720,7 +740,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "zorlandiklarim":
         return (
-          <Suspense fallback={<p className="sub">Zorlandıklarım hazırlanıyor…</p>}>
+          <Suspense fallback={<p className="sub">{tx("Zorlandıklarım hazırlanıyor…")}</p>}>
             <Zorlandiklarim kayit={kayit} onGeri={() => git({ ad: "defter" })} />
           </Suspense>
         );
@@ -728,7 +748,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return <SinavlarEkrani onGeri={() => git({ ad: "kovan" })} onYds={() => git({ ad: "yds" })} />;
       case "yds":
         return (
-          <Suspense fallback={<p className="sub">YDS Bahçesi hazırlanıyor…</p>}>
+          <Suspense fallback={<p className="sub">{tx("YDS Bahçesi hazırlanıyor…")}</p>}>
             <YdsBahcesi
               kayit={kayit}
               onGeri={() => git({ ad: "sinavlar" })}
@@ -741,7 +761,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "ydsFlower":
         return (
-          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+          <Suspense key={ekran.tur} fallback={<p className="sub">{tx("Flower hazırlanıyor…")}</p>}>
             <YdsFlower
               kayit={kayit}
               no={ekran.no}
@@ -754,7 +774,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "ydsTur":
         return (
-          <Suspense key={ekran.tur} fallback={<p className="sub">Sorular hazırlanıyor…</p>}>
+          <Suspense key={ekran.tur} fallback={<p className="sub">{tx("Sorular hazırlanıyor…")}</p>}>
             <YdsSoruTuru
               no={ekran.no}
               onFlower={(no) => ydsGit("ydsFlower", no)}
@@ -765,13 +785,13 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         );
       case "ydsAv":
         return (
-          <Suspense key={ekran.tur} fallback={<p className="sub">Av hazırlanıyor…</p>}>
+          <Suspense key={ekran.tur} fallback={<p className="sub">{tx("Av hazırlanıyor…")}</p>}>
             <YdsCeldiriciAvi kayit={kayit} onTekrar={avaCik} onGeri={() => git({ ad: "yds" })} />
           </Suspense>
         );
       case "ydsHasat":
         return (
-          <Suspense fallback={<p className="sub">Hasat hazırlanıyor…</p>}>
+          <Suspense fallback={<p className="sub">{tx("Hasat hazırlanıyor…")}</p>}>
             <YdsHasat kayit={kayit} onFlower={(no) => ydsGit("ydsFlower", no)} onGeri={() => git({ ad: "yds" })} />
           </Suspense>
         );
@@ -844,31 +864,31 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       {sekme && (
         <header className="uyg-hud">
           <div className="hud-in">
-            <button className="hud-brand" aria-label="Bahçe" onClick={() => git({ ad: "bahce" })}>
+            <button className="hud-brand" aria-label={tx("Bahçe")} onClick={() => git({ ad: "bahce" })}>
               <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={40} height={40} />
               <div>
-                <b>pollangu</b>
-                <i>LEARN NATURALLY</i>
+                <b>{tx("pollangu")}</b>
+                <i>{tx("LEARN NATURALLY")}</i>
                 <small>
-                  {seviye.ad} • {seviye.cef}
+                  {tx(seviye.ad)} • {seviye.cef}
                 </small>
               </div>
             </button>
             <div className="hud-r">
-              <span className="hchip gold" title="Sulama serisi">
+              <span className="hchip gold" title={tx("Sulama serisi")}>
                 💧<b data-testid="seri">{kayit.streak?.n ?? 0}</b>
               </span>
-              <span className="hchip" title="Bahçe puanı">
+              <span className="hchip" title={tx("Bahçe puanı")}>
                 ☀️<b data-testid="xp">{kayit.xp}</b>
               </span>
               <button
                 className="hbtn"
-                title="Otomatik sesli okuma"
+                title={tx("Otomatik sesli okuma")}
                 onClick={() => guncelle((k) => ({ ...k, auto: k.auto === false }))}
               >
                 {kayit.auto === false ? "🔇" : "🔊"}
               </button>
-              <button className="hbtn" title="Rehber" onClick={() => setYardim(true)}>
+              <button className="hbtn" title={tx("Rehber")} onClick={() => setYardim(true)}>
                 ?
               </button>
             </div>
@@ -886,22 +906,25 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           {(
             [
               ["kovan", "/img/kovan/kovan-sekme.svg", "Kovan", () => git({ ad: "kovan" })],
-              ["bugun", "/img/nv-bugun.svg", "Bugün", () => git({ ad: "bugun" })],
-              ["bahce", "/img/cicek-maskot.svg", "Bahçe", () => git({ ad: "bahce" })],
-              ["lig", "/img/nv-lig.svg", "Lig", () => git({ ad: "lig" })],
-              ["profil", "/img/cicek-maskot.svg", "Profil", () => git({ ad: "profil" })],
+              ["bugun", "/img/nv-bugun.svg", tx("Bugün"), () => git({ ad: "bugun" })],
+              ["bahce", "/img/cicek-maskot.svg", tx("Bahçe"), () => git({ ad: "bahce" })],
+              ["lig", "/img/nv-lig.svg", tx("Lig"), () => git({ ad: "lig" })],
+              ["profil", "/img/cicek-maskot.svg", tx("Profil"), () => git({ ad: "profil" })],
             ] as const
-          ).map(([s, img, ad, f]) => (
-            <button
-              key={s}
-              className={`${s === sekme ? "on" : ""}${s === "bahce" ? " merkez" : ""}`.trim()}
-              onClick={f}
-              data-testid={`nav-${s}`}
-            >
-              <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
-              {ad}
-            </button>
-          ))}
+          )
+            // Kovan (sınavlar, YDS) Türkçe konuşanlar için; İngilizce → Türkçe kursunda yok.
+            .filter(([s]) => s !== "kovan" || ana !== "en")
+            .map(([s, img, ad, f]) => (
+              <button
+                key={s}
+                className={`${s === sekme ? "on" : ""}${s === "bahce" ? " merkez" : ""}`.trim()}
+                onClick={f}
+                data-testid={`nav-${s}`}
+              >
+                <Image src={img} alt="" width={26} height={26} unoptimized={img.endsWith(".svg")} />
+                {ad}
+              </button>
+            ))}
         </nav>
       )}
       <RozetKutlama />
@@ -910,29 +933,35 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (
         <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && setYardim(false)}>
-          <div className="mc" role="dialog" aria-modal="true" aria-label="Pollangu Rehberi">
+          <div className="mc" role="dialog" aria-modal="true" aria-label={tx("Pollangu Rehberi")}>
             <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={80} height={80} style={{ margin: "0 auto" }} />
-            <h2>Pollangu Rehberi</h2>
+            <h2>{tx("Pollangu Rehberi")}</h2>
             <p>
-              Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru
-              cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır. Yanlış cevap bunun yarısını
-              götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!
+              {tx(
+                "Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır. Yanlış cevap bunun yarısını götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!",
+              )}
             </p>
             <p>
-              <b>Çiçeği açtır:</b> sonraki çiçeğe geçmek için çiçek 400 puanın en az 280&apos;ine ulaşmalı; puanın hangi
-              beceriden geldiği fark etmez. 360&apos;ı geçersen çiçek tam açar: +20 bonus!
+              <b>{tx("Çiçeği açtır:")}</b>{" "}
+              {tx(
+                "sonraki çiçeğe geçmek için çiçek 400 puanın en az 280'ine ulaşmalı; puanın hangi beceriden geldiği fark etmez. 360'ı geçersen çiçek tam açar: +20 bonus!",
+              )}
             </p>
             <p>
-              <b>Seri ve dondurma:</b> her gün bir yaprak sulamak serini büyütür. Bir gün kaçırırsan 🧊 seri dondurma o
-              günü kendiliğinden kapatır (7 günde bir). Tamamlanan çiçekler 7 gün tekrar edilmezse susar 💧,
-              yapraklarının yarısını sulayınca canlanır.
+              <b>{tx("Seri ve dondurma:")}</b>{" "}
+              {tx(
+                "her gün bir yaprak sulamak serini büyütür. Bir gün kaçırırsan 🧊 seri dondurma o günü kendiliğinden kapatır (7 günde bir). Tamamlanan çiçekler 7 gün tekrar edilmezse susar 💧, yapraklarının yarısını sulayınca canlanır.",
+              )}
             </p>
             <p>
-              <b>Dinleme</b>: duyduğunu seç. <b>Okuma</b>: kelimeyi seç. <b>Yazma</b>: cümleyi yaz. <b>Konuşma</b>:
-              cümleyi söyle. Klavyede 1-8 kelime seçer, R cümleyi tekrar dinletir.
+              <b>{tx("Dinleme")}</b>
+              {tx(": duyduğunu seç.")} <b>{tx("Okuma")}</b>
+              {tx(": kelimeyi seç.")} <b>{tx("Yazma")}</b>
+              {tx(": cümleyi yaz.")} <b>{tx("Konuşma")}</b>
+              {tx(": cümleyi söyle. Klavyede 1-8 kelime seçer, R cümleyi tekrar dinletir.")}
             </p>
             <button className="btn" onClick={() => setYardim(false)}>
-              Anladım
+              {tx("Anladım")}
             </button>
           </div>
         </div>
@@ -971,12 +1000,19 @@ function Dekor() {
 function Logo({ boyut }: { boyut?: number }) {
   return (
     <div className="logo" style={boyut ? { width: boyut, height: boyut } : undefined}>
-      <Image className="brand-flower" src="/img/cicek-maskot.svg" unoptimized alt="Pollangu" width={150} height={150} />
+      <Image
+        className="brand-flower"
+        src="/img/cicek-maskot.svg"
+        unoptimized
+        alt={tx("Pollangu")}
+        width={150}
+        height={150}
+      />
     </div>
   );
 }
 
-const Kilit = () => <Image className="ico dk" src="/img/i_l.webp" alt="Kilitli" width={22} height={22} />;
+const Kilit = () => <Image className="ico dk" src="/img/i_l.webp" alt={tx("Kilitli")} width={22} height={22} />;
 
 function Bayrak({ k }: { k: string }) {
   const b = DILLER[k]?.bayrak;
@@ -992,11 +1028,16 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
   const [hedef, setHedef] = useState(kayit.lang || "en");
   const [acik, setAcik] = useState<"n" | "t" | null>(null);
   const hazir = HAZIR.has(`${ana}>${hedef}`);
-  const hazirlar = [...HAZIR].filter((c) => c.startsWith(`${ana}>`)).map((c) => DILLER[c.split(">")[1]!]?.ad);
+  const hazirlar = [...HAZIR].filter((c) => c.startsWith(`${ana}>`)).map((c) => tx(DILLER[c.split(">")[1]!]?.ad ?? ""));
+  // Ana dil seçilirken ekran o dilde görünür (İngilizce seçilince İngilizce).
+  arayuzDiliAyarla(ana);
   const sec = (k: string) => {
     if (acik === "n") {
       setAna(k);
-      if (hedef === k) setHedef(Object.keys(DILLER).find((x) => x !== k)!);
+      // Ana dilin hazır kursu varsa ve seçili hedef o ana dilde hazır değilse hazır olana geçilir.
+      const ilk = [...HAZIR].find((c) => c.startsWith(`${k}>`));
+      if (ilk && !HAZIR.has(`${k}>${hedef}`)) setHedef(ilk.split(">")[1]!);
+      else if (hedef === k) setHedef(Object.keys(DILLER).find((x) => x !== k)!);
     } else setHedef(k);
     setAcik(null);
   };
@@ -1006,7 +1047,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
       <button className="pill" aria-expanded={acik === r} onClick={() => setAcik(acik === r ? null : r)}>
         <span className="chev">{acik === r ? "⌃" : "⌄"}</span>
         <Bayrak k={k} />
-        <span>{DILLER[k]?.ad}</span>
+        <span>{tx(DILLER[k]?.ad ?? k)}</span>
         <Image className="ico dk" src="/img/i_o.webp" alt="" width={22} height={22} />
       </button>
       {acik === r && (
@@ -1016,7 +1057,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
             .map((x) => (
               <button key={x} className={`lrow${x === (r === "n" ? ana : hedef) ? " sel" : ""}`} onClick={() => sec(x)}>
                 <Bayrak k={x} />
-                <span>{DILLER[x]!.ad}</span>
+                <span>{tx(DILLER[x]!.ad)}</span>
               </button>
             ))}
         </div>
@@ -1026,13 +1067,15 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
   return (
     <>
       <Image className="pp" src="/img/cicek-maskot.svg" unoptimized alt="" width={130} height={130} />
-      <h2>Dilini seç</h2>
-      {hap("n", ana, "Ana dilim")}
-      {hap("t", hedef, "Öğrenmek istediğim dil")}
+      <h2>{tx("Dilini seç")}</h2>
+      {hap("n", ana, tx("Ana dilim"))}
+      {hap("t", hedef, tx("Öğrenmek istediğim dil"))}
       {!hazir && (
         <p className="sub">
-          Bu dil çifti yakında geliyor.{" "}
-          {hazirlar.length ? `Şimdilik ${DILLER[ana]?.ad} → ${hazirlar.join(", ")} hazır.` : ""}
+          {tx("Bu dil çifti yakında geliyor.")}{" "}
+          {hazirlar.length
+            ? tx("Şimdilik {a} → {b} hazır.", { a: tx(DILLER[ana]?.ad ?? ana), b: hazirlar.join(", ") })
+            : ""}
         </p>
       )}
       <button
@@ -1045,7 +1088,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
           onDevam();
         }}
       >
-        Devam et
+        {tx("Devam et")}
       </button>
     </>
   );
@@ -1104,9 +1147,10 @@ function TestSorusu({
       ];
   const kontrol = () => {
     if (bitti || s.tur === "secim") return;
-    if (!cevap.trim()) return setGeri({ t: konusma && !yazilabilir ? "Önce 🎙️ Söyle'ye bas." : "Cümleni yaz." });
+    if (!cevap.trim())
+      return setGeri({ t: konusma && !yazilabilir ? tx("Önce 🎙️ Söyle'ye bas.") : tx("Cümleni yaz.") });
     const ok = testCevabiDogruMu(s, [cevap, ...duyulan], konusma);
-    setGeri(ok ? { ok, t: s.cevaplar[0]!, m: "Doğru! +1 puan." } : { ok, t: s.cevaplar[0]!, m: "Doğru cevap" });
+    setGeri(ok ? { ok, t: s.cevaplar[0]!, m: tx("Doğru! +1 puan.") } : { ok, t: s.cevaplar[0]!, m: tx("Doğru cevap") });
     bitir(ok, ok ? 1400 : 2600);
   };
   const soyleBasla = () => {
@@ -1115,23 +1159,25 @@ function TestSorusu({
       (alt) => {
         setDuyulan(alt);
         setCevap(alt[0] ?? "");
-        setGeri({ t: "Duyduğum cümle kutuda. Doğruysa Kontrol et'e bas, değilse tekrar söyle." });
+        setGeri({ t: tx("Duyduğum cümle kutuda. Doğruysa Kontrol et'e bas, değilse tekrar söyle.") });
       },
       (kod) => {
         setSesHatasi((h) => h + 1);
         setGeri({
-          t: sesHatasi + 1 >= 2 ? "Ses yine alınamadı. Bu soruda cümleni yazabilirsin." : tanimaHataMesaji(kod),
+          t: sesHatasi + 1 >= 2 ? tx("Ses yine alınamadı. Bu soruda cümleni yazabilirsin.") : tanimaHataMesaji(kod),
         });
       },
-      () => setGeri({ t: "🎙️ Dinliyorum… şimdi söyle." }),
+      () => setGeri({ t: tx("🎙️ Dinliyorum… şimdi söyle.") }),
     );
-    setGeri({ t: basladi ? "Mikrofon açılıyor…" : "Tarayıcın ses tanımayı desteklemiyor; cümleni yazabilirsin." });
+    setGeri({
+      t: basladi ? tx("Mikrofon açılıyor…") : tx("Tarayıcın ses tanımayı desteklemiyor; cümleni yazabilirsin."),
+    });
   };
 
   return (
     <div className="testo">
       <div className="top">
-        <button className="btn ghost" onClick={onCik} aria-label="Testten çık">
+        <button className="btn ghost" onClick={onCik} aria-label={tx("Testten çık")}>
           ✕
         </button>
         <div className="bar">
@@ -1144,19 +1190,19 @@ function TestSorusu({
       <div className="oyun2">
         <div className="o2-ust">
           <div className="rbadge">
-            {seviyeAdi} <i>•</i> Soru {sorununSirasi}/3
+            {seviyeAdi} <i>•</i> {tx("Soru")} {sorununSirasi}/3
           </div>
-          <h2 className="gtitle">{secim ? "Çiçeği doldur" : konusma ? "Sesli cümle kur" : "Cümle kur"}</h2>
+          <h2 className="gtitle">{secim ? tx("Çiçeği doldur") : konusma ? tx("Sesli cümle kur") : tx("Cümle kur")}</h2>
           <p className="gsub">
             {secim
-              ? "Merkezdeki kalıba uygun ifadeyi seç."
+              ? tx("Merkezdeki kalıba uygun ifadeyi seç.")
               : konusma
-                ? "Merkezdeki ipucuyla başlayan İngilizce cümleyi sesli söyle."
-                : "Merkezdeki ipucuyla başlayan İngilizce cümlenin tamamını yaz."}
+                ? tx("Merkezdeki ipucuyla başlayan İngilizce cümleyi sesli söyle.")
+                : tx("Merkezdeki ipucuyla başlayan İngilizce cümlenin tamamını yaz.")}
           </p>
           <div className="tcard">
             <div>
-              <small>HEDEF ANLAM (TÜRKÇE)</small>
+              <small>{tx("HEDEF ANLAM (TÜRKÇE)")}</small>
               <p data-testid="test-hedef">{s.tr}</p>
             </div>
           </div>
@@ -1165,7 +1211,7 @@ function TestSorusu({
         <div className="o2-cicek">
           {kalip.length > 22 && (
             <p className="kalip-serit" lang={dil}>
-              <small>KALIP</small>
+              <small>{tx("KALIP")}</small>
               {kalip} <span className="bosluk">…</span>
             </p>
           )}
@@ -1195,7 +1241,7 @@ function TestSorusu({
 
         <div className="o2-alt meadow">
           {s.tur === "secim" ? (
-            <div className={uzun ? "ccards" : "crowns"} role="group" aria-label="Seçenekler">
+            <div className={uzun ? "ccards" : "crowns"} role="group" aria-label={tx("Seçenekler")}>
               {sira.map((i, yer) => {
                 const v = s.secenekler[i]!;
                 const durum = secilen === null ? "" : i === s.cevap ? " dogru" : secilen === i ? " wrong" : " soluk";
@@ -1210,8 +1256,8 @@ function TestSorusu({
                       setSecilen(i);
                       setGeri(
                         ok
-                          ? { ok, t: `${kalip} ${v}`, m: "Doğru! +1 puan." }
-                          : { ok, t: `${kalip} ${s.secenekler[s.cevap]}`, m: "Doğru cevap" },
+                          ? { ok, t: `${kalip} ${v}`, m: tx("Doğru! +1 puan.") }
+                          : { ok, t: `${kalip} ${s.secenekler[s.cevap]}`, m: tx("Doğru cevap") },
                       );
                       bitir(ok, ok ? 1300 : 2200);
                     }}
@@ -1224,9 +1270,9 @@ function TestSorusu({
             </div>
           ) : (
             <div className="wpanel">
-              <small>{konusma ? "KONUŞMA • CÜMLENİ SÖYLE" : "YAZMA • CÜMLENİ YAZ"}</small>
+              <small>{konusma ? tx("KONUŞMA • CÜMLENİ SÖYLE") : tx("YAZMA • CÜMLENİ YAZ")}</small>
               <p>
-                Başlangıç: <b lang={dil}>{kalip} …</b>
+                {tx("Başlangıç:")} <b lang={dil}>{kalip} …</b>
               </p>
               <input
                 className="in"
@@ -1235,9 +1281,9 @@ function TestSorusu({
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                aria-label="Cümlen"
+                aria-label={tx("Cümlen")}
                 readOnly={!yazilabilir}
-                placeholder={yazilabilir ? `${kalip} …` : "🎙️ Söyle'ye bas"}
+                placeholder={yazilabilir ? `${kalip} …` : tx("🎙️ Söyle'ye bas")}
                 value={cevap}
                 onChange={(e) => {
                   setCevap(e.target.value);
@@ -1248,11 +1294,11 @@ function TestSorusu({
               <div className="row">
                 {konusma && (
                   <button className="btn pink" disabled={bitti} onClick={soyleBasla}>
-                    🎙️ {cevap ? "Tekrar söyle" : "Söyle"}
+                    🎙️ {cevap ? tx("Tekrar söyle") : tx("Söyle")}
                   </button>
                 )}
                 <button className="btn" disabled={bitti} onMouseDown={odagiKoru} onClick={kontrol}>
-                  Kontrol et
+                  {tx("Kontrol et")}
                 </button>
               </div>
             </div>
@@ -1293,11 +1339,11 @@ function ProfilFormu({ kayit, duzenle, onKaydet }: { kayit: Kayit; duzenle: bool
   );
   return (
     <>
-      <h2 style={{ marginTop: 20 }}>{duzenle ? "Profilini düzenle" : "Tohumlarını sula"}</h2>
+      <h2 style={{ marginTop: 20 }}>{duzenle ? tx("Profilini düzenle") : tx("Tohumlarını sula")}</h2>
       <Logo boyut={110} />
-      <p>Merhaba! Ben Pollangu. Senin adın ne?</p>
-      {alan("u", "Kullanıcı adı", u, setU, { maxLength: 24, autoComplete: "nickname" })}
-      {alan("a", "Yaş", a, setA, { type: "text", inputMode: "numeric", maxLength: 3 })}
+      <p>{tx("Merhaba! Ben Pollangu. Senin adın ne?")}</p>
+      {alan("u", tx("Kullanıcı adı"), u, setU, { maxLength: 24, autoComplete: "nickname" })}
+      {alan("a", tx("Yaş"), a, setA, { type: "text", inputMode: "numeric", maxLength: 3 })}
       {alan("j", "Meslek", j, setJ, { maxLength: 40 })}
       <button
         className="btn"
@@ -1308,7 +1354,7 @@ function ProfilFormu({ kayit, duzenle, onKaydet }: { kayit: Kayit; duzenle: bool
           onKaydet();
         }}
       >
-        {duzenle ? "Kaydet" : "Hoş geldin!"}
+        {duzenle ? tx("Kaydet") : tx("Hoş geldin!")}
       </button>
     </>
   );
@@ -1333,20 +1379,24 @@ function Bahce({
     <div className="gwrap">
       <div className="scard">
         <Image className="spp" src="/img/cicek-maskot.svg" unoptimized alt="" width={92} height={92} />
-        <div className="eyebrow">YOUR STORY • SENİN BAHÇEN</div>
-        <h2>Merhaba{kayit.profile ? `, ${kayit.profile.u}` : ""}! Tohumlarını sulamaya hazır mısın?</h2>
-        <p>Her doğru seçim çiçeğinin yapraklarını açar ve seni Tohum aşamasından Orman seviyesine taşır.</p>
+        <div className="eyebrow">{tx("YOUR STORY • SENİN BAHÇEN")}</div>
+        <h2>
+          {tx("Merhaba")}
+          {kayit.profile ? `, ${kayit.profile.u}` : ""}
+          {tx("! Tohumlarını sulamaya hazır mısın?")}
+        </h2>
+        <p>{tx("Her doğru seçim çiçeğinin yapraklarını açar ve seni Tohum aşamasından Orman seviyesine taşır.")}</p>
         <div className="stats">
           <div className="st t1">
-            <small>TOPLAM XP</small>
+            <small>{tx("TOPLAM XP")}</small>
             <b>{kayit.xp}</b>
           </div>
           <div className="st t2">
-            <small>SULAMA SERİSİ</small>
+            <small>{tx("SULAMA SERİSİ")}</small>
             <b>{kayit.streak?.n ?? 0}</b>
           </div>
           <div className="st t3">
-            <small>AÇILAN ÇİÇEK</small>
+            <small>{tx("AÇILAN ÇİÇEK")}</small>
             <b>
               {cicek} / {cicekToplam}
             </b>
@@ -1376,14 +1426,14 @@ function Bahce({
               />
               <div className="sbody">
                 <div className="sname">
-                  {s.ad}
+                  {tx(s.ad)}
                   <small> • {s.cef}</small>
-                  {etkin && <span className="badge">AKTİF</span>}
+                  {etkin && <span className="badge">{tx("AKTİF")}</span>}
                 </div>
                 <p>
                   {acik
                     ? (SEVIYE_ACIKLAMA[paket.hedefDil] ?? SEVIYE_ACIKLAMA.en!)[k]
-                    : "Önceki seviyenin %70'i bitince açılır"}
+                    : tx("Önceki seviyenin %70'i bitince açılır")}
                 </p>
                 {acik && (
                   <>
@@ -1391,7 +1441,7 @@ function Bahce({
                       <i style={{ width: `${r * 100}%` }} />
                     </div>
                     <span className="scnt">
-                      {tamCicek(k)}/{s.kaliplar.length} Çiçek
+                      {tamCicek(k)}/{s.kaliplar.length} {tx("Çiçek")}
                     </span>
                   </>
                 )}
@@ -1448,29 +1498,37 @@ function Profil({
     <div className="iki profil">
       <div className="iki-g">
         <button className="profil-avatar" onClick={onAvatar} data-testid="avatar-sec">
-          <Avatar id={benimAvatarim(kayit)} boyut={120} etiket="Avatarın" />
-          <span>Değiştir</span>
+          <Avatar id={benimAvatarim(kayit)} boyut={120} etiket={tx("Avatarın")} />
+          <span>{tx("Değiştir")}</span>
         </button>
-        <h2>{p ? p.u : (hesap?.ad ?? "Misafir")}</h2>
+        <h2>{p ? p.u : (hesap?.ad ?? tx("Misafir"))}</h2>
         <p className="sub">
-          {p && (p.a || p.j) ? [p.a && `${p.a} yaş`, p.j].filter(Boolean).join(" · ") : "Profilini oluştur"}
+          {p && (p.a || p.j)
+            ? [p.a && tx("{a} yaş", { a: p.a }), p.j].filter(Boolean).join(" · ")
+            : tx("Profilini oluştur")}
         </p>
         <div className="row">
           <span className="chip">
-            {a.simge} {a.ad}
+            {a.simge} {tx(a.ad)}
           </span>
-          <span className="chip">{kayit.xp} XP</span>
+          <span className="chip">
+            {kayit.xp} {tx("XP")}
+          </span>
           <span className="chip">
             {biten}/{toplam}
           </span>
-          {kayit.streak?.n ? <span className="chip">🔥 {kayit.streak.n} gün</span> : null}
+          {kayit.streak?.n ? (
+            <span className="chip">
+              🔥 {kayit.streak.n} {tx("gün")}
+            </span>
+          ) : null}
         </div>
         <div className="row">
           <button className="btn sm" onClick={onDuzenle}>
-            {p ? "Profili düzenle" : "Profil oluştur"}
+            {p ? tx("Profili düzenle") : tx("Profil oluştur")}
           </button>
           <button className="btn sm pink" onClick={onDil}>
-            Dil değiştir
+            {tx("Dil değiştir")}
           </button>
         </div>
         <button className="kb-profil" onClick={onLig}>
@@ -1478,12 +1536,12 @@ function Profil({
             🏔️
           </span>
           <span>
-            <small>LEADERBOARD</small>
-            <b>Lig ve sıralama</b>
+            <small>{tx("LEADERBOARD")}</small>
+            <b>{tx("Lig ve sıralama")}</b>
           </span>
           <span className="kb-profil-say">
-            <b>{kayit.lig?.g ? "Gizli" : "Açık"}</b>
-            <small>görünürlük</small>
+            <b>{kayit.lig?.g ? tx("Gizli") : tx("Açık")}</b>
+            <small>{tx("görünürlük")}</small>
           </span>
         </button>
         <IstatistikKarti kayit={kayit} onAc={onIstatistik} />
@@ -1495,19 +1553,19 @@ function Profil({
             ✨
           </span>
           <span>
-            <small>WHAT&apos;S NEW</small>
-            <b>Yenilikler</b>
+            <small>{tx("WHAT'S NEW")}</small>
+            <b>{tx("Yenilikler")}</b>
           </span>
           <span className="kb-profil-say">
             <b>
               {sonYenilik()
-                ? new Date(sonYenilik()!.id + "T12:00:00Z").toLocaleDateString("tr-TR", {
+                ? new Date(sonYenilik()!.id + "T12:00:00Z").toLocaleDateString(yerel(), {
                     day: "numeric",
                     month: "short",
                   })
                 : "–"}
             </b>
-            <small>son</small>
+            <small>{tx("son")}</small>
           </span>
         </button>
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
@@ -1515,12 +1573,12 @@ function Profil({
             🌱
           </span>
           <span>
-            <small>MY VOCABULARY GARDEN</small>
-            <b>Kelime Bahçem</b>
+            <small>{tx("MY VOCABULARY GARDEN")}</small>
+            <b>{tx("Kelime Bahçem")}</b>
           </span>
           <span className="kb-profil-say">
             <b>{Object.keys(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil)).length}</b>
-            <small>kelime</small>
+            <small>{tx("kelime")}</small>
           </span>
         </button>
       </div>
@@ -1528,21 +1586,26 @@ function Profil({
         <div className="opt note">
           {hesap ? (
             <span>
-              <b>{hesap.eposta ?? hesap.ad} ile giriş yaptın</b>
+              <b>{tx("{kim} ile giriş yaptın", { kim: hesap.eposta ?? hesap.ad ?? "" })}</b>
               <small>
                 {bulut === "hata"
-                  ? "İlerlemen şu an hesabına kaydedilemiyor; bu tarayıcıda saklanıyor. Sayfayı yenileyip tekrar dene."
+                  ? tx(
+                      "İlerlemen şu an hesabına kaydedilemiyor; bu tarayıcıda saklanıyor. Sayfayı yenileyip tekrar dene.",
+                    )
                   : bulut === "hazir"
-                    ? "İlerlemen hesabına kaydediliyor. Başka bir cihazda giriş yapınca kaldığın yerden devam edersin."
-                    : "Hesabındaki ilerleme yükleniyor…"}
+                    ? tx(
+                        "İlerlemen hesabına kaydediliyor. Başka bir cihazda giriş yapınca kaldığın yerden devam edersin.",
+                      )
+                    : tx("Hesabındaki ilerleme yükleniyor…")}
               </small>
             </span>
           ) : (
             <span>
-              <b>Misafir modundasın</b>
+              <b>{tx("Misafir modundasın")}</b>
               <small>
-                İlerlemen yalnız bu cihazda saklanır; cihaz verisini silersen kaybolur. Hesap oluşturursan bu cihazdaki
-                ilerlemen hesabına taşınır ve her cihazda kaldığın yerden devam edersin.
+                {tx(
+                  "İlerlemen yalnız bu cihazda saklanır; cihaz verisini silersen kaybolur. Hesap oluşturursan bu cihazdaki ilerlemen hesabına taşınır ve her cihazda kaldığın yerden devam edersin.",
+                )}
               </small>
             </span>
           )}
@@ -1552,10 +1615,10 @@ function Profil({
         ) : (
           <>
             <Link className="btn" href="/giris?devam=/app&kayit=1" data-testid="hesap-olustur">
-              Hesap oluştur, ilerlemen kaybolmasın
+              {tx("Hesap oluştur, ilerlemen kaybolmasın")}
             </Link>
             <Link className="btn mint" href="/giris?devam=/app">
-              Hesabım var, giriş yap
+              {tx("Hesabım var, giriş yap")}
             </Link>
             {/* Eski misafirler yedek koduyla cihaz taşıyabilsin diye küçük bağlantı olarak kalır. */}
             <p className="profil-yedek">
@@ -1565,12 +1628,12 @@ function Profil({
                   const c = yedekKodu(kayit);
                   setKod(c);
                   navigator.clipboard?.writeText(c).then(
-                    () => setGeri("Kod kopyalandı. Güvenli bir yere kaydet."),
-                    () => setGeri("Kodu seçip kopyala."),
+                    () => setGeri(tx("Kod kopyalandı. Güvenli bir yere kaydet.")),
+                    () => setGeri(tx("Kodu seçip kopyala.")),
                   );
                 }}
               >
-                Yedek kodu al
+                {tx("Yedek kodu al")}
               </button>
               {" · "}
               <button
@@ -1578,24 +1641,24 @@ function Profil({
                 onClick={() => {
                   if (kod === null) {
                     setKod("");
-                    return setGeri('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.');
+                    return setGeri(tx('Kodu yapıştırıp tekrar "Yedekten yükle"ye bas.'));
                   }
                   const k = yedektenYukle(kod);
-                  if (!k) return setGeri("Kod geçersiz. Eksiksiz yapıştırdığından emin ol.");
+                  if (!k) return setGeri(tx("Kod geçersiz. Eksiksiz yapıştırdığından emin ol."));
                   kayitYaz(k);
                   setKod(null);
-                  setGeri("Yedek yüklendi.");
+                  setGeri(tx("Yedek yüklendi."));
                 }}
               >
-                Yedekten yükle
+                {tx("Yedekten yükle")}
               </button>
             </p>
             {kod !== null && (
               <textarea
                 className="in"
                 rows={3}
-                aria-label="Yedek kodu"
-                placeholder="Yedek kodunu buraya yapıştır"
+                aria-label={tx("Yedek kodu")}
+                placeholder={tx("Yedek kodunu buraya yapıştır")}
                 value={kod}
                 onChange={(e) => setKod(e.target.value)}
                 onFocus={(e) => e.target.select()}
@@ -1607,17 +1670,17 @@ function Profil({
         )}
         <button
           className="btn ghost"
-          onClick={() => confirm("Tüm ilerleme bu cihazdan silinecek. Emin misin?") && onSifirla()}
+          onClick={() => confirm(tx("Tüm ilerleme bu cihazdan silinecek. Emin misin?")) && onSifirla()}
         >
-          İlerlemeyi sıfırla
+          {tx("İlerlemeyi sıfırla")}
         </button>
         {hesap && <HesapSilFormu hazirla={cikisaHazirla} dugmeSinifi="btn ghost" />}
         <p className="profil-yasal">
           <Link href="/gizlilik" data-testid="gizlilik-baglantisi">
-            Gizlilik Politikası
+            {tx("Gizlilik Politikası")}
           </Link>
           {" · "}
-          <Link href="/hesap-sil">Hesap silme</Link>
+          <Link href="/hesap-sil">{tx("Hesap silme")}</Link>
         </p>
       </div>
     </div>

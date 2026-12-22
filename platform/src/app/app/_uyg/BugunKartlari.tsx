@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import { useState } from "react";
 import { calisilanGunler, SOZ_SURELERI, sozDurumu, sozVerilebilir } from "@/lib/ogrenme/bahceSozu";
 import { GOREV_ODULU, gorevDurumlari, HEPSI_ODULU } from "@/lib/ogrenme/gorevler";
@@ -16,16 +17,16 @@ export function GunlukGorevler({ kayit, gun, konusmaYok }: { kayit: Kayit; gun: 
     <section
       className={`bg-gorevler${hepsiAlindi ? " bitti" : ""}`}
       data-testid="gorevler"
-      aria-label="Bugünün görevleri"
+      aria-label={tx("Bugünün görevleri")}
     >
       <h3>
-        <span aria-hidden>🎯</span> Bugünün görevleri
+        <span aria-hidden>🎯</span> {tx("Bugünün görevleri")}
       </h3>
       <ul>
         {gorevler.map((d, i) => (
           <li key={d.gorev.id} className={d.alindi ? "alindi" : d.tamam ? "tamam" : undefined} data-testid="gorev">
             <span className="bg-gorev-yazi">
-              <b>{d.gorev.metin}</b>
+              <b>{tx(d.gorev.metin)}</b>
               <small>
                 {d.deger}/{d.gorev.hedef}
               </small>
@@ -34,7 +35,7 @@ export function GunlukGorevler({ kayit, gun, konusmaYok }: { kayit: Kayit; gun: 
               </i>
             </span>
             {d.alindi ? (
-              <span className="bg-gorev-tik" aria-label="Ödül alındı">
+              <span className="bg-gorev-tik" aria-label={tx("Ödül alındı")}>
                 ✓
               </span>
             ) : d.tamam ? (
@@ -45,10 +46,11 @@ export function GunlukGorevler({ kayit, gun, konusmaYok }: { kayit: Kayit; gun: 
                   if (gorevOdulu(i, { konusmaYok }).hepsi) setKutla(true);
                 }}
               >
-                Topla +{GOREV_ODULU} ☀️
+                {tx("Topla +")}
+                {GOREV_ODULU} ☀️
               </button>
             ) : (
-              <span className="bg-gorev-odul" aria-label={`Ödül: ${GOREV_ODULU} güneş`}>
+              <span className="bg-gorev-odul" aria-label={tx("Ödül: {GOREV_ODULU} güneş", { GOREV_ODULU })}>
                 +{GOREV_ODULU} ☀️
               </span>
             )}
@@ -57,10 +59,14 @@ export function GunlukGorevler({ kayit, gun, konusmaYok }: { kayit: Kayit; gun: 
       </ul>
       {hepsiAlindi ? (
         <p className={`bg-gorev-hepsi${kutla ? " kutla" : ""}`} data-testid="gorev-hepsi" role="status">
-          🎉 Üçü de tamam! +{HEPSI_ODULU} ☀️ ek güneş bahçende.
+          {tx("🎉 Üçü de tamam! +")}
+          {HEPSI_ODULU} {tx("☀️ ek güneş bahçende.")}
         </p>
       ) : (
-        <p className="bg-gorev-not">Üçü de bitince +{HEPSI_ODULU} ☀️ ek güneş.</p>
+        <p className="bg-gorev-not">
+          {tx("Üçü de bitince +")}
+          {HEPSI_ODULU} {tx("☀️ ek güneş.")}
+        </p>
       )}
     </section>
   );
@@ -72,46 +78,52 @@ export function BahceSozuKarti({ kayit, gun }: { kayit: Kayit; gun: number }) {
   const durum = soz && sozDurumu(soz, calisilanGunler(kayit), gun);
   const secim = sozVerilebilir(soz, gun);
   return (
-    <section className="bg-soz" data-testid="soz-karti" aria-label="Bahçe sözü">
+    <section className="bg-soz" data-testid="soz-karti" aria-label={tx("Bahçe sözü")}>
       <div className="bg-soz-ust">
         <span className="bg-soz-ikon" aria-hidden>
           🤝
         </span>
         <div>
-          <small>BAHÇE SÖZÜ{durum && !durum.bitti ? ` • ${durum.n} GÜN` : ""}</small>
+          <small>
+            {tx("BAHÇE SÖZÜ")}
+            {durum && !durum.bitti ? tx(" • {n} GÜN", { n: durum.n }) : ""}
+          </small>
           {durum && !durum.bitti ? (
             <b data-testid="soz-durum">
-              {durum.gun}. gün • {durum.tutulan}/{durum.n} gün tutuldu
+              {tx("{gun}. gün • {tutulan}/{n} gün tutuldu", { gun: durum.gun, tutulan: durum.tutulan, n: durum.n })}
             </b>
           ) : durum ? (
             <b data-testid="soz-durum">
               {durum.tamam
-                ? `Sözünü tuttun! ${durum.n} günün hepsinde suladın. 🏅`
-                : `Sözün bitti: ${durum.n} günün ${gununde(durum.tutulan)} suladın.`}
+                ? tx("Sözünü tuttun! {n} günün hepsinde suladın. 🏅", { n: durum.n })
+                : tx("Sözün bitti: {n} günün {b} suladın.", { n: durum.n, b: gununde(durum.tutulan) })}
             </b>
           ) : (
-            <b>Bahçene bir söz ver: her gün en az bir yaprak sula.</b>
+            <b>{tx("Bahçene bir söz ver: her gün en az bir yaprak sula.")}</b>
           )}
         </div>
       </div>
       {durum && !durum.bitti && (
-        <ol className={`bg-soz-gunler n${durum.n}`} aria-label={`${durum.n} günün durumu`}>
+        <ol className={`bg-soz-gunler n${durum.n}`} aria-label={tx("{n} günün durumu", { n: durum.n })}>
           {durum.gunler.map((g, i) => (
             <li
               key={i}
               className={`${g === true ? "tutuldu" : g === false ? "kacti" : "bekliyor"}${i + 1 === durum.gun ? " simdi" : ""}`}
-              title={`${i + 1}. gün: ${g === true ? "tutuldu" : g === false ? "kaçtı" : "bekliyor"}`}
+              title={tx("{a}. gün: {b}", {
+                a: i + 1,
+                b: g === true ? "tutuldu" : g === false ? tx("kaçtı") : "bekliyor",
+              })}
             />
           ))}
         </ol>
       )}
-      {durum && !durum.bitti && <p className="bg-soz-not">Kaçırdığın gün sözü bozmaz, yalnız sayılmaz.</p>}
+      {durum && !durum.bitti && <p className="bg-soz-not">{tx("Kaçırdığın gün sözü bozmaz, yalnız sayılmaz.")}</p>}
       {secim && (
         <div className="bg-soz-sec">
-          <span>{durum ? "Yeni söz:" : "Kaç gün?"}</span>
+          <span>{durum ? tx("Yeni söz:") : tx("Kaç gün?")}</span>
           {SOZ_SURELERI.map((n) => (
             <button key={n} className="bg-soz-btn" data-testid={`soz-sec-${n}`} onClick={() => sozVer(n)}>
-              {n} gün
+              {n} {tx("gün")}
             </button>
           ))}
         </div>
@@ -132,23 +144,31 @@ function gununde(n: number): string {
  */
 export function CanlandirmaKarti({ durum }: { durum: CanlandirmaDurumu }) {
   const engel = !durum.hakVar
-    ? `Bu hafta bir kez kurtardın; ${durum.hakaKalan} gün sonra yeniden kullanabilirsin. Bugün bir yaprak sula, yeni serin başlasın.`
+    ? tx(
+        "Bu hafta bir kez kurtardın; {hakaKalan} gün sonra yeniden kullanabilirsin. Bugün bir yaprak sula, yeni serin başlasın.",
+        { hakaKalan: durum.hakaKalan },
+      )
     : !durum.yeterli
-      ? `Kurtarmak için ${durum.bedel} güneş gerekiyor, sende ${durum.bakiye} var. ${durum.bedel - durum.bakiye} güneş daha topladığında kullanabilirsin; bugün bir yaprak sulamak yeni bir seri başlatır.`
+      ? tx(
+          "Kurtarmak için {bedel} güneş gerekiyor, sende {bakiye} var. {c} güneş daha topladığında kullanabilirsin; bugün bir yaprak sulamak yeni bir seri başlatır.",
+          { bedel: durum.bedel, bakiye: durum.bakiye, c: durum.bedel - durum.bakiye },
+        )
       : null;
   return (
-    <section className="bg-canlandir" data-testid="canlandirma-karti" aria-label="Seriyi kurtar">
+    <section className="bg-canlandir" data-testid="canlandirma-karti" aria-label={tx("Seriyi kurtar")}>
       {/* eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG */}
       <img src="/img/canlandirma.svg" alt="" width={72} height={72} />
       <div className="bg-canlandir-yazi">
-        <small>DÜN BAHÇENİ SULAYAMADIN</small>
-        <b>{durum.seri} günlük serinde bir yaprak soldu</b>
+        <small>{tx("DÜN BAHÇENİ SULAYAMADIN")}</small>
+        <b>{tx("{seri} günlük serinde bir yaprak soldu", { seri: durum.seri })}</b>
         <p>
-          Dondurma hakkını bu hafta kullandın. Dünü {durum.bedel} güneşle sulayıp serini kurtarabilirsin; toplam güneşin
-          ve ligdeki yerin değişmez.
+          {tx(
+            "Dondurma hakkını bu hafta kullandın. Dünü {bedel} güneşle sulayıp serini kurtarabilirsin; toplam güneşin ve ligdeki yerin değişmez.",
+            { bedel: durum.bedel },
+          )}
         </p>
         <p className="bg-canlandir-bakiye" data-testid="canlandirma-bakiye">
-          ☀️ Harcanabilir güneşin: <b>{durum.bakiye}</b>
+          {tx("☀️ Harcanabilir güneşin:")} <b>{durum.bakiye}</b>
         </p>
         {engel && (
           <p className="bg-canlandir-engel" data-testid="canlandirma-engel">
@@ -161,7 +181,7 @@ export function CanlandirmaKarti({ durum }: { durum: CanlandirmaDurumu }) {
           onClick={() => seriyiCanlandir()}
           data-testid="canlandir"
         >
-          Sula ve kurtar · {durum.bedel} ☀️
+          {tx("Sula ve kurtar ·")} {durum.bedel} ☀️
         </button>
       </div>
     </section>

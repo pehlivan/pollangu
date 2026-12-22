@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, yerel } from "@/lib/arayuz/dil";
 import Image from "next/image";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { grupBasligi } from "@/lib/icerik/yardimci";
@@ -17,9 +18,9 @@ import { konusmaKullanilamaz } from "./ses";
 const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
 
 function selam(saat: number) {
-  if (saat >= 5 && saat < 12) return "Günaydın";
-  if (saat >= 12 && saat < 18) return "İyi günler";
-  return "İyi akşamlar";
+  if (saat >= 5 && saat < 12) return tx("Günaydın");
+  if (saat >= 12 && saat < 18) return tx("İyi günler");
+  return tx("İyi akşamlar");
 }
 
 /** "Bugün" sekmesi: günlük hedef halkası, seri, bugünkü XP ve kaldığın yerden devam. */
@@ -78,7 +79,7 @@ export function Bugun({
         <div
           className={`bg-halka${o.tamam ? " tamam" : ""}`}
           role="img"
-          aria-label={`Günlük hedef: ${o.yaprak} / ${o.hedef} yaprak`}
+          aria-label={tx("Günlük hedef: {yaprak} / {hedef} yaprak", { yaprak: o.yaprak, hedef: o.hedef })}
         >
           <svg viewBox="0 0 120 120" aria-hidden>
             <circle className="iz" cx="60" cy="60" r="52" />
@@ -103,59 +104,68 @@ export function Bugun({
         </div>
         <div className="bg-sayilar">
           <p className="bg-sayi" data-testid="gunluk">
-            <b>{o.yaprak}</b> / {o.hedef} yaprak
+            <b>{o.yaprak}</b> / {o.hedef} {tx("yaprak")}
           </p>
-          <p className="bg-hedef">Günlük hedef: {GUNLUK_HEDEF_CICEK} çiçek</p>
+          <p className="bg-hedef">
+            {tx("Günlük hedef:")} {GUNLUK_HEDEF_CICEK} {tx("çiçek")}
+          </p>
         </div>
         <GunlukGorevler kayit={kayit} gun={gun} konusmaYok={konusmaYok} />
       </div>
 
       <div className="bg-sag">
         <div className="eyebrow">
-          BUGÜN • {simdi.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}
+          {tx("BUGÜN •")} {simdi.toLocaleDateString(yerel(), { day: "numeric", month: "long", weekday: "long" })}
         </div>
         <h2>
           {selam(simdi.getHours())}
           {ad ? `, ${ad}` : ""}!
         </h2>
         <p className="bg-mesaj">
-          {korundu && "Dün ara verdin ama 🧊 seri dondurma serini korudu. "}
-          {kurtarildi && "Dünü güneşle suladın, serin kurtuldu. 🌱 "}
+          {korundu && tx("Dün ara verdin ama 🧊 seri dondurma serini korudu. ")}
+          {kurtarildi && tx("Dünü güneşle suladın, serin kurtuldu. 🌱 ")}
           {koruyor
-            ? `Dün ara verdin; 🧊 seri dondurma ${seri} günlük serini koruyor. Bugün bir yaprak sula, seri devam etsin.`
+            ? tx(
+                "Dün ara verdin; 🧊 seri dondurma {seri} günlük serini koruyor. Bugün bir yaprak sula, seri devam etsin.",
+                { seri },
+              )
             : o.tamam
-              ? "Bugünkü hedef tamam! Bahçen pırıl pırıl. Devam etmek istersen en çok XP konuşmada: yaprak başına +20."
+              ? tx(
+                  "Bugünkü hedef tamam! Bahçen pırıl pırıl. Devam etmek istersen en çok XP konuşmada: yaprak başına +20.",
+                )
               : o.yaprak === 0
                 ? seri && !seriBugun
-                  ? `Serin ${seri} gün. Bugün bir yaprak aç, seri devam etsin.`
-                  : "Bugün ilk yaprağını aç, bahçeni sula."
-                : `Harika gidiyorsun! Hedefe ${kalan} yaprak kaldı.`}
+                  ? tx("Serin {seri} gün. Bugün bir yaprak aç, seri devam etsin.", { seri })
+                  : tx("Bugün ilk yaprağını aç, bahçeni sula.")
+                : tx("Harika gidiyorsun! Hedefe {kalan} yaprak kaldı.", { kalan })}
         </p>
 
         <div className="bg-kartlar">
           <div className="bg-kart seri">
             <span aria-hidden>💧</span>
             <b data-testid="bugun-seri">{seri}</b>
-            <small>günlük seri</small>
+            <small>{tx("günlük seri")}</small>
             <small
               className="bg-dondurma"
               data-testid="dondurma"
-              title="Seri dondurma: kaçırılan tek bir günü 7 günde bir kendiliğinden kapatır"
+              title={tx("Seri dondurma: kaçırılan tek bir günü 7 günde bir kendiliğinden kapatır")}
             >
-              🧊 {dondurmaKalan ? `${dondurmaKalan} gün sonra` : "dondurma hazır"}
+              🧊 {dondurmaKalan ? tx("{dondurmaKalan} gün sonra", { dondurmaKalan }) : tx("dondurma hazır")}
             </small>
           </div>
           <div className="bg-kart xp">
             <span aria-hidden>☀️</span>
             <b>+{xpBugun}</b>
-            <small>bugünkü XP</small>
+            <small>{tx("bugünkü XP")}</small>
             {canlandirmaAcik && (
               <small
                 className="bg-bakiye"
                 data-testid="gunes-bakiye"
-                title="Harcanabilir güneş: toplam güneşinden harcadıkların düşülür; toplam güneşin ve ligin değişmez"
+                title={tx(
+                  "Harcanabilir güneş: toplam güneşinden harcadıkların düşülür; toplam güneşin ve ligin değişmez",
+                )}
               >
-                {gunesBakiyesi(kayit.xp, kayit.rozet?.h)} harcanabilir
+                {gunesBakiyesi(kayit.xp, kayit.rozet?.h)} {tx("harcanabilir")}
               </small>
             )}
           </div>
@@ -164,7 +174,7 @@ export function Bugun({
             <b>
               {Math.min(o.cicek, GUNLUK_HEDEF_CICEK)}/{GUNLUK_HEDEF_CICEK}
             </b>
-            <small>bugünkü çiçek</small>
+            <small>{tx("bugünkü çiçek")}</small>
           </div>
         </div>
         <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} />
@@ -180,11 +190,13 @@ export function Bugun({
             height={64}
           />
           <div className="bg-devam-yazi">
-            <small>KALDIĞIN YER • {seviye.ad.toLocaleUpperCase("tr")}</small>
+            <small>
+              {tx("KALDIĞIN YER •")} {tx(seviye.ad).toLocaleUpperCase(yerel())}
+            </small>
             <b lang={dil}>{kalip.kalip}</b>
             <span>
-              {grupBasligi(kalip.grup)} • Çiçek {hedef.k + 1}/{seviye.kaliplar.length} • {biten}/{kalip.ogeler.length}{" "}
-              yaprak
+              {grupBasligi(kalip.grup)} {tx("• Çiçek")} {hedef.k + 1}/{seviye.kaliplar.length} • {biten}/
+              {kalip.ogeler.length} {tx("yaprak")}
             </span>
             <i className="bg-bar">
               <i style={{ width: `${(biten / kalip.ogeler.length) * 100}%` }} />
@@ -202,22 +214,29 @@ export function Bugun({
             </span>
             <span className="bg-susayan-yazi">
               <small>
-                {susayan.length > 1 ? `${susayan.length} ÇİÇEĞİN SUSADI` : "BİR ÇİÇEĞİN SUSADI"} • TEKRAR ZAMANI
+                {susayan.length > 1
+                  ? tx("{length} ÇİÇEĞİN SUSADI", { length: susayan.length })
+                  : tx("BİR ÇİÇEĞİN SUSADI")}{" "}
+                {tx("• TEKRAR ZAMANI")}
               </small>
               <b lang={dil}>{susayanKalip.kalip}</b>
-              <span>{ilkSusayan.gecen} gündür sulanmadı. Yapraklarının yarısını sula, yeniden canlansın.</span>
+              <span>
+                {tx("{gun} gündür sulanmadı. Yapraklarının yarısını sula, yeniden canlansın.", {
+                  gun: ilkSusayan.gecen,
+                })}
+              </span>
             </span>
             <span className="bg-susayan-git" aria-hidden>
-              Sula →
+              {tx("Sula →")}
             </span>
           </button>
         )}
         <div className="bg-dugmeler">
           <button className="btn" onClick={() => onDevam(hedef.lv, hedef.k)}>
-            {biten ? "Kaldığın yerden devam et" : "Çiçeğe başla"}
+            {biten ? tx("Kaldığın yerden devam et") : tx("Çiçeğe başla")}
           </button>
           <button className="btn ghost" onClick={onBahce}>
-            Bahçeye git
+            {tx("Bahçeye git")}
           </button>
         </div>
       </div>
