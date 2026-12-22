@@ -49,6 +49,18 @@ export const OZELLIKLER = {
     aciklama:
       "Kovan › YDS: 5 soruluk Çeldirici Avı; yanlış şıkkın neden çeldirici olduğu, takılınan kalıp Petek Defteri'ne.",
   },
+  toeflBahcesi: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Kovan › Sınavlar › TOEFL Bahçesi: 10 Parça (Oku, 3 Flower, Dinle, Görev, Soru Turu); ilerleme ayrı (sinav.toefl).",
+  },
+  toeflGeriBildirim: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "TOEFL Görev'de girişliye yapay zekâ geri bildirimi (Vercel AI Gateway); günde 3 yazma + 3 konuşma. Kapalıysa düğme yok.",
+  },
 } as const satisfies Record<string, Ozellik>;
 
 export type OzellikAdi = keyof typeof OZELLIKLER;
