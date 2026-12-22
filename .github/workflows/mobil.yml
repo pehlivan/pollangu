@@ -81,7 +81,8 @@ jobs:
   ios:
     name: iOS (imzasız simülatör derlemesi)
     # Apple Developer hesabı ve imza gelene kadar yalnız projenin derlendiği doğrulanır.
-    runs-on: macos-15
+    # macos-15 (arm64) kuyruğu çok yoğun olduğunda iş hiç başlamıyor; Intel makine daha kolay bulunuyor.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
