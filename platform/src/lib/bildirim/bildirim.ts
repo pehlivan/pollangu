@@ -9,6 +9,7 @@
  * Sabah bildirimi: özel gün başlıyorsa o günün rozeti; pazartesi ayrıca geçen haftanın rozetleri
  * (Zirve, Podyum, Yükselen Filiz, Tam Hafta). İkisi aynı güne düşerse tek mesajda birleşir.
  */
+import { cevir, type ArayuzDili } from "@/lib/arayuz/dil";
 import type { HaftaSirasi } from "@/lib/lig/lig";
 import { suregelenSeri as seriSuruyor } from "@/lib/ogrenme/ilerleme";
 import { ROZETLER, isoHafta, pencerede, rozetBul, rozetleriDenetle, type Rozet } from "@/lib/rozet/rozet";
@@ -86,23 +87,23 @@ const OZEL_GUN: [string, string] = [
   "Bugüne özel {rozet} rozeti seni bekliyor. Bir çiçek açman yeter!",
 ];
 
-const doldur = (s: string, d: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (m, k: string) => (k in d ? String(d[k]) : m));
+/** Metni abonenin diline çevirip doldurur (İngilizcesi `lib/arayuz/en.ts`'te). */
+const doldur = (s: string, d: Record<string, string | number>, dil: ArayuzDili = "tr") => cevir(s, dil, d);
 
 /**
  * Akşam hatırlatması. Metin her gün listede sırayla değişir; seri 2+ ise seri metinleri.
  * Susayan çiçek (`susayan`) varsa onları anan metin seçilir.
  */
-export function hatirlatmaMesaji(seri: number, bugun: string, susayan = 0): Mesaj {
+export function hatirlatmaMesaji(seri: number, bugun: string, susayan = 0, dil: ArayuzDili = "tr"): Mesaj {
   if (susayan > 0) {
     const [b, g] =
       seri >= 2 ? SUSAYAN_SERILI : SUSAYAN[((gunNo(bugun) % SUSAYAN.length) + SUSAYAN.length) % SUSAYAN.length]!;
     const d = { n: seri, s: susayan };
-    return { baslik: doldur(b, d), govde: doldur(g, d) };
+    return { baslik: doldur(b, d, dil), govde: doldur(g, d, dil) };
   }
   const liste = seri >= 2 ? SERILI : SERISIZ;
   const [b, g] = liste[((gunNo(bugun) % liste.length) + liste.length) % liste.length]!;
-  return { baslik: doldur(b, { n: seri }), govde: doldur(g, { n: seri }) };
+  return { baslik: doldur(b, { n: seri }, dil), govde: doldur(g, { n: seri }, dil) };
 }
 
 /** Özel günlerin bildirimde geçen adları (rozet kimliği → gün). */
@@ -134,9 +135,9 @@ export function bugunBaslayanOzelGun(bugun: string, rozetler: Rozet[] = ROZETLER
   );
 }
 
-export function ozelGunMesaji(r: Rozet): Mesaj {
-  const d = { gun: OZEL_GUN_ADLARI[r.id] ?? r.name, rozet: r.name };
-  return { baslik: doldur(OZEL_GUN[0], d), govde: doldur(OZEL_GUN[1], d) };
+export function ozelGunMesaji(r: Rozet, dil: ArayuzDili = "tr"): Mesaj {
+  const d = { gun: cevir(OZEL_GUN_ADLARI[r.id] ?? r.name, dil), rozet: cevir(r.name, dil) };
+  return { baslik: doldur(OZEL_GUN[0], d, dil), govde: doldur(OZEL_GUN[1], d, dil) };
 }
 
 /* ---- Pazartesi: geçen haftanın rozetleri ---- */
@@ -184,25 +185,31 @@ const HAFTALIK_MESAJ: Record<string, [string, string]> = {
   "tam-hafta": ["Tam Hafta! 🌸", "Geçen hafta 7 günün hepsinde bahçeni suladın."],
 };
 
-/** "A", "A ve B", "A, B ve C". */
-const listele = (l: string[]) => (l.length < 2 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} ve ${l.at(-1)}`);
+/** "A", "A ve B", "A, B ve C" (İngilizcede "and"). */
+const listele = (l: string[], dil: ArayuzDili = "tr") =>
+  l.length < 2 ? (l[0] ?? "") : `${l.slice(0, -1).join(", ")} ${dil === "en" ? "and" : "ve"} ${l.at(-1)}`;
 
 /**
  * Pazartesi mesajı: başlık en değerli rozetten; birden çok rozet varsa hepsi sayılır. Aynı gün
  * özel gün de başlıyorsa gövdeye eklenir (kullanıcıya sabah tek bildirim gider).
  */
-export function haftalikMesaj(a: HaftalikAday, ozelGun?: Rozet): Mesaj {
+export function haftalikMesaj(a: HaftalikAday, ozelGun?: Rozet, dil: ArayuzDili = "tr"): Mesaj {
   const ilk = a.ids[0]!;
   const [b, g] = HAFTALIK_MESAJ[ilk] ?? [rozetBul(ilk)?.name ?? "Yeni rozet", ""];
   const d = { sira: a.sira ?? "", kazanc: a.kazanc ?? "" };
+  const ad = (i: string) => cevir(rozetBul(i)?.name ?? i, dil);
   let govde =
     a.ids.length > 1
-      ? `Geçen hafta ${a.ids.length} rozet kazandın: ${listele(a.ids.map((i) => rozetBul(i)?.name ?? i))}.`
-      : doldur(g, d);
-  govde += " Rozetini almak için uygulamayı aç.";
+      ? doldur("Geçen hafta {n} rozet kazandın: {liste}.", { n: a.ids.length, liste: listele(a.ids.map(ad), dil) }, dil)
+      : doldur(g, d, dil);
+  govde += cevir(" Rozetini almak için uygulamayı aç.", dil);
   if (ozelGun)
-    govde += ` Bugün ayrıca ${OZEL_GUN_ADLARI[ozelGun.id] ?? ozelGun.name}: bir çiçek aç, ${ozelGun.name} da senin olsun!`;
-  return { baslik: doldur(b, d), govde };
+    govde += doldur(
+      " Bugün ayrıca {gun}: bir çiçek aç, {rozet} da senin olsun!",
+      { gun: cevir(OZEL_GUN_ADLARI[ozelGun.id] ?? ozelGun.name, dil), rozet: cevir(ozelGun.name, dil) },
+      dil,
+    );
+  return { baslik: doldur(b, d, dil), govde };
 }
 
 export type Abone = {
@@ -214,6 +221,8 @@ export type Abone = {
   susayan?: number;
   /** Pazartesi sabahı: geçen haftanın henüz alınmamış rozetleri (sunucu doldurur). */
   haftalik?: HaftalikAday;
+  /** Bildirim dili: ana dili İngilizce olana (`native: "en"`) İngilizce. */
+  dil?: ArayuzDili;
 };
 export type Gonderim = { uid: string; mesaj: Mesaj };
 
@@ -224,7 +233,10 @@ export type Gonderim = { uid: string; mesaj: Mesaj };
 export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] {
   return aboneler
     .filter((a) => a.belirtecler.length && a.durum.h !== bugun && !bugunCalistiMi(a.streak, bugun))
-    .map((a) => ({ uid: a.uid, mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0) }));
+    .map((a) => ({
+      uid: a.uid,
+      mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0, a.dil),
+    }));
 }
 
 /**
@@ -233,12 +245,11 @@ export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] 
  */
 export function sabahGonderimleri(aboneler: Abone[], bugun: string, rozetler: Rozet[] = ROZETLER): Gonderim[] {
   const r = bugunBaslayanOzelGun(bugun, rozetler);
-  const ozel = r && ozelGunMesaji(r);
   const out: Gonderim[] = [];
   for (const a of aboneler) {
     if (!a.belirtecler.length || a.durum.o === bugun) continue;
-    if (a.haftalik?.ids.length) out.push({ uid: a.uid, mesaj: haftalikMesaj(a.haftalik, r) });
-    else if (ozel) out.push({ uid: a.uid, mesaj: ozel });
+    if (a.haftalik?.ids.length) out.push({ uid: a.uid, mesaj: haftalikMesaj(a.haftalik, r, a.dil) });
+    else if (r) out.push({ uid: a.uid, mesaj: ozelGunMesaji(r, a.dil) });
   }
   return out;
 }
@@ -267,14 +278,20 @@ export function cronYetkili(baslik: string | null, sir: string | undefined): boo
   return fark === 0;
 }
 
-/** "Yenilikler" duyurusu: bu duyuruyu henüz almamış her aboneye bir mesaj. */
+/**
+ * "Yenilikler" duyurusu: bu duyuruyu henüz almamış her aboneye bir mesaj. Ana dili İngilizce olana
+ * duyurunun İngilizcesi (`en`) gider; İngilizcesi yoksa ona gönderilmez.
+ */
 export function duyuruGonderimleri(
   aboneler: Abone[],
-  duyuru: { id: string; baslik: string; govde: string },
+  duyuru: { id: string; baslik: string; govde: string; en?: Mesaj },
 ): Gonderim[] {
   return aboneler
-    .filter((a) => a.durum.d !== duyuru.id)
-    .map((a) => ({ uid: a.uid, mesaj: { baslik: duyuru.baslik, govde: duyuru.govde } }));
+    .filter((a) => a.durum.d !== duyuru.id && (a.dil !== "en" || duyuru.en))
+    .map((a) => ({
+      uid: a.uid,
+      mesaj: a.dil === "en" ? duyuru.en! : { baslik: duyuru.baslik, govde: duyuru.govde },
+    }));
 }
 
 /** "Şimdi değil" denince öneri kartı bu kadar gün gizlenir; bu kadar kez reddedilince bir daha çıkmaz. */

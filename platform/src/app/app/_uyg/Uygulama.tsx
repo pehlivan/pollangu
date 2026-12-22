@@ -1,6 +1,6 @@
 "use client";
 
-import { arayuzDiliAyarla, tx, yerel } from "@/lib/arayuz/dil";
+import { arayuzDili, arayuzDiliAyarla, tx, yerel } from "@/lib/arayuz/dil";
 import { GirisSecimi, Karsilama, Tanitim } from "./Karsilama";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,7 +65,7 @@ import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
 import { BildirimKarti } from "./BildirimKarti";
 import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
-import { sonYenilik, yenilikGosterilsinMi } from "@/lib/yenilik/yenilikler";
+import { sonYenilik, yenilikGosterilsinMi, yenilikListesi } from "@/lib/yenilik/yenilikler";
 import { CikisDugmesi } from "@/app/giris/GirisFormu";
 import { HesapSilFormu } from "@/app/hesap-sil/HesapSilFormu";
 import { Avatar } from "./Avatar";
@@ -296,8 +296,10 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     if (!yuklendi) return;
     const gorulen = gorulenYenilik();
     const zorla = !!new URLSearchParams(location.search).get("yenilik");
-    const goster = zorla || (gorulen !== undefined && yenilikGosterilsinMi(gorulen, calisti));
-    if (!goster && gorulen !== undefined && !calisti && sonYenilik()) yenilikGoruldu(sonYenilik()!.id);
+    const liste = yenilikListesi(arayuzDili());
+    const goster =
+      !!liste.length && (zorla || (gorulen !== undefined && yenilikGosterilsinMi(gorulen, calisti, liste)));
+    if (!goster && gorulen !== undefined && !calisti && sonYenilik(liste)) yenilikGoruldu(sonYenilik(liste)!.id);
     // Durum kart verisi gibi bir sonraki adımda kurulur (efekt içinde eşzamanlı setState yok).
     if (goster) void Promise.resolve().then(() => setYenilik((y) => y ?? "son"));
     // Yalnız açılışta bir kez.
@@ -1548,26 +1550,28 @@ function Profil({
         <DefterProfilKarti kayit={kayit} onAc={onDefter} />
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         {hesap && <BildirimKarti uid={hesap.uid} />}
-        <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">
-          <span className="kb-profil-ikon" aria-hidden>
-            ✨
-          </span>
-          <span>
-            <small>{tx("WHAT'S NEW")}</small>
-            <b>{tx("Yenilikler")}</b>
-          </span>
-          <span className="kb-profil-say">
-            <b>
-              {sonYenilik()
-                ? new Date(sonYenilik()!.id + "T12:00:00Z").toLocaleDateString(yerel(), {
-                    day: "numeric",
-                    month: "short",
-                  })
-                : "–"}
-            </b>
-            <small>{tx("son")}</small>
-          </span>
-        </button>
+        {yenilikListesi(arayuzDili()).length > 0 && (
+          <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">
+            <span className="kb-profil-ikon" aria-hidden>
+              ✨
+            </span>
+            <span>
+              <small>{tx("WHAT'S NEW")}</small>
+              <b>{tx("Yenilikler")}</b>
+            </span>
+            <span className="kb-profil-say">
+              <b>
+                {sonYenilik()
+                  ? new Date(sonYenilik()!.id + "T12:00:00Z").toLocaleDateString(yerel(), {
+                      day: "numeric",
+                      month: "short",
+                    })
+                  : "–"}
+              </b>
+              <small>{tx("son")}</small>
+            </span>
+          </button>
+        )}
         <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
           <span className="kb-profil-ikon" aria-hidden>
             🌱

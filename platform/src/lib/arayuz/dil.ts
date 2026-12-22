@@ -19,11 +19,14 @@ export const arayuzDiliAyarla = (native: string | undefined): void => {
 
 export const arayuzDili = (): ArayuzDili => dil;
 
-/** Metnin arayüz dilindeki karşılığı. `{ad}` yer tutucuları `degerler`den doldurulur. */
-export function tx(metin: string, degerler?: Record<string, string | number>): string {
-  const s = dil === "en" ? (EN[metin] ?? metin) : metin;
+/** Metnin verilen dildeki karşılığı (saf; sunucu da kullanır). `{ad}` yer tutucuları `degerler`den. */
+export function cevir(metin: string, hedef: ArayuzDili, degerler?: Record<string, string | number>): string {
+  const s = hedef === "en" ? (EN[metin] ?? metin) : metin;
   return degerler ? s.replace(/\{(\w+)\}/g, (_, k: string) => String(degerler[k] ?? `{${k}}`)) : s;
 }
+
+/** Metnin arayüz dilindeki karşılığı. `{ad}` yer tutucuları `degerler`den doldurulur. */
+export const tx = (metin: string, degerler?: Record<string, string | number>): string => cevir(metin, dil, degerler);
 
 /** Tarih/sayı biçimi için yerel ayar. */
 export const yerel = (): string => (dil === "en" ? "en-GB" : "tr-TR");

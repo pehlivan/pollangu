@@ -1,3 +1,4 @@
+import { tx, yerel } from "@/lib/arayuz/dil";
 import type { DonemOzeti } from "@/lib/rozet/ozet";
 import { rozetBul, rozetGorseli } from "@/lib/rozet/rozet";
 import { kutlamaBasligi } from "@/lib/rozet/rozetKaydi";
@@ -11,7 +12,7 @@ import { kutlamaBasligi } from "@/lib/rozet/rozetKaydi";
 export const SITE_ADRESI = "pollangu.com";
 
 export type PaylasimKarti = {
-  /** Üstte küçük etiket: "YENİ ROZET", "HAFTALIK ÖZET". */
+  /** Üstte küçük etiket: tx("YENİ ROZET"), "HAFTALIK ÖZET". */
   etiket: string;
   baslik: string;
   /** Başlığın altında bir iki cümle. */
@@ -25,7 +26,7 @@ export type PaylasimKarti = {
   dosyaAdi: string;
 };
 
-const sayi = (n: number) => n.toLocaleString("tr-TR");
+const sayi = (n: number) => n.toLocaleString(yerel());
 const dosya = (s: string) =>
   `pollangu-${s
     .toLocaleLowerCase("tr")
@@ -44,12 +45,15 @@ export function rozetKarti(id: string): PaylasimKarti | null {
   if (!b) return null;
   const baslik = kutlamaBasligi(id);
   return {
-    etiket: "YENİ ROZET",
+    etiket: tx("YENİ ROZET"),
     baslik,
-    alt: b.desc,
+    alt: tx(b.desc),
     gorsel: rozetGorseli(id),
     sayilar: [],
-    metin: `Pollangu'da "${baslik}" rozetini kazandım! 🌸 Çiçek Yöntemi ile ücretsiz dil öğren: https://${SITE_ADRESI}`,
+    metin: tx('Pollangu\'da "{baslik}" rozetini kazandım! 🌸 Çiçek Yöntemi ile ücretsiz dil öğren: {adres}', {
+      baslik,
+      adres: `https://${SITE_ADRESI}`,
+    }),
     dosyaAdi: dosya(`rozet-${id.replace("@", "-")}`),
   };
 }
@@ -57,17 +61,22 @@ export function rozetKarti(id: string): PaylasimKarti | null {
 /** Haftalık / aylık özet. */
 export function ozetKarti(o: DonemOzeti): PaylasimKarti {
   const sayilar: [string, string][] = [
-    [sayi(o.cicek), "çiçek 🌸"],
-    [sayi(o.gunes), "güneş ☀️"],
-    [sayi(o.rozetSayisi), "rozet"],
+    [sayi(o.cicek), tx("çiçek 🌸")],
+    [sayi(o.gunes), tx("güneş ☀️")],
+    [sayi(o.rozetSayisi), tx("rozet")],
   ];
   return {
-    etiket: o.tur === "ay" ? "AYLIK ÖZET" : "HAFTALIK ÖZET",
+    etiket: o.tur === "ay" ? tx("AYLIK ÖZET") : tx("HAFTALIK ÖZET"),
     baslik: o.baslik,
     alt: o.aralik,
     gorsel: o.rozetler[0] ? rozetGorseli(o.rozetler[0]) : undefined,
     sayilar,
-    metin: `Pollangu'da ${o.tur === "ay" ? "bu ay" : "bu hafta"} ${sayi(o.cicek)} çiçek açtım, ${sayi(o.gunes)} güneş topladım! 🌸 https://${SITE_ADRESI}`,
+    metin: tx(
+      o.tur === "ay"
+        ? "Pollangu'da bu ay {cicek} çiçek açtım, {gunes} güneş topladım! 🌸 {adres}"
+        : "Pollangu'da bu hafta {cicek} çiçek açtım, {gunes} güneş topladım! 🌸 {adres}",
+      { cicek: sayi(o.cicek), gunes: sayi(o.gunes), adres: `https://${SITE_ADRESI}` },
+    ),
     dosyaAdi: dosya(`${o.tur === "ay" ? "aylik" : "haftalik"}-ozet-${o.anahtar}`),
   };
 }
@@ -87,18 +96,21 @@ export type IlerlemeBilgisi = {
 
 /** Genel ilerleme: "İngilizcede Filiz (A2) seviyesindeyim". */
 export function ilerlemeKarti(i: IlerlemeBilgisi): PaylasimKarti {
-  const baslik = `${i.seviyeAd} seviyesindeyim!`;
+  const baslik = tx("{seviye} seviyesindeyim!", { seviye: i.seviyeAd });
   return {
-    etiket: `${i.dilAdi.toLocaleUpperCase("tr")} • ${i.cef}`,
+    etiket: `${i.dilAdi.toLocaleUpperCase(yerel())} • ${i.cef}`,
     baslik,
-    alt: `${i.dilAdi} bahçemde ${i.seviyeAd} (${i.cef}) seviyesine ulaştım.`,
+    alt: tx("{dil} bahçemde {seviye} ({cef}) seviyesine ulaştım.", { dil: i.dilAdi, seviye: i.seviyeAd, cef: i.cef }),
     gorsel: i.gorsel,
     sayilar: [
-      [sayi(i.cicek), "çiçek 🌸"],
+      [sayi(i.cicek), tx("çiçek 🌸")],
       [sayi(i.xp), "XP ☀️"],
-      [sayi(i.seri), "gün seri 💧"],
+      [sayi(i.seri), tx("gün seri 💧")],
     ],
-    metin: `Pollangu'da ${i.dilAdi} öğreniyorum: ${i.seviyeAd} (${i.cef}) seviyesine ulaştım! 🌱 Sen de Çiçek Yöntemi ile ücretsiz başla: https://${SITE_ADRESI}`,
+    metin: tx(
+      "Pollangu'da {dil} öğreniyorum: {seviye} ({cef}) seviyesine ulaştım! 🌱 Sen de Çiçek Yöntemi ile ücretsiz başla: {adres}",
+      { dil: i.dilAdi, seviye: i.seviyeAd, cef: i.cef, adres: `https://${SITE_ADRESI}` },
+    ),
     dosyaAdi: dosya(`ilerleme-${i.dilAdi}-${i.seviyeAd}`),
   };
 }

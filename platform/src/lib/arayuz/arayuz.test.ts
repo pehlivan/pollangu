@@ -3,6 +3,9 @@ import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { arayuzDili, arayuzDiliAyarla, tx, yerel } from "./dil";
 import { EN } from "./en";
+import { AVATARLAR } from "@/lib/lig/avatarlar";
+import { ROZETLER } from "@/lib/rozet/rozet";
+import { YENILIKLER, yenilikListesi } from "@/lib/yenilik/yenilikler";
 
 /** İngilizce arayüzü olan ekranlar (İngilizce → Türkçe kursunun öğrenme yolu). */
 const DOSYALAR = [
@@ -15,14 +18,21 @@ const DOSYALAR = [
   "EkranKlavyesi",
   "Istatistik",
   "Rozetler",
-];
-const kok = resolve(import.meta.dirname, "../../app/app/_uyg");
+  "Lig",
+  "BildirimKarti",
+  "BildirimOnerisi",
+  "Yenilikler",
+  "PaylasDugmesi",
+].map((d) => `app/app/_uyg/${d}.tsx`);
+/** `tx` kullanan saf modüller. */
+const MODULLER = ["lib/rozet/ozet.ts", "lib/paylasim/kart.ts"];
+const kok = resolve(import.meta.dirname, "../..");
 
 /** Koddaki `tx("…")` metinleri (ilk argüman dizge sabiti olanlar). */
 function sarilmisMetinler(): string[] {
   const set = new Set<string>();
-  for (const d of DOSYALAR) {
-    const kod = readFileSync(resolve(kok, `${d}.tsx`), "utf8");
+  for (const d of [...DOSYALAR, ...MODULLER]) {
+    const kod = readFileSync(resolve(kok, d), "utf8");
     for (const m of kod.matchAll(/\btx\(\s*("(?:[^"\\]|\\.)*")/g)) set.add(JSON.parse(m[1]!) as string);
   }
   return [...set];
@@ -70,5 +80,25 @@ describe("arayüz dili", () => {
       expect(k).not.toMatch(/&\w+;/);
       expect(v).not.toMatch(/&\w+;/);
     }
+  });
+});
+
+describe("İngilizce arayüzde gösterilen veri metinleri", () => {
+  it("her rozetin adı, açıklaması, kuralı, grubu ve kademeleri İngilizce", () => {
+    const eksik: string[] = [];
+    for (const b of ROZETLER) {
+      for (const s of [b.name, b.desc, b.ruleText, b.group, b.tierLabel, ...(b.stages ?? []).map((k) => k.title)])
+        if (!(s in EN)) eksik.push(`${b.id}: ${s}`);
+    }
+    expect(eksik).toEqual([]);
+  });
+
+  it("avatar adları ve açıklamaları İngilizce", () => {
+    expect(AVATARLAR.flatMap((a) => [a.ad, a.aciklama]).filter((s) => !(s in EN))).toEqual([]);
+  });
+
+  it("İngilizcede yalnız İngilizce metni olan duyurular", () => {
+    expect(yenilikListesi("tr")).toHaveLength(YENILIKLER.length);
+    for (const y of yenilikListesi("en")) expect(YENILIKLER.find((x) => x.id === y.id)?.en?.baslik).toBe(y.baslik);
   });
 });
