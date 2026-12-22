@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 const BAGLANTILAR = [
   { href: "/admin", ad: "Genel bakış", simge: "◎" },
   { href: "/admin/kullanicilar", ad: "Kullanıcılar", simge: "👥" },
+  { href: "/admin/huni", ad: "Huni", simge: "📈" },
   { href: "/admin/beceriler", ad: "Dört beceri", simge: "🎧" },
   { href: "/admin/ogrenme", ad: "Öğrenme", simge: "🌸" },
+  { href: "/admin/ozellikler", ad: "Özellik kullanımı", simge: "🎯" },
   { href: "/admin/siralama", ad: "Sıralama", simge: "🏆" },
   { href: "/admin/segmentler", ad: "Segmentler", simge: "🧩" },
   { href: "/admin/kampanyalar", ad: "Kampanyalar", simge: "🎁" },

@@ -8,6 +8,7 @@ import { PAKETLER } from "@/lib/icerik/paketler";
 import { belirtmeHali, dilListesi, hazirDiller } from "@/lib/tanitim/diller";
 import { ORTAK_OG, PAYLASIM_GORSELI } from "./paylasim";
 import Analitik from "./Analitik";
+import KaynakKaydi from "./KaynakKaydi";
 import "./globals.css";
 
 /* Varsayılan başlık ve açıklama aranan kelimeleri içerir; dil sayısı ve adları yayındaki paketlerden. */
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         {children}
+        <KaynakKaydi />
         {VERCELDE ? (
           <Suspense fallback={null}>
             <Analitik />

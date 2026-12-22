@@ -3,7 +3,7 @@
 import { GirisSecimi, Karsilama, Tanitim } from "./Karsilama";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { profilKontrol, type ProfilHatalari } from "@/lib/dogrulama/dogrulama";
 import { grupBasligi, kalipGosterimi } from "@/lib/icerik/yardimci";
@@ -72,6 +72,7 @@ import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
+import { birKez, calistiBugun, cicekleriGor, olayGonder } from "@/lib/olcum/istemci";
 import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -188,6 +189,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     adres.searchParams.delete("mod");
     history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
     // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
+    birKez("yds_ilk");
     void Promise.resolve().then(() => setEkran({ ad: "yds" }));
   }, [kayit]);
   // undefined: henüz bilinmiyor; null: girişsiz (misafir); nesne: hesapla giriş yapılmış.
@@ -228,6 +230,18 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       () => {},
     );
   }, [kayit, paket]);
+
+  // Huni sayacı (kişisel veri yok, bkz. lib/olcum): yeni biten çiçekler ve çalışılan gün.
+  useEffect(() => {
+    if (!kayit || !paket || paket.hedefDil !== (kayit.lang || "en")) return;
+    cicekleriGor(paket.hedefDil, tamamlananCicekler(paket, kayit.done, gunNo(new Date())).length);
+  }, [kayit, paket]);
+  const sonCalisma = kayit?.streak?.last;
+  const oncekiCalisma = useRef(sonCalisma);
+  useEffect(() => {
+    if (sonCalisma && sonCalisma !== oncekiCalisma.current) calistiBugun();
+    oncekiCalisma.current = sonCalisma;
+  }, [sonCalisma]);
 
   // Haftanın ilk açılışında geçen haftanın rozetleri (Tam Hafta; girişliyse lig rozetleri) denetlenir,
   // pazartesi ve ayın 1'inde özet kartı hazırlanır. Geçmiş lig sırası yalnız gerektiğinde istenir.
@@ -308,6 +322,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ekran: Ekran = secim ?? (kayit.guest || hesap ? girisSonrasi(kayit) : { ad: "karsilama" });
   const sv = svSecimi ?? (kayit.last && paket.seviyeler[kayit.last.lv] ? kayit.last.lv : 0);
   const git = (e: Ekran) => {
+    if (e.ad === "oyun") birKez("ilk_cicek_basladi", kayit.lang || "en");
+    else if (e.ad === "kovan") birKez("kovan_ilk");
+    else if (e.ad === "yds") birKez("yds_ilk");
     setEkran(e);
     window.scrollTo(0, 0);
   };
@@ -1014,6 +1031,7 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
         onClick={() => {
           // Dil değişince öbür dilin ilerlemesi saklanır, geri dönünce aynen gelir.
           guncelle((k) => ({ ...kursDegistir(k, hedef), native: ana }));
+          olayGonder("dil_secti", hedef);
           onDevam();
         }}
       >

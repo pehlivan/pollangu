@@ -64,7 +64,7 @@ export function kalipSitemap(kod: string, site: string) {
 function listeMetni(ad: string, sayi: number) {
   return {
     baslik: `${ad} kalıpları: örnek cümleler ve Türkçesi`,
-    aciklama: `${sayi.toLocaleString("tr-TR")} ${ad} kalıbı, seviye seviye: her kalıp sekiz örnek cümle ve Türkçe çevirisiyle. Ücretsiz alıştır, kayıt gerekmez.`,
+    aciklama: `${sayi.toLocaleString("tr-TR")} ${ad} kalıbı, seviye seviye: her kalıp sekiz örnek cümle ve Türkçe çevirisiyle. Ücretsiz alıştır.`,
   };
 }
 

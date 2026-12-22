@@ -1,5 +1,6 @@
 import "server-only";
-import { FieldValue, type Firestore } from "firebase-admin/firestore";
+import { FieldPath, FieldValue, type Firestore } from "firebase-admin/firestore";
+import { trGunu, type OlcumGunu } from "@/lib/olcum/olcum";
 import { adminDb } from "@/lib/firebase/admin";
 import type { OturumKullanicisi } from "@/lib/oturum/kurallar";
 import type { Kampanya, KullaniciNotlari, Segment, IslemKaydi } from "../yonetimTipleri";
@@ -125,4 +126,11 @@ export async function kampanyaYaz(id: string | null, k: Omit<Kampanya, "id">) {
 
 export async function kampanyaSil(id: string) {
   await db().collection(KAMPANYALAR).doc(id).delete();
+}
+
+/** Huni sayacının son `gun` günü (`olcum/{YYYY-AA-GG}`, bkz. lib/olcum). */
+export async function olcumGunleri(gun: number): Promise<OlcumGunu[]> {
+  const bas = trGunu(new Date(Date.now() - (gun - 1) * 86_400_000));
+  const s = await db().collection("olcum").where(FieldPath.documentId(), ">=", bas).get();
+  return s.docs.map((d) => ({ gun: d.id, s: (d.get("s") as Record<string, number> | undefined) ?? {} }));
 }

@@ -120,7 +120,7 @@ export function SinavlarSayfasi() {
       <main>
         <Kahraman
           yolIzi={yolIzi}
-          ust="Ücretsiz · Kayıt gerekmez"
+          ust="Ücretsiz öğrenmeye başla"
           alt={
             <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
               Sınavın kalıplarını Çiçek Yöntemi ile öğren: her kalıp sekiz cümle, ardından sınav tarzı sorular.
@@ -225,7 +225,7 @@ export function YdsSayfasi() {
       <main>
         <Kahraman
           yolIzi={yolIzi}
-          ust="Ücretsiz · Kayıt gerekmez"
+          ust="Ücretsiz öğrenmeye başla"
           alt={
             <>
               <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
