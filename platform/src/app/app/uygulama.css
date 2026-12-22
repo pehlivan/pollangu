@@ -58,15 +58,15 @@
     text-decoration: none;
   }
   & {
-    --bg1: #4a8da0;
-    --bg2: #3e7482;
-    --teal: #379d9d;
-    --mint: #6dcfb5;
-    --pink: #fd7a9b;
-    --pink2: #fe93ae;
-    --yellow: #fdc444;
-    --cream: #fff6be;
-    --ink: #2c4a5e;
+    --bg1: #12b3ae;
+    --bg2: #12b3ae;
+    --teal: #12b3ae;
+    --mint: #27d6ce;
+    --pink: #eb668e;
+    --pink2: #f498b6;
+    --yellow: #ffd23f;
+    --cream: #fff3c4;
+    --ink: #173f4a;
     --white: #fff;
     --bad: #d9607f;
   }
@@ -76,7 +76,7 @@
   }
 
   & {
-    font-family: "Inter Variable", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
     font-weight: 600;
     color: #fff;
     background: linear-gradient(var(--bg1), var(--bg2));
@@ -87,7 +87,7 @@
   h3,
   .btn,
   .big {
-    font-family: "Fjalla One", "Arial Narrow", Impact, sans-serif;
+    font-family: "Pollangu Baslik", "Arial Narrow", Impact, sans-serif;
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -124,7 +124,7 @@
   }
   .tag {
     color: var(--pink2);
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 1.5rem;
   }
   .btn {
@@ -151,7 +151,7 @@
   }
   .btn.ghost {
     background: transparent;
-    color: #fff;
+    color: #173f4a;
     box-shadow: none;
     min-width: 0;
     font-size: 1.3rem;
@@ -199,7 +199,7 @@
   .bar {
     width: 100%;
     height: 10px;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgb(255 255 255 / 0.66);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -220,7 +220,7 @@
     padding: 0;
   }
   .chip {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgb(255 255 255 / 0.66);
     padding: 4px 12px;
     border-radius: 20px;
     font-weight: 800;
@@ -241,10 +241,10 @@
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: var(--cream);
-    color: #4a8da0;
+    color: #173f4a;
     display: grid;
     place-items: center;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 9cqw;
     line-height: 1;
     padding: 4%;
@@ -259,7 +259,7 @@
     border: 0;
     background: var(--pink);
     color: #fff;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 7.5cqw;
     cursor: pointer;
     transition:
@@ -341,13 +341,13 @@
     margin: 0 auto;
     display: flex;
     justify-content: space-around;
-    background: #3e7482;
+    background: #12b3ae;
     padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
   }
   .nav button {
     background: none;
     border: 0;
-    color: #fff;
+    color: #173f4a;
     font: inherit;
     font-size: 1.5rem;
     opacity: 0.65;
@@ -437,7 +437,7 @@
   .en {
     min-height: 1.4rem;
     font-weight: 800;
-    color: var(--cream);
+    color: #d9507c;
     line-height: 1.3;
   }
   .big.sm {
@@ -453,7 +453,7 @@
   }
 
   & {
-    --bg1: #4b8f9f;
+    --bg1: #12b3ae;
     --bg2: #397d8c;
     --teal: #3c9e9c;
     --mint: #78c9b5;
@@ -473,11 +473,11 @@
   }
 
   & {
-    font-family: "Inter Variable", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
     font-weight: 700;
-    color: #fff;
+    color: #0b3a40;
     background:
-      radial-gradient(ellipse at 50% -10%, #73b4bd 0%, transparent 52%), linear-gradient(155deg, #4b8f9f, #367987);
+      radial-gradient(ellipse at 50% -10%, #73b4bd 0%, transparent 52%), linear-gradient(155deg, #12b3ae, #367987);
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
   h1,
@@ -485,7 +485,7 @@
   h3,
   .btn,
   .big {
-    font-family: "Fjalla One", "Arial Narrow", Impact, sans-serif;
+    font-family: "Pollangu Baslik", "Arial Narrow", Impact, sans-serif;
     font-weight: 400;
     letter-spacing: 0.025em;
   }
@@ -523,7 +523,7 @@
     width: 150px;
     height: 150px;
     border-radius: 42% 58% 52% 48%;
-    background: #e9fbfb;
+    background: #d8f7f3;
     display: grid;
     place-items: center;
     font-size: 0;
@@ -537,14 +537,14 @@
     filter: drop-shadow(0 4px 0 rgba(39, 91, 93, 0.08));
   }
   .tag {
-    color: #ffe0e9;
-    font-family: "Fjalla One", sans-serif;
+    color: #d9507c;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 1.55rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
   .sub {
-    color: rgba(255, 255, 255, 0.84);
+    color: #173f4a;
     font-weight: 700;
   }
   .btn {
@@ -581,7 +581,7 @@
   }
   .btn.ghost {
     background: transparent;
-    color: #fff;
+    color: #173f4a;
     box-shadow: none;
     min-width: 0;
     font-size: 1.2rem;
@@ -648,7 +648,7 @@
   .bar {
     width: 100%;
     height: 10px;
-    background: rgba(255, 255, 255, 0.25);
+    background: rgb(255 255 255 / 0.66);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -669,7 +669,7 @@
     padding: 0;
   }
   .chip {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgb(255 255 255 / 0.66);
     padding: 6px 13px;
     border-radius: 20px;
     font-weight: 900;
@@ -695,7 +695,7 @@
     color: var(--bg2);
     display: grid;
     place-items: center;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 9cqw;
     line-height: 1;
     padding: 4%;
@@ -712,7 +712,7 @@
     border: 0;
     background: var(--pink);
     color: #fff;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 7.5cqw;
     cursor: pointer;
     box-shadow: 0 5px 0 rgba(125, 48, 80, 0.12);
@@ -748,7 +748,7 @@
   }
   .in {
     width: 100%;
-    border: 2px solid #d7eef0;
+    border: 2px solid #d8f7f3;
     border-radius: 18px;
     padding: 15px 18px;
     font: inherit;
@@ -790,7 +790,7 @@
   .nav button {
     background: none;
     border: 0;
-    color: #fff;
+    color: #173f4a;
     font: inherit;
     font-size: 1.45rem;
     opacity: 0.68;
@@ -884,7 +884,7 @@
   .en {
     min-height: 1.4rem;
     font-weight: 800;
-    color: var(--cream);
+    color: #d9507c;
     line-height: 1.3;
   }
   .big.sm {
@@ -1037,7 +1037,7 @@
   }
   .paper .tag2 {
     color: #9b64a8;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 1.5rem;
   }
   .paper p {
@@ -1070,7 +1070,7 @@
     background: linear-gradient(90deg, #4aa56a 0 33%, #f4f4f4 33% 66%, #d85a5a 66%);
   }
   .lbl {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 1.5rem;
     margin-top: 6px;
   }
@@ -1084,7 +1084,7 @@
     background: #fff;
     color: #3d8aa0;
     padding: 12px 22px;
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 2rem;
     cursor: pointer;
     text-align: left;
@@ -1094,7 +1094,7 @@
     text-align: center;
   }
   .chev {
-    font-family: "Inter Variable", sans-serif;
+    font-family: "Plus Jakarta Sans Variable", sans-serif;
     font-size: 1.2rem;
   }
   .llist {
@@ -1197,7 +1197,7 @@
   }
 
   & {
-    font-family: "Inter Variable", system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   }
   h1,
   h2,
@@ -1208,11 +1208,13 @@
   .tag2,
   .lbl,
   .pill {
-    font-family: "Fjalla One", "Arial Narrow", sans-serif !important;
+    font-family: "Pollangu Baslik", "Arial Narrow", sans-serif !important;
     font-weight: 400;
   }
   & {
-    background: linear-gradient(180deg, #327585 0%, #287677 100%) !important;
+    background:
+      radial-gradient(120% 60% at 0% 0%, #fff1c2 0%, rgb(255 241 194 / 0) 60%),
+      linear-gradient(180deg, #ffe3a6 0%, #ffd3bc 26%, #ffe9ef 44%, #c6f1e9 68%, #45dbd1 100%) fixed !important;
   }
   .uyg-hud {
     position: fixed;
@@ -1222,7 +1224,7 @@
     z-index: 30;
     background: rgba(40, 102, 117, 0.93);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1px solid rgb(255 255 255 / 0.9);
   }
   .uyg-hud[hidden],
   .uyg-nav[hidden] {
@@ -1243,7 +1245,7 @@
     align-items: center;
     background: none;
     border: 0;
-    color: #fff;
+    color: #173f4a;
     text-align: left;
     cursor: pointer;
     min-width: 0;
@@ -1255,7 +1257,7 @@
     flex: none;
   }
   .hud-brand b {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-weight: 400;
     font-size: 1.25rem;
     line-height: 1;
@@ -1264,7 +1266,7 @@
     font-style: normal;
     font-size: 0.58rem;
     font-weight: 700;
-    color: #fbb5c8;
+    color: #d9507c;
     letter-spacing: 0.08em;
     margin-left: 6px;
   }
@@ -1285,35 +1287,35 @@
     align-items: center;
     padding: 5px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgb(255 255 255 / 0.66);
+    border: 1px solid rgb(255 255 255 / 0.9);
     font-weight: 700;
     font-size: 0.82rem;
   }
   .hchip.gold {
     background: rgba(255, 204, 77, 0.2);
     border-color: rgba(255, 204, 77, 0.4);
-    color: #fff6be;
+    color: #173f4a;
   }
   .hbtn {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff6be;
+    border: 1px solid rgb(255 255 255 / 0.9);
+    background: rgb(255 255 255 / 0.66);
+    color: #d9507c;
     cursor: pointer;
     font-size: 0.9rem;
   }
   .hbar {
     height: 6px;
-    background: rgba(0, 0, 0, 0.22);
+    background: rgb(255 255 255 / 0.66);
   }
   .hbar i {
     display: block;
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, #ffcc4d, #fbb5c8, #f5829d);
+    background: linear-gradient(90deg, #ffd23f, #f498b6, #eb668e);
     transition: width 0.5s;
   }
   .uyg-nav {
@@ -1322,8 +1324,8 @@
     left: 0;
     right: 0;
     z-index: 30;
-    background: #286675;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    background: #12b3ae;
+    border-top: 1px solid rgb(255 255 255 / 0.9);
     display: flex;
     justify-content: center;
   }
@@ -1332,7 +1334,7 @@
     max-width: 240px;
     background: none;
     border: 0;
-    color: #fff;
+    color: #173f4a;
     opacity: 0.6;
     display: flex;
     flex-direction: column;
@@ -1385,7 +1387,7 @@
     text-align: center;
   }
   .uyg-modal h2 {
-    color: #327585;
+    color: #173f4a;
   }
   .uyg-modal p {
     color: #475569;
@@ -1410,11 +1412,11 @@
   .rbadge {
     padding: 5px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgb(255 255 255 / 0.66);
+    border: 1px solid rgb(255 255 255 / 0.9);
     font-size: 0.74rem;
     font-weight: 600;
-    color: #e6f6f6;
+    color: #46636c;
   }
   .rbadge i {
     opacity: 0.4;
@@ -1450,7 +1452,7 @@
     font-size: 0.6rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #327585;
+    color: #173f4a;
     display: block;
   }
   .tcard p {
@@ -1470,10 +1472,10 @@
     align-items: center;
     border: 0;
     border-radius: 12px;
-    background: #fbd4de;
+    background: #ffe3ec;
     color: #a73a5c;
     font:
-      800 0.8rem "Inter Variable",
+      800 0.8rem "Plus Jakarta Sans Variable",
       sans-serif;
     padding: 8px 12px;
     cursor: pointer;
@@ -1486,7 +1488,7 @@
   }
   .bars i {
     width: 3px;
-    background: #f5829d;
+    background: #eb668e;
     border-radius: 3px;
     height: 6px;
   }
@@ -1499,25 +1501,25 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgb(255 255 255 / 0.66);
     padding: 4px;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgb(255 255 255 / 0.9);
   }
   .segm button {
     border: 0;
     border-radius: 12px;
     padding: 8px 2px;
     font:
-      800 0.75rem "Inter Variable",
+      800 0.75rem "Plus Jakarta Sans Variable",
       sans-serif;
     background: transparent;
-    color: #e6f6f6;
+    color: #46636c;
     cursor: pointer;
   }
   .segm button.on {
     background: #fff;
-    color: #327585;
+    color: #173f4a;
   }
   .flwr {
     width: min(86vw, 330px);
@@ -1531,18 +1533,18 @@
     filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.2));
   }
   .core-t {
-    font-family: "Fjalla One", sans-serif;
-    fill: #327585;
+    font-family: "Pollangu Baslik", sans-serif;
+    fill: #173f4a;
   }
   .core-s {
     font:
-      700 11px "Inter Variable",
+      700 11px "Plus Jakarta Sans Variable",
       sans-serif;
     fill: #569999;
     letter-spacing: 0.14em;
   }
   .pt-t {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     fill: #fff;
     text-anchor: middle;
     dominant-baseline: middle;
@@ -1550,9 +1552,9 @@
   }
   .pt-q {
     font:
-      800 14px "Inter Variable",
+      800 14px "Plus Jakarta Sans Variable",
       sans-serif;
-    fill: #327585;
+    fill: #173f4a;
     opacity: 0.75;
     text-anchor: middle;
     dominant-baseline: middle;
@@ -1661,7 +1663,7 @@
     width: 74px;
     height: 86px;
     border: 0;
-    background: linear-gradient(180deg, #ff96af, #f5829d);
+    background: linear-gradient(180deg, #f498b6, #eb668e);
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -1696,7 +1698,7 @@
     opacity: 0.55;
   }
   .crown-pin .cw {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     line-height: 1.05;
     letter-spacing: 0.02em;
   }
@@ -1719,10 +1721,10 @@
     border-radius: 16px;
     padding: 10px 14px;
     text-align: left;
-    background: linear-gradient(180deg, #ff96af, #f5829d);
+    background: linear-gradient(180deg, #f498b6, #eb668e);
     color: #fff;
     font:
-      700 0.92rem/1.25 "Inter Variable",
+      700 0.92rem/1.25 "Plus Jakarta Sans Variable",
       sans-serif;
     cursor: pointer;
     display: flex;
@@ -1736,7 +1738,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.28);
+    background: rgb(255 255 255 / 0.32);
     font-size: 0.75rem;
   }
   .ccard.used {
@@ -1760,7 +1762,7 @@
     font-size: 0.62rem;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #327585;
+    color: #173f4a;
   }
   .wpanel p {
     font-weight: 700;
@@ -1768,7 +1770,7 @@
     color: #334155;
   }
   .wpanel .in {
-    border: 2px solid #cfe7ea;
+    border: 2px solid #d8f7f3;
     background: #fff;
   }
 
@@ -1788,10 +1790,10 @@
   }
   .eyebrow {
     display: inline-block;
-    background: #e7f6f6;
-    color: #327585;
+    background: #d8f7f3;
+    color: #173f4a;
     font:
-      800 0.62rem "Inter Variable",
+      800 0.62rem "Plus Jakarta Sans Variable",
       sans-serif;
     letter-spacing: 0.1em;
     padding: 4px 12px;
@@ -1821,26 +1823,26 @@
   }
   .st small {
     font:
-      800 0.58rem "Inter Variable",
+      800 0.58rem "Plus Jakarta Sans Variable",
       sans-serif;
     display: block;
     letter-spacing: 0.04em;
   }
   .st b {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-weight: 400;
     font-size: 1.6rem;
   }
   .t1 {
     background: #e7faf5;
-    color: #327585;
+    color: #173f4a;
   }
   .t2 {
     background: #fff7dd;
     color: #b45309;
   }
   .t3 {
-    background: #fde7ee;
+    background: #ffe3ec;
     color: #be3a5f;
   }
   .scard .btn,
@@ -1848,7 +1850,7 @@
     margin-top: 10px;
   }
   .scard .btn.ghost {
-    color: #327585;
+    color: #173f4a;
   }
   .stcard {
     width: 100%;
@@ -1884,22 +1886,22 @@
     min-width: 0;
   }
   .sname {
-    font-family: "Fjalla One", sans-serif;
+    font-family: "Pollangu Baslik", sans-serif;
     font-size: 1.4rem;
-    color: #327585;
+    color: #173f4a;
     line-height: 1.1;
   }
   .sname small {
     font:
-      600 0.72rem "Inter Variable",
+      600 0.72rem "Plus Jakarta Sans Variable",
       sans-serif;
-    color: #94a3b8;
+    color: #46636c;
   }
   .badge {
-    background: #ffcc4d;
+    background: #ffd23f;
     color: #7a4b00;
     font:
-      800 0.58rem "Inter Variable",
+      800 0.58rem "Plus Jakarta Sans Variable",
       sans-serif;
     padding: 2px 8px;
     border-radius: 999px;
@@ -1925,11 +1927,11 @@
   .gpbar i {
     display: block;
     height: 100%;
-    background: #f5829d;
+    background: #eb668e;
   }
   .scnt {
     font:
-      700 0.68rem "Inter Variable",
+      700 0.68rem "Plus Jakarta Sans Variable",
       sans-serif;
     color: #64748b;
   }
@@ -1937,9 +1939,9 @@
     align-self: flex-start;
     background: none;
     border: 0;
-    color: #fff;
+    color: #173f4a;
     font:
-      700 0.9rem "Inter Variable",
+      700 0.9rem "Plus Jakarta Sans Variable",
       sans-serif;
     cursor: pointer;
     padding: 4px 0;
@@ -1950,7 +1952,7 @@
   .grp {
     text-align: left;
     font-size: 1.2rem;
-    color: #fff6be;
+    color: #d9507c;
     margin-top: 6px;
   }
   .gpcard {

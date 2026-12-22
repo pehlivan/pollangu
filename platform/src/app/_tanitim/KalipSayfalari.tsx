@@ -121,7 +121,7 @@ export function Kahraman({
       <div className="relative z-10 mx-auto max-w-4xl px-5 pt-28 pb-36 text-center md:pt-32 md:pb-44">
         <YolIzi adimlar={yolIzi} />
         <p className="rozet mt-5">{ust}</p>
-        <h1 className="mt-5 font-marka text-[2.4rem] leading-[1.02] text-white sm:text-6xl">{children}</h1>
+        <h1 className="mt-5 font-marka text-[2.4rem] leading-[1.02] text-murekkep sm:text-6xl">{children}</h1>
         {alt}
       </div>
       <Cimen />
@@ -154,7 +154,7 @@ export function KalipListesiSayfasi({ kod }: { kod: string }) {
             </>
           }
           alt={
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-murekkep2">
               Her kalıp bir çiçeğin ortası: sekiz örnek cümle ve Türkçesiyle. Bir kalıba dokun, cümlelerini gör.
             </p>
           }
@@ -245,7 +245,7 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
           }
           alt={
             <div className="mt-8 flex flex-col items-center gap-3">
-              {sayfa.kalipOkunus && <p className="text-lg text-white/80">Okunuşu: {sayfa.kalipOkunus}</p>}
+              {sayfa.kalipOkunus && <p className="text-lg text-murekkep2">Okunuşu: {sayfa.kalipOkunus}</p>}
               <YaprakDugme href={basla}>Bu çiçekle başla</YaprakDugme>
             </div>
           }
@@ -268,10 +268,10 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
         </section>
 
         <section className="bolum-teal relative overflow-hidden pt-16 pb-40">
-          <div className="relative z-10 mx-auto max-w-4xl px-5 text-white">
+          <div className="relative z-10 mx-auto max-w-4xl px-5 text-murekkep">
             {komsu.bolum.length > 0 && (
               <>
-                <h2 className="font-marka text-3xl text-krem">Aynı bölümden: {sayfa.cicekler[0]!.bolum}</h2>
+                <h2 className="font-marka text-3xl text-pembe">Aynı bölümden: {sayfa.cicekler[0]!.bolum}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {komsu.bolum.map((k) => (
                     <li key={k.slug}>
