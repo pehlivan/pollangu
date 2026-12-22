@@ -263,3 +263,58 @@ describe("oneriGosterilsinMi", () => {
     expect(oneriGosterilsinMi({ ...temel, red: { g: 50, n: 2 } })).toBe(false);
   });
 });
+
+describe("ana dili İngilizce olana İngilizce bildirim", () => {
+  const TURKCE = /[çğıöşüÇĞİÖŞÜ]/;
+  it("akşam hatırlatmalarının hepsi İngilizce", () => {
+    for (let gun = 0; gun < 6; gun++)
+      for (const [seri, susayan] of [
+        [0, 0],
+        [5, 0],
+        [0, 2],
+        [5, 2],
+      ] as const) {
+        const m = hatirlatmaMesaji(seri, gunEkle(BUGUN, gun), susayan, "en");
+        expect(m.baslik + m.govde, JSON.stringify(m)).not.toMatch(TURKCE);
+        expect(m.baslik + m.govde).not.toMatch(/\{\w+\}/);
+      }
+    expect(hatirlatmaMesaji(0, BUGUN, 0, "tr").baslik).toBe(hatirlatmaMesaji(0, BUGUN).baslik);
+  });
+
+  it("özel gün ve pazartesi mesajları İngilizce", () => {
+    for (const id of Object.keys(OZEL_GUN_ADLARI)) {
+      const m = ozelGunMesaji(
+        ROZETLER.find((r) => r.id === id)!,
+        "en",
+      );
+      expect(m.baslik + m.govde, id).not.toMatch(TURKCE);
+    }
+    const r = ROZETLER.find((x) => x.id === "kalpli-cicek")!;
+    for (const ids of [
+      ["zirve-cicegi"],
+      ["podyum-cicegi"],
+      ["yukselen-filiz"],
+      ["tam-hafta"],
+      ["podyum-cicegi", "tam-hafta"],
+    ]) {
+      const m = haftalikMesaj({ ids, sira: 2, kazanc: 4 }, r, "en");
+      expect(m.baslik + m.govde, ids.join()).not.toMatch(TURKCE);
+    }
+    expect(haftalikMesaj({ ids: ["podyum-cicegi", "tam-hafta"] }, undefined, "en").govde).toBe(
+      "You earned 2 badges last week: Podium Flower and Full Week. Open the app to collect your badge.",
+    );
+  });
+
+  it("aboneye kendi dilinde gider; İngilizcesi olmayan duyuru İngilizce konuşana gitmez", () => {
+    const g = aksamGonderimleri([abone("a"), abone("b", { dil: "en" })], BUGUN);
+    expect(g[0]!.mesaj.baslik).toMatch(TURKCE);
+    expect(g[1]!.mesaj.baslik).not.toMatch(TURKCE);
+    const d = { id: "2026-12-16", baslik: "Yeni", govde: "Neler yeni" };
+    expect(duyuruGonderimleri([abone("a"), abone("b", { dil: "en" })], d).map((x) => x.uid)).toEqual(["a"]);
+    const g2 = duyuruGonderimleri([abone("a"), abone("b", { dil: "en" })], {
+      ...d,
+      en: { baslik: "New", govde: "What's new" },
+    });
+    expect(g2.map((x) => x.mesaj.baslik)).toEqual(["Yeni", "New"]);
+  });
+});

@@ -12,6 +12,11 @@ export type Yenilik = {
   /** Bildirim ve e-posta konusu için kısa özet (en fazla ~120 harf). */
   ozet: string;
   maddeler: YenilikMaddesi[];
+  /**
+   * İsteğe bağlı İngilizce metin (ana dili İngilizce olanlar, İngilizce → Türkçe kursu). Olmayan duyuru
+   * onlara gösterilmez: çoğu duyuru Türkçe konuşanlara yönelik özellikler hakkındadır.
+   */
+  en?: { baslik: string; ozet: string; maddeler: YenilikMaddesi[] };
 };
 
 export const YENILIKLER: readonly Yenilik[] = [
@@ -145,6 +150,12 @@ export const YENILIKLER: readonly Yenilik[] = [
     ],
   },
 ];
+
+/** Arayüz diline göre duyurular: İngilizcede yalnız İngilizce metni olanlar, o metinle. */
+export function yenilikListesi(dil: "tr" | "en" = "tr"): Yenilik[] {
+  if (dil === "tr") return [...YENILIKLER];
+  return YENILIKLER.flatMap((y) => (y.en ? [{ id: y.id, ...y.en }] : []));
+}
 
 /** En son duyuru. */
 export const sonYenilik = (liste: readonly Yenilik[] = YENILIKLER): Yenilik | undefined => liste[0];

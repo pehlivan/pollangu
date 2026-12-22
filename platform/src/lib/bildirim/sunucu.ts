@@ -1,4 +1,6 @@
 import "server-only";
+import { cevir } from "@/lib/arayuz/dil";
+import { yenilikListesi } from "@/lib/yenilik/yenilikler";
 import { FieldValue, type DocumentReference } from "firebase-admin/firestore";
 import type { Message } from "firebase-admin/messaging";
 import { adminDb, adminMessaging } from "@/lib/firebase/admin";
@@ -20,6 +22,7 @@ import {
   type BildirimDurumu,
   type BildirimKaydi,
   type Gonderim,
+  type Mesaj,
 } from "./bildirim";
 
 /**
@@ -66,7 +69,8 @@ async function aboneler(ms = Date.now()): Promise<Abone[]> {
       const streak = b.get("streak") as Abone["streak"] | undefined;
       // Susayan çiçekler (aralıklı tekrar) etkin dilin `done` tarihlerinden; belge zaten okunuyor.
       const susayan = susayanSayisi(b.get("done") as Record<string, unknown> | undefined, bugunNo);
-      sonuc.push({ uid: a.uid, belirtecler: a.belirtecler, durum: a.durum, streak, susayan });
+      const dil = b.get("native") === "en" ? ("en" as const) : ("tr" as const);
+      sonuc.push({ uid: a.uid, belirtecler: a.belirtecler, durum: a.durum, streak, susayan, dil });
     });
   }
   return sonuc;
@@ -184,12 +188,13 @@ export async function denemeGonder(uid: string): Promise<number> {
   if (!db || !fcm) throw new Error("servis-hesabi-yok");
   const liste = belirtecler((await db.doc(`users/${uid}/bildirim/ayar`).get()).data());
   if (!liste.length) return 0;
+  const dil = (await db.doc(`users/${uid}`).get()).get("native") === "en" ? "en" : "tr";
   const cevap = await fcm.sendEach(
     liste.map((b) => ({
       token: b.t,
       data: {
-        baslik: "Pollangu bildirimleri açık 🌸",
-        govde: "Hatırlatmalar bu cihaza böyle gelecek.",
+        baslik: cevir("Pollangu bildirimleri açık 🌸", dil),
+        govde: cevir("Hatırlatmalar bu cihaza böyle gelecek.", dil),
         link: BILDIRIM_BAGLANTISI,
         tur: "deneme",
       },
@@ -208,7 +213,7 @@ export async function denemeGonder(uid: string): Promise<number> {
 }
 
 /** Yönetim panelinden "Yenilikler" duyurusu: aboneye duyuru başına bir kez (`durum.d` = duyuru kimliği). */
-export async function duyuruGonder(duyuru: { id: string; baslik: string; govde: string }) {
+export async function duyuruGonder(duyuru: { id: string; baslik: string; govde: string; en?: Mesaj }) {
   const liste = await aboneler();
   const gonderimler = duyuruGonderimleri(liste, duyuru);
   const s = gonderimler.length
@@ -220,7 +225,11 @@ export async function duyuruGonder(duyuru: { id: string; baslik: string; govde: 
 /** Bildirim abonesi sayısı ve bu duyuruyu henüz almamış olanlar (gönderimden önce gösterilir). */
 export async function duyuruAdaylari(id: string) {
   const liste = await aboneler();
-  return { abone: liste.length, aday: liste.filter((a) => a.durum.d !== id).length };
+  const en = !!yenilikListesi("en").find((y) => y.id === id);
+  return {
+    abone: liste.length,
+    aday: liste.filter((a) => a.durum.d !== id && (a.dil !== "en" || en)).length,
+  };
 }
 
 /** Yönetim paneli: kullanıcı başına bildirim aboneliği (cihaz sayısı, ilk/son açılış) ve son gönderimler. */

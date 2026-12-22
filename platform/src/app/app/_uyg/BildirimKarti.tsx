@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import { useEffect, useState } from "react";
 import { bildirimAc, bildirimAcikMi, bildirimDestegi, bildirimKapat, izinReddedildiMi, type Destek } from "./bildirim";
 import { denemeBildirimi } from "./bildirimEylem";
@@ -34,19 +35,19 @@ export function BildirimKarti({ uid }: { uid: string }) {
       if (s === "reddedildi")
         setNot(
           izinReddedildiMi()
-            ? "Bildirim izni kapalı. Tarayıcının site ayarlarından Pollangu'ya bildirim izni verip tekrar dene."
-            : "İzin verilmedi. İstediğinde tekrar açabilirsin.",
+            ? tx("Bildirim izni kapalı. Tarayıcının site ayarlarından Pollangu'ya bildirim izni verip tekrar dene.")
+            : tx("İzin verilmedi. İstediğinde tekrar açabilirsin."),
         );
-      else if (s === "desteklenmiyor") setNot("Bu tarayıcı bildirimleri desteklemiyor.");
-      else if (s === "hata") setNot("Bildirimler açılamadı. Biraz sonra tekrar dene.");
+      else if (s === "desteklenmiyor") setNot(tx("Bu tarayıcı bildirimleri desteklemiyor."));
+      else if (s === "hata") setNot(tx("Bildirimler açılamadı. Biraz sonra tekrar dene."));
     }
     setMesgul(false);
   };
 
   const deneme = async () => {
-    setNot("Gönderiliyor…");
+    setNot(tx("Gönderiliyor…"));
     const n = await denemeBildirimi();
-    setNot(n ? "Deneme bildirimi gönderildi." : "Gönderilemedi. Bildirimleri kapatıp yeniden açmayı dene.");
+    setNot(n ? tx("Deneme bildirimi gönderildi.") : tx("Gönderilemedi. Bildirimleri kapatıp yeniden açmayı dene."));
   };
 
   return (
@@ -55,18 +56,20 @@ export function BildirimKarti({ uid }: { uid: string }) {
         🔔
       </span>
       <span>
-        <small>NOTIFICATIONS</small>
-        <b>Bildirimler</b>
+        <small>{tx("NOTIFICATIONS")}</small>
+        <b>{tx("Bildirimler")}</b>
         <span className="bildirim-acikla">
           {destek === "ios-ana-ekran"
-            ? "iPhone'da bildirim için önce Paylaş → Ana Ekrana Ekle'ye dokun, sonra Pollangu'yu ana ekrandan açıp buradan bildirimleri aç."
+            ? tx(
+                "iPhone'da bildirim için önce Paylaş → Ana Ekrana Ekle'ye dokun, sonra Pollangu'yu ana ekrandan açıp buradan bildirimleri aç.",
+              )
             : destek === "yok"
-              ? "Bu tarayıcı bildirimleri desteklemiyor."
-              : "O gün çalışmadıysan akşam 19 sularında bir hatırlatma, özel günlerde sabah bir haber."}
+              ? tx("Bu tarayıcı bildirimleri desteklemiyor.")
+              : tx("O gün çalışmadıysan akşam 19 sularında bir hatırlatma, özel günlerde sabah bir haber.")}
         </span>
         {acik && (
           <button className="bildirim-deneme" onClick={deneme}>
-            Deneme bildirimi gönder
+            {tx("Deneme bildirimi gönder")}
           </button>
         )}
         {not && (
@@ -78,7 +81,7 @@ export function BildirimKarti({ uid }: { uid: string }) {
       <button
         role="switch"
         aria-checked={acik}
-        aria-label="Bildirimler"
+        aria-label={tx("Bildirimler")}
         className="bildirim-anahtar"
         disabled={destek !== "var" || mesgul}
         onClick={degistir}

@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
@@ -99,12 +100,12 @@ export function Lig({
     <div className="lig">
       <div className="lig-ust">
         <div>
-          <div className="eyebrow">LEADERBOARD • LİG</div>
-          <h2>Zirvedeki çiçekler</h2>
+          <div className="eyebrow">{tx("LEADERBOARD • LİG")}</div>
+          <h2>{tx("Zirvedeki çiçekler")}</h2>
         </div>
-        <button className="lig-ben-avatar" onClick={onAvatar} aria-label="Avatarını değiştir">
+        <button className="lig-ben-avatar" onClick={onAvatar} aria-label={tx("Avatarını değiştir")}>
           <Avatar id={ben.avatar} boyut={40} />
-          <small>Değiştir</small>
+          <small>{tx("Değiştir")}</small>
         </button>
       </div>
       <div className="lig-sekme" role="tablist">
@@ -116,20 +117,20 @@ export function Lig({
             className={x.tur === tur ? "on" : ""}
             onClick={() => setTur(x.tur)}
           >
-            {x.simge} {x.ad}
+            {x.simge} {tx(x.ad)}
           </button>
         ))}
       </div>
       <p className="lig-not">
         {tur === "hafta"
-          ? `Her pazartesi sıfırlanır · yenilenmeye ${kalan} gün`
+          ? tx("Her pazartesi sıfırlanır · yenilenmeye {kalan} gün", { kalan })
           : tur === "seri"
-            ? "Her gün bir yaprak sula, serin bozulmasın."
-            : "Sekiz yaprağı da açılan her çiçek sayılır."}
+            ? tx("Her gün bir yaprak sula, serin bozulmasın.")
+            : tx("Sekiz yaprağı da açılan her çiçek sayılır.")}
       </p>
 
       <div className={`lig-govde${liste ? " liste-acik" : ""}`}>
-        <Dag satirlar={y.ilk} birim={t.birim} yukleniyor={cevap === undefined} />
+        <Dag satirlar={y.ilk} birim={tx(t.birim)} yukleniyor={cevap === undefined} />
         <div className="lig-sag">
           <ol className="lig-liste" data-testid="lig-liste">
             {y.ilk.map((s, i) => (
@@ -138,62 +139,69 @@ export function Lig({
                   {i + 1}
                 </span>
                 <Avatar id={s.avatar} boyut={34} hareketli={false} />
-                <span className="ad">{s.ben ? `${s.ad} (sen)` : s.ad}</span>
+                <span className="ad">{s.ben ? tx("{ad} (sen)", { ad: s.ad }) : s.ad}</span>
                 <b>
-                  {s.deger} <small>{t.birim}</small>
+                  {s.deger} <small>{tx(t.birim)}</small>
                 </b>
               </li>
             ))}
-            {!y.ilk.length && cevap !== undefined && <li className="bos">Henüz kimse yok. İlk sen ol!</li>}
+            {!y.ilk.length && cevap !== undefined && <li className="bos">{tx("Henüz kimse yok. İlk sen ol!")}</li>}
           </ol>
           <div className="lig-durum" data-testid="lig-durum">
             <Avatar id={ben.avatar} boyut={44} hareketli={false} />
             <div>
               {gizli ? (
                 <>
-                  <b>Sıralamada gizlisin</b>
-                  <small>Profilden &quot;Sıralamada görün&quot;ü açabilirsin.</small>
+                  <b>{tx("Sıralamada gizlisin")}</b>
+                  <small>{tx('Profilden "Sıralamada görün"ü açabilirsin.')}</small>
                 </>
               ) : y.sira ? (
                 <>
                   <b>
-                    {hesap ? "Sıran" : "Giriş yapsan sıran"}: {y.sira}. / {y.toplam}
+                    {hesap ? tx("Sıran") : tx("Giriş yapsan sıran")}: {y.sira}. / {y.toplam}
                   </b>
                   {!hesap && (
                     <Link className="lig-katil" href="/giris?devam=/app">
-                      Giriş yap, lige katıl →
+                      {tx("Giriş yap, lige katıl →")}
                     </Link>
                   )}
                   <small>
                     {y.zirveyeFark
-                      ? `İlk ${ZIRVE_SAYISI}'a girmek için ${y.zirveyeFark} ${t.birim} daha.`
+                      ? tx("İlk {ZIRVE_SAYISI}'a girmek için {zirveyeFark} {birim} daha.", {
+                          ZIRVE_SAYISI,
+                          zirveyeFark: y.zirveyeFark,
+                          birim: tx(t.birim),
+                        })
                       : y.ustSirayaFark
-                        ? `Bir üst sıraya ${y.ustSirayaFark} ${t.birim} kaldı.`
-                        : "Zirvedesin! 🏔️"}
+                        ? tx("Bir üst sıraya {ustSirayaFark} {birim} kaldı.", {
+                            ustSirayaFark: y.ustSirayaFark,
+                            birim: tx(t.birim),
+                          })
+                        : tx("Zirvedesin! 🏔️")}
                   </small>
                 </>
               ) : (
                 <>
-                  <b>Henüz listede değilsin</b>
+                  <b>{tx("Henüz listede değilsin")}</b>
                   <small>
-                    {tur === "seri" ? "Bugün bir yaprak sula, listeye gir." : "Bir yaprak aç, listeye gir."}
+                    {tur === "seri" ? tx("Bugün bir yaprak sula, listeye gir.") : tx("Bir yaprak aç, listeye gir.")}
                   </small>
                   {!hesap && (
                     <Link className="lig-katil" href="/giris?devam=/app">
-                      Giriş yap, lige katıl →
+                      {tx("Giriş yap, lige katıl →")}
                     </Link>
                   )}
                 </>
               )}
             </div>
             <button className="btn sm ghost lig-liste-dugme" onClick={() => setListe((l) => !l)}>
-              {liste ? "Dağ" : "Liste"}
+              {liste ? tx("Dağ") : tx("Liste")}
             </button>
           </div>
         </div>
       </div>
 
-      {cevap === null && <p className="lig-not">Sıralama şu an yüklenemedi; biraz sonra tekrar dene.</p>}
+      {cevap === null && <p className="lig-not">{tx("Sıralama şu an yüklenemedi; biraz sonra tekrar dene.")}</p>}
       {ozellikAcik("golgeLig") && <GolgeLig kayit={kayit} />}
     </div>
   );
@@ -205,17 +213,17 @@ function GolgeLig({ kayit }: { kayit: Kayit }) {
   const enCok = Math.max(g.bu, g.gecen, 1);
   const fark = g.bu - g.gecen;
   return (
-    <section className="lig-golge" data-testid="golge-lig" aria-label="Geçen haftaki sen">
-      <h3>Geçen haftaki sen</h3>
+    <section className="lig-golge" data-testid="golge-lig" aria-label={tx("Geçen haftaki sen")}>
+      <h3>{tx("Geçen haftaki sen")}</h3>
       <div className="lig-golge-satir">
-        <span>Bu hafta</span>
+        <span>{tx("Bu hafta")}</span>
         <span className="lig-golge-cubuk">
           <i style={{ width: `${(g.bu / enCok) * 100}%` }} />
         </span>
         <b data-testid="golge-bu">{g.bu} ☀️</b>
       </div>
       <div className="lig-golge-satir gecen">
-        <span>Geçen hafta bu zamana kadar</span>
+        <span>{tx("Geçen hafta bu zamana kadar")}</span>
         <span className="lig-golge-cubuk">
           <i style={{ width: `${(g.gecen / enCok) * 100}%` }} />
         </span>
@@ -223,13 +231,13 @@ function GolgeLig({ kayit }: { kayit: Kayit }) {
       </div>
       <p data-testid="golge-mesaj">
         {g.bu === 0 && g.gecen === 0
-          ? "Geçen hafta bu zamana kadar çalışmamıştın. Bugün bir yaprak aç, yeni sen önde başlasın."
+          ? tx("Geçen hafta bu zamana kadar çalışmamıştın. Bugün bir yaprak aç, yeni sen önde başlasın.")
           : fark > 0
-            ? `Geçen haftaki seni ${fark} güneş geçtin! 🌱`
+            ? tx("Geçen haftaki seni {fark} güneş geçtin! 🌱", { fark })
             : fark === 0
-              ? "Geçen haftaki senle başa baş gidiyorsun."
-              : `Geçen haftaki sene yetişmek için ${-fark} güneş daha.`}
-        {g.gecenTam > 0 && ` Geçen hafta toplam ${g.gecenTam} güneş toplamıştın.`}
+              ? tx("Geçen haftaki senle başa baş gidiyorsun.")
+              : tx("Geçen haftaki sene yetişmek için {a} güneş daha.", { a: -fark })}
+        {g.gecenTam > 0 && tx(" Geçen hafta toplam {gecenTam} güneş toplamıştın.", { gecenTam: g.gecenTam })}
       </p>
     </section>
   );
@@ -245,7 +253,7 @@ function Dag({
   yukleniyor: boolean;
 }) {
   return (
-    <svg className="lig-dag" viewBox="0 0 360 300" role="img" aria-label="Lig dağı: zirvede birinci">
+    <svg className="lig-dag" viewBox="0 0 360 300" role="img" aria-label={tx("Lig dağı: zirvede birinci")}>
       <defs>
         <linearGradient id="lig-gok" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#4c8fa1" />
@@ -352,7 +360,7 @@ function Dag({
         return (
           <g key={i} className={`lig-etiket${s.ben ? " ben" : ""}`} transform={`translate(${x} ${yy})`}>
             <text y={r + 12} textAnchor="middle" className="lig-ad">
-              {s.ben ? "Sen" : s.ad.length > 10 ? s.ad.slice(0, 9) + "…" : s.ad}
+              {s.ben ? tx("Sen") : s.ad.length > 10 ? s.ad.slice(0, 9) + "…" : s.ad}
             </text>
             <text y={r + 22} textAnchor="middle" className="lig-deger">
               {s.deger} {birim}
@@ -395,12 +403,12 @@ export function AvatarSecici({ kayit, onKapat }: { kayit: Kayit; onKapat: () => 
   const gorunur = kayit.lig?.g !== true;
   return (
     <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && onKapat()}>
-      <div className="mc av-secici" role="dialog" aria-modal="true" aria-label="Avatarını seç">
+      <div className="mc av-secici" role="dialog" aria-modal="true" aria-label={tx("Avatarını seç")}>
         <Avatar id={secili} boyut={96} />
-        <h2>{avatarBul(secili).ad}</h2>
+        <h2>{tx(avatarBul(secili).ad)}</h2>
         {(["yas", "meslek"] as const).map((g) => (
           <section key={g}>
-            <h3>{g === "yas" ? "Yaşa göre" : "Mesleğe göre"}</h3>
+            <h3>{g === "yas" ? tx("Yaşa göre") : tx("Mesleğe göre")}</h3>
             <div className="av-izgara">
               {AVATARLAR.filter((a) => a.grup === g).map((a) => (
                 <button
@@ -408,10 +416,10 @@ export function AvatarSecici({ kayit, onKapat }: { kayit: Kayit; onKapat: () => 
                   className={a.id === secili ? "on" : ""}
                   aria-pressed={a.id === secili}
                   onClick={() => ligAyarla({ a: a.id })}
-                  title={a.aciklama}
+                  title={tx(a.aciklama)}
                 >
                   <Avatar id={a.id} boyut={56} hareketli={a.id === secili} />
-                  <span>{a.ad}</span>
+                  <span>{tx(a.ad)}</span>
                 </button>
               ))}
             </div>
@@ -419,10 +427,10 @@ export function AvatarSecici({ kayit, onKapat }: { kayit: Kayit; onKapat: () => 
         ))}
         <label className="av-gorun">
           <input type="checkbox" checked={gorunur} onChange={(e) => ligAyarla({ g: !e.target.checked })} />
-          Sıralamada görün (yalnız adın ve avatarın görünür, e-postan asla)
+          {tx("Sıralamada görün (yalnız adın ve avatarın görünür, e-postan asla)")}
         </label>
         <button className="btn" onClick={onKapat}>
-          Tamam
+          {tx("Tamam")}
         </button>
       </div>
     </div>

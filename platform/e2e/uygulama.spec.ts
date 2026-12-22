@@ -1896,5 +1896,14 @@ test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural 
   await expect(page.locator(".fbox.ok")).toContainText(tamCumle(k, oge));
   // Konu başlığı İngilizce büyük harf kuralıyla (I, İ değil).
   await expect(page.locator(".core-s")).toHaveAttribute("lang", "en");
+
+  // 2. aşama: Lig ve Rozetler de İngilizce (telefonda ders sırasında menü gizli: sayfayı yeniden aç).
+  await page.goto("/app");
+  await page.getByTestId("nav-lig").click();
+  await expect(page.getByRole("heading", { name: "Flowers at the top" })).toBeVisible();
+  await page.getByTestId("nav-profil").click();
+  await page.getByTestId("rozetler-ac").click();
+  await expect(page.getByTestId("rozet-ilk-cicek")).toContainText("First Flower");
+  await expect(page.getByTestId("rozet-ilk-cicek")).toHaveAttribute("aria-label", "First Flower (locked)");
   expect(hatalar).toEqual([]);
 });

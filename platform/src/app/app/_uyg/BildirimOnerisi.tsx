@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import { useEffect, useState } from "react";
 import { oneriGosterilsinMi } from "@/lib/bildirim/bildirim";
 import { bildirimAc, bildirimAcikMi, bildirimDestegi, izinDurumu, oneriErtele, oneriRedOku } from "./bildirim";
@@ -41,34 +42,34 @@ export function BildirimOnerisi({ uid, cicekActi, gun }: { uid: string | undefin
   };
 
   return (
-    <section className="bg-soz bg-bildirim-oneri" data-testid="bildirim-onerisi" aria-label="Bildirim önerisi">
+    <section className="bg-soz bg-bildirim-oneri" data-testid="bildirim-onerisi" aria-label={tx("Bildirim önerisi")}>
       <div className="bg-soz-ust">
         <span className="bg-soz-ikon" aria-hidden>
           🔔
         </span>
         <div>
-          <small>HATIRLATMA</small>
+          <small>{tx("HATIRLATMA")}</small>
           {durum === "tamam" ? (
-            <b>Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙</b>
+            <b>{tx("Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙")}</b>
           ) : durum === "olmadi" ? (
-            <b>Bildirim açılamadı. İstersen Profil → Bildirimler&apos;den tekrar dene.</b>
+            <b>{tx("Bildirim açılamadı. İstersen Profil → Bildirimler'den tekrar dene.")}</b>
           ) : (
-            <b>Serin bozulmasın: çalışmadığın akşamlar hatırlatayım mı?</b>
+            <b>{tx("Serin bozulmasın: çalışmadığın akşamlar hatırlatayım mı?")}</b>
           )}
         </div>
       </div>
       {(durum === "soru" || durum === "bekle") && (
         <div className="bg-bildirim-dugmeler">
           <button className="btn sm" onClick={evet} disabled={durum === "bekle"} data-testid="bildirim-oneri-evet">
-            {durum === "bekle" ? "Bekleniyor…" : "Evet, hatırlat"}
+            {durum === "bekle" ? tx("Bekleniyor…") : tx("Evet, hatırlat")}
           </button>
           <button className="btn sm ghost" onClick={simdiDegil} disabled={durum === "bekle"}>
-            Şimdi değil
+            {tx("Şimdi değil")}
           </button>
         </div>
       )}
       {(durum === "soru" || durum === "bekle") && (
-        <p className="bg-soz-not">Tarayıcın izin isteyecek. İstediğin zaman Profil&apos;den kapatabilirsin.</p>
+        <p className="bg-soz-not">{tx("Tarayıcın izin isteyecek. İstediğin zaman Profil'den kapatabilirsin.")}</p>
       )}
     </section>
   );

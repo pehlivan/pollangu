@@ -1,5 +1,6 @@
 "use client";
 
+import { tx } from "@/lib/arayuz/dil";
 import { useState } from "react";
 import { satirlaraBol, SITE_ADRESI, type PaylasimKarti } from "@/lib/paylasim/kart";
 
@@ -146,9 +147,9 @@ export async function kartCiz(k: PaylasimKarti): Promise<Blob> {
   c.fillText(SITE_ADRESI, G / 2, Y - 130);
   c.fillStyle = "#173F4A";
   c.font = `500 32px ${GOVDE}`;
-  c.fillText("Çiçek Yöntemi ile ücretsiz dil öğren", G / 2, Y - 70);
+  c.fillText(tx("Çiçek Yöntemi ile ücretsiz dil öğren"), G / 2, Y - 70);
 
-  return new Promise((coz, red) => cv.toBlob((b) => (b ? coz(b) : red(new Error("kart çizilemedi"))), "image/png"));
+  return new Promise((coz, red) => cv.toBlob((b) => (b ? coz(b) : red(new Error(tx("kart çizilemedi")))), "image/png"));
 }
 
 /**
@@ -176,14 +177,14 @@ export async function kartPaylas(k: PaylasimKarti): Promise<string> {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(adres), 10_000);
-  return "Görsel indirildi. İstediğin yerde paylaşabilirsin.";
+  return tx("Görsel indirildi. İstediğin yerde paylaşabilirsin.");
 }
 
 /** "Paylaş" düğmesi: kart istenince kurulur (kurulamazsa düğme görünmez). */
 export function PaylasDugmesi({
   kart,
   className = "btn mint",
-  etiket = "Paylaş",
+  etiket = tx("Paylaş"),
 }: {
   kart: () => PaylasimKarti | null;
   className?: string;
@@ -204,11 +205,11 @@ export function PaylasDugmesi({
           try {
             setDurum((await kartPaylas(k)) || "bos");
           } catch {
-            setDurum("Görsel hazırlanamadı. Bir kez daha dene.");
+            setDurum(tx("Görsel hazırlanamadı. Bir kez daha dene."));
           }
         }}
       >
-        {durum === "hazirlaniyor" ? "Hazırlanıyor…" : `📤 ${etiket}`}
+        {durum === "hazirlaniyor" ? tx("Hazırlanıyor…") : `📤 ${etiket}`}
       </button>
       {durum !== "bos" && durum !== "hazirlaniyor" && (
         <p className="paylas-durum" role="status">
