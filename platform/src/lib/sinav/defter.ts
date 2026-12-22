@@ -167,7 +167,12 @@ export function zorlukDoldur(s: SinavIlerlemesi, v: YdsVerisi, d: Defter, gun: n
 }
 
 /** Yeni bir hata ya da elle işaret: girdiler (yeniden) listeye girer. */
-export function zorlukYeniHata(s: SinavIlerlemesi, ids: string[], k: ZorlukNedeni, gun: number): SinavIlerlemesi {
+export function zorlukYeniHata<T extends Pick<SinavIlerlemesi, "z">>(
+  s: T,
+  ids: string[],
+  k: ZorlukNedeni,
+  gun: number,
+): T {
   if (!ids.length) return s;
   return { ...s, z: zorlukSinirla({ ...s.z, ...Object.fromEntries(ids.map((id) => [id, { g: gun, d: 0, k }])) }) };
 }

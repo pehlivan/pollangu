@@ -71,6 +71,20 @@ service cloud.firestore {
           && metin(request.resource.data, 't', 10);
       }
 
+      // TOEFL Bahçesi ilerlemesi (src/lib/sinav/toeflIlerleme.ts): YDS'den ayrı belge, aynı alanlar (c yok) ve
+      // g: Parça no → adım durumu (Oku/Dinle cevapları, görev ve tur sonuçları, geri bildirim bandı), en fazla 30 Parça.
+      match /sinav/toefl {
+        allow read, delete: if sahip(uid);
+        allow create, update: if sahip(uid)
+          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 't', 'z', 'g'])
+          && (yok(request.resource.data, 'p') || (request.resource.data.p is map && request.resource.data.p.size() <= 60))
+          && (yok(request.resource.data, 'd') || (request.resource.data.d is map && request.resource.data.d.size() <= 500))
+          && (yok(request.resource.data, 'b') || (request.resource.data.b is map && request.resource.data.b.size() <= 60))
+          && (yok(request.resource.data, 'z') || (request.resource.data.z is map && request.resource.data.z.size() <= 500))
+          && (yok(request.resource.data, 'g') || (request.resource.data.g is map && request.resource.data.g.size() <= 30))
+          && metin(request.resource.data, 't', 10);
+      }
+
       // Lig ayarı: seçilen çiçek avatarı (a) ve "Sıralamada görünme" (g). Yalnızca sahibi okur/yazar;
       // sıralama sunucuda (firebase-admin) kurulur, başkasının belgesi istemciden okunamaz.
       match /lig/{belge} {

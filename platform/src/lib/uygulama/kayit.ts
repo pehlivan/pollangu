@@ -6,6 +6,7 @@ import { bahceCoz, type KelimeBahcesi } from "@/lib/kelime/bahce";
 import { rozetKaydiCoz, type RozetKaydi } from "@/lib/rozet/rozetKaydi";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 import { sinavCoz, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
+import { toeflCoz, type ToeflIlerlemesi } from "@/lib/sinav/toeflIlerleme";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -55,9 +56,10 @@ export type Kayit = Ilerleme & {
   /**
    * Sınav Bahçeleri ilerlemesi (bkz. `lib/sinav/ilerleme.ts`). Dil kurslarından ayrıdır: seviye,
    * "Açılan çiçek", sulama serisi, XP ve lig buna bakmaz. Ana belgeye yazılmaz; girişliyse ayrı
-   * `users/{uid}/sinav/yds` belgesiyle eşitlenir.
+   * `users/{uid}/sinav/yds` belgesiyle eşitlenir. TOEFL Bahçesi de ayrı: `toefl`
+   * (bkz. `lib/sinav/toeflIlerleme.ts`), `users/{uid}/sinav/toefl` belgesiyle.
    */
-  sinav?: { yds?: SinavIlerlemesi };
+  sinav?: { yds?: SinavIlerlemesi; toefl?: ToeflIlerlemesi };
   /**
    * Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → o dilin kurs alanları). Üst düzeydeki
    * `done`, `last`, `placement*` her zaman etkin dilin (`lang`) kursudur; dil değişince
@@ -132,8 +134,13 @@ export function kayitCoz(ham: unknown): Kayit | null {
   if (k.lig !== undefined) k.lig = ligAyarCoz(k.lig);
   if (k.rozet !== undefined) k.rozet = rozetKaydiCoz(k.rozet);
   if (k.sinav !== undefined) {
-    const yds = sinavCoz((k.sinav as Record<string, unknown> | null)?.yds);
-    if (Object.keys(yds).length) k.sinav = { yds };
+    const ham = k.sinav as Record<string, unknown> | null;
+    const yds = sinavCoz(ham?.yds);
+    const toefl = toeflCoz(ham?.toefl);
+    const sinav: NonNullable<Kayit["sinav"]> = {};
+    if (Object.keys(yds).length) sinav.yds = yds;
+    if (Object.keys(toefl).length) sinav.toefl = toefl;
+    if (Object.keys(sinav).length) k.sinav = sinav;
     else delete k.sinav;
   }
   if (k.kurslar !== undefined) {
