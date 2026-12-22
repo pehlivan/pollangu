@@ -42,7 +42,7 @@ eklenmez, tarayıcıda hiçbir şey değişmez. Eklentiler burada (`package.json
   (yükleme anahtarı + Play Console'daki uygulama imzalama anahtarı).
 
 ## Yapılacaklar
-- Google girişi: imza anahtarlarının parmak izleri Firebase'e eklenecek.
+- Google girişi: yükleme ve Play imzalama anahtarlarının parmak izleri Firebase'de.
 - iOS: Apple Developer hesabı + macOS derlemesi; "Sign in with Apple" zorunlu.
 
 ## İmza anahtarı
@@ -53,7 +53,11 @@ repoda yok; sahibinde yedekli. Parmak izleri Firebase'e eklendi:
 
 CI imzalı derleme için GitHub gizli değerleri: `PL_KEYSTORE_B64` (jks'nin base64'ü), `PL_KEYSTORE_SIFRE`.
 Yoksa CI yalnız deneme (debug) APK'sı üretir; onda Google girişi çalışmaz.
-Play'e ilk yüklemeden sonra Play Console → Uygulama imzalama'daki anahtarın SHA-1/SHA-256'sı da Firebase'e eklenmeli.
+Play uygulama imzalama anahtarı (Google'ın; Play'den inen uygulama bununla imzalı, 2026-12-22'de Firebase'e eklendi):
+- SHA-1 `C7:CB:EE:7B:4A:9C:12:3D:93:52:FE:65:8A:A5:79:6F:13:2E:A3:09`
+- SHA-256 `85:61:48:42:64:65:50:40:06:19:71:1C:AB:BD:A1:21:0B:F5:91:72:82:27:06:3A:5A:FD:7A:EC:0A:03:28:25`
+
+Play Console'da ilk sürüm 2026-12-22'de dahili teste yüklendi (Mentorise kurumsal hesabı).
 
 ## iOS
 - `ios/` Capacitor 9 projesi, eklentiler Swift Package Manager ile (CocoaPods yok). Paket kimliği `com.pollangu.app`.
