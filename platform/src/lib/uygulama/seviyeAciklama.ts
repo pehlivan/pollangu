@@ -1,5 +1,13 @@
 /** Her dilin beş seviyesinin kısa açıklaması (uygulamada seviye kartında, tanıtımda dil sayfasında). */
 export const SEVIYE_ACIKLAMA: Record<string, string[]> = {
+  // İngilizce → Türkçe kursu: öğrencinin ana dili İngilizce olduğu için açıklamalar İngilizce.
+  tr: [
+    "Introduce yourself, ask and say what you have: var / yok, istiyorum, biliyorum, first past tense.",
+    "Tell the past, compare and make plans: -di, -mişti, daha … , umarım, polite requests.",
+    "Experiences and fluent sentences: hiç … -dim, since when, getting used to, reported speech.",
+    "Looking back, wishes and persuading: -seydi, keşke, ne kadar … -sa, work emails.",
+    "Advanced: emphasis, formal linking, idioms and professional communication.",
+  ],
   en: [
     "Kendini tanıt, iste, yapabil: I am, I want, I can, will ve going to.",
     "Geçmişi anlat, karşılaştır, plan yap: was/were, used to, could.",

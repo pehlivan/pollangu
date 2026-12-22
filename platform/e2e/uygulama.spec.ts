@@ -6,6 +6,7 @@ import trDe from "../icerik/tr-de.json" with { type: "json" };
 import trEs from "../icerik/tr-es.json" with { type: "json" };
 import trFr from "../icerik/tr-fr.json" with { type: "json" };
 import trIt from "../icerik/tr-it.json" with { type: "json" };
+import enTr from "../icerik/en-tr.json" with { type: "json" };
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardimci";
 import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
 import { yavasParcalar } from "../src/lib/uygulama/okuma";
@@ -1849,4 +1850,51 @@ test("uygulama (Capacitor): giriş ekranında 'Chrome'da aç' uyarısı yok, Goo
   // Vazgeçmek hata göstermez (Next'in boş yol duyurucusu da role=alert taşır: yalnız formun içine bakılır).
   await expect(page.locator(".marka-kart").getByRole("alert")).toHaveCount(0);
   await expect(page.getByText(/Giriş yapılamadı|iptal edildi/)).toHaveCount(0);
+});
+
+test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural kartı, Türkçe harfler olmadan yazım kabul", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  await page.goto("/app");
+  await page.getByRole("button", { name: /English · learn Turkish/ }).click();
+  await expect(page.getByRole("button", { name: "Explore as a guest" })).toBeVisible();
+  await page.getByRole("button", { name: "Explore as a guest" }).click();
+  await expect(page.getByRole("heading", { name: "Choose your language" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /English/ }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /Turkish/ })).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  // Seviye testi yalnız İngilizce öğrenene: burada yok.
+  await expect(page.getByRole("button", { name: /Enter the forest/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Start as a seed/ }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+
+  // Kovan (YDS) İngilizce konuşana yok; menü İngilizce.
+  await expect(page.getByTestId("nav-kovan")).toHaveCount(0);
+  await expect(page.getByTestId("nav-profil")).toHaveText("Profile");
+  // Yeni çiçekte kalıbın kuralı İngilizce.
+  const k = enTr.seviyeler[0]!.kaliplar[0]!;
+  await expect(page.getByTestId("kural-notu")).toContainText(k.not!);
+
+  await page.getByRole("tab", { name: "Writing" }).click();
+  await expect(page.getByTestId("kural-notu")).toHaveCount(1);
+  const anlam = (await page.getByTestId("hedef").textContent())!.trim();
+  const oge = k.ogeler.find((o) => o.ceviri === anlam)!;
+  expect(oge, anlam).toBeTruthy();
+  // Türkçe harf şeridi imlecin yerine yazar.
+  const kutu = page.getByLabel(/Type the rest of the sentence/);
+  await kutu.fill("x");
+  await page.getByRole("group", { name: "Turkish letters" }).getByRole("button", { name: "ş" }).click();
+  await expect(kutu).toHaveValue("xş");
+  // Türkçe harfler olmadan ve küçük harfle yazılan cevap doğru sayılır; doğrusu gösterilir.
+  const harfsiz = oge.kelime
+    .toLocaleLowerCase("tr")
+    .replace(/[çğıöşü]/g, (h) => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u" })[h]!);
+  await kutu.fill(harfsiz);
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.getByTestId("xp")).toHaveText("15");
+  await expect(page.locator(".fbox.ok")).toContainText(tamCumle(k, oge));
+  // Konu başlığı İngilizce büyük harf kuralıyla (I, İ değil).
+  await expect(page.locator(".core-s")).toHaveAttribute("lang", "en");
+  expect(hatalar).toEqual([]);
 });
