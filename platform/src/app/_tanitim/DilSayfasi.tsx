@@ -15,7 +15,7 @@ import { ORTAK_OG } from "../paylasim";
 import { YaprakDugme } from "./YaprakDugme";
 import "../tanitim.css";
 
-const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
+const ASAMA_GORSEL = ["tohum", "filiz", "cicek", "agac", "orman"];
 
 function dilVerisi(kod: string) {
   const dil = HAZIR_DILLER.find((d) => d.kod === kod);
@@ -179,17 +179,15 @@ export function DilSayfasi({ kod }: { kod: string }) {
               {seviyeler.map((s, i) => (
                 <li key={s.ad} className="asama" data-belir style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
                   <div className="asama-gorsel">
-                    {[1, 2, 3].map((v) => (
-                      <Image
-                        key={v}
-                        src={`/img/stage-${ASAMA_GORSEL[i] ?? "forest"}-${v}.webp`}
-                        alt=""
-                        width={120}
-                        height={96}
-                        className={`buyume b${v}`}
-                        style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
-                      />
-                    ))}
+                    <Image
+                      src={`/img/seviye/${ASAMA_GORSEL[i] ?? "orman"}.svg`}
+                      alt=""
+                      width={96}
+                      height={96}
+                      unoptimized
+                      className="seviye-resim"
+                      style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
+                    />
                   </div>
                   <div className="asama-govde">
                     <div className="flex items-baseline justify-between gap-2">
