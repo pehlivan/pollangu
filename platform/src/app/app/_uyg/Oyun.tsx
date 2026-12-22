@@ -40,6 +40,7 @@ import {
 } from "@/lib/sinav/ilerleme";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { notParcalari, sinavIgnesi, type YdsNotu } from "@/lib/sinav/yds";
+import { beceriDolu } from "@/lib/sinav/toeflIlerleme";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
@@ -117,7 +118,23 @@ let cevapSerisi = 0;
 export type SinavDersi = {
   /** Üst etiket: "YDS • Flower 40 / 90". */
   etiket: string;
-  ilerleme: SinavIlerlemesi;
+  ilerleme: Pick<SinavIlerlemesi, "p" | "d">;
+  /**
+   * TOEFL Flower'ı: dört beceri ve puansız Öğren; her becerinin 8 yaprağı gerekir (konuşma tanıma
+   * yoksa Konuşma aranmaz). Sonuçlar `kaydet` ile TOEFL ilerlemesine yazılır. Verilmezse YDS akışı.
+   */
+  toefl?: {
+    kaydet: {
+      dogru: (anahtar: string) => void;
+      sonuc: (sv: number, kalip: Seviye["kaliplar"][number], i: number, b: Beceri, s: 0 | 1 | 2) => void;
+    };
+    /** Öğren adımının 8 cümlesi görüldü (Petek Defteri'ne kalıp notu eklenir). */
+    onOgrenBitti: () => void;
+    /** Bu Flower bitti mi (konuşma tanıma durumuna göre). */
+    bittiMi: (konusmaYok: boolean) => boolean;
+    /** Bitiş ekranındaki dönüş düğmesi. */
+    geriAdi: string;
+  };
   /** Flower no (Yaz sırasının tohumu). */
   flowerNo: number;
   /** Tur bitti; Flower'ın bütün adımları tamamsa Soru Turu açılır. Flower bitti mi döner. */
@@ -184,6 +201,7 @@ function Oyun({
 }: Props & { seviye: Seviye }) {
   const kalip = seviye.kaliplar[k]!;
   const ogrenVar = adimlar.includes("ogren");
+  const toefl = sinav?.toefl;
   const beceriAdimlari = adimlar.filter((a): a is Beceri => a !== "ogren");
   // Dinleme ya da konuşma yoksa (YDS) mikrofon ve tanışma yok; ses yalnız Oku adımında (okumaSesi).
   const sesli = beceriAdimlari.includes("listening") || beceriAdimlari.includes("speaking");
@@ -205,7 +223,7 @@ function Oyun({
   const [konusmaYok, setKonusmaYok] = useState(konusmaKullanilamaz);
   const secenek = { konusmaYok };
   // Öğren adımlı derste (YDS) adımların durumu; yoksa null.
-  const adimDurumu = ogrenVar ? ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N) : null;
+  const adimDurumu = ogrenVar && !toefl ? ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N) : null;
   const [mod, setMod] = useState<Beceri>(() => {
     if (adimDurumu) return beceriAdimlari.find((b) => !adimDurumu[b as YdsAdimi]) ?? beceriAdimlari[0]!;
     const m = onerilenBeceri(cicekDurumu(ilerleme.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
@@ -231,13 +249,17 @@ function Oyun({
   // Mikrofon ve tanışma yine yalnız sesli derste.
   const okumaSesi = sesli || mod === "reading";
   // Öğren adımı: 8 cümle sırayla gösterilir (puansız); hepsi görülünce Oku açılır.
-  const [ogren, setOgren] = useState(() => !!adimDurumu && (!!sinav?.ogrenIle || !adimDurumu.ogren));
+  const [ogren, setOgren] = useState(() =>
+    toefl
+      ? !!sinav?.ogrenIle || !ilerleme.puan?.[cicekAnahtari(sv, kalip)]
+      : !!adimDurumu && (!!sinav?.ogrenIle || !adimDurumu.ogren),
+  );
   const [ogrenSira, setOgrenSira] = useState(0);
   // Bu turda verilen "tam açtı" bonusu (bitiş ekranında gösterilir).
   const [tamBonus, setTamBonus] = useState(0);
   const [geri, setGeri] = useState<Geri | null>(null);
   // Vızı'nın sınav iğnesi: yalnız YDS'de, yanlış cevaptan sonra (Öğren'deki kartın ilk tuzağı).
-  const igne = sinav?.not && ozellikAcik("viziIgnesi") ? sinavIgnesi(sinav.not) : undefined;
+  const igne = sinav?.not && !toefl && ozellikAcik("viziIgnesi") ? sinavIgnesi(sinav.not) : undefined;
   const [deneme, setDeneme] = useState(0);
   const [kazanc, setKazanc] = useState(0);
   const [bitti, setBitti] = useState(false);
@@ -252,6 +274,7 @@ function Oyun({
   const cAnahtar = cicekAnahtari(sv, kalip);
   const [tanisma, setTanisma] = useState<"ilk" | "tekrar" | null>(() =>
     sesli &&
+    !sinav &&
     tanismaVarMi(dil) &&
     kalipBitenSayisi(ilerleme, sv, kalip) === 0 &&
     !ilerleme.puan?.[cAnahtar] &&
@@ -365,8 +388,9 @@ function Oyun({
       // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez (sınavda yok).
       let tb = 0;
       if (sinav) {
-        sinavDogru(ilerlemeAnahtari(sv, kalip, o));
-        sinavCicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
+        const kaydet = toefl?.kaydet ?? { dogru: sinavDogru, sonuc: sinavCicekSonucu };
+        kaydet.dogru(ilerlemeAnahtari(sv, kalip, o));
+        kaydet.sonuc(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
         if (mod === "reading" && deneme > 0) sinav.onOkuZor?.();
       } else {
         dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
@@ -699,6 +723,52 @@ function Oyun({
     );
   }
 
+  if (bitti && toefl && sinav) {
+    // TOEFL: Flower'ın dört becerisinin 8'er yaprağı doluysa Flower biter; değilse eksik beceri önerilir.
+    const tamam = toefl.bittiMi(konusmaYok);
+    const d = beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
+    const eksik = beceriAdimlari.find((b) => !(b === "speaking" && konusmaYok) && d[b] < N);
+    return (
+      <div className="gwrap kb-bitti">
+        <div className="scard" data-testid="toefl-flower-bitti">
+          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
+            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
+          </div>
+          <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
+          <h2>
+            {tx(BECERI_ADI[mod])} {tx("adımını bitirdin!")}
+          </h2>
+          <p>
+            {tamam ? (
+              <>
+                <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
+                {tx("kalıbını dört beceriyle çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
+              </>
+            ) : (
+              <>
+                {tx("Flower'ın bitmesi için dört becerinin her birinde 8 yaprağın da dolması gerekir.")}
+                {eksik && tx(" Sıradaki: {a}.", { a: tx(BECERI_ADI[eksik]) })}
+              </>
+            )}
+          </p>
+          {!tamam && eksik && (
+            <button className="btn" onClick={sinav.onTekrar} data-testid="toefl-sonraki-beceri">
+              {tx("{a} adımına geç →", { a: tx(BECERI_ADI[eksik]) })}
+            </button>
+          )}
+          {tamam && (
+            <button className="btn pink" onClick={sinav.onTekrar}>
+              {tx("Tekrar çalış")}
+            </button>
+          )}
+          <button className={tamam ? "btn" : "btn ghost"} onClick={sinav.onGeri} data-testid="toefl-flower-geri">
+            {toefl.geriAdi}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (bitti && sinav) {
     // YDS: Flower'ın bütün adımları (Öğren, Oku, Yaz) tamamsa Soru Turu; değilse sıradaki adım.
     const d = ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
@@ -845,9 +915,17 @@ function Oyun({
   const durumSimdi = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
   const sekmeler = adimlar.map((m, i) => ({
     m,
-    ad: adimDurumu ? `${i + 1} · ${YDS_ADIM_ADI[m as YdsAdimi]}` : tx(BECERI_ADI[m as Beceri]),
+    ad: adimDurumu
+      ? `${i + 1} · ${YDS_ADIM_ADI[m as YdsAdimi]}`
+      : m === "ogren"
+        ? tx("Öğren")
+        : tx(BECERI_ADI[m as Beceri]),
     on: m === "ogren" ? ogren : !ogren && m === mod,
-    tamam: adimDurumu ? adimDurumu[m as YdsAdimi] : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
+    tamam: adimDurumu
+      ? adimDurumu[m as YdsAdimi]
+      : toefl
+        ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= N
+        : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
     kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
   }));
   const adimSec = (m: Adim) => {
@@ -987,7 +1065,10 @@ function Oyun({
           </div>
         )}
         {!tanisma && (
-          <div className={`segm${adimlar.length === 3 ? " uc-adim" : ""}`} role="tablist">
+          <div
+            className={`segm${adimlar.length === 3 ? " uc-adim" : adimlar.length === 5 ? " bes-adim" : ""}`}
+            role="tablist"
+          >
             {sekmeler.map(({ m, ad, on, tamam, kilitli }) => (
               <button
                 key={m}
@@ -1017,9 +1098,13 @@ function Oyun({
           dil={dil}
           gorulmus={!!adimDurumu?.ogren}
           not={sinav?.not}
-          onGor={(i) => sinavCicekSonucu(sv, kalip, i, "listening", 2)}
+          sonrakiAd={toefl ? tx(BECERI_ADI[beceriAdimlari[0]!]) : undefined}
+          onGor={(i) => {
+            if (!toefl) sinavCicekSonucu(sv, kalip, i, "listening", 2);
+          }}
           onSonraki={() => setOgrenSira((x) => x + 1)}
           onBitti={() => {
+            toefl?.onOgrenBitti();
             setOgren(false);
             modSec(beceriAdimlari[0]!);
           }}
@@ -1267,6 +1352,8 @@ function OgrenAdimi(p: {
   dil: string;
   gorulmus: boolean;
   not?: YdsNotu;
+  /** Öğren'den sonraki adımın adı (verilmezse "Oku"). */
+  sonrakiAd?: string;
   onGor: (i: number) => void;
   onSonraki: () => void;
   onBitti: () => void;
@@ -1309,7 +1396,7 @@ function OgrenAdimi(p: {
         )}
         {son ? (
           <button className="btn" onClick={p.onBitti} data-testid="ogren-bitti">
-            {tx("Oku adımına geç →")}
+            {p.sonrakiAd ? tx("{a} adımına geç →", { a: p.sonrakiAd }) : tx("Oku adımına geç →")}
           </button>
         ) : (
           <button className="btn" onClick={p.onSonraki} data-testid="ogren-sonraki">
@@ -1344,7 +1431,9 @@ function KuralNotu({ not }: { not: string }) {
   return (
     <section className="kural-kart kural-notu" data-testid="kural-notu" aria-label={tx("Kalıbın kuralı")}>
       <h3>{tx("📘 Kalıbın kuralı")}</h3>
-      <p className="kural-ana">{not}</p>
+      <p className="kural-ana">
+        <NotMetni metin={not} />
+      </p>
     </section>
   );
 }

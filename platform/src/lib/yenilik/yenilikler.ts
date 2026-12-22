@@ -21,6 +21,31 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-23",
+    baslik: "TOEFL Bahçesi açıldı",
+    ozet: "Kovan › Sınavlar'da yeni TOEFL Bahçesi: 10 Parça, dört beceri, kalıplarla okuma ve dinleme 🐝",
+    maddeler: [
+      {
+        simge: "🎓",
+        baslik: "10 Parça, dört beceri",
+        metin:
+          "Her Parça'da bir akademik ya da kampüs metni okursun, 3 kalıbı Flower'larla çalışırsın, bir ders ya da konuşma dinlersin, sonra konuşma ve yazma görevini yaparsın.",
+      },
+      {
+        simge: "🧩",
+        baslik: "Soru Turu ve Parça Turu",
+        metin:
+          "Harf Tamamla, Cümle Kur ve Cevabı Seç soruları, sonunda 10 kutuluk Parça Turu. Yanlışlar puan düşürmez; ilerlemen YDS'den ve Bahçe'den ayrı tutulur.",
+      },
+      {
+        simge: "✨",
+        baslik: "Yazma ve konuşmaya geri bildirim",
+        metin:
+          'Giriş yaptıysan Görev\'de "Geri bildirim al" ile kalıp kullanımın, dil hataların ve tahmini bandın hakkında kısa bir yorum alırsın (günde 3 yazma, 3 konuşma).',
+      },
+    ],
+  },
+  {
     id: "2026-12-22",
     baslik: "Pollangu'nun yeni yüzü",
     ozet: "Yeni logomuzla bahçe de yenilendi: parlak pembe yapraklar, bal sarısı çiçek, gün ışığı renkleri 🌸",

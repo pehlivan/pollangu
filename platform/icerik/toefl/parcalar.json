@@ -1,0 +1,4189 @@
+{
+ "surum": 1,
+ "parcalar": [
+  {
+   "no": 1,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "How Honeybees Choose a New Home",
+   "konu": "Arılar yeni yuvayı nasıl seçer",
+   "alan": "Biyoloji",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "In late spring, a crowded honeybee colony often divides. The old queen leaves the hive with about half of the workers, and the group gathers on a nearby tree branch. This process is known as swarming. The swarm cannot stay on the branch for long, so it must find a new home quickly.",
+     "The queen does not choose the new home. Instead, the colony relies on a few hundred older bees called scouts. Each scout flies off to inspect possible sites, such as hollow trees. When a scout returns, it performs a \"waggle dance\" that shows the direction and distance of the site. The decision depends on the quality of each site. A scout that finds a dry, well-protected space dances longer and with more energy, so more bees go to inspect it. Scouts that find poor sites dance less and soon stop.",
+     "Gradually, more and more scouts gather at the best site. When about fifteen scouts are there at the same time, they signal the swarm to warm up and fly. This allows them to choose a good home without a single leader. No bee knows all the options, yet the group usually picks the best one."
+    ],
+    "kelime_sayisi": 199,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, what does a scout do when it returns to the swarm?",
+      "secenekler": [
+       "It leads the queen to the new site.",
+       "It performs a dance that shows where a site is.",
+       "It builds a new hive on the branch.",
+       "It replaces the old queen."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"inspect\" in the passage is closest in meaning to",
+      "secenekler": [
+       "build",
+       "avoid",
+       "examine",
+       "protect"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about scouts that find poor sites?",
+      "secenekler": [
+       "They become the new leaders.",
+       "They return to the old hive.",
+       "They dance longer than other scouts.",
+       "Fewer bees will visit the sites they found."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Fikirler arası ilişki",
+      "soru": "How is the length of a scout's dance related to the site it found?",
+      "secenekler": [
+       "A better site leads to a longer, more energetic dance.",
+       "The dance is always the same length.",
+       "Shorter dances are given for closer sites.",
+       "Longer dances mean the site is dangerous."
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author mention that \"no bee knows all the options\"?",
+      "secenekler": [
+       "To show that bees often make mistakes.",
+       "To emphasize that the decision is made by the group.",
+       "To explain why the queen leaves the hive.",
+       "To compare bees with other insects."
+      ],
+      "dogru": "B"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 1,
+     "kalip": "This process is known as",
+     "anlam": "Bu süreç ... olarak bilinir",
+     "kural": "\"be known as + isim\" bir süreci adlandırır. Edilgen yapıdır: People know it as swarming → It is known as swarming. TOEFL parçaları yeni terimi çoğu zaman bu cümleyle tanıtır; kelime sorusunun ipucu yanındadır. Benzeri: This is called ...",
+     "alternatif": "This is called swarming.",
+     "yapraklar": [
+      {
+       "kelime": "swarming",
+       "turkce": "Bu süreç oğul verme olarak bilinir.",
+       "tam": "This process is known as swarming."
+      },
+      {
+       "kelime": "photosynthesis",
+       "turkce": "Bu süreç fotosentez olarak bilinir.",
+       "tam": "This process is known as photosynthesis."
+      },
+      {
+       "kelime": "erosion",
+       "turkce": "Bu süreç erozyon olarak bilinir.",
+       "tam": "This process is known as erosion."
+      },
+      {
+       "kelime": "migration",
+       "turkce": "Bu süreç göç olarak bilinir.",
+       "tam": "This process is known as migration."
+      },
+      {
+       "kelime": "hibernation",
+       "turkce": "Bu süreç kış uykusu olarak bilinir.",
+       "tam": "This process is known as hibernation."
+      },
+      {
+       "kelime": "pollination",
+       "turkce": "Bu süreç tozlaşma olarak bilinir.",
+       "tam": "This process is known as pollination."
+      },
+      {
+       "kelime": "evaporation",
+       "turkce": "Bu süreç buharlaşma olarak bilinir.",
+       "tam": "This process is known as evaporation."
+      },
+      {
+       "kelime": "natural selection",
+       "turkce": "Bu süreç doğal seçilim olarak bilinir.",
+       "tam": "This process is known as natural selection."
+      }
+     ]
+    },
+    {
+     "no": 2,
+     "kalip": "The decision depends on",
+     "anlam": "Karar ...e bağlıdır",
+     "kural": "\"depend on + isim\" ya da \"depend on + how/what/whether ...\". \"depend to\" veya \"depend from\" yanlış. Mülakatta \"It depends on ...\" ile başlayıp örnek vermek çok işe yarar.",
+     "alternatif": "It depends on the weather.",
+     "yapraklar": [
+      {
+       "kelime": "the quality of the site",
+       "turkce": "Karar yerin kalitesine bağlıdır.",
+       "tam": "The decision depends on the quality of the site."
+      },
+      {
+       "kelime": "the size of the group",
+       "turkce": "Karar grubun büyüklüğüne bağlıdır.",
+       "tam": "The decision depends on the size of the group."
+      },
+      {
+       "kelime": "the weather",
+       "turkce": "Karar havaya bağlıdır.",
+       "tam": "The decision depends on the weather."
+      },
+      {
+       "kelime": "the cost",
+       "turkce": "Karar maliyete bağlıdır.",
+       "tam": "The decision depends on the cost."
+      },
+      {
+       "kelime": "the available evidence",
+       "turkce": "Karar eldeki kanıtlara bağlıdır.",
+       "tam": "The decision depends on the available evidence."
+      },
+      {
+       "kelime": "the results of the test",
+       "turkce": "Karar testin sonuçlarına bağlıdır.",
+       "tam": "The decision depends on the results of the test."
+      },
+      {
+       "kelime": "how much time we have",
+       "turkce": "Karar ne kadar zamanımız olduğuna bağlıdır.",
+       "tam": "The decision depends on how much time we have."
+      },
+      {
+       "kelime": "the students' opinions",
+       "turkce": "Karar öğrencilerin görüşlerine bağlıdır.",
+       "tam": "The decision depends on the students' opinions."
+      }
+     ]
+    },
+    {
+     "no": 3,
+     "kalip": "This allows them to",
+     "anlam": "Bu, onların ...mesini sağlar",
+     "kural": "\"allow + kişi + to + fiil\" = \"-mesini sağlamak\". Benzerleri: enable them to, make it possible for them to. TOEFL'ın amaç/işlev sorularında doğru seçenek sık sık bu yapıyla yazılır.",
+     "alternatif": "This enables them to choose a good home.",
+     "yapraklar": [
+      {
+       "kelime": "choose a good home",
+       "turkce": "Bu, onların iyi bir yuva seçmesini sağlar.",
+       "tam": "This allows them to choose a good home."
+      },
+      {
+       "kelime": "work without a leader",
+       "turkce": "Bu, onların lider olmadan çalışmasını sağlar.",
+       "tam": "This allows them to work without a leader."
+      },
+      {
+       "kelime": "save energy",
+       "turkce": "Bu, onların enerji tasarrufu yapmasını sağlar.",
+       "tam": "This allows them to save energy."
+      },
+      {
+       "kelime": "survive the winter",
+       "turkce": "Bu, onların kışı atlatmasını sağlar.",
+       "tam": "This allows them to survive the winter."
+      },
+      {
+       "kelime": "share information quickly",
+       "turkce": "Bu, onların bilgiyi hızlıca paylaşmasını sağlar.",
+       "tam": "This allows them to share information quickly."
+      },
+      {
+       "kelime": "avoid predators",
+       "turkce": "Bu, onların yırtıcılardan kaçınmasını sağlar.",
+       "tam": "This allows them to avoid predators."
+      },
+      {
+       "kelime": "find food more easily",
+       "turkce": "Bu, onların yiyeceği daha kolay bulmasını sağlar.",
+       "tam": "This allows them to find food more easily."
+      },
+      {
+       "kelime": "make faster decisions",
+       "turkce": "Bu, onların daha hızlı karar vermesini sağlar.",
+       "tam": "This allows them to make faster decisions."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (biyoloji)",
+    "metin": [
+     "OK, so in the reading you saw how a honeybee swarm picks a new home. Today I want to add one detail that surprised researchers.",
+     "The biologist Thomas Seeley spent years watching swarms, and he noticed that scouts don't only dance for their own site. They also try to stop each other. A scout that supports one site will sometimes bump into a scout that is dancing for a different site and make a short beeping sound. This is known as a stop signal.",
+     "So the decision depends on two things: dances for good sites, and stop signals against competing sites. This allows them to avoid a long tie between two similar sites, and the swarm can leave sooner.",
+     "Now here's the interesting part. Seeley compared the swarm to the human brain. In the brain, groups of nerve cells also excite and stop each other before we make a choice. So, in a way, a swarm behaves like one big brain. And today, some engineers study bees to design teams of robots that work without a leader."
+    ],
+    "kelime_sayisi": 177,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "How bees build their hives",
+       "How robots are built",
+       "Why the queen leaves the colony",
+       "A signal scouts use against dancers for other sites"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, what does a scout do to a dancer for a rival site?",
+      "secenekler": [
+       "It bumps into it and makes a short sound.",
+       "It follows it to the site.",
+       "It dances next to it for longer.",
+       "It brings it food."
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor mention the human brain?",
+      "secenekler": [
+       "To show that bees are as intelligent as people",
+       "To show that a swarm decides in a similar way to nerve cells",
+       "To explain how bees remember sites",
+       "To introduce a new topic about medicine"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about stop signals?",
+      "secenekler": [
+       "They make the swarm stay on the branch longer.",
+       "They are used only by the queen.",
+       "They help the swarm reach a decision sooner.",
+       "They are a sign that the scouts are tired."
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Have you ever watched bees, ants or other insects working together? Tell me what you saw.",
+     "When you and your friends need to choose something together, like a restaurant, how do you usually decide?",
+     "Do you think a group usually makes better decisions than one expert? Why or why not?",
+     "Some people say engineers should copy solutions from nature. Do you agree? Give an example."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Lane: In class we saw that honeybee swarms choose a new home without a leader: scouts share information and the best option wins. Some people believe human groups, such as city councils or student clubs, could make better decisions this way. Others think a single expert should decide. What do you think, and why?",
+     "ogrenci1": "Maya: I think the bee method works for people too. When many people share what they know, the group sees more options. In my student club, we vote on every event, and our events are much more popular now than when the president chose everything alone.",
+     "ogrenci2": "Daniel: I don't agree. Bees have one simple goal, but human problems are complicated. If a city needs a new bridge, I want an engineer to decide, not a vote. Large groups can be slow, and people often follow the loudest voice.",
+     "model": "I partly agree with Maya, but I think the answer depends on the type of problem. The decision depends on whether the group has useful information. For example, when my class chose a topic for our end-of-year project, everyone suggested ideas, and we voted. This allowed us to find a topic that most people were excited about, so we worked harder. However, Daniel makes a good point about technical problems. Nobody would vote on how thick a bridge should be. In those cases, an expert should decide, but the expert can still listen to the people who will use the bridge. In my view, the best system is a mix: experts check the facts, and the group chooses between the safe options."
+    },
+    "model_kelime": 122
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Plants use sunlight to make their own food. This pro____ is kn___ as photosy_______.",
+      "cevaplar": [
+       "process",
+       "known",
+       "photosynthesis"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "What do we call it when birds fly south every year?",
+      "parcalar": [
+       "This process is",
+       "migration",
+       "known as"
+      ],
+      "cevap": "This process is known as migration."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "What's the name for when water turns into gas?",
+      "secenekler": [
+       "I know that process very well.",
+       "It's known for its clean water.",
+       "That process is known as evaporation.",
+       "Gas prices went up again."
+      ],
+      "dogru": "C"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "We haven't chosen a date for the picnic yet. The deci____ depends o_ the wea____.",
+      "cevaplar": [
+       "decision",
+       "on",
+       "weather"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "So, are we going to the coast or the mountains?",
+      "parcalar": [
+       "The decision",
+       "the",
+       "depends on",
+       "cost"
+      ],
+      "cevap": "The decision depends on the cost."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Will the committee approve the new project?",
+      "secenekler": [
+       "I approved of the movie.",
+       "The committee met in a big room.",
+       "Yes, it depends to me.",
+       "Maybe. The decision depends on the available evidence."
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Bears sleep for months in cold weather. This all___ them t_ survive t__ winter.",
+      "cevaplar": [
+       "allows",
+       "to",
+       "the"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why do penguins stand so close together?",
+      "parcalar": [
+       "energy",
+       "This allows",
+       "them to",
+       "save"
+      ],
+      "cevap": "This allows them to save energy."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Why do scouts dance when they come back?",
+      "secenekler": [
+       "It allows them to share information quickly.",
+       "They allowed to dance all day.",
+       "The dance was really beautiful.",
+       "Because they came back home."
+      ],
+      "dogru": "A"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "The queen does not choose the new home.",
+    "metin": "Instead, t__ colony rel___ on a f__ hundred ol___ bees cal___ scouts. Ea__ scout fl___ off t_ inspect poss____ sites, su__ as hollow trees. When a scout returns, it performs a \"waggle dance\" that shows the direction and distance of the site. The decision depends on the quality of each site. A scout that finds a dry, well-protected space dances longer and with more energy, so more bees go to inspect it. Scouts that find poor sites dance less and soon stop.",
+    "cevaplar": [
+     "the",
+     "relies",
+     "few",
+     "older",
+     "called",
+     "Each",
+     "flies",
+     "to",
+     "possible",
+     "such"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "swarm",
+     "colony",
+     "scout",
+     "inspect",
+     "site",
+     "signal",
+     "rival",
+     "compete",
+     "nerve cell",
+     "gradually"
+    ],
+    "kalip_notlari": [
+     "This process is known as",
+     "The decision depends on",
+     "This allows them to"
+    ]
+   }
+  },
+  {
+   "no": 2,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "Library Hours During Exams",
+   "konu": "Sınav döneminde kütüphane saatleri",
+   "alan": "Duyuru",
+   "oku": {
+    "tur": "Günlük hayattan metin: duyuru",
+    "metin": [
+     "MAIN LIBRARY: EXAM PERIOD HOURS (December 28 – January 15)",
+     "During the exam period, the Main Library will be open 24 hours a day from Monday to Friday. On weekends, it will open at 8 a.m. and close at midnight. Please note that the second floor is a silent study area, so phone calls are not allowed there.",
+     "Students are required to show their student ID card at the entrance after 10 p.m. Group study rooms can be booked online for up to three hours a day. If you have any questions, ask at the front desk or email library@campus.edu."
+    ],
+    "kelime_sayisi": 98,
+    "sorular": [
+     {
+      "tip": "Ana amaç",
+      "soru": "What is the main purpose of the notice?",
+      "secenekler": [
+       "To announce new library rules for the whole year",
+       "To invite students to a study skills workshop",
+       "To explain the library's opening times during exams",
+       "To ask students to return borrowed books"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Ayrıntı tarama",
+      "soru": "What must students do after 10 p.m.?",
+      "secenekler": [
+       "Book a study room online",
+       "Move to the second floor",
+       "Leave the library",
+       "Show their student ID card"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about the library on a Saturday during the exam period?",
+      "secenekler": [
+       "It is closed at 1 a.m.",
+       "It is closed all day.",
+       "It is open all night.",
+       "It opens at noon."
+      ],
+      "dogru": "A"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 4,
+     "kalip": "Please note that",
+     "anlam": "Lütfen ... olduğunu unutmayın",
+     "kural": "Resmi duyuru ve e-postaların açılış ifadesi. Arkasından tam cümle gelir: Please note that + özne + fiil. TOEFL \"Read in Daily Life\" metinlerinde önemli kural çoğu zaman bu cümlede saklıdır.",
+     "alternatif": "Please be aware that the library closes at midnight.",
+     "yapraklar": [
+      {
+       "kelime": "the library closes at midnight",
+       "turkce": "Lütfen kütüphanenin gece yarısı kapandığını unutmayın.",
+       "tam": "Please note that the library closes at midnight."
+      },
+      {
+       "kelime": "the second floor is a silent area",
+       "turkce": "Lütfen ikinci katın sessiz alan olduğunu unutmayın.",
+       "tam": "Please note that the second floor is a silent area."
+      },
+      {
+       "kelime": "food is not allowed inside",
+       "turkce": "Lütfen içeride yiyeceğe izin verilmediğini unutmayın.",
+       "tam": "Please note that food is not allowed inside."
+      },
+      {
+       "kelime": "the deadline is Friday",
+       "turkce": "Lütfen son tarihin cuma olduğunu unutmayın.",
+       "tam": "Please note that the deadline is Friday."
+      },
+      {
+       "kelime": "the class has moved to Room 204",
+       "turkce": "Lütfen dersin 204 numaralı salona taşındığını unutmayın.",
+       "tam": "Please note that the class has moved to Room 204."
+      },
+      {
+       "kelime": "parking is free after 6 p.m.",
+       "turkce": "Lütfen akşam 6'dan sonra otoparkın ücretsiz olduğunu unutmayın.",
+       "tam": "Please note that parking is free after 6 p.m."
+      },
+      {
+       "kelime": "all bookings must be made online",
+       "turkce": "Lütfen tüm rezervasyonların internetten yapılması gerektiğini unutmayın.",
+       "tam": "Please note that all bookings must be made online."
+      },
+      {
+       "kelime": "the office is closed on holidays",
+       "turkce": "Lütfen ofisin tatillerde kapalı olduğunu unutmayın.",
+       "tam": "Please note that the office is closed on holidays."
+      }
+     ]
+    },
+    {
+     "no": 5,
+     "kalip": "Students are required to",
+     "anlam": "Öğrencilerin ... zorunludur",
+     "kural": "\"be required to + fiil\" bir zorunluluk bildirir; must'ın resmi hâlidir. Olumsuzu: Students are not required to ... (gerekmiyor, yasak değil). \"Students are not allowed to\" ile karıştırma: o yasak demektir.",
+     "alternatif": "Students must show their ID card.",
+     "yapraklar": [
+      {
+       "kelime": "show their ID card",
+       "turkce": "Öğrencilerin kimlik kartlarını göstermeleri zorunludur.",
+       "tam": "Students are required to show their ID card."
+      },
+      {
+       "kelime": "attend every lab session",
+       "turkce": "Öğrencilerin her laboratuvar dersine katılmaları zorunludur.",
+       "tam": "Students are required to attend every lab session."
+      },
+      {
+       "kelime": "wear safety glasses",
+       "turkce": "Öğrencilerin koruyucu gözlük takmaları zorunludur.",
+       "tam": "Students are required to wear safety glasses."
+      },
+      {
+       "kelime": "submit the form by Monday",
+       "turkce": "Öğrencilerin formu pazartesiye kadar teslim etmeleri zorunludur.",
+       "tam": "Students are required to submit the form by Monday."
+      },
+      {
+       "kelime": "register for classes online",
+       "turkce": "Öğrencilerin derslere internetten kayıt olmaları zorunludur.",
+       "tam": "Students are required to register for classes online."
+      },
+      {
+       "kelime": "keep their phones silent",
+       "turkce": "Öğrencilerin telefonlarını sessizde tutmaları zorunludur.",
+       "tam": "Students are required to keep their phones silent."
+      },
+      {
+       "kelime": "meet their advisor once a term",
+       "turkce": "Öğrencilerin her dönem bir kez danışmanlarıyla görüşmeleri zorunludur.",
+       "tam": "Students are required to meet their advisor once a term."
+      },
+      {
+       "kelime": "return books within two weeks",
+       "turkce": "Öğrencilerin kitapları iki hafta içinde iade etmeleri zorunludur.",
+       "tam": "Students are required to return books within two weeks."
+      }
+     ]
+    },
+    {
+     "no": 6,
+     "kalip": "If you have any questions,",
+     "anlam": "Herhangi bir sorunuz varsa,",
+     "kural": "Duyuru ve e-postaların kapanış cümlesi. Virgülden sonra emir ya da öneri gelir: If you have any questions, + ask / email / call ... E-posta görevinde bitirişte kullanılabilir: If you have any questions, please let me know.",
+     "alternatif": "Should you have any questions, ask at the front desk.",
+     "yapraklar": [
+      {
+       "kelime": "ask at the front desk",
+       "turkce": "Herhangi bir sorunuz varsa, ön masaya sorun.",
+       "tam": "If you have any questions, ask at the front desk."
+      },
+      {
+       "kelime": "please let me know",
+       "turkce": "Herhangi bir sorunuz varsa, lütfen bana bildirin.",
+       "tam": "If you have any questions, please let me know."
+      },
+      {
+       "kelime": "email the library",
+       "turkce": "Herhangi bir sorunuz varsa, kütüphaneye e-posta gönderin.",
+       "tam": "If you have any questions, email the library."
+      },
+      {
+       "kelime": "call the housing office",
+       "turkce": "Herhangi bir sorunuz varsa, yurt ofisini arayın.",
+       "tam": "If you have any questions, call the housing office."
+      },
+      {
+       "kelime": "visit our website",
+       "turkce": "Herhangi bir sorunuz varsa, web sitemizi ziyaret edin.",
+       "tam": "If you have any questions, visit our website."
+      },
+      {
+       "kelime": "come to my office hours",
+       "turkce": "Herhangi bir sorunuz varsa, görüşme saatlerimde ofisime gelin.",
+       "tam": "If you have any questions, come to my office hours."
+      },
+      {
+       "kelime": "talk to your advisor",
+       "turkce": "Herhangi bir sorunuz varsa, danışmanınızla konuşun.",
+       "tam": "If you have any questions, talk to your advisor."
+      },
+      {
+       "kelime": "feel free to contact me",
+       "turkce": "Herhangi bir sorunuz varsa, benimle iletişime geçmekten çekinmeyin.",
+       "tam": "If you have any questions, feel free to contact me."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Kampüs duyurusu",
+    "konusmaci": "Kütüphane görevlisi (hoparlör anonsu)",
+    "metin": [
+     "Attention, please. This is an announcement for all library users. Starting next Monday, the library will be open twenty-four hours on weekdays for the exam period.",
+     "Please note that the café on the ground floor will still close at nine p.m. Students who stay late can use the vending machines near the main entrance.",
+     "Also, the group study rooms are already very popular. If you want one, book it online today. Rooms that are not used within fifteen minutes of your booking time will be given to other students. Thank you, and good luck with your exams."
+    ],
+    "kelime_sayisi": 99,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the announcement mainly about?",
+      "secenekler": [
+       "Changes to library services during exams",
+       "A new café opening in the library",
+       "A lost student ID card",
+       "A workshop on exam stress"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "What happens if students do not use a booked room within fifteen minutes?",
+      "secenekler": [
+       "They must pay a fine.",
+       "The room is given to someone else.",
+       "They cannot book again this term.",
+       "The librarian calls them."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Tahmin",
+      "soru": "What will students who want a study room probably do next?",
+      "secenekler": [
+       "Go to the café",
+       "Wait until Monday to ask",
+       "Book a room online",
+       "Talk to their professor"
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Where do you usually study, at home, in a library or somewhere else? Why?",
+     "Tell me about a time you had to study for an important exam. How did you prepare?",
+     "Some people think libraries should be open 24 hours. Do you agree? Why or why not?",
+     "Do you think students learn better alone or in groups? Explain your opinion."
+    ],
+    "yaz": {
+     "tur": "E-posta",
+     "durum": "You booked a group study room in the library for tomorrow from 2 to 5 p.m., but two of your group members are sick. Write an email to the library staff.",
+     "maddeler": [
+      "Explain your situation.",
+      "Ask to change or cancel the booking.",
+      "Ask a question about booking rules during exams."
+     ],
+     "model": "Dear Library Staff,\n\nI booked Group Study Room 3 for tomorrow from 2 to 5 p.m. under my name, Deniz Kaya. Unfortunately, two of my group members are sick, so we cannot meet then. Would it be possible to move the booking to Friday afternoon instead? If that time is not available, please cancel the booking so another group can use the room. I also have a question: are students allowed to book a room on two days in a row during the exam period? If you have any questions about my booking, I can come to the front desk tomorrow morning.\n\nThank you for your help.\nBest regards,\nDeniz Kaya"
+    },
+    "model_kelime": 109
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Welcome to the computer lab. Please no__ that fo__ is n__ allowed ins___.",
+      "cevaplar": [
+       "note",
+       "food",
+       "not",
+       "inside"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Can I bring my sandwich into the museum?",
+      "parcalar": [
+       "Please note",
+       "food is not",
+       "allowed inside",
+       "that"
+      ],
+      "cevap": "Please note that food is not allowed inside."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Is the exam still in the big hall?",
+      "secenekler": [
+       "I noted the answers in my notebook.",
+       "Please, I have a note for you.",
+       "The hall was very big and old.",
+       "No, please note that it has moved to Room 204."
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "The chemistry lab can be dangerous. Students a__ required t_ wear saf___ glasses.",
+      "cevaplar": [
+       "are",
+       "to",
+       "safety"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Do we have to go to every lab class?",
+      "parcalar": [
+       "lab session",
+       "attend every",
+       "Students are",
+       "required to"
+      ],
+      "cevap": "Students are required to attend every lab session."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Can I just walk into the library at night?",
+      "secenekler": [
+       "After 10 p.m., students are required to show their ID card.",
+       "Students required a night walk.",
+       "The library is required for walking.",
+       "I walked there last night with a friend."
+      ],
+      "dogru": "A"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Thank you for joining the study abroad program. If y__ have a__ questions, fe__ free t_ contact me.",
+      "cevaplar": [
+       "you",
+       "any",
+       "feel",
+       "to"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How should I end my email to the professor?",
+      "parcalar": [
+       "any questions",
+       "me know",
+       "If you have",
+       "please let"
+      ],
+      "cevap": "If you have any questions, please let me know."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "What should I do if I don't understand the homework?",
+      "secenekler": [
+       "If you have any homework, it's on Monday.",
+       "If you have any questions, come to my office hours.",
+       "I don't have any questions about it.",
+       "The homework was easier than the exam."
+      ],
+      "dogru": "B"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "During the exam period, the Main Library will be open 24 hours a day from Monday to Friday.",
+    "metin": "On week____, it wi__ open a_ 8 a.m. and cl___ at midn____. Please no__ that t__ second fl___ is a sil___ study ar__, so phone calls are not allowed there.",
+    "cevaplar": [
+     "weekends",
+     "will",
+     "at",
+     "close",
+     "midnight",
+     "note",
+     "the",
+     "floor",
+     "silent",
+     "area"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "exam period",
+     "front desk",
+     "silent area",
+     "book (a room)",
+     "entrance",
+     "vending machine",
+     "booking",
+     "weekday",
+     "announcement",
+     "staff"
+    ],
+    "kalip_notlari": [
+     "Please note that",
+     "Students are required to",
+     "If you have any questions,"
+    ]
+   }
+  },
+  {
+   "no": 3,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "How Caves Are Formed",
+   "konu": "Mağaralar nasıl oluşur",
+   "alan": "Jeoloji",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "Most of the world's large caves are found in limestone, a rock that slowly dissolves in weak acid. A cave is formed when rainwater dissolves this rock. As rain falls through the air and soaks into the soil, it picks up carbon dioxide and becomes slightly acidic.",
+     "The acidic water moves down through tiny cracks in the limestone. It dissolves a little of the rock as it flows. Over thousands of years, the cracks become wider and join together, forming tunnels and large rooms. Often, a stream continues to flow along the lowest passage. This explains why many caves have rivers inside them.",
+     "Caves also continue to change after they form. When water drips from the ceiling, it leaves behind tiny amounts of the mineral calcite. Slowly, these deposits grow into stalactites, which hang from the ceiling, and stalagmites, which rise from the floor. When the two meet, they create a column."
+    ],
+    "kelime_sayisi": 152,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, why does rainwater become slightly acidic?",
+      "secenekler": [
+       "It mixes with salt from the ocean.",
+       "It flows over calcite on cave floors.",
+       "It is heated by rocks underground.",
+       "It picks up carbon dioxide from the air and soil."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"dissolves\" in the passage is closest in meaning to",
+      "secenekler": [
+       "melts away in a liquid",
+       "breaks into pieces with a tool",
+       "becomes harder",
+       "changes color"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Fikirler arası ilişki",
+      "soru": "According to the passage, how are stalactites different from stalagmites?",
+      "secenekler": [
+       "Stalactites are made of a different mineral.",
+       "Stalactites hang down, while stalagmites grow up from the floor.",
+       "Stalactites form much faster.",
+       "Stalactites appear only in dry caves."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about caves in rock that does not dissolve easily?",
+      "secenekler": [
+       "They form more quickly.",
+       "They always contain rivers.",
+       "They are probably less common.",
+       "They have more columns."
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author mention streams in the second paragraph?",
+      "secenekler": [
+       "To compare caves with valleys",
+       "To show that caves are dangerous",
+       "To describe how columns are formed",
+       "To explain why many caves contain rivers"
+      ],
+      "dogru": "D"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 7,
+     "kalip": "A cave is formed when",
+     "anlam": "Bir mağara ... olduğunda oluşur",
+     "kural": "\"is formed when + tam cümle\" bir şeyin nasıl oluştuğunu anlatır. Edilgen (is formed) ile etken (forms) ikisi de doğru. TOEFL'da süreç anlatan parçalar bu yapıyla başlar; \"how\" soruları buradan sorulur.",
+     "alternatif": "A cave forms when water dissolves limestone.",
+     "yapraklar": [
+      {
+       "kelime": "water dissolves limestone",
+       "turkce": "Bir mağara, su kireçtaşını erittiğinde oluşur.",
+       "tam": "A cave is formed when water dissolves limestone."
+      },
+      {
+       "kelime": "acidic rain enters small cracks",
+       "turkce": "Bir mağara, asitli yağmur küçük çatlaklara girdiğinde oluşur.",
+       "tam": "A cave is formed when acidic rain enters small cracks."
+      },
+      {
+       "kelime": "an underground river cuts through rock",
+       "turkce": "Bir mağara, bir yeraltı nehri kayayı oyduğunda oluşur.",
+       "tam": "A cave is formed when an underground river cuts through rock."
+      },
+      {
+       "kelime": "waves hit a cliff for centuries",
+       "turkce": "Bir mağara, dalgalar yüzyıllarca bir kayalığa çarptığında oluşur.",
+       "tam": "A cave is formed when waves hit a cliff for centuries."
+      },
+      {
+       "kelime": "hot lava flows under a hard crust",
+       "turkce": "Bir mağara, sıcak lav sertleşmiş bir kabuğun altından aktığında oluşur.",
+       "tam": "A cave is formed when hot lava flows under a hard crust."
+      },
+      {
+       "kelime": "melting water runs inside a glacier",
+       "turkce": "Bir mağara, eriyen su bir buzulun içinden aktığında oluşur.",
+       "tam": "A cave is formed when melting water runs inside a glacier."
+      },
+      {
+       "kelime": "soft rock is slowly washed away",
+       "turkce": "Bir mağara, yumuşak kaya yavaşça aşındığında oluşur.",
+       "tam": "A cave is formed when soft rock is slowly washed away."
+      },
+      {
+       "kelime": "wind wears away the side of a hill",
+       "turkce": "Bir mağara, rüzgâr bir tepenin yamacını aşındırdığında oluşur.",
+       "tam": "A cave is formed when wind wears away the side of a hill."
+      }
+     ]
+    },
+    {
+     "no": 8,
+     "kalip": "Over thousands of years,",
+     "anlam": "Binlerce yıl boyunca,",
+     "kural": "Uzun zamana yayılan değişimi anlatır. Arkasından virgül ve tam cümle gelir. Fiil geniş zaman (süreç genel) ya da geçmiş zaman (olmuş bir olay) olabilir. Benzeri: Over time, Gradually.",
+     "alternatif": "Over a very long time, the cracks became wider.",
+     "yapraklar": [
+      {
+       "kelime": "the cracks became wider",
+       "turkce": "Binlerce yıl boyunca çatlaklar genişledi.",
+       "tam": "Over thousands of years, the cracks became wider."
+      },
+      {
+       "kelime": "the river cut a deep valley",
+       "turkce": "Binlerce yıl boyunca nehir derin bir vadi oydu.",
+       "tam": "Over thousands of years, the river cut a deep valley."
+      },
+      {
+       "kelime": "the lake slowly dried up",
+       "turkce": "Binlerce yıl boyunca göl yavaşça kurudu.",
+       "tam": "Over thousands of years, the lake slowly dried up."
+      },
+      {
+       "kelime": "small drops built tall columns",
+       "turkce": "Binlerce yıl boyunca küçük damlalar yüksek sütunlar oluşturdu.",
+       "tam": "Over thousands of years, small drops built tall columns."
+      },
+      {
+       "kelime": "the coastline moved inland",
+       "turkce": "Binlerce yıl boyunca kıyı çizgisi iç kesimlere kaydı.",
+       "tam": "Over thousands of years, the coastline moved inland."
+      },
+      {
+       "kelime": "the climate changed many times",
+       "turkce": "Binlerce yıl boyunca iklim birçok kez değişti.",
+       "tam": "Over thousands of years, the climate changed many times."
+      },
+      {
+       "kelime": "the hills were worn down",
+       "turkce": "Binlerce yıl boyunca tepeler aşındı.",
+       "tam": "Over thousands of years, the hills were worn down."
+      },
+      {
+       "kelime": "people learned to farm the land",
+       "turkce": "Binlerce yıl boyunca insanlar toprağı işlemeyi öğrendi.",
+       "tam": "Over thousands of years, people learned to farm the land."
+      }
+     ]
+    },
+    {
+     "no": 9,
+     "kalip": "This explains why",
+     "anlam": "Bu, ... nedenini açıklar",
+     "kural": "Önceki cümlenin sonucunu bağlar: This explains why + özne + fiil (soru düzeni yok!). Yanlış: This explains why do caves have rivers. TOEFL'da \"fikirler arası ilişki\" sorularının anahtar cümlesidir.",
+     "alternatif": "That is the reason why many caves have rivers inside.",
+     "yapraklar": [
+      {
+       "kelime": "many caves have rivers inside",
+       "turkce": "Bu, birçok mağaranın içinde neden nehir olduğunu açıklar.",
+       "tam": "This explains why many caves have rivers inside."
+      },
+      {
+       "kelime": "the air in caves feels cool",
+       "turkce": "Bu, mağaralardaki havanın neden serin hissettirdiğini açıklar.",
+       "tam": "This explains why the air in caves feels cool."
+      },
+      {
+       "kelime": "some roads suddenly collapse",
+       "turkce": "Bu, bazı yolların neden aniden çöktüğünü açıklar.",
+       "tam": "This explains why some roads suddenly collapse."
+      },
+      {
+       "kelime": "the water tastes of minerals",
+       "turkce": "Bu, suyun neden mineral tadında olduğunu açıklar.",
+       "tam": "This explains why the water tastes of minerals."
+      },
+      {
+       "kelime": "bats choose dark caves",
+       "turkce": "Bu, yarasaların neden karanlık mağaraları seçtiğini açıklar.",
+       "tam": "This explains why bats choose dark caves."
+      },
+      {
+       "kelime": "the columns grow so slowly",
+       "turkce": "Bu, sütunların neden bu kadar yavaş büyüdüğünü açıklar.",
+       "tam": "This explains why the columns grow so slowly."
+      },
+      {
+       "kelime": "the city has so many wells",
+       "turkce": "Bu, şehirde neden bu kadar çok kuyu olduğunu açıklar.",
+       "tam": "This explains why the city has so many wells."
+      },
+      {
+       "kelime": "scientists study cave rocks",
+       "turkce": "Bu, bilim insanlarının neden mağara kayalarını incelediğini açıklar.",
+       "tam": "This explains why scientists study cave rocks."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (yer bilimi)",
+    "metin": [
+     "Last time we talked about how limestone caves form. Today, let's look more closely at those stalactites and stalagmites, because they're not just pretty.",
+     "These formations grow very slowly, often less than a millimeter a year. And here's why scientists love them: each thin layer of calcite records the conditions at the time it formed. The chemistry of the layer changes with rainfall and temperature on the surface above the cave.",
+     "So a single stalagmite can work like a diary of the climate. By cutting one open and dating its layers, researchers can see wet and dry periods going back thousands of years. This explains why some caves are now protected, not only as tourist attractions but as natural climate archives."
+    ],
+    "kelime_sayisi": 121,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "Why tourists enjoy visiting caves",
+       "How cave formations can show past climates",
+       "How to cut rocks safely",
+       "Why limestone is used in buildings"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, how fast do these formations usually grow?",
+      "secenekler": [
+       "Several centimeters a year",
+       "About one meter a century",
+       "Often less than a millimeter a year",
+       "Only during dry periods"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor compare a stalagmite to a diary?",
+      "secenekler": [
+       "Because people write on cave walls",
+       "Because it is easy to read",
+       "Because it grows every day",
+       "Because its layers keep a record of the past"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about protected caves?",
+      "secenekler": [
+       "They may contain valuable scientific information.",
+       "They are closed to scientists.",
+       "They have no stalagmites.",
+       "They are always underwater."
+      ],
+      "dogru": "A"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Have you ever visited a cave or another natural place underground? Describe it.",
+     "What kind of natural places do you like to visit on holiday, and why?",
+     "Some people think popular natural sites should limit the number of visitors. Do you agree?",
+     "Do you think governments should spend more money on protecting nature or on building new roads? Explain."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Ortiz: Many caves are both tourist attractions and important places for scientific research. Tourism brings money to local communities, but large numbers of visitors can damage cave formations. Should famous caves stay open to tourists, or should they be closed and used only for research? Explain your view.",
+     "ogrenci1": "Leo: I think caves should stay open. Most people will never read a science article, but a cave visit can make them care about nature. The money from tickets can also pay for protection.",
+     "ogrenci2": "Aisha: I disagree. Some formations took thousands of years to grow, and visitors can break them in seconds. Even people's breath changes the air inside. Copies and virtual tours could replace real visits.",
+     "model": "In my opinion, the best solution depends on how fragile each cave is. Over thousands of years, small drops of water built these formations, and one careless visitor can destroy them. However, I agree with Leo that real visits make people care about nature. When I visited a cave near my hometown, the guide explained how stalactites grow, and that experience changed how I see the environment. This explains why I would not close all caves. Instead, governments should limit the number of visitors, use clear paths, and close the most sensitive rooms to everyone except scientists. Ticket money can then pay for this protection."
+    },
+    "model_kelime": 105
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Some caves are found near the sea. A cave i_ formed wh__ waves h__ a cliff f__ centuries.",
+      "cevaplar": [
+       "is",
+       "when",
+       "hit",
+       "for"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How do caves appear in volcanic areas?",
+      "parcalar": [
+       "hot lava flows under",
+       "a hard crust",
+       "formed when",
+       "A cave is"
+      ],
+      "cevap": "A cave is formed when hot lava flows under a hard crust."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "How do caves start in limestone?",
+      "secenekler": [
+       "A cave is formed when water dissolves the rock.",
+       "The cave was formed in a museum.",
+       "When I visited the cave, it was cold.",
+       "Limestone is a kind of stone."
+      ],
+      "dogru": "A"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "Ten thousand years ago, this desert was a green valley. Over thou_____ of ye___, the hi___ were wo__ down.",
+      "cevaplar": [
+       "thousands",
+       "years",
+       "hills",
+       "worn"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How did those huge cave columns appear?",
+      "parcalar": [
+       "of years",
+       "small drops built",
+       "tall columns",
+       "Over thousands"
+      ],
+      "cevap": "Over thousands of years, small drops built tall columns."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Was this valley always this deep?",
+      "secenekler": [
+       "Yes, over there is the river.",
+       "No. Over thousands of years, the river cut it deeper.",
+       "Thousands of people visit it every year.",
+       "The valley is deep and very beautiful."
+      ],
+      "dogru": "B"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Water carries a small amount of calcite with every drop. This expl____ why t__ city h__ so ma__ wells.",
+      "cevaplar": [
+       "explains",
+       "the",
+       "has",
+       "many"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why do people say caves feel cool even in summer?",
+      "parcalar": [
+       "suddenly collapse",
+       "This explains",
+       "some roads",
+       "why"
+      ],
+      "cevap": "This explains why some roads suddenly collapse."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "The ground under the city is full of holes.",
+      "secenekler": [
+       "The city has very good roads.",
+       "This explains why do roads collapse.",
+       "That explains why some roads suddenly collapse.",
+       "I explained the holes to my friend."
+      ],
+      "dogru": "C"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "The acidic water moves down through tiny cracks in the limestone.",
+    "metin": "It diss_____ a little o_ the ro__ as i_ flows. Ov__ thousands o_ years, t__ cracks bec___ wider a__ join toge____, forming tunnels and large rooms. Often, a stream continues to flow along the lowest passage. This explains why many caves have rivers inside them.",
+    "cevaplar": [
+     "dissolves",
+     "of",
+     "rock",
+     "it",
+     "Over",
+     "of",
+     "the",
+     "become",
+     "and",
+     "together"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "limestone",
+     "dissolve",
+     "acidic",
+     "crack",
+     "passage",
+     "stalactite",
+     "stalagmite",
+     "column",
+     "deposit",
+     "archive"
+    ],
+    "kalip_notlari": [
+     "A cave is formed when",
+     "Over thousands of years,",
+     "This explains why"
+    ]
+   }
+  },
+  {
+   "no": 4,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Why We Forget",
+   "konu": "Neden unuturuz",
+   "alan": "Psikoloji",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "In the 1880s, the German psychologist Hermann Ebbinghaus tested his own memory. He learned lists of nonsense syllables, such as \"ZOF\" and \"BIK,\" and checked how many he could remember later. He found that most forgetting happens very quickly: much of the new information was lost within the first day. This pattern is known today as the forgetting curve.",
+     "Why do memories fade? One explanation is that memories simply become weaker over time if they are not used. Another explanation is that new information gets in the way of old information. For example, after learning a new phone number, people often find it hard to remember their old one. Studies have shown that both processes play a role.",
+     "The good news is that forgetting can be slowed. Ebbinghaus noticed that each time he reviewed a list, he forgot it more slowly afterward. This suggests that repetition, especially when it is spread over several days, is one of the best ways to keep information in memory."
+    ],
+    "kelime_sayisi": 165,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, what did Ebbinghaus discover about forgetting?",
+      "secenekler": [
+       "Most of it happens soon after learning.",
+       "It happens slowly over many years.",
+       "It only affects nonsense syllables.",
+       "It stops after the first review."
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"fade\" in the passage is closest in meaning to",
+      "secenekler": [
+       "grow stronger",
+       "become weaker",
+       "change places",
+       "become louder"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author mention a new phone number?",
+      "secenekler": [
+       "To describe Ebbinghaus's experiment",
+       "To show that phone numbers are hard to learn",
+       "To give an example of new information blocking old information",
+       "To explain why people use phones"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about a student who reviews notes on four different days?",
+      "secenekler": [
+       "They will forget faster than a student who reviews once.",
+       "They will learn nonsense syllables more easily.",
+       "They do not need to sleep.",
+       "They will probably remember the material longer."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Fikirler arası ilişki",
+      "soru": "How does the third paragraph relate to the second?",
+      "secenekler": [
+       "It describes a way to reduce the problem.",
+       "It gives more causes of forgetting.",
+       "It disagrees with Ebbinghaus.",
+       "It tells the story of Ebbinghaus's life."
+      ],
+      "dogru": "A"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 10,
+     "kalip": "One explanation is that",
+     "anlam": "Bir açıklama şudur:",
+     "kural": "Bir olaya olası bir neden sunar; kesinlik iddia etmez. Arkasından tam cümle gelir. Devamı genellikle \"Another explanation is that ...\" olur. TOEFL'da yazar birden fazla görüş sunduğunda bu yapıyı kullanır; soru \"Which is NOT mentioned?\" tipinde gelir.",
+     "alternatif": "One possible reason is that memories fade.",
+     "yapraklar": [
+      {
+       "kelime": "old memories fade",
+       "turkce": "Bir açıklama şudur: eski anılar zayıflar.",
+       "tam": "One explanation is that old memories fade."
+      },
+      {
+       "kelime": "new information blocks old information",
+       "turkce": "Bir açıklama şudur: yeni bilgi eski bilgiyi engeller.",
+       "tam": "One explanation is that new information blocks old information."
+      },
+      {
+       "kelime": "the brain needs sleep to store memories",
+       "turkce": "Bir açıklama şudur: beyin anıları saklamak için uykuya ihtiyaç duyar.",
+       "tam": "One explanation is that the brain needs sleep to store memories."
+      },
+      {
+       "kelime": "people were too stressed to focus",
+       "turkce": "Bir açıklama şudur: insanlar odaklanamayacak kadar stresliydi.",
+       "tam": "One explanation is that people were too stressed to focus."
+      },
+      {
+       "kelime": "the climate became drier",
+       "turkce": "Bir açıklama şudur: iklim daha kurak hâle geldi.",
+       "tam": "One explanation is that the climate became drier."
+      },
+      {
+       "kelime": "the city ran out of water",
+       "turkce": "Bir açıklama şudur: şehrin suyu tükendi.",
+       "tam": "One explanation is that the city ran out of water."
+      },
+      {
+       "kelime": "the animals followed their food",
+       "turkce": "Bir açıklama şudur: hayvanlar yiyeceklerinin peşinden gitti.",
+       "tam": "One explanation is that the animals followed their food."
+      },
+      {
+       "kelime": "prices rose too quickly",
+       "turkce": "Bir açıklama şudur: fiyatlar çok hızlı yükseldi.",
+       "tam": "One explanation is that prices rose too quickly."
+      }
+     ]
+    },
+    {
+     "no": 11,
+     "kalip": "Studies have shown that",
+     "anlam": "Araştırmalar ... olduğunu göstermiştir",
+     "kural": "Kanıta dayalı bir iddia sunar; present perfect (have shown) kullanılır çünkü sonuç bugün de geçerli. Akademik tartışma yazısında görüşünü desteklemenin en kısa yolu. Dikkat: TOEFL'da uydurma rakam verme; \"Studies have shown that ...\" genel iddia için yeterli.",
+     "alternatif": "Research has shown that sleep improves memory.",
+     "yapraklar": [
+      {
+       "kelime": "sleep improves memory",
+       "turkce": "Araştırmalar uykunun hafızayı güçlendirdiğini göstermiştir.",
+       "tam": "Studies have shown that sleep improves memory."
+      },
+      {
+       "kelime": "short breaks help students focus",
+       "turkce": "Araştırmalar kısa molaların öğrencilerin odaklanmasına yardım ettiğini göstermiştir.",
+       "tam": "Studies have shown that short breaks help students focus."
+      },
+      {
+       "kelime": "exercise reduces stress",
+       "turkce": "Araştırmalar egzersizin stresi azalttığını göstermiştir.",
+       "tam": "Studies have shown that exercise reduces stress."
+      },
+      {
+       "kelime": "testing yourself works better than rereading",
+       "turkce": "Araştırmalar kendini sınamanın tekrar okumaktan daha iyi işe yaradığını göstermiştir.",
+       "tam": "Studies have shown that testing yourself works better than rereading."
+      },
+      {
+       "kelime": "music can improve mood",
+       "turkce": "Araştırmalar müziğin ruh hâlini iyileştirebileceğini göstermiştir.",
+       "tam": "Studies have shown that music can improve mood."
+      },
+      {
+       "kelime": "children learn languages quickly",
+       "turkce": "Araştırmalar çocukların dilleri hızlı öğrendiğini göstermiştir.",
+       "tam": "Studies have shown that children learn languages quickly."
+      },
+      {
+       "kelime": "green spaces make people happier",
+       "turkce": "Araştırmalar yeşil alanların insanları daha mutlu ettiğini göstermiştir.",
+       "tam": "Studies have shown that green spaces make people happier."
+      },
+      {
+       "kelime": "bilingual people switch tasks easily",
+       "turkce": "Araştırmalar iki dilli insanların görevler arasında kolayca geçiş yaptığını göstermiştir.",
+       "tam": "Studies have shown that bilingual people switch tasks easily."
+      }
+     ]
+    },
+    {
+     "no": 12,
+     "kalip": "This suggests that",
+     "anlam": "Bu, ... olduğunu düşündürür",
+     "kural": "Bir bulgudan sonuç çıkarır ama kesin konuşmaz (\"kanıtlar\" değil \"düşündürür\"). suggest that + tam cümle. TOEFL'da \"çıkarım\" sorularının doğru seçeneği bu ölçülü dili taşır; \"proves\" diyen seçenek çoğu zaman yanlıştır.",
+     "alternatif": "This indicates that repetition is important.",
+     "yapraklar": [
+      {
+       "kelime": "repetition is important",
+       "turkce": "Bu, tekrarın önemli olduğunu düşündürür.",
+       "tam": "This suggests that repetition is important."
+      },
+      {
+       "kelime": "the method works",
+       "turkce": "Bu, yöntemin işe yaradığını düşündürür.",
+       "tam": "This suggests that the method works."
+      },
+      {
+       "kelime": "the city was once very rich",
+       "turkce": "Bu, şehrin bir zamanlar çok zengin olduğunu düşündürür.",
+       "tam": "This suggests that the city was once very rich."
+      },
+      {
+       "kelime": "people lived here long ago",
+       "turkce": "Bu, insanların burada uzun zaman önce yaşadığını düşündürür.",
+       "tam": "This suggests that people lived here long ago."
+      },
+      {
+       "kelime": "the climate was warmer",
+       "turkce": "Bu, iklimin daha sıcak olduğunu düşündürür.",
+       "tam": "This suggests that the climate was warmer."
+      },
+      {
+       "kelime": "the plan needs more time",
+       "turkce": "Bu, planın daha fazla zamana ihtiyacı olduğunu düşündürür.",
+       "tam": "This suggests that the plan needs more time."
+      },
+      {
+       "kelime": "sleep plays a key role",
+       "turkce": "Bu, uykunun önemli bir rol oynadığını düşündürür.",
+       "tam": "This suggests that sleep plays a key role."
+      },
+      {
+       "kelime": "the two events are connected",
+       "turkce": "Bu, iki olayın bağlantılı olduğunu düşündürür.",
+       "tam": "This suggests that the two events are connected."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (psikoloji)",
+    "metin": [
+     "So, we know from Ebbinghaus that we forget quickly. But there are two simple things that slow forgetting down, and both are free.",
+     "The first is sleep. In one classic experiment, people who slept after learning remembered more than people who stayed awake for the same amount of time. Today, we think the brain replays new information during sleep and moves it into longer-term memory. This suggests that a good night's sleep after studying is not wasted time.",
+     "The second is testing yourself. Studies have shown that trying to recall information, for example with flashcards or practice questions, works better than reading your notes again and again. Recall is harder, but that effort is exactly what makes the memory stronger. So, next time you study, close the book and ask yourself questions."
+    ],
+    "kelime_sayisi": 133,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "The life of Hermann Ebbinghaus",
+       "Why students sleep too little",
+       "Two ways to slow down forgetting",
+       "How to write good flashcards"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, what happens in the brain during sleep?",
+      "secenekler": [
+       "It deletes unimportant memories.",
+       "It creates new flashcards.",
+       "It stops working completely.",
+       "It replays new information and stores it longer."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor mention reading notes again and again?",
+      "secenekler": [
+       "To contrast it with a more effective method",
+       "To recommend it as the best method",
+       "To describe Ebbinghaus's experiment",
+       "To explain why sleep is important"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What would the professor probably advise a student the night before an exam?",
+      "secenekler": [
+       "Stay awake and reread everything",
+       "Test yourself, then get some sleep",
+       "Avoid studying completely",
+       "Study only new topics"
+      ],
+      "dogru": "B"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "How do you usually remember new words or information? Describe your method.",
+     "Tell me about something you learned a long time ago that you still remember well. Why do you think you remember it?",
+     "Some students study all night before exams. Do you think this is a good idea? Why or why not?",
+     "Should schools teach students how to study, not only what to study? Explain."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Price: Research suggests that students remember more when they study a little over many days instead of all at once. Some universities are replacing one big final exam with short weekly quizzes to encourage this. Do you think weekly quizzes are better than a single final exam? Why?",
+     "ogrenci1": "Kenji: Weekly quizzes are better. They force students to review regularly, so they forget less. One big exam just makes everyone study the night before and forget everything a week later.",
+     "ogrenci2": "Sofia: I'm not sure. Weekly quizzes can be stressful, and students with jobs may not have time every week. A final exam also checks whether you can connect ideas from the whole course.",
+     "model": "I agree with Kenji that weekly quizzes are usually better. Studies have shown that people forget most new information within days unless they review it. A short quiz every week makes students review regularly, and this suggests that they will remember more by the end of the course. In my own experience, I learned much more in a language class with weekly tests than in a history class with one final exam. However, Sofia makes a fair point about stress. One explanation is that students feel every quiz is a big test. To solve this, each quiz could count for only a small part of the grade, and the course could still end with a short review project that connects the main ideas."
+    },
+    "model_kelime": 123
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Nobody knows exactly why the ancient city was abandoned. One expla______ is th__ the ci__ ran o__ of water.",
+      "cevaplar": [
+       "explanation",
+       "that",
+       "city",
+       "out"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why do people forget names so easily?",
+      "parcalar": [
+       "new information blocks",
+       "One explanation",
+       "is that",
+       "old information"
+      ],
+      "cevap": "One explanation is that new information blocks old information."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Why did the birds leave the island?",
+      "secenekler": [
+       "One of the birds is my favorite.",
+       "One explanation is that they followed their food.",
+       "They explained it to the island.",
+       "The island was very beautiful."
+      ],
+      "dogru": "B"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "Many students study all night before an exam. Studies ha__ shown th__ sleep impr____ memory.",
+      "cevaplar": [
+       "have",
+       "that",
+       "improves"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Is it really useful to quiz myself with flashcards?",
+      "parcalar": [
+       "testing yourself works",
+       "shown that",
+       "better than rereading",
+       "Studies have"
+      ],
+      "cevap": "Studies have shown that testing yourself works better than rereading."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Do you think parks are important for cities?",
+      "secenekler": [
+       "The park is next to my house.",
+       "Studies have showed the park yesterday.",
+       "Yes. Studies have shown that green spaces make people happier.",
+       "Yes, I have studied in the city."
+      ],
+      "dogru": "C"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Researchers found tools and pottery under the floor. This sugg____ that peo___ lived he__ long a__.",
+      "cevaplar": [
+       "suggests",
+       "people",
+       "here",
+       "ago"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Students who reviewed every day did better. What does that mean?",
+      "parcalar": [
+       "that",
+       "important",
+       "is",
+       "repetition",
+       "This suggests"
+      ],
+      "cevap": "This suggests that repetition is important."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "The sales doubled after the new ads. What do you think?",
+      "secenekler": [
+       "I think the sales are on Friday.",
+       "This suggested me to buy it.",
+       "The ads were on television.",
+       "This suggests that the ads worked."
+      ],
+      "dogru": "D"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "In the 1880s, the German psychologist Hermann Ebbinghaus tested his own memory.",
+    "metin": "He lea____ lists o_ nonsense syll_____, such a_ \"ZOF\" and \"BIK,\" a__ checked h__ many h_ could reme____ later. H_ found th__ most forgetting happens very quickly: much of the new information was lost within the first day. This pattern is known today as the forgetting curve.",
+    "cevaplar": [
+     "learned",
+     "of",
+     "syllables",
+     "as",
+     "and",
+     "how",
+     "he",
+     "remember",
+     "He",
+     "that"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "memory",
+     "fade",
+     "forgetting curve",
+     "review",
+     "repetition",
+     "recall",
+     "psychologist",
+     "nonsense syllable",
+     "consolidate",
+     "effort"
+    ],
+    "kalip_notlari": [
+     "One explanation is that",
+     "Studies have shown that",
+     "This suggests that"
+    ]
+   }
+  },
+  {
+   "no": 5,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "Talking to an Advisor",
+   "konu": "Danışmanla ders seçimi",
+   "alan": "E-posta ve konuşma",
+   "oku": {
+    "tur": "Günlük hayattan metin: kayıt e-postası",
+    "metin": [
+     "From: Registration Office",
+     "Subject: Your request for BIO 210",
+     "Dear student, your request to join BIO 210 (Introduction to Ecology) could not be completed because the class is full. You have been placed on the waiting list in position 4. If a seat becomes available before January 20, you will receive an email and will have 24 hours to accept it. You may also ask the instructor for special permission to join. Students on a waiting list are not required to attend the first class."
+    ],
+    "kelime_sayisi": 80,
+    "sorular": [
+     {
+      "tip": "Ana amaç",
+      "soru": "Why was this email sent?",
+      "secenekler": [
+       "To confirm the student's place in BIO 210",
+       "To explain that the student could not join the class yet",
+       "To cancel the student's registration",
+       "To invite the student to a meeting"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Ayrıntı tarama",
+      "soru": "What must the student do if a seat becomes available?",
+      "secenekler": [
+       "Attend the first class",
+       "Pay a fee",
+       "Accept it within 24 hours",
+       "Call the instructor"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about the student's position on the list?",
+      "secenekler": [
+       "They must take a different class.",
+       "They will get a seat for sure.",
+       "They are the last student on the list.",
+       "Three students are ahead of them."
+      ],
+      "dogru": "D"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 13,
+     "kalip": "I was wondering if",
+     "anlam": "Acaba ... diye merak ediyordum",
+     "kural": "Kibar rica ve sorudur; doğrudan \"Can I ...?\" demekten daha naziktir. Geçmiş zaman (was wondering) nezaket katar, anlam şimdiki zamandır. Arkasından düz cümle gelir: I was wondering if + I could / you could ... E-posta görevinin en güçlü açılışıdır.",
+     "alternatif": "I wonder if I could change my class.",
+     "yapraklar": [
+      {
+       "kelime": "I could change my class",
+       "turkce": "Acaba sınıfımı değiştirebilir miyim diye merak ediyordum.",
+       "tam": "I was wondering if I could change my class."
+      },
+      {
+       "kelime": "you could sign my form",
+       "turkce": "Acaba formumu imzalayabilir misiniz diye merak ediyordum.",
+       "tam": "I was wondering if you could sign my form."
+      },
+      {
+       "kelime": "there are any seats left",
+       "turkce": "Acaba hiç boş yer kalmış mı diye merak ediyordum.",
+       "tam": "I was wondering if there are any seats left."
+      },
+      {
+       "kelime": "I could meet you on Thursday",
+       "turkce": "Acaba sizinle perşembe görüşebilir miyim diye merak ediyordum.",
+       "tam": "I was wondering if I could meet you on Thursday."
+      },
+      {
+       "kelime": "the deadline could be extended",
+       "turkce": "Acaba son tarih uzatılabilir mi diye merak ediyordum.",
+       "tam": "I was wondering if the deadline could be extended."
+      },
+      {
+       "kelime": "you had time to read my essay",
+       "turkce": "Acaba makalemi okumaya vaktiniz oldu mu diye merak ediyordum.",
+       "tam": "I was wondering if you had time to read my essay."
+      },
+      {
+       "kelime": "I could join your study group",
+       "turkce": "Acaba çalışma grubunuza katılabilir miyim diye merak ediyordum.",
+       "tam": "I was wondering if I could join your study group."
+      },
+      {
+       "kelime": "the lab is open on weekends",
+       "turkce": "Acaba laboratuvar hafta sonları açık mı diye merak ediyordum.",
+       "tam": "I was wondering if the lab is open on weekends."
+      }
+     ]
+    },
+    {
+     "no": 14,
+     "kalip": "Would it be possible to",
+     "anlam": "...mek mümkün olur mu",
+     "kural": "Resmi bir izin ya da rica isteği. Arkasından fiilin yalın hâli gelir: Would it be possible to + take / move / change ... Konuşmada da e-postada da kibar ve güvenlidir. Cevabı genellikle \"I'm afraid ...\" ile reddedilir.",
+     "alternatif": "Could I take this course online?",
+     "yapraklar": [
+      {
+       "kelime": "take this course online",
+       "turkce": "Bu dersi çevrimiçi almak mümkün olur mu?",
+       "tam": "Would it be possible to take this course online?"
+      },
+      {
+       "kelime": "move my exam to Friday",
+       "turkce": "Sınavımı cumaya almak mümkün olur mu?",
+       "tam": "Would it be possible to move my exam to Friday?"
+      },
+      {
+       "kelime": "join the class late",
+       "turkce": "Derse geç katılmak mümkün olur mu?",
+       "tam": "Would it be possible to join the class late?"
+      },
+      {
+       "kelime": "change my advisor",
+       "turkce": "Danışmanımı değiştirmek mümkün olur mu?",
+       "tam": "Would it be possible to change my advisor?"
+      },
+      {
+       "kelime": "borrow the book for a week",
+       "turkce": "Kitabı bir haftalığına ödünç almak mümkün olur mu?",
+       "tam": "Would it be possible to borrow the book for a week?"
+      },
+      {
+       "kelime": "get a copy of the slides",
+       "turkce": "Slaytların bir kopyasını almak mümkün olur mu?",
+       "tam": "Would it be possible to get a copy of the slides?"
+      },
+      {
+       "kelime": "meet after class",
+       "turkce": "Dersten sonra görüşmek mümkün olur mu?",
+       "tam": "Would it be possible to meet after class?"
+      },
+      {
+       "kelime": "submit the paper by email",
+       "turkce": "Ödevi e-postayla teslim etmek mümkün olur mu?",
+       "tam": "Would it be possible to submit the paper by email?"
+      }
+     ]
+    },
+    {
+     "no": 15,
+     "kalip": "I'm afraid",
+     "anlam": "Korkarım ki",
+     "kural": "Kötü haberi kibarca verir; korku anlamı yoktur. Arkasından tam cümle gelir: I'm afraid + (that) + özne + fiil. Kısa cevap: I'm afraid not. / I'm afraid so. TOEFL konuşmalarında danışmanın reddi genellikle bu kalıpla gelir, dinleme sorusu da buradan çıkar.",
+     "alternatif": "Unfortunately, the class is already full.",
+     "yapraklar": [
+      {
+       "kelime": "the class is already full",
+       "turkce": "Korkarım ki sınıf zaten dolu.",
+       "tam": "I'm afraid the class is already full."
+      },
+      {
+       "kelime": "I can't change your grade",
+       "turkce": "Korkarım ki notunu değiştiremem.",
+       "tam": "I'm afraid I can't change your grade."
+      },
+      {
+       "kelime": "the office is closed today",
+       "turkce": "Korkarım ki ofis bugün kapalı.",
+       "tam": "I'm afraid the office is closed today."
+      },
+      {
+       "kelime": "the deadline has passed",
+       "turkce": "Korkarım ki son tarih geçti.",
+       "tam": "I'm afraid the deadline has passed."
+      },
+      {
+       "kelime": "we don't have that book",
+       "turkce": "Korkarım ki o kitap bizde yok.",
+       "tam": "I'm afraid we don't have that book."
+      },
+      {
+       "kelime": "I have another meeting",
+       "turkce": "Korkarım ki başka bir toplantım var.",
+       "tam": "I'm afraid I have another meeting."
+      },
+      {
+       "kelime": "there's a problem with your form",
+       "turkce": "Korkarım ki formunda bir sorun var.",
+       "tam": "I'm afraid there's a problem with your form."
+      },
+      {
+       "kelime": "the course isn't offered this term",
+       "turkce": "Korkarım ki bu dönem o ders açılmıyor.",
+       "tam": "I'm afraid the course isn't offered this term."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Kampüs konuşması",
+    "konusmaci": "Öğrenci ve akademik danışman",
+    "metin": [
+     "Student: Hi, Dr. Rivera. I was wondering if you had a few minutes. It's about my schedule.",
+     "Advisor: Sure, come in. What's the problem?",
+     "Student: I'm on the waiting list for BIO 210, but I need it for my major. Would it be possible to take it next term instead?",
+     "Advisor: I'm afraid it's only offered in the spring. But you're fourth on the list, and a few students usually drop the class in the first week. My advice is to email the instructor today and explain why you need it.",
+     "Student: OK. And if I don't get in?",
+     "Advisor: Then take Environmental Science this term. It counts toward the same requirement, and it still has seats."
+    ],
+    "kelime_sayisi": 116,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "Why does the student go to see the advisor?",
+      "secenekler": [
+       "To complain about a grade",
+       "To change their major",
+       "To ask for a job in the department",
+       "To get help with a problem in their schedule"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "What does the advisor suggest the student do first?",
+      "secenekler": [
+       "Email the instructor",
+       "Drop the class",
+       "Change to another university",
+       "Wait until spring"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Tahmin",
+      "soru": "What will the student probably do if they cannot join BIO 210?",
+      "secenekler": [
+       "Take no classes this term",
+       "Take Environmental Science",
+       "Ask for a new advisor",
+       "Repeat the waiting list next week"
+      ],
+      "dogru": "B"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "How did you choose the subjects or classes you study now?",
+     "Tell me about a time you asked a teacher or manager for help. What happened?",
+     "Do you think students should choose their own courses, or should the school decide most of them? Why?",
+     "Some people say online classes are as good as classes in person. Do you agree? Explain."
+    ],
+    "yaz": {
+     "tur": "E-posta",
+     "durum": "You are on the waiting list for Professor Chen's BIO 210 class, but you need it this term to graduate on time. Write an email to Professor Chen.",
+     "maddeler": [
+      "Introduce yourself and explain your situation.",
+      "Ask politely to join the class.",
+      "Offer something that shows you are serious."
+     ],
+     "model": "Dear Professor Chen,\n\nMy name is Ali Demir, and I am a second-year biology student. I am currently fourth on the waiting list for your BIO 210 class. I was wondering if it would be possible to join the class this term. I'm afraid that if I wait until next spring, I will not be able to graduate on time, because BIO 210 is required for my major. I would be happy to attend the first class even before I get a seat, and I can complete any reading you recommend. If you have any questions, please feel free to contact me.\n\nThank you for your time.\nBest regards,\nAli Demir"
+    },
+    "model_kelime": 109
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Hello, Professor Chen. My name is Ali and I'm in your Monday class. I was wond_____ if I co___ meet y__ on Thur____.",
+      "cevaplar": [
+       "wondering",
+       "could",
+       "you",
+       "Thursday"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How can I politely ask my professor to sign my form?",
+      "parcalar": [
+       "my form",
+       "I was",
+       "you could sign",
+       "wondering if"
+      ],
+      "cevap": "I was wondering if you could sign my form."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Hi, can I help you with something?",
+      "secenekler": [
+       "Yes, I help you every Monday.",
+       "I wondered the seats yesterday.",
+       "Yes, I was wondering if there are any seats left in BIO 210.",
+       "Something is on the table."
+      ],
+      "dogru": "C"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "I have a doctor's appointment on the day of the exam. Would i_ be poss____ to mo__ my ex__ to Friday?",
+      "cevaplar": [
+       "it",
+       "possible",
+       "move",
+       "exam"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "I can't come to the office. What can I ask the professor?",
+      "parcalar": [
+       "by email",
+       "possible to",
+       "Would it be",
+       "submit the paper"
+      ],
+      "cevap": "Would it be possible to submit the paper by email?"
+     },
+     "cevabi_sec": {
+      "sesli_soru": "The class is full this term.",
+      "secenekler": [
+       "I possibly joined it full.",
+       "It would be possible to full.",
+       "The class was very interesting.",
+       "Would it be possible to join the waiting list?"
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Can I still hand in my application? I'm afr___ the dead____ has pas___.",
+      "cevaplar": [
+       "afraid",
+       "deadline",
+       "passed"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Can you see me at three o'clock today?",
+      "parcalar": [
+       "I have",
+       "I'm afraid",
+       "another meeting"
+      ],
+      "cevap": "I'm afraid I have another meeting."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Is BIO 210 taught online this spring?",
+      "secenekler": [
+       "I'm afraid the course isn't offered this term.",
+       "I'm afraid of biology.",
+       "It's afraid of online.",
+       "Spring is my favorite season."
+      ],
+      "dogru": "A"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "Dear student, your request to join BIO 210 (Introduction to Ecology) could not be completed because the class is full.",
+    "metin": "You ha__ been pla___ on t__ waiting li__ in posi____ 4. If a se__ becomes avai_____ before Jan____ 20, you wi__ receive a_ email and will have 24 hours to accept it. You may also ask the instructor for special permission to join. Students on a waiting list are not required to attend the first class.",
+    "cevaplar": [
+     "have",
+     "placed",
+     "the",
+     "list",
+     "position",
+     "seat",
+     "available",
+     "January",
+     "will",
+     "an"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "waiting list",
+     "seat",
+     "instructor",
+     "permission",
+     "requirement",
+     "major",
+     "advisor",
+     "schedule",
+     "drop (a class)",
+     "term"
+    ],
+    "kalip_notlari": [
+     "I was wondering if",
+     "Would it be possible to",
+     "I'm afraid"
+    ]
+   }
+  },
+  {
+   "no": 6,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Life on the Silk Road",
+   "konu": "İpek Yolu'nda hayat",
+   "alan": "Tarih",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "The Silk Road was not a single road. It was a huge network of land and sea routes that connected China with Central Asia, the Middle East and Europe for more than 1,500 years. It was mainly used for trade. The name \"Silk Road\" was given much later, in the 19th century, by a German geographer. Silk was the most famous product, but the routes carried many other goods, including spices, paper, glass, metals and horses.",
+     "Very few people traveled the whole distance. Merchants would often carry goods only part of the way and then sell them to other traders in busy market cities such as Samarkand. In this way, products passed from hand to hand across thousands of kilometers. Travelers usually moved in large groups called caravans, which offered protection from bandits.",
+     "As trade grew, the routes carried more than goods. Religions, languages, music and inventions also traveled along them. Papermaking, for example, spread from China to the Middle East and later to Europe."
+    ],
+    "kelime_sayisi": 164,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, who gave the Silk Road its name?",
+      "secenekler": [
+       "Chinese merchants",
+       "Traders in Samarkand",
+       "A German geographer",
+       "European kings"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"network\" in the passage is closest in meaning to",
+      "secenekler": [
+       "a single long wall",
+       "a kind of market",
+       "a group of soldiers",
+       "a system of connected parts"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about a piece of silk sold in Europe?",
+      "secenekler": [
+       "It probably passed through many traders.",
+       "It was carried by one merchant from China.",
+       "It was made in Europe.",
+       "It was cheaper than in China."
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author mention papermaking?",
+      "secenekler": [
+       "To explain how silk was produced",
+       "To show that ideas and inventions also traveled",
+       "To describe the dangers of caravans",
+       "To compare paper with silk"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, why did travelers move in caravans?",
+      "secenekler": [
+       "To carry more silk",
+       "To travel faster",
+       "To be safer from bandits",
+       "To avoid paying taxes"
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 16,
+     "kalip": "It was mainly used for",
+     "anlam": "Esas olarak ... için kullanılırdı",
+     "kural": "\"be used for + isim / -ing\" bir şeyin işlevini anlatır. Dikkat: \"used to + fiil\" (eskiden yapardı) başka bir yapıdır. mainly = esas olarak. TOEFL tarih parçalarında yapıların ve araçların işlevi bu kalıpla sorulur.",
+     "alternatif": "It was used mostly for trade.",
+     "yapraklar": [
+      {
+       "kelime": "trade",
+       "turkce": "Esas olarak ticaret için kullanılırdı.",
+       "tam": "It was mainly used for trade."
+      },
+      {
+       "kelime": "storing grain",
+       "turkce": "Esas olarak tahıl depolamak için kullanılırdı.",
+       "tam": "It was mainly used for storing grain."
+      },
+      {
+       "kelime": "carrying water",
+       "turkce": "Esas olarak su taşımak için kullanılırdı.",
+       "tam": "It was mainly used for carrying water."
+      },
+      {
+       "kelime": "religious ceremonies",
+       "turkce": "Esas olarak dini törenler için kullanılırdı.",
+       "tam": "It was mainly used for religious ceremonies."
+      },
+      {
+       "kelime": "protecting the city",
+       "turkce": "Esas olarak şehri korumak için kullanılırdı.",
+       "tam": "It was mainly used for protecting the city."
+      },
+      {
+       "kelime": "housing travelers",
+       "turkce": "Esas olarak yolculara konaklama sağlamak için kullanılırdı.",
+       "tam": "It was mainly used for housing travelers."
+      },
+      {
+       "kelime": "teaching children",
+       "turkce": "Esas olarak çocuklara eğitim vermek için kullanılırdı.",
+       "tam": "It was mainly used for teaching children."
+      },
+      {
+       "kelime": "sending messages",
+       "turkce": "Esas olarak mesaj göndermek için kullanılırdı.",
+       "tam": "It was mainly used for sending messages."
+      }
+     ]
+    },
+    {
+     "no": 17,
+     "kalip": "Merchants would often",
+     "anlam": "Tüccarlar sık sık ...rdı",
+     "kural": "Geçmişteki alışkanlıkları anlatırken \"would + fiil\" kullanılır (used to'ya yakın). Yalnızca tekrarlanan eylemler için: Merchants would often travel ... Durumlar için would kullanılmaz: Silk would be expensive değil, Silk used to be expensive.",
+     "alternatif": "Merchants used to travel in large groups.",
+     "yapraklar": [
+      {
+       "kelime": "travel in large groups",
+       "turkce": "Tüccarlar sık sık büyük gruplar hâlinde yolculuk ederdi.",
+       "tam": "Merchants would often travel in large groups."
+      },
+      {
+       "kelime": "stop at caravanserais",
+       "turkce": "Tüccarlar sık sık kervansaraylarda mola verirdi.",
+       "tam": "Merchants would often stop at caravanserais."
+      },
+      {
+       "kelime": "trade silk for horses",
+       "turkce": "Tüccarlar sık sık ipeği atlarla takas ederdi.",
+       "tam": "Merchants would often trade silk for horses."
+      },
+      {
+       "kelime": "sell their goods at markets",
+       "turkce": "Tüccarlar sık sık mallarını pazarlarda satardı.",
+       "tam": "Merchants would often sell their goods at markets."
+      },
+      {
+       "kelime": "carry spices from India",
+       "turkce": "Tüccarlar sık sık Hindistan'dan baharat taşırdı.",
+       "tam": "Merchants would often carry spices from India."
+      },
+      {
+       "kelime": "wait for good weather",
+       "turkce": "Tüccarlar sık sık güzel havayı beklerdi.",
+       "tam": "Merchants would often wait for good weather."
+      },
+      {
+       "kelime": "share news from other cities",
+       "turkce": "Tüccarlar sık sık başka şehirlerden haberler paylaşırdı.",
+       "tam": "Merchants would often share news from other cities."
+      },
+      {
+       "kelime": "learn several languages",
+       "turkce": "Tüccarlar sık sık birkaç dil öğrenirdi.",
+       "tam": "Merchants would often learn several languages."
+      }
+     ]
+    },
+    {
+     "no": 18,
+     "kalip": "As trade grew,",
+     "anlam": "Ticaret büyüdükçe,",
+     "kural": "\"As + cümle\" burada \"-dikçe\" anlamındadır: iki şey birlikte değişir. Virgülden sonra sonuç cümlesi gelir. Benzeri: As the city grew, ... TOEFL'da neden-sonuç sorularının cevabı bu cümledeki ikinci kısımdır.",
+     "alternatif": "When trade increased, cities became richer.",
+     "yapraklar": [
+      {
+       "kelime": "cities became richer",
+       "turkce": "Ticaret büyüdükçe şehirler zenginleşti.",
+       "tam": "As trade grew, cities became richer."
+      },
+      {
+       "kelime": "new markets opened",
+       "turkce": "Ticaret büyüdükçe yeni pazarlar açıldı.",
+       "tam": "As trade grew, new markets opened."
+      },
+      {
+       "kelime": "more roads were built",
+       "turkce": "Ticaret büyüdükçe daha fazla yol yapıldı.",
+       "tam": "As trade grew, more roads were built."
+      },
+      {
+       "kelime": "ideas spread faster",
+       "turkce": "Ticaret büyüdükçe fikirler daha hızlı yayıldı.",
+       "tam": "As trade grew, ideas spread faster."
+      },
+      {
+       "kelime": "languages began to mix",
+       "turkce": "Ticaret büyüdükçe diller karışmaya başladı.",
+       "tam": "As trade grew, languages began to mix."
+      },
+      {
+       "kelime": "ports became busier",
+       "turkce": "Ticaret büyüdükçe limanlar daha kalabalık hâle geldi.",
+       "tam": "As trade grew, ports became busier."
+      },
+      {
+       "kelime": "new religions reached the region",
+       "turkce": "Ticaret büyüdükçe yeni dinler bölgeye ulaştı.",
+       "tam": "As trade grew, new religions reached the region."
+      },
+      {
+       "kelime": "rulers built more caravanserais",
+       "turkce": "Ticaret büyüdükçe hükümdarlar daha fazla kervansaray inşa etti.",
+       "tam": "As trade grew, rulers built more caravanserais."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (tarih)",
+    "metin": [
+     "In the reading, you saw that merchants traveled in caravans. But where did a caravan sleep at night? The answer is a building called a caravanserai.",
+     "A caravanserai was a kind of roadside inn with strong walls and one large gate. Inside, there was an open courtyard for animals and rooms for travelers. In Anatolia, the Seljuks built many of them in the thirteenth century, usually about one day's journey apart, roughly thirty to forty kilometers. One famous example, the Sultan Han near Aksaray, was built in 1229 and still stands today.",
+     "These buildings were mainly used for housing travelers, but they did much more. They had places to pray, to repair carts and even to treat sick animals. In many of them, travelers could stay and eat for free for a few days. As trade grew, these services made the roads safer and attracted even more merchants."
+    ],
+    "kelime_sayisi": 147,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "Roadside buildings that supported travelers on trade routes",
+       "The life of Seljuk rulers",
+       "How caravans crossed the sea",
+       "Why Aksaray became a big city"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, how far apart were many Seljuk caravanserais?",
+      "secenekler": [
+       "About a week's journey",
+       "About one day's journey",
+       "About one hour's walk",
+       "About one hundred kilometers"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor mention the Sultan Han?",
+      "secenekler": [
+       "To explain how silk was made",
+       "To show that all caravanserais were the same size",
+       "To give a real example that still exists",
+       "To describe a famous market"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about free services in caravanserais?",
+      "secenekler": [
+       "They made merchants avoid the roads.",
+       "They were very expensive for travelers.",
+       "They were only for rulers.",
+       "They helped increase trade."
+      ],
+      "dogru": "D"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Have you ever visited a historical building or old market? Tell me about it.",
+     "What products from other countries do you use every day?",
+     "Do you think it is important for young people to learn about history? Why or why not?",
+     "Some people say global trade makes countries more similar. Do you agree? Give an example."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Haddad: Along the Silk Road, goods and ideas moved slowly, over many years. Today, the internet moves ideas around the world in seconds. Some people believe this makes cultures richer; others worry that local cultures are disappearing. What is your opinion, and why?",
+     "ogrenci1": "Emma: I think the internet makes cultures richer. I learned to cook Korean food from online videos, and my Korean friend learned about Turkish music. We share more than ever before.",
+     "ogrenci2": "Omar: I'm worried. When everyone watches the same shows and uses the same apps, young people stop learning local songs and traditions. Big countries' cultures spread, and small ones disappear.",
+     "model": "I believe the internet makes cultures richer, but only if people use it actively. As trade grew on the Silk Road, music, food and languages mixed, and new cultures were born. Today the same thing happens much faster. For example, my younger cousin learned an old Anatolian folk song from a video posted by a village musician, and now she sings it at family events. However, Omar is right that big countries have more power online. To protect small cultures, schools and local governments should help people record and share their own traditions. In that way, the internet can work like a modern caravanserai, a place where cultures meet instead of disappear."
+    },
+    "model_kelime": 112
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Archaeologists found a large building near the gate. It w__ mainly us__ for sto____ grain.",
+      "cevaplar": [
+       "was",
+       "used",
+       "storing"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "What was the old tower near the castle for?",
+      "parcalar": [
+       "city",
+       "It was mainly",
+       "protecting",
+       "used for",
+       "the"
+      ],
+      "cevap": "It was mainly used for protecting the city."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "What was this big stone building for?",
+      "secenekler": [
+       "It was built of big stones.",
+       "It used to mainly travel.",
+       "Travelers are mainly tired.",
+       "It was mainly used for housing travelers."
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "The journey across the desert was long and dangerous. Merchants wo___ often tra___ in la___ groups.",
+      "cevaplar": [
+       "would",
+       "travel",
+       "large"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How did people get news from far away back then?",
+      "parcalar": [
+       "other cities",
+       "share news from",
+       "Merchants would",
+       "often"
+      ],
+      "cevap": "Merchants would often share news from other cities."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "How did traders talk to people from different countries?",
+      "secenekler": [
+       "Merchants would often learn several languages.",
+       "Merchants would languages often.",
+       "The countries were very different.",
+       "I would often travel to Spain."
+      ],
+      "dogru": "A"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "At first, only a few ships visited the harbor each year. As tr___ grew, po___ became bus___.",
+      "cevaplar": [
+       "trade",
+       "ports",
+       "busier"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why did so many small towns become big cities?",
+      "parcalar": [
+       "As trade",
+       "cities",
+       "grew",
+       "richer",
+       "became"
+      ],
+      "cevap": "As trade grew, cities became richer."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "How did Buddhism reach Central Asia?",
+      "secenekler": [
+       "As trade grew, it is a religion.",
+       "As trade grew, new religions reached the region.",
+       "Central Asia is very large.",
+       "I grew up in a small town."
+      ],
+      "dogru": "B"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "The Silk Road was not a single road.",
+    "metin": "It w__ a huge net____ of la__ and s__ routes th__ connected Ch___ with Cen____ Asia, t__ Middle Ea__ and Eur___ for more than 1,500 years. It was mainly used for trade. The name \"Silk Road\" was given much later, in the 19th century, by a German geographer. Silk was the most famous product, but the routes carried many other goods, including spices, paper, glass, metals and horses.",
+    "cevaplar": [
+     "was",
+     "network",
+     "land",
+     "sea",
+     "that",
+     "China",
+     "Central",
+     "the",
+     "East",
+     "Europe"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "network",
+     "route",
+     "merchant",
+     "caravan",
+     "bandit",
+     "goods",
+     "spice",
+     "caravanserai",
+     "courtyard",
+     "spread"
+    ],
+    "kalip_notlari": [
+     "It was mainly used for",
+     "Merchants would often",
+     "As trade grew,"
+    ]
+   }
+  },
+  {
+   "no": 7,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "Why the Moon Has Phases",
+   "konu": "Ay'ın evreleri neden oluşur",
+   "alan": "Astronomi",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "Every month, the Moon seems to change shape. It grows from a thin crescent to a full circle and then shrinks again. Many people believe that this is caused by Earth's shadow, but that is not true. The Moon does not produce its own light; it reflects light from the Sun. At any moment, the Sun lights up half of the Moon.",
+     "As the Moon travels around Earth, we see different amounts of its lit half. When the Moon is between Earth and the Sun, the lit side faces away from us, and we can hardly see the Moon at all. This is called a new moon. About two weeks later, the Moon is on the other side of Earth, and we see the whole lit side as a full moon. This means that the phases depend on the positions of the Sun, Earth and Moon.",
+     "A complete cycle of phases takes about 29.5 days. In other words, the Moon does not really change shape; only our view of it changes."
+    ],
+    "kelime_sayisi": 170,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, where does the Moon's light come from?",
+      "secenekler": [
+       "The Moon produces it.",
+       "It comes from other stars.",
+       "It comes from Earth's cities.",
+       "It is reflected from the Sun."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"shrinks\" in the passage is closest in meaning to",
+      "secenekler": [
+       "becomes smaller",
+       "becomes brighter",
+       "moves faster",
+       "turns around"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Olumsuz bilgi",
+      "soru": "According to the passage, all of the following are true EXCEPT",
+      "secenekler": [
+       "The Sun always lights half of the Moon.",
+       "Earth's shadow causes the phases.",
+       "A full cycle takes about 29.5 days.",
+       "We hardly see the Moon at the new moon."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about the Moon's position during a full moon?",
+      "secenekler": [
+       "It is between Earth and the Sun.",
+       "It is very close to the Sun.",
+       "Earth is roughly between the Sun and the Moon.",
+       "It cannot be seen from Earth."
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author mention a common belief about Earth's shadow?",
+      "secenekler": [
+       "To support it with evidence",
+       "To explain how the Moon was formed",
+       "To introduce solar eclipses",
+       "To correct a common mistake"
+      ],
+      "dogru": "D"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 19,
+     "kalip": "This is caused by",
+     "anlam": "Buna ... neden olur",
+     "kural": "\"be caused by + isim\" nedeni sonradan söyler (edilgen). Etken hâli: The Moon's position causes this. by'dan sonra tam cümle değil isim gelir: This is caused by the rain, \"by it rains\" değil. TOEFL'da \"Bilgi\" sorularının cevabı genelde by'dan sonraki isimdir.",
+     "alternatif": "This happens because of the Moon's position.",
+     "yapraklar": [
+      {
+       "kelime": "the Moon's position",
+       "turkce": "Buna Ay'ın konumu neden olur.",
+       "tam": "This is caused by the Moon's position."
+      },
+      {
+       "kelime": "Earth's shadow",
+       "turkce": "Buna Dünya'nın gölgesi neden olur.",
+       "tam": "This is caused by Earth's shadow."
+      },
+      {
+       "kelime": "the pull of the Moon",
+       "turkce": "Buna Ay'ın çekimi neden olur.",
+       "tam": "This is caused by the pull of the Moon."
+      },
+      {
+       "kelime": "strong winds",
+       "turkce": "Buna kuvvetli rüzgârlar neden olur.",
+       "tam": "This is caused by strong winds."
+      },
+      {
+       "kelime": "heavy rain",
+       "turkce": "Buna şiddetli yağmur neden olur.",
+       "tam": "This is caused by heavy rain."
+      },
+      {
+       "kelime": "a lack of sleep",
+       "turkce": "Buna uykusuzluk neden olur.",
+       "tam": "This is caused by a lack of sleep."
+      },
+      {
+       "kelime": "changes in temperature",
+       "turkce": "Buna sıcaklık değişiklikleri neden olur.",
+       "tam": "This is caused by changes in temperature."
+      },
+      {
+       "kelime": "a virus",
+       "turkce": "Buna bir virüs neden olur.",
+       "tam": "This is caused by a virus."
+      }
+     ]
+    },
+    {
+     "no": 20,
+     "kalip": "This means that",
+     "anlam": "Bu, ... demektir",
+     "kural": "Bir bilgiden sonuç çıkarır ve açıklar: This means that + tam cümle. Konuşma ve yazmada bir örneği yorumlamanın en kolay yolu. Benzeri: As a result, ... (ama YDS'de geçtiği için burada This means that'e odaklan).",
+     "alternatif": "So, we see only part of the Moon.",
+     "yapraklar": [
+      {
+       "kelime": "we see only part of the Moon",
+       "turkce": "Bu, Ay'ın sadece bir kısmını gördüğümüz demektir.",
+       "tam": "This means that we see only part of the Moon."
+      },
+      {
+       "kelime": "the phases repeat every month",
+       "turkce": "Bu, evrelerin her ay tekrarladığı demektir.",
+       "tam": "This means that the phases repeat every month."
+      },
+      {
+       "kelime": "the class will start later",
+       "turkce": "Bu, dersin daha geç başlayacağı demektir.",
+       "tam": "This means that the class will start later."
+      },
+      {
+       "kelime": "we need more evidence",
+       "turkce": "Bu, daha fazla kanıta ihtiyacımız olduğu demektir.",
+       "tam": "This means that we need more evidence."
+      },
+      {
+       "kelime": "prices will probably rise",
+       "turkce": "Bu, fiyatların muhtemelen yükseleceği demektir.",
+       "tam": "This means that prices will probably rise."
+      },
+      {
+       "kelime": "the plan is too expensive",
+       "turkce": "Bu, planın çok pahalı olduğu demektir.",
+       "tam": "This means that the plan is too expensive."
+      },
+      {
+       "kelime": "the animals must find new homes",
+       "turkce": "Bu, hayvanların yeni yuvalar bulması gerektiği demektir.",
+       "tam": "This means that the animals must find new homes."
+      },
+      {
+       "kelime": "the results are not reliable",
+       "turkce": "Bu, sonuçların güvenilir olmadığı demektir.",
+       "tam": "This means that the results are not reliable."
+      }
+     ]
+    },
+    {
+     "no": 21,
+     "kalip": "In other words,",
+     "anlam": "Başka bir deyişle,",
+     "kural": "Az önce söylenen fikri daha basit kelimelerle yeniden söyler; yeni bilgi eklemez. Virgülden sonra tam cümle gelir. TOEFL okumada \"In other words\" sonrası cümle, zor cümlenin anahtarıdır; tekrar soruları (paraphrase) buradan gelir.",
+     "alternatif": "That is to say, the Moon does not change shape.",
+     "yapraklar": [
+      {
+       "kelime": "the Moon does not change shape",
+       "turkce": "Başka bir deyişle, Ay şekil değiştirmez.",
+       "tam": "In other words, the Moon does not change shape."
+      },
+      {
+       "kelime": "only our view changes",
+       "turkce": "Başka bir deyişle, sadece bizim bakış açımız değişir.",
+       "tam": "In other words, only our view changes."
+      },
+      {
+       "kelime": "the plan failed",
+       "turkce": "Başka bir deyişle, plan başarısız oldu.",
+       "tam": "In other words, the plan failed."
+      },
+      {
+       "kelime": "we need to start again",
+       "turkce": "Başka bir deyişle, yeniden başlamamız gerekiyor.",
+       "tam": "In other words, we need to start again."
+      },
+      {
+       "kelime": "the town is growing quickly",
+       "turkce": "Başka bir deyişle, kasaba hızla büyüyor.",
+       "tam": "In other words, the town is growing quickly."
+      },
+      {
+       "kelime": "the two ideas are connected",
+       "turkce": "Başka bir deyişle, iki fikir birbirine bağlı.",
+       "tam": "In other words, the two ideas are connected."
+      },
+      {
+       "kelime": "most people agreed",
+       "turkce": "Başka bir deyişle, çoğu insan aynı fikirdeydi.",
+       "tam": "In other words, most people agreed."
+      },
+      {
+       "kelime": "the test was too easy",
+       "turkce": "Başka bir deyişle, sınav çok kolaydı.",
+       "tam": "In other words, the test was too easy."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (astronomi)",
+    "metin": [
+     "Last class, some of you asked: if Earth's shadow doesn't cause the phases, does it ever fall on the Moon? It does, and that's called a lunar eclipse.",
+     "A lunar eclipse happens only at full moon, when the Sun, Earth and Moon line up almost exactly. Then the Moon moves into Earth's shadow. But here's the surprising part: the Moon usually doesn't disappear. It turns a dark red color. This is caused by Earth's atmosphere, which bends some red sunlight into the shadow.",
+     "So why don't we have an eclipse every month? The Moon's path is tilted by about five degrees compared with Earth's path around the Sun. This means that, most months, the full moon passes a little above or below Earth's shadow. In other words, the lineup has to be just right."
+    ],
+    "kelime_sayisi": 134,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "Why the Moon has phases",
+       "What a lunar eclipse is and why it is rare",
+       "How to take photos of the Moon",
+       "How the Moon was formed"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, why does the Moon look red during an eclipse?",
+      "secenekler": [
+       "It becomes hotter.",
+       "It reflects light from Mars.",
+       "Earth's atmosphere bends red light into the shadow.",
+       "Dust covers its surface."
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor mention the five-degree tilt?",
+      "secenekler": [
+       "To explain the color of the Moon",
+       "To describe the shape of the Moon",
+       "To compare the Moon with other planets",
+       "To explain why eclipses do not happen every month"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about a lunar eclipse during a new moon?",
+      "secenekler": [
+       "It cannot happen.",
+       "It is very common.",
+       "It is always red.",
+       "It lasts for days."
+      ],
+      "dogru": "A"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Do you like looking at the night sky? Tell me about a time you saw something interesting in it.",
+     "Where you live, is it easy to see the stars at night? Why or why not?",
+     "Some people believe the Moon affects how people feel or behave. What do you think?",
+     "Should young people learn about space science in school? Explain your opinion."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Novak: Several countries are planning new missions to the Moon. Supporters say space exploration brings new technology and inspires young people. Critics say the money should be spent on problems on Earth, such as poverty and climate change. Should governments continue to fund missions to the Moon? Why or why not?",
+     "ogrenci1": "Hana: Yes. Many things we use every day, like better weather forecasts and satellite navigation, came from space research. Space programs also make young people interested in science.",
+     "ogrenci2": "Lucas: I disagree. The Moon has been there for billions of years and can wait. Right now, millions of people don't have clean water. That money could save lives today.",
+     "model": "In my view, governments should continue to fund Moon missions, but with a limited budget. Hana is right that space research has improved our daily lives; satellite data, for example, helps farmers plan their work. This means that space money is not simply lost in the sky. However, Lucas raises an important point. In other words, we should not spend so much on space that we ignore urgent problems like clean water. A fair solution would be to give space programs a small, fixed part of the budget and to choose missions that also study Earth, such as climate satellites. That way, we can explore and solve problems at the same time."
+    },
+    "model_kelime": 112
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "Twice a day, the sea rises and falls along the coast. This i_ caused b_ the pu__ of t__ Moon.",
+      "cevaplar": [
+       "is",
+       "by",
+       "pull",
+       "the"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why do I feel so tired in class every morning?",
+      "parcalar": [
+       "caused by",
+       "This is",
+       "of sleep",
+       "a lack"
+      ],
+      "cevap": "This is caused by a lack of sleep."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Why does the beach flood every spring?",
+      "secenekler": [
+       "This is caused by heavy rain in the mountains.",
+       "This is caused because it rains.",
+       "The beach is very crowded in spring.",
+       "I caused the flood last year."
+      ],
+      "dogru": "A"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "The study included only ten people. This me___ that t__ results a__ not reli____.",
+      "cevaplar": [
+       "means",
+       "the",
+       "are",
+       "reliable"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "The bus driver is sick today. So what?",
+      "parcalar": [
+       "that",
+       "start later",
+       "the class will",
+       "This means"
+      ],
+      "cevap": "This means that the class will start later."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "The forest will be cut down next year.",
+      "secenekler": [
+       "This means to the forest.",
+       "This means that the animals must find new homes.",
+       "The forest is next to my school.",
+       "I mean the trees are tall."
+      ],
+      "dogru": "B"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Almost every student got a perfect score. In ot___ words, t__ test w__ too ea__.",
+      "cevaplar": [
+       "other",
+       "the",
+       "was",
+       "easy"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "The project went over budget and nobody used the app. So?",
+      "parcalar": [
+       "plan",
+       "words",
+       "failed",
+       "In other",
+       "the"
+      ],
+      "cevap": "In other words, the plan failed."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "So the Moon doesn't really shrink?",
+      "secenekler": [
+       "Other words are hard to learn.",
+       "In other words, the Moon is shrinking fast.",
+       "Right. In other words, only our view of it changes.",
+       "I don't have any other words."
+      ],
+      "dogru": "C"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "As the Moon travels around Earth, we see different amounts of its lit half.",
+    "metin": "When t__ Moon i_ between Ea___ and t__ Sun, t__ lit si__ faces aw__ from u_, and w_ can har___ see the Moon at all. This is called a new moon. About two weeks later, the Moon is on the other side of Earth, and we see the whole lit side as a full moon. This means that the phases depend on the positions of the Sun, Earth and Moon.",
+    "cevaplar": [
+     "the",
+     "is",
+     "Earth",
+     "the",
+     "the",
+     "side",
+     "away",
+     "us",
+     "we",
+     "hardly"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "phase",
+     "crescent",
+     "reflect",
+     "orbit",
+     "lunar eclipse",
+     "shadow",
+     "atmosphere",
+     "tilted",
+     "cycle",
+     "align"
+    ],
+    "kalip_notlari": [
+     "This is caused by",
+     "This means that",
+     "In other words,"
+    ]
+   }
+  },
+  {
+   "no": 8,
+   "tur": "Kampüs",
+   "seviye": "B1",
+   "baslik": "New Rules in the Dorm",
+   "konu": "Yurtta yeni kurallar",
+   "alan": "Duyuru",
+   "oku": {
+    "tur": "Günlük hayattan metin: yurt duyurusu",
+    "metin": [
+     "NORTH HALL: IMPORTANT CHANGES",
+     "Starting next week, all guests must sign in at the front desk and leave the building by 11 p.m. Residents should keep the shared kitchens clean. Dishes left in the sink overnight will be removed by staff.",
+     "Make sure that your door is locked every time you leave your room. Last month, three laptops were stolen from unlocked rooms. Quiet hours are from 10 p.m. to 8 a.m. on weeknights. Questions? Talk to your floor's Resident Assistant (RA)."
+    ],
+    "kelime_sayisi": 82,
+    "sorular": [
+     {
+      "tip": "Ana amaç",
+      "soru": "What is the main purpose of the notice?",
+      "secenekler": [
+       "To inform residents about new and important rules",
+       "To welcome new residents to North Hall",
+       "To report a theft to the police",
+       "To advertise kitchen equipment"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Ayrıntı tarama",
+      "soru": "What will happen to dishes left in the sink overnight?",
+      "secenekler": [
+       "Residents will pay a fine.",
+       "Staff will remove them.",
+       "The kitchen will be closed.",
+       "The RA will wash them."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "Why does the notice mention stolen laptops?",
+      "secenekler": [
+       "To ask for witnesses",
+       "To sell new laptops",
+       "To explain why doors should be locked",
+       "To explain the guest rule"
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 22,
+     "kalip": "Starting next week,",
+     "anlam": "Gelecek haftadan itibaren,",
+     "kural": "Bir değişikliğin ne zaman başladığını söyler. Virgülden sonra genellikle gelecek zaman ya da zorunluluk gelir: will / must / will be. Benzerleri: Starting on Monday, ... As of January 1, ... TOEFL duyurularında \"ne zaman değişiyor\" sorusu buradan gelir.",
+     "alternatif": "From next week on, guests must sign in.",
+     "yapraklar": [
+      {
+       "kelime": "guests must sign in",
+       "turkce": "Gelecek haftadan itibaren misafirlerin giriş kaydı yapması zorunlu.",
+       "tam": "Starting next week, guests must sign in."
+      },
+      {
+       "kelime": "the gym will open at six",
+       "turkce": "Gelecek haftadan itibaren spor salonu altıda açılacak.",
+       "tam": "Starting next week, the gym will open at six."
+      },
+      {
+       "kelime": "the bus will stop at the library",
+       "turkce": "Gelecek haftadan itibaren otobüs kütüphanede duracak.",
+       "tam": "Starting next week, the bus will stop at the library."
+      },
+      {
+       "kelime": "classes will be held online",
+       "turkce": "Gelecek haftadan itibaren dersler çevrimiçi yapılacak.",
+       "tam": "Starting next week, classes will be held online."
+      },
+      {
+       "kelime": "the cafeteria will serve breakfast",
+       "turkce": "Gelecek haftadan itibaren kafeterya kahvaltı servis edecek.",
+       "tam": "Starting next week, the cafeteria will serve breakfast."
+      },
+      {
+       "kelime": "parking will cost two dollars",
+       "turkce": "Gelecek haftadan itibaren otopark iki dolar olacak.",
+       "tam": "Starting next week, parking will cost two dollars."
+      },
+      {
+       "kelime": "the lab will be closed for repairs",
+       "turkce": "Gelecek haftadan itibaren laboratuvar onarım için kapalı olacak.",
+       "tam": "Starting next week, the lab will be closed for repairs."
+      },
+      {
+       "kelime": "we will meet in Room 12",
+       "turkce": "Gelecek haftadan itibaren 12 numaralı odada buluşacağız.",
+       "tam": "Starting next week, we will meet in Room 12."
+      }
+     ]
+    },
+    {
+     "no": 23,
+     "kalip": "Residents should",
+     "anlam": "Yurt sakinleri ...meli",
+     "kural": "\"should + fiil\" tavsiye ya da beklenen davranış bildirir; must kadar sert değildir. Olumsuzu: Residents shouldn't leave food in the hallway. Duyurularda kurallar should ile yazılır; e-postada bir öneri sunarken de kullanılır.",
+     "alternatif": "Residents ought to keep the kitchen clean.",
+     "yapraklar": [
+      {
+       "kelime": "keep the kitchen clean",
+       "turkce": "Yurt sakinleri mutfağı temiz tutmalı.",
+       "tam": "Residents should keep the kitchen clean."
+      },
+      {
+       "kelime": "lock their doors",
+       "turkce": "Yurt sakinleri kapılarını kilitlemeli.",
+       "tam": "Residents should lock their doors."
+      },
+      {
+       "kelime": "report any problems to the RA",
+       "turkce": "Yurt sakinleri her türlü sorunu kat sorumlusuna bildirmeli.",
+       "tam": "Residents should report any problems to the RA."
+      },
+      {
+       "kelime": "respect quiet hours",
+       "turkce": "Yurt sakinleri sessizlik saatlerine uymalı.",
+       "tam": "Residents should respect quiet hours."
+      },
+      {
+       "kelime": "recycle plastic and paper",
+       "turkce": "Yurt sakinleri plastik ve kâğıdı geri dönüştürmeli.",
+       "tam": "Residents should recycle plastic and paper."
+      },
+      {
+       "kelime": "register their bikes",
+       "turkce": "Yurt sakinleri bisikletlerini kaydettirmeli.",
+       "tam": "Residents should register their bikes."
+      },
+      {
+       "kelime": "leave the building during fire drills",
+       "turkce": "Yurt sakinleri yangın tatbikatlarında binayı terk etmeli.",
+       "tam": "Residents should leave the building during fire drills."
+      },
+      {
+       "kelime": "take out their trash every day",
+       "turkce": "Yurt sakinleri çöplerini her gün çıkarmalı.",
+       "tam": "Residents should take out their trash every day."
+      }
+     ]
+    },
+    {
+     "no": 24,
+     "kalip": "Make sure that",
+     "anlam": "... olduğundan emin olun",
+     "kural": "Kibar ama açık bir uyarı/talimat: Make sure (that) + tam cümle. \"that\" konuşmada çoğu zaman düşer. Geçmişe dönük kullanım: I made sure that ... Duyuruların ve e-postaların uyarı cümlesidir.",
+     "alternatif": "Make sure your door is locked.",
+     "yapraklar": [
+      {
+       "kelime": "your door is locked",
+       "turkce": "Kapınızın kilitli olduğundan emin olun.",
+       "tam": "Make sure that your door is locked."
+      },
+      {
+       "kelime": "you have your ID card",
+       "turkce": "Kimlik kartınızın yanınızda olduğundan emin olun.",
+       "tam": "Make sure that you have your ID card."
+      },
+      {
+       "kelime": "the windows are closed",
+       "turkce": "Pencerelerin kapalı olduğundan emin olun.",
+       "tam": "Make sure that the windows are closed."
+      },
+      {
+       "kelime": "you save your work",
+       "turkce": "Çalışmanızı kaydettiğinizden emin olun.",
+       "tam": "Make sure that you save your work."
+      },
+      {
+       "kelime": "your name is on the form",
+       "turkce": "Adınızın formda olduğundan emin olun.",
+       "tam": "Make sure that your name is on the form."
+      },
+      {
+       "kelime": "the lights are off",
+       "turkce": "Işıkların kapalı olduğundan emin olun.",
+       "tam": "Make sure that the lights are off."
+      },
+      {
+       "kelime": "you arrive on time",
+       "turkce": "Zamanında geldiğinizden emin olun.",
+       "tam": "Make sure that you arrive on time."
+      },
+      {
+       "kelime": "your phone is charged",
+       "turkce": "Telefonunuzun şarjlı olduğundan emin olun.",
+       "tam": "Make sure that your phone is charged."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Kampüs duyurusu",
+    "konusmaci": "Kat sorumlusu (RA) sesli mesajı",
+    "metin": [
+     "Hi everyone, this is Jordan, your RA for the third floor. Just a quick reminder about the new rules that start next week.",
+     "First, guests now need to sign in at the front desk, and they have to leave by eleven. So if your friends are visiting for a study session, plan to finish on time.",
+     "Second, we're having a floor meeting this Thursday at eight p.m. in the lounge. We'll talk about the kitchen schedule and choose a weekend trip. There will be free pizza, so please come. If you can't make it, send me a message so I know you're not missing."
+    ],
+    "kelime_sayisi": 105,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the main purpose of the message?",
+      "secenekler": [
+       "To complain about noise on the floor",
+       "To announce that the RA is leaving",
+       "To remind residents of new rules and invite them to a meeting",
+       "To sell pizza to residents"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "When is the floor meeting?",
+      "secenekler": [
+       "Wednesday at eleven",
+       "Next weekend",
+       "Friday afternoon",
+       "Thursday at eight p.m."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Tahmin",
+      "soru": "What should a resident who cannot attend the meeting do?",
+      "secenekler": [
+       "Send the RA a message",
+       "Bring pizza later",
+       "Sign in at the front desk",
+       "Change floors"
+      ],
+      "dogru": "A"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Have you ever lived with roommates or in a shared house? What was it like?",
+     "What is one rule you think everyone sharing a home should follow?",
+     "Some people say university students should live on campus in their first year. Do you agree?",
+     "Is it better to live with friends or with people you don't know yet? Explain."
+    ],
+    "yaz": {
+     "tur": "E-posta",
+     "durum": "The heater in your dorm room has not worked for three days, and it is very cold. You told your RA, but nothing has happened. Write an email to the Housing Office.",
+     "maddeler": [
+      "Describe the problem and how long it has lasted.",
+      "Explain what you have already done.",
+      "Ask for a specific solution."
+     ],
+     "model": "Dear Housing Office,\n\nI am writing about a problem in my room, North Hall 314. The heater has not worked since Monday, so the room has been very cold for three days. I reported the problem to my RA on Monday evening, but nobody has come to check it yet. Would it be possible to send a technician tomorrow morning? I'm afraid I cannot study in my room at the moment, and I have two exams next week. If the repair will take longer, could you please let me know whether a portable heater is available? Please make sure that someone contacts me before entering the room.\n\nThank you for your help.\nBest regards,\nElif Şahin"
+    },
+    "model_kelime": 115
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "The old cafeteria only served lunch and dinner. Starting ne__ week, t__ cafeteria wi__ serve brea_____.",
+      "cevaplar": [
+       "next",
+       "the",
+       "will",
+       "breakfast"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Is our class still meeting in the library next week?",
+      "parcalar": [
+       "Starting next",
+       "we will meet",
+       "week",
+       "in Room 12"
+      ],
+      "cevap": "Starting next week, we will meet in Room 12."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Is the gym still opening at eight?",
+      "secenekler": [
+       "Starting is next week for the gym.",
+       "No. Starting next week, it will open at six.",
+       "The gym was very busy last week.",
+       "I started going to the gym."
+      ],
+      "dogru": "B"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "The alarm will ring at 3 p.m. tomorrow for a practice drill. Residents sho___ leave t__ building dur___ fire dri___.",
+      "cevaplar": [
+       "should",
+       "the",
+       "during",
+       "drills"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "What should we do if the heater in our room is broken?",
+      "parcalar": [
+       "to the RA",
+       "report any problems",
+       "Residents should"
+      ],
+      "cevap": "Residents should report any problems to the RA."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Can I play music late at night in my room?",
+      "secenekler": [
+       "I played music at the party.",
+       "Residents should music late.",
+       "Not after 10 p.m. Residents should respect quiet hours.",
+       "The night was very quiet."
+      ],
+      "dogru": "C"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "Before you leave the computer lab, check your files. Make su__ that y__ save yo__ work.",
+      "cevaplar": [
+       "sure",
+       "you",
+       "your"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Any advice before I go to the exam?",
+      "parcalar": [
+       "you have your",
+       "Make sure",
+       "that",
+       "ID card"
+      ],
+      "cevap": "Make sure that you have your ID card."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "We're leaving for the weekend. Anything to remember?",
+      "secenekler": [
+       "The windows are big.",
+       "Make sure the weekend.",
+       "Sure, I left last weekend.",
+       "Make sure that the windows are closed."
+      ],
+      "dogru": "D"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "Make sure that your door is locked every time you leave your room.",
+    "metin": "Last mo___, three lap____ were sto___ from unlo____ rooms. Qu___ hours a__ from 10 p.m. t_ 8 a.m. on weekn_____. Questions? Ta__ to yo__ floor's Resident Assistant (RA).",
+    "cevaplar": [
+     "month",
+     "laptops",
+     "stolen",
+     "unlocked",
+     "Quiet",
+     "are",
+     "to",
+     "weeknights",
+     "Talk",
+     "your"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "resident",
+     "guest",
+     "sign in",
+     "shared kitchen",
+     "quiet hours",
+     "lounge",
+     "Resident Assistant (RA)",
+     "fire drill",
+     "technician",
+     "overnight"
+    ],
+    "kalip_notlari": [
+     "Starting next week,",
+     "Residents should",
+     "Make sure that"
+    ]
+   }
+  },
+  {
+   "no": 9,
+   "tur": "Akademik",
+   "seviye": "B1",
+   "baslik": "The Oldest Cave Paintings",
+   "konu": "En eski mağara resimleri",
+   "alan": "Sanat tarihi",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "For a long time, scientists believed that the oldest art in the world was in Europe. Famous caves such as Lascaux in France contain beautiful paintings of horses, bulls and deer. These paintings were made during the last Ice Age, and some images in Chauvet, another French cave, are more than 30,000 years old.",
+     "However, discoveries in Indonesia have changed this picture. On the island of Sulawesi, researchers found a painting of a wild pig. This painting dates back to the last Ice Age too, but it is at least 45,000 years old. What makes it unique is not only its age but also its skill: the artist showed the animal's shape and hair with care, using red and dark colors.",
+     "Why did early humans make these paintings? It is thought that the images had a special meaning, perhaps connected to hunting, stories or beliefs. Because many paintings are deep inside dark caves, they were probably not just decoration. We may never know the full answer, but these images show that humans were creating art much earlier, and in more places, than people once believed."
+    ],
+    "kelime_sayisi": 183,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, what was found on Sulawesi?",
+      "secenekler": [
+       "A painting of horses and bulls",
+       "A painting of a wild pig at least 45,000 years old",
+       "The oldest stone tools in the world",
+       "A cave with no paintings"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"decoration\" in the passage is closest in meaning to",
+      "secenekler": [
+       "a written story",
+       "a kind of hunting tool",
+       "something added to make a place look nice",
+       "a religious leader"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Fikirler arası ilişki",
+      "soru": "How did the discovery in Indonesia affect earlier ideas?",
+      "secenekler": [
+       "It supported the idea that the oldest art is in Europe.",
+       "It showed that the paintings were decoration.",
+       "It proved that Lascaux is older than Chauvet.",
+       "It showed that early art was not only in Europe."
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred from the fact that many paintings are deep inside caves?",
+      "secenekler": [
+       "The paintings were probably important to the artists.",
+       "People lived only deep inside caves.",
+       "The artists did not want anyone to find them.",
+       "The caves were warmer inside."
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "What is the main purpose of the passage?",
+      "secenekler": [
+       "To describe how to visit Lascaux",
+       "To explain new ideas about the age and meaning of early cave art",
+       "To compare horses and pigs",
+       "To argue that cave art is not real art"
+      ],
+      "dogru": "B"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 25,
+     "kalip": "This painting dates back to",
+     "anlam": "Bu resim ...e uzanır",
+     "kural": "\"date back to + zaman\" bir şeyin ne kadar eski olduğunu söyler; geniş zamanla kullanılır (dated back değil, dates back). Bir yıl sayısıyla: dates back to 1500 BCE. \"... years ago\" ile birlikte kullanmak yerine: is 40,000 years old.",
+     "alternatif": "This painting was made in the Stone Age.",
+     "yapraklar": [
+      {
+       "kelime": "the Stone Age",
+       "turkce": "Bu resim Taş Devri'ne uzanır.",
+       "tam": "This painting dates back to the Stone Age."
+      },
+      {
+       "kelime": "the last Ice Age",
+       "turkce": "Bu resim son Buzul Çağı'na uzanır.",
+       "tam": "This painting dates back to the last Ice Age."
+      },
+      {
+       "kelime": "around 15,000 BCE",
+       "turkce": "Bu resim MÖ 15.000 civarına uzanır.",
+       "tam": "This painting dates back to around 15,000 BCE."
+      },
+      {
+       "kelime": "the Bronze Age",
+       "turkce": "Bu resim Tunç Çağı'na uzanır.",
+       "tam": "This painting dates back to the Bronze Age."
+      },
+      {
+       "kelime": "ancient Egypt",
+       "turkce": "Bu resim Antik Mısır'a uzanır.",
+       "tam": "This painting dates back to ancient Egypt."
+      },
+      {
+       "kelime": "the Roman period",
+       "turkce": "Bu resim Roma dönemine uzanır.",
+       "tam": "This painting dates back to the Roman period."
+      },
+      {
+       "kelime": "the Middle Ages",
+       "turkce": "Bu resim Orta Çağ'a uzanır.",
+       "tam": "This painting dates back to the Middle Ages."
+      },
+      {
+       "kelime": "the 12th century",
+       "turkce": "Bu resim 12. yüzyıla uzanır.",
+       "tam": "This painting dates back to the 12th century."
+      }
+     ]
+    },
+    {
+     "no": 26,
+     "kalip": "It is thought that",
+     "anlam": "... olduğu düşünülmektedir",
+     "kural": "Kesin olmayan, yaygın bir görüşü kişisiz anlatır (edilgen). Arkasından tam cümle gelir. Benzerleri: It is believed that ..., It is said that ... TOEFL'da bu cümleden sonra gelen bilgi \"kesin\" diye sunulursa o seçenek yanlıştır.",
+     "alternatif": "People think that the paintings had a meaning.",
+     "yapraklar": [
+      {
+       "kelime": "the paintings had a meaning",
+       "turkce": "Resimlerin bir anlamı olduğu düşünülmektedir.",
+       "tam": "It is thought that the paintings had a meaning."
+      },
+      {
+       "kelime": "the cave was used for ceremonies",
+       "turkce": "Mağaranın törenler için kullanıldığı düşünülmektedir.",
+       "tam": "It is thought that the cave was used for ceremonies."
+      },
+      {
+       "kelime": "the artists were hunters",
+       "turkce": "Sanatçıların avcı olduğu düşünülmektedir.",
+       "tam": "It is thought that the artists were hunters."
+      },
+      {
+       "kelime": "the city was built by farmers",
+       "turkce": "Şehrin çiftçiler tarafından kurulduğu düşünülmektedir.",
+       "tam": "It is thought that the city was built by farmers."
+      },
+      {
+       "kelime": "the statue shows a queen",
+       "turkce": "Heykelin bir kraliçeyi gösterdiği düşünülmektedir.",
+       "tam": "It is thought that the statue shows a queen."
+      },
+      {
+       "kelime": "the tools were used for cooking",
+       "turkce": "Aletlerin yemek pişirmek için kullanıldığı düşünülmektedir.",
+       "tam": "It is thought that the tools were used for cooking."
+      },
+      {
+       "kelime": "the wall protected the town",
+       "turkce": "Duvarın kasabayı koruduğu düşünülmektedir.",
+       "tam": "It is thought that the wall protected the town."
+      },
+      {
+       "kelime": "the songs told old stories",
+       "turkce": "Şarkıların eski hikâyeler anlattığı düşünülmektedir.",
+       "tam": "It is thought that the songs told old stories."
+      }
+     ]
+    },
+    {
+     "no": 27,
+     "kalip": "What makes it unique is",
+     "anlam": "Onu eşsiz kılan şey ...dır",
+     "kural": "Vurgu cümlesi (cleft): What makes it unique is + isim / -ing / that-cümlesi. Dikkat: \"is\" tekildir: What makes it unique is its colors. Konuşmada bir şeyi tanıtırken ve mülakatta etkileyici bir cevap verirken kullanılır.",
+     "alternatif": "Its color is what makes it special.",
+     "yapraklar": [
+      {
+       "kelime": "its age",
+       "turkce": "Onu eşsiz kılan şey yaşıdır.",
+       "tam": "What makes it unique is its age."
+      },
+      {
+       "kelime": "its bright color",
+       "turkce": "Onu eşsiz kılan şey parlak rengidir.",
+       "tam": "What makes it unique is its bright color."
+      },
+      {
+       "kelime": "its huge size",
+       "turkce": "Onu eşsiz kılan şey devasa boyutudur.",
+       "tam": "What makes it unique is its huge size."
+      },
+      {
+       "kelime": "the artist's skill",
+       "turkce": "Onu eşsiz kılan şey sanatçının ustalığıdır.",
+       "tam": "What makes it unique is the artist's skill."
+      },
+      {
+       "kelime": "its location deep inside the cave",
+       "turkce": "Onu eşsiz kılan şey mağaranın derinliklerindeki konumudur.",
+       "tam": "What makes it unique is its location deep inside the cave."
+      },
+      {
+       "kelime": "the way it tells a story",
+       "turkce": "Onu eşsiz kılan şey bir hikâye anlatma biçimidir.",
+       "tam": "What makes it unique is the way it tells a story."
+      },
+      {
+       "kelime": "its simple design",
+       "turkce": "Onu eşsiz kılan şey sade tasarımıdır.",
+       "tam": "What makes it unique is its simple design."
+      },
+      {
+       "kelime": "the materials used",
+       "turkce": "Onu eşsiz kılan şey kullanılan malzemelerdir.",
+       "tam": "What makes it unique is the materials used."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (arkeoloji)",
+    "metin": [
+     "So how do scientists know that a painting is forty-five thousand years old? You can't just look at it and guess.",
+     "In many caves, water slowly leaves very thin layers of mineral on the walls. Sometimes these layers grow on top of a painting. Scientists can measure tiny amounts of uranium in the mineral layer and calculate when it formed. Because the layer is on top of the paint, the painting must be older. In other words, the date is a minimum age.",
+     "What makes this method useful is that it does not damage much of the painting. Only a very small sample is taken from the mineral crust. And it is thought that some paintings may be even older than these dates, because the mineral layers could have formed long after the artist worked."
+    ],
+    "kelime_sayisi": 136,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "How cave paintings were made",
+       "Which colors early artists used",
+       "Why some caves are closed",
+       "How scientists find the age of cave paintings"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, what do scientists measure?",
+      "secenekler": [
+       "Tiny amounts of uranium in a mineral layer",
+       "The colors in the painting",
+       "The temperature of the cave",
+       "The size of the animals painted"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor say the date is a \"minimum age\"?",
+      "secenekler": [
+       "Because the paint is very new",
+       "Because the mineral layer formed after the painting",
+       "Because scientists are not sure about the method",
+       "Because the cave is small"
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What does the professor imply about the Sulawesi painting?",
+      "secenekler": [
+       "It was painted on a mineral layer.",
+       "It is definitely younger than reported.",
+       "It may be older than 45,000 years.",
+       "It cannot be dated."
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Do you enjoy visiting museums or art galleries? Why or why not?",
+     "Tell me about a piece of art, a building or a photo that you find special.",
+     "Do you think art from thousands of years ago is still important today? Why?",
+     "Some people say that anyone can be an artist. Do you agree? Explain."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Kim: Early humans made art long before they had writing, which suggests art is a basic human need. Yet many schools are reducing art classes to make more time for science and mathematics. Should art be as important as science in schools? Why or why not?",
+     "ogrenci1": "Nora: Yes. Art teaches creativity and helps students express feelings. Many inventors and engineers say drawing helped them think. Removing art makes school boring and stressful.",
+     "ogrenci2": "Ali: I understand, but jobs today need science and math skills. Students can do art as a hobby after school, but they can't easily learn advanced math on their own.",
+     "model": "I believe art should be almost as important as science in schools. The oldest cave paintings show that people needed art even before they had writing. What makes art unique is that it teaches students to see problems in new ways. For example, in my school, a design class helped me plan a science project poster that won a prize. It is thought that creative thinking also helps in fields like engineering. However, Ali makes a fair point about jobs. Schools do not need equal hours for every subject, but they should keep at least one weekly art class and include creative projects inside science lessons."
+    },
+    "model_kelime": 106
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "The colors on this wall are still bright. This pain____ dates ba__ to t__ last I__ Age.",
+      "cevaplar": [
+       "painting",
+       "back",
+       "the",
+       "Ice"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "How old is this painting of a knight?",
+      "parcalar": [
+       "Middle",
+       "Ages",
+       "the",
+       "back to",
+       "This painting dates"
+      ],
+      "cevap": "This painting dates back to the Middle Ages."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Is this mosaic very old?",
+      "secenekler": [
+       "The mosaic is very colorful.",
+       "Yes, it dated back to tomorrow.",
+       "Yes, this painting dates back to the Roman period.",
+       "I date my paintings every year."
+      ],
+      "dogru": "C"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "Nobody knows exactly who made these stone figures. It i_ thought th__ the sta___ shows a qu___.",
+      "cevaplar": [
+       "is",
+       "that",
+       "statue",
+       "queen"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why are there so many hand prints inside the cave?",
+      "parcalar": [
+       "used for ceremonies",
+       "thought that",
+       "the cave was",
+       "It is"
+      ],
+      "cevap": "It is thought that the cave was used for ceremonies."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Do we know what these marks mean?",
+      "secenekler": [
+       "I thought about it yesterday.",
+       "It is thought me the marks.",
+       "These marks are on the wall.",
+       "Not exactly, but it is thought that they told old stories."
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "There are thousands of old paintings in the world. What ma___ it uni___ is i__ age.",
+      "cevaplar": [
+       "makes",
+       "unique",
+       "its"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why is that small museum so famous?",
+      "parcalar": [
+       "unique is",
+       "skill",
+       "What makes it",
+       "the",
+       "artist's"
+      ],
+      "cevap": "What makes it unique is the artist's skill."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "What's special about this painting?",
+      "secenekler": [
+       "What makes it unique is the way it tells a story.",
+       "What makes it unique are special.",
+       "It's a painting of a horse.",
+       "I make paintings every weekend."
+      ],
+      "dogru": "A"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "However, discoveries in Indonesia have changed this picture.",
+    "metin": "On t__ island o_ Sulawesi, resea______ found a pain____ of a wi__ pig. Th__ painting da___ back t_ the la__ Ice A__ too, but it is at least 45,000 years old. What makes it unique is not only its age but also its skill: the artist showed the animal's shape and hair with care, using red and dark colors.",
+    "cevaplar": [
+     "the",
+     "of",
+     "researchers",
+     "painting",
+     "wild",
+     "This",
+     "dates",
+     "to",
+     "last",
+     "Age"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "cave painting",
+     "discovery",
+     "Ice Age",
+     "image",
+     "decoration",
+     "belief",
+     "mineral layer",
+     "sample",
+     "minimum age",
+     "skill"
+    ],
+    "kalip_notlari": [
+     "This painting dates back to",
+     "It is thought that",
+     "What makes it unique is"
+    ]
+   }
+  },
+  {
+   "no": 10,
+   "tur": "Akademik",
+   "seviye": "B2",
+   "baslik": "Coral Reefs in Danger",
+   "konu": "Tehlikedeki mercan resifleri",
+   "alan": "Ekoloji",
+   "oku": {
+    "tur": "Akademik parça",
+    "metin": [
+     "Coral reefs cover less than one percent of the ocean floor, yet they are among the richest ecosystems on Earth. Australia's Great Barrier Reef is the largest example. The reef is home to thousands of species of fish, crabs, sea turtles and other animals, which is why reefs are often called the rainforests of the sea.",
+     "Although corals look like rocks or plants, they are actually animals. Most reef-building corals live together with tiny algae that grow inside their bodies. The algae use sunlight to produce food, which they share with the coral, and they also give the coral its bright colors. This partnership has a weakness, however: coral is highly sensitive to changes in temperature. When the water stays too warm for several weeks, the coral pushes out the algae and turns white, a process called bleaching.",
+     "Today, coral is threatened by rising ocean temperatures, as well as by pollution and overfishing. Bleached corals are not dead, and they can recover if the water cools down in time. If high temperatures last too long, however, the corals starve and die."
+    ],
+    "kelime_sayisi": 182,
+    "sorular": [
+     {
+      "tip": "Bilgi",
+      "soru": "According to the passage, what do the algae give the coral?",
+      "secenekler": [
+       "Protection from fish",
+       "A hard skeleton",
+       "Food and color",
+       "Cooler water"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Bağlamda kelime",
+      "soru": "The word \"partnership\" in the passage is closest in meaning to",
+      "secenekler": [
+       "a competition",
+       "a group of fish",
+       "a kind of disease",
+       "a relationship that helps both sides"
+      ],
+      "dogru": "D"
+     },
+     {
+      "tip": "Olumsuz bilgi",
+      "soru": "All of the following are mentioned as threats to reefs EXCEPT",
+      "secenekler": [
+       "tourism",
+       "pollution",
+       "overfishing",
+       "rising temperatures"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Çıkarım",
+      "soru": "What can be inferred about a reef that bleached last summer but is colorful again now?",
+      "secenekler": [
+       "The corals were replaced by plants.",
+       "The algae returned after the water cooled.",
+       "The reef was never bleached.",
+       "All the fish left the reef."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Amaç",
+      "soru": "Why does the author compare reefs to rainforests?",
+      "secenekler": [
+       "To argue that rainforests are more important",
+       "To explain that reefs contain trees",
+       "To show that both are very rich in life",
+       "To describe the color of reefs"
+      ],
+      "dogru": "C"
+     }
+    ]
+   },
+   "flowers": [
+    {
+     "no": 28,
+     "kalip": "The reef is home to",
+     "anlam": "Resif ...e ev sahipliği yapar",
+     "kural": "\"be home to + isim\" bir yerde neler yaşadığını ya da bulunduğunu anlatır; özne yerdir. Şehirler için de kullanılır: Istanbul is home to many museums. TOEFL ekoloji parçalarının ilk paragrafında çok sık çıkar.",
+     "alternatif": "Thousands of fish species live on the reef.",
+     "yapraklar": [
+      {
+       "kelime": "thousands of fish species",
+       "turkce": "Resif binlerce balık türüne ev sahipliği yapar.",
+       "tam": "The reef is home to thousands of fish species."
+      },
+      {
+       "kelime": "many sea turtles",
+       "turkce": "Resif birçok deniz kaplumbağasına ev sahipliği yapar.",
+       "tam": "The reef is home to many sea turtles."
+      },
+      {
+       "kelime": "colorful crabs",
+       "turkce": "Resif rengârenk yengeçlere ev sahipliği yapar.",
+       "tam": "The reef is home to colorful crabs."
+      },
+      {
+       "kelime": "small sharks",
+       "turkce": "Resif küçük köpekbalıklarına ev sahipliği yapar.",
+       "tam": "The reef is home to small sharks."
+      },
+      {
+       "kelime": "giant clams",
+       "turkce": "Resif dev istiridyelere ev sahipliği yapar.",
+       "tam": "The reef is home to giant clams."
+      },
+      {
+       "kelime": "rare kinds of sponges",
+       "turkce": "Resif nadir sünger türlerine ev sahipliği yapar.",
+       "tam": "The reef is home to rare kinds of sponges."
+      },
+      {
+       "kelime": "clever octopuses",
+       "turkce": "Resif zeki ahtapotlara ev sahipliği yapar.",
+       "tam": "The reef is home to clever octopuses."
+      },
+      {
+       "kelime": "tiny cleaner shrimp",
+       "turkce": "Resif küçük temizlikçi karideslere ev sahipliği yapar.",
+       "tam": "The reef is home to tiny cleaner shrimp."
+      }
+     ]
+    },
+    {
+     "no": 29,
+     "kalip": "Coral is threatened by",
+     "anlam": "Mercan ... tarafından tehdit edilir",
+     "kural": "\"be threatened by + isim\" bir tehlikenin kaynağını gösterir (edilgen). Etken hâli: Rising temperatures threaten coral. Benzerleri: be at risk from, be in danger from. TOEFL'da \"EXCEPT\" sorusu bu tür tehditler listesinden gelir; listeyi dikkatli oku.",
+     "alternatif": "Rising temperatures threaten coral.",
+     "yapraklar": [
+      {
+       "kelime": "rising temperatures",
+       "turkce": "Mercan yükselen sıcaklıklar tarafından tehdit edilir.",
+       "tam": "Coral is threatened by rising temperatures."
+      },
+      {
+       "kelime": "pollution from farms",
+       "turkce": "Mercan tarımdan gelen kirlilik tarafından tehdit edilir.",
+       "tam": "Coral is threatened by pollution from farms."
+      },
+      {
+       "kelime": "overfishing",
+       "turkce": "Mercan aşırı avlanma tarafından tehdit edilir.",
+       "tam": "Coral is threatened by overfishing."
+      },
+      {
+       "kelime": "plastic waste",
+       "turkce": "Mercan plastik atıklar tarafından tehdit edilir.",
+       "tam": "Coral is threatened by plastic waste."
+      },
+      {
+       "kelime": "coastal construction",
+       "turkce": "Mercan kıyı inşaatları tarafından tehdit edilir.",
+       "tam": "Coral is threatened by coastal construction."
+      },
+      {
+       "kelime": "careless divers",
+       "turkce": "Mercan dikkatsiz dalgıçlar tarafından tehdit edilir.",
+       "tam": "Coral is threatened by careless divers."
+      },
+      {
+       "kelime": "strong storms",
+       "turkce": "Mercan güçlü fırtınalar tarafından tehdit edilir.",
+       "tam": "Coral is threatened by strong storms."
+      },
+      {
+       "kelime": "ocean acidification",
+       "turkce": "Mercan okyanus asitlenmesi tarafından tehdit edilir.",
+       "tam": "Coral is threatened by ocean acidification."
+      }
+     ]
+    },
+    {
+     "no": 30,
+     "kalip": "Coral is highly sensitive to",
+     "anlam": "Mercan ...e karşı çok hassastır",
+     "kural": "\"be sensitive to + isim\" bir şeyin küçük değişikliklerden kolayca etkilendiğini anlatır. highly = çok (zarf). Dikkat: sensitive (hassas) ile sensible (mantıklı) farklıdır. Akademik metinlerde canlılar ve aletler için sık kullanılır.",
+     "alternatif": "Coral reacts strongly to changes in temperature.",
+     "yapraklar": [
+      {
+       "kelime": "changes in temperature",
+       "turkce": "Mercan sıcaklık değişikliklerine karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to changes in temperature."
+      },
+      {
+       "kelime": "strong sunlight",
+       "turkce": "Mercan güçlü güneş ışığına karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to strong sunlight."
+      },
+      {
+       "kelime": "pollution",
+       "turkce": "Mercan kirliliğe karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to pollution."
+      },
+      {
+       "kelime": "mud in the water",
+       "turkce": "Mercan sudaki çamura karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to mud in the water."
+      },
+      {
+       "kelime": "changes in salt levels",
+       "turkce": "Mercan tuz seviyesindeki değişikliklere karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to changes in salt levels."
+      },
+      {
+       "kelime": "some sunscreen chemicals",
+       "turkce": "Mercan bazı güneş kremi kimyasallarına karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to some sunscreen chemicals."
+      },
+      {
+       "kelime": "being touched",
+       "turkce": "Mercan dokunulmaya karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to being touched."
+      },
+      {
+       "kelime": "poor water quality",
+       "turkce": "Mercan kötü su kalitesine karşı çok hassastır.",
+       "tam": "Coral is highly sensitive to poor water quality."
+      }
+     ]
+    }
+   ],
+   "dinle": {
+    "tur": "Akademik ders",
+    "konusmaci": "Profesör (deniz biyolojisi)",
+    "metin": [
+     "We've seen that bleaching can kill reefs. So, the obvious question is: can we help reefs recover? Scientists are trying several approaches.",
+     "One approach is coral gardening. Researchers break off small pieces of healthy coral and grow them in underwater nurseries, often hanging from simple frames. After several months, the pieces are big enough to be planted back on damaged reefs.",
+     "Another approach is to look for tougher corals. Some colonies survive heat waves that kill their neighbors. Scientists study these survivors and try to grow more of them. But I want to be clear: these projects can only help a small area. Reefs will remain threatened by rising temperatures unless the oceans stop warming. Restoration buys time; it isn't a cure."
+    ],
+    "kelime_sayisi": 122,
+    "sorular": [
+     {
+      "tip": "Ana fikir",
+      "soru": "What is the talk mainly about?",
+      "secenekler": [
+       "Ways scientists are trying to help reefs recover",
+       "Why coral turns white",
+       "How to become a diver",
+       "The history of a famous reef"
+      ],
+      "dogru": "A"
+     },
+     {
+      "tip": "Ayrıntı",
+      "soru": "According to the professor, what happens in coral gardening?",
+      "secenekler": [
+       "Scientists paint corals.",
+       "Small pieces of coral are grown in nurseries and planted on reefs.",
+       "Fish are moved to new reefs.",
+       "Algae are removed from corals."
+      ],
+      "dogru": "B"
+     },
+     {
+      "tip": "Düzen ve amaç",
+      "soru": "Why does the professor say restoration \"buys time\"?",
+      "secenekler": [
+       "To show it is very expensive",
+       "To suggest that reefs can be sold",
+       "To stress that it helps but does not solve the main problem",
+       "To explain how fast coral grows"
+      ],
+      "dogru": "C"
+     },
+     {
+      "tip": "Konuşmacının tutumu",
+      "soru": "What is the professor's attitude toward coral restoration?",
+      "secenekler": [
+       "Completely negative",
+       "Certain it will save all reefs",
+       "Uninterested",
+       "Hopeful but realistic"
+      ],
+      "dogru": "D"
+     }
+    ]
+   },
+   "gorev": {
+    "konus": [
+     "Have you ever been to the sea or a lake? What did you like about it?",
+     "What is one thing you do in your daily life to protect the environment?",
+     "Some people say tourists should not be allowed to swim near fragile reefs. What do you think?",
+     "Do you think young people today care more about the environment than older people? Explain."
+    ],
+    "yaz": {
+     "tur": "Akademik tartışma",
+     "profesor": "Dr. Silva: Protecting coral reefs requires action on climate change, pollution and overfishing. Some people say individual choices, such as using less plastic or choosing reef-safe sunscreen, matter most. Others argue that only governments and large companies can make a real difference. Who should be mainly responsible for protecting the environment, and why?",
+     "ogrenci1": "Mei: Individuals matter. If millions of people stop buying single-use plastic, companies will have to change. Every big change starts with small actions.",
+     "ogrenci2": "Tom: I think that's too optimistic. One factory pollutes more than a whole town of careful people. Governments need strict laws, and companies must follow them.",
+     "model": "In my view, governments and large companies must take the main responsibility, but individuals still play an important role. Coral is threatened by problems that are too big for one person, such as rising ocean temperatures and pollution from farms and factories. This means that strong laws, like limits on emissions and protected marine areas, are essential. However, I partly agree with Mei. When people change their habits, they also send a message to politicians and businesses. For example, after many customers complained, a supermarket in my city stopped using plastic bags. So the best approach is both: governments set the rules, and individuals push for them through their choices."
+    },
+    "model_kelime": 110
+   },
+   "soru_turu": [
+    {
+     "flower": 1,
+     "harf_tamamla": {
+      "metin": "The reef near the island is small but full of life. The re__ is ho__ to ma__ sea tur____.",
+      "cevaplar": [
+       "reef",
+       "home",
+       "many",
+       "turtles"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "What kind of animals can divers see there?",
+      "parcalar": [
+       "The reef is",
+       "fish species",
+       "thousands of",
+       "home to"
+      ],
+      "cevap": "The reef is home to thousands of fish species."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Why do so many divers visit that reef?",
+      "secenekler": [
+       "I visited my home last week.",
+       "Because the reef is home of turtle.",
+       "The divers have very nice boats.",
+       "Because the reef is home to many sea turtles."
+      ],
+      "dogru": "D"
+     }
+    },
+    {
+     "flower": 2,
+     "harf_tamamla": {
+      "metin": "The new hotel was built right next to the reef. Coral i_ threatened b_ coastal constr______.",
+      "cevaplar": [
+       "is",
+       "by",
+       "construction"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why are some reefs broken near popular diving spots?",
+      "parcalar": [
+       "Coral is",
+       "divers",
+       "careless",
+       "threatened by"
+      ],
+      "cevap": "Coral is threatened by careless divers."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "What's the biggest danger to reefs today?",
+      "secenekler": [
+       "Many scientists say coral is threatened by rising temperatures.",
+       "Coral is threatened with by rising.",
+       "The reef is a dangerous place to swim.",
+       "I'm threatened to dive today."
+      ],
+      "dogru": "A"
+     }
+    },
+    {
+     "flower": 3,
+     "harf_tamamla": {
+      "metin": "The guide asked us not to stand on the reef. Coral i_ highly sens_____ to be___ touched.",
+      "cevaplar": [
+       "is",
+       "sensitive",
+       "being"
+      ]
+     },
+     "cumle_kur": {
+      "soru": "Why do reefs suffer when rivers bring dirt into the sea?",
+      "parcalar": [
+       "sensitive to",
+       "Coral is highly",
+       "mud in",
+       "the water"
+      ],
+      "cevap": "Coral is highly sensitive to mud in the water."
+     },
+     "cevabi_sec": {
+      "sesli_soru": "Why did the coral turn white this summer?",
+      "secenekler": [
+       "Coral is highly sensible about summer.",
+       "Coral is highly sensitive to changes in temperature.",
+       "The summer was really long.",
+       "I'm sensitive to the sun too."
+      ],
+      "dogru": "B"
+     }
+    }
+   ],
+   "parca_turu": {
+    "acik_cumle": "Although corals look like rocks or plants, they are actually animals.",
+    "metin": "Most re__-building corals li__ together wi__ tiny al___ that gr__ inside th___ bodies. T__ algae u__ sunlight t_ produce fo__, which they share with the coral, and they also give the coral its bright colors. This partnership has a weakness, however: coral is highly sensitive to changes in temperature. When the water stays too warm for several weeks, the coral pushes out the algae and turns white, a process called bleaching.",
+    "cevaplar": [
+     "reef",
+     "live",
+     "with",
+     "algae",
+     "grow",
+     "their",
+     "The",
+     "use",
+     "to",
+     "food"
+    ]
+   },
+   "petek_defteri": {
+    "kelimeler": [
+     "ecosystem",
+     "species",
+     "algae",
+     "partnership",
+     "bleaching",
+     "recover",
+     "overfishing",
+     "restoration",
+     "nursery",
+     "acidification"
+    ],
+    "kalip_notlari": [
+     "The reef is home to",
+     "Coral is threatened by",
+     "Coral is highly sensitive to"
+    ]
+   }
+  }
+ ]
+}

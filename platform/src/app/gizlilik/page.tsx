@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "21 Aralık 2026";
+const GUNCELLEME = "22 Aralık 2026";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
 
@@ -134,11 +134,20 @@ export default function GizlilikSayfasi() {
           </li>
           <li>
             <b>Adım sayacı (kendi sayacımız):</b> kaç kişinin dil seçtiğini, ilk çiçeğe başlayıp bitirdiğini, kayıt
-            olduğunu, giriş yaptığını, ertesi gün geri geldiğini ve Kovan&apos;a ya da YDS Bahçesi&apos;ne ilk kez
-            girdiğini günlük toplam olarak sayarız. Sayaçta kim olduğun, e-posta adresin, hesap kimliğin, IP adresin ya
-            da cihaz kimliğin tutulmaz; yalnız &quot;bugün 12 kişi İspanyolca seçti&quot; gibi bir sayı artar. Siteye
-            bir reklam ya da paylaşım bağlantısıyla geldiysen bağlantıdaki kampanya etiketi (utm_source, utm_medium,
-            utm_campaign) cihazında saklanır ve yalnız kayıt sayısına kaynak olarak eklenir.
+            olduğunu, giriş yaptığını, ertesi gün geri geldiğini ve Kovan&apos;a, YDS Bahçesi&apos;ne ya da TOEFL
+            Bahçesi&apos;ne ilk kez girdiğini günlük toplam olarak sayarız. Sayaçta kim olduğun, e-posta adresin, hesap
+            kimliğin, IP adresin ya da cihaz kimliğin tutulmaz; yalnız &quot;bugün 12 kişi İspanyolca seçti&quot; gibi
+            bir sayı artar. Siteye bir reklam ya da paylaşım bağlantısıyla geldiysen bağlantıdaki kampanya etiketi
+            (utm_source, utm_medium, utm_campaign) cihazında saklanır ve yalnız kayıt sayısına kaynak olarak eklenir.
+          </li>
+          <li>
+            <b>Yapay zekâ geri bildirimi (yalnız TOEFL Bahçesi&apos;nde, girişliyken, düğmeye basarsan):</b> Görev
+            adımında &quot;Geri bildirim al&quot;a dokunduğunda yazdığın metin ya da konuşma tanımanın yazıya geçirdiği
+            cevabın, görevin metniyle birlikte Vercel AI Gateway üzerinden bir yapay zekâ modeline (Google Gemini)
+            gönderilir. Adın, e-posta adresin ya da hesap kimliğin gönderilmez; ses kaydı hiç gönderilmez ve alınmaz.
+            Metnini saklamayız ve kayıtlara yazmayız; yalnız günde kaç geri bildirim aldığını (en fazla 3 yazma, 3
+            konuşma) ve dönen tahmini bant aralığını ilerlemende tutarız. Geri bildirim bir tahmindir, resmi puan
+            değildir.
           </li>
           <li>
             <b>Cloudflare</b> (alan adı, güvenlik ve sayfa hızı ölçümü): istekler Cloudflare üzerinden geçer. Cloudflare

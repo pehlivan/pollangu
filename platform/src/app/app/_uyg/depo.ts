@@ -35,6 +35,13 @@ import { canlandir } from "@/lib/ogrenme/canlandirma";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { sinavBirlestir, sinavCoz, ydsFlowerBittiMi, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import {
+  parcaGuncelle,
+  toeflBirlestir,
+  toeflCoz,
+  type ParcaDurumu,
+  type ToeflIlerlemesi,
+} from "@/lib/sinav/toeflIlerleme";
+import {
   zorlukCevap,
   zorlukCikar,
   zorlukDoldur,
@@ -218,6 +225,38 @@ export const sinavGuncelle = (f: (s: SinavIlerlemesi) => SinavIlerlemesi) =>
 
 const bugunDizesi = () => gunDizesi(new Date());
 
+/**
+ * TOEFL Bahçesi ilerlemesini değiştirir. Yalnız `sinav.toefl` alanına dokunur: YDS, XP, seri, seviye,
+ * "Açılan çiçek", lig ve Kelime Bahçem değişmez.
+ */
+export const toeflGuncelle = (f: (s: ToeflIlerlemesi) => ToeflIlerlemesi) =>
+  guncelle((k) => ({ ...k, sinav: { ...k.sinav, toefl: f(k.sinav?.toefl ?? {}) } }));
+
+/** TOEFL Flower'ında doğru yaprak (yalnız TOEFL ilerlemesine). */
+export const toeflDogru = (anahtar: string) =>
+  toeflGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
+
+/** TOEFL Flower'ında cümlenin beceri sonucu (çiçek puanı); XP verilmez. */
+export const toeflCicekSonucu = (
+  sv: number,
+  kalip: KalipIskeleti,
+  ogeIndeksi: number,
+  beceri: Beceri,
+  sonuc: CumleSonucu,
+) =>
+  toeflGuncelle((s) => {
+    const p = sonucYaz(s.p, sv, kalip, ogeIndeksi, beceri, sonuc);
+    return p === s.p ? s : { ...s, p };
+  });
+
+/** TOEFL Parça durumu değişikliği (Oku/Dinle cevabı, görev, tur). */
+export const toeflParca = (no: number, f: (p: ParcaDurumu) => ParcaDurumu) =>
+  toeflGuncelle((s) => parcaGuncelle(s, no, f, bugunDizesi()));
+
+/** TOEFL Petek Defteri: Zorlandıklarım'a girer. */
+export const toeflZorluk = (ids: string[], k: ZorlukNedeni) =>
+  toeflGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
+
 /** Sınav Flower'ında doğru yaprak: yalnız sınav ilerlemesine yazılır (XP, seri, "Açılan çiçek" değişmez). */
 export const sinavDogru = (anahtar: string) =>
   sinavGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
@@ -337,6 +376,9 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
   let sinavYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
   let sonSinav = "";
   let sinavZsiz = false;
+  // TOEFL Bahçesi ayrı belgede. Kural yayında değilse okuma da reddedilir, yazıcı kurulmaz: ilerleme yerelde kalır.
+  let toeflYazici: ((veri: Record<string, unknown>) => Promise<void>) | null = null;
+  let sonToefl = "";
   /** Rozet belgesinde gönderilmeyen yeni alan katmanı (0: hepsi gider; kural yayında değilse artar). */
   let rozetKatman = 0;
 
@@ -431,6 +473,16 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
           }),
       );
     }
+    const toefl = JSON.stringify(oku().sinav?.toefl ?? {});
+    if (toeflYazici && toefl !== sonToefl && toefl !== "{}") {
+      sonToefl = toefl;
+      yazmalar.push(
+        toeflYazici(JSON.parse(toefl) as Record<string, unknown>).catch(() => {
+          // Reddedilirse (ör. kural henüz yayında değil) bu oturumda bir daha denenmez; uygulama sürer.
+          toeflYazici = null;
+        }),
+      );
+    }
     return Promise.all(yazmalar).then(() => {});
   };
   const degisti = () => {
@@ -482,7 +534,12 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     const bulutSinav = await getDoc(sinavBelge)
       .then((a) => (a.exists() ? sinavCoz(a.data()) : {}))
       .catch(() => null);
+    const toeflBelge = doc(firebaseDb(), "users", uid, "sinav", "toefl");
+    const bulutToefl = await getDoc(toeflBelge)
+      .then((a) => (a.exists() ? toeflCoz(a.data()) : {}))
+      .catch(() => null);
     if (bitti) return;
+    if (bulutToefl) toeflYazici = (veri) => setDoc(toeflBelge, veri);
     if (bulutSinav) sinavYazici = (veri) => setDoc(sinavBelge, veri);
     if (bulutRozet) rozetYazici = (veri) => setDoc(rozetBelge, veri);
     if (bulutLig) ligYazici = (veri) => setDoc(ligBelge, veri);
@@ -499,6 +556,10 @@ export function bulutaBaglan(uid: string, durum: (d: BulutDurumu) => void): () =
     if (bulutSinav && Object.keys(bulutSinav).length) {
       const yds = sinavBirlestir(yerel.sinav?.yds ?? {}, bulutSinav);
       birlesik.sinav = { ...birlesik.sinav, yds };
+    }
+    if (bulutToefl && Object.keys(bulutToefl).length) {
+      const toefl = toeflBirlestir(yerel.sinav?.toefl ?? {}, bulutToefl);
+      birlesik.sinav = { ...birlesik.sinav, toefl };
     }
     if (bulutLig && Object.keys(bulutLig).length && !yerel.lig?.a) birlesik.lig = { ...yerel.lig, ...bulutLig };
     sahipYaz(uid);

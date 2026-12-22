@@ -75,6 +75,17 @@ import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
 import { birKez, calistiBugun, cicekleriGor, olayGonder } from "@/lib/olcum/istemci";
 import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
+import {
+  ToeflBahcesi,
+  ToeflDinle,
+  ToeflFlower,
+  ToeflGorev,
+  ToeflOku,
+  ToeflParcaEkrani,
+  ToeflSoruTuru,
+} from "./ToeflBahcesi";
+import { toeflYukle } from "@/lib/sinav/toefl";
+import type { ToeflAdimi } from "@/lib/sinav/toeflIlerleme";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
 const HAZIR = new Set(["tr>en", "tr>es", "tr>de", "tr>fr", "tr>it", "tr>ar", "tr>ru", "en>tr"]);
@@ -127,6 +138,10 @@ type Ekran =
   | { ad: "ydsTur"; no: number; tur: number }
   | { ad: "ydsHasat" }
   | { ad: "ydsAv"; tur: number }
+  | { ad: "toefl" }
+  | { ad: "toeflParca"; no: number }
+  | { ad: "toeflAdim"; no: number; adim: Exclude<ToeflAdimi, "flower">; tur: number }
+  | { ad: "toeflFlower"; no: number; tur: number }
   | { ad: "defter" }
   | { ad: "zorlandiklarim" };
 
@@ -149,6 +164,10 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   ydsTur: "kovan",
   ydsHasat: "kovan",
   ydsAv: "kovan",
+  toefl: "kovan",
+  toeflParca: "kovan",
+  toeflAdim: "kovan",
+  toeflFlower: "kovan",
   defter: "kovan",
   zorlandiklarim: "kovan",
 };
@@ -201,15 +220,36 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const [yardim, setYardim] = useState(false);
   const [avatarSec, setAvatarSec] = useState(false);
   const [tur, setTur] = useState(0);
+  // TOEFL verisi Sınavlar ekranında doğrulanır; bozuksa satır "Yakında" kalır ve hata konsola yazılır.
+  const [toeflSaglam, setToeflSaglam] = useState(false);
+  const sinavlarAcik = ekranSecimi?.ad === "sinavlar";
+  useEffect(() => {
+    if (!sinavlarAcik || !ozellikAcik("toeflBahcesi")) return;
+    let iptal = false;
+    toeflYukle().then(
+      () => !iptal && setToeflSaglam(true),
+      (e) => console.error("TOEFL verisi yüklenemedi:", e),
+    );
+    return () => {
+      iptal = true;
+    };
+  }, [sinavlarAcik]);
   // Derin bağlantı /app?mod=kovan-yds: uygulama doğrudan YDS ana ekranında açılır (Kovan › Sınavlar › YDS).
   // Kayıt hazır olunca bir kez işlenip adresten silinir.
   useEffect(() => {
     if (!kayit) return;
     const adres = new URL(location.href);
-    if (adres.searchParams.get("mod") !== "kovan-yds") return;
+    const mod = adres.searchParams.get("mod");
+    if (mod !== "kovan-yds" && mod !== "kovan-toefl") return;
     adres.searchParams.delete("mod");
     history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
     // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
+    if (mod === "kovan-toefl") {
+      // TOEFL Bahçesi kapalıysa (anahtar) Sınavlar ekranı açılır.
+      if (ozellikAcik("toeflBahcesi")) birKez("toefl_ilk");
+      void Promise.resolve().then(() => setEkran({ ad: ozellikAcik("toeflBahcesi") ? "toefl" : "sinavlar" }));
+      return;
+    }
     birKez("yds_ilk");
     void Promise.resolve().then(() => setEkran({ ad: "yds" }));
   }, [kayit]);
@@ -355,6 +395,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     if (e.ad === "oyun") birKez("ilk_cicek_basladi", kayit.lang || "en");
     else if (e.ad === "kovan") birKez("kovan_ilk");
     else if (e.ad === "yds") birKez("yds_ilk");
+    else if (e.ad === "toefl") birKez("toefl_ilk");
     setEkran(e);
     window.scrollTo(0, 0);
   };
@@ -366,6 +407,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ydsGit = (ad: "ydsFlower" | "ydsTur", no: number, ogren?: boolean) => {
     setTur((t) => t + 1);
     git(ad === "ydsFlower" ? { ad, no, tur: tur + 1, ogren } : { ad, no, tur: tur + 1 });
+  };
+  // TOEFL: her adım ve Flower açılışı yeni bir tur (bileşen baştan kurulur).
+  const toeflAdim = (no: number, adim: ToeflAdimi) => {
+    setTur((t) => t + 1);
+    if (adim !== "flower") git({ ad: "toeflAdim", no, adim, tur: tur + 1 });
+  };
+  const toeflFlower = (no: number) => {
+    setTur((t) => t + 1);
+    git({ ad: "toeflFlower", no, tur: tur + 1 });
   };
   // Çeldirici Avı: her açılış yeni sorularla baştan kurulur.
   const avaCik = () => {
@@ -757,7 +807,64 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           </Suspense>
         );
       case "sinavlar":
-        return <SinavlarEkrani onGeri={() => git({ ad: "kovan" })} onYds={() => git({ ad: "yds" })} />;
+        return (
+          <SinavlarEkrani
+            onGeri={() => git({ ad: "kovan" })}
+            onYds={() => git({ ad: "yds" })}
+            onToefl={toeflSaglam ? () => git({ ad: "toefl" }) : undefined}
+          />
+        );
+      case "toefl":
+        return (
+          <Suspense fallback={<p className="sub">TOEFL Bahçesi hazırlanıyor…</p>}>
+            <ToeflBahcesi
+              kayit={kayit}
+              onGeri={() => git({ ad: "sinavlar" })}
+              onParca={(no) => git({ ad: "toeflParca", no })}
+            />
+          </Suspense>
+        );
+      case "toeflParca":
+        return (
+          <Suspense fallback={<p className="sub">Parça hazırlanıyor…</p>}>
+            <ToeflParcaEkrani
+              kayit={kayit}
+              no={ekran.no}
+              onGeri={() => git({ ad: "toefl" })}
+              onAdim={(a) => toeflAdim(ekran.no, a)}
+              onFlower={toeflFlower}
+            />
+          </Suspense>
+        );
+      case "toeflFlower": {
+        const parcaNo = Math.ceil(ekran.no / 3);
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+            <ToeflFlower
+              kayit={kayit}
+              no={ekran.no}
+              onTekrar={() => toeflFlower(ekran.no)}
+              onGeri={() => git({ ad: "toeflParca", no: parcaNo })}
+            />
+          </Suspense>
+        );
+      }
+      case "toeflAdim": {
+        const parcaya = () => git({ ad: "toeflParca", no: ekran.no });
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Hazırlanıyor…</p>}>
+            {ekran.adim === "oku" ? (
+              <ToeflOku no={ekran.no} onGeri={parcaya} onParca={parcaya} />
+            ) : ekran.adim === "dinle" ? (
+              <ToeflDinle no={ekran.no} onGeri={parcaya} onParca={parcaya} />
+            ) : ekran.adim === "gorev" ? (
+              <ToeflGorev kayit={kayit} no={ekran.no} girisli={!!hesap} onGeri={parcaya} onParca={parcaya} />
+            ) : (
+              <ToeflSoruTuru kayit={kayit} no={ekran.no} onGeri={parcaya} onBahce={() => git({ ad: "toefl" })} />
+            )}
+          </Suspense>
+        );
+      }
       case "yds":
         return (
           <Suspense fallback={<p className="sub">{tx("YDS Bahçesi hazırlanıyor…")}</p>}>

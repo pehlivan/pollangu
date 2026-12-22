@@ -632,6 +632,17 @@
 .pl-uyg .oyun2 .segm.uc-adim {
   grid-template-columns: repeat(3, 1fr);
 }
+/* TOEFL Flower: Öğren + dört beceri, 390 px'e sığsın. */
+.pl-uyg .oyun2 .segm.bes-adim {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+}
+.pl-uyg .oyun2 .segm.bes-adim button {
+  padding-inline: 0;
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
 .pl-uyg .kv-bant > div {
   text-align: left;
 }
@@ -1081,5 +1092,336 @@
     font-style: normal;
     font-weight: 700;
     color: #173f4a;
+  }
+}
+
+/* TOEFL Bahçesi (Kovan › Sınavlar) */
+.pl-uyg {
+  .tf-ekran .sb-kutu {
+    text-align: left;
+  }
+  .tf-ekran .sb-kutu > .eyebrow {
+    justify-self: start;
+  }
+  .tf-ekran > .segm {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+  .tf-not {
+    margin: 0;
+    text-align: center;
+  }
+  .tf-yakinda {
+    margin: 4px 0 0;
+    text-align: center;
+  }
+  .tf-adimlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tf-adimlar li {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef7f6;
+    color: #46636c;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .tf-adimlar li.tamam {
+    background: #dff1e9;
+    color: #24795a;
+  }
+  .tf-adimlar li.aktif {
+    background: #ffd23f;
+    color: #173f4a;
+  }
+  .tf-tahmin {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tf-tahmin li {
+    display: grid;
+    justify-items: center;
+    padding: 8px 4px;
+    border-radius: 14px;
+    background: #eef7f6;
+    font-size: 0.8rem;
+  }
+  .tf-tahmin b {
+    font-size: 1.4rem;
+    color: #173f4a;
+  }
+  .tf-parca-adimlari {
+    text-align: left;
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tf-parca-adimlari > li {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.92);
+    box-shadow: 0 6px 18px rgb(23 63 74 / 0.08);
+  }
+  .tf-parca-adimlari > li.aktif {
+    outline: 3px solid #ffd23f;
+  }
+  .tf-parca-adimlari > li.kilitli {
+    opacity: 0.6;
+  }
+  .tf-parca-adimlari > li.tamam .sb-durum {
+    background: #dff1e9;
+    color: #24795a;
+  }
+  .tf-adim-ust {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .tf-adim-ust .sb-satir-ic {
+    flex: 1;
+    min-width: 0;
+  }
+  .tf-parca-adimlari .sb-satir-ic small,
+  .tf-parca-adimlari .sb-satir-ic b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tf-flowerlar .sb-satir {
+    width: 100%;
+  }
+  .tf-adim-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 84px;
+    padding: 8px 14px;
+  }
+  .tf-flowerlar {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tf-flowerlar .sb-satir:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+  .tf-metin {
+    display: grid;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .tf-metin p {
+    margin: 0;
+  }
+  .tf-kim {
+    color: #12b3ae;
+  }
+  .tf-kalip {
+    padding: 0 3px;
+    border-radius: 6px;
+    background: #ffe9a6;
+    color: inherit;
+    font-weight: 700;
+  }
+  .tf-uyari {
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #fff4d6;
+  }
+  .tf-oynatici {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
+    background: #eef7f6;
+  }
+  .tf-konusan {
+    margin: 0;
+    font-weight: 800;
+    color: #173f4a;
+  }
+  .tf-ilerleme {
+    height: 8px;
+    border-radius: 999px;
+    background: #d8f7f3;
+    overflow: hidden;
+  }
+  .tf-ilerleme i {
+    display: block;
+    height: 100%;
+    background: #12b3ae;
+    transition: width 0.3s;
+  }
+  .tf-oynatici-dugmeler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tf-oynatici-dugmeler .btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+  .tf-oynatici-dugmeler .btn.on {
+    background: #ffd23f;
+  }
+  .tf-kucuk-btn {
+    justify-self: start;
+    width: auto;
+    padding: 6px 14px;
+  }
+  .tf-sure {
+    margin: 0;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #173f4a;
+  }
+  .tf-sure.az {
+    color: #d64b62;
+  }
+  .tf-yazi {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #d8f7f3;
+    border-radius: 14px;
+    background: #fff;
+    font: inherit;
+    resize: vertical;
+  }
+  .tf-yazi:focus {
+    outline: none;
+    border-color: #12b3ae;
+  }
+  .tf-duyulan {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f6fbfb;
+    min-height: 3em;
+  }
+  .tf-yaz-alt {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .tf-yaz-alt .tamam {
+    color: #24795a;
+    font-weight: 800;
+  }
+  .tf-tartisma {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f6fbfb;
+    font-size: 0.95rem;
+  }
+  .tf-tartisma p {
+    margin: 0;
+  }
+  .tf-model {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #eef7f6;
+  }
+  .tf-model p {
+    margin: 0;
+  }
+  .tf-liste {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 4px;
+  }
+  .tf-geri-bildirim p {
+    margin: 0;
+  }
+  .tf-geri-bildirim small {
+    font-weight: 800;
+    color: #46636c;
+  }
+  .tf-harf-metin {
+    margin: 0;
+    line-height: 2.2;
+    font-size: 1rem;
+  }
+  .tf-harf {
+    width: auto;
+    margin: 0 1px;
+    padding: 1px 4px;
+    border: 2px solid #bfeee9;
+    border-radius: 8px;
+    font: inherit;
+    font-family: ui-monospace, monospace;
+    background: #fff;
+  }
+  .tf-harf.dogru {
+    border-color: #2f9e6b;
+    background: #e5f6ec;
+  }
+  .tf-harf.yanlis {
+    border-color: #d64b62;
+    background: #fde8ec;
+  }
+  .tf-harf-dogru {
+    color: #24795a;
+    font-weight: 700;
+  }
+  .tf-cumle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 52px;
+    padding: 8px;
+    border: 2px dashed #bfeee9;
+    border-radius: 14px;
+  }
+  .tf-parcaciklar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tf-parcacik {
+    padding: 6px 12px;
+    border: 2px solid #d8f7f3;
+    border-radius: 999px;
+    background: #fff;
+    color: #173f4a;
+    font: inherit;
+    cursor: pointer;
+  }
+  .tf-parcacik.secili {
+    border-color: #12b3ae;
+    background: #e9fbf9;
+  }
+  .tf-sesli {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 2rem;
+  }
+  .tf-ozet-kutu {
+    font-weight: 800;
+    text-align: center;
   }
 }

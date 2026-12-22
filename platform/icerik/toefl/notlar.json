@@ -1,0 +1,335 @@
+{
+ "surum": 1,
+ "notlar": [
+  {
+   "no": 1,
+   "kalip": "This process is known as",
+   "kural": "*be known as*, bir süreci ya da olayı adlandırır: “… olarak bilinir”.",
+   "yapi": "This process / This + be + known as + isim",
+   "dikkat": [
+    "Edilgen yapıdır: *People know it as swarming* → *It is known as swarming*.",
+    "*known for* farklıdır: “… ile ünlü” (*The city is known for its beaches*)."
+   ],
+   "sinavda": "TOEFL okuma parçaları yeni bir terimi bu cümleyle tanıtır; bağlamda kelime sorusunun ipucu genellikle hemen yanındadır."
+  },
+  {
+   "no": 2,
+   "kalip": "The decision depends on",
+   "kural": "*depend on*, bir şeyin neye bağlı olduğunu söyler: “…e bağlıdır”.",
+   "yapi": "özne + depend(s) on + isim / how, what, whether + cümle",
+   "dikkat": [
+    "*depend to* ve *depend from* yanlıştır; edat her zaman *on*.",
+    "Konuşmada tek başına *It depends.* da kullanılır, ardından mutlaka bir örnek ver."
+   ],
+   "sinavda": "Mülakat sorularında *It depends on …* ile başlayıp iki durumu karşılaştırmak hazır bir cevap kalıbıdır."
+  },
+  {
+   "no": 3,
+   "kalip": "This allows them to",
+   "kural": "*allow + kişi + to + fiil*, Türkçedeki “-mesini sağlamak” yapısıdır.",
+   "yapi": "This / It + allows + them / us / people + to + fiil",
+   "dikkat": [
+    "*allow* tek başına fiilin -ing hâlini almaz kişiyle: *allows them to save*, *allows them saving* değil.",
+    "Benzerleri: *enable them to*, *make it possible for them to*."
+   ],
+   "sinavda": "Amaç ve işlev sorularının doğru seçeneği çoğu zaman bu yapıyla yazılır: *It allows the colony to …*"
+  },
+  {
+   "no": 4,
+   "kalip": "Please note that",
+   "kural": "*Please note that*, duyuru ve e-postalarda önemli bir kuralı vurgular.",
+   "yapi": "Please note that + özne + fiil",
+   "dikkat": [
+    "Arkasından tam cümle gelir: *Please note that the library closes at midnight*.",
+    "*Please be aware that* aynı anlamda, biraz daha resmîdir."
+   ],
+   "sinavda": "Günlük hayat metinlerinde (Read in Daily Life) sorulan kural çoğu zaman bu cümlenin içindedir."
+  },
+  {
+   "no": 5,
+   "kalip": "Students are required to",
+   "kural": "*be required to*, bir zorunluluğu resmî dille anlatır: “…mesi zorunludur”.",
+   "yapi": "Students / Residents + are required to + fiil",
+   "dikkat": [
+    "*are not required to* = gerekmiyor; *are not allowed to* = yasak. İkisini karıştırma.",
+    "Konuşma dilinde *must* ya da *have to* aynı anlamı verir."
+   ],
+   "sinavda": "Kampüs metinlerinde “öğrencinin ne yapması gerekiyor?” sorusunun cevabı bu cümledir."
+  },
+  {
+   "no": 6,
+   "kalip": "If you have any questions,",
+   "kural": "*If you have any questions,* duyuru ve e-postaların kapanış cümlesidir.",
+   "yapi": "If you have any questions, + emir / öneri (ask, email, please let me know)",
+   "dikkat": [
+    "*any* soru ve koşul cümlelerinde kullanılır: *some questions* değil, *any questions*.",
+    "Daha resmî biçim: *Should you have any questions, …*"
+   ],
+   "sinavda": "E-posta görevinde (Write an Email) metni kibarca bitirmenin en güvenli yolu: *If you have any questions, please let me know.*"
+  },
+  {
+   "no": 7,
+   "kalip": "A cave is formed when",
+   "kural": "*is formed when*, bir şeyin nasıl oluştuğunu anlatır: “… olduğunda oluşur”.",
+   "yapi": "A cave / It + is formed when + özne + fiil",
+   "dikkat": [
+    "Etken hâli de doğru: *A cave forms when water dissolves limestone*.",
+    "*when*'den sonra geniş zaman kullanılır, *will* gelmez."
+   ],
+   "sinavda": "Süreç anlatan akademik parçalar bu yapıyla başlar; “how does X form?” soruları buradan sorulur."
+  },
+  {
+   "no": 8,
+   "kalip": "Over thousands of years,",
+   "kural": "*Over thousands of years,* uzun zamana yayılan değişimi anlatır.",
+   "yapi": "Over thousands of years, + özne + fiil (geçmiş ya da geniş zaman)",
+   "dikkat": [
+    "Virgülü unutma; ardından tam cümle gelir.",
+    "Benzerleri: *Over time,*, *Gradually,* (yavaş yavaş)."
+   ],
+   "sinavda": "Fikirler arası ilişki sorularında “neden sonra ne oldu” sırası bu ifadeyle kurulur."
+  },
+  {
+   "no": 9,
+   "kalip": "This explains why",
+   "kural": "*This explains why*, önceki bilginin bir sonucu nasıl açıkladığını gösterir.",
+   "yapi": "This explains why + özne + fiil (düz cümle)",
+   "dikkat": [
+    "Soru düzeni kullanılmaz: *This explains why caves have rivers*, *why do caves have* değil.",
+    "*That is why …* konuşmada aynı işi görür."
+   ],
+   "sinavda": "Fikirler arası ilişki ve amaç sorularının anahtar cümlesidir; yazarın neden-sonuç bağını kurduğu yer burasıdır."
+  },
+  {
+   "no": 10,
+   "kalip": "One explanation is that",
+   "kural": "*One explanation is that*, bir olaya olası bir neden sunar.",
+   "yapi": "One explanation is that + özne + fiil",
+   "dikkat": [
+    "Kesinlik bildirmez; çoğu zaman *Another explanation is that …* ile devam eder.",
+    "*One of the explanation* değil, *One explanation* ya da *One of the explanations*."
+   ],
+   "sinavda": "Yazar birden çok görüş sunduğunda “Which is NOT mentioned?” tipi soru gelir; görüşleri ayrı ayrı işaretle."
+  },
+  {
+   "no": 11,
+   "kalip": "Studies have shown that",
+   "kural": "*Studies have shown that*, bir iddiayı araştırmaya dayandırır.",
+   "yapi": "Studies / Research + has / have shown that + özne + fiil",
+   "dikkat": [
+    "*Studies* çoğuldur, *have shown*; *Research* sayılamaz, *has shown*.",
+    "Uydurma rakam verme; genel bir iddia için bu cümle yeterlidir."
+   ],
+   "sinavda": "Akademik tartışma yazısında görüşünü desteklemenin en kısa yolu."
+  },
+  {
+   "no": 12,
+   "kalip": "This suggests that",
+   "kural": "*This suggests that*, bir bulgudan ölçülü bir sonuç çıkarır: “… olduğunu düşündürür”.",
+   "yapi": "This suggests that + özne + fiil",
+   "dikkat": [
+    "*suggest* burada “öneri” değil “işaret etmek” anlamındadır.",
+    "Kesin ifadeler (*proves*, *always*) TOEFL'da çoğu zaman yanlış seçenektir."
+   ],
+   "sinavda": "Çıkarım sorularının doğru seçeneği bu ölçülü dili taşır."
+  },
+  {
+   "no": 13,
+   "kalip": "I was wondering if",
+   "kural": "*I was wondering if*, kibar bir rica ya da soru açılışıdır.",
+   "yapi": "I was wondering if + I could / you could / there is …",
+   "dikkat": [
+    "Geçmiş zaman biçimi nezaket katar, anlam şimdiki zamandır.",
+    "Arkasından soru düzeni değil düz cümle gelir: *if you could sign*, *if could you sign* değil."
+   ],
+   "sinavda": "E-posta görevinde ve kampüs konuşmalarında öğrencinin isteği bu cümleyle başlar; “öğrenci ne istiyor?” sorusunun cevabı buradadır."
+  },
+  {
+   "no": 14,
+   "kalip": "Would it be possible to",
+   "kural": "*Would it be possible to*, resmî ve kibar bir izin ister.",
+   "yapi": "Would it be possible to + fiil (yalın)?",
+   "dikkat": [
+    "Fiil yalın hâlde gelir: *to take*, *to taking* değil.",
+    "Cevap genellikle *Yes, of course* ya da *I'm afraid …* olur."
+   ],
+   "sinavda": "Konuşma dinlemelerinde öğrencinin önerisi bu soruyla gelir, danışmanın tepkisi sorulur."
+  },
+  {
+   "no": 15,
+   "kalip": "I'm afraid",
+   "kural": "*I'm afraid*, kötü bir haberi kibarca verir; korku anlamı yoktur.",
+   "yapi": "I'm afraid (that) + özne + fiil / I'm afraid not.",
+   "dikkat": [
+    "*I'm afraid of …* başka bir anlamdır: “…den korkuyorum”.",
+    "Kısa cevaplar: *I'm afraid so.* (maalesef evet), *I'm afraid not.* (maalesef hayır)."
+   ],
+   "sinavda": "Kampüs konuşmalarında ret ya da sorun bu kalıpla gelir; dinleme sorusu çoğu zaman buradan çıkar."
+  },
+  {
+   "no": 16,
+   "kalip": "It was mainly used for",
+   "kural": "*It was mainly used for*, bir şeyin geçmişteki işlevini anlatır.",
+   "yapi": "It was mainly used for + isim / -ing",
+   "dikkat": [
+    "*be used for* (… için kullanılmak) ile *used to + fiil* (eskiden yapardı) farklıdır.",
+    "*mainly* = esas olarak; *only* kadar kesin değildir."
+   ],
+   "sinavda": "Tarih parçalarında yapıların ve araçların işlevi bu kalıpla sorulur."
+  },
+  {
+   "no": 17,
+   "kalip": "Merchants would often",
+   "kural": "*would + fiil*, geçmişte tekrar eden alışkanlıkları anlatır: “…rdı”.",
+   "yapi": "Merchants / They + would (often) + fiil",
+   "dikkat": [
+    "Yalnız tekrarlanan eylemler için: *would travel*; durumlar için *used to be* kullanılır.",
+    "*would often* doğal sıradır; *often would* daha az kullanılır."
+   ],
+   "sinavda": "Tarih ve kültür parçalarında “insanlar genelde ne yapardı” sorusunun cevabı bu cümlededir."
+  },
+  {
+   "no": 18,
+   "kalip": "As trade grew,",
+   "kural": "*As trade grew,* iki şeyin birlikte değiştiğini anlatır: “-dikçe”.",
+   "yapi": "As + özne + fiil, + sonuç cümlesi",
+   "dikkat": [
+    "*As* burada “-dikçe” anlamındadır, “çünkü” anlamına da gelebilir; bağlama bak.",
+    "Benzeri: *The more trade grew, the richer cities became.*"
+   ],
+   "sinavda": "Neden-sonuç sorularının cevabı virgülden sonraki kısımdır."
+  },
+  {
+   "no": 19,
+   "kalip": "This is caused by",
+   "kural": "*be caused by*, bir olayın nedenini sonradan söyler (edilgen).",
+   "yapi": "This / It + is caused by + isim",
+   "dikkat": [
+    "*by*'dan sonra isim gelir: *caused by the rain*, *caused by it rains* değil.",
+    "Etken hâli: *The Moon's position causes this.*"
+   ],
+   "sinavda": "Bilgi sorularının cevabı çoğu zaman *by*'dan sonraki isimdir."
+  },
+  {
+   "no": 20,
+   "kalip": "This means that",
+   "kural": "*This means that*, bir bilginin sonucunu açıklar: “Bu, … demektir”.",
+   "yapi": "This means that + özne + fiil",
+   "dikkat": [
+    "*It means to …* farklıdır: “… niyetinde olmak”.",
+    "Konuşma görevinde bir örneği yorumlamanın en kolay yolu."
+   ],
+   "sinavda": "Okumada bir rakamın ya da olgunun “ne anlama geldiği” soruları bu cümleyle cevaplanır."
+  },
+  {
+   "no": 21,
+   "kalip": "In other words,",
+   "kural": "*In other words,* az önceki fikri daha basit söyler; yeni bilgi eklemez.",
+   "yapi": "In other words, + tam cümle",
+   "dikkat": [
+    "Virgül kullanılır; ardından tam cümle gelir.",
+    "Benzerleri: *That is to say,*, *Put simply,*"
+   ],
+   "sinavda": "Zor bir cümlenin anahtarı *In other words*'ten sonra gelir; paraphrase soruları buradan çıkar."
+  },
+  {
+   "no": 22,
+   "kalip": "Starting next week,",
+   "kural": "*Starting next week,* bir değişikliğin ne zaman başladığını söyler.",
+   "yapi": "Starting + zaman, + will / must + fiil",
+   "dikkat": [
+    "Benzerleri: *Starting on Monday,*, *As of January 1,*",
+    "Ardından genellikle gelecek zaman ya da zorunluluk gelir."
+   ],
+   "sinavda": "Duyurularda “ne zaman değişiyor?” sorusunun cevabıdır; tarihleri dikkatli oku."
+  },
+  {
+   "no": 23,
+   "kalip": "Residents should",
+   "kural": "*should + fiil*, beklenen davranışı ya da tavsiyeyi bildirir.",
+   "yapi": "Residents / Students + should + fiil",
+   "dikkat": [
+    "*must* kadar sert değildir; olumsuzu *shouldn't*.",
+    "*should to* yanlıştır; *should* yalın fiil alır."
+   ],
+   "sinavda": "Kural listelerinde ve e-posta görevinde öneri sunarken kullanılır."
+  },
+  {
+   "no": 24,
+   "kalip": "Make sure that",
+   "kural": "*Make sure that*, kibar ama açık bir uyarı ya da talimattır.",
+   "yapi": "Make sure (that) + özne + fiil",
+   "dikkat": [
+    "*that* konuşmada çoğu zaman düşer: *Make sure your door is locked.*",
+    "Geçmişte: *I made sure that …*"
+   ],
+   "sinavda": "Duyurularda uyarı cümlesi budur; “öğrenciler ne yapmalı?” sorusunun cevabıdır."
+  },
+  {
+   "no": 25,
+   "kalip": "This painting dates back to",
+   "kural": "*date back to*, bir şeyin ne kadar eski olduğunu söyler: “…e uzanır”.",
+   "yapi": "This painting / It + dates back to + dönem / yıl",
+   "dikkat": [
+    "Geniş zamanla kullanılır: *dates back to*, eserler için *dated back* değil.",
+    "*… years ago* ile birlikte kullanmak yerine *is 40,000 years old* de."
+   ],
+   "sinavda": "Sanat ve arkeoloji parçalarında “ne zaman yapıldı?” soruları bu kalıpla sorulur."
+  },
+  {
+   "no": 26,
+   "kalip": "It is thought that",
+   "kural": "*It is thought that*, kesin olmayan, yaygın bir görüşü kişisiz anlatır.",
+   "yapi": "It is thought / believed / said that + özne + fiil",
+   "dikkat": [
+    "Edilgendir; görüşün sahibi söylenmez.",
+    "Benzeri: *X is thought to have …* (*The cave is thought to have been used for ceremonies.*)"
+   ],
+   "sinavda": "Bu cümleden sonraki bilgi seçeneklerde “kesin” diye sunulursa o seçenek yanlıştır."
+  },
+  {
+   "no": 27,
+   "kalip": "What makes it unique is",
+   "kural": "*What makes it unique is*, bir şeyi eşsiz kılan özelliği vurgular.",
+   "yapi": "What makes it unique is + isim / -ing / that + cümle",
+   "dikkat": [
+    "Fiil tekildir: *What makes it unique is its colors.*",
+    "Benzeri: *What makes it special is …*"
+   ],
+   "sinavda": "Mülakatta etkileyici bir cevap kurmanın yolu; okumada yazarın vurguladığı özellik burada saklıdır."
+  },
+  {
+   "no": 28,
+   "kalip": "The reef is home to",
+   "kural": "*be home to*, bir yerde neler yaşadığını ya da bulunduğunu anlatır.",
+   "yapi": "The reef / The city + is home to + isim",
+   "dikkat": [
+    "Özne yerdir: *The reef is home to turtles*, *Turtles are home to the reef* değil.",
+    "Şehirler için de kullanılır: *Istanbul is home to many museums.*"
+   ],
+   "sinavda": "Ekoloji parçalarının ilk paragrafında çok sık çıkar; bilgi sorusu buradan gelir."
+  },
+  {
+   "no": 29,
+   "kalip": "Coral is threatened by",
+   "kural": "*be threatened by*, bir tehlikenin kaynağını gösterir (edilgen).",
+   "yapi": "Coral / Species + is threatened by + isim",
+   "dikkat": [
+    "Etken hâli: *Rising temperatures threaten coral.*",
+    "Benzerleri: *be at risk from*, *be in danger from*."
+   ],
+   "sinavda": "“EXCEPT” soruları bu tür tehditler listesinden gelir; listedeki her maddeyi metinde işaretle."
+  },
+  {
+   "no": 30,
+   "kalip": "Coral is highly sensitive to",
+   "kural": "*be sensitive to*, bir şeyin küçük değişikliklerden kolayca etkilendiğini anlatır.",
+   "yapi": "Coral + is (highly) sensitive to + isim",
+   "dikkat": [
+    "*sensitive* (hassas) ile *sensible* (mantıklı) farklıdır.",
+    "*highly* zarftır: *highly sensitive*, *high sensitive* değil."
+   ],
+   "sinavda": "Akademik metinlerde canlılar ve aletler için kullanılır; neden-sonuç sorularının ilk halkasıdır."
+  }
+ ]
+}
