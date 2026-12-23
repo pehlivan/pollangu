@@ -819,25 +819,54 @@ export function ToeflGorev(p: Gezinti & { kayit: Kayit; no: number; girisli: boo
           Yaz{g.y ? " ✓" : ""}
         </button>
       </div>
-      {sekme === "konus" ? (
-        <GorevKonus parca={parca} geriBildirim={geriBildirim} onBitti={() => setSekme("yaz")} />
-      ) : (
+      {/* İki sekme de açık kalır (yalnız gizlenir): sekme değişince soru sırası, duyulan ve yazılan metin kaybolmaz. */}
+      <div hidden={sekme !== "konus"}>
+        <GorevKonus
+          parca={parca}
+          geriBildirim={geriBildirim}
+          aktif={sekme === "konus"}
+          onBitti={() => setSekme("yaz")}
+        />
+      </div>
+      <div hidden={sekme !== "yaz"}>
         <GorevYaz parca={parca} geriBildirim={geriBildirim} onBitti={p.onParca} />
-      )}
+      </div>
+      {!geriBildirim && <IpucuKarti parca={parca} />}
     </div>
   );
 }
 
+/** Konuşma görevinde kalınan soru, cihazda Parça başına (Görev'den çıkıp dönünce oradan sürer). */
+const KONUS_SIRA = "pl-toefl-konus";
+const konusSirasi = (no: number): number => {
+  try {
+    const n = (JSON.parse(localStorage.getItem(KONUS_SIRA) ?? "{}") as Record<string, number>)[no];
+    return Number.isInteger(n) && n! >= 0 ? n! : 0;
+  } catch {
+    return 0;
+  }
+};
+const konusSirasiYaz = (no: number, i: number | null) => {
+  try {
+    const m = JSON.parse(localStorage.getItem(KONUS_SIRA) ?? "{}") as Record<string, number>;
+    if (i === null) delete m[no];
+    else m[no] = i;
+    localStorage.setItem(KONUS_SIRA, JSON.stringify(m));
+  } catch {}
+};
+
 function GorevKonus({
   parca,
   geriBildirim,
+  aktif,
   onBitti,
 }: {
   parca: ToeflParca;
   geriBildirim: boolean;
+  aktif: boolean;
   onBitti: () => void;
 }) {
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(() => Math.min(konusSirasi(parca.no), parca.gorev.konus.length - 1));
   const [kalan, setKalan] = useState(KONUS_SURE);
   const [kayit, setKayit] = useState(false);
   const [metin, setMetin] = useState("");
@@ -847,14 +876,20 @@ function GorevKonus({
   const [bekliyor, setBekliyor] = useState(false);
   const oturum = useRef(0);
   const soru = parca.gorev.konus[i]!;
+  // Soru okunur (yalnız sekme açıkken); sekmeden çıkınca okuma ve dinleme durur, süren kayıt biter.
   useEffect(() => {
+    if (!aktif) return;
     const o = oturum;
     soyle(soru, SES);
     return () => {
       o.current++;
       sesiDurdur();
+      setKayit((k) => {
+        if (k) setBitti(true);
+        return false;
+      });
     };
-  }, [soru]);
+  }, [soru, aktif]);
   useEffect(() => {
     if (!kayit) return;
     const t = window.setTimeout(() => {
@@ -912,9 +947,11 @@ function GorevKonus({
   const sonraki = () => {
     if (i + 1 >= parca.gorev.konus.length) {
       toeflParca(parca.no, (g) => ({ ...g, k: g.k ?? bugunNo() }));
+      konusSirasiYaz(parca.no, null);
       onBitti();
       return;
     }
+    konusSirasiYaz(parca.no, i + 1);
     setI(i + 1);
     setMetin("");
     setCevap(null);
@@ -996,8 +1033,60 @@ function GorevKonus({
           </>
         )}
       </div>
-      {!geriBildirim && <IpucuKarti parca={parca} />}
     </>
+  );
+}
+
+/** Konuşmacının adı ("Maya: I think…" → "Maya"); yoksa yedek. */
+const konusmaciAdi = (metin: string, yedek: string) => {
+  const m = /^([A-Z][\p{L}.' -]{0,24}):/u.exec(metin);
+  return m ? m[1]!.replace(/^(Dr|Prof)\.\s*/, "").trim() : yedek;
+};
+
+/** Görev türüne göre Türkçe yönerge: ne yazılacak, neye değinilecek, kaç kelime, kaç dakika. */
+function YazYonergesi({ y }: { y: ToeflParca["gorev"]["yaz"] }) {
+  const dk = YAZ_SURE[y.tur] / 60;
+  if (y.tur === "Akademik tartışma") {
+    const a = konusmaciAdi(y.ogrenci1, "1. öğrenci");
+    const b = konusmaciAdi(y.ogrenci2, "2. öğrenci");
+    return (
+      <div className="tf-yonerge" data-testid="toefl-yonerge">
+        <b>Ne yazacaksın?</b>
+        <p>
+          Profesörün sorusuna <b>kendi görüşünle</b> cevap veriyorsun; bir karşılaştırma yazısı değil, tartışmaya
+          katılan bir mesaj.
+        </p>
+        <ul>
+          <li>İlk cümlede tarafını açıkça söyle (katılıyorum / katılmıyorum ya da hangi durumda hangisi).</li>
+          <li>
+            {a} ya da {b} ile aynı fikirde olabilirsin, ama onların söylediğini tekrarlama:{" "}
+            <b>kendi yeni bir nedenini</b> ekle.
+          </li>
+          <li>Nedenini bir örnekle (kendi deneyimin, bildiğin bir durum) destekle.</li>
+        </ul>
+        <p className="sb-kucuk">
+          Hedef: en az {YAZ_HEDEF} kelime · gerçek sınavda {dk} dakika.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="tf-yonerge" data-testid="toefl-yonerge">
+      <b>Ne yazacaksın?</b>
+      <p>
+        Yukarıdaki duruma uygun, kibar bir <b>e-posta</b> yazıyorsun.
+      </p>
+      <ul>
+        <li>Selamlamayla başla (Dear …,).</li>
+        <li>
+          Listedeki <b>{y.maddeler.length} maddenin her birine</b> en az bir iki cümleyle değin; hiçbirini atlama.
+        </li>
+        <li>Teşekkür ve kapanışla bitir (Best regards, + adın).</li>
+      </ul>
+      <p className="sb-kucuk">
+        Hedef: en az {YAZ_HEDEF} kelime · gerçek sınavda {dk} dakika.
+      </p>
+    </div>
   );
 }
 
@@ -1049,6 +1138,7 @@ function GorevYaz({ parca, geriBildirim, onBitti }: { parca: ToeflParca; geriBil
             </ul>
           </div>
         )}
+        <YazYonergesi y={y} />
         <textarea
           className="tf-yazi"
           lang="en"
@@ -1114,7 +1204,6 @@ function GorevYaz({ parca, geriBildirim, onBitti }: { parca: ToeflParca; geriBil
           {kelime < YAZ_EN_AZ ? `Bitirmek için en az ${YAZ_EN_AZ} kelime` : "Görevi bitir →"}
         </button>
       </div>
-      {!geriBildirim && <IpucuKarti parca={parca} />}
     </>
   );
 }
