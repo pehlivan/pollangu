@@ -11,7 +11,7 @@ export const SAYFA_TARIHLERI = {
   /** Kalıp listeleri ve kalıp sayfaları, dil başına (içerik aktarımı ya da sayfa şablonu). */
   kalipSayfalari: { en: "2026-12-19", es: "2026-12-19" } as Record<string, string>,
   /** /sinavlar, /yds ve YDS kalıp sayfaları (`icerik/yds/`, `YdsSayfalari.tsx`). */
-  yds: "2026-12-21",
+  yds: "2026-12-23",
   /** /gizlilik. */
   gizlilik: "2026-12-22",
 } as const;

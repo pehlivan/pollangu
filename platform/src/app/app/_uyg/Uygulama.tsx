@@ -684,6 +684,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                   "Seviyen kaydedildi. Seviyene kadar her bölümün ilk çiçeği açık; bölümdeki sıradaki çiçek, öncekini dört beceriyle açtırınca açılır.",
                 )}
               </p>
+              {!usta && <p className="sub sonuc-not">{tx("Sonraki seviyeyi çiçekleri açarak kazanırsın.")}</p>}
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
                 {tx("Yolculuğuma başla →")}
               </button>
