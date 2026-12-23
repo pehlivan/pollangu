@@ -181,7 +181,9 @@ async function gonder(client: Anthropic) {
   // GitHub Actions'ta iş dosyası çalıştırmalar arasında kalmaz: hesaptaki son işlere de bakılır.
   const onceki = await sonYdsIsi(client);
   if (onceki)
-    throw new Error(`Daha önce gönderilmiş bir YDS işi var: ${onceki} (çalışma alanında). Yeniden göndermeden önce sor.`);
+    throw new Error(
+      `Daha önce gönderilmiş bir YDS işi var: ${onceki} (çalışma alanında). Yeniden göndermeden önce sor.`,
+    );
   const dolar = await tahmin(client);
   if (dolar > SINIR_DOLAR) throw new Error(`Tahmin ${dolar.toFixed(2)} $ > ${SINIR_DOLAR} $: gönderilmedi.`);
   const is = await client.messages.batches.create({
