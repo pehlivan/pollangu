@@ -144,8 +144,28 @@ test("toefl: Dinle → Görev (yazılı konuşma, misafire ipucu kartı) → Sor
     await page.getByTestId("toefl-konus-yazi").fill("This process is known as teamwork.");
     await page.getByTestId("toefl-konus-bitir").click();
     await page.getByTestId("toefl-konus-sonraki").click();
+    if (i === 0) {
+      // Yaz'a bakıp dönünce Konuş baştan başlamaz; Parça'ya çıkıp dönünce de kalınan sorudan sürer.
+      await page.getByTestId("toefl-sekme-yaz").click();
+      await page.getByTestId("toefl-yaz-yazi").fill("Draft");
+      await page.getByRole("tab", { name: /Konuş/ }).click();
+      await expect(page.getByTestId("toefl-konus")).toContainText("2/4");
+      await page.getByTestId("toefl-sekme-yaz").click();
+      await expect(page.getByTestId("toefl-yaz-yazi")).toHaveValue("Draft");
+      await page.getByTestId("toefl-yaz-yazi").fill("");
+      await page.getByRole("tab", { name: /Konuş/ }).click();
+      await page.getByRole("button", { name: /Parça 1/ }).click();
+      await page.getByTestId("toefl-adim-gorev").click();
+      await expect(page.getByTestId("toefl-konus")).toContainText("2/4");
+    }
   }
   await expect(page.getByTestId("toefl-yaz")).toBeVisible();
+  // Türkçe yönerge: kendi görüş, tartışmacıların adı, hedef kelime.
+  const yonerge = page.getByTestId("toefl-yonerge");
+  await expect(yonerge).toContainText("Ne yazacaksın?");
+  await expect(yonerge).toContainText("kendi görüşünle");
+  await expect(yonerge).toContainText("Maya ya da Daniel");
+  await expect(yonerge).toContainText("en az 100 kelime · gerçek sınavda 10 dakika");
   await expect(page.getByTestId("toefl-model")).toHaveCount(0);
   await expect(page.getByTestId("toefl-yaz-bitir")).toBeDisabled();
   await page.getByTestId("toefl-yaz-yazi").fill(Array(25).fill("idea").join(" "));

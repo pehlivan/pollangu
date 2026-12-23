@@ -1337,6 +1337,23 @@
   .tf-tartisma p {
     margin: 0;
   }
+  .tf-yonerge {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff4d6;
+    font-size: 0.93rem;
+  }
+  .tf-yonerge p,
+  .tf-yonerge ul {
+    margin: 0;
+  }
+  .tf-yonerge ul {
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 3px;
+  }
   .tf-model {
     display: grid;
     gap: 6px;
