@@ -275,8 +275,13 @@ describe("aralıklı tekrar", () => {
   it("tekrar zamanı, zorlanılan kelime ve durumla zamanlama", () => {
     expect(tekrarZamani(g, GUN)).toBe(false);
     expect(tekrarZamani(g, GUN + 1)).toBe(true);
-    const zor = cevapla(cevapla(g, false, GUN), false, GUN + 1);
-    expect(zorMu(zor)).toBe(true);
+    expect(zorMu(g)).toBe(false);
+    const zor = cevapla(g, false, GUN);
+    expect(zorMu(zor)).toBe(true); // tek yanlış yeter
+    const birDogru = cevapla(zor, true, GUN + 1);
+    expect(zorMu(birDogru)).toBe(true);
+    expect(zorMu(cevapla(birDogru, true, GUN + 2))).toBe(false); // art arda 2 doğru çıkarır
+    expect(zorMu(cevapla(cevapla(birDogru, true, GUN + 2), false, GUN + 3))).toBe(true);
     const ogrendim = durumaGoreZamanla({ ...g, d: "b" as const }, GUN);
     expect(ogrendim.r).toMatchObject({ k: 4, s: GUN + 7 });
     expect(tekrarZamani(ogrendim, GUN + 6)).toBe(false);

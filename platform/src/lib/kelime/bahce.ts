@@ -154,8 +154,12 @@ export type AltFiltre = (typeof ALT_FILTRELER)[number];
 /** Tekrar zamanı gelmiş mi (hiç tekrar edilmediyse öğrenildiği günün ertesi). */
 export const tekrarZamani = (g: Giris, bugun: number): boolean => (g.r ? g.r.s : g.i + 1) <= bugun || g.d === "t";
 
-/** Zorlandığı kelime: en az 2 yanlış ve yanlış sayısı doğrudan az değil. */
-export const zorMu = (g: Giris): boolean => !!g.r && g.r.y >= 2 && g.r.y >= g.r.d;
+/**
+ * Zorlandığı kelime: tekrarda bir kez bile yanlış bilindiyse girer (yanlış kutuyu 0'a indirir);
+ * sonra art arda 2 kez doğru bilinince (kutu ≥ 2) ya da "Öğrendim" işaretlenince çıkar.
+ */
+export const ZOR_CIKIS_KUTUSU = 2;
+export const zorMu = (g: Giris): boolean => !!g.r && g.r.y >= 1 && g.r.k < ZOR_CIKIS_KUTUSU;
 
 export function altFiltrede(g: Giris, f: AltFiltre, bugun: number): boolean {
   switch (f) {
