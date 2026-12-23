@@ -19,6 +19,7 @@ import {
   tekrarZamani,
   yeniOnce,
   YENI_GUN,
+  zorMu,
   type AltFiltre,
   type BahceKelimesi,
 } from "@/lib/kelime/bahce";
@@ -338,13 +339,22 @@ export function KelimeBahcem({
                       </i>
                     ))}
                     {bugun - k.g.i < YENI_GUN && <i className="t-yeni">{tx("Yeni")}</i>}
+                    {zorMu(k.g) && <i className="t-zor">{tx("Zorlandın")}</i>}
                   </span>
                   <Anlam s={k.s} anaDil={anaDil} kisa />
                   <small className="kb-cicek">🌸 {cicekAdi(paket, ilkCicek(k))}</small>
                 </div>
               ))
             ) : (
-              <p className="kb-bos">{tx("Bu süzgece uyan kelime yok.")}</p>
+              <p className="kb-bos">
+                {tx("Bu süzgece uyan kelime yok.")}
+                {alt === "zor" && (
+                  <>
+                    <br />
+                    {tx(ZOR_ACIKLAMA)}
+                  </>
+                )}
+              </p>
             )}
           </div>
         </>
@@ -355,6 +365,9 @@ export function KelimeBahcem({
     </div>
   );
 }
+
+/** Zorlandıklarım'ın nasıl dolduğu: süzgeç boşken ve kelime kartında gösterilir. */
+const ZOR_ACIKLAMA = "Tekrarda yanlış bildiğin kelimeler Zorlandıklarım'a girer; art arda 2 kez doğru bilince çıkar.";
 
 const ALT_FILTRE_ADI: Record<AltFiltre, string> = {
   hepsi: "Tüm durumlar",
@@ -486,6 +499,11 @@ export function KelimeDetay({
                 </small>
               )}
             </div>
+            {zorMu(k.g) && (
+              <p className="kb-zor-not" data-testid="zor-not">
+                <b>{tx("Zorlandıklarım'da")}</b> {tx(ZOR_ACIKLAMA)}
+              </p>
+            )}
           </>
         )}
       </div>

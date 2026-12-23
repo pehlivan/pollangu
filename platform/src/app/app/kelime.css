@@ -345,6 +345,20 @@
   background: var(--p1);
   color: #fff;
 }
+.pl-uyg .kb-turler .t-zor {
+  background: #fff1d6;
+  color: #8a4b00;
+}
+.pl-uyg .kb-zor-not {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff1d6;
+  color: #6b3a00;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .pl-uyg .kb-anlam {
   font-weight: 600;
   font-size: 0.95rem;

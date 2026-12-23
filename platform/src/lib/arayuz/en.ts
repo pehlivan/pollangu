@@ -214,6 +214,10 @@ export const EN: Record<string, string> = {
   "Tekrar:": "Review:",
   "doğru ·": "correct ·",
   yanlış: "wrong",
+  Zorlandın: "Difficult",
+  "Zorlandıklarım'da": "In Difficult words:",
+  "Tekrarda yanlış bildiğin kelimeler Zorlandıklarım'a girer; art arda 2 kez doğru bilince çıkar.":
+    "Words you get wrong in review go to Difficult words; they leave after 2 correct answers in a row.",
   "WORDS IN THIS FLOWER": "BU ÇİÇEKTEKİ KELİMELER",
   KELİMELERİM: "MY WORDS",
   "İlk çiçeğin açınca dolmaya başlar": "Starts filling when your first flower blooms",
