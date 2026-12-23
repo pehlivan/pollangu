@@ -449,16 +449,16 @@ export const EN: Record<string, string> = {
   "Türkçe'ye dön": "Back to Turkish",
   "İngilizce'ye dön": "Back to English",
   "Kendi yolunu seç": "Choose your path",
-  "Ormana dalmaya hazır mısın?": "Ready to step into the forest?",
+  "Ormana dalmaya hazır mısın?": "Ready to dive into the forest?",
   "Tohum olarak başla": "Start as a seed",
   "İlk kez mi öğreniyorsun? Sıfırdan başla.": "Learning for the first time? Start from scratch.",
-  "Ormana gir": "Enter the forest",
+  "Ormana gir": "Into the forest",
   "15 soruluk testle seviyeni kanıtla.": "Prove your level with a 15-question test.",
   Geri: "Back",
   "İlk kez öğreniyorsan en baştan başlayalım.": "If you're new to Turkish, let's start from the very beginning.",
   İptal: "Cancel",
   "Seviye testi": "Level test",
-  "Seviyeni keşfet": "Find your level",
+  "Seviyeni keşfet": "Discover your level",
   "Kolaydan zora 15 soru: her seviyeden 3. Bildiğin seviyeler açılır.":
     "15 questions from easy to hard: 3 from each level. The levels you know will unlock.",
   soru: "questions",
@@ -557,6 +557,21 @@ export const EN: Record<string, string> = {
   "KONUŞMA • CÜMLENİ SÖYLE": "SPEAKING • SAY YOUR SENTENCE",
   "YAZMA • CÜMLENİ YAZ": "WRITING • WRITE YOUR SENTENCE",
   "Başlangıç:": "Start:",
+  "İpucu:": "Clue:",
+  "Merkezdeki ipucuyla {dil} cümleyi sesli söyle.": "Say the whole {dil} sentence using the clue in the centre.",
+  "Merkezdeki ipucuyla {dil} cümlenin tamamını yaz.": "Write the whole {dil} sentence using the clue in the centre.",
+  // Seviye testi sonuç yorumları (seviyeTesti.ts TEST_YORUMLARI, ORMAN_USTASI).
+  "Temelleri birlikte sağlamlaştıralım. Tohum'dan başlıyorsun.":
+    "Let's build strong foundations together. You start as a Seed.",
+  "Tohum'u geçtin! Filiz seviyesinde geçmişi anlatmayı ve karşılaştırmayı öğreneceksin.":
+    "You passed Seed! At Sprout you'll learn to talk about the past and compare things.",
+  "Tohum ve Filiz senin için tamam. Çiçek seviyesinde deneyimler ve akıcı cümleler seni bekliyor.":
+    "Seed and Sprout are done. At Flower, experiences and fluent sentences are waiting for you.",
+  "Çok iyi! Üç seviyeyi kanıtladın. Ağaç seviyesinde uzun ve karmaşık kalıplara geçiyorsun.":
+    "Very good! You proved three levels. At Tree you move on to long, complex patterns.",
+  "Harika! Dört seviyeyi kanıtladın. Orman seviyesi açıldı.": "Great! You proved four levels. Forest is now open.",
+  "Muhteşem! Beş seviyenin hepsini kanıtladın. Bütün orman senin.":
+    "Amazing! You proved all five levels. The whole forest is yours.",
   Cümlen: "Your sentence",
   "🎙️ Söyle'ye bas": "Press 🎙️ Speak",
   "Tekrar söyle": "Say it again",

@@ -1,0 +1,391 @@
+{
+  "dil": "Arapça",
+  "kod": "ar",
+  "konusma_dili": "ar-SA",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 01 | Kendini tanıt: isim cümlesi",
+      "hedef_tr": "Bugün çok yorgunum.",
+      "neden": "İsim cümlesinde 'olmak' fiili kullanılmaz: أَنَا مُتْعَبٌ. Haber belirsiz ve tekil olur. Kadın için: مُتْعَبَةٌ.",
+      "merkez": "أَنَا",
+      "secenekler": [
+        "مُتْعَبُونَ جِدًّا الْيَوْمَ",
+        "هُوَ مُتْعَبٌ جِدًّا الْيَوْمَ",
+        "مُتْعَبٌ جِدًّا أَمْسِ",
+        "لَيْسَ مُتْعَبٌ جِدًّا الْيَوْمَ",
+        "مُتْعَبَانِ جِدًّا الْيَوْمَ",
+        "الْمُتْعَبُ جِدًّا الْيَوْمَ",
+        "مُتْعَبٌ جِدًّا الْيَوْمَ",
+        "أَكُونُ مُتْعَبٌ جِدًّا الْيَوْمَ"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "أَنَا مُتْعَبٌ جِدًّا الْيَوْمَ",
+      "kaynak_cumle": "أَنَا مُتْعَبٌ جِدًّا الْيَوْمَ",
+      "okunus": "Anâ mut‘abun ciddan al-yavm"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 15 | Sevdiklerin",
+      "hedef_tr": "O çikolatayı sever.",
+      "neden": "Dişil üçüncü şahıs muzari ت ile başlar: هِيَ تُحِبُّ. Genel sevmede isim belirli (الـ) gelir.",
+      "merkez": "هِيَ",
+      "secenekler": [
+        "تُحِبِّينَ الشُّوكُولَاتَةَ",
+        "مُحِبٌّ الشُّوكُولَاتَةَ",
+        "أُحِبُّ الشُّوكُولَاتَةَ",
+        "تُحِبُّ الشُّوكُولَاتَةَ",
+        "أَحَبَّتِ الشُّوكُولَاتَةَ",
+        "تُحِبُّونَ الشُّوكُولَاتَةَ",
+        "تُحِبُّ بِالشُّوكُولَاتَةِ",
+        "يُحِبُّ الشُّوكُولَاتَةَ"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "هِيَ تُحِبُّ الشُّوكُولَاتَةَ",
+      "kaynak_cumle": "هِيَ تُحِبُّ الشُّوكُولَاتَةَ",
+      "okunus": "Hiya tuhibbu ş-şûkûlâta"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 25 | Sahip olmak",
+      "hedef_tr": "Arabam yok.",
+      "neden": "'Bende yok' عِنْدِي ile, olumsuzu لَيْسَ ile kurulur: لَيْسَ عِنْدِي سَيَّارَةٌ.",
+      "merkez": "لَيْسَ عِنْدِي",
+      "gizli_yaprak": "سَيَّارَةٌ",
+      "yapraklar": [
+        "وَقْتٌ",
+        "أَطْفَالٌ",
+        "مَالٌ كَثِيرٌ",
+        "فِكْرَةٌ",
+        "أَيُّ سُؤَالٍ",
+        "دَرْسٌ الْيَوْمَ",
+        "مِفْتَاحُ الْبَيْتِ"
+      ],
+      "dogru_cumle": "لَيْسَ عِنْدِي سَيَّارَةٌ",
+      "kabul": [
+        "لَيْسَ عِنْدِي سَيَّارَةٌ",
+        "لَيْسَتْ عِنْدِي سَيَّارَةٌ",
+        "مَا عِنْدِي سَيَّارَةٌ",
+        "لَا أَمْلِكُ سَيَّارَةً"
+      ],
+      "okunus": "Laysa ‘indî sayyâra"
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 18 | Geçmişte yapabilmek ve rica",
+      "hedef_tr": "Dün gece uyuyamadım.",
+      "neden": "Geçmişte olumsuzluk لَمْ + meczum muzari ile: لَمْ أَسْتَطِعْ. Ardından أَنْ + mansub fiil gelir: أَنْ أَنَامَ.",
+      "merkez": "لَمْ",
+      "secenekler": [
+        "أَسْتَطِعْ أَنْ نِمْتُ لَيْلَةَ أَمْسِ",
+        "يَسْتَطِعْ أَنْ يَنَامَ لَيْلَةَ أَمْسِ",
+        "أَسْتَطِيعُ أَنْ أَنَامَ لَيْلَةَ أَمْسِ",
+        "أَسْتَطِعْ أَنَامُ لَيْلَةَ أَمْسِ",
+        "اسْتَطَعْتُ أَنْ أَنَامَ لَيْلَةَ أَمْسِ",
+        "أَسْتَطِعْ أَنْ أَنَامَ غَدًا",
+        "قَدَرْتُ أَنْ أَنَامَ لَيْلَةَ أَمْسِ",
+        "أَسْتَطِعْ أَنْ أَنَامَ لَيْلَةَ أَمْسِ"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "لَمْ أَسْتَطِعْ أَنْ أَنَامَ لَيْلَةَ أَمْسِ",
+      "kaynak_cumle": "لَمْ أَسْتَطِعْ أَنْ أَنَامَ لَيْلَةَ أَمْسِ",
+      "okunus": "Lam astati‘ an anâma laylata ams"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 28 | Karşılaştırma",
+      "hedef_tr": "Ağabeyim benden büyük.",
+      "neden": "Karşılaştırma أَفْعَلُ kalıbı + مِنْ ile kurulur; zamir bitişik gelir: أَكْبَرُ مِنِّي.",
+      "merkez": "أَخِي",
+      "secenekler": [
+        "أَكْبَرُ مِنْ أَنَا",
+        "كَبِيرٌ مِنِّي",
+        "أَكْبَرُ مِنِّي",
+        "كُبْرَى مِنِّي",
+        "أَكْبَرُ عَنِّي",
+        "أَكْثَرُ كَبِيرٌ مِنِّي",
+        "أَكْبَرُ لِي",
+        "الْأَكْبَرُ مِنِّي"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "أَخِي أَكْبَرُ مِنِّي",
+      "kaynak_cumle": "أَخِي أَكْبَرُ مِنِّي",
+      "okunus": "Ahî akbaru minnî"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 25 | Eskiden",
+      "hedef_tr": "Eskiden sigara içerdim.",
+      "neden": "Geçmişte süren alışkanlık كَانَ + muzari ile anlatılır: كُنْتُ أُدَخِّنُ.",
+      "merkez": "فِي الْمَاضِي كُنْتُ",
+      "gizli_yaprak": "أُدَخِّنُ",
+      "yapraklar": [
+        "أَسْكُنُ فِي أَنْقَرَةَ",
+        "أَلْعَبُ كُرَةَ السَّلَّةِ",
+        "أَعْمَلُ فِي بَنْكٍ",
+        "أَذْهَبُ إِلَى الْمَدْرَسَةِ مَشْيًا",
+        "أَقْرَأُ كَثِيرًا",
+        "أَشْرَبُ الشَّايَ بِالسُّكَّرِ",
+        "أَكْتُبُ الشِّعْرَ"
+      ],
+      "dogru_cumle": "فِي الْمَاضِي كُنْتُ أُدَخِّنُ",
+      "kabul": [
+        "فِي الْمَاضِي كُنْتُ أُدَخِّنُ",
+        "كُنْتُ أُدَخِّنُ فِي الْمَاضِي",
+        "فِي الْمَاضِي كُنْتُ أُدَخِّنُ السَّجَائِرَ"
+      ],
+      "okunus": "Fî l-mâdî kuntu udahhin"
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 57 | Başkasından istemek",
+      "hedef_tr": "Benimle gelmeni istiyorum.",
+      "neden": "أَنْ'den sonra muzari mansub gelir ve kişi muhataba uyar: أَنْ تَأْتِيَ. Kadına: أُرِيدُكِ أَنْ تَأْتِي.",
+      "merkez": "أُرِيدُكَ أَنْ",
+      "secenekler": [
+        "آتِيَ مَعِي",
+        "تَأْتِيَ مَعَكَ",
+        "الْإِتْيَانَ مَعِي",
+        "تَأْتُوا مَعِي",
+        "أَتَيْتَ مَعِي",
+        "تَأْتِيَ مَعِي",
+        "سَتَأْتِي مَعِي",
+        "يَأْتِيَ مَعِي"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "أُرِيدُكَ أَنْ تَأْتِيَ مَعِي",
+      "kaynak_cumle": "أُرِيدُكَ أَنْ تَأْتِيَ مَعِي",
+      "okunus": "Urîduka an ta'tiya ma‘î"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 10 | Ne zamandan beri",
+      "hedef_tr": "İki saattir bekliyorum.",
+      "neden": "Süregelen eylem muzari + مُنْذُ ile söylenir; 'iki saat' ikil (müsenna) olur: سَاعَتَيْنِ.",
+      "merkez": "أَنْتَظِرُ مُنْذُ",
+      "gizli_yaprak": "سَاعَتَيْنِ",
+      "yapraklar": [
+        "نِصْفِ سَاعَةٍ",
+        "الصَّبَاحِ",
+        "أُسْبُوعٍ",
+        "وَقْتٍ طَوِيلٍ",
+        "الثَّالِثَةِ",
+        "عِشْرِينَ دَقِيقَةً",
+        "شَهْرَيْنِ رَدَّ الشَّرِكَةِ"
+      ],
+      "dogru_cumle": "أَنْتَظِرُ مُنْذُ سَاعَتَيْنِ",
+      "kabul": [
+        "أَنْتَظِرُ مُنْذُ سَاعَتَيْنِ",
+        "أَنَا أَنْتَظِرُ مُنْذُ سَاعَتَيْنِ"
+      ],
+      "okunus": "Antaziru munzu sâ‘atayn"
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 67 | Dilek ve hayal",
+      "hedef_tr": "Keşke geç kalmasaydım.",
+      "neden": "Geçmişe dair dilek: لَيْتَنِي + لَمْ + meczum fiil.",
+      "merkez": "لَيْتَنِي",
+      "gizli_yaprak": "لَمْ أَتَأَخَّرْ",
+      "yapraklar": [
+        "كُنْتُ دَرَسْتُ أَكْثَرَ",
+        "كُنْتُ قُلْتُ لَهُ الْحَقِيقَةَ",
+        "لَمْ أَبِعْ سَيَّارَتِي",
+        "كُنْتُ سَافَرْتُ مَعَكُمْ",
+        "كُنْتُ تَعَلَّمْتُ الْعَرَبِيَّةَ صَغِيرًا",
+        "كُنْتُ أَخَذْتُ مِظَلَّةً",
+        "كُنْتُ اشْتَرَيْتُ ذَٰلِكَ الْبَيْتَ"
+      ],
+      "dogru_cumle": "لَيْتَنِي لَمْ أَتَأَخَّرْ",
+      "kabul": [
+        "لَيْتَنِي لَمْ أَتَأَخَّرْ"
+      ],
+      "okunus": "Laytanî lam ata'ahhar",
+      "konusma_dili": "ar-SA"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Sorunu daha önce bilseydim seni arardım.",
+      "neden": "لَوْ cümlesinin cevabı mazi fiille ve çoğu zaman لَـ ile gelir: لَاتَّصَلْتُ. اتَّصَلَ بِـ edatını alır.",
+      "merkez": "لَوْ كُنْتُ عَرَفْتُ بِالْمُشْكِلَةِ مِنْ قَبْلُ",
+      "secenekler": [
+        "لَاتَّصَلْتُ إِلَيْكَ",
+        "لَأَتَّصِلَ بِكَ",
+        "لِلِاتِّصَالِ بِكَ",
+        "لَاتَّصَلُوا بِكَ",
+        "لَاتَّصَلْتُ بِكَ",
+        "لَقَدِ اتَّصَلْتُ بِكَ",
+        "أَتَّصِلُ بِكَ",
+        "سَأَتَّصِلُ بِكَ"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "لَوْ كُنْتُ عَرَفْتُ بِالْمُشْكِلَةِ مِنْ قَبْلُ لَاتَّصَلْتُ بِكَ",
+      "kaynak_cumle": "لَوْ كُنْتُ عَرَفْتُ بِالْمُشْكِلَةِ مِنْ قَبْلُ لَاتَّصَلْتُ بِكَ",
+      "okunus": "Lav kuntu ‘araftu bil-muşkilati min kablu la-ttasaltu bika"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Şimdi geriye bakınca daha çok çalışmalıydım.",
+      "neden": "Geçmişe dair gereklilik: كَانَ عَلَيَّ أَنْ + mansub muzari.",
+      "merkez": "عِنْدَمَا أَنْظُرُ إِلَى الْوَرَاءِ الْآنَ أَرَى أَنَّهُ كَانَ عَلَيَّ أَنْ",
+      "gizli_yaprak": "أَدْرُسَ أَكْثَرَ",
+      "yapraklar": [
+        "أَسْتَمِعَ إِلَيْكَ",
+        "أَقْضِيَ وَقْتًا أَطْوَلَ مَعَ جَدِّي",
+        "أَقْبَلَ ذَٰلِكَ الْعَرْضَ",
+        "أَعْتَذِرَ فِي الْحَالِ",
+        "أُوَفِّرَ الْمَزِيدَ مِنَ الْمَالِ",
+        "أَتْبَعَ قَلْبِي",
+        "أَطْلُبَ الْمُسَاعَدَةَ مُبَكِّرًا"
+      ],
+      "dogru_cumle": "عِنْدَمَا أَنْظُرُ إِلَى الْوَرَاءِ الْآنَ أَرَى أَنَّهُ كَانَ عَلَيَّ أَنْ أَدْرُسَ أَكْثَرَ",
+      "kabul": [
+        "عِنْدَمَا أَنْظُرُ إِلَى الْوَرَاءِ الْآنَ أَرَى أَنَّهُ كَانَ عَلَيَّ أَنْ أَدْرُسَ أَكْثَرَ",
+        "عندما أنظر إلى الوراء الآن أرى أنه كان علي أن أعمل أكثر"
+      ],
+      "okunus": "‘İndamâ anzuru ilâ l-varâ'i l-âna arâ annahu kâna ‘alayya an adrusa aksar"
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | Gelecekte bir noktada",
+      "hedef_tr": "Gelecek yıl bu zamana kadar Arapçayı öğrenmiş olacağım.",
+      "neden": "Gelecekte bitmiş olacak iş: سَأَكُونُ قَدْ + mazi fiil.",
+      "merkez": "فِي مِثْلِ هَٰذَا الْوَقْتِ مِنَ الْعَامِ الْقَادِمِ سَأَكُونُ قَدْ",
+      "gizli_yaprak": "تَعَلَّمْتُ الْعَرَبِيَّةَ",
+      "yapraklar": [
+        "تَخَرَّجْتُ",
+        "انْتَقَلْتُ إِلَى بَيْتٍ جَدِيدٍ",
+        "سَدَّدْتُ كُلَّ دُيُونِي",
+        "أَنْهَيْتُ رِوَايَتِي",
+        "تَزَوَّجْتُ",
+        "زُرْتُ عِشْرِينَ بَلَدًا",
+        "فَتَحْتُ مَشْرُوعِي الْخَاصَّ"
+      ],
+      "dogru_cumle": "فِي مِثْلِ هَٰذَا الْوَقْتِ مِنَ الْعَامِ الْقَادِمِ سَأَكُونُ قَدْ تَعَلَّمْتُ الْعَرَبِيَّةَ",
+      "kabul": [
+        "فِي مِثْلِ هَٰذَا الْوَقْتِ مِنَ الْعَامِ الْقَادِمِ سَأَكُونُ قَدْ تَعَلَّمْتُ الْعَرَبِيَّةَ",
+        "في مثل هذا الوقت من العام القادم سأكون قد تعلمت اللغة العربية"
+      ],
+      "okunus": "Fî misli hâzâ l-vakti mina l-‘âmi l-kâdimi sa'akûnu kad ta‘allamtu l-‘arabiyya",
+      "konusma_dili": "ar-SA"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 04 | Vurgulu yapılar",
+      "hedef_tr": "Masaya oturur oturmaz telefon çaldı.",
+      "neden": "'مَا إِنْ … حَتَّى' yapısında ani olay mazi fiille gelir: رَنَّ. الْهَاتِف müzekkerdir, fiil de müzekker olur.",
+      "merkez": "مَا إِنْ جَلَسْنَا إِلَى الطَّاوِلَةِ حَتَّى",
+      "secenekler": [
+        "رَنَّ بِالْهَاتِفِ",
+        "سَيَرِنُّ الْهَاتِفُ",
+        "رَنَّ الْهَاتِفُ",
+        "رَنِينُ الْهَاتِفِ",
+        "الْهَاتِفُ رَنِينٌ",
+        "رَنَّتِ الْهَاتِفُ",
+        "لِيَرِنَّ الْهَاتِفُ",
+        "رَنَنَّا الْهَاتِفَ"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "مَا إِنْ جَلَسْنَا إِلَى الطَّاوِلَةِ حَتَّى رَنَّ الْهَاتِفُ",
+      "kaynak_cumle": "مَا إِنْ جَلَسْنَا إِلَى الطَّاوِلَةِ حَتَّى رَنَّ الْهَاتِفُ",
+      "okunus": "Mâ in calasnâ ilâ t-tâvilati hattâ ranna l-hâtif"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Vurgulu yapılar",
+      "hedef_tr": "Hayatım boyunca hiç bu kadar güzel bir gün batımı görmedim.",
+      "neden": "Vurgulu olumsuzluk: لَمْ أَرَ (meczum, son harf düşer) + مِثْلَ هَٰذَا ….",
+      "merkez": "لَمْ أَرَ فِي حَيَاتِي كُلِّهَا مِثْلَ",
+      "gizli_yaprak": "هَٰذَا الْغُرُوبِ الْجَمِيلِ",
+      "yapraklar": [
+        "هَٰذَا الْمَنْظَرِ الرَّائِعِ",
+        "هَٰذَا الْكَرَمِ",
+        "هَٰذِهِ الْفَوْضَى",
+        "هَٰذَا الْعَدَدِ مِنَ النَّاسِ",
+        "هَٰذَا الْجَمَالِ",
+        "هَٰذِهِ الشَّجَاعَةِ",
+        "هَٰذَا الْإِصْرَارِ"
+      ],
+      "dogru_cumle": "لَمْ أَرَ فِي حَيَاتِي كُلِّهَا مِثْلَ هَٰذَا الْغُرُوبِ الْجَمِيلِ",
+      "kabul": [
+        "لَمْ أَرَ فِي حَيَاتِي كُلِّهَا مِثْلَ هَٰذَا الْغُرُوبِ الْجَمِيلِ",
+        "لم أر في حياتي مثل هذا الغروب الجميل"
+      ],
+      "okunus": "Lam ara fî hayâtî kullihâ misla hâzâ l-ğurûbi l-camîl"
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 65 | Profesyonel iletişim",
+      "hedef_tr": "Cuma günü evden çalışmanın mümkün olup olmadığını merak ediyordum.",
+      "neden": "Kibar, resmî soru: كُنْتُ أَتَسَاءَلُ عَمَّا إِذَا كَانَ مِنَ الْمُمْكِنِ + mastar.",
+      "merkez": "كُنْتُ أَتَسَاءَلُ عَمَّا إِذَا كَانَ مِنَ الْمُمْكِنِ",
+      "gizli_yaprak": "الْعَمَلُ مِنَ الْبَيْتِ يَوْمَ الْجُمُعَةِ",
+      "yapraklar": [
+        "تَأْجِيلُ الِاجْتِمَاعِ",
+        "تَغْيِيرُ مَوْعِدِ الِاجْتِمَاعِ",
+        "الْحُصُولُ عَلَى نُسْخَةٍ مِنَ التَّقْرِيرِ",
+        "تَمْدِيدُ الْمُهْلَةِ",
+        "مُقَابَلَةُ الْمُدِيرِ",
+        "الْحُصُولُ عَلَى إِجَازَةٍ",
+        "إِعَادَةُ النَّظَرِ فِي الْقَرَارِ"
+      ],
+      "dogru_cumle": "كُنْتُ أَتَسَاءَلُ عَمَّا إِذَا كَانَ مِنَ الْمُمْكِنِ الْعَمَلُ مِنَ الْبَيْتِ يَوْمَ الْجُمُعَةِ",
+      "kabul": [
+        "كُنْتُ أَتَسَاءَلُ عَمَّا إِذَا كَانَ مِنَ الْمُمْكِنِ الْعَمَلُ مِنَ الْبَيْتِ يَوْمَ الْجُمُعَةِ",
+        "كنت أتساءل عما إذا كان من الممكن العمل من المنزل يوم الجمعة",
+        "كنت أتساءل عما إذا كان من الممكن أن أعمل من البيت يوم الجمعة"
+      ],
+      "okunus": "Kuntu atasâ'alu ‘ammâ izâ kâna mina l-mumkini l-‘amalu mina l-bayti yavma l-cumu‘a",
+      "konusma_dili": "ar-SA"
+    }
+  ]
+}

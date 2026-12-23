@@ -1,0 +1,395 @@
+{
+  "dil": "Rusça",
+  "kod": "ru",
+  "konusma_dili": "ru-RU",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 01 | Kendini tanıt",
+      "hedef_tr": "Öğrenciyim.",
+      "neden": "Rusçada şimdiki zamanda 'olmak' fiili kullanılmaz: Я студент. Kadın için: Я студентка.",
+      "merkez": "Я",
+      "secenekler": [
+        "студента",
+        "студентом",
+        "студенты",
+        "это студент",
+        "являюсь студент",
+        "быть студент",
+        "студент",
+        "есть студент"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "Я студе́нт",
+      "kaynak_cumle": "Я студе́нт",
+      "okunus": "ya studEnt"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 12 | Sevdiklerin: нравится",
+      "hedef_tr": "O çikolatayı sever.",
+      "neden": "Нравиться yapısında seven kişi datif (ей), sevilen şey öznedir (шоколад) ve fiil ona uyar.",
+      "merkez": "Ей",
+      "secenekler": [
+        "любит шоколад",
+        "нравится шоколадом",
+        "нравятся шоколад",
+        "нравится шоколад",
+        "нравлюсь шоколад",
+        "нравит шоколад",
+        "нравится шоколаду",
+        "нравится шоколада"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "Ей нра́вится шокола́д",
+      "kaynak_cumle": "Ей нра́вится шокола́д",
+      "okunus": "yey nrAvitsa şakalAd"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 23 | Sahip olmak: у меня есть",
+      "hedef_tr": "Arabam yok.",
+      "neden": "'Yok' нет ile söylenir ve olmayan şey genitif hâline girer: нет машины.",
+      "merkez": "У меня́ нет",
+      "gizli_yaprak": "маши́ны",
+      "yapraklar": [
+        "вре́мени",
+        "де́нег",
+        "твоего́ но́мера",
+        "ключа́",
+        "вопро́сов",
+        "пла́на",
+        "большо́й семьи́"
+      ],
+      "dogru_cumle": "У меня́ нет маши́ны",
+      "kabul": [
+        "У меня́ нет маши́ны",
+        "У меня нет автомобиля"
+      ],
+      "okunus": "u menyA net maşInı"
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 18 | Geçmişte yapabilmek ve rica",
+      "hedef_tr": "Dün gece uyuyamadım.",
+      "neden": "Geçmişte 'yapamadım': не смог + mastar (уснуть). Kadın konuşan için: не смогла.",
+      "merkez": "Я",
+      "secenekler": [
+        "смог не уснуть вчера",
+        "не может уснуть вчера",
+        "не смогу уснуть вчера",
+        "не смочь уснуть вчера",
+        "не смог уснул вчера",
+        "не смогли уснуть вчера",
+        "нет смог уснуть вчера",
+        "не смог уснуть вчера"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "Я не смог усну́ть вчера́",
+      "kaynak_cumle": "Я не смог усну́ть вчера́",
+      "okunus": "ya ne smog usnUt vçerA"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 28 | Karşılaştırma",
+      "hedef_tr": "Erkek kardeşim benden büyük.",
+      "neden": "Kısa karşılaştırma biçimi (старше) ardından genitif gelir: старше меня (ya da: старше, чем я).",
+      "merkez": "Мой брат",
+      "secenekler": [
+        "старше мне",
+        "старше я",
+        "старше меня",
+        "старше от меня",
+        "более старше меня",
+        "старый меня",
+        "старше чем меня",
+        "старший меня"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Мой брат ста́рше меня́",
+      "kaynak_cumle": "Мой брат ста́рше меня́",
+      "okunus": "moy brat stArşe menyA"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 25 | Eskiden",
+      "hedef_tr": "Eskiden sigara içerdim.",
+      "neden": "Eskiden süren alışkanlık bitmemiş görünüşlü geçmişle anlatılır: раньше я курил (kadın: курила).",
+      "merkez": "Ра́ньше я",
+      "gizli_yaprak": "кури́л",
+      "yapraklar": [
+        "жил в Изми́ре",
+        "игра́л в баскетбо́л",
+        "рабо́тал в ба́нке",
+        "носи́л дли́нные во́лосы",
+        "пил мно́го ко́фе",
+        "ходи́л в шко́лу пешко́м",
+        "ненави́дел ры́бу"
+      ],
+      "dogru_cumle": "Ра́ньше я кури́л",
+      "kabul": [
+        "Ра́ньше я кури́л",
+        "Раньше я курила",
+        "Я раньше курил",
+        "Я раньше курила"
+      ],
+      "okunus": "rAnşe ya kurİl"
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 58 | Başkalarından istemek",
+      "hedef_tr": "Düğünüme gelmeni istiyorum.",
+      "neden": "Başkasından istek: хочу, чтобы + geçmiş zaman biçimi (пришёл). Свадьба için на + akuzatif: на мою свадьбу.",
+      "merkez": "Я хочу́, что́бы ты",
+      "secenekler": [
+        "пришёл на моя свадьба",
+        "прийти на мою свадьбу",
+        "пришёл бы на мою свадьбу",
+        "приходишь на мою свадьбу",
+        "придёшь на мою свадьбу",
+        "пришёл на мою свадьбу",
+        "пришёл на мою свадьбе",
+        "пришёл в мою свадьбу"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "Я хочу́, что́бы ты пришёл на мою́ сва́дьбу",
+      "kaynak_cumle": "Я хочу́, что́бы ты пришёл на мою́ сва́дьбу",
+      "okunus": "ya haçU, ştObı tı prişOl na mayU svAdbu"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 11 | Ne zamandan beri",
+      "hedef_tr": "İki saattir bekliyorum.",
+      "neden": "Süregelen eylem şimdiki zaman + уже + süre ile söylenir: Я жду уже два часа.",
+      "merkez": "Я жду уже́",
+      "gizli_yaprak": "два часа́",
+      "yapraklar": [
+        "тебя́ це́лый день",
+        "э́того моме́нта мно́го лет",
+        "авто́бус с восьми́ часо́в",
+        "отве́та не́сколько неде́ль",
+        "врача́ це́лый час",
+        "посы́лку ме́сяц",
+        "пятна́дцать мину́т"
+      ],
+      "dogru_cumle": "Я жду уже́ два часа́",
+      "kabul": [
+        "Я жду уже́ два часа́",
+        "Я жду уже 2 часа",
+        "Я уже два часа жду",
+        "Я уже 2 часа жду"
+      ],
+      "okunus": "ya jdu ujE dva çasA"
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 68 | Hayal ve dilek",
+      "hedef_tr": "Keşke daha fazla boş vaktim olsa.",
+      "neden": "Dilek: жаль, что у меня нет + genitif (свободного времени).",
+      "merkez": "Жаль, что у меня́ нет",
+      "gizli_yaprak": "бо́льше свобо́дного вре́мени",
+      "yapraklar": [
+        "бо́лее просто́рного до́ма",
+        "бра́та",
+        "твоего́ но́мера",
+        "сейча́с маши́ны",
+        "бо́льше терпе́ния",
+        "соба́ки",
+        "да́чи"
+      ],
+      "dogru_cumle": "Жаль, что у меня́ нет бо́льше свобо́дного вре́мени",
+      "kabul": [
+        "Жаль, что у меня́ нет бо́льше свобо́дного вре́мени",
+        "Жаль, что у меня нет больше времени",
+        "Вот бы мне больше свободного времени"
+      ],
+      "okunus": "jal, şto u menyA net bOlşe svabOdnava vrEmeni",
+      "konusma_dili": "ru-RU"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Sorunu daha önce bilseydim seni arardım.",
+      "neden": "Gerçek dışı koşul: бы + geçmiş zaman (позвонил), бы bir kez kullanılır. Звонить datif ister: тебе.",
+      "merkez": "Е́сли бы я ра́ньше знал о пробле́ме, я бы",
+      "secenekler": [
+        "тебе позвонил бы",
+        "тебе позвонить",
+        "тебе позвонили",
+        "тебе звоню",
+        "тебе позвонил",
+        "тебе позвонит",
+        "тебя позвонил",
+        "тебе позвоню"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "Е́сли бы я ра́ньше знал о пробле́ме, я бы тебе́ позвони́л",
+      "kaynak_cumle": "Е́сли бы я ра́ньше знал о пробле́ме, я бы тебе́ позвони́л",
+      "okunus": "yEsli bı ya rAnşe znal a prablEme, ya bı tebE pazvanİl"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Şimdi geriye bakınca daha çok çalışmam gerektiğini anlıyorum.",
+      "neden": "Geçmişe dair pişmanlık: мне стоило + mastar.",
+      "merkez": "Огля́дываясь наза́д, я понима́ю, что мне сто́ило",
+      "gizli_yaprak": "бо́льше занима́ться",
+      "yapraklar": [
+        "тебя́ послу́шать",
+        "бо́льше копи́ть",
+        "ча́ще звони́ть роди́телям",
+        "согласи́ться на ту рабо́ту",
+        "бо́льше путеше́ствовать",
+        "бы́ть терпели́вее",
+        "вы́учить язы́к ра́ньше"
+      ],
+      "dogru_cumle": "Огля́дываясь наза́д, я понима́ю, что мне сто́ило бо́льше занима́ться",
+      "kabul": [
+        "Огля́дываясь наза́д, я понима́ю, что мне сто́ило бо́льше занима́ться",
+        "Оглядываясь назад, я понимаю, что мне стоило больше учиться"
+      ],
+      "okunus": "aglyAdıvayas nazAd, ya panimAyu, şto mne stOila bOlşe zanimAtsa"
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | Gelecekte bir noktada",
+      "hedef_tr": "Gelecek yıl bu zamana kadar kredimi ödemiş olacağım.",
+      "neden": "Gelecekte bitmiş olacak iş Rusçada bitmiş görünüşlü fiilin gelecek zamanıyla söylenir: выплачу.",
+      "merkez": "К э́тому вре́мени в сле́дующем году́ я уже́",
+      "gizli_yaprak": "вы́плачу креди́т",
+      "yapraklar": [
+        "око́нчу университе́т",
+        "перее́ду",
+        "напишу́ диссерта́цию",
+        "вы́учу ру́сский",
+        "сэконо́млю на маши́ну",
+        "откро́ю свой магази́н",
+        "пробегу́ свой пе́рвый марафо́н"
+      ],
+      "dogru_cumle": "К э́тому вре́мени в сле́дующем году́ я уже́ вы́плачу креди́т",
+      "kabul": [
+        "К э́тому вре́мени в сле́дующем году́ я уже́ вы́плачу креди́т",
+        "К этому времени в следующем году я уже погашу кредит"
+      ],
+      "okunus": "k Etamu vrEmeni v slEduyuşem gadU ya ujE vIplaçu kredİt",
+      "konusma_dili": "ru-RU"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 05 | Söz dizimi ve edatlarla vurgu",
+      "hedef_tr": "Gözlerimi kapatır kapatmaz alarm çaldı.",
+      "neden": "'Стоило …, как' yapısında ani olay bitmiş görünüşlü geçmişle gelir: зазвенел. Будильник erkek isimdir.",
+      "merkez": "Сто́ило мне то́лько закры́ть глаза́, как",
+      "secenekler": [
+        "зазвенеть будильник",
+        "зазвенит будильник",
+        "зазвенел будильник",
+        "зазвеню будильник",
+        "зазвенела будильник",
+        "звенит будильник",
+        "зазвенел бы будильник",
+        "зазвенел будильника"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Сто́ило мне то́лько закры́ть глаза́, как зазвене́л буди́льник",
+      "kaynak_cumle": "Сто́ило мне то́лько закры́ть глаза́, как зазвене́л буди́льник",
+      "okunus": "stOila mne tOlka zakrIt glazA, kak zazvenEl budİlnik"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Söz dizimi ve edatlarla vurgu",
+      "hedef_tr": "Hayatım boyunca hiç bu kadar güzel bir gün batımı görmedim.",
+      "neden": "Olumsuz cümlede görülmeyen şey genitif olur: не видел такого красивого заката.",
+      "merkez": "Ни ра́зу в жи́зни я не ви́дел тако́го",
+      "gizli_yaprak": "краси́вого зака́та",
+      "yapraklar": [
+        "ужа́сного беспоря́дка",
+        "огро́много до́ма",
+        "стра́нного челове́ка",
+        "си́льного што́рма",
+        "чи́стого не́ба",
+        "дли́нной о́череди",
+        "та́нца"
+      ],
+      "dogru_cumle": "Ни ра́зу в жи́зни я не ви́дел тако́го краси́вого зака́та",
+      "kabul": [
+        "Ни ра́зу в жи́зни я не ви́дел тако́го краси́вого зака́та",
+        "Ни разу в жизни я не видела такого красивого заката",
+        "Ни разу в жизни я не видел такого прекрасного заката"
+      ],
+      "okunus": "ni rAzu v jIzni ya ne vİdel takOva krasİvava zakAta"
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 66 | Profesyonel iletişim",
+      "hedef_tr": "Cuma günü evden çalışmanın mümkün olup olmadığını öğrenmek istiyordum.",
+      "neden": "Kibar rica: я хотел бы узнать, нельзя ли + mastar.",
+      "merkez": "Я хоте́л бы узна́ть, нельзя́ ли",
+      "gizli_yaprak": "рабо́тать из до́ма в пя́тницу",
+      "yapraklar": [
+        "перенести́ встре́чу",
+        "получи́ть ски́дку",
+        "продли́ть срок",
+        "взять о́тпуск в ма́е",
+        "поговори́ть с дире́ктором",
+        "измени́ть усло́вия догово́ра",
+        "опла́тить в рассро́чку"
+      ],
+      "dogru_cumle": "Я хоте́л бы узна́ть, нельзя́ ли рабо́тать из до́ма в пя́тницу?",
+      "kabul": [
+        "Я хоте́л бы узна́ть, нельзя́ ли рабо́тать из до́ма в пя́тницу",
+        "Я хотела бы узнать, нельзя ли работать из дома в пятницу",
+        "Я хотел бы узнать, нельзя ли поработать из дома в пятницу"
+      ],
+      "okunus": "ya hatEl bı uznAt, nelzyA li rabOtat iz dOma v pyAtnitsu?",
+      "konusma_dili": "ru-RU"
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "dil": "Fransızca",
+  "kod": "fr",
+  "konusma_dili": "fr-FR",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 01 | Kendini tanıt",
+      "hedef_tr": "Bugün çok yorgunum.",
+      "neden": "Durum bildirirken être kullanılır: je suis fatigué. 'J'ai fatigué' yanlıştır; 'çok' burada 'très'tir, 'beaucoup' değil.",
+      "merkez": "Je",
+      "secenekler": [
+        "suis beaucoup fatigué aujourd'hui",
+        "être très fatigué aujourd'hui",
+        "es très fatigué aujourd'hui",
+        "sont très fatigué aujourd'hui",
+        "est très fatigué aujourd'hui",
+        "suis très fatigués aujourd'hui",
+        "suis très fatigué aujourd'hui",
+        "ai très fatigué aujourd'hui"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "Je suis très fatigué aujourd'hui",
+      "kaynak_cumle": "Je suis très fatigué aujourd'hui"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 13 | Sevdiklerin",
+      "hedef_tr": "O çikolatayı sever.",
+      "neden": "Genel sevme cümlesinde isim belirli artikelle gelir: aimer le chocolat. Üçüncü tekil kişi: elle aime.",
+      "merkez": "Elle",
+      "secenekler": [
+        "aiment le chocolat",
+        "aimer le chocolat",
+        "aime du chocolat",
+        "aime le chocolat",
+        "aimes le chocolat",
+        "est aime le chocolat",
+        "aime de chocolat",
+        "aime chocolat"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "Elle aime le chocolat",
+      "kaynak_cumle": "Elle aime le chocolat"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 22 | Sahip olmak",
+      "hedef_tr": "Arabam yok.",
+      "neden": "Olumsuzda un/une yerine 'de' gelir: je n'ai pas de voiture.",
+      "merkez": "Je n'ai pas",
+      "gizli_yaprak": "de voiture",
+      "yapraklar": [
+        "le temps aujourd'hui",
+        "d'argent sur moi",
+        "ton numéro",
+        "de clé",
+        "de questions",
+        "faim",
+        "de plan"
+      ],
+      "dogru_cumle": "Je n'ai pas de voiture",
+      "kabul": [
+        "Je n'ai pas de voiture"
+      ]
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 17 | Geçmişte yapabilmek ve rica",
+      "hedef_tr": "Dün gece uyuyamadım.",
+      "neden": "Geçmişte bir kez yapamamak passé composé ile: je n'ai pas pu + mastar. 'Pas' yardımcı fiilin hemen ardından gelir.",
+      "merkez": "Je",
+      "secenekler": [
+        "ne peux pas dormir cette nuit",
+        "n'ai pas pu de dormir cette nuit",
+        "n'ai pas pu dormi cette nuit",
+        "n'a pas pu dormir cette nuit",
+        "n'ai pas pouvoir dormir cette nuit",
+        "n'ai pu pas dormir cette nuit",
+        "ne pourrai pas dormir cette nuit",
+        "n'ai pas pu dormir cette nuit"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "Je n'ai pas pu dormir cette nuit",
+      "kaynak_cumle": "Je n'ai pas pu dormir cette nuit"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 27 | Karşılaştırma",
+      "hedef_tr": "Erkek kardeşim benden büyük.",
+      "neden": "Karşılaştırma plus … que ile kurulur; 'que'dan sonra vurgulu zamir gelir: que moi.",
+      "merkez": "Mon frère est",
+      "secenekler": [
+        "plus âgé de moi",
+        "plus âgé que je",
+        "plus âgé que moi",
+        "plus âgée que moi",
+        "plus âgé comme moi",
+        "le plus âgé que moi",
+        "aussi âgé que moi",
+        "âgé que moi"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Mon frère est plus âgé que moi",
+      "kaynak_cumle": "Mon frère est plus âgé que moi"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 24 | Eskiden",
+      "hedef_tr": "Eskiden sigara içerdim.",
+      "neden": "Eskiden süren alışkanlık imparfait ile anlatılır: je fumais.",
+      "merkez": "Avant, je",
+      "gizli_yaprak": "fumais",
+      "yapraklar": [
+        "vivais à Izmir",
+        "jouais au basket",
+        "travaillais dans une banque",
+        "portais les cheveux longs",
+        "buvais beaucoup de café",
+        "rentrais tard le soir",
+        "détestais le poisson"
+      ],
+      "dogru_cumle": "Avant, je fumais",
+      "kabul": [
+        "Avant, je fumais",
+        "Avant, j'avais l'habitude de fumer"
+      ]
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 58 | Başkalarından istemek",
+      "hedef_tr": "Düğünüme gelmeni istiyorum.",
+      "neden": "Başkasından bir şey isterken 'je veux que' ardından subjonctif gelir: que tu viennes.",
+      "merkez": "Je veux que tu",
+      "secenekler": [
+        "venais à mon mariage",
+        "venir à mon mariage",
+        "viennes au mon mariage",
+        "viendras à mon mariage",
+        "viens à mon mariage",
+        "viennes à mon mariage",
+        "es venu à mon mariage",
+        "vienne à mon mariage"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "Je veux que tu viennes à mon mariage",
+      "kaynak_cumle": "Je veux que tu viennes à mon mariage"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 11 | Ne zamandan beri",
+      "hedef_tr": "İki saattir bekliyorum.",
+      "neden": "Süregelen eylem: ça fait + süre + que + şimdiki zaman (ya da depuis).",
+      "merkez": "Ça fait",
+      "gizli_yaprak": "deux heures que j'attends",
+      "yapraklar": [
+        "dix ans que je la connais",
+        "longtemps qu'on ne s'est pas vus",
+        "une semaine que je le connais",
+        "des années que j'attends ce moment",
+        "une heure que j'attends le médecin",
+        "des semaines que j'attends une réponse",
+        "un an qu'on est ensemble"
+      ],
+      "dogru_cumle": "Ça fait deux heures que j'attends",
+      "kabul": [
+        "Ça fait deux heures que j'attends",
+        "Ça fait 2 heures que j'attends",
+        "J'attends depuis deux heures",
+        "J'attends depuis 2 heures"
+      ]
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 68 | Hayal ve dilek",
+      "hedef_tr": "Keşke daha fazla boş vaktim olsa.",
+      "neden": "Şimdiye dair dilek: si seulement + imparfait.",
+      "merkez": "Si seulement j'avais",
+      "gizli_yaprak": "plus de temps libre",
+      "yapraklar": [
+        "une maison plus grande",
+        "un frère",
+        "ton numéro",
+        "une voiture en ce moment",
+        "plus de patience",
+        "un jardin",
+        "une réponse à te donner"
+      ],
+      "dogru_cumle": "Si seulement j'avais plus de temps libre",
+      "kabul": [
+        "Si seulement j'avais plus de temps libre",
+        "J'aimerais avoir plus de temps libre"
+      ],
+      "konusma_dili": "fr-FR"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Sorunu daha önce bilseydim seni arardım.",
+      "neden": "Geçmişe dair gerçek dışı koşulun sonucu conditionnel passé ile: j'aurais + participe. Nesne zamiri yardımcı fiilden önce gelir: je t'aurais appelé.",
+      "merkez": "Si j'avais été au courant du problème plus tôt,",
+      "secenekler": [
+        "j'aurais t'appelé",
+        "je t'ai appelé",
+        "je t'aurait appelé",
+        "je t'aurais appeler",
+        "je t'aurais appelé",
+        "je me serais appelé",
+        "je t'aurai appelé",
+        "je t'avais appelé"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "Si j'avais été au courant du problème plus tôt, je t'aurais appelé",
+      "kaynak_cumle": "Si j'avais été au courant du problème plus tôt, je t'aurais appelé"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Şimdi geriye bakınca gerçekten daha çok çalışmalıydım.",
+      "neden": "Geçmişe dair pişmanlık: j'aurais dû + mastar.",
+      "merkez": "Avec le recul, j'aurais vraiment dû",
+      "gizli_yaprak": "travailler plus",
+      "yapraklar": [
+        "t'écouter",
+        "mettre plus d'argent de côté",
+        "dire non",
+        "demander de l'aide",
+        "l'appeler",
+        "accepter ce poste",
+        "suivre mon instinct"
+      ],
+      "dogru_cumle": "Avec le recul, j'aurais vraiment dû travailler plus",
+      "kabul": [
+        "Avec le recul, j'aurais vraiment dû travailler plus",
+        "Avec le recul, j'aurais vraiment dû travailler davantage"
+      ]
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | Gelecekte bir noktada",
+      "hedef_tr": "Gelecek yıl bu zamana kadar kitabımı bitirmiş olacağım.",
+      "neden": "Gelecekte bir noktaya kadar bitmiş olacak iş futur antérieur ile: j'aurai fini.",
+      "merkez": "D'ici l'année prochaine, j'aurai",
+      "gizli_yaprak": "fini mon livre",
+      "yapraklar": [
+        "obtenu mon diplôme",
+        "déménagé",
+        "remboursé mon prêt",
+        "appris l'espagnol",
+        "économisé assez d'argent",
+        "couru un marathon",
+        "créé mon entreprise"
+      ],
+      "dogru_cumle": "D'ici l'année prochaine, j'aurai fini mon livre",
+      "kabul": [
+        "D'ici l'année prochaine, j'aurai fini mon livre",
+        "D'ici l'année prochaine, j'aurai terminé mon livre"
+      ],
+      "konusma_dili": "fr-FR"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 05 | Devrik yapı ile vurgu",
+      "hedef_tr": "Gözlerimi kapatır kapatmaz alarm çaldı.",
+      "neden": "'À peine …, que' yapısında ani olay geçmiş zamanla gelir: a sonné. 'Réveil' erkek isimdir ve sonner avoir ile çekilir.",
+      "merkez": "J'avais à peine fermé les yeux que",
+      "secenekler": [
+        "le réveil ait sonné",
+        "le réveil sonne",
+        "le réveil a sonné",
+        "le réveil est sonné",
+        "le réveil aurait sonné",
+        "le réveil sonnera",
+        "la réveil a sonné",
+        "le réveil a sonner"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "J'avais à peine fermé les yeux que le réveil a sonné",
+      "kaynak_cumle": "J'avais à peine fermé les yeux que le réveil a sonné"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Devrik yapı ile vurgu",
+      "hedef_tr": "Hayatım boyunca hiç bu kadar güzel bir gün batımı görmedim.",
+      "neden": "Vurgulu devrik yapı: 'Jamais de ma vie' başa gelince ne … vu düzeni korunur. 'Bu kadar güzel' = aussi beau / si beau.",
+      "merkez": "Jamais de ma vie je n'ai vu",
+      "gizli_yaprak": "un aussi beau coucher de soleil",
+      "yapraklar": [
+        "un tel désordre",
+        "une foule aussi immense",
+        "un geste aussi gentil",
+        "une erreur aussi stupide",
+        "une performance aussi brillante",
+        "une réunion aussi chaotique",
+        "une offre aussi généreuse"
+      ],
+      "dogru_cumle": "Jamais de ma vie je n'ai vu un aussi beau coucher de soleil",
+      "kabul": [
+        "Jamais de ma vie je n'ai vu un aussi beau coucher de soleil",
+        "Jamais de ma vie je n'ai vu un si beau coucher de soleil",
+        "Jamais de ma vie je n'ai vu un coucher de soleil aussi beau"
+      ]
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 66 | Profesyonel iletişim",
+      "hedef_tr": "Cuma günü evden çalışmanın mümkün olup olmadığını merak ediyordum.",
+      "neden": "Kibar, resmî rica: je me demandais s'il serait possible de + mastar.",
+      "merkez": "Je me demandais s'il serait possible",
+      "gizli_yaprak": "de télétravailler vendredi",
+      "yapraklar": [
+        "de décaler la réunion",
+        "d'avoir un délai supplémentaire",
+        "de parler au responsable",
+        "de changer de chambre",
+        "de payer en plusieurs fois",
+        "de partir un peu plus tôt",
+        "d'obtenir un remboursement intégral"
+      ],
+      "dogru_cumle": "Je me demandais s'il serait possible de télétravailler vendredi",
+      "kabul": [
+        "Je me demandais s'il serait possible de télétravailler vendredi",
+        "Je me demandais s'il serait possible de télétravailler ce vendredi",
+        "Je me demandais s'il serait possible de travailler de chez moi vendredi",
+        "Je me demandais s'il serait possible de travailler à la maison vendredi"
+      ],
+      "konusma_dili": "fr-FR"
+    }
+  ]
+}

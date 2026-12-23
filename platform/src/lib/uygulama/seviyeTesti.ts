@@ -1,4 +1,12 @@
+import { z } from "zod";
 import { cevapDogruMu, normalize } from "@/lib/ogrenme/cevap";
+import trAr from "../../../icerik/seviye-testi/tr-ar.json";
+import trDe from "../../../icerik/seviye-testi/tr-de.json";
+import trEs from "../../../icerik/seviye-testi/tr-es.json";
+import trFr from "../../../icerik/seviye-testi/tr-fr.json";
+import trIt from "../../../icerik/seviye-testi/tr-it.json";
+import trRu from "../../../icerik/seviye-testi/tr-ru.json";
+import enTr from "../../../icerik/seviye-testi/en-tr.json";
 
 /**
  * "Ormana gir" seviye belirleme testi: 15 soru, kolaydan zora.
@@ -11,8 +19,17 @@ type Ortak = {
   /** Çiçeğin merkezinde görünen ipucu (kalıbın tamamı ya da başı). */
   kalip: string;
   tr: string;
-  /** Cümlenin alındığı çiçek: seviyedeki kalıp ve yaprak. */
-  kaynak: { kalip: string; kelime: string };
+  /** Cümlenin alındığı çiçek: seviyedeki kalıp ve yaprak (İngilizce test; öbür yapraklar paketten bulunur). */
+  kaynak?: { kalip: string; kelime: string };
+  /** Öbür dillerin testleri: çiçeğin cevap dışındaki 7 yaprağı ve cevap yaprağı (veriden gelir). */
+  yapraklar?: string[];
+  gizli?: string;
+  /** Doğru tam cümle (kalıp + yaprak; yaprak başta ya da ortada olabilir). */
+  cumle?: string;
+  /** Rusça/Arapça: Türk harfleriyle okunuş. */
+  okunus?: string;
+  /** Yanlışta gösterilen kısa açıklama. */
+  neden?: string;
 };
 
 export type TestSorusu =
@@ -253,7 +270,11 @@ const icerir = (metin: string, parca: string) => ` ${normalize(metin)} `.include
  */
 export function testCevabiDogruMu(soru: TestSorusu, verilenler: string[], konusma = false): boolean {
   if (soru.tur === "secim") return false;
-  return verilenler.some(
+  // Öbür dillerin testlerinde kalıbı yazmayıp yalnız devamını yazan da doğru sayılır (README kuralı 3).
+  const adaylar = soru.gizli
+    ? verilenler.flatMap((v) => [v, ...kalipliBicimler(soru.kalip.replace(/\s*…$/, ""), v)])
+    : verilenler;
+  return adaylar.some(
     (v) =>
       (soru.anahtar ?? []).every((a) => icerir(v, a)) && soru.cevaplar.some((c) => cevapDogruMu(v, c, konusma ? 1 : 0)),
   );
@@ -263,9 +284,12 @@ export function testCevabiDogruMu(soru: TestSorusu, verilenler: string[], konusm
  * Seviye seviye sonuç. Bir seviye, 3 sorusundan en az 2'si doğruysa ve bunlardan en az biri
  * yazma ya da konuşma sorusuysa (yani tahminle geçilemez) "kanıtlanmış" sayılır.
  */
-export function seviyeSonuclari(dogrular: boolean[]): { gecti: boolean; dogru: number }[] {
+export function seviyeSonuclari(
+  dogrular: boolean[],
+  test: TestSorusu[] = SEVIYE_TESTI,
+): { gecti: boolean; dogru: number }[] {
   return TEST_SEVIYELERI.map((_, lv) => {
-    const sorular = SEVIYE_TESTI.map((s, i) => ({ s, ok: dogrular[i] === true })).filter((x) => x.s.seviye === lv);
+    const sorular = test.map((s, i) => ({ s, ok: dogrular[i] === true })).filter((x) => x.s.seviye === lv);
     const dogru = sorular.filter((x) => x.ok).length;
     const uretim = sorular.some((x) => x.ok && x.s.tur !== "secim");
     return { gecti: dogru >= GECME_SINIRI && uretim, dogru };
@@ -273,14 +297,15 @@ export function seviyeSonuclari(dogrular: boolean[]): { gecti: boolean; dogru: n
 }
 
 /** Tohum'dan başlayarak arka arkaya kanıtlanan seviye sayısı (0–5); ilk kanıtlanamayan seviyede durulur. */
-export function kanitlananSeviye(dogrular: boolean[]): number {
-  const s = seviyeSonuclari(dogrular);
+export function kanitlananSeviye(dogrular: boolean[], test: TestSorusu[] = SEVIYE_TESTI): number {
+  const s = seviyeSonuclari(dogrular, test);
   const i = s.findIndex((x) => !x.gecti);
   return i < 0 ? s.length : i;
 }
 
 /** Testten sonra açılacak en yüksek seviye: kanıtlanan seviyelerin bir üstü (en çok Orman). */
-export const testSeviyesi = (dogrular: boolean[]): number => Math.min(kanitlananSeviye(dogrular), 4);
+export const testSeviyesi = (dogrular: boolean[], test: TestSorusu[] = SEVIYE_TESTI): number =>
+  Math.min(kanitlananSeviye(dogrular, test), 4);
 
 export const TEST_YORUMLARI = [
   "Temelleri birlikte sağlamlaştıralım. Tohum'dan başlıyorsun.",
@@ -290,3 +315,81 @@ export const TEST_YORUMLARI = [
   "Harika! Dört seviyeyi kanıtladın. Orman seviyesi açıldı.",
 ];
 export const ORMAN_USTASI = "Muhteşem! Beş seviyenin hepsini kanıtladın. Bütün orman senin.";
+
+// ---------- Öbür dillerin testleri (icerik/seviye-testi/, README.md) ----------
+
+const HamSoru = z.object({
+  seviye_sira: z.number().int().min(1).max(3),
+  seviye: z.enum(["Tohum", "Filiz", "Çiçek", "Ağaç", "Orman"]),
+  tur: z.enum(["sec", "yaz", "konus"]),
+  merkez: z.string().min(1),
+  hedef_tr: z.string().optional(),
+  hedef_en: z.string().optional(),
+  neden: z.string().optional(),
+  secenekler: z.array(z.string()).length(8).optional(),
+  dogru_index: z.number().int().min(0).max(7).optional(),
+  gizli_yaprak: z.string().optional(),
+  yapraklar: z.array(z.string()).optional(),
+  kabul: z.array(z.string()).min(1).optional(),
+  dogru_cumle: z.string().min(1),
+  okunus: z.string().optional(),
+});
+const HamTest = z.object({ sorular: z.array(HamSoru).length(15) });
+
+/** "..." yazılmış boşluğu "…" yapar; kalıbın sonundaki boşluk ekranda zaten "…" ile gösterilir. */
+const bosluk = (s: string) => s.replace(/\s*\.\.\.\s*/g, " … ").trim();
+
+/** Cevap yaprağı kalıbın başına geliyorsa ("İki yıldır" + "burada yaşıyorum") boşluk başa yazılır. */
+const kalipYeri = (kalip: string, cumle: string) =>
+  kalip.includes("…") || normalize(cumle).startsWith(normalize(kalip)) ? kalip : `… ${kalip}`;
+
+/** Hazır veriyi uygulamanın soru biçimine çevirir; bozuk veri hata atar (test yakalar). */
+export function testiCevir(ham: unknown): TestSorusu[] {
+  return HamTest.parse(ham).sorular.map((q) => {
+    const ortak = {
+      seviye: TEST_SEVIYELERI.indexOf(q.seviye),
+      kalip: kalipYeri(bosluk(q.merkez), q.dogru_cumle),
+      tr: (q.hedef_tr ?? q.hedef_en ?? "").trim(),
+      cumle: q.dogru_cumle,
+      ...(q.okunus ? { okunus: q.okunus } : {}),
+      ...(q.neden ? { neden: q.neden } : {}),
+    };
+    if (q.tur === "sec") {
+      if (!q.secenekler || q.dogru_index === undefined) throw new Error(`Seçenek eksik: ${q.merkez}`);
+      return { ...ortak, tur: "secim" as const, secenekler: q.secenekler, cevap: q.dogru_index };
+    }
+    if (!q.kabul || !q.gizli_yaprak) throw new Error(`Kabul listesi eksik: ${q.merkez}`);
+    return {
+      ...ortak,
+      tur: q.tur === "yaz" ? ("yazma" as const) : ("konusma" as const),
+      cevaplar: q.kabul,
+      gizli: q.gizli_yaprak,
+      yapraklar: (q.yapraklar ?? []).slice(0, 7),
+    };
+  });
+}
+
+/** Kurs (ana dil > hedef dil) başına seviye testi. İngilizce testin soruları yukarıda, öbürleri veriden. */
+const TESTLER: Record<string, TestSorusu[]> = {
+  "tr>en": SEVIYE_TESTI,
+  "tr>es": testiCevir(trEs),
+  "tr>fr": testiCevir(trFr),
+  "tr>de": testiCevir(trDe),
+  "tr>it": testiCevir(trIt),
+  "tr>ru": testiCevir(trRu),
+  "tr>ar": testiCevir(trAr),
+  "en>tr": testiCevir(enTr),
+};
+
+/** Kursun seviye testi; yoksa null (o kursta "Ormana gir" gösterilmez). */
+export const seviyeTestiSorulari = (kaynakDil: string, hedefDil: string): TestSorusu[] | null =>
+  TESTLER[`${kaynakDil}>${hedefDil}`] ?? null;
+
+/**
+ * Öğrenci yalnız devamını yazdıysa kalıpla birleştirilmiş hâli: boşluklu kalıpta (…) boşluğa konur,
+ * değilse kalıbın sonuna ve (yaprak başta olabilir) başına eklenmiş iki biçim denenir.
+ */
+export function kalipliBicimler(kalip: string, cevap: string): string[] {
+  if (kalip.includes("…")) return [kalip.replace(/\s*…\s*/, ` ${cevap} `).trim()];
+  return [`${kalip} ${cevap}`, `${cevap} ${kalip}`];
+}
