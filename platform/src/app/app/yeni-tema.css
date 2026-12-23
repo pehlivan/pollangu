@@ -409,3 +409,67 @@
   font-size: 1rem;
   margin-left: -6px;
 }
+
+/* "Kendi yolunu seç": saplı, yapraklı tam çiçek (zemin dairesi yok). */
+.pl-uyg .logo.tam {
+  width: clamp(120px, 26svh, 200px) !important;
+  height: clamp(120px, 26svh, 200px) !important;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.pl-uyg .logo.tam img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Bahçe: henüz yapılmamış "Ormana gir" testi kartı. */
+.pl-uyg .orman-kart {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 14px 0 4px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #e6faf6 100%);
+  border: 2px solid #27d6ce;
+  box-shadow: 0 10px 24px rgba(23, 63, 74, 0.1);
+  text-align: left;
+}
+.pl-uyg .orman-kart img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.pl-uyg .orman-kart small {
+  display: block;
+  color: #12b3ae;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+.pl-uyg .orman-kart b {
+  display: block;
+  color: #173f4a;
+  font-size: 1.05rem;
+  margin: 2px 0 4px;
+}
+.pl-uyg .orman-kart p {
+  margin: 0 0 10px;
+  color: #46636c;
+  font-size: 0.88rem;
+}
+.pl-uyg .orman-kart-dg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pl-uyg .orman-kart-dg .btn {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 1rem;
+  white-space: nowrap;
+  justify-content: center;
+}

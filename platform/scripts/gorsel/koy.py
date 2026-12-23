@@ -3,6 +3,7 @@
 # Keşfet: kaşif şapkalı, büyüteçli, göz kırpan çiçek; tepe, fide, ağaçlar, harita, pusula, kelebek, kuş.
 # Öğren: gözlüklü, kepli, kitap okuyan çiçek; ampul, yıldızlı balon, A/1/3 küpleri, elma ve kitaplar, kalem, telefon.
 # Yarat: kollarını açmış, fırça ve kalem tutan çiçek; gökkuşağı, notalar, balon, palet, bloklar, renk dalgaları.
+# Tam çiçek (cicek-tam.svg): uygulamanın "Kendi yolunu seç" ekranında, kolları açık.
 # Kullanım (platform/ içinden): python3 scripts/gorsel/koy.py  → public/img/koy/*.svg
 import math, os, sys, tempfile
 
@@ -303,7 +304,21 @@ def yarat():
     return out
 
 
+# ---------------------------------------------------------------- TAM ÇİÇEK (uygulama "Kendi yolunu seç")
+def cicek_tam():
+    cx, cy, s = 120, 86, 0.6
+    out = '<ellipse cx="120" cy="222" rx="70" ry="12" fill="#45DBD1" fill-opacity="0.35"/>'
+    out += '<path d="M62 222 Q120 198 178 222 Z" fill="url(#cimen)"/>'
+    out += sap(cx, cy + 38, 216, 0.85)
+    out += kol(cx - 2, 170, 70, 128, -14) + kol(cx + 2, 170, 170, 128, -14)
+    out += bas(cx, cy, s)
+    out += sparkle(40, 60, 9, "#FFD23F") + sparkle(204, 46, 7, "#F498B6") + sparkle(210, 160, 6, "#27D6CE") + sparkle(30, 170, 6, "#F498B6")
+    return out
+
+
 os.makedirs(HEDEF, exist_ok=True)
+with open(os.path.join(HEDEF, "cicek-tam.svg"), "w", encoding="utf-8") as f:
+    f.write(svg(cicek_tam(), 240, 240))
 for ad, govde in (("kesfet", kesfet()), ("ogren", ogren()), ("yarat", yarat())):
     with open(os.path.join(HEDEF, f"{ad}.svg"), "w", encoding="utf-8") as f:
         f.write(svg(govde))

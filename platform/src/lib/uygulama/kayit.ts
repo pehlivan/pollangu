@@ -7,6 +7,7 @@ import { rozetKaydiCoz, type RozetKaydi } from "@/lib/rozet/rozetKaydi";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 import { sinavCoz, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import { toeflCoz, type ToeflIlerlemesi } from "@/lib/sinav/toeflIlerleme";
+import { ormanBirlestir, ormanCoz } from "@/lib/uygulama/ormanTesti";
 
 /**
  * Tarayıcıda saklanan uygulama durumu (misafir modu). Eski sitedeki `localStorage["pollangu"]`
@@ -28,6 +29,8 @@ export type Kayit = Ilerleme & {
   auto?: boolean;
   placementScore?: number;
   placementAt?: string;
+  /** "Ormana gir" testi yapılan kurslar (`ana-hedef`); sıfırlamada silinmez (bkz. `ormanTesti.ts`). */
+  orman?: string[];
   /**
    * Bugün kazanılan XP (yalnız bu cihazda; buluta yazılmaz, Firestore kuralında yok).
    * `d` yerel tarih (YYYY-AA-GG); başka güne aitse bugün 0 sayılır.
@@ -143,6 +146,11 @@ export function kayitCoz(ham: unknown): Kayit | null {
     if (Object.keys(sinav).length) k.sinav = sinav;
     else delete k.sinav;
   }
+  if (k.orman !== undefined) {
+    const orman = ormanCoz(k.orman);
+    if (orman) k.orman = orman;
+    else delete k.orman;
+  }
   if (k.kurslar !== undefined) {
     const kurslar = kurslarCoz(k.kurslar);
     if (kurslar) k.kurslar = kurslar;
@@ -233,6 +241,7 @@ export const BULUT_ALANLARI = [
   "seeded",
   "auto",
   "kurslar",
+  "orman",
 ] as const;
 
 /** Kaydı Firestore kuralına uyan bir belgeye çevirir (bilinmeyen ve boş alanlar düşer, xp tam sayı). */
@@ -284,6 +293,9 @@ export function kayitBirlestir(yerelHam: Kayit, bulutHam: Kayit | null): Kayit {
   if (puan) sonuc.puan = puan;
   else delete sonuc.puan;
   if (seri) sonuc.streak = seri;
+  const orman = ormanBirlestir(yerel.orman, bulut.orman);
+  if (orman) sonuc.orman = orman;
+  else delete sonuc.orman;
   if (yerel.placementLevel !== undefined || bulut.placementLevel !== undefined)
     sonuc.placementLevel = Math.max(yerel.placementLevel ?? 0, bulut.placementLevel ?? 0);
   const diller = new Set([...Object.keys(yerel.kurslar ?? {}), ...Object.keys(bulut.kurslar ?? {})]);

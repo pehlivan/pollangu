@@ -18,6 +18,7 @@ import {
 } from "@/lib/uygulama/kayit";
 import { istatBirlestir, istatCoz, istatEkle, type SayacAdi } from "@/lib/uygulama/istat";
 import type { Beceri } from "@/lib/uygulama/kayit";
+import { sifirlanmisKayit } from "@/lib/uygulama/ormanTesti";
 import { xpUygula } from "@/lib/uygulama/beceri";
 import { bahceBirlestir, bahceCoz, cicekleriEkle, girisGuncelle, type Durum } from "@/lib/kelime/bahce";
 import { cevapla, durumaGoreZamanla } from "@/lib/kelime/tekrar";
@@ -303,8 +304,8 @@ export const sinavZorlukCikar = (id: string, k: ZorlukNedeni) =>
 export const sinavZorlukDoldur = (v: YdsVerisi, d: Defter) =>
   sinavGuncelle((s) => zorlukDoldur(s, v, d, gunNo(new Date())));
 
-/** Bu cihazdaki tüm ilerlemeyi siler. */
-export const sifirla = () => yaz(null);
+/** Bu cihazdaki tüm ilerlemeyi siler; yalnız "Ormana gir" testi yapılan kurslar kalır (test geri gelmez). */
+export const sifirla = () => yaz(sifirlanmisKayit(oku()));
 
 /** Yedekten yüklenen kaydı olduğu gibi yazar. */
 export const kayitYaz = (k: Kayit) => yaz(k);
