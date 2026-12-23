@@ -6,6 +6,7 @@ import { PAKETLER } from "@/lib/icerik/paketler";
 import { dilSayfasiMetni, ornekCicek, seviyeOzetleri } from "@/lib/tanitim/diller";
 import { DIL_TANITIMI } from "@/lib/tanitim/dilTanitim";
 import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
+import { OneCikanKaliplar } from "./OneCikanKaliplar";
 import { jsonLdMetni, kursVerisi } from "@/lib/tanitim/yapisalVeri";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { Belir } from "./Belir";
@@ -131,6 +132,7 @@ export function DilSayfasi({ kod }: { kod: string }) {
                 </Link>
               </p>
             )}
+            <OneCikanKaliplar kod={kod} />
           </div>
         </section>
 
