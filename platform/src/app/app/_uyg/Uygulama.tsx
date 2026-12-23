@@ -730,8 +730,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     <span className="gpe">
                       {acik ? (
                         // eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG
-                        <Image
-                          unoptimized
+                        <img
                           src={dersSimgesi(sv, kalipBitenSayisi(kayit, sv, p))}
                           alt=""
                           width={34}
@@ -1644,6 +1643,7 @@ function Profil({
   const biten = paket.seviyeler.reduce((t, _, i) => t + seviyeBitenSayisi(paket, kayit, i), 0);
   const toplam = paket.seviyeler.reduce((t, _, i) => t + seviyeToplami(paket, i), 0);
   const a = asama(kayit.xp);
+  const kelime = tazeleOzeti(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil), gunNo(new Date()));
   return (
     <div className="iki profil">
       <div className="iki-g">
@@ -1681,6 +1681,22 @@ function Profil({
             {tx("Dil değiştir")}
           </button>
         </div>
+        <button className="kb-profil kb-profil-kelime" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
+          <span className="kb-profil-ikon" aria-hidden>
+            <Image src="/img/kelime/kelime-bahcem.svg" unoptimized alt="" width={52} height={52} />
+          </span>
+          <span>
+            <small>{tx("MY VOCABULARY GARDEN")}</small>
+            <b>{tx("Kelime Bahçem")}</b>
+            {kelime.tekrar > 0 && (
+              <i className="kb-profil-not">{tx("{n} kelime tazelenmeyi bekliyor", { n: kelime.tekrar })}</i>
+            )}
+          </span>
+          <span className="kb-profil-say">
+            <b>{kelime.toplam}</b>
+            <small>{tx("kelime")}</small>
+          </span>
+        </button>
         <button className="kb-profil" onClick={onLig}>
           <span className="kb-profil-ikon" aria-hidden>
             🏔️
@@ -1720,19 +1736,6 @@ function Profil({
             </span>
           </button>
         )}
-        <button className="kb-profil" onClick={onKelimeler} data-testid="kelime-bahcem-ac">
-          <span className="kb-profil-ikon" aria-hidden>
-            🌱
-          </span>
-          <span>
-            <small>{tx("MY VOCABULARY GARDEN")}</small>
-            <b>{tx("Kelime Bahçem")}</b>
-          </span>
-          <span className="kb-profil-say">
-            <b>{Object.keys(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil)).length}</b>
-            <small>{tx("kelime")}</small>
-          </span>
-        </button>
       </div>
       <div className="iki-m">
         <div className="opt note">

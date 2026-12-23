@@ -1372,3 +1372,30 @@
   outline: 3px solid #2f6b1f;
   outline-offset: 2px;
 }
+
+/* Profil: Kelime Bahçem kartı en üstte, yeşil çerçeveyle öne çıkar */
+.pl-uyg .kb-profil.kb-profil-kelime {
+  border: 3px solid #a8e6a0;
+  box-shadow: 0 6px 0 rgb(47 107 31 / 0.12);
+}
+.pl-uyg .kb-profil-kelime .kb-profil-ikon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #e7f6da;
+}
+.pl-uyg .kb-profil-kelime .kb-profil-ikon img {
+  width: 50px;
+  height: 50px;
+}
+.pl-uyg .kb-profil-not {
+  display: block;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2f6b1f;
+}
+.pl-uyg .kb-profil-kelime .kb-profil-say b,
+.pl-uyg .kb-profil-kelime .kb-profil-say small {
+  color: #2f6b1f;
+}
