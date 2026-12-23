@@ -695,15 +695,9 @@
   color: #64748b;
   font-size: 0.78rem;
 }
-/* Seçili biçim ve kaynak açıkça belli olsun: pembe çerçeve/dolgu + ✓ (2026-12-23) */
 .pl-uyg .kb-turlar button.on {
-  border-color: #eb668e;
-  background: #ffe4ec;
-  box-shadow: 0 4px 0 #d9507c33;
-}
-.pl-uyg .kb-turlar button.on b::after {
-  content: " ✓";
-  color: #d9507c;
+  border-color: var(--yellow);
+  background: var(--kb-krem);
 }
 .pl-uyg .kb-kaynak {
   display: flex;
@@ -719,6 +713,7 @@
   font-size: 0.85rem;
   border: 2px solid transparent;
 }
+/* Seçili kaynak açıkça belli olsun: pembe dolgu + ✓ (2026-12-23) */
 .pl-uyg .kb-kaynak button.on {
   background: #eb668e;
   color: #fff;
