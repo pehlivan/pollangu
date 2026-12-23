@@ -21,6 +21,53 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-24",
+    baslik: "Çiçekler artık daha kolay açılıyor",
+    ozet: "Her beceride 4 doğru cevap çiçeği açıyor; 4. doğrudan sonra istersen sıradaki beceriye geç 🌸",
+    maddeler: [
+      {
+        simge: "🌸",
+        baslik: "Her beceride 4 doğru yeter",
+        metin:
+          "Dinleme, Okuma, Yazma ve Konuşma'nın her birinde 8 cümleden 4'ünü doğru yapınca çiçeğin açılır ve sıradaki çiçeğe geçebilirsin.",
+      },
+      {
+        simge: "⏭️",
+        baslik: "İstersen sıradaki beceriye geç",
+        metin:
+          "Bir becerinin 4. doğrusundan sonra kısa bir ara ekran çıkar: sıradaki beceriye geçebilir ya da kalan cümlelerle devam edebilirsin.",
+      },
+      {
+        simge: "✨",
+        baslik: "Tam açma aynı",
+        metin: "İsteyen hepsini doldurur: 400 puanın 360'ını geçersen çiçek tam açar, +20 bonus XP.",
+      },
+    ],
+    en: {
+      baslik: "Flowers now bloom more easily",
+      ozet: "4 correct answers in each skill make your flower bloom; after the 4th, switch to the next skill if you like 🌸",
+      maddeler: [
+        {
+          simge: "🌸",
+          baslik: "4 correct answers per skill",
+          metin:
+            "Get 4 of the 8 sentences right in each of Listening, Reading, Writing and Speaking and your flower blooms: the next flower opens.",
+        },
+        {
+          simge: "⏭️",
+          baslik: "Move on when you like",
+          metin:
+            "After the 4th correct answer in a skill, a short break screen appears: switch to the next skill or keep going with the remaining sentences.",
+        },
+        {
+          simge: "✨",
+          baslik: "Full bloom is the same",
+          metin: "Want more? Pass 360 of 400 points and the flower reaches full bloom: +20 bonus XP.",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-23",
     baslik: "TOEFL Bahçesi açıldı",
     ozet: "Kovan › Sınavlar'da yeni TOEFL Bahçesi: 10 Parça, dört beceri, kalıplarla okuma ve dinleme 🐝",
