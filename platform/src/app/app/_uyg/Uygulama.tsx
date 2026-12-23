@@ -31,6 +31,7 @@ import {
   testSeviyesi,
   type TestSorusu as TestSorusuTipi,
 } from "@/lib/uygulama/seviyeTesti";
+import { kursKodu, ormanKartiGosterilsinMi, ormanTestiIsaretle, ormanTestiYapildi } from "@/lib/uygulama/ormanTesti";
 import { klavyeDuzeni } from "@/lib/uygulama/ekranKlavyesi";
 import { EkranKlavyesi, TurkceHarfSeridi, useEkranKlavyesiTercihi } from "./EkranKlavyesi";
 import { DILLER, karistir, SES_DILLERI } from "@/lib/uygulama/yardimci";
@@ -224,6 +225,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const [yardim, setYardim] = useState(false);
   const [avatarSec, setAvatarSec] = useState(false);
   const [tur, setTur] = useState(0);
+  const [ormanGizlenen, setOrmanGizlenen] = useState<string[]>(ormanGizlenenOku);
   // TOEFL verisi Sınavlar ekranında doğrulanır; bozuksa satır "Yakında" kalır ve hata konsola yazılır.
   const [toeflSaglam, setToeflSaglam] = useState(false);
   const sinavlarAcik = ekranSecimi?.ad === "sinavlar";
@@ -438,6 +440,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const hedef = paket.hedefDil;
   /** Bu kursun "Ormana gir" testi (yoksa null). */
   const seviyeTesti = seviyeTestiSorulari(paket.kaynakDil, hedef);
+  /** Test her kursta bir kez yapılır (sıfırlansa da geri gelmez). */
+  const kursKod = kursKodu(paket.kaynakDil, hedef);
+  const testYapildi = ormanTestiYapildi(kayit, kursKod);
   const icerik = (() => {
     switch (ekran.ad) {
       case "karsilama":
@@ -465,20 +470,27 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       case "dal":
         return (
           <>
-            <Logo />
+            <Logo tam />
             <div className="tag">{tx("Kendi yolunu seç")}</div>
             <h2>{tx("Ormana dalmaya hazır mısın?")}</h2>
             <div className="list">
               <button className="opt" onClick={() => git({ ad: "tohum" })}>
-                <Image className="stg" src="/img/stage-seed-3.webp" alt="" width={64} height={64} />
+                <Image
+                  className="stg stg-tohum"
+                  src="/img/seviye/tohum.svg"
+                  alt=""
+                  width={64}
+                  height={64}
+                  unoptimized
+                />
                 <span>
                   {tx("Tohum olarak başla")}
                   <small>{tx("İlk kez mi öğreniyorsun? Sıfırdan başla.")}</small>
                 </span>
               </button>
-              {seviyeTesti && (
+              {seviyeTesti && !testYapildi && (
                 <button className="opt" onClick={() => git({ ad: "testGiris" })}>
-                  <Image className="stg" src="/img/stage-forest-3.webp" alt="" width={64} height={64} />
+                  <Image className="stg" src="/img/seviye/orman.svg" alt="" width={64} height={64} unoptimized />
                   <span>
                     {tx("Ormana gir")}
                     <small>{tx("15 soruluk testle seviyeni kanıtla.")}</small>
@@ -495,7 +507,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return (
           <>
             <div className="bigcircle">
-              <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
+              <Image src="/img/seviye/tohum.svg" alt="" width={180} height={180} unoptimized />
             </div>
             <h2>{tx("Tohum olarak başla")}</h2>
             <p>{tx("İlk kez öğreniyorsan en baştan başlayalım.")}</p>
@@ -517,11 +529,24 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           </>
         );
       case "testGiris":
+        if (testYapildi)
+          return (
+            <>
+              <div className="bigcircle orman">
+                <Image src="/img/seviye/orman.svg" alt="" width={180} height={180} unoptimized />
+              </div>
+              <h2>{tx("Bu kursun testini yaptın")}</h2>
+              <p>{tx("Ormana gir testi her kursta bir kez yapılır. Açılan seviyelerin bahçende seni bekliyor.")}</p>
+              <button className="btn" onClick={() => git({ ad: "bahce" })}>
+                {tx("Bahçeye git")}
+              </button>
+            </>
+          );
         return (
           <div className="iki">
             <div className="iki-g">
               <div className="bigcircle orman">
-                <Image src="/img/stage-forest-3.webp" alt="" width={180} height={180} priority />
+                <Image src="/img/seviye/orman.svg" alt="" width={180} height={180} priority unoptimized />
               </div>
             </div>
             <div className="iki-m">
@@ -591,7 +616,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               else {
                 const lv = testSeviyesi(dogrular, seviyeTesti);
                 guncelle((k) => ({
-                  ...k,
+                  ...ormanTestiIsaretle(k, kursKod),
                   placementScore: dogrular.filter(Boolean).length,
                   placementLevel: Math.max(Number.isInteger(k.placementLevel) ? k.placementLevel! : 0, lv),
                   placementAt: new Date().toISOString(),
@@ -661,9 +686,6 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
                 {tx("Yolculuğuma başla →")}
               </button>
-              <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
-                {tx("Testi tekrar çöz")}
-              </button>
             </div>
           </div>
         );
@@ -700,6 +722,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             aktif={sv}
             onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))}
             onKelimeler={() => git({ ad: "kelimeler" })}
+            orman={
+              ormanKartiGosterilsinMi(kayit, kursKod, !!seviyeTesti, ormanGizlenen)
+                ? {
+                    onGir: () => git({ ad: "testGiris" }),
+                    onGizle: () => setOrmanGizlenen(ormanGizle(kursKod)),
+                  }
+                : null
+            }
           />
         );
       case "seviye":
@@ -1139,7 +1169,42 @@ function Dekor() {
   );
 }
 
-function Logo({ boyut }: { boyut?: number }) {
+/** Bahçe'deki "Ormana gir" kartını gizlenen kurslar (cihaz başına). */
+const ORMAN_GIZLE_ANAHTARI = "pl-orman-gizle";
+function ormanGizlenenOku(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(ORMAN_GIZLE_ANAHTARI) ?? "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+function ormanGizle(kod: string): string[] {
+  const yeni = [...new Set([...ormanGizlenenOku(), kod])];
+  try {
+    localStorage.setItem(ORMAN_GIZLE_ANAHTARI, JSON.stringify(yeni));
+  } catch {
+    /* gizli sekme: yalnız bu oturumda gizli */
+  }
+  return yeni;
+}
+
+function Logo({ boyut, tam }: { boyut?: number; tam?: boolean }) {
+  if (tam)
+    // Saplı, yapraklı tam çiçek (scripts/gorsel/koy.py çizer).
+    return (
+      <div className="logo tam">
+        <Image
+          className="brand-flower"
+          src="/img/koy/cicek-tam.svg"
+          unoptimized
+          alt={tx("Pollangu")}
+          width={180}
+          height={180}
+          priority
+        />
+      </div>
+    );
   return (
     <div className="logo" style={boyut ? { width: boyut, height: boyut } : undefined}>
       <Image
@@ -1552,12 +1617,15 @@ function Bahce({
   aktif,
   onSeviye,
   onKelimeler,
+  orman,
 }: {
   paket: PaketIskeleti;
   kayit: Kayit;
   aktif: number;
   onSeviye: (k: number) => void;
   onKelimeler: () => void;
+  /** "Ormana gir" kartı (testi henüz yapılmamış kurs); yoksa null. */
+  orman: { onGir: () => void; onGizle: () => void } | null;
 }) {
   const kelime = tazeleOzeti(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil), gunNo(new Date()));
   const tamCicek = (sv: number) =>
@@ -1605,6 +1673,28 @@ function Bahce({
           </button>
         </div>
       </div>
+      {orman && (
+        <section className="orman-kart" data-testid="orman-karti" aria-label={tx("Ormana gir")}>
+          <Image src="/img/seviye/orman.svg" alt="" width={72} height={72} unoptimized />
+          <div>
+            <small>{tx("SEVİYE TESTİ")}</small>
+            <b>{tx("Bu dili zaten biliyor musun?")}</b>
+            <p>
+              {tx(
+                "15 soruluk testle bildiğin seviyeleri aç. Test her kursta bir kez yapılır; ilerlemen silinmez, yalnız yeni seviyeler açılır.",
+              )}
+            </p>
+            <div className="orman-kart-dg">
+              <button className="btn sm" onClick={orman.onGir} data-testid="orman-gir">
+                {tx("Ormana gir")}
+              </button>
+              <button className="btn sm ghost" onClick={orman.onGizle}>
+                {tx("Gerek yok")}
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
       <div className="gwrap" data-testid="seviyeler" role="list">
         {paket.seviyeler.map((s, k) => {
           const acik = seviyeAcikMi(paket, kayit, k);

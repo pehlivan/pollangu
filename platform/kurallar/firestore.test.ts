@@ -161,6 +161,15 @@ describe("platformun bulut eşitlemesi", () => {
     await assertFails(yaz(Object.fromEntries(["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((d) => [d, {}]))));
   });
 
+  it("Ormana gir yapılan kurslar (orman) yazılır; liste değilse ya da 16'dan uzunsa reddedilir", async () => {
+    await assertSucceeds(
+      setDoc(doc(db("ayse"), "users/ayse"), bulutBelgesi({ ...bosKayit(), orman: ["tr-en", "en-tr"] })),
+    );
+    const yaz = (orman: unknown) => setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, orman });
+    await assertFails(yaz("tr-en"));
+    await assertFails(yaz(Array.from({ length: 17 }, (_, i) => `tr-${i}`)));
+  });
+
   it("çiçek beceri puanları (puan) yazılır; harita değilse reddedilir", async () => {
     const belge = bulutBelgesi({
       ...bosKayit(),

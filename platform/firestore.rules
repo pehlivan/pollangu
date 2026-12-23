@@ -134,7 +134,7 @@ service cloud.firestore {
   function gecerliIlerleme(d) {
     return d.keys().hasOnly(['xp', 'done', 'puan', 'lang', 'native', 'streak', 'profile', 'mode', 'last',
                              'placementLevel', 'placementScore', 'placementAt', 'guest', 'seeded', 'auto',
-                             'kurslar'])
+                             'kurslar', 'orman'])
       // XP: tam sayı, eksi değil, makul bir üst sınırın altında. Tüm içerik ~3.000 cümle × 10 XP;
       // tekrar oynamak da XP verdiği için sınır geniş tutuldu.
       && d.xp is int && d.xp >= 0 && d.xp <= 1000000
@@ -149,6 +149,8 @@ service cloud.firestore {
       && bayrak(d, 'guest') && bayrak(d, 'seeded') && bayrak(d, 'auto')
       // Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → kurs); en fazla 8 dil (src/lib/uygulama/kayit.ts).
       && (yok(d, 'kurslar') || (d.kurslar is map && d.kurslar.size() <= 8))
+      // "Ormana gir" testi yapılan kurslar ("tr-en" gibi); kurs başına bir kez (src/lib/uygulama/ormanTesti.ts).
+      && (yok(d, 'orman') || (d.orman is list && d.orman.size() <= 16))
       // Seri; `d`: seri dondurmanın son kapattığı gün (src/lib/ogrenme/ilerleme.ts).
       && (yok(d, 'streak') || (d.streak is map && d.streak.keys().hasOnly(['n', 'last', 'd'])
             && tamsayi(d.streak, 'n', 0, 100000) && metin(d.streak, 'last', 10) && metin(d.streak, 'd', 10)))

@@ -11,6 +11,10 @@ test.beforeEach(async ({ page }) => {
     if (!localStorage.getItem("pollangu"))
       localStorage.setItem("pollangu", JSON.stringify({ xp: 20, lang: "en", done: {}, guest: 1, seeded: 1 }));
     localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    localStorage.setItem(
+      "pl-orman-gizle",
+      JSON.stringify(["tr-en", "tr-es", "tr-de", "tr-fr", "tr-it", "tr-ar", "tr-ru", "en-tr"]),
+    );
     localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
     // Konuşma tanıma bu testte yok: Görev'de yazılı cevaba geçilir.
     Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });

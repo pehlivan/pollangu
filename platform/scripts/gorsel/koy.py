@@ -3,6 +3,7 @@
 # Keşfet: kaşif şapkalı, büyüteçli, göz kırpan çiçek; tepe, fide, ağaçlar, harita, pusula, kelebek, kuş.
 # Öğren: gözlüklü, kepli, kitap okuyan çiçek; ampul, yıldızlı balon, A/1/3 küpleri, elma ve kitaplar, kalem, telefon.
 # Yarat: kollarını açmış, fırça ve kalem tutan çiçek; gökkuşağı, notalar, balon, palet, bloklar, renk dalgaları.
+# Tam çiçek (cicek-tam.svg): uygulamanın "Kendi yolunu seç" ekranında, kolları açık.
 # Kullanım (platform/ içinden): python3 scripts/gorsel/koy.py  → public/img/koy/*.svg
 import math, os, sys, tempfile
 
@@ -303,7 +304,36 @@ def yarat():
     return out
 
 
+# ---------------------------------------------------------------- TAM ÇİÇEK (uygulama "Kendi yolunu seç")
+def sivri_yaprak(x, y, uzun, gen, aci, acik=False, ayna=False):
+    """Saptan (x, y) çıkan, ucu sivri yaprak; `aci` derece (0 = sağa, negatif = yukarı)."""
+    renk = "#7DEDE4" if acik else "url(#lf)"
+    return (
+        f'<g transform="translate({x} {y}){" scale(-1 1)" if ayna else ""} rotate({aci})">'
+        f'<path d="M0 0 Q{uzun * 0.45:.1f} {-gen:.1f} {uzun} 0 Q{uzun * 0.45:.1f} {gen:.1f} 0 0 Z" fill="{renk}"/>'
+        f'<path d="M3 0 Q{uzun * 0.5:.1f} -1.5 {uzun - 6} 0" stroke="#12B3AE" stroke-opacity="0.55" stroke-width="2" fill="none" stroke-linecap="round"/>'
+        f'<path d="M{uzun * 0.22:.1f} {-gen * 0.45:.1f} Q{uzun * 0.45:.1f} {-gen * 0.75:.1f} {uzun * 0.7:.1f} {-gen * 0.4:.1f}" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+    )
+
+
+def cicek_tam():
+    cx, cy, s = 120, 86, 0.6
+    out = '<ellipse cx="120" cy="222" rx="70" ry="12" fill="#45DBD1" fill-opacity="0.35"/>'
+    out += '<path d="M62 222 Q120 198 178 222 Z" fill="url(#cimen)"/>'
+    out += (
+        f'<path d="M{cx} {cy + 38} C{cx - 4} 150 {cx + 5} 185 {cx} 216" stroke="#12B3AE" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    )
+    # sapın iki yanında yukarı bakan iki büyük yaprak, altta iki küçük
+    out += sivri_yaprak(cx + 2, 168, 58, 17, -32) + sivri_yaprak(cx - 2, 168, 58, 17, -32, True, True)
+    out += sivri_yaprak(cx + 1, 200, 34, 10, -18, True) + sivri_yaprak(cx - 1, 204, 30, 9, -15, False, True)
+    out += bas(cx, cy, s)
+    out += sparkle(40, 60, 9, "#FFD23F") + sparkle(204, 46, 7, "#F498B6") + sparkle(210, 160, 6, "#27D6CE") + sparkle(30, 170, 6, "#F498B6")
+    return out
+
+
 os.makedirs(HEDEF, exist_ok=True)
+with open(os.path.join(HEDEF, "cicek-tam.svg"), "w", encoding="utf-8") as f:
+    f.write(svg(cicek_tam(), 240, 240))
 for ad, govde in (("kesfet", kesfet()), ("ogren", ogren()), ("yarat", yarat())):
     with open(os.path.join(HEDEF, f"{ad}.svg"), "w", encoding="utf-8") as f:
         f.write(svg(govde))
