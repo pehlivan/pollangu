@@ -1,0 +1,422 @@
+{
+  "dil": "Türkçe (ana dili İngilizce olanlar için)",
+  "kod": "en-tr",
+  "konusma_dili": "tr-TR",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 02 | Introducing yourself",
+      "hedef_en": "I'm very tired today.",
+      "neden": "Turkish has no word for 'am'. The ending goes on the word itself and follows vowel harmony: yorgun → yorgunum.",
+      "merkez": "Bugün çok",
+      "secenekler": [
+        "yorgunım",
+        "yorgunsun",
+        "yorgundum",
+        "yorgunum var",
+        "yorgun ben",
+        "yorgunuz",
+        "yorgunum",
+        "ben yorgun"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "Bugün çok yorgunum",
+      "kaynak_cumle": "Bugün çok yorgunum"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 21 | Likes",
+      "hedef_en": "I really like coffee.",
+      "neden": "Sevmek takes the object with -(y)i: kahveyi. The verb comes last and carries 'I': severim.",
+      "merkez": "Ben",
+      "secenekler": [
+        "kahveyi çok sever",
+        "kahveyi severim çok",
+        "kahveye çok severim",
+        "kahveyi çok severim",
+        "kahveyi çok seversin",
+        "kahveyi çok sevmek",
+        "kahveden çok severim",
+        "kahve çok severim"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "Ben kahveyi çok severim",
+      "kaynak_cumle": "Kahveyi çok severim"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 18 | Having",
+      "hedef_en": "Unfortunately I don't have a car.",
+      "neden": "'I don't have' is built with the possessive ending + yok: arabam yok (my car does not exist).",
+      "merkez": "Maalesef hiç ... yok",
+      "gizli_yaprak": "arabam",
+      "yapraklar": [
+        "param",
+        "vaktim",
+        "kardeşim",
+        "fikrim",
+        "nakit param",
+        "şarjım",
+        "bilgim"
+      ],
+      "dogru_cumle": "Maalesef hiç arabam yok",
+      "kabul": [
+        "Maalesef hiç arabam yok",
+        "Maalesef arabam yok",
+        "Maalesef benim hiç arabam yok"
+      ]
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 17 | Could / couldn't",
+      "hedef_en": "Sorry, I couldn't come yesterday.",
+      "neden": "'Couldn't' is -(y)eme- inside the verb, then the past -di and 'I' -m: gel-eme-di-m. Gelmedim only means 'I didn't come'.",
+      "merkez": "Maalesef dün",
+      "secenekler": [
+        "gelmeyemedim",
+        "gelemeyeceğim",
+        "gelemiyorum",
+        "gelemedin",
+        "gelmedim",
+        "gelebildim",
+        "gelemem",
+        "gelemedim"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "Maalesef dün gelemedim",
+      "kaynak_cumle": "Maalesef dün gelemedim"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 27 | Comparing",
+      "hedef_en": "London is more expensive than Istanbul.",
+      "neden": "'Than' is the ending -den/-dan on the thing you compare with: İstanbul'dan daha pahalı.",
+      "merkez": "Londra",
+      "secenekler": [
+        "İstanbul'a daha pahalı",
+        "İstanbul'da daha pahalı",
+        "İstanbul'dan daha pahalı",
+        "İstanbul'un daha pahalı",
+        "İstanbul daha pahalı",
+        "İstanbul'dan daha pahalılar",
+        "İstanbul'dan en pahalı",
+        "İstanbul'u daha pahalı"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Londra İstanbul'dan daha pahalı",
+      "kaynak_cumle": "Londra İstanbul'dan daha pahalı"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 24 | Used to",
+      "hedef_en": "I used to smoke every day.",
+      "neden": "'Used to' is the aorist + past: içer-di-m. Eskiden means 'in the past'.",
+      "merkez": "Eskiden her gün",
+      "gizli_yaprak": "sigara içerdim",
+      "yapraklar": [
+        "koşardım",
+        "kahve içerdim",
+        "işe yürürdüm",
+        "otobüse binerdim",
+        "gitar çalardım",
+        "günlük yazardım",
+        "yüzerdim"
+      ],
+      "dogru_cumle": "Eskiden her gün sigara içerdim",
+      "kabul": [
+        "Eskiden her gün sigara içerdim",
+        "Eskiden her gün sigara içiyordum"
+      ]
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 58 | Asking others",
+      "hedef_en": "I want you to help me.",
+      "neden": "'I want you to …' = senden + verb with -me + your ending -ni + istiyorum: yardım etmeni istiyorum.",
+      "merkez": "Senden",
+      "secenekler": [
+        "yardım ettin istiyorum",
+        "yardım etmemi istiyorum",
+        "yardımcı istiyorum",
+        "yardım etmeni istiyorsun",
+        "yardım etmek istiyorum",
+        "yardım etmeni istiyorum",
+        "yardım edersin istiyorum",
+        "yardım etmene istiyorum"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "Senden yardım etmeni istiyorum",
+      "kaynak_cumle": "Senden yardım etmeni istiyorum"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 10 | Since when",
+      "hedef_en": "I've been living here for two years.",
+      "neden": "'For + time' with an ongoing action is -dir on the time word plus the present continuous: iki yıldır … yaşıyorum.",
+      "merkez": "burada yaşıyorum",
+      "gizli_yaprak": "İki yıldır",
+      "yapraklar": [
+        "Uzun zamandır",
+        "Altı aydır",
+        "Yıllardır",
+        "On yıldır",
+        "Bir haftadır",
+        "Üç aydır",
+        "Beş yıldır"
+      ],
+      "dogru_cumle": "İki yıldır burada yaşıyorum",
+      "kabul": [
+        "İki yıldır burada yaşıyorum",
+        "2 yıldır burada yaşıyorum",
+        "İki senedir burada yaşıyorum"
+      ]
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 69 | Wishes and dreams",
+      "hedef_en": "I wish I were on holiday now.",
+      "neden": "Wishes about now: keşke + the -se ending with 'I' -m: olsam.",
+      "merkez": "Keşke şimdi",
+      "gizli_yaprak": "tatilde olsam",
+      "yapraklar": [
+        "uyuyabilsem",
+        "yanında olsam",
+        "denizde yüzebilsem",
+        "evde olsam",
+        "dinlenebilsem",
+        "akıcı konuşabilsem",
+        "uçabilsem"
+      ],
+      "dogru_cumle": "Keşke şimdi tatilde olsam",
+      "kabul": [
+        "Keşke şimdi tatilde olsam",
+        "Keşke şu an tatilde olsam",
+        "Keşke şu anda tatilde olsam"
+      ],
+      "konusma_dili": "tr-TR"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Looking back",
+      "hedef_en": "If I had known about the problem earlier, I would have called you.",
+      "neden": "Unreal past condition: -seydim in the if-part, aorist + past (-ardım) in the result. Aramak takes seni, not sana.",
+      "merkez": "Sorunu daha önce bilseydim",
+      "secenekler": [
+        "sana arardım",
+        "seni aradım",
+        "seni ararım",
+        "seni arasaydım",
+        "seni arardım",
+        "seni aramıştım",
+        "seni arıyorum",
+        "seni arayacağım"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "Sorunu daha önce bilseydim seni arardım",
+      "kaynak_cumle": "Sorunu daha önce bilseydim seni arardım"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Looking back",
+      "hedef_en": "Looking back now, I should have worked harder.",
+      "neden": "'Should have' is -meli + past + 'I': çalış-malı-y-dı-m.",
+      "merkez": "Şimdi geriye bakınca",
+      "gizli_yaprak": "daha çok çalışmalıydım",
+      "yapraklar": [
+        "sağlığıma dikkat etmeliydim",
+        "ailemi dinlemeliydim",
+        "daha çok gezmeliydim",
+        "daha sabırlı olmalıydım",
+        "o işi almalıydım",
+        "para biriktirmeliydim",
+        "Türkçeye erken başlamalıydım"
+      ],
+      "dogru_cumle": "Şimdi geriye bakınca daha çok çalışmalıydım",
+      "kabul": [
+        "Şimdi geriye bakınca daha çok çalışmalıydım",
+        "Şimdi geriye bakınca daha fazla çalışmalıydım",
+        "Şimdi geriye bakınca daha çok çalışmam gerekirdi"
+      ]
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | A point in the future",
+      "hedef_en": "By this time next year I will have finished university.",
+      "neden": "'Will have done' = verb with -miş + olacağım: bitirmiş olacağım.",
+      "merkez": "Gelecek yıl bu zamanlar",
+      "gizli_yaprak": "üniversiteyi bitirmiş olacağım",
+      "yapraklar": [
+        "evlenmiş olacağız",
+        "taşınmış olacağız",
+        "borcumu ödemiş olacağım",
+        "Türkçeyi öğrenmiş olacağım",
+        "işimi değiştirmiş olacağım",
+        "emekli olmuş olacağım",
+        "evi bitirmiş olacağız"
+      ],
+      "dogru_cumle": "Gelecek yıl bu zamanlar üniversiteyi bitirmiş olacağım",
+      "kabul": [
+        "Gelecek yıl bu zamanlar üniversiteyi bitirmiş olacağım",
+        "Gelecek yıl bu zamanlar üniversiteden mezun olmuş olacağım",
+        "Seneye bu zamanlar üniversiteyi bitirmiş olacağım"
+      ],
+      "konusma_dili": "tr-TR"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 04 | Emphasis",
+      "hedef_en": "No sooner had we sat down at the table than my phone rang.",
+      "neden": "-ir -mez means 'as soon as'; the sudden event is in the past: telefonum çaldı. Telefonumu çaldı would mean 'he stole my phone'.",
+      "merkez": "Masaya oturur oturmaz",
+      "secenekler": [
+        "telefonumu çaldı",
+        "telefonum çalıyor",
+        "telefonum çaldı",
+        "telefonum çaldım",
+        "telefonum çalsın",
+        "telefonum çalacak",
+        "telefonuma çaldı",
+        "telefonum çalardı"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Masaya oturur oturmaz telefonum çaldı",
+      "kaynak_cumle": "Masaya oturur oturmaz telefonum çaldı"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Emphasis",
+      "hedef_en": "Never in my life have I seen a view like this.",
+      "neden": "Emphatic 'never in my life': hayatım boyunca hiç … görmedim. Böyle bir = 'such a / like this'.",
+      "merkez": "Hayatım boyunca hiç böyle ... görmedim",
+      "gizli_yaprak": "bir manzara",
+      "yapraklar": [
+        "bir kalabalık",
+        "bir saygısızlık",
+        "bir fırtına",
+        "bir düğün",
+        "bir karmaşa",
+        "bir misafirperverlik",
+        "bir yetenek"
+      ],
+      "dogru_cumle": "Hayatım boyunca hiç böyle bir manzara görmedim",
+      "kabul": [
+        "Hayatım boyunca hiç böyle bir manzara görmedim",
+        "Hayatımda hiç böyle bir manzara görmedim",
+        "Hayatım boyunca böyle bir manzara görmedim"
+      ]
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 66 | Professional communication",
+      "hedef_en": "I was wondering whether it's possible for me to leave early.",
+      "neden": "Polite request: acaba + verb with -me + 'my' -m (çıkmam) + mümkün mü.",
+      "merkez": "Acaba ... mümkün mü",
+      "gizli_yaprak": "erken çıkmam",
+      "yapraklar": [
+        "toplantıyı ertelemek",
+        "odayı değiştirmek",
+        "hesabı bölmek",
+        "izin almam",
+        "taksitle ödemek",
+        "randevuyu değiştirmek",
+        "fiyatı düşürmek"
+      ],
+      "dogru_cumle": "Acaba erken çıkmam mümkün mü",
+      "kabul": [
+        "Acaba erken çıkmam mümkün mü",
+        "Acaba bugün erken çıkmam mümkün mü",
+        "Acaba erken çıkabilir miyim"
+      ],
+      "konusma_dili": "tr-TR"
+    }
+  ],
+  "arayuz": {
+    "yol_ust_baslik": "Choose your path",
+    "yol_baslik": "Ready to dive into the forest?",
+    "tohum_secenegi": "Start as a seed",
+    "tohum_aciklama": "Learning for the first time? Start from scratch.",
+    "ormana_gir": "Into the forest",
+    "ormana_gir_aciklama": "Prove your level with a 15-question test.",
+    "test_ust_baslik": "Level test",
+    "test_baslik": "Discover your level",
+    "test_ozet": "From easy to hard: 15 questions, 3 from each level. The levels you know will unlock.",
+    "rozet_soru": "questions",
+    "rozet_konusma": "speaking",
+    "rozet_dakika": "minutes",
+    "kart1_baslik": "Seed to Forest",
+    "kart1": "3 questions from each level; they get harder as you go.",
+    "kart2_baslik": "Building sentences",
+    "kart2": "Besides choosing, you write the sentence yourself.",
+    "kart3_baslik": "3 speaking questions",
+    "kart3": "Say the sentence into the microphone.",
+    "kart4_baslik": "How does a level unlock?",
+    "kart4": "Get at least 2 of a level's 3 questions right, including at least one writing or speaking question.",
+    "sure": "No time limit. Just do your best.",
+    "basla": "Start the test →",
+    "geri": "Back",
+    "cik": "Exit the test",
+    "sec_baslik": "Fill the flower",
+    "sec_aciklama": "Choose the phrase that completes the sentence in the centre.",
+    "hedef_etiketi": "TARGET MEANING (ENGLISH)",
+    "yaz_baslik": "Build the sentence",
+    "yaz_aciklama": "Write the whole Turkish sentence using the clue in the centre.",
+    "yaz_etiketi": "WRITING • WRITE YOUR SENTENCE",
+    "baslangic": "Clue:",
+    "kontrol": "Check",
+    "konus_baslik": "Say the sentence",
+    "konus_aciklama": "Say the whole Turkish sentence using the clue in the centre.",
+    "konus_etiketi": "SPEAKING • SAY YOUR SENTENCE",
+    "konus_ipucu": "Press 🎙️ Speak",
+    "konus_dugme": "🎙️ Speak",
+    "once_konus": "Press 🎙️ Speak first.",
+    "dogru": "Correct! +1 point.",
+    "dogru_cevap": "Correct answer"
+  }
+}

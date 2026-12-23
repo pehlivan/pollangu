@@ -18,10 +18,12 @@ import {
   kanitlananSeviye,
   SEVIYE_TESTI,
   seviyeSonuclari,
+  seviyeTestiSorulari,
   TEST_SEVIYELERI,
   testCevabiDogruMu,
   testSeviyesi,
 } from "./seviyeTesti";
+import { normalize } from "@/lib/ogrenme/cevap";
 import { karistir, satirlaraBol, yaprakSirasi } from "./yardimci";
 
 describe("kayıt", () => {
@@ -68,11 +70,13 @@ describe("seviye testi", () => {
   });
   it("her soru ders içeriğindeki bir çiçekten gelir ve cevabı o cümledir", () => {
     for (const s of SEVIYE_TESTI) {
-      const cicek = icerik[s.seviye]!.kaliplar.find((k) => k.kalip === s.kaynak.kalip);
-      expect(cicek, s.kaynak.kalip).toBeDefined();
-      const oge = cicek!.ogeler.find((o) => o.kelime === s.kaynak.kelime);
-      expect(oge, s.kaynak.kelime).toBeDefined();
-      const tam = `${s.kaynak.kalip} ${s.kaynak.kelime}`;
+      const kaynak = s.kaynak;
+      if (!kaynak) throw new Error("İngilizce testte kaynak zorunlu");
+      const cicek = icerik[s.seviye]!.kaliplar.find((k) => k.kalip === kaynak.kalip);
+      expect(cicek, kaynak.kalip).toBeDefined();
+      const oge = cicek!.ogeler.find((o) => o.kelime === kaynak.kelime);
+      expect(oge, kaynak.kelime).toBeDefined();
+      const tam = `${kaynak.kalip} ${kaynak.kelime}`;
       expect(tam.startsWith(s.kalip.replace(/\s*…$/, ""))).toBe(true);
       if (s.tur === "secim") {
         expect(new Set(s.secenekler).size).toBe(8);
@@ -114,6 +118,56 @@ describe("seviye testi", () => {
   it("aradaki bir seviye kanıtlanamazsa üstteki doğrular sayılmaz", () => {
     const d = SEVIYE_TESTI.map((s) => s.seviye !== 1);
     expect(testSeviyesi(d)).toBe(1);
+  });
+});
+
+describe("öbür dillerin seviye testleri (icerik/seviye-testi)", () => {
+  const KURSLAR: [string, string][] = [
+    ["tr", "es"],
+    ["tr", "fr"],
+    ["tr", "de"],
+    ["tr", "it"],
+    ["tr", "ru"],
+    ["tr", "ar"],
+    ["en", "tr"],
+  ];
+  it.each(KURSLAR)("%s>%s: 15 soru, her seviyeden 3, tam 3 konuşma, kabul edilen cevaplar doğru", (ana, hedef) => {
+    const t = seviyeTestiSorulari(ana, hedef)!;
+    expect(t).toHaveLength(15);
+    expect(t.map((s) => s.seviye)).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4]);
+    expect(t.filter((s) => s.tur === "konusma")).toHaveLength(3);
+    for (const s of t) {
+      expect(s.tr.length, s.kalip).toBeGreaterThan(0);
+      expect(s.cumle, s.kalip).toBeTruthy();
+      if (s.tur === "secim") {
+        expect(new Set(s.secenekler).size).toBe(8);
+        // Aksanlar atılınca da çeldirici doğru cevapla aynı olmamalı.
+        const dogru = normalize(s.secenekler[s.cevap]!);
+        expect(s.secenekler.filter((v) => normalize(v) === dogru)).toHaveLength(1);
+      } else {
+        expect(s.yapraklar).toHaveLength(7);
+        for (const k of s.cevaplar) expect(testCevabiDogruMu(s, [k]), k).toBe(true);
+        expect(testCevabiDogruMu(s, [s.cumle!]), s.cumle).toBe(true);
+        // Kalıbı yazmadan yalnız devamını yazan da doğru sayılır.
+        expect(testCevabiDogruMu(s, [s.gizli!]), s.gizli).toBe(true);
+        expect(testCevabiDogruMu(s, ["xyz"])).toBe(false);
+      }
+      if (hedef === "ru" || hedef === "ar") expect(s.okunus, s.kalip).toBeTruthy();
+    }
+  });
+  it("aksan, büyük harf ve noktalama farkı sayılmaz; yaprak ortada ya da başta olabilir", () => {
+    const es = seviyeTestiSorulari("tr", "es")!;
+    expect(testCevabiDogruMu(es[8]!, ["ojala tuviera mas tiempo libre!"], true)).toBe(true);
+    const tr = seviyeTestiSorulari("en", "tr")!;
+    expect(testCevabiDogruMu(tr[2]!, ["maalesef hic arabam yok"])).toBe(true);
+    expect(testCevabiDogruMu(tr[7]!, ["iki yildir"])).toBe(true);
+    expect(testCevabiDogruMu(tr[14]!, ["erken cikmam"], true)).toBe(true);
+    const ar = seviyeTestiSorulari("tr", "ar")!;
+    expect(testCevabiDogruMu(ar[2]!, ["ليس عندي سيارة"])).toBe(true);
+  });
+  it("İngilizce testi değişmedi; testi olmayan kurs null", () => {
+    expect(seviyeTestiSorulari("tr", "en")).toBe(SEVIYE_TESTI);
+    expect(seviyeTestiSorulari("en", "es")).toBeNull();
   });
 });
 

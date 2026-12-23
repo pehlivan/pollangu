@@ -8,7 +8,7 @@ import trFr from "../icerik/tr-fr.json" with { type: "json" };
 import trIt from "../icerik/tr-it.json" with { type: "json" };
 import enTr from "../icerik/en-tr.json" with { type: "json" };
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "../src/lib/icerik/yardimci";
-import { SEVIYE_TESTI } from "../src/lib/uygulama/seviyeTesti";
+import { SEVIYE_TESTI, seviyeTestiSorulari } from "../src/lib/uygulama/seviyeTesti";
 import { yavasParcalar } from "../src/lib/uygulama/okuma";
 import { cicekAnahtari } from "../src/lib/ogrenme/cicekPuani";
 import { gunNo } from "../src/lib/ogrenme/gunluk";
@@ -310,6 +310,77 @@ test("seviye testi: yalnız seçim soruları doğruysa hiçbir seviye açılmaz"
     await expect(page.locator(".fbox.ok, .fbox.no")).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "Tohum seviyesindesin!" })).toBeVisible();
+});
+
+// Öbür dillerin "Ormana gir" testleri (icerik/seviye-testi): her soruya doğru cevap → 15/15, Orman.
+for (const [ana, hedef] of [
+  ["tr", "es"],
+  ["tr", "ru"],
+  ["tr", "ar"],
+  ["en", "tr"],
+] as const) {
+  test(`seviye testi ${ana}>${hedef}: hepsi doğru → 15/15, Orman açılır`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const sorular = seviyeTestiSorulari(ana, hedef)!;
+    const en = ana === "en";
+    await page.addInitScript(
+      ([lang, native]) => {
+        if (!localStorage.getItem("pollangu"))
+          localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang, native, done: {}, guest: 1 }));
+        // Ses tanıma yokmuş gibi: konuşma sorusunda yazmaya izin verilir.
+        Object.assign(window, { SpeechRecognition: undefined, webkitSpeechRecognition: undefined });
+      },
+      [hedef, ana],
+    );
+    await page.goto("/app");
+    await page.getByRole("button", { name: en ? "Continue" : "Devam et" }).click();
+    await page.getByRole("button", { name: en ? /Into the forest/ : /Ormana gir/ }).click();
+    await page.getByRole("button", { name: en ? "Start the test →" : "Teste başla →" }).click();
+    for (let n = 0; n < sorular.length; n++) {
+      const s = sorular[n]!;
+      await expect(page.locator(".chip")).toHaveText(`${n + 1}/15`);
+      await expect(page.getByTestId("test-hedef")).toHaveText(s.tr);
+      if (s.tur === "secim") {
+        await page.locator(".cw").getByText(s.secenekler[s.cevap]!, { exact: true }).click();
+      } else {
+        // Yalnız devamını yazmak yeter (kalıp yazılmadan).
+        await page.getByLabel(en ? "Your sentence" : "Cümlen").fill(s.gizli!);
+        await page.getByRole("button", { name: en ? "Check" : "Kontrol et" }).click();
+      }
+      await expect(page.locator(".fbox.ok")).toBeVisible();
+      if (s.okunus) await expect(page.getByTestId("test-okunus")).toHaveText(s.okunus);
+    }
+    await expect(page.locator(".sonuc-puan")).toHaveText("15/15");
+    const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+    expect(kayit.placementLevel).toBe(4);
+  });
+}
+
+test("seviye testi tr>ru: ekran klavyesiyle yazılır, yanlışta doğru cümle ve açıklama", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "ru", done: {}, guest: 1 }));
+  });
+  const s = seviyeTestiSorulari("tr", "ru")!;
+  await page.goto("/app");
+  await page.getByRole("button", { name: "Devam et" }).click();
+  await page.getByRole("button", { name: /Ormana gir/ }).click();
+  await page.getByRole("button", { name: "Teste başla →" }).click();
+  const ilk = s[0]!;
+  if (ilk.tur !== "secim") throw new Error("ilk soru seçim olmalı");
+  await page.locator(".cw").getByText(ilk.secenekler[ilk.cevap]!, { exact: true }).click();
+  await expect(page.locator(".chip")).toHaveText("2/15");
+  await page.locator(".cw").first().click();
+  await expect(page.locator(".chip")).toHaveText("3/15");
+  // Yazma sorusu: ekran klavyesi açık, harfle yazılır.
+  const kutu = page.getByLabel("Cümlen");
+  const klavye = page.getByTestId("ekran-klavyesi");
+  await expect(klavye).toBeVisible();
+  await klavye.getByRole("button", { name: "м", exact: true }).click();
+  await expect(kutu).toHaveValue("м");
+  await page.getByRole("button", { name: "Kontrol et" }).click();
+  await expect(page.locator(".fbox.no")).toBeVisible();
+  await expect(page.locator(".fbox.no .ft")).toHaveText(s[2]!.cumle!);
 });
 
 test("sayfa çevirileri taşımaz, seviye içeriği ayrıca yüklenir", async ({ request }) => {
@@ -786,14 +857,14 @@ test("İspanyolca: dil seç, İspanyolca çiçeği yaz; dil değişince İngiliz
   expect(hatalar).toEqual([]);
 });
 
-test("İspanyolca yeni öğrenci: seviye testi (yalnız İngilizce) önerilmez", async ({ page }) => {
+test("İspanyolca yeni öğrenci: seviye testi önerilir", async ({ page }) => {
   await page.goto("/app");
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /İspanyolca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Tohum olarak başla/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
 });
 
 test("Almanca: boşluklu kalıp (Ich … gern) çiçekte ve yazmada; yaprak parçaları ya da tüm cümle kabul", async ({
@@ -852,14 +923,14 @@ test("Almanca: boşluklu kalıp (Ich … gern) çiçekte ve yazmada; yaprak par�
   expect(hatalar).toEqual([]);
 });
 
-test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviye testi önerilmez", async ({ page }) => {
+test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Fransızca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
-  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trFr.seviyeler[0]!.kaliplar[0]!;
@@ -879,14 +950,14 @@ test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviy
   expect(hatalar).toEqual([]);
 });
 
-test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviye testi önerilmez", async ({ page }) => {
+test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /İtalyanca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
-  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trIt.seviyeler[0]!.kaliplar[0]!;
@@ -906,16 +977,14 @@ test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviy
   expect(hatalar).toEqual([]);
 });
 
-test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında, seviye testi önerilmez", async ({
-  page,
-}) => {
+test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında, seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Arapça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
-  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
@@ -1118,7 +1187,7 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Rusça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
-  await expect(page.getByRole("button", { name: /Ormana gir/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trRu.seviyeler[0]!.kaliplar[0]!;
@@ -1967,8 +2036,8 @@ test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural 
   await expect(page.getByRole("button", { name: /English/ }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: /Turkish/ })).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
-  // Seviye testi yalnız İngilizce öğrenene: burada yok.
-  await expect(page.getByRole("button", { name: /Enter the forest/ })).toHaveCount(0);
+  // Türkçe kursunun da seviye testi var (İngilizce arayüzle "Into the forest").
+  await expect(page.getByRole("button", { name: /Into the forest/ })).toBeVisible();
   await page.getByRole("button", { name: /Start as a seed/ }).click();
   await page.getByRole("button", { name: "Start", exact: true }).click();
 
