@@ -15,6 +15,8 @@ import { jsonLdMetni, kalipSayfasiVerisi, yolIziVerisi } from "@/lib/tanitim/yap
 import { AltBilgi, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./Iskelet";
 import { ORTAK_OG } from "../paylasim";
 import { YaprakDugme } from "./YaprakDugme";
+import { Vurgulu } from "./OneCikanKaliplar";
+import { kalipAciklamasi } from "@/lib/tanitim/kalipAciklamalari";
 import "../tanitim.css";
 
 /* /ingilizce/kaliplar (liste) ve /ingilizce/kaliplar/i-am (kalıp): metinlerin hepsi paketten. */
@@ -215,6 +217,8 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
   ];
   const basla = `/app?dil=${kod}`;
   const cefler = [...new Set(sayfa.cicekler.map((c) => c.cef))];
+  const aciklama = kalipAciklamasi(kod, sayfa.anahtar);
+  const farkSlug = aciklama && sayfalar.find((s) => s.anahtar === aciklama.fark.kalip)?.slug;
   return (
     <div className="tanitim">
       <script
@@ -234,7 +238,13 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
           ),
         }}
       />
-      <UstBar baglantilar={[["#cumleler", "Örnek cümleler"]]} baslaAdres={basla} />
+      <UstBar
+        baglantilar={[
+          ...(aciklama ? ([["#kullanim", "Nasıl kullanılır"]] as [string, string][]) : []),
+          ["#cumleler", "Örnek cümleler"],
+        ]}
+        baslaAdres={basla}
+      />
       <main>
         <Kahraman
           yolIzi={yolIzi}
@@ -252,6 +262,51 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
         >
           {dil.ad} <span {...hedef}>“{sayfa.kalip}”</span> kalıbı
         </Kahraman>
+
+        {aciklama && (
+          <section id="kullanim" className="bolum-krem py-20">
+            <div className="mx-auto max-w-5xl px-5">
+              <h2 className="text-center font-marka text-4xl text-teal">
+                <span {...hedef}>“{sayfa.kalip}”</span> nasıl kullanılır?
+              </h2>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <div className="dil-kart kalip-kart">
+                  <h3>Ne anlama gelir?</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.anlam} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart kalip-kart">
+                  <h3>Ne zaman kullanılır?</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.kullanim} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart zor kalip-kart">
+                  <h3>Türklerin sık yaptığı hata</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.hata} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart kalip-kart">
+                  <h3>
+                    Farkı:{" "}
+                    {farkSlug ? (
+                      <Link href={`${listeAdresi}/${farkSlug}`} {...hedef}>
+                        {aciklama.fark.kalip}
+                      </Link>
+                    ) : (
+                      <span {...hedef}>{aciklama.fark.kalip}</span>
+                    )}
+                  </h3>
+                  <p>
+                    <Vurgulu metin={aciklama.fark.metin} kod={kod} />
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="cumleler" className="bolum-acik py-20">
           <div className="mx-auto max-w-4xl space-y-14 px-5">

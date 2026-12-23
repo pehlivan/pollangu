@@ -1399,3 +1399,32 @@ a.sinav-kart:hover {
   font-size: 0.9rem;
   color: rgb(53 84 106 / 0.8);
 }
+
+/* ---------- Kalıp açıklaması (kalıp sayfası) ve öne çıkan kalıplar ---------- */
+.kalip-kart p {
+  margin-top: 0.75rem;
+  color: var(--color-teal-koyu);
+  line-height: 1.6;
+}
+.kalip-kart h3 a {
+  color: var(--p1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.kalip-ornek {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-murekkep);
+  font-feature-settings: "locl" 0;
+}
+.one-cikan-kaliplar {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.one-cikan-kaliplar .kalip-baglanti {
+  background: var(--pa);
+  padding: 0.3rem 0.8rem;
+}
+.one-cikan-kaliplar .kalip-baglanti:hover {
+  background: #ffd3e0;
+}

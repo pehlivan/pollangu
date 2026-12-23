@@ -9,6 +9,7 @@ import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
 import { MiniOyun } from "./_tanitim/MiniOyun";
 import { SinavBandi } from "./_tanitim/YdsSayfalari";
 import { YaprakDugme } from "./_tanitim/YaprakDugme";
+import { OneCikanKaliplar } from "./_tanitim/OneCikanKaliplar";
 import "./tanitim.css";
 
 export const metadata: Metadata = {
@@ -369,6 +370,8 @@ function Diller() {
             </li>
           ))}
         </ul>
+        <OneCikanKaliplar kod="en" enFazla={12} />
+        <OneCikanKaliplar kod="es" enFazla={8} />
       </div>
     </section>
   );
