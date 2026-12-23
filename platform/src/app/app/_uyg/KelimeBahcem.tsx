@@ -1,6 +1,7 @@
 "use client";
 
 import { arayuzDili, tx, yerel } from "@/lib/arayuz/dil";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { grupBasligi, tamCumle } from "@/lib/icerik/yardimci";
@@ -494,7 +495,21 @@ export function KelimeDetay({
 
 // --- Çiçek tamamlama özeti ---------------------------------------------------------------------------
 
-/** Çiçek bitince: o çiçeğin kelimeleri, hangileri yeni, ayrıntı ve dinleme. */
+/** İlk çiçek açılışında bir kez gösterilen kısa tanıtım (cihaz başına). */
+const TANITIM_ANAHTARI = "pl-kelime-tanitim";
+
+function tanitimGorulduMu(): boolean {
+  try {
+    return localStorage.getItem(TANITIM_ANAHTARI) === "1";
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Çiçek bitince: o çiçeğin kelimeleri. Çiçek açtıysa (ya da 8 yaprağı tamamsa) kelimeler bahçeye
+ * geçmiştir, yeni girenler pembe; henüz açmadıysa bahçede olmayanlar kesik çizgili ("açınca geçecek").
+ */
 export function CicekKelimeleri({
   paket,
   kayit,
@@ -502,7 +517,7 @@ export function CicekKelimeleri({
   sv,
   k,
   onceki,
-  tamam,
+  gecti,
   onKelimeBahcem,
 }: {
   paket: PaketIskeleti;
@@ -512,91 +527,151 @@ export function CicekKelimeleri({
   k: number;
   /** Çiçeğe başlamadan önce bahçede olan kelimeler. */
   onceki: Set<string>;
-  /** Çiçeğin 8 yaprağı da tamam mı (atlanan varsa kelimeler henüz eklenmez). */
-  tamam: boolean;
+  /** Çiçek açtı mı ya da 8 yaprağı tamam mı (kelimeler bahçeye geçer). */
+  gecti: boolean;
   onKelimeBahcem: () => void;
 }) {
   const sozluk = useSozluk(paket);
   const [secili, setSecili] = useState<string | null>(null);
+  // Ekran çiçek bitince açılır (istemcide); tanıtım yalnız ilk açan çiçekte, cihaz başına bir kez.
+  const [tanitim, setTanitim] = useState(() => gecti && !tanitimGorulduMu());
   const cicek = `${sv}-${k}`;
   const dil = paket.hedefDil;
   if (!sozluk) return <div className="kb-ozetkart">{sozluk === null ? tx("Kelimeler hazırlanıyor…") : null}</div>;
   const kelimeler = (sozluk.cicekler[cicek] ?? []).filter(([id]) => sozluk.kelimeler[id]);
-  const yeniler = kelimeler.filter(([id]) => !onceki.has(id));
   const bahcede = (id: string) => !!kayit.kelime?.[id];
+  const yeniler = gecti ? kelimeler.filter(([id]) => !onceki.has(id)) : kelimeler.filter(([id]) => !bahcede(id));
+  const zaten = kelimeler.length - yeniler.length;
   const sec = secili ? sozluk.kelimeler[secili] : undefined;
   const kalip = seviye.kaliplar[k]!;
   const giris = secili ? kayit.kelime?.[secili] : undefined;
+  const tanitimKapat = () => {
+    setTanitim(false);
+    try {
+      localStorage.setItem(TANITIM_ANAHTARI, "1");
+    } catch {
+      /* yok sayılır */
+    }
+  };
   return (
-    <div className="kb-ozetkart" data-testid="cicek-kelimeleri">
-      <small className="kb-etiket">{tx("WORDS IN THIS FLOWER")}</small>
-      <p className="kb-ozet-baslik">
-        {tamam && yeniler.length > 0 ? (
-          <>
-            {tx("You learned")} <b data-testid="yeni-kelime">{yeniler.length}</b> {tx("new")}{" "}
-            {yeniler.length === 1 ? tx("word") : tx("words")}.
-          </>
-        ) : tamam ? (
-          // Çiçek daha önce (başka bir beceriyle) tamamlandıysa kelimeler zaten bahçededir: "0 yeni" demek yanıltır.
-          <span data-testid="kelime-zaten">
-            {tx("Bu çiçekteki {n} kelime zaten Kelime Bahçem'de.", { n: kelimeler.length })}
-          </span>
-        ) : (
-          <>{tx("Bu çiçekte {n} kelime var.", { n: kelimeler.length })}</>
-        )}
-      </p>
-      <div className="kb-cips">
-        {kelimeler.map(([id]) => (
-          <button
-            key={id}
-            className={`kb-cip${!onceki.has(id) ? " yeni" : ""}${secili === id ? " on" : ""}`}
-            lang={dil}
-            onClick={() => setSecili(secili === id ? null : id)}
-          >
-            {sozluk.kelimeler[id]!.w}
+    <div className="kb-ozetsutun">
+      {tanitim && (
+        <div className="kb-tanitim" role="status" data-testid="kelime-tanitim">
+          <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={48} height={48} />
+          <div>
+            <small>{tx("YENİ")}</small>
+            <p>{tx("Açtığın her çiçeğin kelimeleri Kelime Bahçem'e geçer. Orada tekrar edip taze tutarsın.")}</p>
+          </div>
+          <button type="button" onClick={tanitimKapat}>
+            {tx("Anladım")}
           </button>
-        ))}
-      </div>
-      {sec && secili && (
-        <div className="kb-mini">
-          <div className="kb-d-kelime">
-            <b lang={dil}>{sec.w}</b>
-            <Dinle metin={sec.w} dil={dil} kucuk />
-            {sec.ipa && (
-              <small>
-                <Okunus ipa={sec.ipa} dil={dil} />
+        </div>
+      )}
+      <div className="kb-ozetkart" data-testid="cicek-kelimeleri">
+        <small className="kb-etiket">{tx("WORDS IN THIS FLOWER")}</small>
+        <div className="kb-ozet-ust">
+          <Image
+            src={gecti ? "/img/kelime/kelime-bahcem.svg" : "/img/kelime/tomurcuk.svg"}
+            unoptimized
+            alt=""
+            width={52}
+            height={52}
+          />
+          <div>
+            <p className="kb-ozet-baslik">
+              {gecti && yeniler.length > 0 ? (
+                <span data-testid="yeni-kelime">{tx("+{n} yeni kelime bahçene geçti", { n: yeniler.length })}</span>
+              ) : !gecti && yeniler.length > 0 ? (
+                <span data-testid="gelecek-kelime">
+                  {tx("Çiçek açınca {n} yeni kelime bahçene geçecek", { n: yeniler.length })}
+                </span>
+              ) : (
+                // Kelimeler daha önce (başka bir çiçekle ya da beceriyle) geçtiyse "0 yeni" demek yanıltır.
+                <span data-testid="kelime-zaten">
+                  {tx("Bu çiçekteki {n} kelime zaten Kelime Bahçem'de.", { n: kelimeler.length })}
+                </span>
+              )}
+            </p>
+            {yeniler.length > 0 && (
+              <small className="kb-ozet-alt">
+                {gecti
+                  ? tx("Bu çiçekteki {n} kelimenin hepsi artık Kelime Bahçem'de.", { n: kelimeler.length })
+                  : zaten > 0
+                    ? tx("{n} kelime zaten bahçende. Çiçek açınca kalanlar da geçer.", { n: zaten })
+                    : tx("Çiçek açınca hepsi Kelime Bahçem'e geçer.")}
               </small>
             )}
           </div>
-          <small>{turEtiketi(sec)}</small>
-          <Anlam s={sec} anaDil={kayit.native} />
-          {(() => {
-            const j = sozluk.cicekler[cicek]?.find(([x]) => x === secili)?.[1] ?? 0;
-            const o = kalip.ogeler[j]!;
-            return (
-              <p lang={dil}>
-                {tamCumle(kalip, o)}
-                {kayit.native === paket.kaynakDil && <span lang={paket.kaynakDil}> — {o.ceviri}</span>}
-              </p>
-            );
-          })()}
-          {giris && bahcede(secili) && (
-            <button className="kb-link" onClick={() => kelimeIsaretle(secili, { f: !giris.f })}>
-              {giris.f ? tx("★ Favorilerde") : tx("☆ Favorilere ekle")}
-            </button>
-          )}
         </div>
-      )}
-      <p className="kb-not">
-        {tamam && yeniler.length > 0
-          ? tx("🌱 Yeni kelimeler Kelime Bahçem'e kendiliğinden eklendi.")
-          : tamam
-            ? tx("🌱 Tekrar ederek kelimelerini taze tut.")
-            : tx("Atladığın yaprakları da tamamlayınca bu kelimeler Kelime Bahçem'e eklenir.")}
-      </p>
-      <button className="btn sm mint" onClick={onKelimeBahcem}>
-        {tx("Kelime Bahçem'e git")}
-      </button>
+        <div className="kb-cips">
+          {kelimeler.map(([id]) => {
+            const yeni = gecti ? !onceki.has(id) : !bahcede(id);
+            return (
+              <button
+                key={id}
+                className={`kb-cip${yeni ? (gecti ? " yeni" : " gelecek") : ""}${secili === id ? " on" : ""}`}
+                lang={dil}
+                onClick={() => setSecili(secili === id ? null : id)}
+              >
+                {sozluk.kelimeler[id]!.w}
+              </button>
+            );
+          })}
+        </div>
+        {yeniler.length > 0 && (
+          <p className="kb-aciklama">
+            {gecti ? (
+              <>
+                <i className="kb-cip yeni">{tx("pembe")}</i> {tx("bu çiçekle bahçene yeni geçenler")}
+              </>
+            ) : (
+              <>
+                <i className="kb-cip gelecek">{tx("kesik çizgili")}</i> {tx("çiçek açınca bahçene geçecek")}
+              </>
+            )}
+          </p>
+        )}
+        {sec && secili && (
+          <div className="kb-mini">
+            <div className="kb-d-kelime">
+              <b lang={dil}>{sec.w}</b>
+              <Dinle metin={sec.w} dil={dil} kucuk />
+              {sec.ipa && (
+                <small>
+                  <Okunus ipa={sec.ipa} dil={dil} />
+                </small>
+              )}
+            </div>
+            <small>{turEtiketi(sec)}</small>
+            <Anlam s={sec} anaDil={kayit.native} />
+            {(() => {
+              const j = sozluk.cicekler[cicek]?.find(([x]) => x === secili)?.[1] ?? 0;
+              const o = kalip.ogeler[j]!;
+              return (
+                <p lang={dil}>
+                  {tamCumle(kalip, o)}
+                  {kayit.native === paket.kaynakDil && <span lang={paket.kaynakDil}> — {o.ceviri}</span>}
+                </p>
+              );
+            })()}
+            {giris && bahcede(secili) && (
+              <button className="kb-link" onClick={() => kelimeIsaretle(secili, { f: !giris.f })}>
+                {giris.f ? tx("★ Favorilerde") : tx("☆ Favorilere ekle")}
+              </button>
+            )}
+          </div>
+        )}
+        <div className="kb-ozet-alt-satir">
+          <p className="kb-not">
+            {gecti
+              ? tx("Tekrar ederek kelimelerini taze tut.")
+              : tx("Bahçendeki kelimeleri şimdiden tekrar edebilirsin.")}
+          </p>
+          <button className="btn sm mint" onClick={onKelimeBahcem}>
+            {tx("Kelime Bahçem'e git")}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -605,7 +680,18 @@ export function CicekKelimeleri({
 
 type Sonuc = { id: string; dogru: boolean };
 
-export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; kayit: Kayit; onBitti: () => void }) {
+export function KelimeTekrar({
+  paket,
+  kayit,
+  hemen,
+  onBitti,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  /** Bugün'deki "Kelimelerini tazele" kartından: tekrar zamanı gelenlerle kurulum ekranı atlanır. */
+  hemen?: boolean;
+  onBitti: () => void;
+}) {
   const sozluk = useSozluk(paket);
   const bugun = gunNo(new Date());
   const [tur, setTur] = useState<SoruTuru>("kart");
@@ -638,6 +724,14 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
   if (anahtar && soruKaydi?.anahtar !== anahtar)
     setSoruKaydi({ anahtar, soru: soruUret(tur, oturum![n]!, havuz, ornekler, anaDil) });
   const soru = anahtar && soruKaydi?.anahtar === anahtar ? soruKaydi.soru : null;
+  const [hemenBasladi, setHemenBasladi] = useState(false);
+  if (hemen && !hemenBasladi && sozluk && !oturum) {
+    setHemenBasladi(true);
+    if (kaynaktakiler(liste, "tekrar", bugun).length) {
+      setOturumNo((x) => x + 1);
+      setOturum(oturumSec(liste, "tekrar", bugun));
+    }
+  }
 
   if (!sozluk)
     return <p className="sub">{sozluk === null ? tx("Kelimeler hazırlanıyor…") : tx("Kelimeler yüklenemedi.")}</p>;

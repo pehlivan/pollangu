@@ -9,13 +9,15 @@ import { dondurmaHazirMi, dondurmayaKalan, kalipBitenSayisi, tarihKaydir } from 
 import { susayanCicekler } from "@/lib/ogrenme/solma";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
-import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler } from "./BugunKartlari";
+import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler, TazeleKarti } from "./BugunKartlari";
+import { dilBahcesi, tazeleOzeti } from "@/lib/kelime/bahce";
 import { BildirimOnerisi } from "./BildirimOnerisi";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
 
-const EVRE = ["seed", "sprout", "flower", "tree", "forest"];
+/** "Kaldığın yer" kartında seviyenin yeni çizimi (Bahçe seviye kartlarıyla aynı, `public/img/seviye/`). */
+const SEVIYE_SVG = ["tohum", "filiz", "cicek", "agac", "orman"];
 
 function selam(saat: number) {
   if (saat >= 5 && saat < 12) return tx("Günaydın");
@@ -30,6 +32,8 @@ export function Bugun({
   dil,
   onDevam,
   onBahce,
+  onKelimeler,
+  onKelimeTekrar,
   uid,
 }: {
   paket: PaketIskeleti;
@@ -37,6 +41,8 @@ export function Bugun({
   dil: string;
   onDevam: (lv: number, k: number) => void;
   onBahce: () => void;
+  onKelimeler: () => void;
+  onKelimeTekrar: () => void;
   /** Girişli kullanıcının kimliği (bildirim önerisi için); misafirde yok. */
   uid?: string;
 }) {
@@ -179,12 +185,20 @@ export function Bugun({
         </div>
         <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} />
         {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
-        {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
+        <div className="bg-ikili">
+          {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
+          <TazeleKarti
+            ozet={tazeleOzeti(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil), gun)}
+            onKelimeler={onKelimeler}
+            onTekrar={onKelimeTekrar}
+          />
+        </div>
 
         <div className="bg-devam">
           <Image
             className="stg"
-            src={`/img/stage-${EVRE[hedef.lv] ?? "forest"}-3.webp`}
+            src={`/img/seviye/${SEVIYE_SVG[hedef.lv] ?? "orman"}.svg`}
+            unoptimized
             alt=""
             width={64}
             height={64}

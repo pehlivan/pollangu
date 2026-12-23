@@ -49,7 +49,7 @@ import { AniSatiri, OzetKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./R
 import { gecmisLigGetir } from "./ligEylem";
 import { ozetDonemi, type DonemOzeti } from "@/lib/rozet/ozet";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
-import { dilBahcesi, islenenCicekler, tamamlananCicekler } from "@/lib/kelime/bahce";
+import { bahceyeGirenCicekler, dilBahcesi, islenenCicekler, tamamlananCicekler, tazeleOzeti } from "@/lib/kelime/bahce";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { cicekAnahtari, cicekDurumu } from "@/lib/ogrenme/cicekPuani";
 import { aniOku, cicekAniAnahtari } from "@/lib/rozet/ani";
@@ -130,7 +130,7 @@ type Ekran =
   | { ad: "kelimeler" }
   | { ad: "rozetler" }
   | { ad: "istatistik" }
-  | { ad: "kelimeTekrar" }
+  | { ad: "kelimeTekrar"; hemen?: boolean }
   | { ad: "kovan" }
   | { ad: "sinavlar" }
   | { ad: "yds" }
@@ -286,12 +286,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     if (eskiIlerlemeyiTemizle(kayit, paket) !== kayit) guncelle((k) => eskiIlerlemeyiTemizle(k, paket));
   }, [kayit, paket]);
 
-  // Kelime Bahçem: tamamlanan (8 yaprağı da açılmış) her çiçeğin kelimeleri bahçeye bir kez eklenir.
+  // Kelime Bahçem: açan (ya da 8 yaprağı tamamlanan) her çiçeğin kelimeleri bahçeye bir kez eklenir.
   // Daha önce tamamlanmış çiçekler de ilk açılışta eklenir. Sözlük yalnız eksik çiçek varsa indirilir.
   useEffect(() => {
     if (!kayit || !paket || paket.hedefDil !== (kayit.lang || "en")) return;
     const islenen = islenenCicekler(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil));
-    const eksik = tamamlananCicekler(paket, kayit.done, gunNo(new Date())).filter((c) => !islenen.has(c.id));
+    const eksik = bahceyeGirenCicekler(paket, kayit, gunNo(new Date()), {
+      konusmaYok: konusmaKullanilamaz(),
+    }).filter((c) => !islenen.has(c.id));
     if (!eksik.length) return;
     sozlukYukle(paket).then(
       (s) => kelimeleriEkle(s, eksik),
@@ -682,7 +684,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           />
         );
       case "bahce":
-        return <Bahce paket={paket} kayit={kayit} aktif={sv} onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))} />;
+        return (
+          <Bahce
+            paket={paket}
+            kayit={kayit}
+            aktif={sv}
+            onSeviye={(k) => (setSv(k), git({ ad: "seviye" }))}
+            onKelimeler={() => git({ ad: "kelimeler" })}
+          />
+        );
       case "seviye":
         return (
           <div className="gwrap">
@@ -720,7 +730,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                     <span className="gpe">
                       {acik ? (
                         // eslint-disable-next-line @next/next/no-img-element -- küçük statik SVG
-                        <img
+                        <Image
+                          unoptimized
                           src={dersSimgesi(sv, kalipBitenSayisi(kayit, sv, p))}
                           alt=""
                           width={34}
@@ -925,6 +936,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               oyna(k);
             }}
             onBahce={() => git({ ad: "bahce" })}
+            onKelimeler={() => git({ ad: "kelimeler" })}
+            onKelimeTekrar={() => git({ ad: "kelimeTekrar", hemen: true })}
             uid={hesap?.uid}
           />
         );
@@ -945,7 +958,9 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       case "lig":
         return <Lig paket={paket} kayit={kayit} hesap={hesap ?? null} onAvatar={() => setAvatarSec(true)} />;
       case "kelimeTekrar":
-        return <KelimeTekrar paket={paket} kayit={kayit} onBitti={() => git({ ad: "kelimeler" })} />;
+        return (
+          <KelimeTekrar paket={paket} kayit={kayit} hemen={ekran.hemen} onBitti={() => git({ ad: "kelimeler" })} />
+        );
       case "profil":
         return (
           <Profil
@@ -1484,12 +1499,15 @@ function Bahce({
   kayit,
   aktif,
   onSeviye,
+  onKelimeler,
 }: {
   paket: PaketIskeleti;
   kayit: Kayit;
   aktif: number;
   onSeviye: (k: number) => void;
+  onKelimeler: () => void;
 }) {
+  const kelime = tazeleOzeti(dilBahcesi(kayit.kelime ?? {}, paket.hedefDil), gunNo(new Date()));
   const tamCicek = (sv: number) =>
     paket.seviyeler[sv]!.kaliplar.filter((p) => kalipBitenSayisi(kayit, sv, p) === p.ogeler.length).length;
   const cicek = paket.seviyeler.reduce((t, _, i) => t + tamCicek(i), 0);
@@ -1520,6 +1538,19 @@ function Bahce({
               {cicek} / {cicekToplam}
             </b>
           </div>
+          <button type="button" className="st t4" onClick={onKelimeler} data-testid="bahce-kelimelerim">
+            <Image src="/img/kelime/kelime-bahcem.svg" unoptimized alt="" width={54} height={54} />
+            <small>{tx("KELİMELERİM")}</small>
+            <b>{kelime.toplam}</b>
+            <span>
+              {kelime.toplam === 0
+                ? tx("İlk çiçeğin açınca dolmaya başlar")
+                : kelime.tekrar > 0
+                  ? tx("{n} kelime tazelenmeyi bekliyor", { n: kelime.tekrar })
+                  : tx("Hepsi taze")}
+            </span>
+            <i aria-hidden>›</i>
+          </button>
         </div>
       </div>
       <div className="gwrap" data-testid="seviyeler" role="list">

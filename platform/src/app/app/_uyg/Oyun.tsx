@@ -713,7 +713,13 @@ function Oyun({
       <div className="gwrap kb-bitti">
         <div className="scard" data-testid="beceri-ara">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
+            <Image
+              src={`/img/kelime/${durum.acti ? "cicek-acti" : "tomurcuk"}.svg`}
+              unoptimized
+              alt=""
+              width={150}
+              height={180}
+            />
           </div>
           <div className="eyebrow">{durum.acti ? tx("ÇİÇEK AÇTI! 🌸") : tx("ARA MOLA")}</div>
           <h2>{tx("{a}: {n} doğru! 🌸", { a: tx(BECERI_ADI[mod]), n: durum.acmaYaprak })}</h2>
@@ -760,7 +766,13 @@ function Oyun({
       <div className="gwrap kb-bitti">
         <div className="scard" data-testid={beceriAra ? "toefl-ara" : "toefl-flower-bitti"}>
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
+            <Image
+              src={`/img/kelime/${tamam ? "cicek-acti" : "tomurcuk"}.svg`}
+              unoptimized
+              alt=""
+              width={150}
+              height={180}
+            />
           </div>
           <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
           <h2>
@@ -886,7 +898,13 @@ function Oyun({
       <div className="gwrap kb-bitti">
         <div className="scard" data-testid="yds-flower-bitti">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
+            <Image
+              src={`/img/kelime/${tamam ? "cicek-acti" : "tomurcuk"}.svg`}
+              unoptimized
+              alt=""
+              width={150}
+              height={180}
+            />
           </div>
           <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
           <h2>
@@ -939,7 +957,13 @@ function Oyun({
       <div className="gwrap kb-bitti">
         <div className="scard">
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
-            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
+            <Image
+              src={`/img/kelime/${durum.acti ? "cicek-acti" : "tomurcuk"}.svg`}
+              unoptimized
+              alt=""
+              width={150}
+              height={180}
+            />
           </div>
           <div className="eyebrow">
             {durum.tam ? tx("TAM AÇTI! 🌸✨") : durum.acti ? tx("ÇİÇEK AÇTI! 🌸") : tx("TUR BİTTİ")}
@@ -1012,7 +1036,7 @@ function Oyun({
           sv={sv}
           k={k}
           onceki={oncekiKelimeler}
-          tamam={tamam}
+          gecti={durum.acti || tamam}
           onKelimeBahcem={onKelimeBahcem}
         />
       </div>
