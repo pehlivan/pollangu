@@ -1063,7 +1063,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <p>
               <b>{tx("Çiçeği açtır:")}</b>{" "}
               {tx(
-                "sonraki çiçeğe geçmek için çiçek 400 puanın en az 280'ine ulaşmalı; puanın hangi beceriden geldiği fark etmez. 360'ı geçersen çiçek tam açar: +20 bonus!",
+                "sonraki çiçeğe geçmek için her becerinin (Dinleme, Okuma, Yazma, Konuşma) 8 cümlesinden 4'ünü doğru yapman yeter; 4. doğrudan sonra istersen sıradaki beceriye geçersin. İsteyen hepsini doldurur: 400 puanın 360'ını geçersen çiçek tam açar, +20 bonus!",
               )}
             </p>
             <p>

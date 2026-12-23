@@ -1157,7 +1157,7 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
 /** Çiçek puanı: beceri başına 8 karakter (Dinleme.Okuma.Yazma.Konuşma). */
 const puanMetni = (l: string, r: string, w: string, sp: string) => [l, r, w, sp].join(".");
 
-test("çiçek puanı: toplam 280 olmadan çiçek açmaz, kalan XP gösterilir ve sıradaki beceri önerilir", async ({
+test("çiçek puanı: 4. doğrudan sonra ara ekran; her beceride 4 doğru olmadan çiçek açmaz, eksikler gösterilir", async ({
   page,
 }) => {
   const hatalar = hataTopla(page);
@@ -1179,14 +1179,26 @@ test("çiçek puanı: toplam 280 olmadan çiçek açmaz, kalan XP gösterilir ve
   // Dinleme yaprağı dolu: çiçek sıradaki beceri Okuma ile açılır
   await expect(page.getByRole("tab", { name: /Okuma/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: /Dinleme/ })).toContainText("✓");
-  for (let i = 0; i < ilk.ogeler.length; i++) {
-    const tr = (await page.getByTestId("hedef").textContent())!.trim();
-    const dogru = ilk.ogeler.findIndex((o) => o.ceviri === tr);
-    await page.locator(".crown-pin, .ccard").nth(dogru).click();
-    await expect(page.locator(".fbox.ok")).toBeVisible();
-  }
+  const okumaCevapla = async (adet: number) => {
+    for (let i = 0; i < adet; i++) {
+      const tr = (await page.getByTestId("hedef").textContent())!.trim();
+      const dogru = ilk.ogeler.findIndex((o) => o.ceviri === tr);
+      await page.locator(".crown-pin, .ccard").nth(dogru).click();
+      await expect(page.locator(".fbox.ok")).toBeVisible();
+    }
+  };
+  await okumaCevapla(4);
+  // 4. doğrudan sonra ara ekran: sıradaki beceri (Yazma) ya da devam.
+  const ara = page.getByTestId("beceri-ara");
+  await expect(ara).toContainText("Okuma: 4 doğru!");
+  await expect(page.getByTestId("ara-sonraki-beceri")).toHaveText("Yazma adımına geç →");
+  await expect(page.getByTestId("ara-sonraki-cicek")).toHaveCount(0);
+  await page.getByTestId("ara-devam").click();
+  await okumaCevapla(ilk.ogeler.length - 4);
   await expect(page.getByTestId("yapraklar")).toBeVisible({ timeout: 5000 });
-  await expect(page.getByText("Çiçeğin 120/280 XP: açması için 160 XP daha.", { exact: false })).toBeVisible();
+  await expect(
+    page.getByText("Çiçeğin açması için her beceride 4 doğru yeter. Eksik: Yazma 0/4, Konuşma 0/4.", { exact: false }),
+  ).toBeVisible();
   await expect(page.getByTestId("sonraki-kilitli")).toBeDisabled();
   await expect(page.getByRole("button", { name: "Sonraki çiçek →" })).toHaveCount(0);
   await page.getByTestId("beceri-devam").click();
@@ -1216,13 +1228,21 @@ test("çiçek puanı: toplam 360'ı geçince çiçek tam açar (+20) ve sonraki 
   // Dolmamış ilk beceri Yazma: çiçek yazma kutusuyla açılır
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
   let son = "";
-  for (let i = 0; i < ilk.ogeler.length; i++) {
-    const tr = (await page.getByTestId("hedef").textContent())!.trim();
-    son = cevaplar.get(`${ilk.kalip}|${tr}`)!;
-    await page.getByLabel(/Cümlenin devamını yaz/).fill(son);
-    await page.getByRole("button", { name: "Kontrol et" }).click();
-    await expect(page.locator(".fbox.ok")).toBeVisible();
-  }
+  const yaz = async (adet: number) => {
+    for (let i = 0; i < adet; i++) {
+      const tr = (await page.getByTestId("hedef").textContent())!.trim();
+      son = cevaplar.get(`${ilk.kalip}|${tr}`)!;
+      await page.getByLabel(/Cümlenin devamını yaz/).fill(son);
+      await page.getByRole("button", { name: "Kontrol et" }).click();
+      await expect(page.locator(".fbox.ok")).toBeVisible();
+    }
+  };
+  await yaz(4);
+  // Yazma'nın 4. doğrusu: her beceride 4 doğru oldu, çiçek açtı; ara ekranda sonraki çiçek de var.
+  await expect(page.getByTestId("beceri-ara")).toContainText("ÇİÇEK AÇTI!");
+  await expect(page.getByTestId("ara-sonraki-cicek")).toBeVisible();
+  await page.getByTestId("ara-devam").click();
+  await yaz(ilk.ogeler.length - 4);
   await expect(page.getByTestId("tam-bonus")).toHaveText(/\+20 bonus XP/);
   await page.getByRole("button", { name: "Sonraki çiçek →" }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
@@ -1266,6 +1286,11 @@ test("çiçek puanı: bir beceri yarının altında olsa da toplam 280'i geçinc
     const dogru = ilk.ogeler.findIndex((o) => o.ceviri === tr);
     await page.locator(".crown-pin, .ccard").nth(dogru).click();
     await expect(page.locator(".fbox.ok")).toBeVisible();
+    if (i === 3) {
+      // Okuma'nın 4. doğrusunda toplam 285: eski kuralla açtı (Dinleme 1/4 olsa da).
+      await expect(page.getByTestId("beceri-ara")).toContainText("ÇİÇEK AÇTI!");
+      await page.getByTestId("ara-devam").click();
+    }
   }
   // 245 + 80 = 325 ≥ 280: Dinleme 5/40 olsa da çiçek açtı
   await expect(page.getByTestId("yapraklar")).toContainText("325/400");
@@ -1322,6 +1347,11 @@ test("çiçek puanı: konuşma tanıma yoksa Konuşma yerine Yazma sayılır, ç
     await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${ilk.kalip}|${tr}`)!);
     await page.getByRole("button", { name: "Kontrol et" }).click();
     await expect(page.locator(".fbox.ok")).toBeVisible();
+    if (i === 3) {
+      // Yazma'nın 4'ü Konuşma'nın yerine de sayılır: çiçek açtı.
+      await expect(page.getByTestId("beceri-ara")).toContainText("ÇİÇEK AÇTI!");
+      await page.getByTestId("ara-devam").click();
+    }
   }
   await expect(page.getByTestId("yapraklar")).toContainText("(Yazma)");
   await expect(page.getByTestId("tam-bonus")).toBeVisible();
