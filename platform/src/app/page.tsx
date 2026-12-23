@@ -40,9 +40,9 @@ const OYUN_YAPRAKLAR: Yaprak[] = [
 ];
 
 const KOY = [
-  { gorsel: "onb-1", w: 372, ad: "Keşfet", metin: "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir." },
-  { gorsel: "onb-2", w: 570, ad: "Öğren", metin: "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren." },
-  { gorsel: "onb-3", w: 362, ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
+  { gorsel: "kesfet", ad: "Keşfet", metin: "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir." },
+  { gorsel: "ogren", ad: "Öğren", metin: "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren." },
+  { gorsel: "yarat", ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
 ];
 
 const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode }[] = [
@@ -212,17 +212,19 @@ function Koy() {
         <div className="grid gap-14 md:grid-cols-3 md:gap-8">
           {KOY.map((k, i) => (
             <div key={k.ad} className="koy-kart" data-belir style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+              {/* Çizimler: scripts/gorsel/koy.py (markanın tam çiçeği: yüz, yapraklar, sap). */}
               <div className="koy-gorsel">
                 <Image
-                  src={`/img/${k.gorsel}.webp`}
+                  src={`/img/koy/${k.gorsel}.svg`}
                   alt=""
-                  width={k.w}
-                  height={720}
+                  width={300}
+                  height={300}
+                  unoptimized
                   className="h-full w-auto"
                   style={{ animationDelay: `${i * -1.3}s` }}
                 />
               </div>
-              <h2 className="mt-6 font-marka text-5xl text-pembe">{k.ad}</h2>
+              <h2 className="koy-baslik font-marka text-5xl text-pembe">{k.ad}</h2>
               <p className="mx-auto mt-3 max-w-xs text-teal-koyu/80">{k.metin}</p>
             </div>
           ))}
