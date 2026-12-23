@@ -473,3 +473,8 @@
   white-space: nowrap;
   justify-content: center;
 }
+
+/* "Tohum olarak başla": tohum çizimi orman çizimiyle aynı görsel ağırlıkta. */
+.pl-uyg .opt .stg-tohum {
+  transform: scale(1.4);
+}

@@ -475,7 +475,14 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <h2>{tx("Ormana dalmaya hazır mısın?")}</h2>
             <div className="list">
               <button className="opt" onClick={() => git({ ad: "tohum" })}>
-                <Image className="stg" src="/img/seviye/tohum.svg" alt="" width={64} height={64} unoptimized />
+                <Image
+                  className="stg stg-tohum"
+                  src="/img/seviye/tohum.svg"
+                  alt=""
+                  width={64}
+                  height={64}
+                  unoptimized
+                />
                 <span>
                   {tx("Tohum olarak başla")}
                   <small>{tx("İlk kez mi öğreniyorsun? Sıfırdan başla.")}</small>

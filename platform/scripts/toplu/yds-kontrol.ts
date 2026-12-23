@@ -178,6 +178,10 @@ async function gonder(client: Anthropic) {
     throw new Error("Gönderim için --onay gerekir (Mustafa 'başlat' demeden çalıştırma).");
   if (existsSync(IS_DOSYASI))
     throw new Error(`Daha önce gönderilmiş bir iş var: ${IS_DOSYASI}. Yeniden göndermeden önce sor.`);
+  // GitHub Actions'ta iş dosyası çalıştırmalar arasında kalmaz: hesaptaki son işlere de bakılır.
+  const onceki = await sonYdsIsi(client);
+  if (onceki)
+    throw new Error(`Daha önce gönderilmiş bir YDS işi var: ${onceki} (çalışma alanında). Yeniden göndermeden önce sor.`);
   const dolar = await tahmin(client);
   if (dolar > SINIR_DOLAR) throw new Error(`Tahmin ${dolar.toFixed(2)} $ > ${SINIR_DOLAR} $: gönderilmedi.`);
   const is = await client.messages.batches.create({
@@ -188,18 +192,35 @@ async function gonder(client: Anthropic) {
   console.log(`Gönderildi: ${is.id} (${is.processing_status})`);
 }
 
-const isKimligi = (): string => {
-  if (!existsSync(IS_DOSYASI)) throw new Error("Gönderilmiş iş yok.");
-  return JSON.parse(readFileSync(IS_DOSYASI, "utf8")).id;
+/** Çalışma alanındaki en yeni YDS kontrol işi (ilk isteği `yds-flower-` ile başlayan); yoksa null. */
+async function sonYdsIsi(client: Anthropic): Promise<string | null> {
+  const sayfa = await client.messages.batches.list({ limit: 20 });
+  for (const b of sayfa.data) {
+    if (b.processing_status === "canceling") continue;
+    for await (const r of await client.messages.batches.results(b.id).catch(() => [] as never[])) {
+      if (r.custom_id.startsWith("yds-flower-")) return b.id;
+      break;
+    }
+    if (b.processing_status === "in_progress") return b.id; // sonuçları henüz okunamaz; yine de bizim olabilir
+  }
+  return null;
+}
+
+/** İş kimliği: önce yerel iş dosyası, yoksa çalışma alanındaki son YDS işi (GitHub Actions). */
+const isKimligi = async (client: Anthropic): Promise<string> => {
+  if (existsSync(IS_DOSYASI)) return JSON.parse(readFileSync(IS_DOSYASI, "utf8")).id;
+  const id = await sonYdsIsi(client);
+  if (!id) throw new Error("Gönderilmiş iş yok.");
+  return id;
 };
 
 async function durum(client: Anthropic) {
-  const b = await client.messages.batches.retrieve(isKimligi());
+  const b = await client.messages.batches.retrieve(await isKimligi(client));
   console.log(`${b.id}: ${b.processing_status}`, b.request_counts);
 }
 
 async function sonuc(client: Anthropic) {
-  const id = isKimligi();
+  const id = await isKimligi(client);
   const b = await client.messages.batches.retrieve(id);
   if (b.processing_status !== "ended") {
     console.log(`Henüz bitmedi: ${b.processing_status}`, b.request_counts);
