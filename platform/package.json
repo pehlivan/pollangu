@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:kurallar": "firebase emulators:exec --only firestore --project demo-pollangu \"vitest run --config vitest.kurallar.config.ts\"",
     "test:e2e": "playwright test",
+    "yds:kontrol": "tsx scripts/toplu/yds-kontrol.ts",
     "icerik:aktar": "tsx scripts/excelden-aktar.ts && tsx scripts/kelime-uret.ts",
     "kelime:aktar": "tsx scripts/kelime-uret.ts",
     "kelime:liste": "tsx scripts/kelime-liste.ts",
@@ -40,6 +41,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
