@@ -100,13 +100,14 @@
 .pl-uyg .btn::after {
   display: none;
 }
+/* Parlak şerit yazının üstünde kalır (üstüne binmez): ince, kısa ve düğmenin üst kenarına yakın. */
 .pl-uyg .btn::before {
   content: "";
   position: absolute;
-  top: 7px;
-  left: 20px;
-  width: 38%;
-  height: 8px;
+  top: 4px;
+  left: 18px;
+  width: min(30%, 64px);
+  height: 4px;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.6);
   pointer-events: none;

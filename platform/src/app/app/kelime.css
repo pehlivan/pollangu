@@ -1110,3 +1110,292 @@
   outline: 3px solid #ffd23f;
   outline-offset: 2px;
 }
+
+/* ---------- Kelime Bahçem görünürlüğü (2026-12-23) ---------- */
+/* Çiçek sonu: tanıtım balonu + kelime kartı tek sütunda */
+.pl-uyg .kb-ozetsutun {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+.pl-uyg .kb-tanitim {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 1.25rem;
+  background: #173f4a;
+  color: #fff;
+  text-align: left;
+}
+.pl-uyg .kb-tanitim::after {
+  content: "";
+  position: absolute;
+  left: 56px;
+  bottom: -10px;
+  border: 11px solid transparent;
+  border-bottom: 0;
+  border-top-color: #173f4a;
+}
+.pl-uyg .kb-tanitim img {
+  flex: none;
+}
+.pl-uyg .kb-tanitim div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.pl-uyg .kb-tanitim small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #9ff0e8;
+}
+.pl-uyg .kb-tanitim p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pl-uyg .kb-tanitim button {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #27d6ce;
+  color: #0e2c34;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.pl-uyg .kb-ozet-ust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pl-uyg .kb-ozet-ust img {
+  flex: none;
+}
+.pl-uyg .kb-ozet-alt {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3d5a63;
+}
+.pl-uyg .kb-cip.yeni {
+  background: #ffe4ec;
+  color: #8e2550;
+  box-shadow: inset 0 0 0 2px #f498b6;
+}
+.pl-uyg .kb-cip.gelecek {
+  background: #fff;
+  color: #2b4e58;
+  border: 2px dashed #7fd9d1;
+  padding: 3px 10px;
+}
+.pl-uyg .kb-aciklama {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3d5a63;
+}
+.pl-uyg .kb-aciklama .kb-cip {
+  font-style: normal;
+  font-size: 0.72rem;
+  padding: 1px 9px;
+}
+.pl-uyg .kb-aciklama .kb-cip.yeni::before {
+  content: none;
+}
+.pl-uyg .kb-ozet-alt-satir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pl-uyg .kb-ozet-alt-satir .kb-not {
+  margin: 0;
+  flex: 1 1 180px;
+}
+
+/* Bugün: Bahçe sözü ve "Kelimelerini tazele" yan yana (dar ekranda alt alta) */
+.pl-uyg .bg-ikili {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.pl-uyg .bg-ikili > * {
+  max-width: none;
+  margin: 0;
+}
+.pl-uyg .bg-tazele {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 124px;
+  padding: 12px 14px 12px 12px;
+  border-radius: 1.25rem;
+  background: #fff;
+  border: 2px solid #cdefea;
+  color: #173f4a;
+  text-align: left;
+  cursor: pointer;
+}
+.pl-uyg .bg-tazele.tekrar {
+  background: linear-gradient(160deg, #fff 0%, #ddf7f3 100%);
+  border-color: #8fe6de;
+  box-shadow: 0 4px 0 rgb(12 142 140 / 0.22);
+}
+.pl-uyg .bg-tazele.bos {
+  border-style: dashed;
+  border-color: #8fe6de;
+}
+.pl-uyg .bg-tazele:focus-visible {
+  outline: 3px solid #12b3ae;
+  outline-offset: 2px;
+}
+.pl-uyg .bg-tazele-ikon {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: #e2f8f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-uyg .bg-tazele.tekrar .bg-tazele-ikon {
+  background: #fff;
+}
+.pl-uyg .bg-tazele.bos .bg-tazele-ikon {
+  background: #fff3c9;
+}
+.pl-uyg .bg-tazele-sayi {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: #eb668e;
+  color: #fff;
+  font-family: var(--font-marka);
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pl-uyg .bg-tazele-yazi {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pl-uyg .bg-tazele-yazi small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0a6e6a;
+}
+.pl-uyg .bg-tazele-yazi b {
+  font-family: var(--font-marka);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.05;
+}
+.pl-uyg .bg-tazele-yazi span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3d5a63;
+  line-height: 1.35;
+}
+.pl-uyg .bg-tazele-yazi i {
+  align-self: flex-end;
+  font-style: normal;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0a6e6a;
+}
+
+/* Bahçe: istatistiklerin altında "Kelimelerim" kutusu (aynı desen, tamamı bağlantı) */
+.pl-uyg .stats .st.t4 {
+  position: relative;
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  background: #e7f6da;
+  color: #2f6b1f;
+  text-align: center;
+  cursor: pointer;
+}
+.pl-uyg .stats .st.t4 img {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 50px;
+  height: 50px;
+  margin-top: -25px;
+}
+.pl-uyg .stats .st.t4 span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #3e6630;
+}
+.pl-uyg .stats .st.t4 i {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2f6b1f;
+}
+.pl-uyg .stats .st.t4:focus-visible {
+  outline: 3px solid #2f6b1f;
+  outline-offset: 2px;
+}
+
+/* Profil: Kelime Bahçem kartı en üstte, yeşil çerçeveyle öne çıkar */
+.pl-uyg .kb-profil.kb-profil-kelime {
+  border: 3px solid #a8e6a0;
+  box-shadow: 0 6px 0 rgb(47 107 31 / 0.12);
+}
+.pl-uyg .kb-profil-kelime .kb-profil-ikon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #e7f6da;
+}
+.pl-uyg .kb-profil-kelime .kb-profil-ikon img {
+  width: 50px;
+  height: 50px;
+}
+.pl-uyg .kb-profil-not {
+  display: block;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2f6b1f;
+}
+.pl-uyg .kb-profil-kelime .kb-profil-say b,
+.pl-uyg .kb-profil-kelime .kb-profil-say small {
+  color: #2f6b1f;
+}

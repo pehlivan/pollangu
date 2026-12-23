@@ -1,6 +1,7 @@
 "use client";
 
 import { tx } from "@/lib/arayuz/dil";
+import Image from "next/image";
 import { useState } from "react";
 import { calisilanGunler, SOZ_SURELERI, sozDurumu, sozVerilebilir } from "@/lib/ogrenme/bahceSozu";
 import { GOREV_ODULU, gorevDurumlari, HEPSI_ODULU } from "@/lib/ogrenme/gorevler";
@@ -185,5 +186,73 @@ export function CanlandirmaKarti({ durum }: { durum: CanlandirmaDurumu }) {
         </button>
       </div>
     </section>
+  );
+}
+
+/**
+ * "Kelimelerini tazele": Kelime Bahçem'in Bugün'deki girişi. Tekrar zamanı gelen kelime varsa sayı
+ * rozeti çıkar ve dokununca doğrudan tekrar başlar; yoksa Kelime Bahçem açılır.
+ */
+export function TazeleKarti({
+  ozet,
+  onKelimeler,
+  onTekrar,
+}: {
+  ozet: { toplam: number; tekrar: number; yarin: number };
+  onKelimeler: () => void;
+  onTekrar: () => void;
+}) {
+  const hal = ozet.toplam === 0 ? "bos" : ozet.tekrar > 0 ? "tekrar" : "taze";
+  return (
+    <button
+      type="button"
+      className={`bg-tazele ${hal}`}
+      data-testid="tazele-karti"
+      onClick={hal === "tekrar" ? onTekrar : onKelimeler}
+    >
+      <span className="bg-tazele-ikon" aria-hidden>
+        <Image
+          unoptimized
+          src={
+            hal === "bos"
+              ? "/img/kelime/tohum.svg"
+              : hal === "tekrar"
+                ? "/img/kelime/tazele.svg"
+                : "/img/kelime/kelime-bahcem.svg"
+          }
+          alt=""
+          width={64}
+          height={64}
+        />
+        {hal === "tekrar" && (
+          <b className="bg-tazele-sayi" data-testid="tazele-sayi">
+            {ozet.tekrar}
+          </b>
+        )}
+      </span>
+      <span className="bg-tazele-yazi">
+        <small>{hal === "tekrar" ? tx("KELİME BAHÇEM • TEKRAR ZAMANI") : tx("KELİME BAHÇEM")}</small>
+        <b>
+          {hal === "bos"
+            ? tx("Bahçen seni bekliyor")
+            : hal === "tekrar"
+              ? tx("Kelimelerini tazele")
+              : tx("Kelimelerin taze")}
+        </b>
+        <span>
+          {hal === "bos"
+            ? tx("İlk çiçeğin açınca kelimeleri buraya geçer, sonra burada tekrar edersin.")
+            : hal === "tekrar"
+              ? tx("{n} kelime tekrar bekliyor", { n: ozet.tekrar })
+              : ozet.yarin > 0
+                ? tx("{n} kelime bahçende. Yarın {y} kelime tekrar zamanına girer.", {
+                    n: ozet.toplam,
+                    y: ozet.yarin,
+                  })
+                : tx("{n} kelime bahçende.", { n: ozet.toplam })}
+        </span>
+        {hal !== "bos" && <i>{hal === "tekrar" ? tx("Tazele →") : tx("Kelimelerim →")}</i>}
+      </span>
+    </button>
   );
 }

@@ -1262,6 +1262,79 @@ test("çiçek puanı: toplam 360'ı geçince çiçek tam açar (+20) ve sonraki 
   expect(hatalar).toEqual([]);
 });
 
+test("Kelime Bahçem: çiçek bitince '+N yeni kelime' ve tek seferlik tanıtım; Bugün ve Bahçe'de giriş, doğrudan tekrar", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
+  const tam = "22222222";
+  await page.addInitScript(
+    (p) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 0, lang: "en", done: {}, puan: p, guest: 1, seeded: 1, auto: false }),
+        );
+    },
+    // Dinleme ve Okuma dolu, Yazma ve Konuşma boş: çiçek henüz açmadı.
+    { [cicekAnahtari(0, ilk)]: puanMetni(tam, tam, "00000000", "00000000") },
+  );
+  await page.goto("/app");
+  // Bugün: henüz kelime yok.
+  await page.getByTestId("nav-bugun").click();
+  await expect(page.getByTestId("tazele-karti")).toContainText("Bahçen seni bekliyor");
+  await page.getByTestId("nav-bahce").click();
+  await expect(page.getByTestId("bahce-kelimelerim")).toContainText("0");
+  await page.getByTestId("seviyeler").getByRole("listitem").first().click();
+  await page.locator(".gpcard").first().click();
+  const yaz = async (adet: number) => {
+    for (let i = 0; i < adet; i++) {
+      const tr = (await page.getByTestId("hedef").textContent())!.trim();
+      await page.getByLabel(/Cümlenin devamını yaz/).fill(cevaplar.get(`${ilk.kalip}|${tr}`)!);
+      await page.getByRole("button", { name: "Kontrol et" }).click();
+      await expect(page.locator(".fbox.ok")).toBeVisible();
+    }
+  };
+  await yaz(4);
+  await expect(page.getByTestId("beceri-ara")).toContainText("ARA MOLA");
+  await page.getByTestId("ara-devam").click();
+  await yaz(ilk.ogeler.length - 4);
+  // 8 yaprağın hepsi doldu (Konuşma eksik olsa da): kelimeler bahçeye geçer; ilk seferde tanıtım.
+  const kart = page.getByTestId("cicek-kelimeleri");
+  await expect(kart.getByTestId("yeni-kelime")).toContainText(/\+\d+ yeni kelime bahçene geçti/);
+  await expect(kart.locator(".kb-cip.yeni").first()).toBeVisible();
+  await expect(page.getByTestId("kelime-tanitim")).toBeVisible();
+  if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/cicek-acti.png`, fullPage: true });
+  await page.getByRole("button", { name: "Anladım" }).click();
+  await expect(page.getByTestId("kelime-tanitim")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("pl-kelime-tanitim"))).toBe("1");
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
+  const sayi = Object.keys(kayit.kelime).length;
+  expect(sayi).toBeGreaterThan(0);
+
+  // Bugün: kelimeler bugün eklendi, tekrar yarın → "Kelimelerin taze"; Bahçe kutusunda sayı.
+  await page.getByTestId("nav-bugun").click();
+  await expect(page.getByTestId("tazele-karti")).toContainText("Kelimelerin taze");
+  await page.getByTestId("nav-bahce").click();
+  await expect(page.getByTestId("bahce-kelimelerim")).toContainText(String(sayi));
+  await page.getByTestId("bahce-kelimelerim").click();
+  await expect(page.getByTestId("kelime-toplam")).toHaveText(String(sayi));
+
+  // Tekrar zamanı gelince: pembe sayı ve doğrudan tekrar.
+  await page.evaluate(() => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    for (const g of Object.values(k.kelime) as { i: number }[]) g.i -= 3;
+    localStorage.setItem("pollangu", JSON.stringify(k));
+  });
+  await page.reload();
+  await page.getByTestId("nav-bugun").click();
+  await expect(page.getByTestId("tazele-sayi")).toHaveText(String(sayi));
+  if (process.env.EKRAN) await page.screenshot({ path: `${process.env.EKRAN}/bugun-tazele.png`, fullPage: true });
+  await page.getByTestId("tazele-karti").click();
+  await expect(page.getByTestId("tekrar-soru")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});
+
 test("çiçek puanı: bir beceri yarının altında olsa da toplam 280'i geçince sonraki çiçek açılır", async ({ page }) => {
   const hatalar = hataTopla(page);
   const ilk = trEn.seviyeler[0]!.kaliplar[0]!;
