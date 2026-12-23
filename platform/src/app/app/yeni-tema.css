@@ -478,3 +478,13 @@
 .pl-uyg .opt .stg-tohum {
   transform: scale(1.4);
 }
+
+/* Seviye testi sonucu: yeni seviye çizimleri (SVG) biraz daha büyük. */
+.pl-uyg .sonuc-gorsel {
+  width: 172px;
+  height: 172px;
+}
+.pl-uyg .sonuc-yol li img {
+  width: 54px;
+  height: 54px;
+}

@@ -99,7 +99,6 @@ const anaDilOf = (k: Kayit | null): "tr" | "en" => (k?.native === "en" ? "en" : 
 const hazirMi = (ana: string, dil: string) => HAZIR.has(`${ana}>${dil}`);
 /** Ana dilin varsayılan kursu: İngilizce konuşana Türkçe, öbürlerine İngilizce. */
 const varsayilanHedef = (ana: string) => (ana === "en" ? "tr" : "en");
-const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
 /** Bahçe seviye kartlarındaki çizimler (`public/img/seviye/`, yeni görünüm 2. tur). */
 const SEVIYE_SVG = ["tohum", "filiz", "cicek", "agac", "orman"];
 /** Alt menü simgeleri; Profil herkese aynı (ileride kişinin avatarına çevrilebilir). */
@@ -641,11 +640,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 <span className="sonuc-hale" aria-hidden />
                 <Image
                   className="sonuc-gorsel"
-                  src={`/img/stage-${ASAMA_GORSEL[lv]}-3.webp`}
+                  src={`/img/seviye/${SEVIYE_SVG[lv] ?? "orman"}.svg`}
                   alt=""
                   width={220}
                   height={220}
                   priority
+                  unoptimized
                 />
                 <div className="sonuc-puan">
                   <b>{puan}</b>/{test.length}
@@ -662,10 +662,11 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 {paket.seviyeler.map((s, i) => (
                   <li key={s.ad} className={i <= lv ? "acik" : ""}>
                     <Image
-                      src={`/img/stage-${ASAMA_GORSEL[i]}-${i <= lv ? 3 : 1}.webp`}
+                      src={`/img/seviye/${SEVIYE_SVG[i] ?? "orman"}.svg`}
                       alt=""
                       width={64}
                       height={64}
+                      unoptimized
                     />
                     <b>{tx(s.ad)}</b>
                     <small>{i <= lv ? s.cef : tx("🔒 Kilitli")}</small>
@@ -695,7 +696,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           <>
             <h2 style={{ marginTop: 20 }}>{tx("Tebrikler!")}</h2>
             <div className="bigcircle">
-              <Image src="/img/stage-seed-3.webp" alt="" width={180} height={180} />
+              <Image src="/img/seviye/tohum.svg" alt="" width={180} height={180} unoptimized />
             </div>
             <h2>{tx("Sen bir tohumsun")}</h2>
             <button className="btn" onClick={() => git({ ad: "profilForm", duzenle: false })}>
