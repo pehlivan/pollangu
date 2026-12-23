@@ -453,6 +453,7 @@ export const EN: Record<string, string> = {
   "Tohum olarak başla": "Start as a seed",
   "İlk kez mi öğreniyorsun? Sıfırdan başla.": "Learning for the first time? Start from scratch.",
   "Ormana gir": "Into the forest",
+  "Sonraki seviyeyi çiçekleri açarak kazanırsın.": "You earn the next level by opening flowers.",
   "Bu kursun testini yaptın": "You've already taken this course's test",
   "Ormana gir testi her kursta bir kez yapılır. Açılan seviyelerin bahçende seni bekliyor.":
     "The Into the forest test can be taken once per course. Your unlocked levels are waiting in your garden.",

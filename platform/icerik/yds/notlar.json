@@ -277,7 +277,7 @@
     "yapi": "İsim (kişi) + who + fiil …, + ana fiil",
     "dikkat": [
       "Ana fiil, sıfat cümlesinden sonra gelir ve baştaki isme uyar: *The scientist who … won an award*.",
-      "Özne tekrar edilmez: *who he discovered* yanlış.",
+      "Özne tekrar edilmez: *The scientist who he discovered the virus* yanlış; doğrusu *The scientist who discovered the virus*.",
       "*which* nesne / hayvan, *whose* sahiplik, *whom* nesne konumunda kişi. Virgüllü (ek bilgi veren) cümlede *that* kullanılmaz."
     ],
     "sinavda": "Boşlukta ilgi zamiri sorulur: önceki isim kişi mi, şey mi, yer mi, sahiplik mi? Uzun cümlelerde asıl ana fiili bulmak da sınanır."
@@ -519,7 +519,7 @@
     "yapi": "Once + present simple / present perfect, + present simple / will + V1",
     "dikkat": [
       "Zaman cümlesinde gelecek için *will* yoktur: *Once it is installed* (*will be installed* yanlış).",
-      "*once* “bir kez” ya da “bir zamanlar” anlamında da kullanılır; bağlaç olduğunda cümle başlatır."
+      "*once* “bir kez” ya da “bir zamanlar” anlamında da kullanılır; bağlaç olduğunda ardından özne + fiil alan bir yan cümle başlatır. Bu yan cümle başta da sonda da olabilir: *You can log in once the software is installed.*"
     ],
     "sinavda": "Zaman bağlaçları (*once, as soon as, until, before*) arasında anlam ve zaman uyumu sorulur."
   },
