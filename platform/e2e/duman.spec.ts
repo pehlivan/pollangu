@@ -165,7 +165,7 @@ test("dil sayfası: başlık, kanonik adres, yapısal veri, örnek çiçek; 'Bu 
   expect(ld).toMatchObject({ "@type": "Course", inLanguage: "es", isAccessibleForFree: true });
   // Örnek çiçek sunucudan metin olarak gelir; hedef dil metni lang ile işaretli (İ/I kuralı).
   await expect(page.locator('#ornek b[lang="es"]').first()).toHaveText("Soy estudiante");
-  await expect(page.locator("#ornek li")).toHaveCount(8);
+  await expect(page.locator("#ornek .ornek-yapraklar li")).toHaveCount(8);
   await expect(page.locator("#seviyeler .asama")).toHaveCount(5);
 
   await page.getByRole("link", { name: "Bu dille başla" }).first().click();
