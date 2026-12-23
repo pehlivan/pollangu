@@ -679,9 +679,6 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               <button className="btn" onClick={() => git({ ad: "bahce" })}>
                 {tx("Yolculuğuma başla →")}
               </button>
-              <button className="btn ghost" onClick={() => git({ ad: "test", n: 0, dogrular: [] })}>
-                {tx("Testi tekrar çöz")}
-              </button>
             </div>
           </div>
         );

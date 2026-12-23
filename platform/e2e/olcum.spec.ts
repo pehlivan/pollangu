@@ -6,6 +6,10 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
     localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    localStorage.setItem(
+      "pl-orman-gizle",
+      JSON.stringify(["tr-en", "tr-es", "tr-de", "tr-fr", "tr-it", "tr-ar", "tr-ru", "en-tr"]),
+    );
     localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
     const w = window as unknown as { __olaylar: string[] };
     w.__olaylar = [];

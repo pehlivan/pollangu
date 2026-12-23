@@ -8,6 +8,10 @@ test.beforeEach(async ({ page }) => {
     if (!localStorage.getItem("pollangu"))
       localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, guest: 1, seeded: 1 }));
     localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    localStorage.setItem(
+      "pl-orman-gizle",
+      JSON.stringify(["tr-en", "tr-es", "tr-de", "tr-fr", "tr-it", "tr-ar", "tr-ru", "en-tr"]),
+    );
     localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
     // YDS'de mikrofon ve konuşma tanıma hiç çağrılmamalı: çağrılar sayılır.
     const w = window as unknown as { __mikrofon: number; __tanima: number; __ses: number };

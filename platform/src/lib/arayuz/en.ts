@@ -489,7 +489,6 @@ export const EN: Record<string, string> = {
   "Seviyen kaydedildi. Seviyene kadar her bölümün ilk çiçeği açık; bölümdeki sıradaki çiçek, öncekini dört beceriyle açtırınca açılır.":
     "Your level is saved. Up to your level, the first flower of each section is open; the next one opens when you make the previous one bloom.",
   "Yolculuğuma başla →": "Start my journey →",
-  "Testi tekrar çöz": "Take the test again",
   "Tebrikler!": "Congratulations!",
   "Sen bir tohumsun": "You are a seed",
   "Profil oluştur": "Create a profile",

@@ -37,6 +37,15 @@ test.beforeEach(async ({ page }, info) => {
     await page.addInitScript(() => {
       if (!localStorage.getItem("pl-yenilik-goruldu")) localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
     });
+  // Bahçe'deki "Ormana gir" kartı (testi yapılmamış kurs) seviye kartlarını iter; yalnız kendi testinde görünür.
+  if (!info.title.startsWith("orman"))
+    await page.addInitScript(() => {
+      if (!localStorage.getItem("pl-orman-gizle"))
+        localStorage.setItem(
+          "pl-orman-gizle",
+          JSON.stringify(["tr-en", "tr-es", "tr-de", "tr-fr", "tr-it", "tr-ar", "tr-ru", "en-tr"]),
+        );
+    });
   if (!info.title.startsWith("tanışma"))
     await page.addInitScript(() => {
       if (!localStorage.getItem("pl-tanisma")) localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
@@ -2078,4 +2087,46 @@ test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural 
   await expect(page.getByTestId("rozet-ilk-cicek")).toContainText("First Flower");
   await expect(page.getByTestId("rozet-ilk-cicek")).toHaveAttribute("aria-label", "First Flower (locked)");
   expect(hatalar).toEqual([]);
+});
+
+test("orman: eski ilerlemesi olana Bahçe'de bir kez Ormana gir kartı; test bitince kart ve karşılama seçeneği gider, sıfırlama geri getirmez", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({ xp: 300, lang: "en", done: { "0|A|I will go": 1 }, guest: 1, seeded: 1 }),
+      );
+  });
+  await page.goto("/app");
+  await expect(page.getByTestId("orman-karti")).toBeVisible();
+  // Testi baştan sona (hep yanlış/boş geçerek değil, kayıtla) bitirmiş gibi işaretle: kayıt alanı orman.
+  await page.evaluate(() => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    localStorage.setItem("pollangu", JSON.stringify({ ...k, orman: ["tr-en"] }));
+  });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /Tohumlarını sulamaya/ })).toBeVisible();
+  await expect(page.getByTestId("orman-karti")).toHaveCount(0);
+  // Sıfırlama: her şey silinir, orman kalır.
+  await page.evaluate(() => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    localStorage.setItem("pollangu", JSON.stringify({ xp: 0, lang: "en", done: {}, orman: k.orman }));
+  });
+  await page.reload();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!).orman)).toEqual(["tr-en"]);
+});
+
+test("orman: Gerek yok kartı bu cihazda gizler", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 30, lang: "en", done: {}, guest: 1, seeded: 1 }));
+  });
+  await page.goto("/app");
+  await page.getByTestId("orman-karti").getByRole("button", { name: "Gerek yok" }).click();
+  await expect(page.getByTestId("orman-karti")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /Tohumlarını sulamaya/ })).toBeVisible();
+  await expect(page.getByTestId("orman-karti")).toHaveCount(0);
 });
