@@ -6,6 +6,7 @@ import {
   cicekAnahtari,
   cicekDurumu,
   onerilenBeceri,
+  yarimaUlasiyorMu,
   puanBirlestir,
   puanlarCoz,
   sonucYaz,
@@ -116,6 +117,64 @@ describe("çiçek puanı kuralı (toplam ≥ 280)", () => {
   it("bozuk değerler atılır", () => {
     expect(puanlarCoz({ a: "2.1!", b: 3, c: "x" })).toEqual({ a: "2.1!" });
     expect(puanlarCoz("x")).toBeUndefined();
+  });
+});
+
+describe("her beceride 4 doğru kuralı (2026-12-23)", () => {
+  it("her beceride 4 doğru: toplam 200 ile açar (tam değil)", () => {
+    let p = doldur(undefined, "listening", 4);
+    p = doldur(p, "reading", 4);
+    p = doldur(p, "writing", 4);
+    p = doldur(p, "speaking", 4);
+    const d = cicekDurumu(p, 0, kalip);
+    expect(d.toplam).toBe(200);
+    expect(d.acmaYaprak).toBe(4);
+    expect(d.beceriler.map((b) => [b.dogru, b.yarim])).toEqual([
+      [4, true],
+      [4, true],
+      [4, true],
+      [4, true],
+    ]);
+    expect([d.acti, d.tam]).toEqual([true, false]);
+  });
+  it("ikinci denemedeki doğru da sayılır (puan 200'ün altında kalsa da)", () => {
+    let p = doldur(undefined, "listening", 4, 1);
+    p = doldur(p, "reading", 4, 1);
+    p = doldur(p, "writing", 4);
+    p = doldur(p, "speaking", 4);
+    const d = cicekDurumu(p, 0, kalip);
+    expect(d.toplam).toBeLessThan(200);
+    expect(d.acti).toBe(true);
+  });
+  it("bir beceri 3'te kalırsa açmaz; öneri o beceri", () => {
+    let p = doldur(undefined, "listening", 8);
+    p = doldur(p, "reading", 3);
+    p = doldur(p, "writing", 4);
+    p = doldur(p, "speaking", 4);
+    const d = cicekDurumu(p, 0, kalip);
+    expect(d.acti).toBe(false);
+    expect(d.yarimEksik?.beceri).toBe("reading");
+    expect(onerilenBeceri(d)).toBe("reading");
+  });
+  it("eski kural da geçerli: Dinlemesiz toplam ≥ 280 açar", () => {
+    let p = doldur(undefined, "reading", 8);
+    p = doldur(p, "writing", 8);
+    p = doldur(p, "speaking", 8);
+    expect(cicekDurumu(p, 0, kalip).acti).toBe(true);
+  });
+  it("konuşma tanıma yoksa Konuşma'nın 4'ü Yazma'dan sayılır", () => {
+    let p = doldur(undefined, "listening", 4);
+    p = doldur(p, "reading", 4);
+    p = doldur(p, "writing", 4);
+    expect(cicekDurumu(p, 0, kalip).acti).toBe(false);
+    expect(cicekDurumu(p, 0, kalip, { konusmaYok: true }).acti).toBe(true);
+  });
+  it("ara ekran: becerinin 4. doğrusu ilk kez gelince", () => {
+    const p = doldur(undefined, "reading", 3);
+    expect(yarimaUlasiyorMu(p, 0, kalip, "reading", 5)).toBe(true);
+    expect(yarimaUlasiyorMu(p, 0, kalip, "reading", 1)).toBe(false);
+    expect(yarimaUlasiyorMu(p, 0, kalip, "writing", 0)).toBe(false);
+    expect(yarimaUlasiyorMu(doldur(p, "reading", 4), 0, kalip, "reading", 6)).toBe(false);
   });
 });
 

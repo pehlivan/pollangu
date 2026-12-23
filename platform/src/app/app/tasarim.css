@@ -2052,6 +2052,10 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
 .pl-uyg .yp-cubuk em.tam {
   background: #ffd23f;
 }
+.pl-uyg .yp-cubuk em.gecti {
+  background: #fff;
+  opacity: 0.8;
+}
 .pl-uyg .yp-sayi {
   text-align: right;
   font-variant-numeric: tabular-nums;

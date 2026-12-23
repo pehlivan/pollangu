@@ -64,7 +64,7 @@ export function bolumBasiMi(paket: DersPaketi, seviye: number, kalipIndeksi: num
   return kalipIndeksi === 0 || grupBasligi(k[kalipIndeksi - 1]!.grup) !== grupBasligi(k[kalipIndeksi]!.grup);
 }
 
-/** Çiçek açtı mı ("4 yaprak" kuralı: her beceri en az yarısı, toplam en az %70). */
+/** Çiçek açtı mı (her beceride 8 cümlede 4 doğru ya da toplam en az %70; `cicekPuani.ts`). */
 export const cicekActiMi = (ilerleme: Ilerleme, seviye: number, kalip: Kalip, secenek?: PuanSecenegi): boolean =>
   cicekDurumu(ilerleme.puan, seviye, kalip, secenek).acti;
 

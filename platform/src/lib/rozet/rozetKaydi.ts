@@ -115,7 +115,7 @@ export type RozetGirdisi = Ilerleme & {
   rozet?: RozetKaydi;
 };
 
-/** Etkin dilde açılan çiçekler (≥ 280 puan kuralı) toplamı ve seviye seviye. */
+/** Etkin dilde açılan çiçekler (`cicekDurumu().acti`: her beceride 4 doğru ya da ≥ 280 puan) toplamı ve seviye seviye. */
 export function acilanCicekler(g: Ilerleme, paket: PaketIskeleti, secenek?: PuanSecenegi) {
   const seviyeler: Partial<Record<(typeof SEVIYE_ADLARI)[number], number>> = {};
   let toplam = 0;

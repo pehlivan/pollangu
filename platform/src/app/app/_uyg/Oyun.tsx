@@ -8,7 +8,14 @@ import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { cevapDogruMu, yaprakCevabiDogruMu } from "@/lib/ogrenme/cevap";
 import { kelimeFarki, tutmayanSayisi, type KelimeDurumu } from "@/lib/ogrenme/konusmaFarki";
 import { kalipAcikMi, kalipBitenSayisi } from "@/lib/ogrenme/ilerleme";
-import { cicekAnahtari, cicekDurumu, onerilenBeceri, TAM_BONUSU, type CicekDurumu } from "@/lib/ogrenme/cicekPuani";
+import {
+  cicekAnahtari,
+  cicekDurumu,
+  onerilenBeceri,
+  TAM_BONUSU,
+  yarimaUlasiyorMu,
+  type CicekDurumu,
+} from "@/lib/ogrenme/cicekPuani";
 import type { Beceri, Kayit } from "@/lib/uygulama/kayit";
 import { karistir, SES_DILLERI, yaprakSirasi } from "@/lib/uygulama/yardimci";
 import {
@@ -244,8 +251,8 @@ function Oyun({
   // Bu turda Yaz'da doğru yazılan cümle sayısı (zorunlu 3 bununla sayılır).
   const [yazDogru, setYazDogru] = useState(0);
   // TOEFL: becerinin 4. doğrusundan sonra ara ekran; "Devam et" seçilirse bu turda bir daha çıkmaz.
-  const [toeflAra, setToeflAra] = useState(false);
-  const [toeflDevam, setToeflDevam] = useState(false);
+  const [beceriAra, setBeceriAra] = useState(false);
+  const [beceriDevam, setBeceriDevam] = useState(false);
   // Oku'da zorlanılan yapraklar (Yaz'da önce gelir, etiketlenir).
   const [zorlanilan] = useState(() => (adimDurumu ? okumadaZorlanan(ilerleme.puan, cicekAnahtari(sv, kalip), N) : []));
   // Okuma sesi: sesli derste her zaman; YDS'de yalnız Oku adımında (Listen, 🐢 ve doğru cevabın okunuşu).
@@ -387,18 +394,20 @@ function Oyun({
         xp + bonus,
       );
     basladi.current = true;
-    let toeflEsik = false;
+    let beceriEsik = false;
     if (dogru) {
       // Çiçek puanı: ilk denemede doğru tam (2), sonra yarım (1). Tam açtıysa +20 bir kez (sınavda yok).
       let tb = 0;
       if (sinav) {
         // TOEFL: kayıttan önce bakılır (bu doğru, becerinin 4. dolu yaprağı mı).
-        toeflEsik = !!toefl && !toeflDevam && esikAsildiMi(ilerleme.puan, cicekAnahtari(sv, kalip), N, mod, i);
+        beceriEsik = !!toefl && !beceriDevam && esikAsildiMi(ilerleme.puan, cicekAnahtari(sv, kalip), N, mod, i);
         const kaydet = toefl?.kaydet ?? { dogru: sinavDogru, sonuc: sinavCicekSonucu };
         kaydet.dogru(ilerlemeAnahtari(sv, kalip, o));
         kaydet.sonuc(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
         if (mod === "reading" && deneme > 0) sinav.onOkuZor?.();
       } else {
+        // Ana Bahçe: becerinin 4. doğrusu mu (kayıttan önce bakılır); ilk çiçekte (tanıtım akışı) ara ekran yok.
+        beceriEsik = !ilk && !beceriDevam && yarimaUlasiyorMu(ilerleme.puan, sv, kalip, mod, i);
         dogruCevap(ilerlemeAnahtari(sv, kalip, o), xp + bonus);
         tb = cicekSonucu(sv, kalip, i, mod, deneme === 0 ? 2 : 1, secenek, tam);
       }
@@ -445,10 +454,11 @@ function Oyun({
         sinav.onTurBitti();
         setYazAra(true);
       }, 1700);
-    else if (sinav && toeflEsik && idx + 1 < N)
+    else if (beceriEsik && idx + 1 < N)
       sonra(() => {
-        sinav.onTurBitti();
-        setToeflAra(true);
+        if (sinav) sinav.onTurBitti();
+        else dersSonuRozetDenetle(paket, secenek, tam);
+        setBeceriAra(true);
       }, 1700);
     else if (idx + 1 >= N)
       sonra(() => {
@@ -670,7 +680,73 @@ function Oyun({
     return () => document.removeEventListener("keydown", f);
   }, []);
 
-  if (toefl && sinav && (toeflAra || bitti)) {
+  /** Ara ya da bitiş ekranından başka bir beceriye geçiş: tur baştan, yeni karışık sırayla. */
+  const beceriyeGec = (b: Beceri) => {
+    setBeceriAra(false);
+    setBeceriDevam(false);
+    setBitti(false);
+    setGeri(null);
+    setIdx(0);
+    setAcilan([]);
+    setDeneme(0);
+    setSira(karistir(ogeler.map((_, j) => j)));
+    setOgren(false);
+    modSec(b);
+  };
+  const araDevam = () => {
+    setBeceriAra(false);
+    setBeceriDevam(true);
+    setGeri(null);
+  };
+
+  if (!sinav && beceriAra) {
+    // Ana Bahçe: becerinin 4. doğrusu. Çiçek açtıysa sonraki çiçek; değilse 4'e ulaşmamış beceri önerilir
+    // (önce bu beceriden sonrakiler). "Devam et" bu becerinin kalan cümlelerini açar.
+    const durum = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
+    const sonraki = k + 1 < seviye.kaliplar.length && kalipAcikMi(paket, kayit, sv, k + 1, secenek);
+    const eksikMi = (b: Beceri) =>
+      !(b === "speaking" && konusmaYok) && !durum.beceriler.find((x) => x.beceri === b)?.yarim;
+    const sonrakiler = beceriAdimlari.slice(beceriAdimlari.indexOf(mod) + 1);
+    const eksik = (sonrakiler.find(eksikMi) ?? beceriAdimlari.find(eksikMi)) as Beceri | undefined;
+    const kalan = N - acilan.length;
+    return (
+      <div className="gwrap kb-bitti">
+        <div className="scard" data-testid="beceri-ara">
+          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
+            <Image src={`/img/stage-flower-${durum.acti ? 3 : 2}.webp`} alt="" width={180} height={180} />
+          </div>
+          <div className="eyebrow">{durum.acti ? tx("ÇİÇEK AÇTI! 🌸") : tx("ARA MOLA")}</div>
+          <h2>{tx("{a}: {n} doğru! 🌸", { a: tx(BECERI_ADI[mod]), n: durum.acmaYaprak })}</h2>
+          <p>
+            {durum.acti
+              ? tx("Çiçeğin açtı. İstersen sıradaki çiçeğe geç, istersen bu turu bitir.")
+              : tx("Çiçeğin açması için her beceride {n} doğru yeter. İstersen sıradaki beceriye geç.", {
+                  n: durum.acmaYaprak,
+                })}
+          </p>
+          <Yapraklar durum={durum} />
+          {durum.acti && sonraki && (
+            <button className="btn" onClick={() => onCicek(k + 1)} data-testid="ara-sonraki-cicek">
+              {tx("Sonraki çiçek →")}
+            </button>
+          )}
+          {!durum.acti && eksik && (
+            <button className="btn" onClick={() => beceriyeGec(eksik)} data-testid="ara-sonraki-beceri">
+              {tx("{a} adımına geç →", { a: tx(BECERI_ADI[eksik]) })}
+            </button>
+          )}
+          <button className="btn pink" onClick={araDevam} data-testid="ara-devam">
+            {tx("Devam et ({n} cümle kaldı)", { n: kalan })}
+          </button>
+          <button className="btn ghost" onClick={onSeviye}>
+            {tx("Bahçeye dön")}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (toefl && sinav && (beceriAra || bitti)) {
     // TOEFL: becerinin 4. doğrusu (ara ekran) ya da tur sonu. Flower tamamsa Parça'ya dönülür; değilse
     // eksik beceri önerilir (önce bu beceriden sonrakiler). Ara ekranda "Devam et" bu becerinin kalanını açar.
     const tamam = toefl.bittiMi(konusmaYok);
@@ -680,27 +756,15 @@ function Oyun({
     const sonrakiler = beceriAdimlari.slice(beceriAdimlari.indexOf(mod) + 1);
     const eksik = sonrakiler.find(eksikMi) ?? beceriAdimlari.find(eksikMi);
     const kalan = N - acilan.length;
-    const beceriyeGec = (b: Beceri) => {
-      setToeflAra(false);
-      setToeflDevam(false);
-      setBitti(false);
-      setGeri(null);
-      setIdx(0);
-      setAcilan([]);
-      setDeneme(0);
-      setSira(karistir(ogeler.map((_, j) => j)));
-      setOgren(false);
-      modSec(b);
-    };
     return (
       <div className="gwrap kb-bitti">
-        <div className="scard" data-testid={toeflAra ? "toefl-ara" : "toefl-flower-bitti"}>
+        <div className="scard" data-testid={beceriAra ? "toefl-ara" : "toefl-flower-bitti"}>
           <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
             <Image src={`/img/stage-flower-${tamam ? 3 : 2}.webp`} alt="" width={180} height={180} />
           </div>
           <div className="eyebrow">{tamam ? tx("FLOWER TAMAM! 🌸") : tx("ADIM BİTTİ")}</div>
           <h2>
-            {toeflAra
+            {beceriAra
               ? tx("{a}: {n} doğru! 🌸", { a: tx(BECERI_ADI[mod]), n: esik })
               : tx("{a} adımını bitirdin!", { a: tx(BECERI_ADI[mod]) })}
           </h2>
@@ -728,20 +792,12 @@ function Oyun({
               {toefl.geriAdi}
             </button>
           )}
-          {toeflAra && (
-            <button
-              className="btn pink"
-              onClick={() => {
-                setToeflAra(false);
-                setToeflDevam(true);
-                setGeri(null);
-              }}
-              data-testid="toefl-devam"
-            >
+          {beceriAra && (
+            <button className="btn pink" onClick={araDevam} data-testid="toefl-devam">
               {tx("Devam et ({n} cümle kaldı)", { n: kalan })}
             </button>
           )}
-          {!toeflAra && tamam && (
+          {!beceriAra && tamam && (
             <button className="btn pink" onClick={() => beceriyeGec(mod)}>
               {tx("Tekrar çalış")}
             </button>
@@ -1735,16 +1791,22 @@ function TanismaKarti({
   );
 }
 
-/** Çiçeğin açması için kalan puanı anlatan kısa mesaj: "Çiçeğin 90/280 XP: açması için 190 XP daha." */
+/** Çiçeğin açması için eksik becerileri anlatan kısa mesaj: "… her beceride 4 doğru yeter. Eksik: Dinleme 1/4." */
 function eksikMesaji(d: CicekDurumu, sonrakiVar: boolean, konusmaYok: boolean): string {
   const sonu = sonrakiVar ? tx(" Sonra sıradaki çiçek açılır.") : "";
   const konusma = konusmaYok
     ? tx(" Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.")
     : "";
-  return tx(
-    "Çiçeğin {toplam}/{esik} XP: açması için {c} XP daha. Hangi beceriden topladığın fark etmez.{sonu}{konusma}",
-    { toplam: d.toplam, esik: d.esik, c: d.esik - d.toplam, sonu, konusma },
-  );
+  const eksik = d.beceriler
+    .filter((b) => !b.yarim)
+    .map((b) => `${tx(BECERI_ADI[b.beceri])} ${b.dogru}/${d.acmaYaprak}`)
+    .join(", ");
+  return tx("Çiçeğin açması için her beceride {n} doğru yeter. Eksik: {eksik}.{sonu}{konusma}", {
+    n: d.acmaYaprak,
+    eksik,
+    sonu,
+    konusma,
+  });
 }
 
 /** Dört beceri yaprağı: her biri puan / en fazla; altta çiçeğin toplamı, açma ve tam açma çizgileriyle. */
@@ -1765,6 +1827,8 @@ export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolea
           </span>
           <span className="yp-cubuk" aria-hidden>
             <i style={{ width: `${(b.puan / b.enFazla) * 100}%` }} />
+            {/* Açma çizgisi: becerinin yarısı (8 cümlede 4 doğru). */}
+            <em className={b.yarim ? "gecti" : ""} style={{ left: "50%" }} />
           </span>
           <span className="yp-sayi">
             {b.puan}/{b.enFazla}
@@ -1775,7 +1839,6 @@ export function Yapraklar({ durum, kucuk }: { durum: CicekDurumu; kucuk?: boolea
         <span className="yp-ad">{tx("Çiçek")}</span>
         <span className="yp-cubuk" aria-hidden>
           <i style={{ width: `${(durum.toplam / durum.enFazla) * 100}%` }} />
-          <em style={{ left: `${(durum.esik / durum.enFazla) * 100}%` }} />
           <em className="tam" style={{ left: `${(durum.tamEsik / durum.enFazla) * 100}%` }} />
         </span>
         <span className="yp-sayi">

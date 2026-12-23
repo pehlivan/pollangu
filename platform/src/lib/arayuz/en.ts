@@ -406,8 +406,13 @@ export const EN: Record<string, string> = {
   " Sonra sıradaki çiçek açılır.": " Then the next flower opens.",
   " Konuşma yaprağın yerine Yazma sayılıyor; konuşmayı Chrome ya da Edge'de açabilirsin.":
     " Writing counts instead of your Speaking leaf; you can use speaking in Chrome or Edge.",
-  "Çiçeğin {toplam}/{esik} XP: açması için {c} XP daha. Hangi beceriden topladığın fark etmez.{sonu}{konusma}":
-    "Your flower has {toplam}/{esik} XP: {c} more XP to bloom. It doesn't matter which skill it comes from.{sonu}{konusma}",
+  "Çiçeğin açması için her beceride {n} doğru yeter. Eksik: {eksik}.{sonu}{konusma}":
+    "To make your flower bloom, {n} correct answers in each skill are enough. Missing: {eksik}.{sonu}{konusma}",
+  "Çiçeğin açması için her beceride {n} doğru yeter. İstersen sıradaki beceriye geç.":
+    "To make your flower bloom, {n} correct answers in each skill are enough. You can move on to the next skill.",
+  "Çiçeğin açtı. İstersen sıradaki çiçeğe geç, istersen bu turu bitir.":
+    "Your flower bloomed. Move on to the next flower, or finish this round.",
+  "ARA MOLA": "QUICK BREAK",
   "Mikrofon çalışmadığı için Yazma sayıldı": "Writing counted because the microphone didn't work",
   "(Yazma)": "(Writing)",
   "pollangu — Learn Naturally": "pollangu — Learn Naturally",
@@ -483,8 +488,8 @@ export const EN: Record<string, string> = {
   "Merkezdeki kalıbın etrafındaki yaprakları doldur: önce dinle, sonra oku, yaz ve en sonunda söyle. Doğru cevap Dinlemede +5, Okumada +10, Yazmada +15, Konuşmada +20 XP kazandırır. Yanlış cevap bunun yarısını götürür; ikinci denemede doğru yarım XP verir. Arka arkaya 3 doğruya +5 bonus!":
     "Fill the leaves around the pattern in the centre: first listen, then read, write and finally speak. A correct answer gives +5 XP in Listening, +10 in Reading, +15 in Writing and +20 in Speaking. A wrong answer takes away half of that; a correct answer on the second try gives half XP. 3 correct in a row: +5 bonus!",
   "Çiçeği açtır:": "Make the flower bloom:",
-  "sonraki çiçeğe geçmek için çiçek 400 puanın en az 280'ine ulaşmalı; puanın hangi beceriden geldiği fark etmez. 360'ı geçersen çiçek tam açar: +20 bonus!":
-    "to move on, a flower needs at least 280 of its 400 points; it doesn't matter which skill they come from. Pass 360 and it reaches full bloom: +20 bonus!",
+  "sonraki çiçeğe geçmek için her becerinin (Dinleme, Okuma, Yazma, Konuşma) 8 cümlesinden 4'ünü doğru yapman yeter; 4. doğrudan sonra istersen sıradaki beceriye geçersin. İsteyen hepsini doldurur: 400 puanın 360'ını geçersen çiçek tam açar, +20 bonus!":
+    "to move on, get 4 of the 8 sentences right in each skill (Listening, Reading, Writing, Speaking); after the 4th you can switch to the next skill. Want more? Pass 360 of 400 points and the flower reaches full bloom: +20 bonus!",
   "Seri ve dondurma:": "Streak and freeze:",
   "her gün bir yaprak sulamak serini büyütür. Bir gün kaçırırsan 🧊 seri dondurma o günü kendiliğinden kapatır (7 günde bir). Tamamlanan çiçekler 7 gün tekrar edilmezse susar 💧, yapraklarının yarısını sulayınca canlanır.":
     "watering a leaf every day grows your streak. If you miss a day, 🧊 streak freeze covers it automatically (once every 7 days). Completed flowers get thirsty 💧 after 7 days without review; water half of their leaves to revive them.",
