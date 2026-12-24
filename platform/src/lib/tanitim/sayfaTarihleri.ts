@@ -9,7 +9,13 @@ export const SAYFA_TARIHLERI = {
   /** 7 dil sayfası (/ingilizce …; `diller.ts`, `DilSayfasi.tsx`). */
   dilSayfalari: "2026-12-23",
   /** Kalıp listeleri ve kalıp sayfaları, dil başına (içerik aktarımı ya da sayfa şablonu). */
-  kalipSayfalari: { en: "2026-12-23", es: "2026-12-23" } as Record<string, string>,
+  kalipSayfalari: {
+    en: "2026-12-23",
+    es: "2026-12-23",
+    de: "2026-12-24",
+    fr: "2026-12-24",
+    it: "2026-12-24",
+  } as Record<string, string>,
   /** /sinavlar, /yds ve YDS kalıp sayfaları (`icerik/yds/`, `YdsSayfalari.tsx`). */
   yds: "2026-12-23",
   /** /gizlilik. */
