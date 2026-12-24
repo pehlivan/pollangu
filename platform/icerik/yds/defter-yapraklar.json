@@ -653,7 +653,7 @@
    "sozcuk": "fiil / isim",
    "aciklama": "estimated = tahmini.",
    "ornek": "Researchers have attempted to estimate the cost",
-   "ornek_tr": "Araştırmacılar maliyeti hesaplamaya çalıştı",
+   "ornek_tr": "Araştırmacılar maliyeti tahmin etmeye çalıştı",
    "flower": 5,
    "kaynak": "yaprak"
   },
@@ -1710,7 +1710,7 @@
    "tr": "su basmak; sel",
    "sozcuk": "fiil / isim",
    "ornek": "By the time the rescue team arrived, the river had flooded the village",
-   "ornek_tr": "Kurtarma ekibi geldiğinde nehir köyü su basmıştı",
+   "ornek_tr": "Kurtarma ekibi geldiğinde nehir taşıp köyü sular altında bırakmıştı",
    "flower": 19,
    "kaynak": "yaprak"
   },
@@ -1994,13 +1994,13 @@
    "kaynak": "yaprak"
   },
   {
-   "id": "y-than-expected",
+   "id": "y-second-study",
    "tur": "obek",
-   "en": "than expected",
-   "tr": "beklenenden",
-   "aciklama": "better than expected = beklenenden iyi.",
-   "ornek": "The results were better than expected",
-   "ornek_tr": "Sonuçlar beklenenden iyiydi",
+   "en": "a second study",
+   "tr": "ikinci bir çalışma",
+   "aciklama": "be confirmed by a second study = ikinci bir çalışmayla doğrulanmak (edilgen).",
+   "ornek": "The results were confirmed by a second study",
+   "ornek_tr": "Sonuçlar ikinci bir çalışmayla doğrulandı",
    "flower": 24,
    "kaynak": "yaprak"
   },
@@ -2293,8 +2293,8 @@
    "en": "earthquake",
    "tr": "deprem",
    "sozcuk": "isim",
-   "ornek": "The city where the earthquake hit is being rebuilt",
-   "ornek_tr": "Depremin vurduğu şehir yeniden inşa ediliyor",
+   "ornek": "The city where the earthquake occurred is being rebuilt",
+   "ornek_tr": "Depremin olduğu şehir yeniden inşa ediliyor",
    "flower": 28,
    "kaynak": "yaprak"
   },
@@ -4009,10 +4009,10 @@
   {
    "id": "y-limit",
    "tur": "kelime",
-   "en": "limit",
-   "tr": "sınır; sınırlamak",
-   "sozcuk": "isim / fiil",
-   "ornek": "It can be inferred from the passage that the study had some limits",
+   "en": "limitation",
+   "tr": "sınırlılık, kısıt",
+   "sozcuk": "isim",
+   "ornek": "It can be inferred from the passage that the study had some limitations",
    "ornek_tr": "Parçadan çalışmanın bazı sınırlılıkları olduğu çıkarılabilir",
    "flower": 63,
    "kaynak": "yaprak"
@@ -4851,11 +4851,11 @@
    "en": "confirm",
    "tr": "doğrulamak, onaylamak",
    "sozcuk": "fiil",
-   "aciklama": "confirmation = doğrulama.",
    "ornek": "This finding was later confirmed",
    "ornek_tr": "Bu bulgu daha sonra doğrulandı",
    "flower": 85,
-   "kaynak": "yaprak"
+   "kaynak": "yaprak",
+   "aciklama": "be confirmed by … = … ile doğrulanmak (edilgen)."
   },
   {
    "id": "y-challenge",
