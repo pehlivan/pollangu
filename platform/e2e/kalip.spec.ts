@@ -41,7 +41,7 @@ test("bilinmeyen kalıp ve henüz yayında olmayan dil bulunamaz", async ({ page
   await page.goto("/ingilizce/kaliplar/boyle-bir-kalip-yok");
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
   await expect(page.locator(".ornek-yapraklar")).toHaveCount(0);
-  const r = await page.request.get("/almanca/kaliplar/ich-bin");
+  const r = await page.request.get("/arapca/kaliplar/ana");
   expect(r.status()).toBe(404);
 });
 
@@ -85,3 +85,32 @@ test("İspanyolca kalıp sayfaları: liste, kalıp, lang, sitemap ve robots", as
   expect(ana).toContain("<loc>https://pollangu.com/ispanyolca/kaliplar</loc>");
   expect(hatalar).toEqual([]);
 });
+
+for (const [kod, adres, ad, slug, kalip] of [
+  ["de", "almanca", "Almanca", "ich-gern", "Ich … gern"],
+  ["fr", "fransizca", "Fransızca", "je-suis", "Je suis"],
+  ["it", "italyanca", "İtalyanca", "sono", "Sono"],
+]) {
+  test(`${ad} kalıp sayfaları: liste, kalıp, lang, sitemap ve robots`, async ({ page, request }) => {
+    const hatalar: string[] = [];
+    page.on("pageerror", (e) => hatalar.push(e.message));
+    await page.goto(`/${adres}`);
+    await page.getByRole("link", { name: new RegExp(`Tüm ${ad} kalıpları`) }).click();
+    await expect(page).toHaveURL(new RegExp(`/${adres}/kaliplar$`));
+    await expect(page.locator(".kalip-baglanti:visible")).toHaveCount(450);
+    await page.goto(`/${adres}/kaliplar/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(`${ad} “${kalip}” kalıbı`);
+    const cumleler = page.locator(".ornek-yapraklar li:visible");
+    await expect(cumleler.first()).toBeVisible();
+    await expect(cumleler.first().locator("b")).toHaveAttribute("lang", kod);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://pollangu.com/${adres}/kaliplar/${slug}`,
+    );
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain(`Sitemap: https://pollangu.com/${adres}/kaliplar/sitemap.xml`);
+    const sm = await (await request.get(`/${adres}/kaliplar/sitemap.xml`)).text();
+    expect(sm).toContain(`<loc>https://pollangu.com/${adres}/kaliplar/${slug}</loc>`);
+    expect(hatalar).toEqual([]);
+  });
+}
