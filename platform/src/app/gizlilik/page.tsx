@@ -204,9 +204,7 @@ export default function GizlilikSayfasi() {
             [
               "Google Firebase (Google LLC)",
               "Giriş (Authentication), hesap ve ilerleme verisi (Firestore), site bildirimleri",
-              <>
-                Giriş: ABD. Veritabanı: <Eksik>Firestore konumu</Eksik>
-              </>,
+              <>Giriş: ABD. Veritabanı: Almanya (Frankfurt, Avrupa Birliği)</>,
             ],
             [
               "Vercel Inc.",
