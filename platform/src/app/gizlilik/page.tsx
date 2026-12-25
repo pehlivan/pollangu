@@ -213,7 +213,11 @@ export default function GizlilikSayfasi() {
             ],
             ["Anthropic PBC", "TOEFL yapay zekâ geri bildirimi (yalnız 6. bölümdeki durumda)", "ABD"],
             ["Cloudflare Inc.", "Alan adı, güvenlik ve trafiğin iletilmesi", "Dünya genelindeki sunucular"],
-            ["Yandex", "info@pollangu.com e-posta hizmeti", <Eksik key="y">Yandex veri konumu</Eksik>],
+            [
+              "Yandex 360 (sözleşme tarafı Air Smart Advertising Solutions FZ-LLC, BAE)",
+              "info@pollangu.com e-posta hizmeti",
+              "Rusya",
+            ],
             ["Mentorise Ltd", "Android uygulamasının Google Play'de yayımlanması", "Birleşik Krallık"],
           ]}
         />
