@@ -17,17 +17,9 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "[yayın tarihi]";
+const GUNCELLEME = "25 Aralık 2026";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
-
-/**
- * Henüz doldurulmamış bilgi (Mustafa'nın bilgisi ya da kararı). Hepsi dolmadan bu metin yayına alınmaz;
- * sarı işaretle görünür, `mark.eksik` ile aranır.
- */
-function Eksik({ children }: { children: ReactNode }) {
-  return <mark className="eksik">[{children}]</mark>;
-}
 
 const Eposta = () => (
   <a href="mailto:info@pollangu.com" className={baglanti}>
@@ -256,8 +248,8 @@ export default function GizlilikSayfasi() {
               "Hesap silindikten sonra Google'ın sistemlerinden en geç 180 gün içinde silinir",
             ],
             ["Sunucu ve güvenlik kayıtları (IP adresi gibi)", "Sağlayıcının süresi kadar, genellikle birkaç hafta"],
-            ["Yönetim işlem kayıtları", <Eksik key="i">İşlem kaydı süresi</Eksik>],
-            ["E-posta yazışmaları", <Eksik key="e">E-posta yazışmaları süresi</Eksik>],
+            ["Yönetim işlem kayıtları", "2 yıl; daha eskileri kendiliğinden silinir"],
+            ["E-posta yazışmaları", "Son yazışmadan itibaren 2 yıl"],
             ["Duyuru onayı kaydı", "Onayın geri alınmasından sonra ispat için 1 yıl"],
             ["Toplu istatistikler", "Kişiyi tanımlamadığı için süresiz"],
           ]}

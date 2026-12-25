@@ -244,9 +244,3 @@ body {
 .gizlilik .tablo-kap {
   overflow-x: auto;
 }
-.gizlilik mark.eksik {
-  border-radius: 0.3rem;
-  background: #ffd23f;
-  padding: 0 0.25rem;
-  color: #173f4a;
-}

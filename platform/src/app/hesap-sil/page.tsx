@@ -46,10 +46,9 @@ export default function HesapSilSayfasi({ searchParams }: PageProps<"/hesap-sil"
         </ul>
         <p>
           Silme hemen yapılır ve geri alınamaz. Yöneticilerin yaptığı işlemlerin kaydında (ör. sana gönderilen duyuru)
-          hesap kimliğin <mark className="eksik">[İşlem kaydı süresi]</mark> boyunca kalabilir; bu kayıt kişisel bilgi
-          içermez. Giriş kaydın Google&apos;ın sistemlerinden en geç 180 gün içinde silinir. Misafir olarak kullandıysan
-          verin yalnız kendi cihazındadır: uygulamadaki Profil › “İlerlemeyi sıfırla” ile ya da tarayıcı/uygulama
-          verisini silerek kaldırabilirsin.
+          hesap kimliğin 2 yıl boyunca kalabilir; bu kayıt kişisel bilgi içermez. Giriş kaydın Google&apos;ın
+          sistemlerinden en geç 180 gün içinde silinir. Misafir olarak kullandıysan verin yalnız kendi cihazındadır:
+          uygulamadaki Profil › “İlerlemeyi sıfırla” ile ya da tarayıcı/uygulama verisini silerek kaldırabilirsin.
         </p>
 
         <p className="mt-8 flex flex-wrap gap-4">
