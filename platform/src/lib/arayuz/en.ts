@@ -698,6 +698,15 @@ export const EN: Record<string, string> = {
   "O gün çalışmadıysan akşam 19 sularında bir hatırlatma, özel günlerde sabah bir haber.":
     "A reminder around 7 pm (Turkey time) if you haven't studied that day, and a morning note on special days.",
   "Deneme bildirimi gönder": "Send a test notification",
+  "E-MAIL": "E-MAIL",
+  "Yenilik ve kampanya e-postaları": "News and offer e-mails",
+  "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim mi? İstediğin an buradan kapatabilirsin. Hesabınla ilgili zorunlu e-postalar bundan etkilenmez.":
+    "Shall we e-mail you about new features and offers, at most a few times a month? You can turn this off here at any time. Required e-mails about your account aren't affected.",
+  "Teşekkürler! Yenilikleri e-postayla da haber vereceğiz.":
+    "Thanks! We'll also let you know about new things by e-mail.",
+  "Tamam, artık yenilik ve kampanya e-postası göndermeyeceğiz.":
+    "Done, we won't send you news or offer e-mails any more.",
+  "Kaydedilemedi. Biraz sonra tekrar dene.": "Couldn't save. Please try again a little later.",
   "Bildirim önerisi": "Notification suggestion",
   HATIRLATMA: "REMINDER",
   "Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙":

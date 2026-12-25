@@ -50,6 +50,7 @@ import {
   type ToeflIlerlemesi,
 } from "@/lib/sinav/toeflIlerleme";
 import { geriBildirimIste, type GeriBildirimCevabi } from "./toeflGeriBildirim";
+import { bildirBaglantisi } from "@/lib/sinav/toeflGeriBildirim";
 
 /*
  * TOEFL Bahçesi. Kovan › Sınavlar altında, YDS gibi ayrı bir yan yol: ilerlemesi `kayit.sinav.toefl`'da
@@ -713,14 +714,14 @@ const OZ_DENETIM = [
   "Cümlelerimi bağlaçlarla (because, however, for example) bağladım.",
 ];
 
-function GeriBildirimKarti({ c, konusma }: { c: GeriBildirimCevabi; konusma?: boolean }) {
+function GeriBildirimKarti({ c, konusma, baglam }: { c: GeriBildirimCevabi; konusma?: boolean; baglam: string }) {
   if (!c.tamam)
     return (
       <div className="sb-aciklama no" data-testid="toefl-geri-bildirim-yok" aria-live="polite">
         <b>
           {c.neden === "limit"
             ? `Bugünkü ${konusma ? "konuşma" : "yazma"} geri bildirim hakkın bitti (günde 3). Yarın yeniden dene.`
-            : "Geri bildirim şu an kullanılamıyor."}
+            : "Geri bildirim şu an alınamıyor. Biraz sonra yeniden dene."}
         </b>
         <p>Model cevaba bak ve aşağıdaki listeyle kendini kontrol et:</p>
         <ul className="tf-liste">
@@ -733,6 +734,9 @@ function GeriBildirimKarti({ c, konusma }: { c: GeriBildirimCevabi; konusma?: bo
   const s = c.sonuc;
   return (
     <div className="sb-aciklama ok tf-geri-bildirim" data-testid="toefl-geri-bildirim" aria-live="polite">
+      <p className="tf-yz-etiket" data-testid="toefl-yz-etiketi">
+        <span aria-hidden>✨</span> Bu geri bildirimi yapay zekâ yazdı. Bir tahmindir, resmi puan değildir.
+      </p>
       <b>
         Tahmini bant: {bantMetni(s.bant_alt)}–{bantMetni(s.bant_ust)}
       </b>
@@ -770,7 +774,12 @@ function GeriBildirimKarti({ c, konusma }: { c: GeriBildirimCevabi; konusma?: bo
           ))}
         </ul>
       )}
-      <p className="sb-kucuk">Yapay zekâ geri bildirimidir; resmi puan değildir.</p>
+      <p className="sb-kucuk tf-bildir">
+        Uygunsuz ya da yanlış bir şey mi gördün?{" "}
+        <a href={bildirBaglantisi(s, baglam)} data-testid="toefl-bildir">
+          Bildir
+        </a>
+      </p>
     </div>
   );
 }
@@ -1023,7 +1032,7 @@ function GorevKonus({
                 {bekliyor ? "Geri bildirim hazırlanıyor…" : "Geri bildirim al"}
               </button>
             )}
-            {cevap && <GeriBildirimKarti c={cevap} konusma />}
+            {cevap && <GeriBildirimKarti c={cevap} konusma baglam={`Parça ${parca.no} · Konuşma`} />}
             <button className="btn ghost" onClick={basla}>
               Yeniden dene
             </button>
@@ -1178,7 +1187,7 @@ function GorevYaz({ parca, geriBildirim, onBitti }: { parca: ToeflParca; geriBil
                 : "Geri bildirim al"}
           </button>
         )}
-        {cevap && <GeriBildirimKarti c={cevap} />}
+        {cevap && <GeriBildirimKarti c={cevap} baglam={`Parça ${parca.no} · Yazma`} />}
         {kelime >= YAZ_EN_AZ && !model && (
           <button className="btn ghost" onClick={() => setModel(true)} data-testid="toefl-model-goster">
             Model cevabı gör

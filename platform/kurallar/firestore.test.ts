@@ -15,7 +15,9 @@ import {
   getDocs,
   collection,
   setDoc,
+  serverTimestamp,
   setLogLevel,
+  Timestamp,
   updateDoc,
 } from "firebase/firestore";
 
@@ -478,6 +480,39 @@ describe("users/{uid}/bildirim (web push abonelikleri)", () => {
 
   it("aboneler istemciden listelenemez", async () => {
     await assertFails(getDocs(collection(db("ayse"), "users/mehmet/bildirim")));
+  });
+});
+
+describe("users/{uid}/izin/eposta (duyuru e-postası onayı)", () => {
+  const izin = (uid = "ayse") => `users/${uid}/izin/eposta`;
+  const zaman = () => serverTimestamp();
+
+  it("sahibi onay verir, geri alır, yeniden verir ve okur; zamanlar sunucu zamanı", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }, { merge: true }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: false, g: zaman() }, { merge: true }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }, { merge: true }));
+    await assertSucceeds(getDoc(doc(db("ayse"), izin())));
+  });
+
+  it("istemcinin uydurduğu zaman ve öbür zamanı değiştirmek reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: Timestamp.fromMillis(1) }));
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman(), g: zaman() }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }));
+    await assertFails(
+      setDoc(doc(db("ayse"), izin()), { o: false, g: zaman(), a: Timestamp.fromMillis(1) }, { merge: true }),
+    );
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: "evet", a: zaman() }));
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman(), x: 1 }, { merge: true }));
+  });
+
+  it("başkası okuyamaz/yazamaz, silinemez, başka belge adı ve listeleme yok", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }));
+    await assertFails(getDoc(doc(db("mehmet"), izin())));
+    await assertFails(setDoc(doc(db("mehmet"), izin()), { o: false, g: zaman() }));
+    await assertFails(getDoc(doc(db(), izin())));
+    await assertFails(deleteDoc(doc(db("ayse"), izin())));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/izin/baska"), { o: true, a: zaman() }));
+    await assertFails(getDocs(collection(db("ayse"), "users/mehmet/izin")));
   });
 });
 

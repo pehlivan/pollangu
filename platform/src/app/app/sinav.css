@@ -1377,6 +1377,21 @@
     font-weight: 800;
     color: #46636c;
   }
+  .tf-geri-bildirim .tf-yz-etiket {
+    justify-self: start;
+    border-radius: 999px;
+    background: #fff4cc;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #173f4a;
+  }
+  .tf-bildir a {
+    color: #d9507c;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .tf-harf-metin {
     margin: 0;
     line-height: 2.2;

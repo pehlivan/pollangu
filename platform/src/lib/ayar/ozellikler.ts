@@ -59,7 +59,7 @@ export const OZELLIKLER = {
     acik: true,
     katman: "herkes",
     aciklama:
-      "TOEFL Görev'de girişliye yapay zekâ geri bildirimi (Vercel AI Gateway); günde 3 yazma + 3 konuşma. Kapalıysa düğme yok.",
+      "TOEFL Görev'de girişliye yapay zekâ geri bildirimi (Anthropic Claude Haiku, ANTHROPIC_API_KEY); günde 3 yazma + 3 konuşma. Kapalıysa düğme yok.",
   },
 } as const satisfies Record<string, Ozellik>;
 

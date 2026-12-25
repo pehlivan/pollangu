@@ -1,8 +1,9 @@
 import "server-only";
-import { FieldPath, FieldValue, type Firestore } from "firebase-admin/firestore";
+import { FieldPath, FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore";
 import { trGunu, type OlcumGunu } from "@/lib/olcum/olcum";
 import { adminDb } from "@/lib/firebase/admin";
 import type { OturumKullanicisi } from "@/lib/oturum/kurallar";
+import { islemKaydiSiniri } from "../saklama";
 import type { Kampanya, KullaniciNotlari, Segment, IslemKaydi } from "../yonetimTipleri";
 
 /**
@@ -43,6 +44,22 @@ export async function islemKaydet(
   } catch (e) {
     console.error("islemKaydet", e);
   }
+}
+
+/** Saklama süresi (2 yıl) dolan işlem kayıtlarını siler; silinen sayısını verir. Sabah cron'unda çalışır. */
+export async function eskiIslemKayitlariniSil(simdi = Date.now()): Promise<number> {
+  const sinir = Timestamp.fromMillis(islemKaydiSiniri(simdi));
+  let toplam = 0;
+  for (let tur = 0; tur < 10; tur++) {
+    const s = await db().collection(KAYIT).where("zaman", "<", sinir).limit(400).get();
+    if (s.empty) break;
+    const yigin = db().batch();
+    s.docs.forEach((d) => yigin.delete(d.ref));
+    await yigin.commit();
+    toplam += s.size;
+    if (s.size < 400) break;
+  }
+  return toplam;
 }
 
 export async function islemKayitlari(sinir = 200): Promise<IslemKaydi[]> {

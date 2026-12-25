@@ -1099,6 +1099,17 @@
   font-weight: 700;
   text-decoration: underline;
 }
+.pl-uyg .eposta-izni {
+  cursor: pointer;
+}
+.pl-uyg .eposta-izni-kutu {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  accent-color: #eb668e;
+  cursor: pointer;
+}
 .pl-uyg .bildirim-anahtar {
   position: relative;
   flex: none;

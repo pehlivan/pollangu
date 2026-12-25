@@ -9,7 +9,8 @@ export const AD_EN_AZ = 2;
 export const AD_EN_FAZLA = 24;
 export const MESLEK_EN_AZ = 2;
 export const MESLEK_EN_FAZLA = 40;
-export const YAS_EN_AZ = 5;
+/** Pollangu 13 yaş ve üzeri içindir (gizlilik politikası 14. bölüm, Play Console hedef kitlesi 13+). */
+export const YAS_EN_AZ = 13;
 export const YAS_EN_FAZLA = 120;
 
 /** Sık yapılan alan adı yazım hataları → doğrusu. */
@@ -102,7 +103,9 @@ export function yasKontrol(ham: string): string | null {
   if (!a) return null; // isteğe bağlı
   if (!/^\d{1,3}$/.test(a)) return "Yaş yalnızca rakamla yazılmalı (ör. 25).";
   const n = Number(a);
-  if (n < YAS_EN_AZ || n > YAS_EN_FAZLA) return `Yaş ${YAS_EN_AZ} ile ${YAS_EN_FAZLA} arasında olmalı.`;
+  if (n < YAS_EN_AZ)
+    return `Pollangu ${YAS_EN_AZ} yaş ve üzeri içindir. ${YAS_EN_AZ} yaşından küçüksen hesap açamazsın; giriş yapmadan çalışmaya devam edebilirsin.`;
+  if (n > YAS_EN_FAZLA) return `Yaş ${YAS_EN_AZ} ile ${YAS_EN_FAZLA} arasında olmalı.`;
   return null;
 }
 

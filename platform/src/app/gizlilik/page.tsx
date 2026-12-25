@@ -1,218 +1,324 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ORTAK_OG } from "../paylasim";
 
 export const metadata: Metadata = {
   title: "Gizlilik Politikası",
   description:
-    "Pollangu (site ve Android uygulaması) hangi bilgileri neden saklar, kimlerle paylaşır ve bunları nasıl silebilirsin.",
+    "Pollangu (site ve Android uygulaması) hangi bilgileri neden işler, kimlerle paylaşır, ne kadar saklar ve bunları nasıl silebilirsin. KVKK aydınlatma metni.",
   alternates: { canonical: "/gizlilik" },
   openGraph: {
     ...ORTAK_OG,
     url: "/gizlilik",
     title: "Gizlilik Politikası · Pollangu",
     description:
-      "Pollangu (site ve Android uygulaması) hangi bilgileri neden saklar, kimlerle paylaşır ve bunları nasıl silebilirsin.",
+      "Pollangu (site ve Android uygulaması) hangi bilgileri neden işler, kimlerle paylaşır, ne kadar saklar ve bunları nasıl silebilirsin. KVKK aydınlatma metni.",
   },
 };
 
-const GUNCELLEME = "22 Aralık 2026";
+const GUNCELLEME = "25 Aralık 2026";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
+
+const Eposta = () => (
+  <a href="mailto:info@pollangu.com" className={baglanti}>
+    info@pollangu.com
+  </a>
+);
+
+function Tablo({ baslik, satirlar }: { baslik: string[]; satirlar: ReactNode[][] }) {
+  return (
+    <div className="tablo-kap">
+      <table>
+        <thead>
+          <tr>
+            {baslik.map((b) => (
+              <th key={b} scope="col">
+                {b}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {satirlar.map((s, i) => (
+            <tr key={i}>
+              {s.map((h, j) => (
+                <td key={j}>{h}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function GizlilikSayfasi() {
   return (
     <main className="marka-zemin flex flex-1 justify-center px-4 py-12">
       <article className="gizlilik relative z-10 w-full max-w-3xl rounded-3xl bg-white p-6 text-slate-800 shadow-xl md:p-10">
-        <h1 className="marka-baslik text-4xl text-[#173f4a]">Gizlilik Politikası</h1>
+        <h1 className="marka-baslik text-4xl text-[#173f4a]">Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
         <p className="mt-2 text-sm text-slate-500">Son güncelleme: {GUNCELLEME}</p>
 
         <p>
-          Pollangu ücretsiz bir dil öğrenme hizmetidir: pollangu.com sitesi ve Pollangu Android uygulaması. Bu sayfa,
-          Pollangu&apos;yu kullanırken hangi bilgilerin saklandığını, neden saklandığını, ne kadar tutulduğunu ve
-          bunları nasıl silebileceğini açıklar. Site ve uygulama aynı hesabı ve aynı verileri kullanır; bu politika
-          ikisi için de geçerlidir. Bilgilerini satmayız, reklam için kullanmayız ve reklam izleme araçları kullanmayız.
+          Pollangu ücretsiz bir dil öğrenme hizmetidir: pollangu.com sitesi ve Pollangu Android uygulaması. Site ve
+          uygulama aynı hesabı ve aynı verileri kullanır; bu metin ikisi için de geçerlidir. Bilgilerini satmayız,
+          reklam için kullanmayız ve reklam izleme araçları kullanmayız.
         </p>
 
-        <h2>1. Veri sorumlusu</h2>
+        <h2>1. Veri sorumlusu ve yayıncı</h2>
         <p>
-          Kişisel verilerinden sorumlu olan şirket <b>Mentorise Ltd</b>&apos;dir (İngiltere ve Galler&apos;de kayıtlı,
-          şirket numarası 17222288). Adres: 167-169 Great Portland Street, 5th Floor, London W1W 5PF, Birleşik Krallık.
-          Gizlilikle ilgili her soru ve istek için:{" "}
-          <a href="mailto:info@pollangu.com" className={baglanti}>
-            info@pollangu.com
-          </a>
-          .
+          Kişisel verilerinden 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu olarak{" "}
+          <b>Komodor Eğitim ve Bilişim Anonim Şirketi</b> sorumludur. Adres: Kurtköy Mah. Ankara Cad. Yelken Plaza No:
+          289 İç Kapı No: 21, Pendik / İstanbul, Türkiye. MERSİS no: 0576103467500001. Gizlilikle ilgili her soru ve
+          istek için: <Eposta />.
+        </p>
+        <p>
+          Pollangu Android uygulaması Google Play&apos;de <b>Mentorise Ltd</b> (İngiltere ve Galler&apos;de kayıtlı,
+          şirket no 17222288; Google Play&apos;deki geliştirici adı &quot;Mentorise&quot;) tarafından yayımlanır.
+          Mentorise Ltd uygulamanın yayıncısıdır; kullanıcı verilerini Komodor&apos;un talimatıyla ve yalnız hizmeti
+          sunmak için işleyebilir.
         </p>
 
         <h2>2. Giriş yapmadan (misafir) kullanım</h2>
         <p>
-          Giriş yapmadan da Pollangu&apos;nun tamamını kullanabilirsin. Bu durumda ilerlemen (XP, seri, açtığın
-          çiçekler, seçtiğin dil ve ayarların) yalnız kendi cihazında (tarayıcının ya da uygulamanın yerel deposunda)
-          tutulur ve sunucularımıza gönderilmez. Tarayıcı ya da uygulama verisini silersen bu ilerleme de silinir.
+          Giriş yapmadan da Pollangu&apos;nun çoğunu kullanabilirsin. Bu durumda ilerlemen (XP, seri, açtığın çiçekler,
+          seçtiğin dil ve ayarların) yalnız kendi cihazında tutulur ve sunucularımıza gönderilmez. Tarayıcı ya da
+          uygulama verisini silersen bu ilerleme de silinir.
         </p>
 
-        <h2>3. Hesap açtığında saklanan bilgiler</h2>
-        <p>Google ya da e-posta ile giriş yaparsan, ilerlemen cihazlar arasında taşınsın diye şunlar saklanır:</p>
+        <h2>3. Hesap açtığında işlenen bilgiler</h2>
         <ul>
           <li>
-            <b>Hesap bilgileri:</b> e-posta adresin, Google ile girdiysen Google hesabındaki adın ve hesabın açılış/son
-            giriş tarihleri. E-posta ile girişte şifren Firebase tarafından güvenli biçimde saklanır; biz şifreni
-            göremeyiz.
+            <b>Hesap bilgileri:</b> e-posta adresin, Google ile girdiysen Google hesabındaki adın, hesabın açılış ve son
+            giriş tarihleri. Şifren Firebase tarafından güvenli biçimde saklanır; biz şifreni göremeyiz.
           </li>
           <li>
             <b>Profil (isteğe bağlı):</b> kendin yazarsan adın, yaşın ve mesleğin.
           </li>
           <li>
-            <b>Öğrenme ilerlemen:</b> XP, seri, çalıştığın dil ve seviyeler, açtığın cümleler ve çiçek puanların, seviye
-            testi sonucun, Kelime Bahçem koleksiyonun, rozetlerin, Sınav Bahçesi ilerlemen ve günlük beceri sayaçların
-            (kaç dinleme, okuma, yazma ve konuşma sorusu çözdüğün).
+            <b>Öğrenme ilerlemen:</b> XP, seri, çalıştığın diller ve seviyeler, açtığın cümleler ve çiçek puanların,
+            seviye testi sonuçların, Kelime Bahçem koleksiyonun, Zorlandıklarım listen, rozetlerin ve anı mühürlerin,
+            YDS ve TOEFL ilerlemen, TOEFL geri bildiriminden dönen tahmini bant aralığı ve günlük beceri sayaçların.
           </li>
           <li>
             <b>Lig ayarların:</b> seçtiğin avatar ve sıralamada görünüp görünmeme tercihin.
           </li>
           <li>
-            <b>Bildirim kaydı (yalnız bildirimleri açarsan):</b> cihazına bildirim gönderebilmek için cihaz başına bir
-            bildirim belirteci ve en son hangi gün bildirim gönderdiğimiz.
+            <b>Bildirim kaydı (yalnız sitede bildirimleri açarsan):</b> tarayıcına bildirim gönderebilmek için cihaz
+            başına bir bildirim belirteci ve en son hangi gün bildirim gönderdiğimiz.
+          </li>
+          <li>
+            <b>Bizimle yazışmaların:</b> <Eposta /> adresine yazdığın e-postalar.
           </li>
         </ul>
         <p>
-          Bu bilgileri hizmeti sunmak (ilerlemeni kaydetmek, cihazlar arasında taşımak, lig sıralamasını kurmak,
-          istersen hatırlatma göndermek) ve siteyi iyileştirmek için kullanırız. Hukuki dayanağımız, istediğin hizmeti
-          sunmamız (sözleşmenin ifası) ve hizmeti güvenli ve çalışır tutmaktaki meşru menfaatimizdir; bildirimler yalnız
-          senin açık izninle gönderilir.
+          Bu bilgiler senin girdiğin bilgilerden ve uygulamayı kullanırken elektronik ortamda otomatik olarak toplanır.
         </p>
 
-        <h2>4. Lig sıralaması</h2>
+        <h2>4. Amaçlar ve hukuki sebepler</h2>
+        <Tablo
+          baslik={["Amaç", "Veriler", "KVKK m. 5 hukuki sebebi"]}
+          satirlar={[
+            [
+              "Hesabı açmak, girişi sağlamak, ilerlemeni kaydedip cihazlar arasında taşımak",
+              "Hesap, profil, öğrenme ilerlemesi",
+              "Sözleşmenin kurulması ve ifası (m. 5/2-c)",
+            ],
+            ["Lig sıralamasını kurmak", "Ad, avatar, haftalık XP, seri, çiçek sayısı", "Sözleşmenin ifası (m. 5/2-c)"],
+            [
+              "TOEFL yapay zekâ geri bildirimi vermek",
+              "Yazdığın ya da söylediğin cevap",
+              "Sözleşmenin ifası; düğmeye bastığında (m. 5/2-c)",
+            ],
+            ["Bildirim göndermek", "Bildirim belirteci", "Sözleşmenin ifası; yalnız sen açarsan (m. 5/2-c)"],
+            ["Duyuru e-postası göndermek", "E-posta adresi", "Ayrı onayın (pazarlama için)"],
+            [
+              "Hizmeti güvenli tutmak, kötüye kullanımı önlemek",
+              "IP adresi, giriş kayıtları",
+              "Meşru menfaat (m. 5/2-f)",
+            ],
+            [
+              "Hizmeti iyileştirmek (toplu istatistik)",
+              "Sayfa görüntüleme ve adım sayaçları; kişiyi tanımlamaz",
+              "Meşru menfaat (m. 5/2-f)",
+            ],
+            ["Taleplerini yanıtlamak", "Yazışmalar", "Hukuki yükümlülük ve hakkın tesisi (m. 5/2-ç, e)"],
+          ]}
+        />
+
+        <h2>5. Lig sıralaması</h2>
         <p>
           Lig&apos;de başka öğrenciler yalnız adını (ilk adın ve soyadının baş harfi), avatarını, haftalık XP&apos;ni,
-          serini ve çiçek sayını görebilir. E-posta adresin hiçbir zaman gösterilmez. Lig ayarlarından sıralamada
-          görünmemeyi seçebilirsin.
+          serini ve çiçek sayını görebilir. E-posta adresin hiçbir zaman gösterilmez. Hesap açtığında sıralamada
+          görünürsün; Lig ayarlarından istediğin an görünmemeyi seçebilirsin.
         </p>
 
-        <h2>5. Konuşma ve dinleme</h2>
+        <h2>6. Yapay zekâ geri bildirimi (TOEFL Bahçesi)</h2>
+        <p>
+          Bu özellik bir yapay zekâ sistemidir; geri bildirimi bir insan değil, yapay zekâ yazar. Yalnız girişliyken ve
+          &quot;Geri bildirim al&quot; düğmesine bastığında, yazdığın metin ya da konuşma tanımanın yazıya geçirdiği
+          cevabın, görevin metniyle birlikte Anthropic&apos;in yapay zekâ modeline (Claude, Anthropic PBC, ABD)
+          gönderilir. Adın, e-posta adresin ya da hesap kimliğin gönderilmez; ses kaydı gönderilmez. Biz metnini
+          saklamayız ve kayıtlara yazmayız; yalnız günde kaç geri bildirim aldığını ve dönen tahmini bant aralığını
+          tutarız. Anthropic metni kendi ticari koşulları ve kötüye kullanım denetimleri çerçevesinde sınırlı süre
+          işleyebilir. Geri bildirim bir tahmindir, resmi puan değildir. Geri bildirimde uygunsuz bir şey görürsen
+          ekrandaki &quot;Bildir&quot; düğmesiyle bize iletebilirsin.
+        </p>
+
+        <h2>7. Konuşma ve dinleme</h2>
         <p>
           Konuşma ve dinleme alıştırmaları cihazının kendi ses özelliklerini kullanır: sitede tarayıcının konuşma
-          özelliği (Web Speech), Android uygulamasında telefonun konuşma tanıma ve metin okuma hizmeti. Ses kaydını biz
-          almayız ve saklamayız; bize yalnız tanınan metin üzerinden doğru/yanlış sonucu ulaşır. Ancak konuşmayı yazıya
-          çeviren hizmet sesini kendi sunucularına gönderebilir: bazı tarayıcılarda (örneğin Chrome ve Edge) Google ya
-          da Microsoft, Android telefonlarda çoğunlukla Google. Bu işlem o hizmetin kendi gizlilik koşullarına tabidir.
-          Mikrofon izni yalnız konuşma alıştırmasında istenir; tarayıcı ya da telefon ayarlarından her zaman
-          kapatabilirsin.
+          özelliği, Android uygulamasında telefonun konuşma tanıma ve metin okuma hizmeti. Ses kaydını biz almayız ve
+          saklamayız; bize yalnız tanınan metin üzerinden doğru ya da yanlış sonucu ulaşır. Konuşmayı yazıya çeviren
+          hizmet sesini kendi sunucularına gönderebilir (tarayıcıya göre Google ya da Microsoft, Android&apos;de
+          çoğunlukla Google); bu işlem o hizmetin kendi koşullarına tabidir. Mikrofon izni yalnız konuşma alıştırmasında
+          istenir.
         </p>
 
-        <h2>6. Bildirimler</h2>
+        <h2>8. Bildirimler ve e-postalar</h2>
         <p>
-          Bildirimler kapalı gelir ve yalnız Profil&apos;deki Bildirimler anahtarına dokunup izin verirsen açılır.
-          Açarsan seri hatırlatması, kazandığın rozetler ve yenilik duyuruları gönderebiliriz. Bildirimleri
-          Profil&apos;den ya da cihaz ayarlarından istediğin an kapatabilirsin; çıkış yaptığında o cihazın bildirim
-          kaydı silinir.
+          Sitedeki bildirimler kapalı gelir ve yalnız Profil&apos;deki anahtara dokunup izin verirsen açılır; seri
+          hatırlatması, rozetler ve yenilik duyuruları içerir. Hesabınla ilgili zorunlu bilgileri (ör. hesap silme
+          onayı) e-postayla gönderebiliriz. Yenilik ve kampanya duyurularını e-postayla yalnız ayrıca onay verdiysen
+          göndeririz; onayını Profil&apos;den ya da e-postayı yanıtlayarak istediğin an geri alabilirsin.
         </p>
 
-        <h2>7. Çerezler ve yerel depolama</h2>
+        <h2>9. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
         <p>
-          Yalnız giriş yaptığında oturumunu açık tutmak için zorunlu bir oturum çerezi (<code>__session</code>)
-          kullanırız. İlerlemen ve tercihlerin (ör. ses ve klavye ayarı) cihazının yerel deposunda tutulur; adım
-          sayacının bir kez sayılan adımları ve geldiğin bağlantının kampanya etiketi de orada durur. Reklam, izleme ya
-          da pazarlama çerezi kullanmayız.
+          Pollangu&apos;yu çalıştırmak için aşağıdaki hizmetleri kullanıyoruz. Bu şirketler verini yalnız bizim adımıza
+          ve hizmeti sunmak için işler; kendi amaçları için kullanmaları sözleşmeleriyle sınırlıdır.
+        </p>
+        <Tablo
+          baslik={["Sağlayıcı", "Ne için", "Verinin bulunduğu yer"]}
+          satirlar={[
+            [
+              "Google Firebase (Google LLC)",
+              "Giriş (Authentication), hesap ve ilerleme verisi (Firestore), site bildirimleri",
+              <>Giriş: ABD. Veritabanı: Almanya (Frankfurt, Avrupa Birliği)</>,
+            ],
+            [
+              "Vercel Inc.",
+              "Sitenin ve sunucu fonksiyonlarının barındırılması, ziyaret istatistikleri (çerezsiz, toplu)",
+              "ABD",
+            ],
+            ["Anthropic PBC", "TOEFL yapay zekâ geri bildirimi (yalnız 6. bölümdeki durumda)", "ABD"],
+            ["Cloudflare Inc.", "Alan adı, güvenlik ve trafiğin iletilmesi", "Dünya genelindeki sunucular"],
+            [
+              "Yandex 360 (sözleşme tarafı Air Smart Advertising Solutions FZ-LLC, BAE)",
+              "info@pollangu.com e-posta hizmeti",
+              "Rusya",
+            ],
+            ["Mentorise Ltd", "Android uygulamasının Google Play'de yayımlanması", "Birleşik Krallık"],
+          ]}
+        />
+        <p>
+          Google Play&apos;den indirdiğinde Google, indirme ve ödeme bilgilerini kendi gizlilik politikasına göre işler.
+        </p>
+        <p>
+          Bu sağlayıcıların bir kısmı Türkiye dışında olduğu için verilerin yurt dışına aktarılır. Bu aktarımları KVKK
+          m. 9 uyarınca Kişisel Verileri Koruma Kurulu&apos;nun ilan ettiği standart sözleşmelere dayanarak yaparız ve
+          sözleşmeleri Kurum&apos;a bildiririz.
         </p>
 
-        <h2>8. Bilgilerin nerede tutulur, kimler görür</h2>
+        <h2>10. Güvenlik</h2>
         <ul>
+          <li>Site ve uygulama ile sunucularımız arasındaki tüm trafik HTTPS ile şifrelenir.</li>
+          <li>Veritabanı kuralları her kullanıcının yalnız kendi verisini okuyup yazmasına izin verir.</li>
           <li>
-            <b>Google Firebase</b> (kimlik doğrulama, veritabanı ve bildirim gönderimi): hesap, ilerleme ve bildirim
-            bilgilerin burada saklanır. Güvenlik kuralları gereği her kullanıcı yalnız kendi verisini okuyup yazabilir.
+            Oturum çerezi tarayıcı kodu tarafından okunamaz, yalnız şifreli bağlantıda gönderilir ve 14 gün sonra sona
+            erer.
           </li>
+          <li>Şifreler Firebase tarafından saklanır; biz göremeyiz.</li>
+          <li>Yönetim paneline yalnız yetkili kişi erişir.</li>
+        </ul>
+        <p>
+          Hiçbir sistem kusursuz değildir. Bir güvenlik ihlali verini etkilerse KVKK&apos;nın öngördüğü şekilde
+          Kurul&apos;a ve sana bildiririz.
+        </p>
+
+        <h2>11. Saklama süreleri</h2>
+        <Tablo
+          baslik={["Veri", "Ne kadar süre"]}
+          satirlar={[
+            ["Hesap, profil ve öğrenme ilerlemesi", "Hesabın açık olduğu sürece; silme isteğinde hemen silinir"],
+            [
+              "Giriş kaydı (Firebase)",
+              "Hesap silindikten sonra Google'ın sistemlerinden en geç 180 gün içinde silinir",
+            ],
+            ["Sunucu ve güvenlik kayıtları (IP adresi gibi)", "Sağlayıcının süresi kadar, genellikle birkaç hafta"],
+            ["Yönetim işlem kayıtları", "2 yıl; daha eskileri kendiliğinden silinir"],
+            ["E-posta yazışmaları", "Son yazışmadan itibaren 2 yıl"],
+            ["Duyuru onayı kaydı", "Onayın geri alınmasından sonra ispat için 1 yıl"],
+            ["Toplu istatistikler", "Kişiyi tanımlamadığı için süresiz"],
+          ]}
+        />
+        <p>Süresi dolan veriler silinir, yok edilir ya da anonim hale getirilir.</p>
+
+        <h2>12. Hesabını silmek</h2>
+        <p>Hesabını istediğin an iki yoldan silebilirsin:</p>
+        <ul>
+          <li>Uygulamada ya da sitede Profil › Hesabını sil adımlarıyla.</li>
           <li>
-            <b>Vercel</b> (barındırma): site ve uygulamanın sunucu tarafı Vercel üzerinde çalışır; sunucu kayıtlarında,
-            her web sitesinde olduğu gibi, IP adresi ve tarayıcı bilgisi kısa süreli tutulabilir.
-          </li>
-          <li>
-            <b>Vercel Web Analytics</b> (ziyaret istatistiği): hangi sayfaların kaç kez görüntülendiğini çerezsiz ve
-            anonim olarak sayar. Yalnız sayfanın yolu (ör. <code>/app</code>) gönderilir; adın, e-posta adresin ya da
-            hesap kimliğin gönderilmez.
-          </li>
-          <li>
-            <b>Adım sayacı (kendi sayacımız):</b> kaç kişinin dil seçtiğini, ilk çiçeğe başlayıp bitirdiğini, kayıt
-            olduğunu, giriş yaptığını, ertesi gün geri geldiğini ve Kovan&apos;a, YDS Bahçesi&apos;ne ya da TOEFL
-            Bahçesi&apos;ne ilk kez girdiğini günlük toplam olarak sayarız. Sayaçta kim olduğun, e-posta adresin, hesap
-            kimliğin, IP adresin ya da cihaz kimliğin tutulmaz; yalnız &quot;bugün 12 kişi İspanyolca seçti&quot; gibi
-            bir sayı artar. Siteye bir reklam ya da paylaşım bağlantısıyla geldiysen bağlantıdaki kampanya etiketi
-            (utm_source, utm_medium, utm_campaign) cihazında saklanır ve yalnız kayıt sayısına kaynak olarak eklenir.
-          </li>
-          <li>
-            <b>Yapay zekâ geri bildirimi (yalnız TOEFL Bahçesi&apos;nde, girişliyken, düğmeye basarsan):</b> Görev
-            adımında &quot;Geri bildirim al&quot;a dokunduğunda yazdığın metin ya da konuşma tanımanın yazıya geçirdiği
-            cevabın, görevin metniyle birlikte Vercel AI Gateway üzerinden bir yapay zekâ modeline (Google Gemini)
-            gönderilir. Adın, e-posta adresin ya da hesap kimliğin gönderilmez; ses kaydı hiç gönderilmez ve alınmaz.
-            Metnini saklamayız ve kayıtlara yazmayız; yalnız günde kaç geri bildirim aldığını (en fazla 3 yazma, 3
-            konuşma) ve dönen tahmini bant aralığını ilerlemende tutarız. Geri bildirim bir tahmindir, resmi puan
-            değildir.
-          </li>
-          <li>
-            <b>Cloudflare</b> (alan adı, güvenlik ve sayfa hızı ölçümü): istekler Cloudflare üzerinden geçer. Cloudflare
-            Web Analytics, sayfaların ne kadar hızlı yüklendiğini çerezsiz ölçer; sayfanın adresi, tarayıcı türü ve
-            yükleme süreleri gönderilir, adın, e-posta adresin ya da hesap kimliğin gönderilmez. Cloudflare ayrıca
-            sayfadaki e-posta adreslerini spam botlarından gizler.
-          </li>
-          <li>
-            <b>Google Play</b> (yalnız Android uygulaması): uygulamayı Google Play&apos;den indirirsen, indirme ve
-            uygulama çökme raporları Google&apos;ın kendi koşullarına göre işlenir.
-          </li>
-          <li>
-            <b>Pollangu yöneticileri:</b> destek vermek, siteyi iyileştirmek ve öğrenme istatistiklerini görmek için
-            hesap ve ilerleme bilgilerine erişebilir.
+            Uygulamayı silmiş olsan bile{" "}
+            <Link href="/hesap-sil" className={baglanti}>
+              pollangu.com/hesap-sil
+            </Link>{" "}
+            sayfasından ya da <Eposta /> adresine hesabının e-posta adresinden yazarak.
           </li>
         </ul>
         <p>
-          Bu hizmet sağlayıcıların sunucuları Türkiye ve Birleşik Krallık dışında (ör. Avrupa Birliği ve ABD) olabilir;
-          aktarım, sağlayıcıların standart sözleşme hükümleri gibi yasal güvencelerle yapılır. Bu hizmetler dışında
-          bilgilerini kimseyle paylaşmayız; yasal bir zorunluluk olursa yalnız gerektiği kadarını.
+          Silme onaylandığında hesabın, profilin, öğrenme ilerlemen, lig kaydın ve bildirim kayıtların hemen silinir.
+          11. bölümde yazılı kayıtlar orada belirtilen süre boyunca kalır. Silme geri alınamaz.
         </p>
 
-        <h2>9. Ne kadar saklanır</h2>
+        <h2>13. KVKK kapsamındaki hakların</h2>
+        <p>KVKK m. 11 uyarınca şunları isteyebilirsin:</p>
         <ul>
-          <li>Hesap, profil ve öğrenme ilerlemen: hesabını silene kadar.</li>
-          <li>Günlük beceri sayaçları: son 120 gün; daha eskisi kendiliğinden silinir.</li>
-          <li>Bildirim belirteci: bildirimleri kapatana, çıkış yapana ya da belirteç geçersiz olana kadar.</li>
-          <li>Sunucu kayıtları: barındırma sağlayıcısının kısa saklama süresi boyunca (genellikle birkaç gün).</li>
+          <li>Kişisel verilerinin işlenip işlenmediğini öğrenmek ve işlendiyse bilgi istemek.</li>
+          <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek.</li>
+          <li>Yurt içinde ya da yurt dışında verilerin aktarıldığı üçüncü kişileri bilmek.</li>
+          <li>Eksik ya da yanlış işlenen verilerin düzeltilmesini istemek.</li>
+          <li>Verilerinin silinmesini ya da yok edilmesini istemek.</li>
+          <li>Düzeltme ve silme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini istemek.</li>
+          <li>Yalnız otomatik sistemlerle analiz edilmesi sonucunda aleyhine bir sonuç çıkmasına itiraz etmek.</li>
+          <li>Kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini talep etmek.</li>
         </ul>
-
-        <h2>10. Hesabını ve verilerini silme</h2>
         <p>
-          Hesabını ve bütün verilerini istediğin an kendin silebilirsin: uygulamada ya da sitede Profil ekranının
-          altındaki <b>Hesabımı sil</b> düğmesiyle veya{" "}
-          <Link href="/hesap-sil" className={baglanti}>
-            pollangu.com/hesap-sil
-          </Link>{" "}
-          sayfasından. Silme hemen yapılır ve geri alınamaz; ayrıntılar o sayfada. Giriş yapamıyorsan hesabına kayıtlı
-          e-posta adresinden{" "}
-          <a href="mailto:info@pollangu.com" className={baglanti}>
-            info@pollangu.com
-          </a>{" "}
-          adresine yaz; en geç 30 gün içinde sileriz.
+          Başvurunu <Eposta /> adresine kayıtlı e-posta adresinden ya da 1. bölümdeki adrese yazılı olarak
+          iletebilirsin. Başvurunu en geç 30 gün içinde ücretsiz olarak sonuçlandırırız. Yanıtımızı yeterli bulmazsan
+          Kişisel Verileri Koruma Kurulu&apos;na şikayette bulunabilirsin.
+        </p>
+        <p>
+          Türkiye dışında yaşıyorsan, yaşadığın ülkenin veri koruma kanunlarının sana tanıdığı hakları da aynı adresten
+          kullanabilirsin.
         </p>
 
-        <h2>11. Hakların</h2>
+        <h2>14. Yaş sınırı</h2>
         <p>
-          Türkiye&apos;de 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), Birleşik Krallık&apos;ta UK GDPR ve
-          Avrupa Birliği&apos;nde GDPR kapsamında bilgilerine erişmeyi, düzeltilmesini, silinmesini, işlenmesinin
-          kısıtlanmasını, bir kopyasını almayı ve işlenmesine itiraz etmeyi isteyebilirsin. Profil bilgilerini
-          uygulamadaki Profil ekranından kendin değiştirebilirsin; diğer istekler için info@pollangu.com adresine yaz.
-          Yanıtımızdan memnun kalmazsan bulunduğun ülkenin veri koruma kurumuna (Türkiye&apos;de KVKK Kurumu, Birleşik
-          Krallık&apos;ta ICO) şikâyette bulunabilirsin.
+          Pollangu 13 yaş ve üzeri içindir. 13 yaşından küçüklerin hesap açmasını istemiyoruz. 13 yaşından küçük bir
+          çocuğun hesap açtığını öğrenirsek hesabı ve verilerini sileriz; bunu fark eden ebeveynler <Eposta /> adresine
+          yazabilir. 18 yaşından küçüksen Pollangu&apos;yu ailenin bilgisiyle kullanmanı öneririz.
         </p>
 
-        <h2>12. Çocuklar</h2>
+        <h2>15. Çerezler ve yerel depolama</h2>
         <p>
-          Pollangu her yaştan öğrenciye açıktır. Küçük yaştaki çocukların hesap açmadan, misafir olarak kullanmasını ya
-          da bir ebeveyn gözetiminde hesap açmasını öneririz.
+          Girişini hatırlamak için yalnız zorunlu bir oturum çerezi kullanırız. Misafir ilerlemen ve ayarların cihazının
+          yerel depolamasında tutulur. Reklam ya da takip çerezi kullanmayız. Ziyaret istatistiklerimiz çerez kullanmaz
+          ve kişiyi tanımlamaz.
         </p>
 
-        <h2>13. Değişiklikler</h2>
+        <h2>16. Bu metindeki değişiklikler</h2>
         <p>
-          Bu politikayı zaman zaman güncelleyebiliriz. Önemli değişiklikleri bu sayfada, üstteki tarihle birlikte
-          duyururuz.
+          Bu metni zaman zaman güncelleyebiliriz. Tarih en üstte yazar. Önemli bir değişiklik olursa uygulamada ya da
+          e-postayla haber veririz.
+        </p>
+
+        <h2>17. İletişim</h2>
+        <p>
+          Komodor Eğitim ve Bilişim A.Ş. · <Eposta /> · Kurtköy Mah. Ankara Cad. Yelken Plaza No: 289 İç Kapı No: 21,
+          Pendik / İstanbul
         </p>
 
         <p className="mt-8">

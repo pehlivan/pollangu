@@ -84,7 +84,7 @@ function cl(s){return [...s].length}
 function checkProfile(r){const u=sp(r.u),a=String(r.a||'').trim(),j=sp(r.j),e={};
   if(!u)e.u='Kullanıcı adını yaz.';else if(cl(u)<2)e.u='Kullanıcı adı en az 2 karakter olmalı.';else if(cl(u)>24)e.u='Kullanıcı adı en fazla 24 karakter olabilir.';
   else if(!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._-]*$/u.test(u))e.u='Kullanıcı adında yalnızca harf, rakam, boşluk ve . _ - olabilir.';else if(!/\p{L}/u.test(u))e.u='Kullanıcı adında en az bir harf olmalı.';
-  if(a){if(!/^\d{1,3}$/.test(a))e.a='Yaş yalnızca rakamla yazılmalı (ör. 25).';else if(+a<5||+a>120)e.a='Yaş 5 ile 120 arasında olmalı.'}
+  if(a){if(!/^\d{1,3}$/.test(a))e.a='Yaş yalnızca rakamla yazılmalı (ör. 25).';else if(+a<13)e.a='Pollangu 13 yaş ve üzeri içindir. 13 yaşından küçüksen hesap açamazsın; giriş yapmadan çalışmaya devam edebilirsin.';else if(+a>120)e.a='Yaş 13 ile 120 arasında olmalı.'}
   if(j){if(cl(j)<2)e.j='Meslek en az 2 harf olmalı.';else if(cl(j)>40)e.j='Meslek en fazla 40 karakter olabilir.';else if(/\p{N}/u.test(j))e.j='Meslekte rakam olamaz.';
     else if(!/^\p{L}[\p{L}\p{M} .'’&/-]*$/u.test(j))e.j="Meslekte yalnızca harf, boşluk ve . ' - / & olabilir."}
   if(Object.keys(e).length)return{e};const p={u};if(a)p.a=String(+a);if(j)p.j=j;return{p}}
