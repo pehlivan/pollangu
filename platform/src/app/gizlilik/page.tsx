@@ -78,9 +78,9 @@ export default function GizlilikSayfasi() {
         <h2>1. Veri sorumlusu ve yayıncı</h2>
         <p>
           Kişisel verilerinden 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu olarak{" "}
-          <b>Komodor Eğitim ve Bilişim Anonim Şirketi</b> sorumludur. Adres: <Eksik>Komodor açık adresi</Eksik>, Pendik
-          / İstanbul, Türkiye. MERSİS no: <Eksik>MERSİS no</Eksik>. Gizlilikle ilgili her soru ve istek için: <Eposta />
-          .
+          <b>Komodor Eğitim ve Bilişim Anonim Şirketi</b> sorumludur. Adres: Kurtköy Mah. Ankara Cad. Yelken Plaza No:
+          289 İç Kapı No: 21, Pendik / İstanbul, Türkiye. MERSİS no: 0576103467500001. Gizlilikle ilgili her soru ve
+          istek için: <Eposta />.
         </p>
         <p>
           Pollangu Android uygulaması Google Play&apos;de <b>Mentorise Ltd</b> (İngiltere ve Galler&apos;de kayıtlı,
@@ -323,7 +323,8 @@ export default function GizlilikSayfasi() {
 
         <h2>17. İletişim</h2>
         <p>
-          Komodor Eğitim ve Bilişim A.Ş. · <Eposta /> · <Eksik>Komodor açık adresi</Eksik>, Pendik / İstanbul
+          Komodor Eğitim ve Bilişim A.Ş. · <Eposta /> · Kurtköy Mah. Ankara Cad. Yelken Plaza No: 289 İç Kapı No: 21,
+          Pendik / İstanbul
         </p>
 
         <p className="mt-8">
