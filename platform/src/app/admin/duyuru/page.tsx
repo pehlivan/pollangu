@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import { duyuruAdaylari } from "@/lib/bildirim/sunucu";
+import { duyuruAlicilari } from "@/lib/eposta/izin";
+import { epostaOnaylilari } from "@/lib/eposta/sunucu";
 import { duzMetin, sonYenilik } from "@/lib/yenilik/yenilikler";
 import { sayi } from "../_ortak/bicim";
 import { AdminKapisi, Bos, Iskelet, Kart, Ust, VeriZamani } from "../_ortak/ortak";
@@ -15,7 +17,9 @@ export default function DuyuruSayfasi() {
           const y = sonYenilik();
           if (!y) return <Bos>Duyurulacak yenilik yok (src/lib/yenilik/yenilikler.ts).</Bos>;
           const sayim = await duyuruAdaylari(y.id).catch(() => null);
-          const epostalar = veri.kullanicilar.filter((k) => k.eposta && k.dogrulandi).map((k) => k.eposta!);
+          const onaylilar = await epostaOnaylilari().catch(() => null);
+          // Duyuru e-postası yalnız Profil'de onay verenlere (gizlilik politikası 8. bölüm); onaylar okunamazsa kimse.
+          const epostalar = duyuruAlicilari(veri.kullanicilar, onaylilar ?? new Set());
           return (
             <>
               <Ust baslik="Yenilikleri duyur" aciklama={<VeriZamani zaman={veri.zaman} />} />
@@ -45,7 +49,11 @@ export default function DuyuruSayfasi() {
               </Kart>
               <Kart
                 baslik="E-posta"
-                alt={`${sayi(epostalar.length)} doğrulanmış adres. Kendi e-postandan gönder; adresleri mutlaka BCC'ye koy.`}
+                alt={
+                  onaylilar
+                    ? `${sayi(epostalar.length)} adres: e-posta duyurusuna Profil'de onay veren, adresi doğrulanmış kullanıcılar. Kendi e-postandan gönder; adresleri mutlaka BCC'ye koy.`
+                    : "Onaylar okunamadı (servis hesabı?); liste boş bırakıldı."
+                }
               >
                 <p className="alt" style={{ marginBottom: 6 }}>
                   Alıcılar (BCC):
@@ -59,7 +67,7 @@ export default function DuyuruSayfasi() {
                   readOnly
                   rows={12}
                   style={{ width: "100%" }}
-                  value={`Merhaba,\n\n${duzMetin(y)}\n\nHepsini denemek için: https://pollangu.com/app\n\nBu e-postayı Pollangu hesabın olduğu için aldın. Duyuru almak istemiyorsan bu e-postayı yanıtlaman yeterli.\n\nPollangu`}
+                  value={`Merhaba,\n\n${duzMetin(y)}\n\nHepsini denemek için: https://pollangu.com/app\n\nBu e-postayı Pollangu Profil'inde yenilik ve kampanya e-postalarına onay verdiğin için aldın. Onayını Profil'den ya da bu e-postayı yanıtlayarak istediğin an geri alabilirsin.\n\nPollangu`}
                 />
               </Kart>
             </>

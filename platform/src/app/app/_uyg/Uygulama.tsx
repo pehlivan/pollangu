@@ -68,6 +68,7 @@ import { dinle, konusmaKullanilamaz, tanimaHataMesaji, tanimaVarMi } from "./ses
 import { dersSimgesi } from "@/lib/uygulama/dersSimgesi";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { oturumOzeti, type OturumOzeti } from "@/app/giris/eylemler";
+import { EpostaIzniKarti } from "./EpostaIzniKarti";
 import { BildirimKarti } from "./BildirimKarti";
 import { gorulenYenilik, YenilikKarti, yenilikGoruldu } from "./Yenilikler";
 import { sonYenilik, yenilikGosterilsinMi, yenilikListesi } from "@/lib/yenilik/yenilikler";
@@ -1859,6 +1860,7 @@ function Profil({
         <DefterProfilKarti kayit={kayit} onAc={onDefter} />
         <RozetlerKarti kayit={kayit} onAc={onRozetler} />
         {hesap && <BildirimKarti uid={hesap.uid} />}
+        {hesap && <EpostaIzniKarti uid={hesap.uid} />}
         {yenilikListesi(arayuzDili()).length > 0 && (
           <button className="kb-profil" onClick={onYenilikler} data-testid="yenilikler-ac">
             <span className="kb-profil-ikon" aria-hidden>

@@ -1,26 +1,27 @@
+import Anthropic from "@anthropic-ai/sdk";
 import { adminDb } from "@/lib/firebase/admin";
 import { oturumKullanicisi } from "@/lib/oturum/sunucu";
 import { trGunu } from "@/lib/olcum/olcum";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { toeflYukle } from "@/lib/sinav/toefl";
 import {
+  claudeIstegi,
   GUNLUK_SINIR,
   IstekSema,
   komut,
-  MODEL,
   sonucAyristirAyrinti,
   type GeriBildirimCevabi,
 } from "@/lib/sinav/toeflGeriBildirim";
 
 /*
- * TOEFL Görev geri bildirimi (Vercel AI Gateway, OpenAI uyumlu uç; paket yok). Yalnız girişli kullanıcı
- * (oturum çerezi firebase-admin ile doğrulanır). Günde 3 yazma + 3 konuşma; sayaç `users/{uid}/sinav/toeflSayac`
- * belgesinde, yalnız sunucu yazar (istemci kuralı bu belgeyi açmaz). Kimlik doğrulama OIDC ile: Vercel'de
- * `x-vercel-oidc-token` başlığı, yerelde VERCEL_OIDC_TOKEN; depoda anahtar yok. Modele ad, e-posta, uid
- * gitmez; metin saklanmaz ve kayda yazılmaz.
+ * TOEFL Görev geri bildirimi (Anthropic Claude, @anthropic-ai/sdk). Yalnız girişli kullanıcı (oturum çerezi
+ * firebase-admin ile doğrulanır). Günde 3 yazma + 3 konuşma; sayaç `users/{uid}/sinav/toeflSayac` belgesinde,
+ * yalnız sunucu yazar (istemci kuralı bu belgeyi açmaz). Anahtar yalnız Vercel ortam değişkeninde
+ * (ANTHROPIC_API_KEY); depoda, kayıtta ve istemcide yok. Modele ad, e-posta, uid gitmez; metindeki e-posta,
+ * telefon ve bağlantılar maskelenir; metin saklanmaz ve kayda yazılmaz. Harcama sınırı, kredi bitmesi ya da
+ * başka bir hata olursa öğrenci sakin bir "şu an alınamıyor" görür (neden "yok") ve hakkı geri verilir.
  */
 
-const UC = "https://ai-gateway.vercel.sh/v1/chat/completions";
 const ZAMAN_ASIMI_MS = 20000;
 
 const cevap = (c: GeriBildirimCevabi, status = 200) => Response.json(c, { status });
@@ -46,9 +47,8 @@ export async function POST(istek: Request): Promise<Response> {
   const v = await toeflYukle().catch(() => null);
   const parca = v?.parcalar[g.parca - 1];
   if (!parca) return cevap({ tamam: false, neden: "gecersiz" }, 400);
-  const belirtec = istek.headers.get("x-vercel-oidc-token") ?? process.env.VERCEL_OIDC_TOKEN;
   const db = adminDb();
-  if (!belirtec || !db) return cevap({ tamam: false, neden: "yok" });
+  if (!process.env.ANTHROPIC_API_KEY || !db) return cevap({ tamam: false, neden: "yok" });
 
   // Günlük sınır: önce hak ayrılır (yarış durumunda da 3'ü geçmez); model başarısız olursa geri verilir.
   const sayac = db.collection("users").doc(kullanici.uid).collection("sinav").doc("toeflSayac");
@@ -76,42 +76,27 @@ export async function POST(istek: Request): Promise<Response> {
       })
       .catch(() => {});
 
-  const { sistem, kullanici: mesaj } = komut(parca, g);
   try {
-    const r = await fetch(UC, {
-      method: "POST",
-      headers: { authorization: `Bearer ${belirtec}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: sistem },
-          { role: "user", content: mesaj },
-        ],
-        temperature: 0.3,
-        max_tokens: 1500,
-        response_format: { type: "json_object" },
-      }),
-      signal: AbortSignal.timeout(ZAMAN_ASIMI_MS),
-    });
-    if (!r.ok) {
-      // 401/402/403 (Gateway kapalı ya da kredi yok), 429 (sınır): ayrıntı kayda yalnız durum koduyla.
-      console.error("toefl geri bildirim: gateway", r.status);
+    const istemci = new Anthropic({ timeout: ZAMAN_ASIMI_MS, maxRetries: 1 });
+    const r = await istemci.messages.create(claudeIstegi(komut(parca, g)));
+    if (r.stop_reason === "refusal") {
+      console.error("toefl geri bildirim: refusal");
       await geriVer();
       return cevap({ tamam: false, neden: "yok" });
     }
-    const veri = (await r.json()) as { choices?: { message?: { content?: string }; finish_reason?: string }[] };
-    const secim = veri.choices?.[0];
-    const a = sonucAyristirAyrinti(secim?.message?.content ?? "", g.gorev === "konus");
+    const metinCevap = r.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+    const a = sonucAyristirAyrinti(metinCevap, g.gorev === "konus");
     const sonuc = a.sonuc;
     if (!sonuc) {
       // Yalnız alan adları ve bitiş nedeni kayda yazılır (öğrenci metni ya da model cevabı yazılmaz).
-      console.error("toefl geri bildirim: şemaya uymayan cevap", a.sonuc === null ? a.neden : "", secim?.finish_reason);
+      console.error("toefl geri bildirim: şemaya uymayan cevap", a.sonuc === null ? a.neden : "", r.stop_reason);
       await geriVer();
       return cevap({ tamam: false, neden: "yok" });
     }
     return cevap({ tamam: true, sonuc });
   } catch (e) {
-    console.error("toefl geri bildirim:", (e as Error).name);
+    // 401 (anahtar), 402/400 (kredi ya da harcama sınırı), 429 (hız sınırı), 5xx: kayda yalnız tür ve durum kodu.
+    console.error("toefl geri bildirim:", (e as Error).name, e instanceof Anthropic.APIError ? e.status : "");
     await geriVer();
     return cevap({ tamam: false, neden: "yok" });
   }
