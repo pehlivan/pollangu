@@ -3,6 +3,8 @@ import {
   anahtarCoz,
   calismaGunu,
   cicekSayisi,
+  dilBasinaBirKez,
+  olcumYazilsinMi,
   degerSuz,
   huniOzeti,
   kaynakAnahtari,
@@ -76,9 +78,14 @@ describe("huni sayacı", () => {
     expect(cicekSayisi(r.durum, "en", 3).yeni).toBe(0);
     // Eski kullanıcı: ilk gözlemde 40 çiçek sayılmaz.
     expect(cicekSayisi({}, "es", 40)).toMatchObject({ yeni: 0, ilk: false });
-    // Başka dilde ilk çiçek "ilk çiçek" sayılmaz (zaten sayıldı).
+    // Başka dilde ilk çiçek o dilin "ilk çiçeği" olarak ayrıca sayılır (dil başına bir kez).
     const es = cicekSayisi(cicekSayisi(r.durum, "es", 0).durum, "es", 1);
-    expect(es).toMatchObject({ yeni: 1, ilk: false });
+    expect(es).toMatchObject({ yeni: 1, ilk: true });
+    expect(cicekSayisi(cicekSayisi(es.durum, "es", 0).durum, "es", 1).ilk).toBe(false);
+    // Geçiş: eski dilsiz kayıt, gözlenen dile sayılmış kabul edilir.
+    const eski = cicekSayisi({ b: ["ilk_cicek_bitti"], c: { de: 0 } }, "de", 1);
+    expect(eski).toMatchObject({ yeni: 1, ilk: false });
+    expect(eski.durum.b).toEqual(["ilk_cicek_bitti:de"]);
   });
 });
 
@@ -124,11 +131,42 @@ describe("kaynağa göre huni", () => {
     expect(o.map((x) => x.kaynak)).toEqual(["instagram", "yok"]);
     expect(o[0]!.sayilar).toEqual({
       dil_secti: 5,
+      test_basladi: 0,
+      test_bitti: 0,
       ilk_cicek_basladi: 3,
       ilk_cicek_bitti: 0,
       kayit_oldu: 1,
       ertesi_gun_dondu: 0,
     });
     expect(kaynakHunisi([{ gun: "2026-12-25", s: { "dil_secti|en": 1 } }])).toEqual([]);
+  });
+});
+
+describe("cihaz + dil başına bir kez", () => {
+  it("aynı dilde bir kez, öbür dilde yeniden", () => {
+    let r = dilBasinaBirKez({}, "dil_secti", "en");
+    expect(r.gonder).toBe(true);
+    r = dilBasinaBirKez(r.durum, "dil_secti", "en");
+    expect(r.gonder).toBe(false);
+    r = dilBasinaBirKez(r.durum, "dil_secti", "es");
+    expect(r.gonder).toBe(true);
+    expect(r.durum.b).toEqual(["dil_secti:en", "dil_secti:es"]);
+  });
+
+  it("eski dilsiz ilk çiçek kaydı ilk gözlenen dile aktarılır, öbür diller sayılır", () => {
+    let r = dilBasinaBirKez({ b: ["ilk_cicek_basladi", "kovan_ilk"] }, "ilk_cicek_basladi", "en");
+    expect(r.gonder).toBe(false);
+    expect(r.durum.b).toEqual(["kovan_ilk", "ilk_cicek_basladi:en"]);
+    r = dilBasinaBirKez(r.durum, "ilk_cicek_basladi", "es");
+    expect(r.gonder).toBe(true);
+    // Test olaylarının eski kaydı yok: dilsiz başka bir ad aktarılmaz.
+    expect(dilBasinaBirKez({ b: ["test_basladi"] }, "test_basladi", "en").gonder).toBe(true);
+  });
+
+  it("sayaç yalnız production'da (ya da Vercel dışında) yazar", () => {
+    expect(olcumYazilsinMi("production")).toBe(true);
+    expect(olcumYazilsinMi("preview")).toBe(false);
+    expect(olcumYazilsinMi("development")).toBe(false);
+    expect(olcumYazilsinMi(undefined)).toBe(true);
   });
 });

@@ -1,6 +1,6 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { kaynakAnahtari, olayCoz, sayacAnahtari, trGunu } from "@/lib/olcum/olcum";
+import { kaynakAnahtari, olayCoz, olcumYazilsinMi, sayacAnahtari, trGunu } from "@/lib/olcum/olcum";
 
 /*
  * Huni sayacı: yalnız günlük toplamı artırır (`olcum/{gün}`; huni adımlarında kaynağa göre de), kim
@@ -10,6 +10,8 @@ import { kaynakAnahtari, olayCoz, sayacAnahtari, trGunu } from "@/lib/olcum/olcu
  */
 export async function POST(istek: Request): Promise<Response> {
   const bos = new Response(null, { status: 204 });
+  // Önizlemelerde de Firebase yönetici bilgisi var; sayaç yalnız canlı sitede (production) yazılır.
+  if (!olcumYazilsinMi(process.env.VERCEL_ENV)) return bos;
   const kaynak = istek.headers.get("origin");
   if (kaynak && new URL(kaynak).host !== new URL(istek.url).host) return bos;
   const metin = await istek.text();

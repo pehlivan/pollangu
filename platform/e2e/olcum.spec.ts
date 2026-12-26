@@ -36,7 +36,6 @@ test("ölçüm: ilk ziyaretin UTM'i saklanır; dil seçimi ve ilk çiçek bir ke
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   await expect
     .poll(() => olaylar(page))
@@ -46,7 +45,8 @@ test("ölçüm: ilk ziyaretin UTM'i saklanır; dil seçimi ve ilk çiçek bir ke
       { ad: "ilk_cicek_basladi", deger: "en", k: "instagram" },
     ]);
   const durum = JSON.parse((await page.evaluate(() => localStorage.getItem("pl-olcum")))!);
-  expect(durum.b).toContain("ilk_cicek_basladi");
+  // Dil seçimi ve ilk çiçek cihaz + dil başına bir kez.
+  expect(durum.b).toEqual(["dil_secti:en", "ilk_cicek_basladi:en"]);
   // İlk gözlemde çiçek tabanı kaydedilir (0), eski çiçekler sayılmaz.
   expect(durum.c).toEqual({ en: 0 });
 });
