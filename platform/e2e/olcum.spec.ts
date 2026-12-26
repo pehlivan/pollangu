@@ -41,8 +41,9 @@ test("ölçüm: ilk ziyaretin UTM'i saklanır; dil seçimi ve ilk çiçek bir ke
   await expect
     .poll(() => olaylar(page))
     .toEqual([
-      { ad: "dil_secti", deger: "en" },
-      { ad: "ilk_cicek_basladi", deger: "en" },
+      // Huni adımları ilk ziyaretin utm_source'unu da taşır.
+      { ad: "dil_secti", deger: "en", k: "instagram" },
+      { ad: "ilk_cicek_basladi", deger: "en", k: "instagram" },
     ]);
   const durum = JSON.parse((await page.evaluate(() => localStorage.getItem("pl-olcum")))!);
   expect(durum.b).toContain("ilk_cicek_basladi");
