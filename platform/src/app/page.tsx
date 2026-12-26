@@ -187,8 +187,8 @@ function Kahraman() {
               Hesabım var
             </Link>
           </div>
-          <div className="mt-5 flex justify-center md:justify-start">
-            <PlayDugmesi />
+          <div className="mt-5">
+            <PlayDugmesi ortala={false} />
           </div>
           <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
             A1 → C1 · 5 seviye · {TOPLAM_CICEK} çiçek · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
