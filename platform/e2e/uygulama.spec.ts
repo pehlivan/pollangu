@@ -2128,8 +2128,11 @@ test("orman: Gerek yok kartı bu cihazda gizler", async ({ page }) => {
 
 test("bugün: 3+ gün ara verip dönene 'Tekrar hoş geldin' kartı; yakında çalışana yok", async ({ page }) => {
   const once = (n: number) => new Date(Date.now() - n * 864e5).toLocaleDateString("sv-SE");
-  await page.addInitScript((son) => {
-    if (!localStorage.getItem("pollangu"))
+  // Kayıt her yüklemede uygulamadan önce yazılır: yenilemede uygulamanın kapanırken kaydettiği eski
+  // seri testin değişikliğini ezmesin (son çalışma günü sessionStorage'daki işaretten).
+  await page.addInitScript(
+    ([bes, bir]) => {
+      const son = sessionStorage.getItem("e2e-dun") ? bir : bes;
       localStorage.setItem(
         "pollangu",
         JSON.stringify({
@@ -2141,16 +2144,17 @@ test("bugün: 3+ gün ara verip dönene 'Tekrar hoş geldin' kartı; yakında ç
           streak: { n: 2, last: son },
         }),
       );
-  }, once(5));
+    },
+    [once(5), once(1)],
+  );
   await page.goto("/app");
   await page.getByTestId("nav-bugun").click();
   await expect(page.getByTestId("geri-donus")).toContainText("Tekrar hoş geldin");
   await expect(page.getByTestId("geri-donus")).toContainText("5 gün ara verdin");
+  // Misafirde bildirim olmadığı için "Hatırlatmaları aç" düğmesi yok.
+  await expect(page.getByTestId("geri-donus-hatirlatma")).toHaveCount(0);
   // Dün çalışmış: kart yok.
-  await page.evaluate((son) => {
-    const k = JSON.parse(localStorage.getItem("pollangu")!);
-    localStorage.setItem("pollangu", JSON.stringify({ ...k, streak: { n: 2, last: son } }));
-  }, once(1));
+  await page.evaluate(() => sessionStorage.setItem("e2e-dun", "1"));
   await page.reload();
   await page.getByTestId("nav-bugun").click();
   await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();

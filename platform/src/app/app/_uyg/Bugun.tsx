@@ -11,7 +11,7 @@ import type { Kayit } from "@/lib/uygulama/kayit";
 import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
 import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler, TazeleKarti } from "./BugunKartlari";
 import { dilBahcesi, tazeleOzeti } from "@/lib/kelime/bahce";
-import { BildirimOnerisi } from "./BildirimOnerisi";
+import { BildirimOnerisi, HatirlatmaDugmesi } from "./BildirimOnerisi";
 import { EpostaSorusu } from "./EpostaIzniKarti";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
@@ -187,7 +187,7 @@ export function Bugun({
             <small>{tx("bugünkü çiçek")}</small>
           </div>
         </div>
-        <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} />
+        <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} geriDonus={donusArasi !== null} />
         <EpostaSorusu uid={uid} cicekActi={cicekActi} />
         {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
         <div className="bg-ikili">
@@ -207,6 +207,7 @@ export function Bugun({
                 gun: donusArasi,
               })}
             </span>
+            <HatirlatmaDugmesi uid={uid} />
           </div>
         )}
         <div className="bg-devam">

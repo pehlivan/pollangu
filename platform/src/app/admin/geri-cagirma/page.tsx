@@ -87,7 +87,11 @@ async function Icerik({ sp }: { sp: Promise<Record<string, string | string[] | u
             </div>
             <div className="adm-izgara">
               <Stat etiket={g.ad} deger={sayi(o.toplam)} not={g.alt} />
-              <Stat etiket="🔔 Bildirimle ulaşılabilir" deger={sayi(o.push)} not="bildirimi açık, sınırı dolmuş" />
+              <Stat
+                etiket="🔔 Bildirimle ulaşılabilir"
+                deger={sayi(o.push)}
+                not="bildirimi açık ve şu an gönderilebilir"
+              />
               <Stat etiket="✉️ E-postayla ulaşılabilir" deger={sayi(o.eposta)} not="onaylı ve doğrulanmış adres" />
               <Stat
                 etiket="Kanalı yok"
@@ -132,7 +136,7 @@ async function Icerik({ sp }: { sp: Promise<Record<string, string | string[] | u
                   <EpostaGonderildiFormu key={grup} grup={grup} alici={eposta.length} canli={canli} />
                 </>
               ) : (
-                <Bos>Bu grupta e-posta onayı veren, adresi doğrulanmış ve sınırı dolmuş kimse yok.</Bos>
+                <Bos>Bu grupta e-posta onayı veren, adresi doğrulanmış ve şu an gönderilebilecek kimse yok.</Bos>
               )}
             </Kart>
             <Kart

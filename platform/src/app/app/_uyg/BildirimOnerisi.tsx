@@ -3,13 +3,25 @@
 import { tx } from "@/lib/arayuz/dil";
 import { useEffect, useState } from "react";
 import { oneriGosterilsinMi } from "@/lib/bildirim/bildirim";
+import { hatirlatmaDugmesiGosterilsinMi } from "@/lib/ogrenme/geriDonus";
 import { bildirimAc, bildirimAcikMi, bildirimDestegi, izinDurumu, oneriErtele, oneriRedOku } from "./bildirim";
 
 /**
  * "Bugün" sekmesinde, ilk çiçek açıldıktan sonra: "Akşam hatırlatayım mı?" kartı.
  * Sayfa açılınca hiçbir izin sorulmaz; tarayıcı izni yalnız "Evet, hatırlat"a dokununca istenir.
  */
-export function BildirimOnerisi({ uid, cicekActi, gun }: { uid: string | undefined; cicekActi: boolean; gun: number }) {
+export function BildirimOnerisi({
+  uid,
+  cicekActi,
+  gun,
+  geriDonus = false,
+}: {
+  uid: string | undefined;
+  cicekActi: boolean;
+  gun: number;
+  /** Bugün "Tekrar hoş geldin" kartı çıkıyorsa öneri orada düğme olarak sorulur; bu kart çıkmaz. */
+  geriDonus?: boolean;
+}) {
   const [goster, setGoster] = useState(false);
   const [durum, setDurum] = useState<"soru" | "bekle" | "tamam" | "olmadi">("soru");
 
@@ -17,17 +29,18 @@ export function BildirimOnerisi({ uid, cicekActi, gun }: { uid: string | undefin
     // Tarayıcı ve yerel kayıt yalnız istemcide okunur (sunucu çıktısıyla uyuşsun diye ilk çizimden sonra).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setGoster(
-      oneriGosterilsinMi({
-        girisli: !!uid,
-        cicekActi,
-        destek: bildirimDestegi(),
-        acik: !!uid && bildirimAcikMi(uid),
-        izin: izinDurumu(),
-        red: oneriRedOku(),
-        gun,
-      }),
+      !geriDonus &&
+        oneriGosterilsinMi({
+          girisli: !!uid,
+          cicekActi,
+          destek: bildirimDestegi(),
+          acik: !!uid && bildirimAcikMi(uid),
+          izin: izinDurumu(),
+          red: oneriRedOku(),
+          gun,
+        }),
     );
-  }, [uid, cicekActi, gun]);
+  }, [uid, cicekActi, gun, geriDonus]);
 
   if (!goster || !uid) return null;
 
@@ -72,5 +85,53 @@ export function BildirimOnerisi({ uid, cicekActi, gun }: { uid: string | undefin
         <p className="bg-soz-not">{tx("Tarayıcın izin isteyecek. İstediğin zaman Profil'den kapatabilirsin.")}</p>
       )}
     </section>
+  );
+}
+
+/**
+ * "Tekrar hoş geldin" kartında isteğe bağlı "Hatırlatmaları aç" düğmesi (kural `hatirlatmaDugmesiGosterilsinMi`).
+ * Tarayıcı izni yalnız dokununca istenir.
+ */
+export function HatirlatmaDugmesi({ uid }: { uid: string | undefined }) {
+  const [goster, setGoster] = useState(false);
+  const [durum, setDurum] = useState<"soru" | "bekle" | "tamam" | "olmadi">("soru");
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setGoster(
+      hatirlatmaDugmesiGosterilsinMi({
+        girisli: !!uid,
+        destek: bildirimDestegi(),
+        acik: !!uid && bildirimAcikMi(uid),
+        izin: izinDurumu(),
+        red: oneriRedOku(),
+      }),
+    );
+  }, [uid]);
+
+  if (!goster || !uid) return null;
+  if (durum === "tamam")
+    return (
+      <small className="bg-hatirlatma-not">{tx("Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙")}</small>
+    );
+  if (durum === "olmadi")
+    return (
+      <small className="bg-hatirlatma-not">
+        {tx("Bildirim açılamadı. İstersen Profil → Bildirimler'den tekrar dene.")}
+      </small>
+    );
+  return (
+    <button
+      className="btn sm ghost bg-hatirlatma-dugme"
+      data-testid="geri-donus-hatirlatma"
+      disabled={durum === "bekle"}
+      onClick={async () => {
+        setDurum("bekle");
+        const s = await bildirimAc(uid);
+        setDurum(s === "acik" ? "tamam" : "olmadi");
+      }}
+    >
+      {durum === "bekle" ? tx("Bekleniyor…") : tx("🔔 Hatırlatmaları aç")}
+    </button>
   );
 }

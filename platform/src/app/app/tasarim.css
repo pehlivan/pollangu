@@ -2933,3 +2933,12 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   color: #46636c;
   font-size: 14px;
 }
+.bg-geri-donus .bg-hatirlatma-dugme {
+  justify-self: start;
+  margin-top: 4px;
+}
+.bg-geri-donus .bg-hatirlatma-not {
+  color: #46636c;
+  font-weight: 600;
+  font-size: 13px;
+}
