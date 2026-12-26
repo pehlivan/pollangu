@@ -699,14 +699,19 @@ export const EN: Record<string, string> = {
     "A reminder around 7 pm (Turkey time) if you haven't studied that day, and a morning note on special days.",
   "Deneme bildirimi gönder": "Send a test notification",
   "E-MAIL": "E-MAIL",
-  "Yenilik ve kampanya e-postaları": "News and offer e-mails",
-  "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim mi? İstediğin an buradan kapatabilirsin. Hesabınla ilgili zorunlu e-postalar bundan etkilenmez.":
-    "Shall we e-mail you about new features and offers, at most a few times a month? You can turn this off here at any time. Required e-mails about your account aren't affected.",
+  "Yenilik, kampanya ve hatırlatma e-postaları": "News, offer and reminder e-mails",
+  "Hesabınla ilgili zorunlu e-postalar bundan etkilenmez.": "Required e-mails about your account aren't affected.",
   "Teşekkürler! Yenilikleri e-postayla da haber vereceğiz.":
     "Thanks! We'll also let you know about new things by e-mail.",
-  "Tamam, artık yenilik ve kampanya e-postası göndermeyeceğiz.":
-    "Done, we won't send you news or offer e-mails any more.",
+  "Tamam, artık yenilik, kampanya ve hatırlatma e-postası göndermeyeceğiz.":
+    "Done, we won't send you news, offer or reminder e-mails any more.",
   "Kaydedilemedi. Biraz sonra tekrar dene.": "Couldn't save. Please try again a little later.",
+  "E-posta onayı": "E-mail consent",
+  "Hayır, teşekkürler": "No, thanks",
+  "Yenilikleri e-postayla da haber verelim mi?": "Shall we also tell you about new things by e-mail?",
+  "Yeni özellikleri, kampanyaları ve çalışma hatırlatmalarını ayda en fazla birkaç kez e-postayla gönderelim. İstediğin an Profil'den kapatabilirsin.":
+    "Let us e-mail you about new features, offers and study reminders, at most a few times a month. You can turn this off in Profile at any time.",
+  "Kaydedilemedi. İstersen Profil'den tekrar dene.": "Couldn't save. You can try again from Profile.",
   "Bildirim önerisi": "Notification suggestion",
   HATIRLATMA: "REMINDER",
   "Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙":

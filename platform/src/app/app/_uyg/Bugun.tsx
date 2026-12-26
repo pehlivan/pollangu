@@ -12,6 +12,7 @@ import { acilanCicekler } from "@/lib/rozet/rozetKaydi";
 import { BahceSozuKarti, CanlandirmaKarti, GunlukGorevler, TazeleKarti } from "./BugunKartlari";
 import { dilBahcesi, tazeleOzeti } from "@/lib/kelime/bahce";
 import { BildirimOnerisi } from "./BildirimOnerisi";
+import { EpostaSorusu } from "./EpostaIzniKarti";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
@@ -184,6 +185,7 @@ export function Bugun({
           </div>
         </div>
         <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} />
+        <EpostaSorusu uid={uid} cicekActi={cicekActi} />
         {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
         <div className="bg-ikili">
           {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}

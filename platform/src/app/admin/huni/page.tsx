@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { olcumGunleri } from "@/lib/admin/sunucu/yonetim";
 import { DILLER } from "@/lib/uygulama/yardimci";
-import { OLAY_ADI, huniOzeti } from "@/lib/olcum/olcum";
+import { KAYNAKLI_OLAYLAR, OLAY_ADI, huniOzeti, kaynakHunisi } from "@/lib/olcum/olcum";
 import { sayi } from "../_ortak/bicim";
 import { AdminKapisi, Iskelet, Kart, Stat, Ust } from "../_ortak/ortak";
 
@@ -25,7 +25,9 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
   return (
     <AdminKapisi devam="/admin/huni">
       {async () => {
-        const satirlar = huniOzeti(await olcumGunleri(gun));
+        const gunler = await olcumGunleri(gun);
+        const satirlar = huniOzeti(gunler);
+        const kaynaklar = kaynakHunisi(gunler);
         const t = Object.fromEntries(satirlar.map((s) => [s.ad, s.toplam])) as Record<string, number>;
         const oran = (a: number, b: number) => (b ? `%${Math.round((a / b) * 100)}` : "—");
         const deger = (ad: string, d: string) =>
@@ -64,6 +66,48 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
                 not={`ilk çiçeğe başlayanların ${oran(t.ertesi_gun_dondu ?? 0, t.ilk_cicek_basladi ?? 0)}`}
               />
             </div>
+            <Kart
+              baslik="Kaynağa göre huni"
+              alt="İlk ziyaretteki utm_source'a göre (yoksa “yok”). Bu sayaç 26 Aralık 2026'da başladı; öncesi burada görünmez. Oranlar dil seçenlere göredir."
+            >
+              {kaynaklar.length ? (
+                <div className="adm-tablo-kap">
+                  <table className="adm-tablo" data-testid="kaynak-hunisi">
+                    <thead>
+                      <tr>
+                        <th>Kaynak</th>
+                        {KAYNAKLI_OLAYLAR.map((o) => (
+                          <th key={o} className="sag">
+                            {OLAY_ADI[o]}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {kaynaklar.map((k) => (
+                        <tr key={k.kaynak}>
+                          <td>{k.kaynak}</td>
+                          {KAYNAKLI_OLAYLAR.map((o) => (
+                            <td key={o} className="sag">
+                              {sayi(k.sayilar[o])}
+                              {o !== "dil_secti" && k.sayilar.dil_secti > 0 && (
+                                <small style={{ color: "var(--adm-soluk)" }}>
+                                  {" "}
+                                  {oran(k.sayilar[o], k.sayilar.dil_secti)}
+                                </small>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="adm-bos">Bu aralıkta kaynak sayacı henüz veri almadı.</p>
+              )}
+            </Kart>
+            <div style={{ height: 14 }} />
             <Kart
               baslik="Bütün olaylar"
               alt="Bir kez sayılanlar (ilk çiçek, D1, Kovan/YDS'ye ilk giriş) cihaz başına birdir. Kayıt satırındaki kaynak ilk ziyaretteki utm_source/utm_medium/utm_campaign'dir."

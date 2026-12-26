@@ -2876,6 +2876,18 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
 .pl-uyg .bg-bildirim-oneri {
   background: #fff3c4;
 }
+/* ---------- Bugün: e-posta onayı sorusu (EpostaIzniKarti.tsx EpostaSorusu) ---------- */
+.pl-uyg .bg-eposta-sorusu {
+  background: #ffe9ef;
+}
+.pl-uyg .bg-eposta-secim {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
 .pl-uyg .bg-bildirim-dugmeler {
   display: flex;
   flex-wrap: wrap;
