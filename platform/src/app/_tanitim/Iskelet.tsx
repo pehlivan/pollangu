@@ -1,3 +1,4 @@
+import { PLAY_ADRESI } from "@/lib/tanitim/magaza";
 import Image from "next/image";
 import Link from "next/link";
 import { PAKETLER } from "@/lib/icerik/paketler";
@@ -112,6 +113,11 @@ export function AltBilgi() {
             </li>
             <li>
               <Link href="/yds">YDS hazırlık</Link>
+            </li>
+            <li>
+              <a href={PLAY_ADRESI} target="_blank" rel="noopener">
+                Android uygulaması
+              </a>
             </li>
             <li>
               <Link href="/gizlilik">Gizlilik Politikası</Link>

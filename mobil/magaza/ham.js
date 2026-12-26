@@ -1,0 +1,50 @@
+const { chromium } = require('playwright');
+const B = process.argv[2] || 'https://pollangu.com';
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await p.addInitScript(() => {
+    localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    localStorage.setItem("pl-tanisma", JSON.stringify({ "*": "test" }));
+  });
+  const ss = async (ad) => { await p.waitForTimeout(900); await p.screenshot({ path: require('path').join(__dirname,'ham',`${ad}.png`) }); console.log(ad); };
+  await p.goto(B + "/app");
+  await p.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await p.waitForTimeout(600);
+  await ss('1-dil');
+  await p.getByRole("button", { name: "Devam et" }).click();
+  await p.waitForTimeout(600);
+  await ss('2-yol');
+  await p.getByRole("button", { name: /Tohum olarak başla/ }).click();
+  await p.waitForTimeout(600);
+  await ss('3-tohum');
+  await p.getByRole("button", { name: "Başla" }).click();
+  await p.waitForTimeout(1500);
+  await p.getByRole("tab", { name: "Okuma" }).click().catch(()=>{});
+  const pins = p.locator('.crown-pin:not(.used), .ccard:not(.used)');
+  let dogru = 0;
+  for (let t = 0; t < 40 && dogru < 3; t++) {
+    const n = await pins.count(); if (!n) break;
+    const once = await p.locator('.fbox.ok').count();
+    await pins.nth(t % n).click({ force: true }); await p.waitForTimeout(650);
+    if (await p.locator('.fbox.ok').count()) dogru++;
+  }
+  await ss('4-okuma');
+  await p.getByRole("tab", { name: "Konuşma" }).click().catch(()=>{});
+  await ss('5-konusma');
+  await p.getByRole("tab", { name: "Yazma" }).click().catch(()=>{});
+  await ss('6-yazma');
+  await p.goto(B + "/app"); await p.waitForTimeout(1500);
+  await ss('7-bahce');
+  await p.getByRole("button", { name: "Bugün" }).last().click().catch(()=>{});
+  await ss('8-bugun');
+  await p.getByRole("button", { name: "Kovan" }).last().click().catch(()=>{});
+  await ss('9-kovan');
+  await p.goto(B + "/app?mod=kovan-yds"); await p.waitForTimeout(2000);
+  await ss('10-yds');
+  await p.getByRole("button", { name: "Flower'a başla" }).click().catch(()=>{});
+  await ss('11-yds-ogren');
+  await p.getByRole("button", { name: "Profil" }).last().click().catch(()=>{});
+  await ss('12-profil');
+  await b.close();
+})();

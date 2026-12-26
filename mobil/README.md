@@ -42,7 +42,7 @@ eklenmez, tarayıcıda hiçbir şey değişmez. Eklentiler burada (`package.json
   (yükleme anahtarı + Play Console'daki uygulama imzalama anahtarı).
 
 ## Yapılacaklar
-- Google girişi: imza anahtarlarının parmak izleri Firebase'e eklenecek.
+- Google girişi: yükleme ve Play imzalama anahtarlarının parmak izleri Firebase'de.
 - iOS: Apple Developer hesabı + macOS derlemesi; "Sign in with Apple" zorunlu.
 
 ## İmza anahtarı
@@ -53,4 +53,22 @@ repoda yok; sahibinde yedekli. Parmak izleri Firebase'e eklendi:
 
 CI imzalı derleme için GitHub gizli değerleri: `PL_KEYSTORE_B64` (jks'nin base64'ü), `PL_KEYSTORE_SIFRE`.
 Yoksa CI yalnız deneme (debug) APK'sı üretir; onda Google girişi çalışmaz.
-Play'e ilk yüklemeden sonra Play Console → Uygulama imzalama'daki anahtarın SHA-1/SHA-256'sı da Firebase'e eklenmeli.
+Play uygulama imzalama anahtarı (Google'ın; Play'den inen uygulama bununla imzalı, 2026-12-22'de Firebase'e eklendi):
+- SHA-1 `C7:CB:EE:7B:4A:9C:12:3D:93:52:FE:65:8A:A5:79:6F:13:2E:A3:09`
+- SHA-256 `85:61:48:42:64:65:50:40:06:19:71:1C:AB:BD:A1:21:0B:F5:91:72:82:27:06:3A:5A:FD:7A:EC:0A:03:28:25`
+
+Play Console'da ilk sürüm 2026-12-22'de dahili teste yüklendi (Mentorise kurumsal hesabı); 2026-12-23'te 19 (1.0) üretime gönderildi, 2026-12-25'te onaylanıp yayına girdi (11 ülke): https://play.google.com/store/apps/details?id=com.pollangu.app
+Play beyanları: reklam yok, reklam kimliği yok, hedef kitle 13+, içerik derecelendirmesi 3+/Herkes, veri güvenliği gizlilik sayfasıyla uyumlu (ad, e-posta, kullanıcı kimliği, yaş/meslek, uygulama işlemleri, bildirim belirteci; paylaşım yok). İnceleme için e-posta ile açılmış bir test hesabı "Oturum açma bilgileri"nde kayıtlı (şifre değişirse orayı da güncelle).
+Yapılacak: İngilizce (en-US) mağaza girişi (İngilizce→Türkçe kursu için, "Pollangu: Learn Turkish").
+
+## iOS
+- `ios/` Capacitor 9 projesi, eklentiler Swift Package Manager ile (CocoaPods yok). Paket kimliği `com.pollangu.app`.
+- Google girişi: `capacitor.config.ts` → `experimental.ios.spm.packageTraits` eklentinin `Google` özelliğini açar;
+  `ios/App/App/GoogleService-Info.plist` Firebase'deki "Pollangu iOS" uygulamasının (herkese açık) yapılandırması,
+  `Info.plist`'teki URL şeması onun `REVERSED_CLIENT_ID`'si.
+- İzin metinleri (`Info.plist`): mikrofon ve konuşma tanıma, Türkçe. Yalnız dikey ekran (iPhone).
+- CI (`.github/workflows/mobil.yml`, `ios` işi): imzasız simülatör derlemesi; macOS arm64 kuyruğu yoğun olduğundan Intel makinede.
+- Mağaza için gerekenler: Apple Developer Program (Mentorise Ltd), imza sertifikası + provisioning profile
+  (GitHub gizli değerleri), App Store Connect kaydı. Google ile giriş sunulduğu için App Store kuralı (4.8)
+  "Apple ile giriş"i de ister: Firebase'de Apple sağlayıcısı + sitede düğme (yalnız iOS uygulamasında da olabilir).
+- Değiştirince: `npx cap sync ios`; simgeler `npm run simgeler` (Android + iOS).

@@ -1428,3 +1428,94 @@ a.sinav-kart:hover {
 .one-cikan-kaliplar .kalip-baglanti:hover {
   background: #ffd3e0;
 }
+
+/* Mağaza düğmeleri (resmî rozetler değil; Play simgesi kendi renkleriyle). */
+.magaza-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+@media (min-width: 768px) {
+  .magaza-dugmeleri.sola {
+    justify-content: flex-start;
+  }
+}
+.magaza-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 10.5rem;
+  border-radius: 16px;
+  border: 2px solid rgb(23 63 74 / 0.12);
+  background: rgb(255 255 255 / 0.9);
+  color: var(--t4);
+  padding: 0.5rem 1rem 0.5rem 0.75rem;
+  line-height: 1.05;
+  box-shadow: 0 4px 0 rgb(23 63 74 / 0.1);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+a.magaza-dugme:hover {
+  transform: translateY(-1px);
+  background: white;
+  box-shadow: 0 6px 0 rgb(23 63 74 / 0.12);
+}
+.magaza-dugme.yakinda {
+  border-style: dashed;
+  border-color: rgb(245 130 157 / 0.45);
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: none;
+  cursor: default;
+}
+.magaza-simge {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+}
+.magaza-simge.telefon {
+  fill: none;
+  stroke: #f5829d;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.magaza-yazi {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.magaza-yazi small {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgb(23 63 74 / 0.7);
+}
+.magaza-yazi b {
+  font-family: var(--font-marka);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.yakinda .magaza-yazi b {
+  color: #e0607f;
+}
+@media (max-width: 479px) {
+  .magaza-dugmeleri {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+  }
+  .magaza-dugme {
+    min-width: 0;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem 0.45rem 0.55rem;
+  }
+  .magaza-simge {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+  .magaza-yazi small {
+    font-size: 0.62rem;
+  }
+  .magaza-yazi b {
+    font-size: 1rem;
+  }
+}

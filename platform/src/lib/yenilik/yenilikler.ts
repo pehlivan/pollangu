@@ -21,6 +21,52 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2026-12-26",
+    baslik: "Pollangu artık Google Play'de",
+    ozet: "Pollangu'nun Android uygulaması Google Play'de: aynı hesap, aynı bahçe, cebinde 📱",
+    maddeler: [
+      {
+        simge: "📱",
+        baslik: "Android uygulaması yayında",
+        metin:
+          'Google Play\'de "Pollangu" diye aratıp indirebilirsin. Ücretsiz ve reklamsız; uygulama simgesi de bahçenin gülen çiçeği.',
+      },
+      {
+        simge: "🌸",
+        baslik: "Aynı hesap, aynı ilerleme",
+        metin:
+          "Sitede kullandığın hesapla giriş yap; XP'n, serin, çiçeklerin ve Kelime Bahçem olduğu gibi gelir. Google ile tek dokunuşla girebilirsin.",
+      },
+      {
+        simge: "🎤",
+        baslik: "Dinleme ve konuşma telefonunda",
+        metin: "Cümleleri telefonun kendi sesiyle dinler, konuşma alıştırmalarında telefonun mikrofonunu kullanırsın.",
+      },
+    ],
+    en: {
+      baslik: "Pollangu is now on Google Play",
+      ozet: "The Pollangu Android app is on Google Play: same account, same garden, in your pocket 📱",
+      maddeler: [
+        {
+          simge: "📱",
+          baslik: "The Android app is live",
+          metin: 'Search for "Pollangu" on Google Play to install it. Free and ad-free.',
+        },
+        {
+          simge: "🌸",
+          baslik: "Same account, same progress",
+          metin:
+            "Sign in with the account you use on the website; your XP, streak, flowers and My Word Garden come with you. Google sign-in works with one tap.",
+        },
+        {
+          simge: "🎤",
+          baslik: "Listening and speaking on your phone",
+          metin: "Sentences are read with your phone's own voice, and speaking practice uses your phone's microphone.",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-25",
     baslik: "Kelime Bahçem artık her yerde",
     ozet: "Açtığın çiçeklerin kelimeleri Kelime Bahçem'de toplanıyor; Bugün'den tek dokunuşla tazele 🌱",
