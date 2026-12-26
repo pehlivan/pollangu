@@ -224,9 +224,9 @@ export default function GizlilikSayfasi() {
           Google Play&apos;den indirdiğinde Google, indirme ve ödeme bilgilerini kendi gizlilik politikasına göre işler.
         </p>
         <p>
-          Bu sağlayıcıların bir kısmı Türkiye dışında olduğu için verilerin yurt dışına aktarılır. Bu aktarımları KVKK
-          m. 9 uyarınca Kişisel Verileri Koruma Kurulu&apos;nun ilan ettiği standart sözleşmelere dayanarak yaparız ve
-          sözleşmeleri Kurum&apos;a bildiririz.
+          Bu sağlayıcıların bir kısmı Türkiye dışında olduğu için verilerin yurt dışına aktarılır. Bu aktarımlar için
+          KVKK m. 9 uyarınca Kişisel Verileri Koruma Kurulu&apos;nun ilan ettiği standart sözleşmeleri sağlayıcılarla
+          imzalama ve Kurum&apos;a bildirme sürecindeyiz. Süreç tamamlandığında bu bölümü güncelleyeceğiz.
         </p>
 
         <h2>10. Güvenlik</h2>
