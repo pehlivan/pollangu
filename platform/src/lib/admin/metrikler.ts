@@ -1,5 +1,5 @@
 import type { Beceri } from "@/lib/uygulama/kayit";
-import { BECERI_SIRASI } from "@/lib/uygulama/beceri";
+import { BECERI_ADI, BECERI_SIRASI } from "@/lib/uygulama/beceri";
 import { HARF_BECERI } from "@/lib/uygulama/istat";
 import {
   aralikIstat,
@@ -190,14 +190,15 @@ export function genelBakis(liste: KullaniciOzeti[], aralik: Aralik, bugun: numbe
   };
 }
 
+/** Bitirme oranı bunun altında ve en az 3 kişinin başladığı çiçek "sorunlu" sayılır. */
+export const SORUNLU_ORAN = 0.3;
+
 export function ogrenmeAnalizi(liste: KullaniciOzeti[], dizin: IcerikDizini, bugun: number) {
   const seviyeDagilimi = dizin.seviyeler.map((s, i) => ({
     etiket: `${s.ad} (${s.cef})`,
     deger: say(liste, (o) => o.seviye === i),
     ulasan: say(liste, (o) => o.seviye >= i),
   }));
-  const asamalar = new Map<string, number>();
-  for (const o of liste) asamalar.set(o.asama, (asamalar.get(o.asama) ?? 0) + 1);
 
   const baslayan = new Array<number>(dizin.cicekler.length).fill(0);
   const biten = new Array<number>(dizin.cicekler.length).fill(0);
@@ -230,13 +231,9 @@ export function ogrenmeAnalizi(liste: KullaniciOzeti[], dizin: IcerikDizini, bug
     birakma.set(id, m);
   }
 
-  // Haftanın günleri: istatistik kaydından (kesin) ve son sulama günlerinden (yaklaşık).
+  // Haftanın günleri: beceri kaydındaki çalışma günleri.
   const haftaIstat = new Array<number>(7).fill(0);
-  const haftaSulama = new Array<number>(7).fill(0);
-  for (const o of liste) {
-    for (const g of ogrenmeGunleri(o)) haftaIstat[haftaGunu(g)]!++;
-    for (const [g, n] of Object.entries(o.sulama)) haftaSulama[haftaGunu(Number(g))]! += n;
-  }
+  for (const o of liste) for (const g of ogrenmeGunleri(o)) haftaIstat[haftaGunu(g)]!++;
 
   const xpKovalari: [string, number, number][] = [
     ["0", 0, 0],
@@ -264,20 +261,20 @@ export function ogrenmeAnalizi(liste: KullaniciOzeti[], dizin: IcerikDizini, bug
 
   return {
     seviyeDagilimi,
-    asamaDagilimi: [...asamalar].map(([etiket, deger]) => ({ etiket, deger })),
-    enCokBiten: [...baslanan].sort((a, b) => b.biten - a.biten || b.baslayan - a.baslayan).slice(0, 10),
-    enAzBiten: [...baslanan].sort((a, b) => (a.oran ?? 0) - (b.oran ?? 0) || b.baslayan - a.baslayan).slice(0, 10),
-    /** En az 3 kişinin başladığı, bitirme oranı en düşük çiçekler. */
-    sorunlu: baslanan
-      .filter((c) => c.baslayan >= 3)
-      .sort((a, b) => (a.oran ?? 0) - (b.oran ?? 0))
-      .slice(0, 10),
+    /**
+     * Tek çiçek tablosu: başlanmış çiçekler, en çok başlanan önce (ilk 30). `sorunlu`: en az 3 kişi
+     * başlamış ve bitirme oranı %30'un altında.
+     */
+    cicekler: [...baslanan]
+      .sort((a, b) => b.baslayan - a.baslayan || b.biten - a.biten)
+      .slice(0, 30)
+      .map((c) => ({ ...c, sorunlu: c.baslayan >= 3 && (c.oran ?? 0) < SORUNLU_ORAN })),
+    sorunluSayisi: baslanan.filter((c) => c.baslayan >= 3 && (c.oran ?? 0) < SORUNLU_ORAN).length,
     baslananCicekSayisi: baslanan.length,
     toplamCicek: dizin.cicekler.length,
     birakanSayisi: birakan.length,
     birakma: [...birakma.values()].sort((a, b) => b.n - a.n).slice(0, 10),
     haftaIstat,
-    haftaSulama,
     xpDagilimi: xpKovalari.map(([etiket, a, b]) => ({ etiket, deger: say(liste, (o) => o.xp >= a && o.xp <= b) })),
     durmus: liste
       .filter((o) => o.yaprak > 0 && o.sonOgrenmeGun !== null && o.sonOgrenmeGun <= bugun - 14)
@@ -376,31 +373,60 @@ export function beceriAnalizi(liste: KullaniciOzeti[], dizin: IcerikDizini, aral
 export type Donem = "7" | "30" | "tum";
 
 /** Başarı sıralamaları. Dönemlik olanlar istatistik kaydından gelir. */
-export function siralamalar(liste: KullaniciOzeti[], bugun: number, donem: Donem, seviye?: number) {
+export const SIRALAMA_OLCUTLERI = [
+  { kod: "xp", ad: "Toplam XP" },
+  { kod: "donemXp", ad: "Dönem XP" },
+  { kod: "seri", ad: "Seri" },
+  { kod: "yaprak", ad: "Yaprak" },
+  { kod: "cicek", ad: "Çiçek" },
+  { kod: "gun", ad: "Çalışılan gün" },
+  ...BECERI_SIRASI.map((b) => ({ kod: b, ad: `${BECERI_ADI[b]} doğru` })),
+] as const;
+export type SiralamaOlcutu = (typeof SIRALAMA_OLCUTLERI)[number]["kod"];
+
+export type SiralamaSatiri = {
+  o: KullaniciOzeti;
+  xp: number;
+  donemXp: number;
+  seri: number;
+  yaprak: number;
+  cicek: number;
+  gun: number;
+  beceri: Record<Beceri, { dogru: number; basari: number | null }>;
+};
+
+/**
+ * Tek sıralama tablosu: her kişinin bütün ölçütleri bir satırda, seçilen ölçüte göre (eşitlikte XP)
+ * ilk `n` kişi. Toplam XP, seri, yaprak ve çiçek tüm zamanlara; dönem XP, gün ve beceriler seçili döneme ait.
+ */
+export function siralamaTablosu(
+  liste: KullaniciOzeti[],
+  bugun: number,
+  donem: Donem,
+  olcut: SiralamaOlcutu,
+  seviye?: number,
+  n = 50,
+): SiralamaSatiri[] {
   const L = seviye === undefined ? liste : liste.filter((o) => o.seviye === seviye);
   const bas = donem === "tum" ? 0 : bugun - Number(donem) + 1;
-  const donemli = L.map((o) => ({ o, a: aralikIstat(o.istat, bas, bugun) }));
-  const ilk = <T>(x: T[], f: (t: T) => number, n = 10) =>
-    x
-      .filter((t) => f(t) > 0)
-      .sort((p, q) => f(q) - f(p))
-      .slice(0, n);
-  return {
-    xp: ilk(L, (o) => o.xp).map((o) => ({ o, deger: o.xp })),
-    donemXp: ilk(donemli, (t) => t.a.xp).map((t) => ({ o: t.o, deger: t.a.xp })),
-    seri: ilk(L, (o) => o.seri).map((o) => ({ o, deger: o.seri })),
-    yaprak: ilk(L, (o) => o.yaprak).map((o) => ({ o, deger: o.yaprak })),
-    cicek: ilk(L, (o) => o.cicek).map((o) => ({ o, deger: o.cicek })),
-    duzenli: ilk(donemli, (t) => t.a.gun).map((t) => ({ o: t.o, deger: t.a.gun })),
-    beceri: Object.fromEntries(
-      BECERI_SIRASI.map((b) => [
-        b,
-        ilk(donemli, (t) => t.a.beceri[b].dogru).map((t) => ({
-          o: t.o,
-          deger: t.a.beceri[b].dogru,
-          basari: beceriOranlari(t.a.beceri[b]).basari,
-        })),
-      ]),
-    ) as Record<Beceri, { o: KullaniciOzeti; deger: number; basari: number | null }[]>,
-  };
+  const deger = (r: SiralamaSatiri) =>
+    olcut in r.beceri ? r.beceri[olcut as Beceri].dogru : (r[olcut as Exclude<SiralamaOlcutu, Beceri>] as number);
+  return L.map((o) => {
+    const a = aralikIstat(o.istat, bas, bugun);
+    return {
+      o,
+      xp: o.xp,
+      donemXp: a.xp,
+      seri: o.seri,
+      yaprak: o.yaprak,
+      cicek: o.cicek,
+      gun: a.gun,
+      beceri: Object.fromEntries(
+        BECERI_SIRASI.map((b) => [b, { dogru: a.beceri[b].dogru, basari: beceriOranlari(a.beceri[b]).basari }]),
+      ) as SiralamaSatiri["beceri"],
+    };
+  })
+    .filter((r) => deger(r) > 0)
+    .sort((p, q) => deger(q) - deger(p) || q.xp - p.xp)
+    .slice(0, n);
 }

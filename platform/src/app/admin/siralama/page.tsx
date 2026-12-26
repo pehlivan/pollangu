@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { siralamalar, type Donem } from "@/lib/admin/metrikler";
-import type { KullaniciOzeti } from "@/lib/admin/ozet";
+import { SIRALAMA_OLCUTLERI, siralamaTablosu, type Donem, type SiralamaOlcutu } from "@/lib/admin/metrikler";
+import { sayilanKullanicilar } from "@/lib/admin/ozet";
 import { bugunNo } from "@/lib/admin/zaman";
-import { BECERI_ADI, BECERI_SIRASI } from "@/lib/uygulama/beceri";
-import { BECERI_RENK, BECERI_SIMGE, sayi, yuzde } from "../_ortak/bicim";
-import { AdminKapisi, Bos, Iskelet, Kart, OlcumYok, Ust, VeriZamani } from "../_ortak/ortak";
+import { BECERI_SIRASI } from "@/lib/uygulama/beceri";
+import { BECERI_SIMGE, sayi, yuzde } from "../_ortak/bicim";
+import { AdminKapisi, Bos, Iskelet, Kart, Ust, VeriZamani } from "../_ortak/ortak";
 
 export const metadata = { title: "Sıralama" };
 
@@ -23,51 +23,6 @@ const DONEMLER: { kod: Donem; ad: string }[] = [
   { kod: "tum", ad: "Tüm zamanlar" },
 ];
 
-function Liste({
-  satirlar,
-  birim,
-  ek,
-}: {
-  satirlar: { o: KullaniciOzeti; deger: number; basari?: number | null }[];
-  birim: string;
-  ek?: boolean;
-}) {
-  if (!satirlar.length) return <Bos>Bu dönemde veri yok</Bos>;
-  return (
-    <ol style={{ display: "grid", gap: 6 }}>
-      {satirlar.map((s, i) => (
-        <li key={s.o.uid} style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <span
-            style={{
-              width: 24,
-              textAlign: "center",
-              fontFamily: "var(--font-marka)",
-              fontSize: 16,
-              color: i < 3 ? "#e0507a" : "var(--adm-soluk)",
-            }}
-          >
-            {i + 1}
-          </span>
-          <Link
-            className="ad"
-            href={`/admin/kullanicilar/${s.o.uid}`}
-            style={{ flex: 1, color: "var(--adm-teal)", fontWeight: 600 }}
-          >
-            {s.o.ad ?? s.o.eposta ?? s.o.uid}
-            <span className="alt" style={{ fontWeight: 400, marginLeft: 6 }}>
-              {s.o.cef}
-            </span>
-          </Link>
-          <b style={{ fontVariantNumeric: "tabular-nums" }}>
-            {sayi(s.deger)} {birim}
-          </b>
-          {ek && <span className="alt">{yuzde(s.basari)}</span>}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 async function Icerik({ sp }: { sp: PageProps<"/admin/siralama">["searchParams"] }) {
   const p = await sp;
   return (
@@ -77,9 +32,19 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/siralama">["searchParams"]
         const donem = (DONEMLER.find((d) => d.kod === tek(p.donem))?.kod ?? "7") as Donem;
         const svHam = tek(p.seviye);
         const seviye = svHam && /^[0-4]$/.test(svHam) ? Number(svHam) : undefined;
-        const s = siralamalar(veri.kullanicilar, bugunNo(), donem, seviye);
-        const bag = (d: Donem, sv?: number) => `/admin/siralama?donem=${d}${sv !== undefined ? `&seviye=${sv}` : ""}`;
+        const olcut = (SIRALAMA_OLCUTLERI.find((o) => o.kod === tek(p.olcut))?.kod ?? "xp") as SiralamaOlcutu;
+        const satirlar = siralamaTablosu(sayilanKullanicilar(veri.kullanicilar), bugunNo(), donem, olcut, seviye);
+        const bag = (d: Donem, sv: number | undefined, o: SiralamaOlcutu) =>
+          `/admin/siralama?donem=${d}&olcut=${o}${sv !== undefined ? `&seviye=${sv}` : ""}`;
         const donemAdi = DONEMLER.find((d) => d.kod === donem)!.ad;
+        const Baslik = ({ kod, children }: { kod: SiralamaOlcutu; children: React.ReactNode }) => (
+          <th className="sag">
+            <Link href={bag(donem, seviye, kod)} aria-current={olcut === kod ? "true" : undefined}>
+              {children}
+              {olcut === kod ? " ▼" : ""}
+            </Link>
+          </th>
+        );
         return (
           <>
             <Ust
@@ -88,7 +53,11 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/siralama">["searchParams"]
               sag={
                 <div className="adm-segmentli" role="group" aria-label="Dönem">
                   {DONEMLER.map((d) => (
-                    <Link key={d.kod} href={bag(d.kod, seviye)} aria-current={d.kod === donem ? "true" : undefined}>
+                    <Link
+                      key={d.kod}
+                      href={bag(d.kod, seviye, olcut)}
+                      aria-current={d.kod === donem ? "true" : undefined}
+                    >
                       {d.ad}
                     </Link>
                   ))}
@@ -96,58 +65,71 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/siralama">["searchParams"]
               }
             />
             <div className="adm-segmentli" role="group" aria-label="Seviye" style={{ marginBottom: 14 }}>
-              <Link href={bag(donem)} aria-current={seviye === undefined ? "true" : undefined}>
+              <Link href={bag(donem, undefined, olcut)} aria-current={seviye === undefined ? "true" : undefined}>
                 Tüm seviyeler
               </Link>
               {veri.dizin.seviyeler.map((x, i) => (
-                <Link key={i} href={bag(donem, i)} aria-current={seviye === i ? "true" : undefined}>
+                <Link key={i} href={bag(donem, i, olcut)} aria-current={seviye === i ? "true" : undefined}>
                   {x.cef} · {x.ad}
                 </Link>
               ))}
             </div>
-            <p className="alt" style={{ marginBottom: 14, color: "var(--adm-soluk)" }}>
-              Toplam XP, seri, yaprak ve çiçek sıralamaları tüm zamanlara aittir. Dönemlik ve beceri sıralamaları beceri
-              kaydından gelir (kayıt başlamadan önceki çalışmalar dahil değildir).
-            </p>
-            <div className="adm-izgara genis">
-              <Kart baslik="Genel ilk 10 · en yüksek XP">
-                <Liste satirlar={s.xp} birim="XP" />
-              </Kart>
-              <Kart baslik={`En çok XP kazananlar · ${donemAdi}`}>
-                <Liste satirlar={s.donemXp} birim="XP" />
-              </Kart>
-              <Kart baslik="En uzun güncel seri">
-                <Liste satirlar={s.seri} birim="gün" />
-              </Kart>
-              <Kart baslik="En çok ders (yaprak) tamamlayanlar">
-                <Liste satirlar={s.yaprak} birim="yaprak" />
-              </Kart>
-              <Kart baslik="En çok çiçek bitirenler">
-                <Liste satirlar={s.cicek} birim="çiçek" />
-              </Kart>
-              <Kart baslik={`En düzenli çalışanlar · ${donemAdi}`} alt="Çalışılan farklı gün sayısı">
-                <Liste satirlar={s.duzenli} birim="gün" />
-              </Kart>
-              <Kart baslik="En hızlı seviye atlayanlar">
-                <OlcumYok neden="Seviye açılma tarihleri kaydedilmiyor" />
-                <p className="alt" style={{ marginTop: 8 }}>
-                  Seviyenin hangi gün açıldığı kaydedilmediği için hesaplanamıyor.
-                </p>
-              </Kart>
-            </div>
-            <h2 className="adm-bolum">Beceri sıralamaları · {donemAdi}</h2>
-            <div className="adm-izgara genis">
-              {BECERI_SIRASI.map((b) => (
-                <Kart
-                  key={b}
-                  baslik={`${BECERI_SIMGE[b]} En başarılı ${BECERI_ADI[b]}`}
-                  alt="Doğru cevap sayısı · sağda başarı oranı"
-                  sag={<span style={{ width: 10, height: 10, borderRadius: 3, background: BECERI_RENK[b] }} />}
-                >
-                  <Liste satirlar={s.beceri[b]} birim="doğru" ek />
-                </Kart>
-              ))}
-            </div>
+            <Kart
+              baslik={`İlk ${satirlar.length || 50} · ${SIRALAMA_OLCUTLERI.find((o) => o.kod === olcut)!.ad}`}
+              alt={`Sıralamak için sütun başlığına dokun. Toplam XP, seri, yaprak ve çiçek tüm zamanlara; dönem XP, çalışılan gün ve beceriler "${donemAdi}" dönemine ait (beceri kaydından). Yönetici, editör ve "test" etiketliler sayılmaz.`}
+            >
+              {satirlar.length ? (
+                <div className="adm-tablo-kap">
+                  <table className="adm-tablo" data-testid="siralama-tablo">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Ad</th>
+                        <Baslik kod="xp">XP</Baslik>
+                        <Baslik kod="donemXp">Dönem XP</Baslik>
+                        <Baslik kod="seri">Seri</Baslik>
+                        <Baslik kod="yaprak">Yaprak</Baslik>
+                        <Baslik kod="cicek">Çiçek</Baslik>
+                        <Baslik kod="gun">Gün</Baslik>
+                        {BECERI_SIRASI.map((b) => (
+                          <Baslik key={b} kod={b}>
+                            {BECERI_SIMGE[b]}
+                          </Baslik>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {satirlar.map((r, i) => (
+                        <tr key={r.o.uid}>
+                          <td>{i + 1}</td>
+                          <td>
+                            <Link className="ad" href={`/admin/kullanicilar/${r.o.uid}`}>
+                              {r.o.ad ?? r.o.eposta ?? r.o.uid}
+                            </Link>
+                            <span className="alt" style={{ marginLeft: 6 }}>
+                              {r.o.cef}
+                            </span>
+                          </td>
+                          <td className="sag">{sayi(r.xp)}</td>
+                          <td className="sag">{sayi(r.donemXp)}</td>
+                          <td className="sag">{sayi(r.seri)}</td>
+                          <td className="sag">{sayi(r.yaprak)}</td>
+                          <td className="sag">{sayi(r.cicek)}</td>
+                          <td className="sag">{sayi(r.gun)}</td>
+                          {BECERI_SIRASI.map((b) => (
+                            <td key={b} className="sag" title={`Başarı ${yuzde(r.beceri[b].basari)}`}>
+                              {sayi(r.beceri[b].dogru)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <Bos>Bu dönemde ve seviyede veri yok</Bos>
+              )}
+            </Kart>
           </>
         );
       }}

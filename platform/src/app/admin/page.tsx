@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { genelBakis } from "@/lib/admin/metrikler";
+import { GRUPLAR } from "@/lib/admin/geriCagirma";
+import { beceriAnalizi, genelBakis, ogrenmeAnalizi } from "@/lib/admin/metrikler";
+import { bugunOnerileri, ZAYIF_BECERI_DENEME } from "@/lib/admin/oneriler";
+import { geriCagirmaVerisi } from "@/lib/admin/sunucu/geriCagirma";
+import { sayilanKullanicilar } from "@/lib/admin/ozet";
 import { aralikCoz, gunEtiketi, bugunNo } from "@/lib/admin/zaman";
+import { BECERI_ADI } from "@/lib/uygulama/beceri";
 import { CizgiGrafik, CubukGrafik } from "./_ortak/Grafik";
 import { gunOnce, sayi, tarih } from "./_ortak/bicim";
 import { AdminKapisi, AralikSecici, Iskelet, Kart, OlcumYok, Stat, Ust, VeriZamani, Yatay } from "./_ortak/ortak";
@@ -20,11 +25,13 @@ async function Icerik({ sp }: { sp: PageProps<"/admin">["searchParams"] }) {
   const p = await sp;
   return (
     <AdminKapisi devam="/admin">
-      {(_, veri) => {
+      {async (_, veri) => {
         const bugun = bugunNo();
         const tek = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
         const aralik = aralikCoz({ aralik: tek(p.aralik), bas: tek(p.bas), bit: tek(p.bit) }, bugun);
-        const m = genelBakis(veri.kullanicilar, aralik, bugun);
+        const liste = sayilanKullanicilar(veri.kullanicilar);
+        const m = genelBakis(liste, aralik, bugun);
+        const oneriler = bugunOnerileri(await oneriGirdisi(liste, veri.dizin, bugun));
         const k = m.kullanici;
         const o = m.ogrenme;
         const istatNotu = o.istatBaslangici
@@ -34,9 +41,45 @@ async function Icerik({ sp }: { sp: PageProps<"/admin">["searchParams"] }) {
           <>
             <Ust
               baslik="Genel bakış"
-              aciklama={<VeriZamani zaman={veri.zaman} />}
+              aciklama={
+                <>
+                  <VeriZamani zaman={veri.zaman} />
+                  <span className="alt" style={{ color: "var(--adm-soluk)", fontSize: 12, marginLeft: 8 }}>
+                    Yönetici, editör ve &quot;test&quot; etiketli hesaplar sayılmaz.
+                  </span>
+                </>
+              }
               sag={<AralikSecici aralik={aralik} yol="/admin" />}
             />
+
+            <section className="adm-kart adm-oneriler" data-testid="bugun-oneriler">
+              <header>
+                <div>
+                  <h2>Bugün ne yapmalı?</h2>
+                  <div className="alt">Veriden kurala dayalı en fazla 3 öneri</div>
+                </div>
+              </header>
+              {oneriler.length ? (
+                <ol>
+                  {oneriler.map((o) => (
+                    <li key={o.baslik}>
+                      <span className="simge" aria-hidden>
+                        {o.simge}
+                      </span>
+                      <div>
+                        <b>{o.baslik}</b>
+                        <p className="alt">{o.aciklama}</p>
+                      </div>
+                      <Link className="adm-dugme" href={o.bag}>
+                        {o.dugme} →
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="adm-bos">Bugün acil bir şey görünmüyor 🌷</p>
+              )}
+            </section>
 
             <div className="adm-izgara">
               <Stat
@@ -105,7 +148,7 @@ async function Icerik({ sp }: { sp: PageProps<"/admin">["searchParams"] }) {
               <Stat
                 etiket="Geri dönüş (7. gün)"
                 deger={o.geriDonus.g7.oran === null ? "—" : `%${sayi(o.geriDonus.g7.oran, 1)}`}
-                not={`1. gün: ${o.geriDonus.g1.oran === null ? "—" : `%${sayi(o.geriDonus.g1.oran, 1)}`} · 30. gün: ${o.geriDonus.g30.oran === null ? "—" : `%${sayi(o.geriDonus.g30.oran, 1)}`}`}
+                not={`1. gün: ${donusYazi(o.geriDonus.g1.oran)} · 30. gün: ${donusYazi(o.geriDonus.g30.oran, 30)}`}
               />
             </div>
 
@@ -155,11 +198,18 @@ async function Icerik({ sp }: { sp: PageProps<"/admin">["searchParams"] }) {
                       ["7. gün", o.geriDonus.g7],
                       ["30. gün", o.geriDonus.g30],
                     ] as const
-                  ).map(([e, g]) => ({
-                    etiket: `${e} (${sayi(g.taban)} kişi)`,
-                    deger: g.oran ?? 0,
-                  }))}
+                  )
+                    .filter(([, g]) => g.oran !== null)
+                    .map(([e, g]) => ({
+                      etiket: `${e} (${sayi(g.taban)} kişi)`,
+                      deger: g.oran!,
+                    }))}
                 />
+                {[o.geriDonus.g1, o.geriDonus.g7, o.geriDonus.g30].some((g) => g.oran === null) && (
+                  <p className="alt" style={{ marginTop: 8 }}>
+                    Boş kalan günler: kayıt tarihinden o kadar gün geçmiş kullanıcı henüz yok.
+                  </p>
+                )}
               </Kart>
               <Kart baslik="Son giriş yapanlar" sag={<Link href="/admin/kullanicilar?sirala=sonAktif">Tümü →</Link>}>
                 {k.sonGirisler.length ? (
@@ -190,4 +240,42 @@ async function Icerik({ sp }: { sp: PageProps<"/admin">["searchParams"] }) {
       }}
     </AdminKapisi>
   );
+}
+
+/** Geri dönüş oranı yazısı; o kadar gün geçmiş kullanıcı yoksa "—" yerine açıklama. */
+function donusYazi(oran: number | null, gun?: number) {
+  if (oran !== null) return `%${sayi(oran, 1)}`;
+  return gun ? `henüz ${gun} günü dolan kullanıcı yok` : "—";
+}
+
+/** "Bugün ne yapmalı?" kartının girdisi: geri çağırma grupları, kayıt eğilimi, sorunlu çiçek, zayıf beceri. */
+async function oneriGirdisi(
+  liste: Parameters<typeof genelBakis>[0],
+  dizin: Parameters<typeof ogrenmeAnalizi>[1],
+  bugun: number,
+) {
+  const gc = await geriCagirmaVerisi().catch(() => null);
+  const geriCagirma =
+    gc && gc.bildirimOkundu
+      ? (Object.fromEntries(
+          GRUPLAR.map((g) => [
+            g.kod,
+            gc.satirlar.filter((x) => x.grup === g.kod && x.uygun && (x.kanal.push || x.kanal.eposta)).length,
+          ]),
+        ) as Record<(typeof GRUPLAR)[number]["kod"], number>)
+      : null;
+  const kayitArasi = (bas: number, bit: number) =>
+    liste.filter((o) => o.kayitGun !== null && o.kayitGun > bas && o.kayitGun <= bit).length;
+  const beceri = beceriAnalizi(liste, dizin, aralikCoz({ aralik: "30" }, bugun));
+  const zayif = beceri.satirlar
+    .filter((s) => s.dogru + s.yanlis >= ZAYIF_BECERI_DENEME && s.oran.basari !== null)
+    .sort((a, b) => a.oran.basari! - b.oran.basari!)[0];
+  return {
+    geriCagirma,
+    kayit: { son7: kayitArasi(bugun - 7, bugun), onceki7: kayitArasi(bugun - 14, bugun - 7) },
+    sorunluCicek: ogrenmeAnalizi(liste, dizin, bugun).sorunluSayisi,
+    zayifBeceri: zayif
+      ? { ad: BECERI_ADI[zayif.beceri], basari: zayif.oran.basari!, deneme: zayif.dogru + zayif.yanlis }
+      : null,
+  };
 }

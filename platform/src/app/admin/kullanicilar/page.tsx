@@ -11,11 +11,13 @@ import {
   type Filtre,
   type Parametreler,
 } from "@/lib/admin/filtre";
+import { segmentler } from "@/lib/admin/sunucu/yonetim";
 import { bugunNo, gunTarihi } from "@/lib/admin/zaman";
 import { BECERI_ADI, BECERI_SIRASI } from "@/lib/uygulama/beceri";
 import { gunOnce, sayi, tarih } from "../_ortak/bicim";
 import { AdminKapisi, Bos, Iskelet, Ust, VeriZamani } from "../_ortak/ortak";
 import { SegmentKaydet } from "./SegmentKaydet";
+import { SegmentSil } from "./SegmentSil";
 
 export const metadata = { title: "Kullanıcılar" };
 
@@ -33,7 +35,6 @@ const SUTUNLAR: { alan?: string; ad: string; sag?: boolean }[] = [
   { alan: "kayit", ad: "Kayıt" },
   { alan: "sonAktif", ad: "Son aktif" },
   { alan: "seviye", ad: "Seviye" },
-  { ad: "Aşama" },
   { alan: "xp", ad: "XP", sag: true },
   { alan: "cicek", ad: "Çiçek", sag: true },
   { alan: "yaprak", ad: "Yaprak", sag: true },
@@ -47,8 +48,9 @@ async function Icerik({ sp }: { sp: Promise<Parametreler> }) {
   const p = await sp;
   return (
     <AdminKapisi devam="/admin/kullanicilar">
-      {(_, veri) => {
+      {async (_, veri) => {
         const bugun = bugunNo();
+        const kayitli = await segmentler().catch(() => []);
         const f = filtreCoz(p, bugun);
         const tek = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
         const sirAlan = tek(p.sirala) ?? "kayit";
@@ -111,6 +113,31 @@ async function Icerik({ sp }: { sp: Promise<Parametreler> }) {
                     {g.ad}
                   </Link>
                 ))}
+              </div>
+              <div id="segmentler" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
+                <span className="alt" style={{ alignSelf: "center", marginRight: 4 }}>
+                  Kayıtlı segmentler:
+                </span>
+                {kayitli.length ? (
+                  kayitli.map((sg) => {
+                    const sorgu = new URLSearchParams(sg.filtre).toString();
+                    const secili = sorgu === filtreSorgusu.toString();
+                    return (
+                      <span key={sg.id} style={{ display: "inline-flex", gap: 4, alignItems: "center" }}>
+                        <Link
+                          href={`/admin/kullanicilar?${sorgu}`}
+                          className={`adm-cip${secili ? " pembe" : " gri"}`}
+                          title={[sg.aciklama, sg.olusturan, tarih(sg.zaman)].filter(Boolean).join(" · ")}
+                        >
+                          {sg.ad} ({sayi(filtrele(veri.kullanicilar, filtreCoz(sg.filtre, bugun), bugun).length)})
+                        </Link>
+                        {secili && <SegmentSil id={sg.id} />}
+                      </span>
+                    );
+                  })
+                ) : (
+                  <span className="alt">yok. Filtreleri seçip &quot;Segment olarak kaydet&quot;e bas.</span>
+                )}
               </div>
               <FiltreFormu f={f} seviyeAdlari={seviyeAdlari} grup={tek(p.grup)} />
               {cipler.length > 0 && (
@@ -185,7 +212,6 @@ async function Icerik({ sp }: { sp: Promise<Parametreler> }) {
                         <td>
                           {u.cef} · {u.seviyeAdi}
                         </td>
-                        <td>{u.asama}</td>
                         <td className="sag">{sayi(u.xp)}</td>
                         <td className="sag">{sayi(u.cicek)}</td>
                         <td className="sag">{sayi(u.yaprak)}</td>

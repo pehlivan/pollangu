@@ -511,3 +511,48 @@ details.adm-tablo-gor summary {
   color: var(--adm-soluk);
   font-size: 12px;
 }
+
+/* Genel bakış: "Bugün ne yapmalı?" */
+.adm-oneriler {
+  margin-bottom: 16px;
+  border-left: 4px solid #f5829d;
+}
+.adm-oneriler ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adm-oneriler li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: #f6f9f9;
+  padding: 10px 12px;
+}
+.adm-oneriler li > div {
+  flex: 1;
+  min-width: 0;
+}
+.adm-oneriler .simge {
+  font-size: 22px;
+}
+.adm-oneriler p {
+  margin: 2px 0 0;
+}
+@media (max-width: 640px) {
+  .adm-oneriler li {
+    flex-wrap: wrap;
+  }
+}
+.adm-nav-etiket {
+  margin-left: auto;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  padding: 1px 8px;
+  color: rgb(255 255 255 / 0.85);
+  font-weight: 600;
+  font-size: 11px;
+}

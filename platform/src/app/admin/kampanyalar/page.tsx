@@ -45,7 +45,7 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/kampanyalar">["searchParam
                       ? `/admin/kullanicilar?grup=${kod}`
                       : seg
                         ? `/admin/kullanicilar?${new URLSearchParams(seg.filtre)}`
-                        : "/admin/segmentler",
+                        : "/admin/kullanicilar",
                 };
               })();
         const tek = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);

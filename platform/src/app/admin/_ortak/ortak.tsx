@@ -6,6 +6,7 @@ import { kullaniciVerisi, type Anlik } from "@/lib/admin/sunucu/veri";
 import { ARALIKLAR, gunTarihi, type Aralik } from "@/lib/admin/zaman";
 import type { OturumKullanicisi } from "@/lib/oturum/kurallar";
 import { sayi, tarih } from "./bicim";
+import { OlcumKapat } from "./OlcumKapat";
 import { Yenile } from "./Yenile";
 
 export function Ust({ baslik, aciklama, sag }: { baslik: string; aciklama?: ReactNode; sag?: ReactNode }) {
@@ -160,7 +161,12 @@ export async function AdminKapisi({
       </div>
     );
   }
-  return <>{await children(d.kullanici, veri)}</>;
+  return (
+    <>
+      <OlcumKapat />
+      {await children(d.kullanici, veri)}
+    </>
+  );
 }
 
 export function VeriZamani({ zaman }: { zaman: number }) {

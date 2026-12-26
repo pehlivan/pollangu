@@ -10,3 +10,10 @@ export function islemKaydiSiniri(simdi: number): number {
   d.setUTCFullYear(d.getUTCFullYear() - ISLEM_KAYDI_SAKLAMA_YIL);
   return d.getTime();
 }
+
+/** Profil görüntüleme kaydının dilimi: aynı yönetici + kişi için bu süre içinde tek kayıt. */
+export const PROFIL_KAYIT_DILIMI_MS = 10 * 60 * 1000;
+
+/** Profil görüntüleme kaydının sabit belge kimliği (aynı dilimde ikinci yazım reddedilir). */
+export const profilKayitKimligi = (adminUid: string, uid: string, simdi: number) =>
+  `pg_${adminUid}_${uid}_${Math.floor(simdi / PROFIL_KAYIT_DILIMI_MS)}`;

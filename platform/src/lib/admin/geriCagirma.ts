@@ -1,4 +1,4 @@
-import { katla } from "./yonetimTipleri";
+import { istatistikDisiMi } from "./ozet";
 import { gunTarihi, tarihGun } from "./zaman";
 
 /**
@@ -89,8 +89,7 @@ export type GeriCagirmaSatiri = {
 };
 
 /** Listeye girmeyenler: yönetici/editör ve "test" etiketliler. */
-export const disaridaMi = (k: Pick<GeriCagirmaKullanici, "rol" | "etiketler">) =>
-  k.rol === "admin" || k.rol === "editor" || k.etiketler.some((e) => katla(e) === "test");
+export const disaridaMi = (k: Pick<GeriCagirmaKullanici, "rol" | "etiketler">) => istatistikDisiMi(k);
 
 /** Grup (yoksa null: bugün/dün/önceki gün çalışmış ya da yeni kayıt). */
 export function grupBul(k: Pick<GeriCagirmaKullanici, "sonOgrenmeGun" | "kayitGun" | "yaprak">, bugun: number) {

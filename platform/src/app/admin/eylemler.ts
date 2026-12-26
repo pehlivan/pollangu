@@ -102,7 +102,7 @@ export async function segmentKaydetEylem(_: Sonuc, form: FormData): Promise<Sonu
   if ((await segmentler()).length >= 100) return { hata: "En fazla 100 segment kaydedilebilir" };
   const id = await segmentEkle({ ...s.data, filtre, olusturan: admin.eposta, zaman: Date.now() });
   await islemKaydet(admin, "segment-kaydet", id, { ad: s.data.ad });
-  revalidatePath("/admin/segmentler");
+  revalidatePath("/admin/kullanicilar");
   return { tamam: `"${s.data.ad}" segmenti kaydedildi` };
 }
 
@@ -113,7 +113,7 @@ export async function segmentSilEylem(id: string) {
   if (kullanan.length) throw new Error("Bu segmenti kullanan kampanya var");
   await segmentSil(i);
   await islemKaydet(admin, "segment-sil", i);
-  revalidatePath("/admin/segmentler");
+  revalidatePath("/admin/kullanicilar");
 }
 
 export async function kampanyaKaydetEylem(_: Sonuc, form: FormData): Promise<Sonuc> {

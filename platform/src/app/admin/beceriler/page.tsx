@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { beceriAnalizi, istatBaslangici } from "@/lib/admin/metrikler";
-import { baskinBeceri } from "@/lib/admin/ozet";
+import { baskinBeceri, sayilanKullanicilar } from "@/lib/admin/ozet";
 import { aralikCoz, gunEtiketi, bugunNo } from "@/lib/admin/zaman";
 import { BECERI_ADI, BECERI_SIRASI } from "@/lib/uygulama/beceri";
 import type { Beceri } from "@/lib/uygulama/kayit";
@@ -32,8 +32,9 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/beceriler">["searchParams"
         const aralik = aralikCoz({ aralik: tek(p.aralik), bas: tek(p.bas), bit: tek(p.bit) }, bugun);
         const svHam = tek(p.seviye);
         const seviye = svHam && /^[0-4]$/.test(svHam) ? Number(svHam) : undefined;
-        const a = beceriAnalizi(veri.kullanicilar, veri.dizin, aralik, seviye);
-        const bas = istatBaslangici(veri.kullanicilar);
+        const liste = sayilanKullanicilar(veri.kullanicilar);
+        const a = beceriAnalizi(liste, veri.dizin, aralik, seviye);
+        const bas = istatBaslangici(liste);
         const ek: Record<string, string> = seviye === undefined ? {} : { seviye: String(seviye) };
         const svBag = (s?: number) => {
           const q = new URLSearchParams({ aralik: aralik.kod });
@@ -60,7 +61,7 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/beceriler">["searchParams"
 
         // Bağlılık: en çok çalıştığı beceriye göre, son 7 günde gelenlerin oranı (ilişki, neden değil).
         const baglilik = BECERI_SIRASI.map((b) => {
-          const grup = veri.kullanicilar.filter((u) => baskinBeceri(u) === b);
+          const grup = liste.filter((u) => baskinBeceri(u) === b);
           const gelen = grup.filter((u) => u.sonAktifGun !== null && u.sonAktifGun > bugun - 7).length;
           return { b, n: grup.length, oran: grup.length ? gelen / grup.length : null };
         });

@@ -11,13 +11,13 @@ const BAGLANTILAR = [
   { href: "/admin/ogrenme", ad: "Öğrenme", simge: "🌸" },
   { href: "/admin/ozellikler", ad: "Özellik kullanımı", simge: "🎯" },
   { href: "/admin/siralama", ad: "Sıralama", simge: "🏆" },
-  { href: "/admin/segmentler", ad: "Segmentler", simge: "🧩" },
-  { href: "/admin/kampanyalar", ad: "Kampanyalar", simge: "🎁" },
   { href: "/admin/geri-cagirma", ad: "Geri çağırma", simge: "🪃" },
   { href: "/admin/bildirimler", ad: "Bildirimler", simge: "🔔" },
   { href: "/admin/duyuru", ad: "Duyuru", simge: "📣" },
   { href: "/admin/kayit", ad: "İşlem kaydı", simge: "🗒️" },
-] as const;
+  // Kampanyalar henüz kullanılmıyor: silinmedi, en altta "Sonra" etiketiyle duruyor.
+  { href: "/admin/kampanyalar", ad: "Kampanyalar", simge: "🎁", etiket: "Sonra" },
+] as const satisfies readonly { href: string; ad: string; simge: string; etiket?: string }[];
 
 /** Etkin sayfayı işaretleyen menü (adres yalnızca istemcide bilinir, bu yüzden Suspense içinde). */
 export function Menu() {
@@ -35,6 +35,7 @@ export function MenuListesi({ yol }: { yol: string | null }) {
               {b.simge}
             </span>
             {b.ad}
+            {"etiket" in b && <span className="adm-nav-etiket">{b.etiket}</span>}
           </Link>
         );
       })}
