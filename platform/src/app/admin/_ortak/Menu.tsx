@@ -13,6 +13,7 @@ const BAGLANTILAR = [
   { href: "/admin/siralama", ad: "Sıralama", simge: "🏆" },
   { href: "/admin/segmentler", ad: "Segmentler", simge: "🧩" },
   { href: "/admin/kampanyalar", ad: "Kampanyalar", simge: "🎁" },
+  { href: "/admin/geri-cagirma", ad: "Geri çağırma", simge: "🪃" },
   { href: "/admin/bildirimler", ad: "Bildirimler", simge: "🔔" },
   { href: "/admin/duyuru", ad: "Duyuru", simge: "📣" },
   { href: "/admin/kayit", ad: "İşlem kaydı", simge: "🗒️" },

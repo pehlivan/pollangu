@@ -29,7 +29,8 @@ export const BILDIRIM_BAGLANTISI = "/app";
 export type Cihaz = { t: string; z: number };
 export type BildirimAyari = { c?: Record<string, Cihaz> };
 /** Son gönderimler: h akşam günü, o sabah günü, d son "Yenilikler" duyurusunun kimliği. */
-export type BildirimDurumu = { h?: string; o?: string; d?: string };
+/** Son gönderim günleri: h akşam, o sabah, d duyuru kimliği, g push geri çağırma, e e-posta geri çağırma. */
+export type BildirimDurumu = { h?: string; o?: string; d?: string; g?: string; e?: string };
 export type Mesaj = { baslik: string; govde: string };
 /** Yönetim paneli için kullanıcı başına abonelik özeti (ilk/son: cihazların açılış zamanı, ms). */
 export type BildirimKaydi = { cihaz: number; ilk: number | null; son: number | null; durum: BildirimDurumu };
@@ -227,12 +228,15 @@ export type Abone = {
 export type Gonderim = { uid: string; mesaj: Mesaj };
 
 /**
- * Akşam (19:00): bugün çalışmamış ve bugün hatırlatma almamış abonelere birer mesaj.
+ * Akşam (19:00): bugün çalışmamış ve bugün hatırlatma almamış abonelere birer mesaj. Bugün
+ * yönetim panelinden geri çağrılmış olana (`durum.g`) gitmez: günde tek hatırlatma.
  * Sabah özel gün bildirimi almış olmak bunu değiştirmez.
  */
 export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] {
   return aboneler
-    .filter((a) => a.belirtecler.length && a.durum.h !== bugun && !bugunCalistiMi(a.streak, bugun))
+    .filter(
+      (a) => a.belirtecler.length && a.durum.h !== bugun && a.durum.g !== bugun && !bugunCalistiMi(a.streak, bugun),
+    )
     .map((a) => ({
       uid: a.uid,
       mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0, a.dil),
@@ -316,3 +320,11 @@ export function oneriGosterilsinMi(d: {
   if (!d.red) return true;
   return d.red.n < ONERI_AZAMI_RED && d.gun - d.red.g >= ONERI_ARA_GUN;
 }
+
+/**
+ * Yönetim panelinden kullanıcıya giden gönderimler (duyuru, geri çağırma) yalnız canlı sitede:
+ * önizlemeler de canlı veritabanına bağlı, oradan gerçek kullanıcıya bildirim gitmemeli.
+ * Vercel dışında (yerel geliştirme) servis hesabı varsa izinli.
+ */
+export const gonderimOrtamiUygunMu = (vercelOrtami: string | undefined) =>
+  !vercelOrtami || vercelOrtami === "production";

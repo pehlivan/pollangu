@@ -3,6 +3,7 @@ import { ROZETLER } from "@/lib/rozet/rozet";
 import type { Istat } from "@/lib/uygulama/istat";
 import {
   aksamGonderimleri,
+  gonderimOrtamiUygunMu,
   belirtecler,
   bugunBaslayanOzelGun,
   cronYetkili,
@@ -107,10 +108,13 @@ describe("aksamGonderimleri", () => {
         abone("serili", { streak: { n: 4, last: "2026-12-15" } }),
         abone("yeni"),
         abone("sabahAldi", { durum: { o: BUGUN } }),
+        abone("geriCagrildi", { durum: { g: BUGUN } }),
+        abone("dunGeriCagrildi", { durum: { g: "2026-12-01" } }),
       ],
       BUGUN,
     );
-    expect(g.map((x) => x.uid)).toEqual(["serili", "yeni", "sabahAldi"]);
+    // Bugün yönetimden geri çağrılana akşam hatırlatması gitmez (günde tek hatırlatma).
+    expect(g.map((x) => x.uid)).toEqual(["serili", "yeni", "sabahAldi", "dunGeriCagrildi"]);
     expect(g[0]!.mesaj.baslik + g[0]!.mesaj.govde).toContain("4");
   });
   it("susayan çiçek varsa mesaj onları anar (serili ve serisiz)", () => {
@@ -316,5 +320,14 @@ describe("ana dili İngilizce olana İngilizce bildirim", () => {
       en: { baslik: "New", govde: "What's new" },
     });
     expect(g2.map((x) => x.mesaj.baslik)).toEqual(["Yeni", "New"]);
+  });
+});
+
+describe("gönderim ortamı", () => {
+  it("yönetimden gönderim yalnız production'da (ya da Vercel dışında)", () => {
+    expect(gonderimOrtamiUygunMu("production")).toBe(true);
+    expect(gonderimOrtamiUygunMu("preview")).toBe(false);
+    expect(gonderimOrtamiUygunMu("development")).toBe(false);
+    expect(gonderimOrtamiUygunMu(undefined)).toBe(true);
   });
 });

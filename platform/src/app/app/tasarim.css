@@ -2894,3 +2894,19 @@ html.klavye-acik .pl-uyg .oyun2 .wpanel {
   gap: 8px;
   margin-top: 10px;
 }
+
+/* Ara verip dönene "Tekrar hoş geldin" (Bugün, kaldığın yer kartının üstünde). */
+.bg-geri-donus {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  border: 2px solid #f498b6;
+  border-radius: 18px;
+  background: #fff;
+  padding: 12px 16px;
+  color: #173f4a;
+}
+.bg-geri-donus span {
+  color: #46636c;
+  font-size: 14px;
+}

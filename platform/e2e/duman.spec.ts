@@ -150,7 +150,13 @@ test("eski sitenin hash adresleri uygulamaya yönlenir", async ({ page }) => {
 });
 
 test("yönetim alt sayfaları ve CSV girişsiz açılmaz", async ({ page, request }) => {
-  for (const yol of ["/admin/kullanicilar", "/admin/beceriler", "/admin/kampanyalar", "/admin/kullanicilar/abc"]) {
+  for (const yol of [
+    "/admin/kullanicilar",
+    "/admin/beceriler",
+    "/admin/kampanyalar",
+    "/admin/geri-cagirma",
+    "/admin/kullanicilar/abc",
+  ]) {
     await page.goto(yol);
     await expect(page).toHaveURL(/\/giris\?devam=\/admin/);
   }

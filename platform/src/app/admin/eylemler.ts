@@ -3,7 +3,11 @@
 import { refresh, revalidatePath } from "next/cache";
 import { z } from "zod";
 import { adminAuth } from "@/lib/firebase/admin";
-import { duyuruGonder } from "@/lib/bildirim/sunucu";
+import { duyuruGonder, geriCagirmaEpostaIsaretle, geriCagirmaGonder } from "@/lib/bildirim/sunucu";
+import { gonderimOrtamiUygunMu } from "@/lib/bildirim/bildirim";
+import { cevir } from "@/lib/arayuz/dil";
+import { epostaAdaylari, GERI_CAGIRMA_MESAJLARI, grupKoduMu, pushAdaylari } from "@/lib/admin/geriCagirma";
+import { geriCagirmaVerisi } from "@/lib/admin/sunucu/geriCagirma";
 import { sonYenilik } from "@/lib/yenilik/yenilikler";
 import { FILTRE_ALANLARI, HAZIR_GRUPLAR } from "@/lib/admin/filtre";
 import { adminZorunlu } from "@/lib/admin/sunucu/yetki";
@@ -25,8 +29,8 @@ import { etiketleriCoz, KampanyaSema, NotSema, SegmentSema } from "@/lib/admin/y
 /**
  * Yönetici işlemleri. Her eylem önce sunucuda admin yetkisini doğrular (Server Action'lar herkese
  * açık uç noktalardır), girdiyi doğrular, yapar ve işlem kaydına yazar. Kullanıcıya mesaj yalnız
- * `duyuruGonderEylem` gönderir (yöneticinin onay kutusu ve düğmesiyle); hiçbiri öğrenme verisini
- * (users/{uid}) değiştirmez.
+ * `duyuruGonderEylem` ve `geriCagirmaGonderEylem` gönderir (yöneticinin onay kutusu ve düğmesiyle,
+ * yalnız canlı sitede); hiçbiri öğrenme verisini (users/{uid}) değiştirmez.
  */
 
 export type Sonuc = { hata?: string; tamam?: string };
@@ -169,6 +173,7 @@ export async function duyuruGonderEylem(_: Sonuc, form: FormData): Promise<Sonuc
   const g = DuyuruSema.safeParse(Object.fromEntries(form));
   if (!g.success) return { hata: g.error.issues[0]!.message };
   if (g.data.id !== sonYenilik()?.id) return { hata: "Duyuru değişmiş; sayfayı yenile" };
+  if (!gonderimOrtamiUygunMu(process.env.VERCEL_ENV)) return { hata: ONIZLEME_HATASI };
   try {
     const en = sonYenilik()?.en;
     const s = await duyuruGonder({
@@ -187,5 +192,76 @@ export async function duyuruGonderEylem(_: Sonuc, form: FormData): Promise<Sonuc
   } catch (e) {
     console.error("duyuru", (e as Error).message);
     return { hata: "Gönderilemedi (servis hesabı ya da FCM hatası)" };
+  }
+}
+
+const ONIZLEME_HATASI = "Önizlemeden gönderilmez; canlı sitede (pollangu.com/admin) gönder";
+
+const GeriCagirmaSema = z.object({
+  grup: z.string().refine(grupKoduMu, "Grup seçilmedi"),
+  baslik: z.string().trim().min(2, "Başlık en az 2 karakter").max(60, "Başlık en fazla 60 karakter"),
+  govde: z.string().trim().min(2, "Metin en az 2 karakter").max(160, "Metin en fazla 160 karakter"),
+  onay: z.literal("on", { message: "Onay kutusunu işaretle" }),
+});
+
+/**
+ * Geri çağırma bildirimi: gruptaki, bildirimi açık, 14 gün sınırı dolmuş ve bugün akşam hatırlatması
+ * almamış kişilere bir mesaj. Liste o anki veriyle yeniden kurulur; her gönderim işlem kaydına yazılır.
+ */
+export async function geriCagirmaGonderEylem(_: Sonuc, form: FormData): Promise<Sonuc> {
+  const admin = await adminZorunlu();
+  const g = GeriCagirmaSema.safeParse(Object.fromEntries(form));
+  if (!g.success) return { hata: g.error.issues[0]!.message };
+  if (!gonderimOrtamiUygunMu(process.env.VERCEL_ENV)) return { hata: ONIZLEME_HATASI };
+  const grup = g.data.grup as keyof typeof GERI_CAGIRMA_MESAJLARI;
+  try {
+    const { satirlar } = await geriCagirmaVerisi();
+    const uidler = pushAdaylari(satirlar, grup);
+    const hazir = GERI_CAGIRMA_MESAJLARI[grup];
+    const s = await geriCagirmaGonder(
+      uidler,
+      { baslik: g.data.baslik, govde: g.data.govde },
+      { baslik: cevir(hazir.baslik, "en"), govde: cevir(hazir.govde, "en") },
+    );
+    await islemKaydet(admin, "geri-cagirma-push", grup, {
+      aday: s.aday,
+      gonderilen: s.gonderilen,
+      basarisiz: s.basarisiz,
+      baslik: g.data.baslik,
+    });
+    revalidatePath("/admin/geri-cagirma");
+    return { tamam: `${s.aday} kişiye gönderildi (${s.gonderilen} cihaz, ${s.basarisiz} başarısız)` };
+  } catch (e) {
+    console.error("geri-cagirma", (e as Error).message);
+    return { hata: "Gönderilemedi (servis hesabı ya da FCM hatası)" };
+  }
+}
+
+const EpostaGonderildiSema = z.object({
+  grup: z.string().refine(grupKoduMu, "Grup seçilmedi"),
+  onay: z.literal("on", { message: "Onay kutusunu işaretle" }),
+});
+
+/**
+ * "Gönderdim": yönetici e-postayı kendi adresinden BCC ile gönderdikten sonra basar. Listedeki
+ * alıcıların e-posta geri çağırma günü işaretlenir (14 gün sınırı) ve işlem kaydına yazılır.
+ */
+export async function geriCagirmaEpostaEylem(_: Sonuc, form: FormData): Promise<Sonuc> {
+  const admin = await adminZorunlu();
+  const g = EpostaGonderildiSema.safeParse(Object.fromEntries(form));
+  if (!g.success) return { hata: g.error.issues[0]!.message };
+  if (!gonderimOrtamiUygunMu(process.env.VERCEL_ENV)) return { hata: ONIZLEME_HATASI };
+  const grup = g.data.grup as keyof typeof GERI_CAGIRMA_MESAJLARI;
+  try {
+    const { satirlar } = await geriCagirmaVerisi();
+    const uidler = epostaAdaylari(satirlar, grup).map((x) => x.uid);
+    if (!uidler.length) return { hata: "Bu grupta e-posta alıcısı yok" };
+    await geriCagirmaEpostaIsaretle(uidler);
+    await islemKaydet(admin, "geri-cagirma-eposta", grup, { alici: uidler.length });
+    revalidatePath("/admin/geri-cagirma");
+    return { tamam: `${uidler.length} kişinin e-posta gönderimi kaydedildi` };
+  } catch (e) {
+    console.error("geri-cagirma-eposta", (e as Error).message);
+    return { hata: "Kaydedilemedi (servis hesabı?)" };
   }
 }

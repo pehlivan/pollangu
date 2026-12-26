@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { duyuruAdaylari } from "@/lib/bildirim/sunucu";
+import { gonderimOrtamiUygunMu } from "@/lib/bildirim/bildirim";
 import { duyuruAlicilari } from "@/lib/eposta/izin";
 import { epostaOnaylilari } from "@/lib/eposta/sunucu";
 import { duzMetin, sonYenilik } from "@/lib/yenilik/yenilikler";
@@ -45,7 +46,13 @@ export default function DuyuruSayfasi() {
                     : "Abone sayısı okunamadı (servis hesabı?)."
                 }
               >
-                <DuyuruFormu id={y.id} baslik={y.baslik} govde={y.ozet} aday={sayim?.aday ?? 0} />
+                <DuyuruFormu
+                  id={y.id}
+                  baslik={y.baslik}
+                  govde={y.ozet}
+                  aday={sayim?.aday ?? 0}
+                  canli={gonderimOrtamiUygunMu(process.env.VERCEL_ENV)}
+                />
               </Kart>
               <Kart
                 baslik="E-posta"
