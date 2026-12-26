@@ -67,7 +67,7 @@ export default function DuyuruSayfasi() {
                   readOnly
                   rows={12}
                   style={{ width: "100%" }}
-                  value={`Merhaba,\n\n${duzMetin(y)}\n\nHepsini denemek için: https://pollangu.com/app\n\nBu e-postayı Pollangu Profil'inde yenilik ve kampanya e-postalarına onay verdiğin için aldın. Onayını Profil'den ya da bu e-postayı yanıtlayarak istediğin an geri alabilirsin.\n\nPollangu`}
+                  value={`Merhaba,\n\n${duzMetin(y)}\n\nHepsini denemek için: https://pollangu.com/app\n\nBu e-postayı Pollangu Profil'inde yenilik, kampanya ve hatırlatma e-postalarına onay verdiğin için aldın. Onayını Profil'den ya da bu e-postayı yanıtlayarak istediğin an geri alabilirsin.\n\nPollangu`}
                 />
               </Kart>
             </>

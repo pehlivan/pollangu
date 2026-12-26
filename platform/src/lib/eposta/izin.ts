@@ -13,7 +13,7 @@ export const EPOSTA_IZNI = "eposta";
  * eski metni ve değiştiği günü `EPOSTA_IZNI_GECMISI`ne ekle.
  */
 export const EPOSTA_IZNI_METNI =
-  "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim. İstediğin an Profil'den kapatabilirsin.";
+  "Yeni özellikleri, kampanyaları ve çalışma hatırlatmalarını ayda en fazla birkaç kez e-postayla gönderelim. İstediğin an Profil'den kapatabilirsin.";
 export const EPOSTA_IZNI_GECMISI: { metin: string; bas: string }[] = [{ metin: EPOSTA_IZNI_METNI, bas: "2026-12-26" }];
 
 export type EpostaIzni = { acik: boolean; onay: number | null; geriAlma: number | null };

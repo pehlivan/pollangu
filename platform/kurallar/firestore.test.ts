@@ -492,6 +492,8 @@ describe("users/{uid}/izin/eposta (duyuru e-postası onayı)", () => {
     await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: false, g: zaman() }, { merge: true }));
     await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }, { merge: true }));
     await assertSucceeds(getDoc(doc(db("ayse"), izin())));
+    // İlk karar "Hayır" olabilir (uygulama içi soru): belge ret kaydıyla açılır.
+    await assertSucceeds(setDoc(doc(db("mehmet"), izin("mehmet")), { o: false, g: zaman() }, { merge: true }));
   });
 
   it("istemcinin uydurduğu zaman ve öbür zamanı değiştirmek reddedilir", async () => {

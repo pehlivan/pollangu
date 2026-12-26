@@ -31,7 +31,7 @@ async function belge(uid: string) {
 }
 
 /**
- * Profildeki "Yenilik ve kampanya e-postaları" onay kutusu (yalnız girişliye). Varsayılan kapalı; onay ve
+ * Profildeki "Yenilik, kampanya ve hatırlatma e-postaları" onay kutusu (yalnız girişliye). Varsayılan kapalı; onay ve
  * geri alma zamanı sunucu zamanıyla kaydedilir. Hesapla ilgili zorunlu e-postalar bundan etkilenmez.
  */
 export function EpostaIzniKarti({ uid }: { uid: string }) {
@@ -67,7 +67,7 @@ export function EpostaIzniKarti({ uid }: { uid: string }) {
       setNot(
         yeni
           ? tx("Teşekkürler! Yenilikleri e-postayla da haber vereceğiz.")
-          : tx("Tamam, artık yenilik ve kampanya e-postası göndermeyeceğiz."),
+          : tx("Tamam, artık yenilik, kampanya ve hatırlatma e-postası göndermeyeceğiz."),
       );
     } catch {
       setNot(tx("Kaydedilemedi. Biraz sonra tekrar dene."));
@@ -82,11 +82,9 @@ export function EpostaIzniKarti({ uid }: { uid: string }) {
       </span>
       <span>
         <small>{tx("E-MAIL")}</small>
-        <b>{tx("Yenilik ve kampanya e-postaları")}</b>
+        <b>{tx("Yenilik, kampanya ve hatırlatma e-postaları")}</b>
         <span className="bildirim-acikla">
-          {tx(
-            "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim mi? İstediğin an buradan kapatabilirsin. Hesabınla ilgili zorunlu e-postalar bundan etkilenmez.",
-          )}
+          {tx(EPOSTA_IZNI_METNI)} {tx("Hesabınla ilgili zorunlu e-postalar bundan etkilenmez.")}
         </span>
         {not && (
           <span className="bildirim-not" role="status">
@@ -122,9 +120,9 @@ function sorulduIsaretle() {
 }
 
 /**
- * "Bugün"de bir kez: e-posta onayı sorusu (kutu işaretsiz gelir). Yalnız kutu işaretlenip "Kaydet"e
- * basılırsa onay yazılır; işaretsiz "Kaydet" ya da "Şimdi değil" hiçbir şey yazmaz, yalnız bu cihazda
- * bir daha sorulmaz.
+ * "Bugün"de bir kez: e-posta onayı sorusu (kutu işaretsiz gelir; Google ile girenler ve eski kullanıcılar
+ * dahil, hiç kararı olmayan herkese). Onay yalnız kutu işaretlenip "Kaydet"e basılınca yazılır; "Hayır,
+ * teşekkürler" ret kararını yazar. İkisinden sonra bir daha sorulmaz.
  */
 export function EpostaSorusu({ uid, cicekActi }: { uid: string | undefined; cicekActi: boolean }) {
   const [goster, setGoster] = useState(false);
@@ -149,21 +147,20 @@ export function EpostaSorusu({ uid, cicekActi }: { uid: string | undefined; cice
 
   if (!goster || !uid) return null;
 
-  const kaydet = async () => {
+  // Kaydet yalnız kutu işaretliyken çalışır (onay); "Hayır, teşekkürler" ret kararını yazar (o: false, g),
+  // böylece başka cihazda da yeniden sorulmaz. Yazılamazsa da bu cihazda bir daha sorulmaz.
+  const karar = async (onay: boolean) => {
     sorulduIsaretle();
-    if (!isaret) return setGoster(false);
     setDurum("bekle");
     try {
       const { fs, ref } = await belge(uid);
-      await fs.setDoc(ref, izinYazimi(true, fs.serverTimestamp()), { merge: true });
-      setDurum("tamam");
+      await fs.setDoc(ref, izinYazimi(onay, fs.serverTimestamp()), { merge: true });
+      if (onay) setDurum("tamam");
+      else setGoster(false);
     } catch {
-      setDurum("olmadi");
+      if (onay) setDurum("olmadi");
+      else setGoster(false);
     }
-  };
-  const simdiDegil = () => {
-    sorulduIsaretle();
-    setGoster(false);
   };
 
   return (
@@ -196,11 +193,21 @@ export function EpostaSorusu({ uid, cicekActi }: { uid: string | undefined; cice
             <span>{tx(EPOSTA_IZNI_METNI)}</span>
           </label>
           <div className="bg-bildirim-dugmeler">
-            <button className="btn sm" onClick={kaydet} disabled={durum === "bekle"} data-testid="eposta-sorusu-kaydet">
+            <button
+              className="btn sm"
+              onClick={() => karar(true)}
+              disabled={durum === "bekle" || !isaret}
+              data-testid="eposta-sorusu-kaydet"
+            >
               {durum === "bekle" ? tx("Bekleniyor…") : tx("Kaydet")}
             </button>
-            <button className="btn sm ghost" onClick={simdiDegil} disabled={durum === "bekle"}>
-              {tx("Şimdi değil")}
+            <button
+              className="btn sm ghost"
+              onClick={() => karar(false)}
+              disabled={durum === "bekle"}
+              data-testid="eposta-sorusu-hayir"
+            >
+              {tx("Hayır, teşekkürler")}
             </button>
           </div>
         </>

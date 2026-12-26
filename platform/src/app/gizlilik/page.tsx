@@ -133,7 +133,11 @@ export default function GizlilikSayfasi() {
               "Sözleşmenin ifası; düğmeye bastığında (m. 5/2-c)",
             ],
             ["Bildirim göndermek", "Bildirim belirteci", "Sözleşmenin ifası; yalnız sen açarsan (m. 5/2-c)"],
-            ["Duyuru e-postası göndermek", "E-posta adresi", "Ayrı onayın (pazarlama için)"],
+            [
+              "Yenilik, kampanya ve çalışma hatırlatması e-postası göndermek",
+              "E-posta adresi, onay ve geri alma tarihleri",
+              "Açık rızan (ayrı onay kutusu)",
+            ],
             [
               "Hizmeti güvenli tutmak, kötüye kullanımı önlemek",
               "IP adresi, giriş kayıtları",
@@ -181,9 +185,11 @@ export default function GizlilikSayfasi() {
         <p>
           Sitedeki bildirimler kapalı gelir ve yalnız Profil&apos;deki anahtara dokunup izin verirsen açılır; seri
           hatırlatması, rozetler ve yenilik duyuruları içerir. Hesabınla ilgili zorunlu bilgileri (ör. hesap silme
-          onayı) e-postayla gönderebiliriz. Yenilik ve kampanya duyurularını e-postayla yalnız ayrıca onay verdiysen
-          göndeririz. Bu onay kayıt formunda ya da uygulamada işaretsiz bir kutuyla sorulur; onay ve geri alma
-          tarihlerini saklarız; onayını Profil&apos;den ya da e-postayı yanıtlayarak istediğin an geri alabilirsin.
+          onayı) e-postayla gönderebiliriz. Yenilikleri, kampanyaları ve çalışma hatırlatmalarını e-postayla yalnız
+          ayrıca onay verdiysen göndeririz. Bu onay e-postayla kayıtta formda, Google ile girenlere ve önceden kayıtlı
+          kullanıcılara ise ilk çiçekten sonra uygulamada bir kez, işaretsiz bir kutuyla sorulur; istersen “Hayır”
+          diyebilirsin; onay ve geri alma tarihlerini saklarız; onayını Profil&apos;den ya da e-postayı yanıtlayarak
+          istediğin an geri alabilirsin.
         </p>
 
         <h2>9. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
