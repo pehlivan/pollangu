@@ -8,3 +8,4 @@ android/app/release/
 *.jks
 keystore.properties
 magaza/ham/
+magaza/ham-en/
