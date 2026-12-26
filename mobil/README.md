@@ -57,7 +57,7 @@ Play uygulama imzalama anahtarı (Google'ın; Play'den inen uygulama bununla imz
 - SHA-1 `C7:CB:EE:7B:4A:9C:12:3D:93:52:FE:65:8A:A5:79:6F:13:2E:A3:09`
 - SHA-256 `85:61:48:42:64:65:50:40:06:19:71:1C:AB:BD:A1:21:0B:F5:91:72:82:27:06:3A:5A:FD:7A:EC:0A:03:28:25`
 
-Play Console'da ilk sürüm 2026-12-22'de dahili teste yüklendi (Mentorise kurumsal hesabı); 2026-12-23'te 19 (1.0) üretime gönderildi, 2026-12-26 itibarıyla onaylanıp yayında (11 ülke): https://play.google.com/store/apps/details?id=com.pollangu.app
+Play Console'da ilk sürüm 2026-12-22'de dahili teste yüklendi (Mentorise kurumsal hesabı); 2026-12-23'te 19 (1.0) üretime gönderildi, 2026-12-25'te onaylanıp yayına girdi (11 ülke): https://play.google.com/store/apps/details?id=com.pollangu.app
 Play beyanları: reklam yok, reklam kimliği yok, hedef kitle 13+, içerik derecelendirmesi 3+/Herkes, veri güvenliği gizlilik sayfasıyla uyumlu (ad, e-posta, kullanıcı kimliği, yaş/meslek, uygulama işlemleri, bildirim belirteci; paylaşım yok). İnceleme için e-posta ile açılmış bir test hesabı "Oturum açma bilgileri"nde kayıtlı (şifre değişirse orayı da güncelle).
 Yapılacak: İngilizce (en-US) mağaza girişi (İngilizce→Türkçe kursu için, "Pollangu: Learn Turkish").
 
