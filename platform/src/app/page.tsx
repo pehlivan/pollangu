@@ -8,6 +8,7 @@ import { AltBilgi, Baslik, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./_taniti
 import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
 import { MiniOyun } from "./_tanitim/MiniOyun";
 import { SinavBandi } from "./_tanitim/YdsSayfalari";
+import { PlayDugmesi } from "./_tanitim/PlayDugmesi";
 import { YaprakDugme } from "./_tanitim/YaprakDugme";
 import { OneCikanKaliplar } from "./_tanitim/OneCikanKaliplar";
 import "./tanitim.css";
@@ -185,6 +186,9 @@ function Kahraman() {
             <Link href="/giris" className="dugme-cizgi">
               Hesabım var
             </Link>
+          </div>
+          <div className="mt-5 flex justify-center md:justify-start">
+            <PlayDugmesi />
           </div>
           <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
             A1 → C1 · 5 seviye · {TOPLAM_CICEK} çiçek · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
@@ -425,6 +429,7 @@ function Davet() {
           <Link href="/giris" className="font-marka text-lg text-murekkep2 underline-offset-4 hover:underline">
             Giriş yap / Kayıt ol
           </Link>
+          <PlayDugmesi />
         </div>
       </div>
       <Cimen />
