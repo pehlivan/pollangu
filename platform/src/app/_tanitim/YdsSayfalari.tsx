@@ -122,7 +122,7 @@ export function SinavlarSayfasi() {
           yolIzi={yolIzi}
           ust="Ücretsiz öğrenmeye başla"
           alt={
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-murekkep2">
               Sınavın kalıplarını Çiçek Yöntemi ile öğren: her kalıp sekiz cümle, ardından sınav tarzı sorular.
             </p>
           }
@@ -228,7 +228,7 @@ export function YdsSayfasi() {
           ust="Ücretsiz öğrenmeye başla"
           alt={
             <>
-              <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+              <p className="mx-auto mt-6 max-w-2xl text-lg text-murekkep2">
                 YDS&apos;de sık çıkan yapıları kalıp kalıp öğren: kuralı, sekiz örnek cümle ve Türkçesi, ardından YDS
                 tarzı sorular.
               </p>
@@ -238,7 +238,7 @@ export function YdsSayfasi() {
                   Kalıplara göz at
                 </a>
               </div>
-              <p className="mt-6 font-marka text-base tracking-wide text-white/65">
+              <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
                 {YDS_OZETI.kalip} kalıp · {sayi(YDS_OZETI.cumle)} cümle · {sayi(YDS_OZETI.soru)} soru ·{" "}
                 {YDS_OZETI.kelime} kelime
               </p>
@@ -251,7 +251,6 @@ export function YdsSayfasi() {
         <section id="kaliplar" className="bolum-acik py-20">
           <div className="mx-auto max-w-5xl px-5">
             <Baslik
-              koyu
               ust="Soru türüne göre"
               baslik={`${YDS_OZETI.kalip} YDS kalıbı`}
               alt="Her kalıp bir soru türüne hazırlar. Bir kalıba dokun: kuralı, örnek cümleleri ve bir soru."
@@ -522,10 +521,10 @@ export function YdsKalipSayfasi({ slug }: { slug: string }) {
         )}
 
         <section className="bolum-teal relative overflow-hidden pt-16 pb-40">
-          <div className="relative z-10 mx-auto max-w-4xl px-5 text-white">
+          <div className="relative z-10 mx-auto max-w-4xl px-5 text-murekkep">
             {komsu.konu.length > 0 && (
               <>
-                <h2 className="font-marka text-3xl text-krem">Aynı konudan: {s.konu}</h2>
+                <h2 className="font-marka text-3xl text-pembe">Aynı konudan: {s.konu}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {komsu.konu.map((k) => (
                     <li key={k.no}>

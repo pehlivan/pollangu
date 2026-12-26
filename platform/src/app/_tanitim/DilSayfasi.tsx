@@ -6,6 +6,7 @@ import { PAKETLER } from "@/lib/icerik/paketler";
 import { dilSayfasiMetni, ornekCicek, seviyeOzetleri } from "@/lib/tanitim/diller";
 import { DIL_TANITIMI } from "@/lib/tanitim/dilTanitim";
 import { KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresleri";
+import { OneCikanKaliplar } from "./OneCikanKaliplar";
 import { jsonLdMetni, kursVerisi } from "@/lib/tanitim/yapisalVeri";
 import { SEVIYE_ACIKLAMA } from "@/lib/uygulama/seviyeAciklama";
 import { Belir } from "./Belir";
@@ -15,7 +16,7 @@ import { ORTAK_OG } from "../paylasim";
 import { YaprakDugme } from "./YaprakDugme";
 import "../tanitim.css";
 
-const ASAMA_GORSEL = ["seed", "sprout", "flower", "tree", "forest"];
+const ASAMA_GORSEL = ["tohum", "filiz", "cicek", "agac", "orman"];
 
 function dilVerisi(kod: string) {
   const dil = HAZIR_DILLER.find((d) => d.kod === kod);
@@ -74,8 +75,8 @@ export function DilSayfasi({ kod }: { kod: string }) {
             <p className="rozet">
               <Bayrak dil={dil} /> Ücretsiz öğrenmeye başla
             </p>
-            <h1 className="mt-5 font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl">{metin.h1}</h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+            <h1 className="mt-5 font-marka text-[2.9rem] leading-[0.98] text-murekkep sm:text-7xl">{metin.h1}</h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-murekkep2">
               Ortada bir kalıp, etrafında sekiz yaprak. Çiçek Yöntemi ile {dil.ad} cümleleri ezberlemeden, kurarak
               öğrenirsin: önce dinle, sonra oku, yaz ve söyle.
             </p>
@@ -85,19 +86,26 @@ export function DilSayfasi({ kod }: { kod: string }) {
                 Hesabım var
               </Link>
             </div>
-            <p className="mt-6 font-marka text-base tracking-wide text-white/65">
+            <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
               {seviyeler[0]?.cef} → {seviyeler.at(-1)?.cef} · {seviyeler.length} seviye ·{" "}
               {toplamCicek.toLocaleString("tr-TR")} çiçek · {toplamCumle.toLocaleString("tr-TR")} cümle
             </p>
           </div>
-          <Image src="/img/pp.webp" alt="" width={320} height={320} className="kahraman-maskot" priority />
+          <Image
+            src="/img/cicek-maskot.svg"
+            unoptimized
+            alt=""
+            width={320}
+            height={320}
+            className="kahraman-maskot"
+            priority
+          />
           <Cimen />
         </section>
 
         <section id="ornek" className="bolum-acik py-24">
           <div className="mx-auto max-w-4xl px-5">
             <Baslik
-              koyu
               ust="Örnek çiçek"
               baslik="Bir kalıp, sekiz cümle"
               alt={`${seviyeler[0]?.ad} seviyesinin ilk çiçeği. Ortadaki kalıba her yaprak yeni bir kelime ekler.`}
@@ -124,13 +132,14 @@ export function DilSayfasi({ kod }: { kod: string }) {
                 </Link>
               </p>
             )}
+            <OneCikanKaliplar kod={kod} />
           </div>
         </section>
 
         {tanitim && (
           <section id="dil" className="bolum-krem py-24">
             <div className="mx-auto max-w-5xl px-5">
-              <Baslik koyu ust="Türkçe konuşanlar için" baslik={`${dil.ad} öğrenmek zor\u00a0mu?`} />
+              <Baslik ust="Türkçe konuşanlar için" baslik={`${dil.ad} öğrenmek zor\u00a0mu?`} />
               <p className="mx-auto mt-6 max-w-3xl text-center text-lg text-teal-koyu" data-belir>
                 {tanitim.giris}
               </p>
@@ -172,17 +181,15 @@ export function DilSayfasi({ kod }: { kod: string }) {
               {seviyeler.map((s, i) => (
                 <li key={s.ad} className="asama" data-belir style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
                   <div className="asama-gorsel">
-                    {[1, 2, 3].map((v) => (
-                      <Image
-                        key={v}
-                        src={`/img/stage-${ASAMA_GORSEL[i] ?? "forest"}-${v}.webp`}
-                        alt=""
-                        width={120}
-                        height={96}
-                        className={`buyume b${v}`}
-                        style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
-                      />
-                    ))}
+                    <Image
+                      src={`/img/seviye/${ASAMA_GORSEL[i] ?? "orman"}.svg`}
+                      alt=""
+                      width={96}
+                      height={96}
+                      unoptimized
+                      className="seviye-resim"
+                      style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
+                    />
                   </div>
                   <div className="asama-govde">
                     <div className="flex items-baseline justify-between gap-2">
@@ -202,7 +209,7 @@ export function DilSayfasi({ kod }: { kod: string }) {
 
         <section id="sss" className="bolum-acik py-24">
           <div className="mx-auto max-w-3xl px-5">
-            <Baslik koyu ust="Sık sorulanlar" baslik="Aklına takılanlar" />
+            <Baslik ust="Sık sorulanlar" baslik="Aklına takılanlar" />
             <div className="mt-12 space-y-3" data-belir>
               {metin.sss.map((x) => (
                 <details key={x.s} className="sss">
@@ -216,9 +223,9 @@ export function DilSayfasi({ kod }: { kod: string }) {
 
         <section className="bolum-teal relative overflow-hidden pt-20 pb-44">
           <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center gap-6 px-5 text-center">
-            <h2 className="font-marka text-5xl leading-none text-white sm:text-6xl">İlk çiçeğin seni bekliyor</h2>
+            <h2 className="font-marka text-5xl leading-none text-murekkep sm:text-6xl">İlk çiçeğin seni bekliyor</h2>
             <YaprakDugme href={basla}>Bu dille başla</YaprakDugme>
-            <p className="text-white/75">
+            <p className="text-murekkep2">
               Başka bir dil mi?{" "}
               {HAZIR_DILLER.filter((d) => d.kod !== kod).map((d, i, l) => (
                 <span key={d.kod}>

@@ -1,0 +1,381 @@
+{
+  "dil": "Almanca",
+  "kod": "de",
+  "konusma_dili": "de-DE",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 01 | Kendini tanıt",
+      "hedef_tr": "Bugün çok yorgunum.",
+      "neden": "Durum bildirirken sein kullanılır: ich bin müde. 'Çok' burada 'sehr'dir; zaman (heute) sıfattan önce gelir.",
+      "merkez": "Ich",
+      "secenekler": [
+        "ist heute sehr müde",
+        "bin sehr heute müde",
+        "bist heute sehr müde",
+        "bin heute sehr müden",
+        "bin heute viel müde",
+        "sein heute sehr müde",
+        "bin heute sehr müde",
+        "habe heute sehr müde"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "Ich bin heute sehr müde",
+      "kaynak_cumle": "Ich bin heute sehr müde"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 13 | Sevdiklerin",
+      "hedef_tr": "O çikolatayı sever.",
+      "neden": "Mögen düzensiz çekilir: ich mag, du magst, sie mag. Genel sevmede isim artikelsiz gelebilir.",
+      "merkez": "Sie",
+      "secenekler": [
+        "ist mag Schokolade",
+        "möchtet Schokolade",
+        "mögt Schokolade",
+        "mag Schokolade",
+        "mag von Schokolade",
+        "liebe Schokolade",
+        "mage Schokolade",
+        "magst Schokolade"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "Sie mag Schokolade",
+      "kaynak_cumle": "Sie mag Schokolade"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 23 | Sahip olmak",
+      "hedef_tr": "Vaktim yok.",
+      "neden": "İsmi olumsuz yaparken nicht değil kein/keine kullanılır: ich habe keine Zeit.",
+      "merkez": "Ich habe keine",
+      "gizli_yaprak": "Zeit",
+      "yapraklar": [
+        "Ahnung",
+        "Lust",
+        "Fragen",
+        "Kinder",
+        "Geschwister",
+        "Angst",
+        "Pläne für heute Abend"
+      ],
+      "dogru_cumle": "Ich habe keine Zeit",
+      "kabul": [
+        "Ich habe keine Zeit",
+        "Ich habe heute keine Zeit"
+      ]
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 17 | Geçmişte yapabilmek ve rica",
+      "hedef_tr": "Dün gece uyuyamadım.",
+      "neden": "Modal fiil (konnte) ile asıl fiil mastar olarak en sona gider, nicht ondan hemen önce gelir: … nicht schlafen.",
+      "merkez": "Ich konnte",
+      "secenekler": [
+        "letzte Nacht kein schlafen",
+        "letzten Nacht nicht schlafen",
+        "letzte Nacht nicht zu schlafen",
+        "letzte Nacht nicht schläft",
+        "letzte Nacht nicht geschlafen",
+        "letzte Nacht schlafen nicht",
+        "letzte Nacht nicht schlafe",
+        "letzte Nacht nicht schlafen"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "Ich konnte letzte Nacht nicht schlafen",
+      "kaynak_cumle": "Ich konnte letzte Nacht nicht schlafen"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 27 | Karşılaştırma",
+      "hedef_tr": "Erkek kardeşim benden büyük.",
+      "neden": "Karşılaştırma -er + als ile kurulur; als'tan sonra özne hâli gelir: älter als ich.",
+      "merkez": "Mein Bruder ist",
+      "secenekler": [
+        "älter wie ich",
+        "älter als mich",
+        "älter als ich",
+        "älter dann ich",
+        "alt als ich",
+        "so älter wie ich",
+        "älter von mir",
+        "mehr alt als ich"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Mein Bruder ist älter als ich",
+      "kaynak_cumle": "Mein Bruder ist älter als ich"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 24 | Eskiden",
+      "hedef_tr": "Eskiden sigara içerdim.",
+      "neden": "Zaman zarfı başa gelince fiil ikinci sıraya geçer: Früher habe ich geraucht.",
+      "merkez": "Früher",
+      "gizli_yaprak": "habe ich geraucht",
+      "yapraklar": [
+        "habe ich in Izmir gewohnt",
+        "habe ich in einer Bank gearbeitet",
+        "hatte ich lange Haare",
+        "bin ich zu Fuß zur Schule gegangen",
+        "mochte ich keinen Kaffee",
+        "habe ich keinen Sport gemacht",
+        "bin ich nicht viel gereist"
+      ],
+      "dogru_cumle": "Früher habe ich geraucht",
+      "kabul": [
+        "Früher habe ich geraucht",
+        "Früher rauchte ich"
+      ]
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 58 | Başkalarından istemek",
+      "hedef_tr": "Yarın beni aramanı istiyorum.",
+      "neden": "dass'lı yan cümlede çekimli fiil en sona gider ve ayrılabilen fiil birleşir: … dass du mich morgen anrufst.",
+      "merkez": "Ich möchte, dass du",
+      "secenekler": [
+        "mir morgen anrufst",
+        "mich morgen anruft",
+        "rufst mich morgen an",
+        "mich morgen rufst an",
+        "mich morgen anrufen",
+        "mich morgen anrufst",
+        "mich morgen angerufen hast",
+        "mich morgen anzurufen"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "Ich möchte, dass du mich morgen anrufst",
+      "kaynak_cumle": "Ich möchte, dass du mich morgen anrufst"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 11 | Ne zamandan beri",
+      "hedef_tr": "İki saattir bekliyorum.",
+      "neden": "Süregelen eylem Almancada şimdiki zamanla ve schon (seit) ile söylenir: Ich warte schon zwei Stunden.",
+      "merkez": "Ich warte schon",
+      "gizli_yaprak": "zwei Stunden",
+      "yapraklar": [
+        "den ganzen Tag auf dich",
+        "seit Jahren auf diesen Moment",
+        "seit acht Uhr auf den Bus",
+        "seit Wochen auf eine Antwort",
+        "seit einer Stunde auf den Arzt",
+        "auf deinen Anruf",
+        "viel zu lange"
+      ],
+      "dogru_cumle": "Ich warte schon zwei Stunden",
+      "kabul": [
+        "Ich warte schon zwei Stunden",
+        "Ich warte schon seit zwei Stunden",
+        "Ich warte schon 2 Stunden",
+        "Ich warte schon seit 2 Stunden"
+      ]
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 69 | Hayal ve dilek",
+      "hedef_tr": "Keşke daha çok vaktim olsa.",
+      "neden": "Şimdiye dair gerçek dışı dilek Konjunktiv II ile: ich wünschte, ich hätte.",
+      "merkez": "Ich wünschte, ich",
+      "gizli_yaprak": "hätte mehr Zeit",
+      "yapraklar": [
+        "hätte ein Auto",
+        "wäre jünger",
+        "hätte das nicht gesagt",
+        "könnte fliegen",
+        "könnte besser singen",
+        "könnte dir helfen",
+        "könnte länger bleiben"
+      ],
+      "dogru_cumle": "Ich wünschte, ich hätte mehr Zeit",
+      "kabul": [
+        "Ich wünschte, ich hätte mehr Zeit",
+        "Ich wünschte, ich hätte mehr Freizeit",
+        "Ich wünschte mir, ich hätte mehr Zeit",
+        "Hätte ich doch mehr Zeit"
+      ],
+      "konusma_dili": "de-DE"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Bunu daha önce bilseydim seni arardım.",
+      "neden": "Geçmişe dair gerçek dışı koşul: hätte + Partizip II en sonda. anrufen akkusativ ister (dich) ve Partizip'i angerufen'dir.",
+      "merkez": "Wenn ich das früher gewusst hätte, hätte ich",
+      "secenekler": [
+        "dich anrief",
+        "dir angerufen",
+        "dich angerufen gewesen",
+        "dich angerufen habe",
+        "dich angerufen",
+        "angerufen dich",
+        "dich anrufen",
+        "dich angeruft"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "Wenn ich das früher gewusst hätte, hätte ich dich angerufen",
+      "kaynak_cumle": "Wenn ich das früher gewusst hätte, hätte ich dich angerufen"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Şimdi geriye bakınca gerçekten daha çok çalışmalıydım.",
+      "neden": "Geçmişe dair pişmanlık: hätte + mastar + sollen (çift mastar en sonda).",
+      "merkez": "Rückblickend hätte ich wirklich",
+      "gizli_yaprak": "mehr lernen sollen",
+      "yapraklar": [
+        "auf dich hören sollen",
+        "mehr Geld sparen sollen",
+        "Nein sagen sollen",
+        "um Hilfe bitten sollen",
+        "meine Eltern öfter besuchen sollen",
+        "diesen Job annehmen sollen",
+        "auf mein Bauchgefühl hören sollen"
+      ],
+      "dogru_cumle": "Rückblickend hätte ich wirklich mehr lernen sollen",
+      "kabul": [
+        "Rückblickend hätte ich wirklich mehr lernen sollen",
+        "Rückblickend hätte ich wirklich mehr lernen müssen",
+        "Rückblickend hätte ich wirklich mehr arbeiten sollen",
+        "Rückblickend hätte ich wirklich mehr arbeiten müssen"
+      ]
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | Gelecekte bir noktada",
+      "hedef_tr": "Gelecek yıl bu zamana kadar kitabımı bitirmiş olacağım.",
+      "neden": "Gelecekte bir noktaya kadar bitmiş olacak iş Futur II ile: werde … geschrieben haben.",
+      "merkez": "Bis nächstes Jahr um diese Zeit werde ich",
+      "gizli_yaprak": "mein Buch fertig geschrieben haben",
+      "yapraklar": [
+        "meinen Abschluss gemacht haben",
+        "umgezogen sein",
+        "meinen Kredit abbezahlt haben",
+        "Spanisch gelernt haben",
+        "genug Geld gespart haben",
+        "einen Marathon gelaufen sein",
+        "meine eigene Firma gegründet haben"
+      ],
+      "dogru_cumle": "Bis nächstes Jahr um diese Zeit werde ich mein Buch fertig geschrieben haben",
+      "kabul": [
+        "Bis nächstes Jahr um diese Zeit werde ich mein Buch fertig geschrieben haben",
+        "Bis nächstes Jahr um diese Zeit werde ich mein Buch beendet haben"
+      ],
+      "konusma_dili": "de-DE"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 04 | Devrik yapı ile vurgu",
+      "hedef_tr": "Masaya oturur oturmaz telefon çaldı.",
+      "neden": "'Kaum …, als' yapısında ani olay Präteritum ile gelir ve als'lı cümlede fiil sondadır: als das Telefon klingelte.",
+      "merkez": "Kaum hatten wir uns an den Tisch gesetzt, als",
+      "secenekler": [
+        "klingelte das Telefon",
+        "das Telefon klingelt",
+        "das Telefon klingelte",
+        "das Telefon klingele",
+        "das Telefon wird klingeln",
+        "das Telefon klingeln",
+        "das Telefon geklingelt",
+        "der Telefon klingelte"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Kaum hatten wir uns an den Tisch gesetzt, als das Telefon klingelte",
+      "kaynak_cumle": "Kaum hatten wir uns an den Tisch gesetzt, als das Telefon klingelte"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Devrik yapı ile vurgu",
+      "hedef_tr": "Hayatım boyunca hiç bu kadar güzel bir gün batımı görmedim.",
+      "neden": "Vurgulu başlangıç (Noch nie …) fiili ikinci sıraya çeker: habe ich; Partizip en sonda: gesehen.",
+      "merkez": "Noch nie in meinem ganzen Leben habe ich so … gesehen",
+      "gizli_yaprak": "einen schönen Sonnenuntergang",
+      "yapraklar": [
+        "ein schreckliches Chaos",
+        "eine riesige Menschenmenge",
+        "eine nette Geste",
+        "einen dummen Fehler",
+        "eine brillante Leistung",
+        "ein chaotisches Meeting",
+        "ein großzügiges Angebot"
+      ],
+      "dogru_cumle": "Noch nie in meinem ganzen Leben habe ich so einen schönen Sonnenuntergang gesehen",
+      "kabul": [
+        "Noch nie in meinem ganzen Leben habe ich so einen schönen Sonnenuntergang gesehen",
+        "Noch nie in meinem Leben habe ich so einen schönen Sonnenuntergang gesehen",
+        "Ich habe noch nie in meinem Leben so einen schönen Sonnenuntergang gesehen"
+      ]
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 65 | Profesyonel iletişim",
+      "hedef_tr": "Cuma günü evden çalışmanın mümkün olup olmadığını merak ediyordum.",
+      "neden": "Kibar, resmî rica: ob es möglich wäre, … zu + mastar.",
+      "merkez": "Ich wollte fragen, ob es vielleicht möglich wäre,",
+      "gizli_yaprak": "am Freitag von zu Hause aus zu arbeiten",
+      "yapraklar": [
+        "das Meeting zu verschieben",
+        "eine Fristverlängerung zu bekommen",
+        "mit dem Vorgesetzten zu sprechen",
+        "das Zimmer zu wechseln",
+        "in Raten zu zahlen",
+        "heute etwas früher zu gehen",
+        "den vollen Betrag zurückzubekommen"
+      ],
+      "dogru_cumle": "Ich wollte fragen, ob es vielleicht möglich wäre, am Freitag von zu Hause aus zu arbeiten",
+      "kabul": [
+        "Ich wollte fragen, ob es vielleicht möglich wäre, am Freitag von zu Hause aus zu arbeiten",
+        "Ich wollte fragen, ob es vielleicht möglich wäre, am Freitag von zu Hause zu arbeiten",
+        "Ich wollte fragen, ob es vielleicht möglich wäre, am Freitag im Homeoffice zu arbeiten"
+      ],
+      "konusma_dili": "de-DE"
+    }
+  ]
+}

@@ -194,7 +194,7 @@ describe("Zorlandıklarım", () => {
 
   it(`z en fazla ${ZORLUK_AZAMI} kayıt; önce listeden çıkmış en eskiler atılır`, () => {
     const ids = Array.from({ length: ZORLUK_AZAMI + 10 }, (_, i) => `w-${i}`);
-    const s = zorlukYeniHata({}, ids, "m", 1);
+    const s = zorlukYeniHata({} as SinavIlerlemesi, ids, "m", 1);
     expect(Object.keys(s.z!)).toHaveLength(ZORLUK_AZAMI);
   });
 });

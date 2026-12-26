@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
+import { cicekDurumu, type CicekPuanlari, type PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { anlam, kategoride, type Kategori, type KelimeSozlugu, type SozlukKelimesi } from "./sozluk";
 
 /**
@@ -153,8 +154,12 @@ export type AltFiltre = (typeof ALT_FILTRELER)[number];
 /** Tekrar zamanı gelmiş mi (hiç tekrar edilmediyse öğrenildiği günün ertesi). */
 export const tekrarZamani = (g: Giris, bugun: number): boolean => (g.r ? g.r.s : g.i + 1) <= bugun || g.d === "t";
 
-/** Zorlandığı kelime: en az 2 yanlış ve yanlış sayısı doğrudan az değil. */
-export const zorMu = (g: Giris): boolean => !!g.r && g.r.y >= 2 && g.r.y >= g.r.d;
+/**
+ * Zorlandığı kelime: tekrarda bir kez bile yanlış bilindiyse girer (yanlış kutuyu 0'a indirir);
+ * sonra art arda 2 kez doğru bilinince (kutu ≥ 2) ya da "Öğrendim" işaretlenince çıkar.
+ */
+export const ZOR_CIKIS_KUTUSU = 2;
+export const zorMu = (g: Giris): boolean => !!g.r && g.r.y >= 1 && g.r.k < ZOR_CIKIS_KUTUSU;
 
 export function altFiltrede(g: Giris, f: AltFiltre, bugun: number): boolean {
   switch (f) {
@@ -226,4 +231,46 @@ export function tamamlananCicekler(
     }),
   );
   return o;
+}
+
+/**
+ * Kelimeleri Kelime Bahçem'e geçen çiçekler: çiçek açınca (her becerinin yarısı ya da %70 puan,
+ * bkz. `cicekDurumu`) ya da 8 yaprağın hepsi tamamlanınca. Gün: çiçeğin en son sulandığı gün
+ * (tarihi bilinmeyen kayıtlarda `bugun`).
+ */
+export function bahceyeGirenCicekler(
+  paket: Pick<PaketIskeleti, "seviyeler">,
+  ilerleme: { done: Record<string, true | number>; puan?: CicekPuanlari },
+  bugun: number,
+  secenek: PuanSecenegi = {},
+): { id: string; gun: number }[] {
+  const tamam = new Map(tamamlananCicekler(paket, ilerleme.done, bugun).map((c) => [c.id, c.gun]));
+  const o: { id: string; gun: number }[] = [];
+  paket.seviyeler.forEach((s, lv) =>
+    s.kaliplar.forEach((p, k) => {
+      const id = `${lv}-${k}`;
+      const t = tamam.get(id);
+      if (t !== undefined) return void o.push({ id, gun: t });
+      if (!cicekDurumu(ilerleme.puan, lv, p, secenek).acti) return;
+      let gun = 0;
+      for (const oge of p.ogeler) {
+        const v = ilerleme.done[ilerlemeAnahtari(lv, p, oge)];
+        if (typeof v === "number" && v >= 10_000) gun = Math.max(gun, v);
+      }
+      o.push({ id, gun: gun ? Math.min(gun, bugun) : bugun });
+    }),
+  );
+  return o;
+}
+
+/** Bugün ve Bahçe kartları için: bahçedeki kelime sayısı, bugün tekrar zamanı gelenler, yarın eklenecekler. */
+export function tazeleOzeti(bahce: KelimeBahcesi, bugun: number): { toplam: number; tekrar: number; yarin: number } {
+  let tekrar = 0;
+  let yarin = 0;
+  const girisler = Object.values(bahce);
+  for (const g of girisler) {
+    if (tekrarZamani(g, bugun)) tekrar++;
+    else if (tekrarZamani(g, bugun + 1)) yarin++;
+  }
+  return { toplam: girisler.length, tekrar, yarin };
 }

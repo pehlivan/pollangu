@@ -15,7 +15,9 @@ import {
   getDocs,
   collection,
   setDoc,
+  serverTimestamp,
   setLogLevel,
+  Timestamp,
   updateDoc,
 } from "firebase/firestore";
 
@@ -159,6 +161,15 @@ describe("platformun bulut eşitlemesi", () => {
     const yaz = (kurslar: unknown) => setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, kurslar });
     await assertFails(yaz("es"));
     await assertFails(yaz(Object.fromEntries(["a", "b", "c", "d", "e", "f", "g", "h", "i"].map((d) => [d, {}]))));
+  });
+
+  it("Ormana gir yapılan kurslar (orman) yazılır; liste değilse ya da 16'dan uzunsa reddedilir", async () => {
+    await assertSucceeds(
+      setDoc(doc(db("ayse"), "users/ayse"), bulutBelgesi({ ...bosKayit(), orman: ["tr-en", "en-tr"] })),
+    );
+    const yaz = (orman: unknown) => setDoc(doc(db("ayse"), "users/ayse"), { xp: 1, done: {}, orman });
+    await assertFails(yaz("tr-en"));
+    await assertFails(yaz(Array.from({ length: 17 }, (_, i) => `tr-${i}`)));
   });
 
   it("çiçek beceri puanları (puan) yazılır; harita değilse reddedilir", async () => {
@@ -363,6 +374,45 @@ describe("users/{uid}/sinav/yds (YDS Bahçesi ilerlemesi)", () => {
   });
 });
 
+describe("users/{uid}/sinav/toefl (TOEFL Bahçesi ilerlemesi)", () => {
+  const yol = "users/ayse/sinav/toefl";
+  const toefl = {
+    p: { "0|Parça 1|This process is known as": "22222222........" },
+    d: { "0|Parça 1|This process is known as swarming.": 20444 },
+    b: { "1": 20444 },
+    t: "2026-12-22",
+    z: { "t-f01": { g: 20444, d: 0, k: "o" } },
+    g: { "1": { o: "BCA-D", l: "AB", k: 20444, y: 20444, s: "101110111", r: "1111011111", t: 20444, w: [3.5, 4] } },
+  };
+
+  it("sahibi yazar, okur ve siler; YDS belgesi ayrı kalır", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), toefl));
+    await assertSucceeds(getDoc(doc(db("ayse"), yol)));
+    await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { c: {} }));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), yol)));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), toefl));
+    await assertFails(getDoc(doc(db("mehmet"), yol)));
+    await assertFails(setDoc(doc(db("mehmet"), yol), toefl));
+    await assertFails(getDoc(doc(db(), yol)));
+  });
+
+  it("bilinmeyen alan, YDS'nin c alanı, yanlış tür ve sınır aşımı reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), yol), { ...toefl, xp: 10 }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { c: { "1": "A1" } }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { g: "x" }));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/yds"), { g: {} }));
+    const g: Record<string, unknown> = {};
+    for (let i = 1; i <= 31; i++) g[String(i)] = { t: 1 };
+    await assertFails(setDoc(doc(db("ayse"), yol), { g }));
+    const d: Record<string, number> = {};
+    for (let i = 0; i < 501; i++) d[`k${i}`] = 1;
+    await assertFails(setDoc(doc(db("ayse"), yol), { d }));
+  });
+});
+
 describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
   it("sahibi yazar, okur ve siler", async () => {
     await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "doktor", g: false }));
@@ -430,6 +480,39 @@ describe("users/{uid}/bildirim (web push abonelikleri)", () => {
 
   it("aboneler istemciden listelenemez", async () => {
     await assertFails(getDocs(collection(db("ayse"), "users/mehmet/bildirim")));
+  });
+});
+
+describe("users/{uid}/izin/eposta (duyuru e-postası onayı)", () => {
+  const izin = (uid = "ayse") => `users/${uid}/izin/eposta`;
+  const zaman = () => serverTimestamp();
+
+  it("sahibi onay verir, geri alır, yeniden verir ve okur; zamanlar sunucu zamanı", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }, { merge: true }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: false, g: zaman() }, { merge: true }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }, { merge: true }));
+    await assertSucceeds(getDoc(doc(db("ayse"), izin())));
+  });
+
+  it("istemcinin uydurduğu zaman ve öbür zamanı değiştirmek reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: Timestamp.fromMillis(1) }));
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman(), g: zaman() }));
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }));
+    await assertFails(
+      setDoc(doc(db("ayse"), izin()), { o: false, g: zaman(), a: Timestamp.fromMillis(1) }, { merge: true }),
+    );
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: "evet", a: zaman() }));
+    await assertFails(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman(), x: 1 }, { merge: true }));
+  });
+
+  it("başkası okuyamaz/yazamaz, silinemez, başka belge adı ve listeleme yok", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), izin()), { o: true, a: zaman() }));
+    await assertFails(getDoc(doc(db("mehmet"), izin())));
+    await assertFails(setDoc(doc(db("mehmet"), izin()), { o: false, g: zaman() }));
+    await assertFails(getDoc(doc(db(), izin())));
+    await assertFails(deleteDoc(doc(db("ayse"), izin())));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/izin/baska"), { o: true, a: zaman() }));
+    await assertFails(getDocs(collection(db("ayse"), "users/mehmet/izin")));
   });
 });
 

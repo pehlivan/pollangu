@@ -98,7 +98,8 @@ describe("slug", () => {
 
 describe("yayındaki kalıp adresleri", () => {
   it("her paketin adres dosyası paketle eşit ve sağlam (değilse: npm run kalip:adres)", () => {
-    for (const [cift, paket] of Object.entries(PAKETLER)) {
+    // Kalıp sayfaları Türkçe konuşanlar için (tr>…); İngilizce → Türkçe kursunun sayfası yok.
+    for (const [cift, paket] of Object.entries(PAKETLER).filter(([c]) => c.startsWith("tr>"))) {
       const dosya = KALIP_ADRESLERI[paket.hedefDil];
       expect(dosya, cift).toBeTruthy();
       expect(adresSorunlari(paket, dosya!), cift).toEqual([]);
@@ -126,7 +127,7 @@ describe("yayındaki kalıp adresleri", () => {
   });
 
   it("her yayındaki sayfa dizine eklenecek kadar dolu", () => {
-    for (const paket of Object.values(PAKETLER))
+    for (const paket of Object.values(PAKETLER).filter((p) => p.kaynakDil === "tr"))
       for (const s of kalipSayfalari(paket, KALIP_ADRESLERI[paket.hedefDil]!))
         expect(kalipSayfasiMetni({ ad: "X" }, s).dizinle, `${paket.hedefDil} ${s.slug}`).toBe(true);
   });

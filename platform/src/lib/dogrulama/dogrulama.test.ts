@@ -57,7 +57,9 @@ describe("profil", () => {
     expect(yasKontrol("")).toBeNull();
     expect(yasKontrol("22")).toBeNull();
     for (const a of ["yirmi", "22a", "2.5", "-3", "1e2"]) expect(yasKontrol(a), a).toMatch(/rakamla/);
-    expect(yasKontrol("2")).toMatch(/arasında/);
+    expect(yasKontrol("13")).toBeNull();
+    expect(yasKontrol("2")).toMatch(/13 yaş ve üzeri/);
+    expect(yasKontrol("12")).toMatch(/13 yaşından küçüksen/);
     expect(yasKontrol("130")).toMatch(/arasında/);
   });
 
@@ -72,9 +74,9 @@ describe("profil", () => {
   });
 
   it("geçerli profili temizleyip döner, hataları alan alan verir", () => {
-    expect(profilKontrol({ u: "  Ayşe   Nur ", a: " 07 ", j: " Öğrenci " })).toEqual({
+    expect(profilKontrol({ u: "  Ayşe   Nur ", a: " 017 ", j: " Öğrenci " })).toEqual({
       tamam: true,
-      profil: { u: "Ayşe Nur", a: "7", j: "Öğrenci" },
+      profil: { u: "Ayşe Nur", a: "17", j: "Öğrenci" },
     });
     expect(profilKontrol({ u: "Ali" })).toEqual({ tamam: true, profil: { u: "Ali" } });
     const r = profilKontrol({ u: "ff", a: "yaş", j: "11" });

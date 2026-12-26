@@ -6,11 +6,13 @@ import { YaprakDugme } from "./YaprakDugme";
 
 /* Tanıtım sayfası ile dil sayfalarının ortak parçaları (üst bar, alt bilgi, başlık, çimen). */
 
-export function Marka() {
+export function Marka({ koyuZemin = false }: { koyuZemin?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label="Pollangu ana sayfa">
-      <Image src="/img/cicek-logo.webp" alt="" width={30} height={48} className="h-10 w-auto" />
-      <span className="font-marka text-[2rem] leading-none text-white">pollangu</span>
+      <Image src="/img/cicek-maskot.svg" alt="" width={40} height={40} className="h-10 w-10" unoptimized />
+      <span className={`font-marka text-[2rem] leading-none ${koyuZemin ? "text-white" : "text-murekkep"}`}>
+        pollangu
+      </span>
     </Link>
   );
 }
@@ -34,7 +36,7 @@ export function UstBar({
     <header className="ustbar">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Marka />
-        <div className="hidden items-center gap-8 font-marka text-lg tracking-wide text-white/85 md:flex">
+        <div className="hidden items-center gap-8 font-marka text-lg tracking-wide text-murekkep2 md:flex">
           {baglantilar.map(([href, ad]) => (
             <a key={href} href={href}>
               {ad}
@@ -42,7 +44,7 @@ export function UstBar({
           ))}
         </div>
         <div className="flex items-center gap-4">
-          <Link href="/giris" className="hidden font-marka text-lg text-white/90 hover:text-white sm:block">
+          <Link href="/giris" className="hidden font-marka text-lg text-murekkep2 hover:text-pembe sm:block">
             Giriş yap
           </Link>
           <YaprakDugme href={baslaAdres} kucuk>
@@ -63,24 +65,12 @@ export function Cimen() {
   );
 }
 
-export function Baslik({
-  ust,
-  baslik,
-  alt,
-  koyu = false,
-}: {
-  ust: string;
-  baslik: string;
-  alt?: string;
-  koyu?: boolean;
-}) {
+export function Baslik({ ust, baslik, alt }: { ust: string; baslik: string; alt?: string }) {
   return (
     <div className="mx-auto max-w-2xl text-center" data-belir>
-      <p className={`font-marka text-xl tracking-wide ${koyu ? "text-pembe" : "text-krem"}`}>{ust}</p>
-      <h2 className={`mt-1 font-marka text-5xl leading-none sm:text-6xl ${koyu ? "text-teal" : "text-white"}`}>
-        {baslik}
-      </h2>
-      {alt && <p className={`mt-4 text-lg ${koyu ? "text-teal-koyu" : "text-white/80"}`}>{alt}</p>}
+      <p className={"font-marka text-xl tracking-wide text-pembe"}>{ust}</p>
+      <h2 className={"mt-1 font-marka text-5xl leading-none text-murekkep sm:text-6xl"}>{baslik}</h2>
+      {alt && <p className={"mt-4 text-lg text-murekkep2"}>{alt}</p>}
     </div>
   );
 }
@@ -102,7 +92,7 @@ export function AltBilgi() {
     <footer className="altbilgi">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <Marka />
+          <Marka koyuZemin />
           <p className="mt-3 max-w-sm text-white/70">Çiçek Yöntemi ile ücretsiz dil öğren. Learn Naturally.</p>
         </div>
         <div>

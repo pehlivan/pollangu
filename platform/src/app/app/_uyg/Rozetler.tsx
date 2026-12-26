@@ -1,5 +1,6 @@
 "use client";
 
+import { tx, yerel } from "@/lib/arayuz/dil";
 import { useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { rozetBul, rozetGorseli } from "@/lib/rozet/rozet";
@@ -15,8 +16,8 @@ import { aniOku, rozetAniAnahtari, type Ani } from "@/lib/rozet/ani";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 
 const tarihYaz = (t: string) =>
-  new Date(`${t}T12:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-const sayiYaz = (n: number) => n.toLocaleString("tr-TR");
+  new Date(`${t}T12:00:00`).toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" });
+const sayiYaz = (n: number) => n.toLocaleString(yerel());
 
 /** Rozet görseli (SVG, 64–96 px). Kilitliyse gri sürüm. */
 function RozetResmi({ id, kilitli, boyut }: { id: string; kilitli?: boolean; boyut: number }) {
@@ -33,12 +34,12 @@ export function RozetlerKarti({ kayit, onAc }: { kayit: Kayit; onAc: () => void 
         🏅
       </span>
       <span>
-        <small>BADGES</small>
-        <b>Rozetler</b>
+        <small>{tx("BADGES")}</small>
+        <b>{tx("Rozetler")}</b>
       </span>
       <span className="kb-profil-say">
         <b>{kazanilanSayisi(kayit.rozet, kayit.lang || "en")}</b>
-        <small>rozet</small>
+        <small>{tx("rozet")}</small>
       </span>
     </button>
   );
@@ -51,23 +52,23 @@ export function Rozetler({ paket, kayit, onGeri }: { paket: PaketIskeleti; kayit
   return (
     <div className="rz" data-testid="rozetler">
       <div className="kb-ust">
-        <button className="kb-geri" onClick={onGeri} aria-label="Profile dön">
+        <button className="kb-geri" onClick={onGeri} aria-label={tx("Profile dön")}>
           ←
         </button>
         <div className="kb-baslik">
-          <small>BADGES</small>
-          <h2>Rozetler</h2>
+          <small>{tx("BADGES")}</small>
+          <h2>{tx("Rozetler")}</h2>
         </div>
         <div className="kb-ozet">
           <span className="kb-say">
             <b data-testid="rozet-toplam">{kazanilanSayisi(kayit.rozet, kayit.lang || "en")}</b>
-            <small>kazanılan</small>
+            <small>{tx("kazanılan")}</small>
           </span>
         </div>
       </div>
       {gruplar.map((g) => (
         <section key={g.ad} className="rz-grup">
-          <h3>{g.ad}</h3>
+          <h3>{tx(g.ad)}</h3>
           <div className="rz-izgara">
             {g.ogeler.map((o) => {
               const kilitli = !o.sayi;
@@ -77,14 +78,14 @@ export function Rozetler({ paket, kayit, onGeri }: { paket: PaketIskeleti; kayit
                   className={`rz-oge${kilitli ? " kilitli" : ""}`}
                   onClick={() => setSecili(o)}
                   data-testid={`rozet-${o.rozet.id}`}
-                  aria-label={`${o.rozet.name}${kilitli ? " (kilitli)" : ""}`}
+                  aria-label={`${tx(o.rozet.name)}${kilitli ? tx(" (kilitli)") : ""}`}
                 >
                   <span className="rz-resim">
                     <RozetResmi id={o.gorsel} kilitli={kilitli} boyut={80} />
                     {o.sayi > 1 && <i className="rz-sayi">×{o.sayi}</i>}
                   </span>
-                  <b>{o.baslik}</b>
-                  {o.rozet.stages && o.kademe > 0 && <small>{o.rozet.name}</small>}
+                  <b>{tx(o.baslik)}</b>
+                  {o.rozet.stages && o.kademe > 0 && <small>{tx(o.rozet.name)}</small>}
                   {o.ilerleme && (
                     <span className="rz-cubuk" title={`${sayiYaz(o.ilerleme.simdi)} / ${sayiYaz(o.ilerleme.hedef)}`}>
                       <i style={{ width: `${(o.ilerleme.simdi / o.ilerleme.hedef) * 100}%` }} />
@@ -112,17 +113,18 @@ function RozetAyrinti({ oge, ani, onKapat }: { oge: VitrinOgesi; ani: Ani | null
   const kilitli = !oge.sayi;
   return (
     <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && onKapat()}>
-      <div className="mc rz-mc" role="dialog" aria-modal="true" aria-label={b.name}>
+      <div className="mc rz-mc" role="dialog" aria-modal="true" aria-label={tx(b.name)}>
         <RozetResmi id={oge.gorsel} kilitli={kilitli} boyut={96} />
-        <h2>{oge.baslik}</h2>
+        <h2>{tx(oge.baslik)}</h2>
         {b.stages && oge.kademe > 0 && (
           <p className="rz-kademe">
-            {b.name} · {oge.kademe}/{b.stages.length}. kademe
+            {tx(b.name)} · {oge.kademe}/{b.stages.length}
+            {tx(". kademe")}
           </p>
         )}
-        <p>{b.desc}</p>
+        <p>{tx(b.desc)}</p>
         <p className="rz-kural">
-          <b>Nasıl kazanılır:</b> {b.ruleText}
+          <b>{tx("Nasıl kazanılır:")}</b> {tx(b.ruleText)}
         </p>
         {oge.ilerleme && (
           <>
@@ -136,13 +138,13 @@ function RozetAyrinti({ oge, ani, onKapat }: { oge: VitrinOgesi; ani: Ani | null
         )}
         <p className="rz-tarih">
           {oge.tarih
-            ? `${oge.sayi > 1 ? `${oge.sayi} kez kazandın · son: ` : "Kazandığın gün: "}${tarihYaz(oge.tarih)}`
-            : "Henüz kazanılmadı"}
+            ? `${oge.sayi > 1 ? tx("{sayi} kez kazandın · son: ", { sayi: oge.sayi }) : tx("Kazandığın gün: ")}${tarihYaz(oge.tarih)}`
+            : tx("Henüz kazanılmadı")}
         </p>
         {ani && <AniSatiri ani={ani} />}
         {!kilitli && <PaylasDugmesi kart={() => rozetKarti(oge.gorsel)} />}
         <button className="btn" onClick={onKapat}>
-          Tamam
+          {tx("Tamam")}
         </button>
       </div>
     </div>
@@ -171,21 +173,22 @@ export function RozetKutlama() {
   const kademe = Number(id.split("@")[1]) || 0;
   return (
     <div className="uyg-modal rz-kutlama" data-testid="rozet-kutlama">
-      <div className="mc rz-mc" role="dialog" aria-modal="true" aria-label="Yeni rozet">
-        <small className="rz-yeni">YENİ ROZET</small>
+      <div className="mc rz-mc" role="dialog" aria-modal="true" aria-label={tx("Yeni rozet")}>
+        <small className="rz-yeni">{tx("YENİ ROZET")}</small>
         <span className="rz-parilti">
           <RozetResmi id={id} boyut={96} />
         </span>
         <h2>{kutlamaBasligi(id)}</h2>
         {b.stages && kademe > 0 && (
           <p className="rz-kademe">
-            {b.name} · {kademe}/{b.stages.length}. kademe
+            {tx(b.name)} · {kademe}/{b.stages.length}
+            {tx(". kademe")}
           </p>
         )}
-        <p>{b.desc}</p>
+        <p>{tx(b.desc)}</p>
         <PaylasDugmesi kart={() => rozetKarti(id)} />
         <button className="btn" onClick={kutlamaKapat} autoFocus>
-          {sira.length > 1 ? "Sıradaki rozet" : "Devam"}
+          {sira.length > 1 ? tx("Sıradaki rozet") : tx("Devam")}
         </button>
       </div>
     </div>
@@ -206,31 +209,33 @@ export function OzetKarti({ ozet, onKapat }: { ozet: DonemOzeti; onKapat: () => 
   return (
     <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && kapat()} data-testid="ozet-karti">
       <div className="mc rz-ozet" role="dialog" aria-modal="true" aria-label={ozet.baslik}>
-        <small className="rz-yeni">{ozet.tur === "ay" ? "AYLIK ÖZET" : "HAFTALIK ÖZET"}</small>
+        <small className="rz-yeni">{ozet.tur === "ay" ? tx("AYLIK ÖZET") : tx("HAFTALIK ÖZET")}</small>
         <h2>{ozet.baslik}</h2>
         <p className="rz-kademe">{ozet.aralik}</p>
         <div className="rz-ozet-sayilar">
           <div>
             <b data-testid="ozet-rozet">{sayiYaz(ozet.rozetSayisi)}</b>
-            rozet
+            {tx("rozet")}
           </div>
           <div>
             <b>{sayiYaz(ozet.cicek)}</b>
-            çiçek 🌸
+            {tx("çiçek 🌸")}
           </div>
           <div>
             <b>{sayiYaz(ozet.gunes)}</b>
-            güneş ☀️
+            {tx("güneş ☀️")}
           </div>
           <div>
             <b data-testid="ozet-sira">{ozet.enIyiSira ? `${ozet.enIyiSira.sira}.` : "–"}</b>
-            {ozet.enIyiSira ? `ligde en iyi sıra (${ozet.enIyiSira.oyuncu} kişi)` : "ligde sıra yok"}
+            {ozet.enIyiSira
+              ? tx("ligde en iyi sıra ({oyuncu} kişi)", { oyuncu: ozet.enIyiSira.oyuncu })
+              : tx("ligde sıra yok")}
           </div>
         </div>
         {ozet.rozetler.length > 0 && (
           <div className="rz-ozet-rozetler">
             {ozet.rozetler.map((id, i) => (
-              <span key={`${id}-${i}`} title={rozetBul(id)?.name}>
+              <span key={`${id}-${i}`} title={tx(rozetBul(id)?.name ?? "")}>
                 <RozetResmi id={id} boyut={52} />
               </span>
             ))}
@@ -238,12 +243,13 @@ export function OzetKarti({ ozet, onKapat }: { ozet: DonemOzeti; onKapat: () => 
         )}
         {ozet.siradaki && (
           <p className="rz-kural" data-testid="ozet-siradaki">
-            <b>Sıradaki rozet:</b> {ozet.siradaki.ad} · {sayiYaz(ozet.siradaki.kalan)} {ozet.siradaki.birim} kaldı
+            <b>{tx("Sıradaki rozet:")}</b> {ozet.siradaki.ad} · {sayiYaz(ozet.siradaki.kalan)} {tx(ozet.siradaki.birim)}{" "}
+            {tx("kaldı")}
           </p>
         )}
         <PaylasDugmesi kart={() => ozetKarti(ozet)} />
         <button className="btn" onClick={kapat} autoFocus>
-          Devam
+          {tx("Devam")}
         </button>
       </div>
     </div>

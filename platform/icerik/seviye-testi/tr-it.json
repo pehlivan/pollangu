@@ -1,0 +1,383 @@
+{
+  "dil": "İtalyanca",
+  "kod": "it",
+  "konusma_dili": "it-IT",
+  "soru_sayisi": 15,
+  "acilma_kurali": "Bir seviyenin 3 sorusundan en az 2'si doğru ve en az biri yazma ya da konuşma.",
+  "sorular": [
+    {
+      "no": 1,
+      "seviye": "Tohum",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 01 | Kendini tanıt: essere / stare",
+      "hedef_tr": "Bugün çok yorgunum.",
+      "neden": "Durum bildirirken essere kullanılır: sono stanco. 'Ho stanco' yanlıştır; molto sıfatla uyum yapmaz.",
+      "merkez": "Oggi",
+      "secenekler": [
+        "sono molto stanchi",
+        "è molto stanco",
+        "sono molta stanco",
+        "sei molto stanco",
+        "sto molto stanco",
+        "essere molto stanco",
+        "sono molto stanco",
+        "ho molto stanco"
+      ],
+      "dogru_index": 6,
+      "dogru_cumle": "Oggi sono molto stanco",
+      "kaynak_cumle": "Sono molto stanco oggi"
+    },
+    {
+      "no": 2,
+      "seviye": "Tohum",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Tohum (A1) · Flower 14 | Sevdiklerin: piacere",
+      "hedef_tr": "O çikolatayı sever.",
+      "neden": "Piacere yapısında sevilen şey öznedir ve artikelle gelir: a lei piace il cioccolato (ya da le piace).",
+      "merkez": "A lei",
+      "secenekler": [
+        "la piace il cioccolato",
+        "è piace il cioccolato",
+        "piacciono il cioccolato",
+        "piace il cioccolato",
+        "piace al cioccolato",
+        "piace del cioccolato",
+        "ama il cioccolato",
+        "piace cioccolato"
+      ],
+      "dogru_index": 3,
+      "dogru_cumle": "A lei piace il cioccolato",
+      "kaynak_cumle": "A lei piace il cioccolato"
+    },
+    {
+      "no": 3,
+      "seviye": "Tohum",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Tohum (A1) · Flower 22 | Sahip olmak: avere",
+      "hedef_tr": "Arabam yok.",
+      "neden": "Olumsuzluk fiilden önce gelir: non ho la macchina.",
+      "merkez": "Non ho",
+      "gizli_yaprak": "la macchina",
+      "yapraklar": [
+        "tempo oggi",
+        "soldi",
+        "il tuo numero",
+        "la chiave",
+        "domande",
+        "fame",
+        "programmi"
+      ],
+      "dogru_cumle": "Non ho la macchina",
+      "kabul": [
+        "Non ho la macchina",
+        "Non ho una macchina",
+        "Non ho macchina",
+        "Non ho l'auto",
+        "Non ho la macchina"
+      ]
+    },
+    {
+      "no": 4,
+      "seviye": "Filiz",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 18 | Riuscire / potere",
+      "hedef_tr": "Dün gece uyuyamadım.",
+      "neden": "Riuscire passato prossimo'da essere ile çekilir ve 'a' + mastar ister: non sono riuscito a dormire.",
+      "merkez": "Non",
+      "secenekler": [
+        "sono riuscito di dormire stanotte",
+        "sono riuscito a dormito stanotte",
+        "sono riuscito dormire stanotte",
+        "riesco a dormire stanotte",
+        "ho riuscito a dormire stanotte",
+        "è riuscito a dormire stanotte",
+        "sono riuscire a dormire stanotte",
+        "sono riuscito a dormire stanotte"
+      ],
+      "dogru_index": 7,
+      "dogru_cumle": "Non sono riuscito a dormire stanotte",
+      "kaynak_cumle": "Non sono riuscito a dormire stanotte"
+    },
+    {
+      "no": 5,
+      "seviye": "Filiz",
+      "seviye_sira": 2,
+      "tur": "sec",
+      "flower": "Filiz (A2) · Flower 28 | Karşılaştırma",
+      "hedef_tr": "Erkek kardeşim benden büyük.",
+      "neden": "Kişi karşılaştırmasında più … di kullanılır, ardından vurgulu zamir gelir: di me.",
+      "merkez": "Mio fratello è",
+      "secenekler": [
+        "più grande di io",
+        "più grande che me",
+        "più grande di me",
+        "tanto grande di me",
+        "grande di me",
+        "più grande da me",
+        "il più grande di me",
+        "più grande come me"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Mio fratello è più grande di me",
+      "kaynak_cumle": "Mio fratello è più grande di me"
+    },
+    {
+      "no": 6,
+      "seviye": "Filiz",
+      "seviye_sira": 3,
+      "tur": "yaz",
+      "flower": "Filiz (A2) · Flower 25 | Eskiden: imperfetto",
+      "hedef_tr": "Eskiden sigara içerdim.",
+      "neden": "Eskiden süren alışkanlık imperfetto ile anlatılır: fumavo.",
+      "merkez": "Prima",
+      "gizli_yaprak": "fumavo",
+      "yapraklar": [
+        "abitavo a Izmir",
+        "giocavo a basket",
+        "lavoravo in banca",
+        "avevo i capelli lunghi",
+        "bevevo molto caffè",
+        "andavo a scuola a piedi",
+        "odiavo il pesce"
+      ],
+      "dogru_cumle": "Prima fumavo",
+      "kabul": [
+        "Prima fumavo",
+        "Prima io fumavo",
+        "Una volta fumavo"
+      ]
+    },
+    {
+      "no": 7,
+      "seviye": "Çiçek",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Çiçek (B1) · Flower 58 | Başkalarından istemek",
+      "hedef_tr": "Düğünüme gelmeni istiyorum.",
+      "neden": "Voglio che ardından congiuntivo presente gelir: che tu venga. a + il birleşir: al.",
+      "merkez": "Voglio che tu",
+      "secenekler": [
+        "vieni a mio matrimonio",
+        "venire al mio matrimonio",
+        "venga a il mio matrimonio",
+        "verrai al mio matrimonio",
+        "vieni al mio matrimonio",
+        "venga al mio matrimonio",
+        "sei venuto al mio matrimonio",
+        "venissi al mio matrimonio"
+      ],
+      "dogru_index": 5,
+      "dogru_cumle": "Voglio che tu venga al mio matrimonio",
+      "kaynak_cumle": "Voglio che tu venga al mio matrimonio"
+    },
+    {
+      "no": 8,
+      "seviye": "Çiçek",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Çiçek (B1) · Flower 11 | Ne zamandan beri",
+      "hedef_tr": "İki saattir bekliyorum.",
+      "neden": "Süregelen eylem İtalyancada şimdiki zaman + da ile söylenir: aspetto da due ore.",
+      "merkez": "Aspetto",
+      "gizli_yaprak": "da due ore",
+      "yapraklar": [
+        "una risposta da settimane",
+        "il dottore da un'ora",
+        "l'autobus dalle otto",
+        "la tua chiamata da ieri",
+        "questo momento da anni",
+        "da troppo tempo",
+        "il pacco da una settimana"
+      ],
+      "dogru_cumle": "Aspetto da due ore",
+      "kabul": [
+        "Aspetto da due ore",
+        "Aspetto da 2 ore",
+        "Sto aspettando da due ore",
+        "Sono due ore che aspetto"
+      ]
+    },
+    {
+      "no": 9,
+      "seviye": "Çiçek",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Çiçek (B1) · Flower 68 | Hayal ve dilek",
+      "hedef_tr": "Keşke daha fazla boş vaktim olsa.",
+      "neden": "Dilek: vorrei + mastar ya da magari + congiuntivo imperfetto.",
+      "merkez": "Vorrei avere",
+      "gizli_yaprak": "più tempo libero",
+      "yapraklar": [
+        "una casa più grande",
+        "un fratello",
+        "il tuo numero",
+        "la macchina adesso",
+        "più pazienza",
+        "un giardino",
+        "una risposta per te"
+      ],
+      "dogru_cumle": "Vorrei avere più tempo libero",
+      "kabul": [
+        "Vorrei avere più tempo libero",
+        "Vorrei avere più tempo",
+        "Magari avessi più tempo libero"
+      ],
+      "konusma_dili": "it-IT"
+    },
+    {
+      "no": 10,
+      "seviye": "Ağaç",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Ağaç (B2) · Flower 01 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Sorunu daha önce bilseydim herkesi uyarırdım.",
+      "neden": "Geçmişe dair gerçek dışı koşulun sonucu condizionale passato ile: avrei + participio.",
+      "merkez": "Se avessi saputo prima del problema,",
+      "secenekler": [
+        "sarei avvisato tutti",
+        "ho avvisato tutti",
+        "avessi avvisato tutti",
+        "avrei avvisare tutti",
+        "avrei avvisato tutti",
+        "avrebbe avvisato tutti",
+        "avrò avvisato tutti",
+        "avevo avvisato tutti"
+      ],
+      "dogru_index": 4,
+      "dogru_cumle": "Se avessi saputo prima del problema, avrei avvisato tutti",
+      "kaynak_cumle": "Se avessi saputo prima del problema, avrei avvisato tutti"
+    },
+    {
+      "no": 11,
+      "seviye": "Ağaç",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Ağaç (B2) · Flower 05 | Geçmişe dönüp bakmak",
+      "hedef_tr": "Şimdi geriye dönüp bakınca gerçekten daha çok çalışmalıydım.",
+      "neden": "Geçmişe dair pişmanlık: avrei dovuto + mastar.",
+      "merkez": "Ripensandoci adesso, avrei proprio dovuto",
+      "gizli_yaprak": "studiare di più",
+      "yapraklar": [
+        "ascoltarti",
+        "risparmiare di più",
+        "dire di no",
+        "chiedere aiuto",
+        "chiamarla",
+        "accettare quel lavoro",
+        "fidarmi del mio istinto"
+      ],
+      "dogru_cumle": "Ripensandoci adesso, avrei proprio dovuto studiare di più",
+      "kabul": [
+        "Ripensandoci adesso, avrei proprio dovuto studiare di più",
+        "Ripensandoci adesso, avrei proprio dovuto lavorare di più"
+      ]
+    },
+    {
+      "no": 12,
+      "seviye": "Ağaç",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Ağaç (B2) · Flower 17 | Gelecekte bir noktada",
+      "hedef_tr": "Seneye bu zamanlar kitabımı bitirmiş olacağım.",
+      "neden": "Gelecekte bir noktaya kadar bitmiş olacak iş futuro anteriore ile: avrò finito.",
+      "merkez": "A quest'ora l'anno prossimo avrò",
+      "gizli_yaprak": "finito il mio libro",
+      "yapraklar": [
+        "estinto il prestito",
+        "imparato lo spagnolo",
+        "risparmiato abbastanza soldi",
+        "corso una maratona",
+        "aperto la mia azienda",
+        "cambiato casa",
+        "trovato un nuovo lavoro"
+      ],
+      "dogru_cumle": "A quest'ora l'anno prossimo avrò finito il mio libro",
+      "kabul": [
+        "A quest'ora l'anno prossimo avrò finito il mio libro",
+        "A quest'ora l'anno prossimo avrò finito il libro",
+        "A quest'ora l'anno prossimo avrò terminato il mio libro"
+      ],
+      "konusma_dili": "it-IT"
+    },
+    {
+      "no": 13,
+      "seviye": "Orman",
+      "seviye_sira": 1,
+      "tur": "sec",
+      "flower": "Orman (C1) · Flower 05 | Öne alma ile vurgu",
+      "hedef_tr": "Gözlerimi kapatır kapatmaz alarm çaldı.",
+      "neden": "Anlatıdaki ani olay ana cümleyle aynı zamanda, passato remoto ile gelir: suonò. 'Sveglia' dişil isimdir.",
+      "merkez": "Chiusi appena gli occhi, e subito",
+      "secenekler": [
+        "fu suonata la sveglia",
+        "suona la sveglia",
+        "suonò la sveglia",
+        "suonò il sveglia",
+        "suoni la sveglia",
+        "suonerà la sveglia",
+        "suonato la sveglia",
+        "suonerebbe la sveglia"
+      ],
+      "dogru_index": 2,
+      "dogru_cumle": "Chiusi appena gli occhi, e subito suonò la sveglia",
+      "kaynak_cumle": "Chiusi appena gli occhi, e subito suonò la sveglia"
+    },
+    {
+      "no": 14,
+      "seviye": "Orman",
+      "seviye_sira": 2,
+      "tur": "yaz",
+      "flower": "Orman (C1) · Flower 03 | Öne alma ile vurgu",
+      "hedef_tr": "Hayatım boyunca hiç böyle güzel bir gün batımı görmedim.",
+      "neden": "Vurgulu başlangıç: 'Mai in vita mia' başa gelince 'non' kullanılmaz. 'Bu kadar güzel' = così bello.",
+      "merkez": "Mai in vita mia ho visto",
+      "gizli_yaprak": "un tramonto così bello",
+      "yapraklar": [
+        "un disastro simile",
+        "una folla così grande",
+        "un gesto così gentile",
+        "un errore così stupido",
+        "un'esibizione così straordinaria",
+        "una riunione così caotica",
+        "un'offerta così generosa"
+      ],
+      "dogru_cumle": "Mai in vita mia ho visto un tramonto così bello",
+      "kabul": [
+        "Mai in vita mia ho visto un tramonto così bello",
+        "Mai in vita mia ho visto un tramonto tanto bello",
+        "Mai in vita mia ho visto un così bel tramonto"
+      ]
+    },
+    {
+      "no": 15,
+      "seviye": "Orman",
+      "seviye_sira": 3,
+      "tur": "konus",
+      "flower": "Orman (C1) · Flower 66 | Profesyonel iletişim",
+      "hedef_tr": "Cuma günü evden çalışmanın mümkün olup olmadığını merak ediyordum.",
+      "neden": "Kibar, resmî rica: mi chiedevo se fosse possibile + mastar (congiuntivo imperfetto).",
+      "merkez": "Mi chiedevo se fosse possibile",
+      "gizli_yaprak": "lavorare da casa venerdì",
+      "yapraklar": [
+        "spostare la riunione",
+        "avere una proroga",
+        "parlare con il responsabile",
+        "cambiare camera",
+        "pagare a rate",
+        "uscire un po' prima",
+        "avere un rimborso completo"
+      ],
+      "dogru_cumle": "Mi chiedevo se fosse possibile lavorare da casa venerdì",
+      "kabul": [
+        "Mi chiedevo se fosse possibile lavorare da casa venerdì",
+        "Mi chiedevo se fosse possibile lavorare da casa questo venerdì",
+        "Mi chiedevo se fosse possibile lavorare da remoto venerdì"
+      ],
+      "konusma_dili": "it-IT"
+    }
+  ]
+}

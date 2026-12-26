@@ -15,7 +15,7 @@ export function silmeOnayiGecerli(metin: string | null | undefined): boolean {
 }
 
 /** Sunucuda silinen kullanıcı belgeleri: `users/{uid}` ve bütün alt koleksiyonları (özyinelemeli). */
-export const SILINEN_ALT_KOLEKSIYONLAR = ["istat", "kelime", "rozet", "sinav", "lig", "bildirim"] as const;
+export const SILINEN_ALT_KOLEKSIYONLAR = ["istat", "kelime", "rozet", "sinav", "lig", "bildirim", "izin"] as const;
 
 /** Bu cihazda silinen yerel anahtarlar: ilerleme ve hesaba bağlı tercihler. */
 export function silinecekYerelAnahtarlar(anahtarlar: string[]): string[] {

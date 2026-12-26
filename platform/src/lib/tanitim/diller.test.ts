@@ -12,7 +12,9 @@ import {
 
 describe("tanıtım dil sayfaları", () => {
   it("yayındaki her paketin bir dil sayfası adresi var", () => {
-    for (const cift of Object.keys(PAKETLER)) expect(DIL_ADRESLERI[cift.split(">")[1]!], cift).toBeTruthy();
+    // Tanıtım sayfaları Türkçe konuşanlar içindir (tr>…); İngilizce → Türkçe tanıtımı sonra.
+    for (const cift of Object.keys(PAKETLER).filter((c) => c.startsWith("tr>")))
+      expect(DIL_ADRESLERI[cift.split(">")[1]!], cift).toBeTruthy();
   });
 
   it("hazır diller paketlerden çıkar, site sırasıyla", () => {

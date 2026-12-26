@@ -1,5 +1,7 @@
 "use client";
 
+import { arayuzDili, tx, yerel } from "@/lib/arayuz/dil";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
 import { grupBasligi, tamCumle } from "@/lib/icerik/yardimci";
@@ -17,6 +19,7 @@ import {
   tekrarZamani,
   yeniOnce,
   YENI_GUN,
+  zorMu,
   type AltFiltre,
   type BahceKelimesi,
 } from "@/lib/kelime/bahce";
@@ -104,7 +107,7 @@ function ornekBul(
     en: tamCumle(kalip, oge),
     tr: ceviriVar ? oge.ceviri : undefined,
     cicek,
-    baslik: `${s.ad} · Çiçek ${yer!.k + 1}: ${kalip.kalip}`,
+    baslik: tx("{ad} · Çiçek {b}: {kalip}", { ad: s.ad, b: yer!.k + 1, kalip: kalip.kalip }),
     yuzey: kayit?.[2],
   };
 }
@@ -120,14 +123,15 @@ function cicekAdi(paket: PaketIskeleti, cicek: string): string {
 }
 
 const tarih = (gun: number) =>
-  new Date(gun * 864e5).toLocaleDateString("tr-TR", {
+  new Date(gun * 864e5).toLocaleDateString(yerel(), {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
   });
 
-const turEtiketi = (s: SozlukKelimesi) => s.t.map((t) => `${TUR_ADI[t][0]} — ${TUR_ADI[t][1]}`).join(", ");
+const turEtiketi = (s: SozlukKelimesi) =>
+  s.t.map((t) => (arayuzDili() === "en" ? TUR_ADI[t][0] : `${TUR_ADI[t][0]} — ${TUR_ADI[t][1]}`)).join(", ");
 
 function Dinle({ metin, dil, kucuk }: { metin: string; dil: string; kucuk?: boolean }) {
   return (
@@ -148,9 +152,9 @@ function Dinle({ metin, dil, kucuk }: { metin: string; dil: string; kucuk?: bool
 /** Ana dil bilinmiyorsa anlamları tahmin etmek yerine sorar. */
 function AnaDilSor() {
   return (
-    <div className="kb-anadil" role="group" aria-label="Ana dilini seç">
-      <b>Kelime anlamlarını hangi dilde görmek istersin?</b>
-      <small>Ana dilini seç. Anlamlar ve çeviriler bu dilde gösterilir.</small>
+    <div className="kb-anadil" role="group" aria-label={tx("Ana dilini seç")}>
+      <b>{tx("Kelime anlamlarını hangi dilde görmek istersin?")}</b>
+      <small>{tx("Ana dilini seç. Anlamlar ve çeviriler bu dilde gösterilir.")}</small>
       <div>
         {Object.entries(DILLER)
           .filter(([k]) => k !== "en")
@@ -171,7 +175,11 @@ function Anlam({ s, anaDil, kisa }: { s: SozlukKelimesi; anaDil?: string; kisa?:
   const dilAdi = anaDil && anaDil !== "tr" ? (DILLER[anaDil]?.ad ?? anaDil) : null;
   return (
     <span className="kb-anlam yok">
-      {kisa ? "Anlam eklenmedi" : dilAdi ? `${dilAdi} anlamı henüz yok` : "Anlam henüz eklenmedi"}
+      {kisa
+        ? tx("Anlam eklenmedi")
+        : dilAdi
+          ? tx("{dilAdi} anlamı henüz yok", { dilAdi })
+          : tx("Anlam henüz eklenmedi")}
     </span>
   );
 }
@@ -215,47 +223,49 @@ export function KelimeBahcem({
   return (
     <div className="kb" data-testid="kelime-bahcem">
       <div className="kb-ust">
-        <button className="kb-geri" onClick={onGeri} aria-label="Profile dön">
+        <button className="kb-geri" onClick={onGeri} aria-label={tx("Profile dön")}>
           ←
         </button>
         <div className="kb-baslik">
-          <small>MY VOCABULARY GARDEN</small>
-          <h2>Kelime Bahçem</h2>
+          <small>{tx("MY VOCABULARY GARDEN")}</small>
+          <h2>{tx("Kelime Bahçem")}</h2>
         </div>
         <div className="kb-ozet">
           <span className="kb-say">
             <b data-testid="kelime-toplam">{liste.length}</b>
-            <small>kelime</small>
+            <small>{tx("kelime")}</small>
           </span>
           <span className="kb-say">
             <b>{yeni}</b>
-            <small>yeni</small>
+            <small>{tx("yeni")}</small>
           </span>
           <span className="kb-say">
             <b>{bekleyen}</b>
-            <small>tekrar</small>
+            <small>{tx("tekrar")}</small>
           </span>
         </div>
         <button className="btn sm pink kb-tekrar" onClick={onTekrar} disabled={!liste.length}>
-          🔁 Tekrar et
+          {tx("🔁 Tekrar et")}
         </button>
       </div>
 
       {!anaDil && <AnaDilSor />}
 
       {sozluk === false ? (
-        <p className="kb-bos">Kelimeler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p>
+        <p className="kb-bos">{tx("Kelimeler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.")}</p>
       ) : sozluk === null ? (
-        <p className="kb-bos">Kelimeler hazırlanıyor…</p>
+        <p className="kb-bos">{tx("Kelimeler hazırlanıyor…")}</p>
       ) : !liste.length ? (
         <div className="kb-bos">
           <span className="kb-tohum" aria-hidden>
             🌱
           </span>
-          <b>Bahçen ilk kelimelerini bekliyor</b>
-          <small>Bir çiçeğin 8 yaprağını tamamla; o çiçekte öğrendiğin kelimeler burada kendiliğinden büyür.</small>
+          <b>{tx("Bahçen ilk kelimelerini bekliyor")}</b>
+          <small>
+            {tx("Bir çiçeğin 8 yaprağını tamamla; o çiçekte öğrendiğin kelimeler burada kendiliğinden büyür.")}
+          </small>
           <button className="btn sm" onClick={onBahce}>
-            Çiçeklere git
+            {tx("Çiçeklere git")}
           </button>
         </div>
       ) : (
@@ -264,25 +274,25 @@ export function KelimeBahcem({
             <input
               className="in kb-ara"
               type="search"
-              placeholder="Kelime ya da anlam ara"
-              aria-label="Kelime ara"
+              placeholder={tx("Kelime ya da anlam ara")}
+              aria-label={tx("Kelime ara")}
               value={arama}
               onChange={(e) => setArama(e.target.value)}
             />
             <select
               className="kb-sec"
-              aria-label="Duruma göre süz"
+              aria-label={tx("Duruma göre süz")}
               value={alt}
               onChange={(e) => setAlt(e.target.value as AltFiltre)}
             >
               {ALT_FILTRELER.map((f) => (
                 <option key={f} value={f}>
-                  {ALT_FILTRE_ADI[f]}
+                  {tx(ALT_FILTRE_ADI[f])}
                 </option>
               ))}
             </select>
           </div>
-          <div className="kb-kat" role="tablist" aria-label="Kelime türleri">
+          <div className="kb-kat" role="tablist" aria-label={tx("Kelime türleri")}>
             {KATEGORILER.map((c) => (
               <button
                 key={c}
@@ -312,7 +322,7 @@ export function KelimeBahcem({
                     <b lang={dil}>{k.s.w}</b>
                     <button
                       className={`kb-yildiz${k.g.f ? " on" : ""}`}
-                      aria-label={k.g.f ? "Favorilerden çıkar" : "Favorilere ekle"}
+                      aria-label={k.g.f ? tx("Favorilerden çıkar") : tx("Favorilere ekle")}
                       aria-pressed={!!k.g.f}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -325,17 +335,26 @@ export function KelimeBahcem({
                   <span className="kb-turler">
                     {k.s.t.map((t) => (
                       <i key={t} className={`t-${t}`}>
-                        {TUR_ADI[t][1]}
+                        {tx(TUR_ADI[t][1])}
                       </i>
                     ))}
-                    {bugun - k.g.i < YENI_GUN && <i className="t-yeni">Yeni</i>}
+                    {bugun - k.g.i < YENI_GUN && <i className="t-yeni">{tx("Yeni")}</i>}
+                    {zorMu(k.g) && <i className="t-zor">{tx("Zorlandın")}</i>}
                   </span>
                   <Anlam s={k.s} anaDil={anaDil} kisa />
                   <small className="kb-cicek">🌸 {cicekAdi(paket, ilkCicek(k))}</small>
                 </div>
               ))
             ) : (
-              <p className="kb-bos">Bu süzgece uyan kelime yok.</p>
+              <p className="kb-bos">
+                {tx("Bu süzgece uyan kelime yok.")}
+                {alt === "zor" && (
+                  <>
+                    <br />
+                    {tx(ZOR_ACIKLAMA)}
+                  </>
+                )}
+              </p>
             )}
           </div>
         </>
@@ -346,6 +365,9 @@ export function KelimeBahcem({
     </div>
   );
 }
+
+/** Zorlandıklarım'ın nasıl dolduğu: süzgeç boşken ve kelime kartında gösterilir. */
+const ZOR_ACIKLAMA = "Tekrarda yanlış bildiğin kelimeler Zorlandıklarım'a girer; art arda 2 kez doğru bilince çıkar.";
 
 const ALT_FILTRE_ADI: Record<AltFiltre, string> = {
   hepsi: "Tüm durumlar",
@@ -391,27 +413,31 @@ export function KelimeDetay({
 
   return (
     <div className="uyg-modal kb-modal" onClick={(e) => e.target === e.currentTarget && onKapat()}>
-      <div className="mc kb-detay" role="dialog" aria-modal="true" aria-label={`${k.s.w} kelime kartı`}>
-        <button ref={kapat} className="kb-kapat" onClick={onKapat} aria-label="Kapat">
+      <div className="mc kb-detay" role="dialog" aria-modal="true" aria-label={tx("{w} kelime kartı", { w: k.s.w })}>
+        <button ref={kapat} className="kb-kapat" onClick={onKapat} aria-label={tx("Kapat")}>
           ×
         </button>
-        <small className="kb-etiket">WORD</small>
+        <small className="kb-etiket">{tx("WORD")}</small>
         <div className="kb-d-kelime">
           <h2 lang={dil}>{k.s.w}</h2>
           <Dinle metin={k.s.w} dil={dil} />
         </div>
         <dl className="kb-alanlar">
-          <dt>Tür</dt>
+          <dt>{tx("Tür")}</dt>
           <dd>{turEtiketi(k.s)}</dd>
-          <dt>{anaDil ? (DILLER[anaDil]?.ad ?? anaDil) : "Anlam"}</dt>
+          <dt>{anaDil ? (DILLER[anaDil]?.ad ?? anaDil) : tx("Anlam")}</dt>
           <dd>
             <Anlam s={k.s} anaDil={anaDil} />
           </dd>
-          <dt>{TURK_HARFLI_OKUNUS.has(dil) ? "Okunuş" : "Telaffuz"}</dt>
+          <dt>{TURK_HARFLI_OKUNUS.has(dil) ? tx("Okunuş") : tx("Telaffuz")}</dt>
           <dd>
-            {k.s.ipa ? <Okunus ipa={k.s.ipa} dil={dil} /> : <span className="yok">Kayıt yok, dinleyebilirsin</span>}
+            {k.s.ipa ? (
+              <Okunus ipa={k.s.ipa} dil={dil} />
+            ) : (
+              <span className="yok">{tx("Kayıt yok, dinleyebilirsin")}</span>
+            )}
           </dd>
-          <dt>Öğrenildi</dt>
+          <dt>{tx("Öğrenildi")}</dt>
           <dd>{tarih(k.g.i)}</dd>
         </dl>
         <div className="kb-ornekler">
@@ -420,23 +446,25 @@ export function KelimeDetay({
             return (
               <div key={c} className="kb-ornek">
                 <small>
-                  🌸 {cicekAdi(paket, c)} · {i === 0 ? "ilk karşılaşma" : "tekrar karşılaşma"} {tarih(gun)}
+                  🌸 {cicekAdi(paket, c)} · {i === 0 ? tx("ilk karşılaşma") : tx("tekrar karşılaşma")} {tarih(gun)}
                 </small>
                 {o ? (
                   <>
                     <p lang={dil}>
-                      <b>Example:</b> {o.en} <Dinle metin={o.en} dil={dil} kucuk />
+                      <b>{tx("Example:")}</b> {o.en} <Dinle metin={o.en} dil={dil} kucuk />
                     </p>
                     {o.tr ? (
                       <p>
-                        <b>Türkçesi:</b> {o.tr}
+                        <b>{tx("Türkçesi:")}</b> {o.tr}
                       </p>
                     ) : anaDil && anaDil !== paket.kaynakDil ? (
-                      <p className="yok">Bu cümlenin {DILLER[anaDil]?.ad ?? anaDil} çevirisi henüz yok.</p>
+                      <p className="yok">
+                        {tx("Bu cümlenin {dil} çevirisi henüz yok.", { dil: tx(DILLER[anaDil]?.ad ?? anaDil) })}
+                      </p>
                     ) : null}
                   </>
                 ) : (
-                  <p className="yok">Örnek yükleniyor…</p>
+                  <p className="yok">{tx("Örnek yükleniyor…")}</p>
                 )}
               </div>
             );
@@ -444,7 +472,7 @@ export function KelimeDetay({
         </div>
         {!salt && (
           <>
-            <div className="kb-durum" role="radiogroup" aria-label="Durum">
+            <div className="kb-durum" role="radiogroup" aria-label={tx("Durum")}>
               {DURUMLAR.map((d) => (
                 <button
                   key={d}
@@ -453,7 +481,7 @@ export function KelimeDetay({
                   className={(k.g.d ?? "o") === d ? `on d-${d}` : ""}
                   onClick={() => kelimeIsaretle(k.id, { d })}
                 >
-                  {DURUM_ADI[d][1]}
+                  {tx(DURUM_ADI[d][1])}
                   <small>{DURUM_ADI[d][0]}</small>
                 </button>
               ))}
@@ -463,14 +491,19 @@ export function KelimeDetay({
                 className={`btn sm${k.g.f ? " pink" : " mint"}`}
                 onClick={() => kelimeIsaretle(k.id, { f: !k.g.f })}
               >
-                {k.g.f ? "★ Favorilerde" : "☆ Favorilere ekle"}
+                {k.g.f ? tx("★ Favorilerde") : tx("☆ Favorilere ekle")}
               </button>
               {k.g.r && (
                 <small>
-                  Tekrar: {k.g.r.d} doğru · {k.g.r.y} yanlış
+                  {tx("Tekrar:")} {k.g.r.d} {tx("doğru ·")} {k.g.r.y} {tx("yanlış")}
                 </small>
               )}
             </div>
+            {zorMu(k.g) && (
+              <p className="kb-zor-not" data-testid="zor-not">
+                <b>{tx("Zorlandıklarım'da")}</b> {tx(ZOR_ACIKLAMA)}
+              </p>
+            )}
           </>
         )}
       </div>
@@ -480,7 +513,21 @@ export function KelimeDetay({
 
 // --- Çiçek tamamlama özeti ---------------------------------------------------------------------------
 
-/** Çiçek bitince: o çiçeğin kelimeleri, hangileri yeni, ayrıntı ve dinleme. */
+/** İlk çiçek açılışında bir kez gösterilen kısa tanıtım (cihaz başına). */
+const TANITIM_ANAHTARI = "pl-kelime-tanitim";
+
+function tanitimGorulduMu(): boolean {
+  try {
+    return localStorage.getItem(TANITIM_ANAHTARI) === "1";
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Çiçek bitince: o çiçeğin kelimeleri. Çiçek açtıysa (ya da 8 yaprağı tamamsa) kelimeler bahçeye
+ * geçmiştir, yeni girenler pembe; henüz açmadıysa bahçede olmayanlar kesik çizgili ("açınca geçecek").
+ */
 export function CicekKelimeleri({
   paket,
   kayit,
@@ -488,7 +535,7 @@ export function CicekKelimeleri({
   sv,
   k,
   onceki,
-  tamam,
+  gecti,
   onKelimeBahcem,
 }: {
   paket: PaketIskeleti;
@@ -498,88 +545,151 @@ export function CicekKelimeleri({
   k: number;
   /** Çiçeğe başlamadan önce bahçede olan kelimeler. */
   onceki: Set<string>;
-  /** Çiçeğin 8 yaprağı da tamam mı (atlanan varsa kelimeler henüz eklenmez). */
-  tamam: boolean;
+  /** Çiçek açtı mı ya da 8 yaprağı tamam mı (kelimeler bahçeye geçer). */
+  gecti: boolean;
   onKelimeBahcem: () => void;
 }) {
   const sozluk = useSozluk(paket);
   const [secili, setSecili] = useState<string | null>(null);
+  // Ekran çiçek bitince açılır (istemcide); tanıtım yalnız ilk açan çiçekte, cihaz başına bir kez.
+  const [tanitim, setTanitim] = useState(() => gecti && !tanitimGorulduMu());
   const cicek = `${sv}-${k}`;
   const dil = paket.hedefDil;
-  if (!sozluk) return <div className="kb-ozetkart">{sozluk === null ? "Kelimeler hazırlanıyor…" : null}</div>;
+  if (!sozluk) return <div className="kb-ozetkart">{sozluk === null ? tx("Kelimeler hazırlanıyor…") : null}</div>;
   const kelimeler = (sozluk.cicekler[cicek] ?? []).filter(([id]) => sozluk.kelimeler[id]);
-  const yeniler = kelimeler.filter(([id]) => !onceki.has(id));
   const bahcede = (id: string) => !!kayit.kelime?.[id];
+  const yeniler = gecti ? kelimeler.filter(([id]) => !onceki.has(id)) : kelimeler.filter(([id]) => !bahcede(id));
+  const zaten = kelimeler.length - yeniler.length;
   const sec = secili ? sozluk.kelimeler[secili] : undefined;
   const kalip = seviye.kaliplar[k]!;
   const giris = secili ? kayit.kelime?.[secili] : undefined;
+  const tanitimKapat = () => {
+    setTanitim(false);
+    try {
+      localStorage.setItem(TANITIM_ANAHTARI, "1");
+    } catch {
+      /* yok sayılır */
+    }
+  };
   return (
-    <div className="kb-ozetkart" data-testid="cicek-kelimeleri">
-      <small className="kb-etiket">WORDS IN THIS FLOWER</small>
-      <p className="kb-ozet-baslik">
-        {tamam && yeniler.length > 0 ? (
-          <>
-            You learned <b data-testid="yeni-kelime">{yeniler.length}</b> new {yeniler.length === 1 ? "word" : "words"}.
-          </>
-        ) : tamam ? (
-          // Çiçek daha önce (başka bir beceriyle) tamamlandıysa kelimeler zaten bahçededir: "0 yeni" demek yanıltır.
-          <span data-testid="kelime-zaten">Bu çiçekteki {kelimeler.length} kelime zaten Kelime Bahçem&apos;de.</span>
-        ) : (
-          <>Bu çiçekte {kelimeler.length} kelime var.</>
-        )}
-      </p>
-      <div className="kb-cips">
-        {kelimeler.map(([id]) => (
-          <button
-            key={id}
-            className={`kb-cip${!onceki.has(id) ? " yeni" : ""}${secili === id ? " on" : ""}`}
-            lang={dil}
-            onClick={() => setSecili(secili === id ? null : id)}
-          >
-            {sozluk.kelimeler[id]!.w}
+    <div className="kb-ozetsutun">
+      {tanitim && (
+        <div className="kb-tanitim" role="status" data-testid="kelime-tanitim">
+          <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={48} height={48} />
+          <div>
+            <small>{tx("YENİ")}</small>
+            <p>{tx("Açtığın her çiçeğin kelimeleri Kelime Bahçem'e geçer. Orada tekrar edip taze tutarsın.")}</p>
+          </div>
+          <button type="button" onClick={tanitimKapat}>
+            {tx("Anladım")}
           </button>
-        ))}
-      </div>
-      {sec && secili && (
-        <div className="kb-mini">
-          <div className="kb-d-kelime">
-            <b lang={dil}>{sec.w}</b>
-            <Dinle metin={sec.w} dil={dil} kucuk />
-            {sec.ipa && (
-              <small>
-                <Okunus ipa={sec.ipa} dil={dil} />
+        </div>
+      )}
+      <div className="kb-ozetkart" data-testid="cicek-kelimeleri">
+        <small className="kb-etiket">{tx("WORDS IN THIS FLOWER")}</small>
+        <div className="kb-ozet-ust">
+          <Image
+            src={gecti ? "/img/kelime/kelime-bahcem.svg" : "/img/kelime/tomurcuk.svg"}
+            unoptimized
+            alt=""
+            width={52}
+            height={52}
+          />
+          <div>
+            <p className="kb-ozet-baslik">
+              {gecti && yeniler.length > 0 ? (
+                <span data-testid="yeni-kelime">{tx("+{n} yeni kelime bahçene geçti", { n: yeniler.length })}</span>
+              ) : !gecti && yeniler.length > 0 ? (
+                <span data-testid="gelecek-kelime">
+                  {tx("Çiçek açınca {n} yeni kelime bahçene geçecek", { n: yeniler.length })}
+                </span>
+              ) : (
+                // Kelimeler daha önce (başka bir çiçekle ya da beceriyle) geçtiyse "0 yeni" demek yanıltır.
+                <span data-testid="kelime-zaten">
+                  {tx("Bu çiçekteki {n} kelime zaten Kelime Bahçem'de.", { n: kelimeler.length })}
+                </span>
+              )}
+            </p>
+            {yeniler.length > 0 && (
+              <small className="kb-ozet-alt">
+                {gecti
+                  ? tx("Bu çiçekteki {n} kelimenin hepsi artık Kelime Bahçem'de.", { n: kelimeler.length })
+                  : zaten > 0
+                    ? tx("{n} kelime zaten bahçende. Çiçek açınca kalanlar da geçer.", { n: zaten })
+                    : tx("Çiçek açınca hepsi Kelime Bahçem'e geçer.")}
               </small>
             )}
           </div>
-          <small>{turEtiketi(sec)}</small>
-          <Anlam s={sec} anaDil={kayit.native} />
-          {(() => {
-            const j = sozluk.cicekler[cicek]?.find(([x]) => x === secili)?.[1] ?? 0;
-            const o = kalip.ogeler[j]!;
-            return (
-              <p lang={dil}>
-                {tamCumle(kalip, o)}
-                {kayit.native === paket.kaynakDil && <span lang="tr"> — {o.ceviri}</span>}
-              </p>
-            );
-          })()}
-          {giris && bahcede(secili) && (
-            <button className="kb-link" onClick={() => kelimeIsaretle(secili, { f: !giris.f })}>
-              {giris.f ? "★ Favorilerde" : "☆ Favorilere ekle"}
-            </button>
-          )}
         </div>
-      )}
-      <p className="kb-not">
-        {tamam && yeniler.length > 0
-          ? "🌱 Yeni kelimeler Kelime Bahçem'e kendiliğinden eklendi."
-          : tamam
-            ? "🌱 Tekrar ederek kelimelerini taze tut."
-            : "Atladığın yaprakları da tamamlayınca bu kelimeler Kelime Bahçem'e eklenir."}
-      </p>
-      <button className="btn sm mint" onClick={onKelimeBahcem}>
-        Kelime Bahçem&apos;e git
-      </button>
+        <div className="kb-cips">
+          {kelimeler.map(([id]) => {
+            const yeni = gecti ? !onceki.has(id) : !bahcede(id);
+            return (
+              <button
+                key={id}
+                className={`kb-cip${yeni ? (gecti ? " yeni" : " gelecek") : ""}${secili === id ? " on" : ""}`}
+                lang={dil}
+                onClick={() => setSecili(secili === id ? null : id)}
+              >
+                {sozluk.kelimeler[id]!.w}
+              </button>
+            );
+          })}
+        </div>
+        {yeniler.length > 0 && (
+          <p className="kb-aciklama">
+            {gecti ? (
+              <>
+                <i className="kb-cip yeni">{tx("pembe")}</i> {tx("bu çiçekle bahçene yeni geçenler")}
+              </>
+            ) : (
+              <>
+                <i className="kb-cip gelecek">{tx("kesik çizgili")}</i> {tx("çiçek açınca bahçene geçecek")}
+              </>
+            )}
+          </p>
+        )}
+        {sec && secili && (
+          <div className="kb-mini">
+            <div className="kb-d-kelime">
+              <b lang={dil}>{sec.w}</b>
+              <Dinle metin={sec.w} dil={dil} kucuk />
+              {sec.ipa && (
+                <small>
+                  <Okunus ipa={sec.ipa} dil={dil} />
+                </small>
+              )}
+            </div>
+            <small>{turEtiketi(sec)}</small>
+            <Anlam s={sec} anaDil={kayit.native} />
+            {(() => {
+              const j = sozluk.cicekler[cicek]?.find(([x]) => x === secili)?.[1] ?? 0;
+              const o = kalip.ogeler[j]!;
+              return (
+                <p lang={dil}>
+                  {tamCumle(kalip, o)}
+                  {kayit.native === paket.kaynakDil && <span lang={paket.kaynakDil}> — {o.ceviri}</span>}
+                </p>
+              );
+            })()}
+            {giris && bahcede(secili) && (
+              <button className="kb-link" onClick={() => kelimeIsaretle(secili, { f: !giris.f })}>
+                {giris.f ? tx("★ Favorilerde") : tx("☆ Favorilere ekle")}
+              </button>
+            )}
+          </div>
+        )}
+        <div className="kb-ozet-alt-satir">
+          <p className="kb-not">
+            {gecti
+              ? tx("Tekrar ederek kelimelerini taze tut.")
+              : tx("Bahçendeki kelimeleri şimdiden tekrar edebilirsin.")}
+          </p>
+          <button className="btn sm mint" onClick={onKelimeBahcem}>
+            {tx("Kelime Bahçem'e git")}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -588,7 +698,18 @@ export function CicekKelimeleri({
 
 type Sonuc = { id: string; dogru: boolean };
 
-export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; kayit: Kayit; onBitti: () => void }) {
+export function KelimeTekrar({
+  paket,
+  kayit,
+  hemen,
+  onBitti,
+}: {
+  paket: PaketIskeleti;
+  kayit: Kayit;
+  /** Bugün'deki "Kelimelerini tazele" kartından: tekrar zamanı gelenlerle kurulum ekranı atlanır. */
+  hemen?: boolean;
+  onBitti: () => void;
+}) {
   const sozluk = useSozluk(paket);
   const bugun = gunNo(new Date());
   const [tur, setTur] = useState<SoruTuru>("kart");
@@ -621,23 +742,32 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
   if (anahtar && soruKaydi?.anahtar !== anahtar)
     setSoruKaydi({ anahtar, soru: soruUret(tur, oturum![n]!, havuz, ornekler, anaDil) });
   const soru = anahtar && soruKaydi?.anahtar === anahtar ? soruKaydi.soru : null;
+  const [hemenBasladi, setHemenBasladi] = useState(false);
+  if (hemen && !hemenBasladi && sozluk && !oturum) {
+    setHemenBasladi(true);
+    if (kaynaktakiler(liste, "tekrar", bugun).length) {
+      setOturumNo((x) => x + 1);
+      setOturum(oturumSec(liste, "tekrar", bugun));
+    }
+  }
 
-  if (!sozluk) return <p className="sub">{sozluk === null ? "Kelimeler hazırlanıyor…" : "Kelimeler yüklenemedi."}</p>;
+  if (!sozluk)
+    return <p className="sub">{sozluk === null ? tx("Kelimeler hazırlanıyor…") : tx("Kelimeler yüklenemedi.")}</p>;
 
   if (!oturum)
     return (
       <div className="kb kb-kurulum" data-testid="kelime-tekrar">
         <div className="kb-ust">
-          <button className="kb-geri" onClick={onBitti} aria-label="Kelime Bahçem'e dön">
+          <button className="kb-geri" onClick={onBitti} aria-label={tx("Kelime Bahçem'e dön")}>
             ←
           </button>
           <div className="kb-baslik">
-            <small>WORD PRACTICE</small>
-            <h2>Kelime tekrarı</h2>
+            <small>{tx("WORD PRACTICE")}</small>
+            <h2>{tx("Kelime tekrarı")}</h2>
           </div>
         </div>
         {!anaDil && <AnaDilSor />}
-        <div className="kb-turlar" role="radiogroup" aria-label="Tekrar biçimi">
+        <div className="kb-turlar" role="radiogroup" aria-label={tx("Tekrar biçimi")}>
           {SORU_TURLERI.map((t) => (
             <button
               key={t}
@@ -646,12 +776,12 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
               className={t === tur ? "on" : ""}
               onClick={() => setTur(t)}
             >
-              <b>{soruAdi(t, paket.hedefDil)[0]}</b>
-              <small>{soruAdi(t, paket.hedefDil)[1]}</small>
+              <b>{tx(soruAdi(t, paket.hedefDil)[0])}</b>
+              <small>{tx(soruAdi(t, paket.hedefDil)[1])}</small>
             </button>
           ))}
         </div>
-        <div className="kb-kaynak" role="radiogroup" aria-label="Hangi kelimeler">
+        <div className="kb-kaynak" role="radiogroup" aria-label={tx("Hangi kelimeler")}>
           {KAYNAKLAR.map((c) => {
             const say = kaynaktakiler(liste, c, bugun).length;
             return (
@@ -663,7 +793,7 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
                 disabled={!say}
                 onClick={() => setKaynak(c)}
               >
-                {KAYNAK_ADI[c]} <i>{say}</i>
+                {tx(KAYNAK_ADI[c])} <i>{say}</i>
               </button>
             );
           })}
@@ -678,10 +808,10 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
             setOturum(oturumSec(liste, kaynak, bugun));
           }}
         >
-          Başla
+          {tx("Başla")}
         </button>
         <p className="kb-not">
-          Tekrar XP ve çiçek ilerlemeni değiştirmez; yalnız kelimenin bir sonraki tekrar gününü ayarlar.
+          {tx("Tekrar XP ve çiçek ilerlemeni değiştirmez; yalnız kelimenin bir sonraki tekrar gününü ayarlar.")}
         </p>
       </div>
     );
@@ -691,13 +821,13 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
     const yanlislar = sonuclar.filter((s) => !s.dogru).map((s) => liste.find((k) => k.id === s.id)!);
     return (
       <div className="kb kb-son" data-testid="tekrar-sonuc">
-        <small className="kb-etiket">PRACTICE COMPLETE</small>
+        <small className="kb-etiket">{tx("PRACTICE COMPLETE")}</small>
         <h2>
-          {dogru} / {sonuclar.length} doğru
+          {dogru} / {sonuclar.length} {tx("doğru")}
         </h2>
         {yanlislar.length > 0 ? (
           <>
-            <p className="kb-not">Bu kelimeler yarın tekrar karşına çıkacak:</p>
+            <p className="kb-not">{tx("Bu kelimeler yarın tekrar karşına çıkacak:")}</p>
             <div className="kb-cips">
               {yanlislar.map((k) => (
                 <span key={k.id} className="kb-cip" lang={paket.hedefDil}>
@@ -707,13 +837,13 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
             </div>
           </>
         ) : (
-          <p className="kb-not">Harika! Doğru bildiğin kelimelerin tekrar aralığı uzadı.</p>
+          <p className="kb-not">{tx("Harika! Doğru bildiğin kelimelerin tekrar aralığı uzadı.")}</p>
         )}
         <button className="btn" onClick={() => setOturum(null)}>
-          Yeni tekrar
+          {tx("Yeni tekrar")}
         </button>
         <button className="btn ghost" onClick={onBitti}>
-          Kelime Bahçem&apos;e dön
+          {tx("Kelime Bahçem'e dön")}
         </button>
       </div>
     );
@@ -728,7 +858,7 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
   return (
     <div className="kb kb-soru" data-testid="tekrar-soru">
       <div className="kb-ilerleme">
-        <button className="kb-geri" onClick={() => setOturum(null)} aria-label="Tekrarı bitir">
+        <button className="kb-geri" onClick={() => setOturum(null)} aria-label={tx("Tekrarı bitir")}>
           ×
         </button>
         <span>
@@ -748,7 +878,7 @@ export function KelimeTekrar({ paket, kayit, onBitti }: { paket: PaketIskeleti; 
           onSonraki={() => setN(n + 1)}
         />
       ) : (
-        <p className="sub">Hazırlanıyor…</p>
+        <p className="sub">{tx("Hazırlanıyor…")}</p>
       )}
     </div>
   );
@@ -793,8 +923,12 @@ function SoruKarti({
   if (soru.tur === "kart") {
     govde = (
       <>
-        <small className="kb-etiket">{acik ? "MEANING" : "DO YOU KNOW THIS WORD?"}</small>
-        <button className={`kb-flash${acik ? " acik" : ""}`} onClick={() => setAcik(true)} aria-label="Kartı çevir">
+        <small className="kb-etiket">{acik ? tx("MEANING") : tx("DO YOU KNOW THIS WORD?")}</small>
+        <button
+          className={`kb-flash${acik ? " acik" : ""}`}
+          onClick={() => setAcik(true)}
+          aria-label={tx("Kartı çevir")}
+        >
           <span className="kb-flash-on" lang={dil}>
             {k.s.w}
             {k.s.ipa && (
@@ -815,17 +949,17 @@ function SoruKarti({
               )}
             </span>
           ) : (
-            <span className="kb-flash-ipucu">Çevirmek için dokun</span>
+            <span className="kb-flash-ipucu">{tx("Çevirmek için dokun")}</span>
           )}
         </button>
         <Dinle metin={k.s.w} dil={dil} />
         {acik && !cevaplandi && (
           <div className="kb-iki">
             <button className="btn sm ghost" onClick={() => bitir(false)}>
-              Bilemedim
+              {tx("Bilemedim")}
             </button>
             <button className="btn sm" onClick={() => bitir(true)}>
-              Bildim
+              {tx("Bildim")}
             </button>
           </div>
         )}
@@ -876,7 +1010,7 @@ function SoruKarti({
     const kontrol = () => bitir(kelimeDogruMu(girdi.current?.value ?? "", soru.kabul));
     govde = (
       <>
-        <small className="kb-etiket">WRITE IT IN ENGLISH</small>
+        <small className="kb-etiket">{tx("WRITE IT IN ENGLISH")}</small>
         {soru.anlam ? (
           <p className="kb-soru-kelime">{soru.anlam}</p>
         ) : (
@@ -895,16 +1029,16 @@ function SoruKarti({
           spellCheck={false}
           autoFocus
           disabled={!!cevaplandi}
-          aria-label={`${hedefBelirtme(dil)} yaz`}
+          aria-label={tx(`${hedefBelirtme(dil)} yaz`)}
           onKeyDown={(e) => e.key === "Enter" && kontrol()}
         />
         {!cevaplandi && (
           <div className="kb-iki">
             <button className="btn sm ghost" onClick={() => bitir(false)}>
-              Bilmiyorum
+              {tx("Bilmiyorum")}
             </button>
             <button className="btn sm" onMouseDown={odagiKoru} onClick={kontrol}>
-              Kontrol et
+              {tx("Kontrol et")}
             </button>
           </div>
         )}
@@ -918,7 +1052,7 @@ function SoruKarti({
         <>
           {cevapBilgisi}
           <button className="btn" autoFocus onClick={onSonraki}>
-            Devam →
+            {tx("Devam →")}
           </button>
         </>
       )}

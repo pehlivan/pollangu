@@ -8,7 +8,7 @@
       "*be* fiilinden sonra en doğalı *due to*'dur; cümle başında *Owing to / Because of …* daha yaygındır.",
       "*be due to + fiil* başka anlamdır: “…mesi bekleniyor” (*The report is due to be published*)."
     ],
-    "sinavda": "Şıklarda *because, despite, in spite of, thanks to* birlikte çıkar. Boşluktan sonra isim varsa *due to / because of / owing to*, cümle varsa *because / since*; anlam tersse *despite*. *thanks to* olumlu sonuç içindir."
+    "sinavda": "Şıklarda *because, despite, in spite of, thanks to* birlikte çıkar. Boşluktan sonra isim varsa *due to / because of / owing to*, cümle varsa *because / since*; anlam tersse isimden önce *despite / in spite of*, cümleden önce *although / even though*. *thanks to* olumlu sonuç içindir."
   },
   {
     "no": 2,
@@ -18,17 +18,17 @@
       "Buradaki *to* edattır, mastar değil: *led to close* yanlış → *led to the closure* ya da *led to shops closing*.",
       "*result in* (sebep → sonuç) ile *result from* (sonuç ← sebep) karışır: *The drought resulted in hunger* = *Hunger resulted from the drought*."
     ],
-    "sinavda": "Eş anlamlılar bir arada çıkar: *lead to, result in, give rise to, bring about, contribute to*. Yön tuzağına (*in / from*) dikkat."
+    "sinavda": "Eş ya da yakın anlamlılar bir arada çıkar: *lead to, result in, give rise to, bring about*; *contribute to* ise “tek sebep değil, sebeplerden biri” demektir. Yön tuzağına (*in / from*) dikkat."
   },
   {
     "no": 3,
     "kural": "Cümleye sebeple başlar, sonucu söyler: “…sonucunda”.",
     "yapi": "As a result of + isim öbeği, + cümle   |   As a result, + cümle",
     "dikkat": [
-      "*As a result of the drought* (ardından isim) ile *As a result, crops failed* (bağlaç, *of* yok) karışır.",
+      "*As a result of the drought* (ardından isim) ile *As a result, crops failed* (bağlayıcı ifade, *of* yok) karışır.",
       "Aynı yapıda: *because of, owing to, due to, on account of*. Zıt anlam: *despite / in spite of* + isim, *although* + cümle."
     ],
-    "sinavda": "Boşluktan sonraya bak: isim + virgül → *as a result of / because of*; tam cümle → *because / since*; iki ayrı cümle arasında → *as a result / therefore / consequently*."
+    "sinavda": "Sebep anlamı gerekiyorsa boşluktan sonraya bak: isim öbeği → *as a result of / because of*; tam cümle → *because / since*. Sonuç bildiren ikinci cümlenin başında → *as a result / therefore / consequently*."
   },
   {
     "no": 4,
@@ -38,7 +38,7 @@
       "Özne-fiil uyumu: *The results indicate*, ama *The result indicates*.",
       "*suggest* de bu anlamda kullanılır; ama “öneriyor” anlamında *suggest + V-ing* (*suggest to do* yanlış) ve *suggest that he (should) go*."
     ],
-    "sinavda": "*indicate, suggest, show, reveal, demonstrate, imply* gibi eş anlamlılar şıklarda birlikte çıkar; bulgu bildiren cümlede “gösteriyor” anlamlı olan seçilir."
+    "sinavda": "*indicate, suggest, show, reveal, demonstrate* bulgu bildirirken yakın anlamlıdır (*imply* ise daha çok “ima etmek” demektir); metinlerde birbirinin yerine geçebildiklerine dikkat et. Şıklarda yapıya ve bağlama uyan fiil seçilir."
   },
   {
     "no": 5,
@@ -56,7 +56,7 @@
     "yapi": "aim to + V1   |   aim at + V-ing   |   be aimed at   |   with the aim of + V-ing",
     "dikkat": [
       "*aim to identifying* yanlış: *to* ise V1, *at* ise V-ing.",
-      "Özne tekilse fiil -s alır: *The study aims*."
+      "Geniş zamanda özne üçüncü tekil kişiyse (he, she, it, *the study*) fiil -s alır: *The study aims*."
     ],
     "sinavda": "Eş anlamlılar: *seek to, set out to, intend to, be designed to*. Edat sorusunda *aim at, with the aim of, in order to* birlikte çıkar."
   },
@@ -68,7 +68,7 @@
       "Fiil olarak *debate* doğrudan nesne alır: *debate about the origin* yanlış (*discuss about* da yanlış). İsim olarak *a debate about / over* doğru.",
       "*long* burada zarftır, *have* ile V3 arasına girer."
     ],
-    "sinavda": "*have long + V3* present perfect işaretidir. Edat tuzağında *about* içeren şık elenir; *whether / if* ve edilgen yapı da sorulur."
+    "sinavda": "*have long + V3* present perfect işaretidir. Edat tuzağında, fiil olan *debate* ile isim nesne arasına *about* koyan şık elenir (*debated about the origin*); isim olan *debate* ise *about / over* alır. *whether / if* ve edilgen yapı da sorulur."
   },
   {
     "no": 8,
@@ -97,10 +97,10 @@
     "kural": "Bir şeyin hayati önemde olduğunu vurgular: “kritik, hayati”.",
     "yapi": "a crucial + isim + in / of / for   |   It is crucial to + V1 / that + cümle",
     "dikkat": [
-      "a / an tuzağı: *a crucial*, ama *an essential, an important, an indispensable*. Boşluktan önce *a* varsa ünlüyle başlayan sıfatlar elenir.",
+      "a / an tuzağı: *a crucial*, ama *an essential, an important, an indispensable*. Boşluktan önce *a* varsa ünlü sesle başlayan sıfatlar elenir (harfe değil sese bakılır: *a unique*, *a useful*).",
       "Edatlar: *crucial for farmers*, *a crucial step in the process*, *a crucial role in*."
     ],
-    "sinavda": "Eş anlamlı: *vital, essential, critical, key, pivotal*; zıt: *trivial, minor, negligible*. Öndeki *a / an* ve arkadaki edat genelde tek doğru şıkkı bırakır."
+    "sinavda": "Eş anlamlı: *vital, essential, critical, key, pivotal*; zıt: *trivial, minor, negligible*. Öndeki *a / an* ve arkadaki edat bazı şıkları elemeye yardımcı olur; son kararı cümlenin anlamına göre ver."
   },
   {
     "no": 11,
@@ -108,7 +108,7 @@
     "yapi": "be + relatively + sıfat",
     "dikkat": [
       "*relatively* zarftır, sıfatı niteler: *relatively small*. *relative to + isim* ise “…e göre” demektir.",
-      "Eş anlamlı: *fairly, comparatively, somewhat, rather*. Derece zarfı sıfatın önüne gelir, arkasına değil."
+      "Eş anlamlı: *comparatively*. Yakın anlamlı derece zarfları: *fairly, rather* (“oldukça”), *somewhat* (“bir ölçüde”). Bu zarflar sıfatın önüne gelir (*enough* ise sıfattan sonra gelir: *big enough*)."
     ],
     "sinavda": "Derece zarfları birlikte çıkar: *relatively, considerably, slightly, extremely, hardly*. Cümlenin mantığına bak: “etki görece küçüktü” gibi bir sınırlama mı, yoksa güçlü bir vurgu mu var?"
   },
@@ -128,7 +128,7 @@
     "yapi": "carry out + a survey / research / an experiment / tests",
     "dikkat": [
       "Nesne zamirse araya girer: *carry it out* (*carry out it* yanlış).",
-      "*research* sayılamaz: *carry out research* (*a research* yanlış). Deneğe *on*, konuya *into*: *an experiment on mice*, *research into ageing*.",
+      "*research* sayılamaz: *carry out research* (*a research* yanlış). Deneğe *on*: *an experiment on mice*. Araştırma konusu için *into* ya da *on*: *research into/on ageing*.",
       "*carry on* “devam etmek”tir, *carry off* “başarmak / kazanmak”."
     ],
     "sinavda": "Phrasal verb sorularında edat değişir, anlam değişir: *carry out / carry on / carry off*. Eş anlamlı: *conduct, perform, undertake*."
@@ -203,7 +203,7 @@
     "yapi": "Since + özne + V2, özne + have / has (been) + V3 / V-ing",
     "dikkat": [
       "*since* bir başlangıç noktası alır (*since 2010*), *for* bir süre alır (*for ten years*).",
-      "*Since the factory has opened* yanlış; *since* cümlesi past simple'dır.",
+      "*Since the factory has opened* yanlış; açılış bir başlangıç anı olduğu için *since the factory opened* denir. Hâlâ süren bir durum anlatılıyorsa *since* cümlesinde present perfect de kullanılabilir (*since I have known her*).",
       "*since* “çünkü” anlamında da kullanılır; anlama bak."
     ],
     "sinavda": "Boşlukta ana fiil sorulursa *since + V2* → *have / has + V3*. *It has been ten years since …* kalıbı da sık çıkar."
@@ -214,28 +214,28 @@
     "yapi": "By next year / 2030 / then, özne + will have (been) + V3",
     "dikkat": [
       "*by* “en geç …e kadar” (bitmiş olacak), *until* “…e kadar (süre boyunca)” demektir: *I'll wait until 5*.",
-      "Edilgen: *will have been completed*; özne işi yapmıyorsa *been* gerekir."
+      "Edilgen: *will have been completed*; özne eylemden etkileniyorsa (işi başkası yapıyorsa) *been* gerekir."
     ],
-    "sinavda": "*by + gelecek zaman* gördüğünde *will have + V3* şıkkını ara; özne işi yapmıyorsa edilgeni (*will have been + V3*) seç."
+    "sinavda": "*by + gelecek zaman* gördüğünde *will have + V3* şıkkını ara; özne eylemden etkileniyorsa (işi başkası yapıyorsa) edilgeni (*will have been + V3*) seç."
   },
   {
     "no": 22,
     "kural": "*For / over / during the past (last) + süre*, geçmişte başlayıp bugüne dek süren durumu anlatır; süreç vurgusu varsa present perfect continuous olur.",
-    "yapi": "For the past decade, özne + have / has been + V-ing",
+    "yapi": "For the past decade, özne + have / has been + V-ing (süreç) / sıfat veya ifade (durum)",
     "dikkat": [
       "Durum fiilleri (*know, own, belong, believe*) sürekli hâlde kullanılmaz: *have known*.",
       "Sonuç veya miktar vurgusunda present perfect simple: *prices have doubled*.",
-      "*in the past* (geçmişte) past simple ister; *the past decade* ise bugüne bağlanır."
+      "*in the past* (eskiden, geçmişte) çoğunlukla past simple ile kullanılır, ama deneyim anlatırken present perfect de alabilir; *for / over the past decade* ise süreyi bugüne bağlar."
     ],
     "sinavda": "*over the past / for the last / in recent years* present perfect işaretidir; şıklarda past simple ve past perfect çeldiricidir."
   },
   {
     "no": 23,
-    "kural": "Şu anda (ya da bu dönemde) birine yaptırılan, sürmekte olan iş: present continuous edilgen.",
+    "kural": "Şu anda (ya da bu dönemde) özneye yapılmakta olan, sürmekte olan iş: present continuous edilgen.",
     "yapi": "am / is / are + being + V3 (+ by + yapan)",
     "dikkat": [
       "*is repaired* genel / alışkanlık, *is being repaired* şu an süren, *has been repaired* bitmiş iş.",
-      "Özne işi kendisi yapamıyorsa (*The bridge*) edilgen gerekir; *is repairing* yanlıştır."
+      "Özne işi yapan değil, işten etkilenense (*The bridge*) edilgen gerekir; bu anlamda *is repairing* yanlıştır."
     ],
     "sinavda": "Etken / edilgen seçimi: özne eylemi yapıyor mu? Zaman ifadesi (*at the moment, this month, currently*) de doğru zamanı verir."
   },
@@ -274,10 +274,10 @@
   {
     "no": 27,
     "kural": "*who*, insanı tanımlayan sıfat cümlesi kurar; ardından gelen cümle hangi kişiden söz edildiğini belirtir.",
-    "yapi": "İsim (kişi) + who + fiil …, + ana fiil",
+    "yapi": "İsim (kişi) + who + (özne) + fiil … + ana fiil",
     "dikkat": [
       "Ana fiil, sıfat cümlesinden sonra gelir ve baştaki isme uyar: *The scientist who … won an award*.",
-      "Özne tekrar edilmez: *who he discovered* yanlış.",
+      "Özne tekrar edilmez: *The scientist who he discovered the virus* yanlış; doğrusu *The scientist who discovered the virus*.",
       "*which* nesne / hayvan, *whose* sahiplik, *whom* nesne konumunda kişi. Virgüllü (ek bilgi veren) cümlede *that* kullanılmaz."
     ],
     "sinavda": "Boşlukta ilgi zamiri sorulur: önceki isim kişi mi, şey mi, yer mi, sahiplik mi? Uzun cümlelerde asıl ana fiili bulmak da sınanır."
@@ -291,7 +291,7 @@
       "Fiil nesne istiyorsa *where* olmaz: *The city which / that I visited* (*where I visited* yanlış).",
       "*where* = *in which / at which*: *the city in which the conference was held*."
     ],
-    "sinavda": "*where / which / when / whose* seçimi: boşluktan sonraki cümlede nesne eksik mi? Eksikse *which / that*, tamsa *where*."
+    "sinavda": "*where / which / when / whose* seçimi: önce nitelenen isme, sonra boşluktan sonrasına bak. Özne ya da nesne eksikse *which / that*; cümle tamsa yer için *where*, zaman için *when*. Boşluktan sonraki isim öndeki isme aitse *whose*."
   },
   {
     "no": 29,
@@ -323,7 +323,7 @@
       "Karma koşul: geçmişteki koşul, bugünkü sonuç → *If I had studied, I would be a doctor now*.",
       "Devrik yapıda *if* düşer: *Had the government acted earlier, …*"
     ],
-    "sinavda": "Koşul tipleri arasında zaman uyumu sorulur: *had + V3* görürsen diğer yarı *would have + V3*. Cümle tamamlamada da bu eşleşme aranır."
+    "sinavda": "Koşul tipleri arasında zaman uyumu sorulur: *had + V3* görürsen diğer yarıda çoğunlukla *would / could / might have + V3* beklenir; *now* gibi bugünü gösteren bir ipucu varsa karma koşul olarak *would + V1* gelebilir. Cümle tamamlamada da bu eşleşme aranır."
   },
   {
     "no": 32,
@@ -353,7 +353,7 @@
       "Olumsuzu *Had I not known* (*Hadn't I known* yanlış).",
       "Diğer devrikler: *Should you need help* (= *If you should need*), *Were I you* (= *If I were you*)."
     ],
-    "sinavda": "Yakın anlam ve cümle tamamlama sorularında *Had …* ile başlayan cümle üçüncü tip koşuldur; diğer yarıda *would have + V3* ara."
+    "sinavda": "Yakın anlam ve cümle tamamlama sorularında devrik *Had + özne + V3* geçmişe dair gerçekleşmemiş bir koşuldur; diğer yarıda çoğunlukla *would / could / might have + V3*, sonuç şimdiyle ilgiliyse (*now*, *today*) *would + V1* ara."
   },
   {
     "no": 35,
@@ -393,7 +393,7 @@
     "yapi": "be (not) allowed / permitted to + V1   |   allow + kişi + to + V1",
     "dikkat": [
       "*allowed to using* yanlış → *allowed to use*.",
-      "*let* + kişi + V1 (*to* yok) ve edilgeni yoktur: *They let us leave*.",
+      "*let* + kişi + V1 (*to* yok); edilgende genellikle *be allowed to* kullanılır: *They let us leave* → *We were allowed to leave*.",
       "*must not* yasak, *don't have to* zorunlu değil."
     ],
     "sinavda": "Yakın anlamda *can't, mustn't, be forbidden to, be prohibited from + V-ing* eşleştirilir; *don't have to* zorunluluk yokluğudur, çeldiricidir."
@@ -428,7 +428,7 @@
       "*some … others* eşleşmesi zıtlığı gösterir; ikinci yarıda karşı görüş beklenir.",
       "*Whereas* da aynı işi görür; *However* ise iki ayrı cümleyi bağlar."
     ],
-    "sinavda": "Cümle tamamlamada *While some …* ile başlayan cümlenin devamı *others / some* ile karşı görüş verir. Aynı yönde devam eden şık elenir."
+    "sinavda": "Cümle tamamlamada *While some …* ile başlayan cümlenin devamı çoğunlukla *others* ya da başka bir grup (*many residents*, *the public* gibi) ile karşı görüş verir. Aynı yönde devam eden şık elenir."
   },
   {
     "no": 42,
@@ -479,7 +479,7 @@
     "yapi": "so + sıfat / zarf + that + sonuç   |   so many / much + isim + that",
     "dikkat": [
       "İsim öbeğiyle *such* kullanılır: *such a difficult exam that*.",
-      "*too … to* olumsuz sonuç verir: *too difficult to finish*. *so … that* ile anlamca eşleşir."
+      "*too … to* olumsuz sonuç verir: *too difficult to finish*. Aynı anlam *so … that* ile kurulurken yan cümle olumsuz olur: *so difficult that we couldn’t finish it*."
     ],
     "sinavda": "Yakın anlam ve cümle tamamlamada *so … that ↔ such … that ↔ too … to* dönüşümleri sık çıkar."
   },
@@ -491,11 +491,11 @@
       "Çoğul ve sayılamazda *a* yoktur: *such bad weather*, *such long journeys*.",
       "Sıfat yalnız kalırsa *so*: *The journey was so long that …*"
     ],
-    "sinavda": "*so / such* seçimi boşluktan sonraki kelimeye göre yapılır: sıfat → *so*, (sıfat +) isim → *such*."
+    "sinavda": "*so / such* seçimi boşluktan sonraki yapıya göre yapılır: yalnız sıfat ya da zarf → *so*, (sıfat +) isim → *such*. İstisna: isimden önce *many / much / few / little* varsa *so* kullanılır (*so many people*)."
   },
   {
     "no": 48,
-    "kural": "İki şeyin birlikte arttığını ya da azaldığını söyler: “ne kadar çok …, o kadar …”.",
+    "kural": "Bir şey değiştikçe başka bir şeyin de buna bağlı olarak değiştiğini söyler (ikisi aynı ya da ters yönde artıp azalabilir): “ne kadar …, o kadar …”.",
     "yapi": "The + karşılaştırma + özne + fiil, the + karşılaştırma + özne + fiil",
     "dikkat": [
       "İki yarıda da *the* gerekir: *the more confident you become* (*more confident you become* yanlış).",
@@ -519,14 +519,14 @@
     "yapi": "Once + present simple / present perfect, + present simple / will + V1",
     "dikkat": [
       "Zaman cümlesinde gelecek için *will* yoktur: *Once it is installed* (*will be installed* yanlış).",
-      "*once* “bir kez” ya da “bir zamanlar” anlamında da kullanılır; bağlaç olduğunda cümle başlatır."
+      "*once* “bir kez” ya da “bir zamanlar” anlamında da kullanılır; bağlaç olduğunda ardından özne + fiil alan bir yan cümle başlatır. Bu yan cümle başta da sonda da olabilir: *You can log in once the software is installed.*"
     ],
     "sinavda": "Zaman bağlaçları (*once, as soon as, until, before*) arasında anlam ve zaman uyumu sorulur."
   },
   {
     "no": 51,
     "kural": "*Not only … but also*, iki şeyi vurgulayarak ekler: “sadece … değil, aynı zamanda …”. Cümle başındaysa devrik olur.",
-    "yapi": "Not only + did / does / had + özne + V…, but (özne) also + …",
+    "yapi": "Not only + did / does + özne + V1… (had + özne + V3…), but (özne) also + …",
     "dikkat": [
       "Başta devrik: *Not only did the storm damage* (*Not only the storm damaged* yanlış).",
       "Cümle içinde devrik olmaz: *The storm not only damaged … but also cut …*"
@@ -541,7 +541,7 @@
       "*whereas* iki cümleyi tek cümlede bağlar; *However* ise ayrı cümlenin başına gelir.",
       "*while* aynı anlamda kullanılabilir."
     ],
-    "sinavda": "Cümle tamamlamada karşılaştırılan iki öğe (önceki çalışmalar / bu çalışma, yetişkinler / çocuklar) tam karşıt olmalıdır."
+    "sinavda": "Cümle tamamlamada karşılaştırılan öğeler (önceki çalışmalar / bu çalışma, yetişkinler / çocuklar) birbirine paralel olmalı ve aralarında belirgin bir fark bulunmalıdır."
   },
   {
     "no": 53,
@@ -556,12 +556,12 @@
   {
     "no": 54,
     "kural": "*no longer*, eskiden olan bir durumun artık olmadığını söyler: “artık … değil”.",
-    "yapi": "It is no longer possible to + V1   |   özne + no longer + fiil",
+    "yapi": "It is no longer possible to + V1   |   özne + no longer + fiil   |   özne + be / yardımcı fiil + no longer",
     "dikkat": [
       "Zaten olumsuzdur: *It is no longer not possible* yanlış.",
       "Cümle sonunda: *not … any longer / any more*: *We can't ignore it any longer*."
     ],
-    "sinavda": "Çeviride “artık” kelimesini veren tek şık *no longer / any more* içeren şıktır; “henüz” (*yet*) ve “hâlâ” (*still*) çeldiricidir."
+    "sinavda": "Çeviride “artık … değil” anlamı için *no longer* ya da *not … any longer / any more* ara; “henüz” (*yet*) ve “hâlâ” (*still*) çeldiricidir."
   },
   {
     "no": 55,
@@ -612,7 +612,7 @@
       "*contrary to + isim* (“…in aksine”) ile *On the contrary,* (“tam tersine”, önceki cümleyi reddeder) karışır.",
       "Eş anlamlı: *Unlike what many people think*."
     ],
-    "sinavda": "Çeviride “sanılanın / yaygın kanının aksine” bu kalıpla karşılanır; *in contrast to* da yakın anlamlıdır."
+    "sinavda": "Çeviride “sanılanın / yaygın kanının aksine” bu kalıpla karşılanır; *in contrast to* ile karıştırma: o, iki şeyi karşılaştırır (“…-den farklı olarak”), yanlış bir inancı düzeltmek için tipik olarak *contrary to* kullanılır."
   },
   {
     "no": 60,
@@ -680,7 +680,7 @@
     "yapi": "The word “it / they / this” in the passage refers to + isim",
     "dikkat": [
       "Gönderim genellikle geriye doğrudur; en yakın uygun isme bak.",
-      "Sayı uyumu: *it / this* tekil, *they / these* çoğul bir isme gider."
+      "Sayı uyumu: *they / these* genellikle çoğul bir ismi gösterir; *it / this* tekil bir ismi ya da önceki cümlede anlatılan bir durumu veya fikri gösterebilir."
     ],
     "sinavda": "Seçtiğin ismi zamirin yerine koyup cümleyi oku; anlam bozuluyorsa yanlış isimdir."
   },
@@ -699,7 +699,7 @@
     "kural": "Tutum sorusu: yazarın bir konuya bakışı sorulur (destekliyor mu, eleştiriyor mu?).",
     "yapi": "The author's attitude towards X is + critical / supportive / neutral / sceptical",
     "dikkat": [
-      "*unfortunately, fails to, a serious flaw* gibi ifadeler eleştiriyi; *a welcome step, effectively* gibi ifadeler desteği gösterir.",
+      "*unfortunately, fails to, a serious flaw* gibi ifadeler eleştiriyi; *a welcome step, rightly* gibi ifadeler desteği gösterir.",
       "*towards / to* edatı kullanılır."
     ],
     "sinavda": "Sıfat şıkları: *critical, supportive, sceptical, ambivalent, indifferent, objective*. Metindeki değerlendirme kelimelerini işaretle."
@@ -709,10 +709,10 @@
     "kural": "Ton sorusu: metnin genel üslubu sorulur.",
     "yapi": "The author's tone can best be described as + sıfat",
     "dikkat": [
-      "*objective* (tarafsız), *ironic* (alaycı), *humorous* (esprili), *pessimistic* (karamsar), *optimistic* (iyimser), *indifferent* (umursamaz).",
+      "Ton sıfatları: *objective* (tarafsız), *humorous* (esprili), *pessimistic* (karamsar), *optimistic* (iyimser), *indifferent* (umursamaz). *ironic* (ironik) ile *sarcastic* (alaycı, iğneleyici) aynı şey değildir.",
       "Bilimsel, bilgilendirici metinlerin tonu çoğunlukla *objective / informative*'dir."
     ],
-    "sinavda": "Ton sıfatlarının Türkçe karşılıkları sorulur; metindeki duygu yüklü kelimelerin varlığına ya da yokluğuna bak."
+    "sinavda": "Şıklardaki İngilizce ton sıfatlarının anlamını iyi bil; metindeki duygu yüklü kelimelerin varlığına ya da yokluğuna bak."
   },
   {
     "no": 70,
@@ -790,7 +790,7 @@
     "yapi": "If I were you, I'd (would) + V1",
     "dikkat": [
       "Resmî kullanımda bütün öznelerle *were*: *If I were you* (*was* konuşmada duyulur).",
-      "Eşi: *You should / ought to + V1*, *You'd better + V1*."
+      "Yakın anlamlı: *You should / ought to + V1*. *You'd better + V1* daha güçlüdür; yapılmazsa olumsuz bir sonuç doğacağı uyarısını taşır."
     ],
     "sinavda": "Diyalogda bir sorun anlatana tavsiye cevabı aranır; yakın anlamda *You should …* ile eşleşir."
   },
@@ -840,7 +840,7 @@
     "yapi": "X is not as / so + sıfat + as Y   =   Y is + karşılaştırma + than X",
     "dikkat": [
       "*The film was not as good as the book* = *The book was better than the film*.",
-      "Yönü ters çevirince karşılaştırma da değişir: *less good than* da olur."
+      "Özne ve yön değişmeden *less good than* da kullanılabilir: *The film was less good than the book*. Özneleri yer değiştirirsen *better than* gerekir: *The book was better than the film*."
     ],
     "sinavda": "Anlamca en yakın soruda kimin daha iyi olduğunu doğru çevir; yön tersine dönmüş şık en sık çeldiricidir."
   },
@@ -880,7 +880,7 @@
     "yapi": "Cümle. However, + zıt cümle   |   …; however, …",
     "dikkat": [
       "*However* iki cümleyi tek başına virgülle bağlamaz; nokta ya da noktalı virgül gerekir.",
-      "Eş anlamlı: *Nevertheless, Nonetheless, On the other hand*."
+      "Yakın anlamlı: *Nevertheless, Nonetheless* (“buna rağmen”). *On the other hand* (“öte yandan”) bir konunun diğer yönünü karşılaştırır; her zaman *However* yerine kullanılamaz."
     ],
     "sinavda": "Paragraf tamamlamada *However* ile başlayan cümle önceki düşüncenin tersini vermelidir; aynı yönde devam eden şık yanlıştır."
   },
@@ -892,14 +892,14 @@
       "*In addition to* + isim / V-ing: *In addition to saving energy, …*",
       "Eş anlamlı: *Moreover, Furthermore, Besides, Also*."
     ],
-    "sinavda": "Paragraf tamamlamada *In addition* sonrası, önceki avantajla aynı yönde yeni bir avantaj gelir."
+    "sinavda": "Paragraf tamamlamada *In addition* sonrası, önceki bilgiyle aynı yönde yeni bir bilgi gelir (avantaja avantaj, dezavantaja dezavantaj eklenir)."
   },
   {
     "no": 88,
     "kural": "*For this reason*, önceki cümleyi sebep, yeni cümleyi sonuç yapar: “bu nedenle”.",
     "yapi": "Sebep cümlesi. For this reason, + sonuç cümlesi",
     "dikkat": [
-      "Yön sebep → sonuç'tur; sonucu açıklayan şık yanlıştır.",
+      "Yön sebep → sonuçtur: *For this reason*'dan önce sebep, sonra sonuç gelir; bu sırayı tersine çeviren şık yanlıştır.",
       "Eş anlamlı: *Therefore, Thus, Consequently, Hence, As a result*."
     ],
     "sinavda": "Paragraf tamamlamada sebep ile sonuç doğru sırada olmalıdır. Bağlaç sorularında *Therefore* ile *However* karıştırılmaz."
@@ -912,7 +912,7 @@
       "*one of the reasons* çoğul isim alır, fiil tekildir: *is*.",
       "*reason for* + isim (*reason of* yanlış)."
     ],
-    "sinavda": "Bozan cümle sorularında her cümle aynı konuya hizmet eder; *this* ile önceki duruma bağlanan cümle konudan sapmamalıdır."
+    "sinavda": "Bozan cümle sorularında biri dışındaki cümleler aynı ana fikri destekler; *this* içeren bir cümlede *this*'in neye gönderme yaptığını ve verilen nedenin paragrafın konusuyla ilgili olup olmadığını kontrol et, çünkü bozan cümle de *this* kullanabilir."
   },
   {
     "no": 90,
@@ -922,6 +922,6 @@
       "*ways* çoğul olduğu için *There are*.",
       "Sonrasında *First, Second, Finally* ile yollar sıralanır."
     ],
-    "sinavda": "Bozan cümle sorularında konu cümlesi “yollar”dır; yol vermeyen, başka konuya (tarih, sebep) geçen cümle paragrafı bozar."
+    "sinavda": "Bozan cümle sorusunda paragraf bu kalıpla başlıyorsa konu “yollar”dır; bir yolu vermeyen ya da açıklamayan, başka konuya (ör. tarihçe, sorunun sebepleri) kayan cümle paragrafı bozar."
   }
 ]

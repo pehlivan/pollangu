@@ -1,6 +1,7 @@
 import { dilBahcesi } from "./bahce";
 import { soruAdi, yalinBicimler } from "./tekrar";
 import { describe, expect, it } from "vitest";
+import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
 import { bulutBelgesi, kayitCoz, yedekKodu, yedektenYukle, bosKayit, type Kayit } from "@/lib/uygulama/kayit";
@@ -11,12 +12,14 @@ import {
   aramayaUyar,
   bahceBirlestir,
   bahceCoz,
+  bahceyeGirenCicekler,
   bahceKelimeleri,
   cicekleriEkle,
   girisGuncelle,
   islenenCicekler,
   kategoriSayilari,
   tamamlananCicekler,
+  tazeleOzeti,
   tekrarZamani,
   zorMu,
   type KelimeBahcesi,
@@ -272,8 +275,13 @@ describe("aralıklı tekrar", () => {
   it("tekrar zamanı, zorlanılan kelime ve durumla zamanlama", () => {
     expect(tekrarZamani(g, GUN)).toBe(false);
     expect(tekrarZamani(g, GUN + 1)).toBe(true);
-    const zor = cevapla(cevapla(g, false, GUN), false, GUN + 1);
-    expect(zorMu(zor)).toBe(true);
+    expect(zorMu(g)).toBe(false);
+    const zor = cevapla(g, false, GUN);
+    expect(zorMu(zor)).toBe(true); // tek yanlış yeter
+    const birDogru = cevapla(zor, true, GUN + 1);
+    expect(zorMu(birDogru)).toBe(true);
+    expect(zorMu(cevapla(birDogru, true, GUN + 2))).toBe(false); // art arda 2 doğru çıkarır
+    expect(zorMu(cevapla(cevapla(birDogru, true, GUN + 2), false, GUN + 3))).toBe(true);
     const ogrendim = durumaGoreZamanla({ ...g, d: "b" as const }, GUN);
     expect(ogrendim.r).toMatchObject({ k: 4, s: GUN + 7 });
     expect(tekrarZamani(ogrendim, GUN + 6)).toBe(false);
@@ -481,5 +489,38 @@ describe("dil başına Kelime Bahçem", () => {
     expect(soruAdi("ingilizce", "de")[0]).toBe("Anlam → Almanca");
     expect(soruAdi("ingilizce", "es")).toEqual(["Anlam → İspanyolca", "Anlamını görüp İspanyolcasını yaz"]);
     expect(soruAdi("anlam", "en")[0]).toBe("İngilizce → anlam");
+  });
+});
+
+describe("Kelime Bahçem görünürlüğü (2026-12-23)", () => {
+  it("çiçek açınca (her becerinin yarısı) kelimeler bahçeye geçer; 8 yaprağı tamam olan da sayılır", () => {
+    const k1 = paket.seviyeler[0]!.kaliplar[1]!;
+    const k2 = paket.seviyeler[0]!.kaliplar[2]!;
+    // 0-1: her becerinin ilk 4 cümlesi doğru → açtı (yaprakların hepsi değil).
+    const yari = "22220000";
+    const puan = { [cicekAnahtari(0, k1)]: [yari, yari, yari, yari].join("."), [cicekAnahtari(0, k2)]: "22000000" };
+    const done = tamamla(1);
+    k1.ogeler.slice(0, 4).forEach((o) => (done[ilerlemeAnahtari(0, k1, o)] = GUN + 2));
+    expect(bahceyeGirenCicekler(paket, { done, puan }, GUN + 5)).toEqual([
+      { id: "0-0", gun: GUN },
+      { id: "0-1", gun: GUN + 2 },
+    ]);
+    // Konuşma kullanılamıyorsa Konuşma aranmaz (Yazma ile dolar).
+    const konusmasiz = { [cicekAnahtari(0, k1)]: [yari, yari, yari, "00000000"].join(".") };
+    expect(bahceyeGirenCicekler(paket, { done: {}, puan: konusmasiz }, GUN)).toEqual([]);
+    expect(bahceyeGirenCicekler(paket, { done: {}, puan: konusmasiz }, GUN, { konusmaYok: true })).toEqual([
+      { id: "0-1", gun: GUN },
+    ]);
+  });
+
+  it("tazele özeti: toplam, bugün tekrar zamanı gelen ve yarın gelecek kelimeler", () => {
+    const bahce: KelimeBahcesi = {
+      a: { i: GUN - 3, c: {} }, // hiç tekrar edilmedi → öğrenildiğinin ertesi günü geldi
+      b: { i: GUN, c: {} }, // bugün öğrenildi → yarın
+      c: { i: GUN - 10, c: {}, r: { k: 3, s: GUN + 4, d: 3, y: 0 } }, // ileride
+      d: { i: GUN - 10, c: {}, d: "t", r: { k: 3, s: GUN + 4, d: 3, y: 0 } }, // "Tekrar etmeliyim"
+    };
+    expect(tazeleOzeti(bahce, GUN)).toEqual({ toplam: 4, tekrar: 2, yarin: 1 });
+    expect(tazeleOzeti({}, GUN)).toEqual({ toplam: 0, tekrar: 0, yarin: 0 });
   });
 });

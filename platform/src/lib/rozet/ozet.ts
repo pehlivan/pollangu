@@ -5,6 +5,7 @@
  * Kaynaklar: çiçek = dönemde sulanan yaprak / 8 (`rozet.y`, monthFlowers ile aynı), güneş = günlük
  * XP toplamı (`istat`), lig sırası = sunucunun geriye dönük hesabı (`gecmisLigGetir`; misafirde yok).
  */
+import { tx } from "@/lib/arayuz/dil";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { HaftaSirasi } from "@/lib/lig/lig";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
@@ -38,7 +39,7 @@ export type DonemOzeti = Donem & {
 const GUN_MS = 864e5;
 const tarih = (gun: number) => new Date(gun * GUN_MS).toISOString().slice(0, 10);
 const AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(" ");
-const ayAdi = (gun: number) => AYLAR[new Date(gun * GUN_MS).getUTCMonth()]!;
+const ayAdi = (gun: number) => tx(AYLAR[new Date(gun * GUN_MS).getUTCMonth()]!);
 const gunu = (gun: number) => new Date(gun * GUN_MS).getUTCDate();
 
 /**
@@ -101,7 +102,10 @@ function siradakiRozet(g: RozetGirdisi, paket: PaketIskeleti, simdi: Date, secen
       const kademe = o.rozet.stages ? o.rozet.stages[o.kademe] : undefined;
       en = {
         id: o.rozet.stages ? `${o.rozet.id}@${o.kademe + 1}` : o.rozet.id,
-        ad: kademe && o.kademe + 1 < o.rozet.stages!.length ? `${o.rozet.name} (${kademe.title})` : o.rozet.name,
+        ad:
+          kademe && o.kademe + 1 < o.rozet.stages!.length
+            ? `${tx(o.rozet.name)} (${tx(kademe.title)})`
+            : tx(o.rozet.name),
         kalan: o.ilerleme.hedef - o.ilerleme.simdi,
         birim,
         oran,
@@ -140,7 +144,7 @@ export function donemOzeti(
   const ayni = ayAdi(bas) === ayAdi(son);
   return {
     ...donem,
-    baslik: donem.tur === "ay" ? `${ayAdi(bas)} özeti` : "Haftanın özeti",
+    baslik: donem.tur === "ay" ? tx("{ay} özeti", { ay: ayAdi(bas) }) : tx("Haftanın özeti"),
     aralik:
       donem.tur === "ay"
         ? `${ayAdi(bas)} ${tarih(bas).slice(0, 4)}`

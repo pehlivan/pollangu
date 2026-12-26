@@ -9,6 +9,7 @@ import { CicekDemo, type Yaprak } from "./_tanitim/CicekDemo";
 import { MiniOyun } from "./_tanitim/MiniOyun";
 import { SinavBandi } from "./_tanitim/YdsSayfalari";
 import { YaprakDugme } from "./_tanitim/YaprakDugme";
+import { OneCikanKaliplar } from "./_tanitim/OneCikanKaliplar";
 import "./tanitim.css";
 
 export const metadata: Metadata = {
@@ -40,9 +41,9 @@ const OYUN_YAPRAKLAR: Yaprak[] = [
 ];
 
 const KOY = [
-  { gorsel: "onb-1", w: 372, ad: "Keşfet", metin: "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir." },
-  { gorsel: "onb-2", w: 570, ad: "Öğren", metin: "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren." },
-  { gorsel: "onb-3", w: 362, ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
+  { gorsel: "kesfet", ad: "Keşfet", metin: "Yeni kalıplar ve kelimeler keşfet, bir tohumdan orman yetiştir." },
+  { gorsel: "ogren", ad: "Öğren", metin: "Kısa ve tekrarlı derslerle cümle kurmayı doğal yoldan öğren." },
+  { gorsel: "yarat", ad: "Yarat", metin: "Yazarak, dinleyerek ve konuşarak kendi cümlelerini kur." },
 ];
 
 const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode }[] = [
@@ -77,11 +78,11 @@ const BECERILER: { ad: string; xp: number; metin: string; ikon: React.ReactNode 
 ];
 
 const SEVIYELER = [
-  { ad: "Tohum", cef: "A1", gorsel: "seed", cicek: 90, cumle: 720, metin: "Kendini tanıt: I am, I want, I can" },
-  { ad: "Filiz", cef: "A2", gorsel: "sprout", cicek: 90, cumle: 720, metin: "Geçmişi anlat, karşılaştır, plan yap" },
-  { ad: "Çiçek", cef: "B1", gorsel: "flower", cicek: 90, cumle: 720, metin: "Deneyimler, edilgen yapı, dilekler" },
-  { ad: "Ağaç", cef: "B2", gorsel: "tree", cicek: 90, cumle: 720, metin: "Keşke, ikna etmek, iş hayatı" },
-  { ad: "Orman", cef: "C1", gorsel: "forest", cicek: 90, cumle: 720, metin: "Devrik yapılar, deyimler, resmî anlatım" },
+  { ad: "Tohum", cef: "A1", gorsel: "tohum", cicek: 90, cumle: 720, metin: "Kendini tanıt: I am, I want, I can" },
+  { ad: "Filiz", cef: "A2", gorsel: "filiz", cicek: 90, cumle: 720, metin: "Geçmişi anlat, karşılaştır, plan yap" },
+  { ad: "Çiçek", cef: "B1", gorsel: "cicek", cicek: 90, cumle: 720, metin: "Deneyimler, edilgen yapı, dilekler" },
+  { ad: "Ağaç", cef: "B2", gorsel: "agac", cicek: 90, cumle: 720, metin: "Keşke, ikna etmek, iş hayatı" },
+  { ad: "Orman", cef: "C1", gorsel: "orman", cicek: 90, cumle: 720, metin: "Devrik yapılar, deyimler, resmî anlatım" },
 ];
 const TOPLAM_CUMLE = SEVIYELER.reduce((t, s) => t + s.cumle, 0);
 const TOPLAM_CICEK = SEVIYELER.reduce((t, s) => t + s.cicek, 0);
@@ -170,12 +171,12 @@ function Kahraman() {
           {/* Aranan kelime ("ücretsiz dil öğren") H1'in içinde, rozet görünümünde; markalı cümle büyük başlık. */}
           <h1>
             <span className="rozet">Ücretsiz dil öğren</span>{" "}
-            <span className="mt-5 block font-marka text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[5.2rem]">
+            <span className="mt-5 block font-marka text-[2.9rem] leading-[0.98] text-murekkep sm:text-7xl lg:text-[5.2rem]">
               Dili ezberleme,
               <span className="block text-pembe-acik">çiçek gibi büyüt.</span>
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-lg text-lg text-white/85 md:mx-0">
+          <p className="mx-auto mt-6 max-w-lg text-lg text-murekkep2 md:mx-0">
             Ortada bir kalıp, etrafında sekiz yaprak. Her yaprakta yeni bir cümle kurarsın; Çiçek Yöntemi ile yeni bir
             dili ezberlemeden, kullanarak öğrenirsin.
           </p>
@@ -185,13 +186,21 @@ function Kahraman() {
               Hesabım var
             </Link>
           </div>
-          <p className="mt-6 font-marka text-base tracking-wide text-white/65">
+          <p className="mt-6 font-marka text-base tracking-wide text-murekkep2">
             A1 → C1 · 5 seviye · {TOPLAM_CICEK} çiçek · {TOPLAM_CUMLE.toLocaleString("tr-TR")} cümle
           </p>
         </div>
         <CicekDemo kalip={KAHRAMAN_KALIP} yapraklar={KAHRAMAN_YAPRAKLAR} />
       </div>
-      <Image src="/img/pp.webp" alt="" width={320} height={320} className="kahraman-maskot" priority />
+      <Image
+        src="/img/cicek-maskot.svg"
+        unoptimized
+        alt=""
+        width={320}
+        height={320}
+        className="kahraman-maskot"
+        priority
+      />
       <Cimen />
     </section>
   );
@@ -204,17 +213,19 @@ function Koy() {
         <div className="grid gap-14 md:grid-cols-3 md:gap-8">
           {KOY.map((k, i) => (
             <div key={k.ad} className="koy-kart" data-belir style={{ "--d": `${i * 120}ms` } as React.CSSProperties}>
+              {/* Çizimler: scripts/gorsel/koy.py (markanın tam çiçeği: yüz, yapraklar, sap). */}
               <div className="koy-gorsel">
                 <Image
-                  src={`/img/${k.gorsel}.webp`}
+                  src={`/img/koy/${k.gorsel}.svg`}
                   alt=""
-                  width={k.w}
-                  height={720}
+                  width={300}
+                  height={300}
+                  unoptimized
                   className="h-full w-auto"
                   style={{ animationDelay: `${i * -1.3}s` }}
                 />
               </div>
-              <h2 className="mt-6 font-marka text-5xl text-pembe">{k.ad}</h2>
+              <h2 className="koy-baslik font-marka text-5xl text-pembe">{k.ad}</h2>
               <p className="mx-auto mt-3 max-w-xs text-teal-koyu/80">{k.metin}</p>
             </div>
           ))}
@@ -246,7 +257,6 @@ function Beceriler() {
     <section id="beceriler" className="bolum-acik py-24">
       <div className="mx-auto max-w-6xl px-5">
         <Baslik
-          koyu
           ust="Dört beceri"
           baslik="Aynı çiçek, dört yol"
           alt="Önce dinle, sonra oku, yaz ve söyle. Amaç konuşmak: en çok XP konuşmadan gelir."
@@ -286,17 +296,15 @@ function Hikaye() {
           {SEVIYELER.map((s, i) => (
             <li key={s.ad} className="asama" data-belir style={{ "--d": `${i * 110}ms` } as React.CSSProperties}>
               <div className="asama-gorsel">
-                {[1, 2, 3].map((v) => (
-                  <Image
-                    key={v}
-                    src={`/img/stage-${s.gorsel}-${v}.webp`}
-                    alt=""
-                    width={120}
-                    height={96}
-                    className={`buyume b${v}`}
-                    style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
-                  />
-                ))}
+                <Image
+                  src={`/img/seviye/${s.gorsel}.svg`}
+                  alt=""
+                  width={96}
+                  height={96}
+                  unoptimized
+                  className="seviye-resim"
+                  style={{ "--g": `${i * -0.7}s` } as React.CSSProperties}
+                />
               </div>
               <div className="asama-govde">
                 <div className="flex items-baseline justify-between gap-2">
@@ -351,12 +359,7 @@ function Diller() {
   return (
     <section id="diller" className="bolum-acik pt-24">
       <div className="mx-auto max-w-4xl px-5">
-        <Baslik
-          koyu
-          ust="Diller"
-          baslik={`${HAZIR_DILLER.length} dil, aynı yöntem`}
-          alt="Hangi dili öğrenmek istersin?"
-        />
+        <Baslik ust="Diller" baslik={`${HAZIR_DILLER.length} dil, aynı yöntem`} alt="Hangi dili öğrenmek istersin?" />
         <ul className="mt-10 flex flex-wrap justify-center gap-3" data-belir>
           {HAZIR_DILLER.map((d) => (
             <li key={d.kod}>
@@ -367,6 +370,8 @@ function Diller() {
             </li>
           ))}
         </ul>
+        <OneCikanKaliplar kod="en" enFazla={12} />
+        <OneCikanKaliplar kod="es" enFazla={8} />
       </div>
     </section>
   );
@@ -376,7 +381,7 @@ function Sorular() {
   return (
     <section id="sss" className="bolum-acik py-24">
       <div className="mx-auto max-w-3xl px-5">
-        <Baslik koyu ust="Sık sorulanlar" baslik="Aklına takılanlar" />
+        <Baslik ust="Sık sorulanlar" baslik="Aklına takılanlar" />
         <div className="mt-12 space-y-3" data-belir>
           {SSS.map((x) => (
             <details key={x.s} className="sss">
@@ -417,7 +422,7 @@ function Davet() {
         <Image src="/img/scene-bot.webp" alt="" width={800} height={337} className="davet-alt" />
         <div className="relative z-10 -mt-2 flex flex-col items-center gap-4">
           <YaprakDugme href="/app">Hemen başla</YaprakDugme>
-          <Link href="/giris" className="font-marka text-lg text-white/85 underline-offset-4 hover:underline">
+          <Link href="/giris" className="font-marka text-lg text-murekkep2 underline-offset-4 hover:underline">
             Giriş yap / Kayıt ol
           </Link>
         </div>

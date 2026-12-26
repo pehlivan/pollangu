@@ -1,20 +1,53 @@
 @import "tailwindcss";
-@import "@fontsource/fjalla-one";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/plus-jakarta-sans";
 
+/*
+ * Başlık yazı tipi: Baloo 2 ExtraBold (yeni logo, 2026-12). Tek kalın yüz bütün ağırlıklara bağlanır:
+ * eski başlık kuralları 400 ağırlık istese de yazı hep logodaki gibi kalın çıkar. Türkçe harfler
+ * latin-ext dosyasında.
+ */
+@font-face {
+  font-family: "Pollangu Baslik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("../../node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pollangu Baslik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url("../../node_modules/@fontsource/baloo-2/files/baloo-2-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Pollangu marka renkleri ve fontları */
 @theme {
-  --color-teal: #327585;
-  --color-teal-koyu: #287677;
-  --color-krem: #fff6be;
-  --color-pembe: #f5829d;
-  --color-pembe-acik: #fbb5c8;
-  --color-altin: #ffcc4d;
+  /* Yeni logo paleti (2026-12). Eski adlar korunur, değerleri yeni palete bağlıdır. */
+  --color-murekkep: #173f4a;
+  --color-murekkep2: #46636c;
+  --color-bal: #ffd23f;
+  --color-bal-koyu: #f3aa25;
+  --color-seftali: #ffddb0;
+  --color-turkuaz: #27d6ce;
+  --color-turkuaz-koyu: #12b3ae;
+  --color-teal: #0a6b69;
+  --color-teal-koyu: #173f4a;
+  --color-krem: #fff3c4;
+  --color-pembe: #d9507c;
+  --color-pembe-acik: #f498b6;
+  --color-altin: #ffd23f;
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-baslik: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --font-marka: "Fjalla One", "Plus Jakarta Sans Variable", sans-serif;
+  --font-marka: "Pollangu Baslik", "Plus Jakarta Sans Variable", sans-serif;
 }
 
 /*
@@ -26,67 +59,59 @@
 }
 
 /*
- * İlk boyama marka zemini (teal) olsun: sayfaya özel CSS ve içerik gelmeden önce
+ * İlk boyama marka zemini (logonun şeftalisi) olsun: sayfaya özel CSS ve içerik gelmeden önce
  * ya da telefonda sayfa sınırından taşınca krem/sarı bir an görünmesin.
  */
 html {
-  background: #458b9e;
+  background: #ffe3a6;
 }
 body {
   @apply text-teal-koyu font-sans antialiased;
-  background: #458b9e;
+  background: #ffe3a6;
 }
 
 /* Marka rehberine göre ortak sayfa zemini ve düğmeler (giriş, yönetim, 404). */
 .marka-zemin {
   position: relative;
   overflow: hidden;
-  color: white;
+  color: var(--color-murekkep);
   background:
-    radial-gradient(45% 55% at 75% 40%, rgb(251 145 172 / 0.22), transparent 70%),
-    linear-gradient(180deg, #4c8fa1 0%, #458b9e 55%, #428092 100%);
-}
-.marka-zemin::after {
-  content: "";
-  position: absolute;
-  inset: auto -4% 0;
-  height: 80px;
-  background: url("/img/grass.webp") repeat-x bottom / auto 100%;
-  transform-origin: bottom;
-  animation: marka-ruzgar 6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes marka-ruzgar {
-  50% {
-    transform: skewX(-4deg);
-  }
+    radial-gradient(120% 60% at 0% 0%, #fff1c2 0%, rgb(255 241 194 / 0) 60%),
+    linear-gradient(180deg, #ffe3a6 0%, #ffd3bc 26%, #ffe9ef 44%, #c6f1e9 68%, #45dbd1 100%);
 }
 .marka-baslik {
   font-family: var(--font-marka);
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1;
 }
 .marka-kart {
   position: relative;
   z-index: 1;
-  border-radius: 1.75rem;
+  border-radius: 1.5rem;
   background: white;
-  color: var(--color-teal-koyu);
-  box-shadow: 0 30px 50px -25px rgb(0 0 0 / 0.55);
+  color: var(--color-murekkep);
+  box-shadow:
+    0 12px 30px -16px rgb(23 63 74 / 0.38),
+    0 2px 0 rgb(23 63 74 / 0.05);
 }
 .marka-dugme {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  border-radius: 999px 2rem 0.75rem 999px;
-  background: #fdc444;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe680 0%, #ffd23f 55%, #f9be2c 100%);
   padding: 0.75rem 1.6rem;
   font-family: var(--font-marka);
+  font-weight: 800;
   font-size: 1.3rem;
   line-height: 1.1;
-  color: #35546a;
-  box-shadow: 0 5px 0 #d99f1c;
+  color: var(--color-murekkep);
+  box-shadow:
+    inset 0 -3px 0 rgb(219 143 18 / 0.25),
+    0 5px 0 #db8f12,
+    0 16px 22px -12px rgb(219 143 18 / 0.7);
   transition:
     transform 0.15s,
     box-shadow 0.15s;
@@ -96,15 +121,10 @@ body {
 }
 .marka-dugme:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 #d99f1c;
+  box-shadow: 0 1px 0 #db8f12;
 }
 .marka-dugme:disabled {
   opacity: 0.6;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marka-zemin::after {
-    animation: none;
-  }
 }
 
 /*
@@ -114,10 +134,10 @@ body {
  * aynı olmalı, yoksa kalın metinde tarayıcı Latin yüzü bırakıp yedek yazı tipine düşer.
  */
 @font-face {
-  font-family: "Fjalla One";
+  font-family: "Pollangu Baslik";
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
+  font-weight: 1 1000;
   src: url("../../node_modules/@fontsource-variable/noto-naskh-arabic/files/noto-naskh-arabic-arabic-wght-normal.woff2")
     format("woff2-variations");
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFC;
@@ -150,15 +170,15 @@ body {
 }
 
 /*
- * Rusça (Kiril): Fjalla One ve Plus Jakarta Sans'ta temel Kiril harfleri yok. Arapçadaki gibi aynı
+ * Rusça (Kiril): Baloo 2 ve Plus Jakarta Sans'ta temel Kiril harfleri yok. Arapçadaki gibi aynı
  * aile adına yalnız Kiril aralığı için ek yüz: başlık yazısı Fjalla'ya en yakın Oswald, gövde Inter.
  * Aralık vurgu işaretini (U+0301) de içerir: işaret, üstüne geldiği harfle aynı yazı tipinde çizilir.
  */
 @font-face {
-  font-family: "Fjalla One";
+  font-family: "Pollangu Baslik";
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
+  font-weight: 1 1000;
   src: url("../../node_modules/@fontsource-variable/oswald/files/oswald-cyrillic-wght-normal.woff2")
     format("woff2-variations");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
@@ -178,7 +198,7 @@ body {
   margin-top: 1.75rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #287677;
+  color: #173f4a;
 }
 .gizlilik p,
 .gizlilik ul,
@@ -196,4 +216,31 @@ body {
 }
 .gizlilik li + li {
   margin-top: 0.4rem;
+}
+.gizlilik h3 {
+  margin-top: 1.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #173f4a;
+}
+.gizlilik table {
+  margin-top: 0.75rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.gizlilik th,
+.gizlilik td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.gizlilik th {
+  background: #fff7e6;
+  color: #173f4a;
+}
+.gizlilik .tablo-kap {
+  overflow-x: auto;
 }

@@ -1,0 +1,490 @@
+/*
+ * Yeni logo görünümü (2026-12): parlak pembe yapraklar, bal sarısı yüz, şeftaliden turkuaza zemin.
+ * Bütün uygulama stillerinden SONRA yüklenir ve eski petrol temanın renklerini ezer; yerleşim,
+ * akış ve davranış aynı kalır. Zemin açık olduğu için yazılar mürekkep rengindedir; beyaz yazı
+ * yalnız pembe düğme ve yapraklarda, kalın ve büyük kullanılır.
+ */
+
+.pl-uyg {
+  --pembe: #eb668e;
+  --pembe-acik: #f498b6;
+  --pembe-koyu: #d9507c;
+  --pembe-golge: #b83e68;
+  --pembe-zemin: #ffe3ec;
+  --bal: #ffd23f;
+  --bal-acik: #ffe680;
+  --bal-koyu: #f3aa25;
+  --bal-golge: #db8f12;
+  --bal-zemin: #fff3c4;
+  --seftali: #ffddb0;
+  --turkuaz: #27d6ce;
+  --turkuaz-koyu: #12b3ae;
+  --turkuaz-golge: #0c8e8c;
+  --turkuaz-zemin: #d8f7f3;
+  --murekkep: #173f4a;
+  --murekkep2: #46636c;
+  /* Eski adlar yeni palete bağlanır: eski kurallar da yeni renkleri alır. */
+  --bg1: #ffe3a6;
+  --bg2: #45dbd1;
+  --t2: #46636c;
+  --t4: #173f4a;
+  --teal: #12b3ae;
+  --mint: #27d6ce;
+  --cimen: #27d6ce;
+  --p1: #eb668e;
+  --p2: #f498b6;
+  --p3: #d9507c;
+  --pa: #ffe3ec;
+  --pink: #eb668e;
+  --pink2: #f498b6;
+  --yellow: #ffd23f;
+  --cream: #fff3c4;
+  --krm: #173f4a;
+  --ink: #173f4a;
+  --bad: #d9507c;
+  font-family: var(--font-sans);
+  color: var(--murekkep);
+  background:
+    radial-gradient(120% 60% at 0% 0%, #fff1c2 0%, rgb(255 241 194 / 0) 60%),
+    linear-gradient(180deg, #ffe3a6 0%, #ffd3bc 26%, #ffe9ef 44%, #c6f1e9 68%, #45dbd1 100%) fixed;
+}
+.pl-uyg.light {
+  background: #fffbf3;
+}
+
+/* ---------- Dekor: polenler ışık olur, çimen kalkar (zemin geçişi yeter) ---------- */
+.pl-uyg .uyg-dekor .u-polen {
+  background: rgb(255 255 255 / 0.85);
+}
+.pl-uyg .uyg-dekor .u-polen.y {
+  background: rgb(244 152 182 / 0.55);
+}
+.pl-uyg .uyg-dekor .u-cimen {
+  display: none;
+}
+
+/* ---------- Yazı ---------- */
+.pl-uyg h1,
+.pl-uyg h2,
+.pl-uyg h3,
+.pl-uyg .gtitle,
+.pl-uyg .lvh,
+.pl-uyg .btn,
+.pl-uyg .big {
+  font-family: var(--font-marka);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+.pl-uyg .lvh,
+.pl-uyg .gtitle {
+  color: var(--murekkep);
+}
+.pl-uyg .gsub {
+  color: var(--murekkep2);
+}
+.pl-uyg .grp {
+  color: var(--pembe-koyu);
+}
+
+/* ---------- Düğmeler: şeker parlaklığında hap ---------- */
+.pl-uyg .btn {
+  border-radius: 999px;
+  padding: 0.8rem 2.2rem;
+  background: linear-gradient(180deg, #ffe680 0%, #ffd23f 55%, #f9be2c 100%);
+  color: var(--murekkep);
+  box-shadow:
+    inset 0 -3px 0 rgb(219 143 18 / 0.25),
+    0 5px 0 var(--bal-golge),
+    0 16px 22px -12px rgb(219 143 18 / 0.7);
+}
+.pl-uyg .btn::after {
+  display: none;
+}
+/* Parlak şerit yazının üstünde kalır (üstüne binmez): ince, kısa ve düğmenin üst kenarına yakın. */
+.pl-uyg .btn::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 18px;
+  width: min(30%, 64px);
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  pointer-events: none;
+}
+.pl-uyg .btn:active {
+  box-shadow: 0 1px 0 var(--bal-golge);
+}
+.pl-uyg .btn.pink {
+  background: linear-gradient(180deg, #f68bad 0%, #eb668e 55%, #db527e 100%);
+  color: #fff;
+  box-shadow:
+    0 5px 0 var(--pembe-golge),
+    0 16px 22px -12px rgb(184 62 104 / 0.7);
+}
+.pl-uyg .btn.pink:active {
+  box-shadow: 0 1px 0 var(--pembe-golge);
+}
+.pl-uyg .btn.mint {
+  background: linear-gradient(180deg, #7dede4 0%, #3addd4 55%, #1fc6be 100%);
+  color: #0b3a40;
+  box-shadow:
+    0 5px 0 var(--turkuaz-golge),
+    0 16px 22px -12px rgb(12 142 140 / 0.7);
+}
+.pl-uyg .btn.ghost {
+  background: rgb(255 255 255 / 0.85);
+  color: var(--murekkep);
+  box-shadow: inset 0 0 0 2px rgb(23 63 74 / 0.14);
+}
+.pl-uyg .btn.ghost::before {
+  display: none;
+}
+.pl-uyg .btn.ghost:hover {
+  background: #fff;
+}
+
+/* ---------- Üst bar: yarı saydam beyaz ---------- */
+.pl-uyg .uyg-hud {
+  background: rgb(255 255 255 / 0.62);
+  border-bottom: 1.5px solid rgb(255 255 255 / 0.9);
+  backdrop-filter: blur(10px);
+}
+.pl-uyg .hud-brand {
+  color: var(--murekkep);
+}
+.pl-uyg .hud-brand img {
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 8px -2px rgb(217 80 124 / 0.45);
+}
+.pl-uyg .hud-brand b {
+  color: var(--murekkep);
+  font-weight: 800;
+}
+.pl-uyg .hud-brand i,
+.pl-uyg .hud-brand small {
+  color: var(--murekkep2);
+}
+.pl-uyg .hchip,
+.pl-uyg .hchip.gold {
+  background: #fff;
+  color: var(--murekkep);
+  box-shadow: 0 2px 0 rgb(23 63 74 / 0.08);
+}
+.pl-uyg .hbtn {
+  background: #fff;
+  color: var(--murekkep);
+  border: 0;
+  box-shadow: 0 2px 0 rgb(23 63 74 / 0.08);
+}
+.pl-uyg .hbar {
+  background: rgb(23 63 74 / 0.08);
+}
+.pl-uyg .hbar i {
+  background: linear-gradient(90deg, var(--pembe-acik), var(--pembe));
+}
+
+/* ---------- Alt menü: beyaz, ortada bal sarısı Bahçe dairesi ---------- */
+.pl-uyg .uyg-nav {
+  background: #fff;
+  border-top: 0;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 26px -6px rgb(23 63 74 / 0.18);
+  backdrop-filter: none;
+}
+.pl-uyg .uyg-nav button {
+  color: #5a7780;
+  opacity: 1;
+  font-weight: 800;
+}
+.pl-uyg .uyg-nav button.on {
+  color: var(--pembe-koyu);
+}
+.pl-uyg .uyg-nav img {
+  border-radius: 0;
+  object-fit: contain;
+}
+@media (max-width: 1023px) {
+  .pl-uyg .uyg-nav button.merkez img {
+    width: 46px;
+    height: 46px;
+    padding: 6px;
+    margin-top: -34px;
+    background: radial-gradient(circle at 38% 30%, #fff3a6, #ffd23f 55%, #f3aa25);
+    border: 4px solid #fff;
+    box-shadow:
+      0 5px 0 var(--bal-golge),
+      0 10px 20px -6px rgb(219 143 18 / 0.6);
+  }
+  .pl-uyg .uyg-nav button.merkez.on img {
+    background: radial-gradient(circle at 38% 30%, #fff3a6, #ffd23f 55%, #f3aa25);
+  }
+  .pl-uyg .uyg-nav button.merkez:not(.on) {
+    color: #5a7780;
+  }
+}
+@media (min-width: 1024px) {
+  .pl-uyg .uyg-nav {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .pl-uyg .uyg-nav button.on {
+    background: #fff;
+    box-shadow: 0 2px 0 rgb(23 63 74 / 0.08);
+  }
+}
+
+/* ---------- Kartlar: beyaz; kilitliler cam ---------- */
+.pl-uyg .scard,
+.pl-uyg .stcard,
+.pl-uyg .gpcard,
+.pl-uyg .tcard,
+.pl-uyg .wpanel,
+.pl-uyg .opt,
+.pl-uyg .mc {
+  background: #fff;
+  color: var(--murekkep);
+  box-shadow:
+    0 12px 30px -16px rgb(23 63 74 / 0.38),
+    0 2px 0 rgb(23 63 74 / 0.05);
+}
+.pl-uyg .stcard.lock,
+.pl-uyg .gpcard.lock {
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.95);
+  backdrop-filter: blur(6px);
+}
+.pl-uyg .stcard.act {
+  box-shadow:
+    0 0 0 4px var(--bal),
+    0 12px 30px -16px rgb(23 63 74 / 0.38);
+}
+.pl-uyg .sbar,
+.pl-uyg .gpbar {
+  background: rgb(23 63 74 / 0.08);
+}
+.pl-uyg .sbar i,
+.pl-uyg .gpbar i {
+  background: linear-gradient(90deg, var(--pembe-acik), var(--pembe));
+}
+
+/* ---------- Ders çiçeği: parlak pembe yapraklar, yüzsüz bal sarısı orta ---------- */
+.pl-uyg .tac2 {
+  background: radial-gradient(circle at 38% 30%, #fde0ea, #fbc9da 70%, #f6b3ca);
+}
+.pl-uyg .tac2.cift {
+  background: radial-gradient(circle at 38% 30%, #fff0f5, #fddbe7 70%, #fbc9da);
+}
+.pl-uyg .tac2.hedef,
+.pl-uyg .tac2.dolu {
+  background: radial-gradient(circle at 38% 30%, #f68bad, #eb668e 60%, #d9507c);
+}
+.pl-uyg .tac2.dolu.cift {
+  background: radial-gradient(circle at 38% 30%, #fbc3d6, #f498b6 60%, #ea7fa2);
+}
+.pl-uyg .gobek2 {
+  background: radial-gradient(circle at 40% 30%, #fff3a6, #ffde52 45%, #fcc53a 85%, #f3aa25);
+  box-shadow: 0 6px 14px -6px rgb(219 143 18 / 0.7);
+}
+.pl-uyg .gobek2 .core-t {
+  color: var(--murekkep);
+}
+.pl-uyg .gobek2 .core-s {
+  color: #8a5300;
+}
+.pl-uyg .kalip-serit {
+  background: var(--bal-zemin);
+  color: var(--murekkep);
+}
+.pl-uyg .kalip-serit small {
+  color: var(--pembe-koyu);
+}
+
+/* Cevap yaprakları */
+.pl-uyg .meadow .gedge {
+  display: none;
+}
+.pl-uyg .ccard {
+  background: linear-gradient(180deg, #f79bba 0%, #eb668e 70%, #df5883 100%);
+  color: #fff;
+  font-family: var(--font-marka);
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--pembe-golge);
+}
+.pl-uyg .ccard:nth-child(even) {
+  background: linear-gradient(180deg, #fcd0df, #f5a9c2);
+  color: #7e2147;
+  box-shadow: 0 4px 0 #e07fa0;
+}
+.pl-uyg .ccard::after {
+  display: none;
+}
+.pl-uyg .ccard.wrong {
+  background: #d9507c;
+  color: #fff;
+}
+.pl-uyg .ccard.dogru {
+  background: linear-gradient(180deg, #ffe680 0%, #ffd23f 55%, #f9be2c 100%);
+  color: var(--murekkep);
+  box-shadow: 0 4px 0 var(--bal-golge);
+}
+.pl-uyg .yaz-kutu {
+  box-shadow: inset 0 0 0 2px rgb(23 63 74 / 0.12);
+}
+.pl-uyg .yaz-kutu:focus-within {
+  box-shadow: inset 0 0 0 2.5px var(--turkuaz-koyu);
+}
+.pl-uyg .yaz-kalip {
+  background: var(--bal-zemin);
+}
+
+/* ---------- Açılış ---------- */
+.pl-uyg .wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pl-uyg .wordmark b {
+  font-family: var(--font-marka);
+  font-weight: 800;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--murekkep);
+}
+
+/* Türkçe harf şeridi (İngilizce → Türkçe kursu), yazı kutusunun altında. */
+.pl-uyg .tr-harfler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.pl-uyg .tr-harfler button {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(23, 63, 74, 0.16);
+  background: #fff;
+  color: #173f4a;
+  font: 700 18px/1 var(--font-govde, inherit);
+  cursor: pointer;
+}
+.pl-uyg .tr-harfler button:active {
+  background: #ffd23f;
+}
+
+/* Kalıbın kısa kuralı (İngilizce → Türkçe kursu), çiçeği tanırken. */
+.pl-uyg .kural-notu {
+  margin: 10px auto 0;
+  gap: 6px;
+  padding: 12px 16px 14px;
+  box-shadow: 0 6px 18px rgb(23 63 74 / 0.12);
+}
+.pl-uyg .kural-notu h3 {
+  font-size: 1rem;
+}
+
+/* Karşılamada arayüz dili düğmesi (English · learn Turkish / Türkçe). */
+.pl-uyg .krs-dil {
+  justify-self: center;
+  align-self: center;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  border: 1.5px solid rgba(23, 63, 74, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #173f4a;
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+}
+.pl-uyg .tcard .lbtn.kural-ac[aria-pressed="true"] {
+  background: #ffd23f;
+}
+.pl-uyg .tcard .lbtn.kural-ac {
+  padding: 8px 10px;
+  font-size: 1rem;
+  margin-left: -6px;
+}
+
+/* "Kendi yolunu seç": saplı, yapraklı tam çiçek (zemin dairesi yok). */
+.pl-uyg .logo.tam {
+  width: clamp(120px, 26svh, 200px) !important;
+  height: clamp(120px, 26svh, 200px) !important;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.pl-uyg .logo.tam img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Bahçe: henüz yapılmamış "Ormana gir" testi kartı. */
+.pl-uyg .orman-kart {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 14px 0 4px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #e6faf6 100%);
+  border: 2px solid #27d6ce;
+  box-shadow: 0 10px 24px rgba(23, 63, 74, 0.1);
+  text-align: left;
+}
+.pl-uyg .orman-kart img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+.pl-uyg .orman-kart small {
+  display: block;
+  color: #12b3ae;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+.pl-uyg .orman-kart b {
+  display: block;
+  color: #173f4a;
+  font-size: 1.05rem;
+  margin: 2px 0 4px;
+}
+.pl-uyg .orman-kart p {
+  margin: 0 0 10px;
+  color: #46636c;
+  font-size: 0.88rem;
+}
+.pl-uyg .orman-kart-dg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pl-uyg .orman-kart-dg .btn {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 1rem;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+/* "Tohum olarak başla": tohum çizimi orman çizimiyle aynı görsel ağırlıkta. */
+.pl-uyg .opt .stg-tohum {
+  transform: scale(1.4);
+}
+
+/* Seviye testi sonucu: yeni seviye çizimleri (SVG) biraz daha büyük. */
+.pl-uyg .sonuc-gorsel {
+  width: 172px;
+  height: 172px;
+}
+.pl-uyg .sonuc-yol li img {
+  width: 54px;
+  height: 54px;
+}

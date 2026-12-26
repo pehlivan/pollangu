@@ -107,6 +107,7 @@ test("gizlilik politikası açılır, alt bilgiden bağlantısı var", async ({ 
   );
   // Play: veri sorumlusu ve hesap silme yolu metinde.
   await expect(page.getByText("Mentorise Ltd", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Komodor Eğitim ve Bilişim Anonim Şirketi", { exact: false }).first()).toBeVisible();
   await page.getByRole("link", { name: "pollangu.com/hesap-sil" }).click();
   await expect(page).toHaveURL(/\/hesap-sil$/);
 });
@@ -115,7 +116,10 @@ test("hesap silme sayfası girişsiz açılır: giriş yolu ve e-posta yolu var"
   await page.goto("/");
   await page.locator("footer").getByRole("link", { name: "Hesap silme" }).click();
   await expect(page).toHaveURL(/\/hesap-sil$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Hesabını sil" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Pollangu hesabını sil" })).toBeVisible();
+  // Play: sayfa uygulamanın yayıncısını ve veri sorumlusunu adıyla gösterir.
+  await expect(page.getByTestId("hesap-sil-yayinci")).toContainText("Mentorise");
+  await expect(page.getByTestId("hesap-sil-yayinci")).toContainText("Komodor Eğitim ve Bilişim A.Ş.");
   await expect(page.getByRole("link", { name: "Giriş yap" })).toHaveAttribute("href", "/giris?devam=/hesap-sil");
   await expect(page.getByRole("link", { name: "info@pollangu.com" })).toHaveAttribute(
     "href",
@@ -165,7 +169,7 @@ test("dil sayfası: başlık, kanonik adres, yapısal veri, örnek çiçek; 'Bu 
   expect(ld).toMatchObject({ "@type": "Course", inLanguage: "es", isAccessibleForFree: true });
   // Örnek çiçek sunucudan metin olarak gelir; hedef dil metni lang ile işaretli (İ/I kuralı).
   await expect(page.locator('#ornek b[lang="es"]').first()).toHaveText("Soy estudiante");
-  await expect(page.locator("#ornek li")).toHaveCount(8);
+  await expect(page.locator("#ornek .ornek-yapraklar li")).toHaveCount(8);
   await expect(page.locator("#seviyeler .asama")).toHaveCount(5);
 
   await page.getByRole("link", { name: "Bu dille başla" }).first().click();

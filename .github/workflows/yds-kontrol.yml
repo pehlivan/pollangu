@@ -1,0 +1,61 @@
+name: YDS içerik kontrolü (Claude)
+
+# Yalnız elle çalışır (Actions › "YDS içerik kontrolü (Claude)" › Run workflow).
+# Anahtar depo ayarlarında gizli değer: Settings › Secrets and variables › Actions › ANTHROPIC_API_KEY.
+# Betik: platform/scripts/toplu/yds-kontrol.ts. Gönderim için onay kutusuna BASLAT yazılmalı;
+# tahmin 5 $'ı aşarsa betik göndermez.
+on:
+  workflow_dispatch:
+    inputs:
+      komut:
+        description: "Adım: tahmin (yalnız sayar) / gonder / durum / sonuc"
+        required: true
+        default: tahmin
+        type: choice
+        options: [tahmin, gonder, durum, sonuc]
+      onay:
+        description: "Yalnız gonder için: BASLAT yaz"
+        required: false
+        default: ""
+
+concurrency:
+  group: yds-kontrol
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: platform
+
+jobs:
+  calistir:
+    name: ${{ inputs.komut }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+      - run: npm ci
+      - name: Onay denetimi
+        if: inputs.komut == 'gonder' && inputs.onay != 'BASLAT'
+        run: |
+          echo "Gönderim için onay kutusuna BASLAT yazılmalı." && exit 1
+      - name: Betik
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KOMUT: ${{ inputs.komut }}
+        run: |
+          if [ "$KOMUT" = "gonder" ]; then npm run yds:kontrol -- gonder --onay; else npm run yds:kontrol -- "$KOMUT"; fi
+      - name: Sonuç dosyası
+        if: inputs.komut == 'sonuc'
+        uses: actions/upload-artifact@v4
+        with:
+          name: yds-kontrol-sonuc
+          path: platform/toplu-cikti/
+          if-no-files-found: warn

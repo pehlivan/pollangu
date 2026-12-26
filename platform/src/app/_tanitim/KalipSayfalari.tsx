@@ -15,6 +15,8 @@ import { jsonLdMetni, kalipSayfasiVerisi, yolIziVerisi } from "@/lib/tanitim/yap
 import { AltBilgi, Bayrak, Cimen, HAZIR_DILLER, UstBar } from "./Iskelet";
 import { ORTAK_OG } from "../paylasim";
 import { YaprakDugme } from "./YaprakDugme";
+import { Vurgulu } from "./OneCikanKaliplar";
+import { kalipAciklamasi } from "@/lib/tanitim/kalipAciklamalari";
 import "../tanitim.css";
 
 /* /ingilizce/kaliplar (liste) ve /ingilizce/kaliplar/i-am (kalıp): metinlerin hepsi paketten. */
@@ -121,7 +123,7 @@ export function Kahraman({
       <div className="relative z-10 mx-auto max-w-4xl px-5 pt-28 pb-36 text-center md:pt-32 md:pb-44">
         <YolIzi adimlar={yolIzi} />
         <p className="rozet mt-5">{ust}</p>
-        <h1 className="mt-5 font-marka text-[2.4rem] leading-[1.02] text-white sm:text-6xl">{children}</h1>
+        <h1 className="mt-5 font-marka text-[2.4rem] leading-[1.02] text-murekkep sm:text-6xl">{children}</h1>
         {alt}
       </div>
       <Cimen />
@@ -154,7 +156,7 @@ export function KalipListesiSayfasi({ kod }: { kod: string }) {
             </>
           }
           alt={
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-murekkep2">
               Her kalıp bir çiçeğin ortası: sekiz örnek cümle ve Türkçesiyle. Bir kalıba dokun, cümlelerini gör.
             </p>
           }
@@ -215,6 +217,8 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
   ];
   const basla = `/app?dil=${kod}`;
   const cefler = [...new Set(sayfa.cicekler.map((c) => c.cef))];
+  const aciklama = kalipAciklamasi(kod, sayfa.anahtar);
+  const farkSlug = aciklama && sayfalar.find((s) => s.anahtar === aciklama.fark.kalip)?.slug;
   return (
     <div className="tanitim">
       <script
@@ -234,7 +238,13 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
           ),
         }}
       />
-      <UstBar baglantilar={[["#cumleler", "Örnek cümleler"]]} baslaAdres={basla} />
+      <UstBar
+        baglantilar={[
+          ...(aciklama ? ([["#kullanim", "Nasıl kullanılır"]] as [string, string][]) : []),
+          ["#cumleler", "Örnek cümleler"],
+        ]}
+        baslaAdres={basla}
+      />
       <main>
         <Kahraman
           yolIzi={yolIzi}
@@ -245,13 +255,58 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
           }
           alt={
             <div className="mt-8 flex flex-col items-center gap-3">
-              {sayfa.kalipOkunus && <p className="text-lg text-white/80">Okunuşu: {sayfa.kalipOkunus}</p>}
+              {sayfa.kalipOkunus && <p className="text-lg text-murekkep2">Okunuşu: {sayfa.kalipOkunus}</p>}
               <YaprakDugme href={basla}>Bu çiçekle başla</YaprakDugme>
             </div>
           }
         >
           {dil.ad} <span {...hedef}>“{sayfa.kalip}”</span> kalıbı
         </Kahraman>
+
+        {aciklama && (
+          <section id="kullanim" className="bolum-krem py-20">
+            <div className="mx-auto max-w-5xl px-5">
+              <h2 className="text-center font-marka text-4xl text-teal">
+                <span {...hedef}>“{sayfa.kalip}”</span> nasıl kullanılır?
+              </h2>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <div className="dil-kart kalip-kart">
+                  <h3>Ne anlama gelir?</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.anlam} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart kalip-kart">
+                  <h3>Ne zaman kullanılır?</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.kullanim} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart zor kalip-kart">
+                  <h3>Türklerin sık yaptığı hata</h3>
+                  <p>
+                    <Vurgulu metin={aciklama.hata} kod={kod} />
+                  </p>
+                </div>
+                <div className="dil-kart kalip-kart">
+                  <h3>
+                    Farkı:{" "}
+                    {farkSlug ? (
+                      <Link href={`${listeAdresi}/${farkSlug}`} {...hedef}>
+                        {aciklama.fark.kalip}
+                      </Link>
+                    ) : (
+                      <span {...hedef}>{aciklama.fark.kalip}</span>
+                    )}
+                  </h3>
+                  <p>
+                    <Vurgulu metin={aciklama.fark.metin} kod={kod} />
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="cumleler" className="bolum-acik py-20">
           <div className="mx-auto max-w-4xl space-y-14 px-5">
@@ -268,10 +323,10 @@ export function KalipSayfasiGorunumu({ kod, slug }: { kod: string; slug: string 
         </section>
 
         <section className="bolum-teal relative overflow-hidden pt-16 pb-40">
-          <div className="relative z-10 mx-auto max-w-4xl px-5 text-white">
+          <div className="relative z-10 mx-auto max-w-4xl px-5 text-murekkep">
             {komsu.bolum.length > 0 && (
               <>
-                <h2 className="font-marka text-3xl text-krem">Aynı bölümden: {sayfa.cicekler[0]!.bolum}</h2>
+                <h2 className="font-marka text-3xl text-pembe">Aynı bölümden: {sayfa.cicekler[0]!.bolum}</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {komsu.bolum.map((k) => (
                     <li key={k.slug}>

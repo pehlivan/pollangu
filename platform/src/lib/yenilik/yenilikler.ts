@@ -12,9 +12,153 @@ export type Yenilik = {
   /** Bildirim ve e-posta konusu için kısa özet (en fazla ~120 harf). */
   ozet: string;
   maddeler: YenilikMaddesi[];
+  /**
+   * İsteğe bağlı İngilizce metin (ana dili İngilizce olanlar, İngilizce → Türkçe kursu). Olmayan duyuru
+   * onlara gösterilmez: çoğu duyuru Türkçe konuşanlara yönelik özellikler hakkındadır.
+   */
+  en?: { baslik: string; ozet: string; maddeler: YenilikMaddesi[] };
 };
 
 export const YENILIKLER: readonly Yenilik[] = [
+  {
+    id: "2026-12-25",
+    baslik: "Kelime Bahçem artık her yerde",
+    ozet: "Açtığın çiçeklerin kelimeleri Kelime Bahçem'de toplanıyor; Bugün'den tek dokunuşla tazele 🌱",
+    maddeler: [
+      {
+        simge: "🌱",
+        baslik: "Kelimeler çiçek açınca bahçene geçer",
+        metin:
+          "Açtığın her çiçeğin kelimeleri Kelime Bahçem'e eklenir. Çiçek bitince kaç yeni kelimenin geçtiğini pembe olarak görürsün.",
+      },
+      {
+        simge: "💧",
+        baslik: 'Bugün\'de "Kelimelerini tazele"',
+        metin:
+          "Tekrar zamanı gelen kelimeler Bugün ekranında sayıyla çıkar. Karta dokun, tekrar hemen başlasın; kelimelerin taze kalsın.",
+      },
+      {
+        simge: "🌸",
+        baslik: "Bahçe'de ve Profil'de en üstte",
+        metin:
+          "Bahçe ekranındaki \"Kelimelerim\" kutusundan ve Profil'in en üstündeki karttan Kelime Bahçem'e geçebilirsin.",
+      },
+    ],
+    en: {
+      baslik: "My Word Garden is now everywhere",
+      ozet: "Words from the flowers you bloom gather in My Word Garden; refresh them with one tap from Today 🌱",
+      maddeler: [
+        {
+          simge: "🌱",
+          baslik: "Words move to your garden when a flower blooms",
+          metin:
+            "The words of every flower you bloom are added to My Word Garden. When a flower ends you see in pink how many new words moved.",
+        },
+        {
+          simge: "💧",
+          baslik: '"Refresh your words" on Today',
+          metin:
+            "Words due for review show up with a count on the Today screen. Tap the card and the review starts right away.",
+        },
+        {
+          simge: "🌸",
+          baslik: "On the Garden screen and at the top of Profile",
+          metin:
+            'Open My Word Garden from the "My words" box on the Garden screen or the card at the top of your Profile.',
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-24",
+    baslik: "Çiçekler artık daha kolay açılıyor",
+    ozet: "Her beceride 4 doğru cevap çiçeği açıyor; 4. doğrudan sonra istersen sıradaki beceriye geç 🌸",
+    maddeler: [
+      {
+        simge: "🌸",
+        baslik: "Her beceride 4 doğru yeter",
+        metin:
+          "Dinleme, Okuma, Yazma ve Konuşma'nın her birinde 8 cümleden 4'ünü doğru yapınca çiçeğin açılır ve sıradaki çiçeğe geçebilirsin.",
+      },
+      {
+        simge: "⏭️",
+        baslik: "İstersen sıradaki beceriye geç",
+        metin:
+          "Bir becerinin 4. doğrusundan sonra kısa bir ara ekran çıkar: sıradaki beceriye geçebilir ya da kalan cümlelerle devam edebilirsin.",
+      },
+      {
+        simge: "✨",
+        baslik: "Tam açma aynı",
+        metin: "İsteyen hepsini doldurur: 400 puanın 360'ını geçersen çiçek tam açar, +20 bonus XP.",
+      },
+    ],
+    en: {
+      baslik: "Flowers now bloom more easily",
+      ozet: "4 correct answers in each skill make your flower bloom; after the 4th, switch to the next skill if you like 🌸",
+      maddeler: [
+        {
+          simge: "🌸",
+          baslik: "4 correct answers per skill",
+          metin:
+            "Get 4 of the 8 sentences right in each of Listening, Reading, Writing and Speaking and your flower blooms: the next flower opens.",
+        },
+        {
+          simge: "⏭️",
+          baslik: "Move on when you like",
+          metin:
+            "After the 4th correct answer in a skill, a short break screen appears: switch to the next skill or keep going with the remaining sentences.",
+        },
+        {
+          simge: "✨",
+          baslik: "Full bloom is the same",
+          metin: "Want more? Pass 360 of 400 points and the flower reaches full bloom: +20 bonus XP.",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-23",
+    baslik: "TOEFL Bahçesi açıldı",
+    ozet: "Kovan › Sınavlar'da yeni TOEFL Bahçesi: 10 Parça, dört beceri, kalıplarla okuma ve dinleme 🐝",
+    maddeler: [
+      {
+        simge: "🎓",
+        baslik: "10 Parça, dört beceri",
+        metin:
+          "Her Parça'da bir akademik ya da kampüs metni okursun, 3 kalıbı Flower'larla çalışırsın, bir ders ya da konuşma dinlersin, sonra konuşma ve yazma görevini yaparsın.",
+      },
+      {
+        simge: "🧩",
+        baslik: "Soru Turu ve Parça Turu",
+        metin:
+          "Harf Tamamla, Cümle Kur ve Cevabı Seç soruları, sonunda 10 kutuluk Parça Turu. Yanlışlar puan düşürmez; ilerlemen YDS'den ve Bahçe'den ayrı tutulur.",
+      },
+      {
+        simge: "✨",
+        baslik: "Yazma ve konuşmaya geri bildirim",
+        metin:
+          'Giriş yaptıysan Görev\'de "Geri bildirim al" ile kalıp kullanımın, dil hataların ve tahmini bandın hakkında kısa bir yorum alırsın (günde 3 yazma, 3 konuşma).',
+      },
+    ],
+  },
+  {
+    id: "2026-12-22",
+    baslik: "Pollangu'nun yeni yüzü",
+    ozet: "Yeni logomuzla bahçe de yenilendi: parlak pembe yapraklar, bal sarısı çiçek, gün ışığı renkleri 🌸",
+    maddeler: [
+      {
+        simge: "🌸",
+        baslik: "Yeni çiçeğimiz",
+        metin: "Gülen çiçeğimiz artık yeni logodaki hâliyle: parlak pembe yapraklar, ortada bal sarısı bir yüz.",
+      },
+      {
+        simge: "🎨",
+        baslik: "Gün ışığı renkleri",
+        metin:
+          "Bahçe, dersler, Kovan, Lig ve Profil şeftaliden turkuaza açık bir zeminde. Düğmeler, yapraklar ve kartlar da yenilendi; dersler ve ilerlemen aynı kaldı.",
+      },
+    ],
+  },
   {
     id: "2026-12-20",
     baslik: "Kovan açıldı: YDS'ye Pollangu ile hazırlan",
@@ -127,6 +271,12 @@ export const YENILIKLER: readonly Yenilik[] = [
     ],
   },
 ];
+
+/** Arayüz diline göre duyurular: İngilizcede yalnız İngilizce metni olanlar, o metinle. */
+export function yenilikListesi(dil: "tr" | "en" = "tr"): Yenilik[] {
+  if (dil === "tr") return [...YENILIKLER];
+  return YENILIKLER.flatMap((y) => (y.en ? [{ id: y.id, ...y.en }] : []));
+}
 
 /** En son duyuru. */
 export const sonYenilik = (liste: readonly Yenilik[] = YENILIKLER): Yenilik | undefined => liste[0];

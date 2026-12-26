@@ -19,7 +19,7 @@ export default function AdminDuzeni({ children }: LayoutProps<"/admin">) {
     <div className="adm">
       <aside className="adm-yan">
         <Link href="/admin" className="adm-logo">
-          <Image src="/img/cicek-logo.webp" alt="" width={26} height={42} style={{ height: 34, width: "auto" }} />
+          <Image src="/img/cicek-maskot.svg" alt="" width={34} height={34} unoptimized />
           <span>
             <b>pollangu</b>
             <small>Yönetim</small>

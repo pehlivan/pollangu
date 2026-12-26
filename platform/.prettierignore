@@ -9,3 +9,6 @@ icerik/kaynak/*.js
 src/lib/rozet/katalog.json
 public/img/rozet
 icerik/yds/*.json
+icerik/toefl/*.json
+icerik/seviye-testi/*.json
+icerik/seviye-testi/README.md

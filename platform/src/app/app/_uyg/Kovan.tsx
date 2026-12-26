@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { Kayit } from "@/lib/uygulama/kayit";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { DefterPetegi } from "./PetekDefteri";
 
 /*
@@ -27,7 +28,9 @@ export function KovanEkrani({
           <h2>Kovan</h2>
           <p>Çiçeklerden bal yapılan yer</p>
         </div>
-        <Image src="/img/kovan/vizi-hello.svg" alt="Vızı" width={96} height={96} unoptimized />
+        <span className="kv-yuva">
+          <Image src="/img/kovan/vizi-hello.svg" alt="Vızı" width={92} height={92} unoptimized className="kv-uc" />
+        </span>
       </div>
       <p className="kv-vizi">Bahçende açan her çiçek, kovanda bir işe yarar. Hangi peteğe girelim?</p>
       <ul className="kv-petekler">
@@ -54,8 +57,18 @@ export function KovanEkrani({
     </div>
   );
 }
-/** Sınavlar ekranı: YDS açık, IELTS ve TOEFL yakında. */
-export function SinavlarEkrani({ onGeri, onYds }: { onGeri: () => void; onYds: () => void }) {
+/** Sınavlar ekranı: YDS açık; TOEFL `toeflBahcesi` anahtarı açıksa (ve veri sağlamsa) açık; IELTS yakında. */
+export function SinavlarEkrani({
+  onGeri,
+  onYds,
+  onToefl,
+}: {
+  onGeri: () => void;
+  onYds: () => void;
+  /** Verilmezse (anahtar kapalı ya da veri bozuk) TOEFL satırı "Yakında" görünür. */
+  onToefl?: () => void;
+}) {
+  const toefl = onToefl && ozellikAcik("toeflBahcesi");
   return (
     <div className="sb-ekran kv-ekran" data-testid="sinavlar">
       <button className="gback" onClick={onGeri}>
@@ -85,10 +98,20 @@ export function SinavlarEkrani({ onGeri, onYds }: { onGeri: () => void; onYds: (
           </div>
         </li>
         <li>
-          <div className="sb-satir soluk" aria-disabled="true">
-            <span className="kv-sinav-ad">TOEFL</span>
-            <small>Yakında</small>
-          </div>
+          {toefl ? (
+            <button className="sb-satir" onClick={onToefl} data-testid="sinav-toefl">
+              <span className="kv-sinav-ad">TOEFL Bahçesi</span>
+              <span className="sb-satir-ic">
+                <small>10 Parça · dört beceri · B1 ve üstü için</small>
+              </span>
+              <b aria-hidden>›</b>
+            </button>
+          ) : (
+            <div className="sb-satir soluk" aria-disabled="true">
+              <span className="kv-sinav-ad">TOEFL</span>
+              <small>Yakında</small>
+            </div>
+          )}
         </li>
       </ul>
     </div>

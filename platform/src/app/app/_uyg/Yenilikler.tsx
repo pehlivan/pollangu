@@ -1,6 +1,7 @@
 "use client";
 
-import { YENILIKLER, type Yenilik } from "@/lib/yenilik/yenilikler";
+import { arayuzDili, tx, yerel } from "@/lib/arayuz/dil";
+import { yenilikListesi, type Yenilik } from "@/lib/yenilik/yenilikler";
 import { useKutlamalar } from "./depo";
 
 const YENILIK_ANAHTARI = "pl-yenilik-goruldu";
@@ -22,7 +23,7 @@ export function yenilikGoruldu(id: string) {
 }
 
 const tarihYaz = (id: string) =>
-  new Date(id + "T12:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+  new Date(id + "T12:00:00Z").toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" });
 
 function Duyuru({ y }: { y: Yenilik }) {
   return (
@@ -51,24 +52,25 @@ function Duyuru({ y }: { y: Yenilik }) {
  */
 export function YenilikKarti({ tumu, onKapat }: { tumu?: boolean; onKapat: () => void }) {
   const sira = useKutlamalar();
-  if (sira.length || !YENILIKLER.length) return null;
-  const liste = tumu ? YENILIKLER : YENILIKLER.slice(0, 1);
+  const hepsi = yenilikListesi(arayuzDili());
+  if (sira.length || !hepsi.length) return null;
+  const liste = tumu ? hepsi : hepsi.slice(0, 1);
   const kapat = () => {
-    yenilikGoruldu(YENILIKLER[0]!.id);
+    yenilikGoruldu(hepsi[0]!.id);
     onKapat();
   };
   return (
     <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && kapat()} data-testid="yenilik-karti">
-      <div className="mc yn-kart" role="dialog" aria-modal="true" aria-label="Yenilikler">
-        <small className="rz-yeni">YENİLİKLER</small>
-        <h2>{tumu ? "Pollangu'da neler değişti?" : liste[0]!.baslik}</h2>
+      <div className="mc yn-kart" role="dialog" aria-modal="true" aria-label={tx("Yenilikler")}>
+        <small className="rz-yeni">{tx("YENİLİKLER")}</small>
+        <h2>{tumu ? tx("Pollangu'da neler değişti?") : liste[0]!.baslik}</h2>
         <div className="yn-kaydir">
           {liste.map((y) => (
             <Duyuru key={y.id} y={y} />
           ))}
         </div>
         <button className="btn" onClick={kapat} autoFocus>
-          Harika, devam
+          {tx("Harika, devam")}
         </button>
       </div>
     </div>

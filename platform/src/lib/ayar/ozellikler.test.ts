@@ -10,6 +10,8 @@ describe("Özellik anahtarları", () => {
       "nazikCanlandirma",
       "golgeLig",
       "celdiriciAvi",
+      "toeflBahcesi",
+      "toeflGeriBildirim",
     ] as const)
       expect(ozellikAcik(ad)).toBe(true);
     for (const o of Object.values(OZELLIKLER)) {

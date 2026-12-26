@@ -13,6 +13,7 @@
  * - a: anı mührü, anahtar → "tarih|dil|cümle", en fazla 100 (bkz. ./ani.ts)
  * - h: harcanan güneş { s: toplam, c: son canlandırma günü } (bkz. lib/ogrenme/canlandirma.ts)
  */
+import { tx } from "@/lib/arayuz/dil";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { PuanSecenegi } from "@/lib/ogrenme/cicekPuani";
 import { anilarBirlestir, anilarCoz, type Anilar } from "./ani";
@@ -114,7 +115,7 @@ export type RozetGirdisi = Ilerleme & {
   rozet?: RozetKaydi;
 };
 
-/** Etkin dilde açılan çiçekler (≥ 280 puan kuralı) toplamı ve seviye seviye. */
+/** Etkin dilde açılan çiçekler (`cicekDurumu().acti`: her beceride 4 doğru ya da ≥ 280 puan) toplamı ve seviye seviye. */
 export function acilanCicekler(g: Ilerleme, paket: PaketIskeleti, secenek?: PuanSecenegi) {
   const seviyeler: Partial<Record<(typeof SEVIYE_ADLARI)[number], number>> = {};
   let toplam = 0;
@@ -252,5 +253,5 @@ export function kutlamaBasligi(id: string): string {
   const b = rozetBul(id);
   if (!b) return id;
   const n = Number(id.split("@")[1]);
-  return b.stages && n ? (b.stages[n - 1]?.title ?? b.name) : b.name;
+  return tx(b.stages && n ? (b.stages[n - 1]?.title ?? b.name) : b.name);
 }

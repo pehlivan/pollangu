@@ -32,7 +32,7 @@ test("dil sayfasından kalıp listesine, listeden kalıba", async ({ page }) => 
   await page.getByRole("link", { name: /Tüm İngilizce kalıpları/ }).click();
   await expect(page).toHaveURL(/\/ingilizce\/kaliplar$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("İngilizce kalıpları");
-  await expect(page.locator(".kalip-baglanti")).toHaveCount(450);
+  await expect(page.locator(".kalip-baglanti:visible")).toHaveCount(450);
   await page.locator('a[href="/ingilizce/kaliplar/i-am"]').first().click();
   await expect(page).toHaveURL(/\/ingilizce\/kaliplar\/i-am$/);
 });
@@ -63,7 +63,7 @@ test("İspanyolca kalıp sayfaları: liste, kalıp, lang, sitemap ve robots", as
   await expect(page).toHaveURL(/\/ispanyolca\/kaliplar$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("İspanyolca kalıpları");
   // Listede çiçek başına bir bağlantı (450); aynı kalıp birden çok çiçekte geçerse tek sayfa (446).
-  await expect(page.locator(".kalip-baglanti")).toHaveCount(450);
+  await expect(page.locator(".kalip-baglanti:visible")).toHaveCount(450);
   await page.locator('a[href="/ispanyolca/kaliplar/estoy"]').first().click();
   await expect(page).toHaveURL(/\/ispanyolca\/kaliplar\/estoy$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("İspanyolca “Estoy” kalıbı");

@@ -170,7 +170,13 @@ export async function duyuruGonderEylem(_: Sonuc, form: FormData): Promise<Sonuc
   if (!g.success) return { hata: g.error.issues[0]!.message };
   if (g.data.id !== sonYenilik()?.id) return { hata: "Duyuru değişmiş; sayfayı yenile" };
   try {
-    const s = await duyuruGonder({ id: g.data.id, baslik: g.data.baslik, govde: g.data.govde });
+    const en = sonYenilik()?.en;
+    const s = await duyuruGonder({
+      id: g.data.id,
+      baslik: g.data.baslik,
+      govde: g.data.govde,
+      en: en && { baslik: en.baslik, govde: en.ozet },
+    });
     await islemKaydet(admin, "duyuru-gonder", g.data.id, {
       aday: s.aday,
       gonderilen: s.gonderilen,

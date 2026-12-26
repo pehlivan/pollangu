@@ -19,6 +19,7 @@ export const OLAYLAR = [
   "ertesi_gun_dondu",
   "kovan_ilk",
   "yds_ilk",
+  "toefl_ilk",
 ] as const;
 export type OlayAdi = (typeof OLAYLAR)[number];
 
@@ -32,6 +33,7 @@ export const OLAY_ADI: Record<OlayAdi, string> = {
   ertesi_gun_dondu: "Ertesi gün döndü (D1)",
   kovan_ilk: "Kovan'a ilk giriş",
   yds_ilk: "YDS Bahçesi'ne ilk giriş",
+  toefl_ilk: "TOEFL Bahçesi'ne ilk giriş",
 };
 
 /** Değer: küçük harf, rakam, `_`, `-`, `/`, `.` yok (Firestore alan yolu), en fazla 60 karakter. */

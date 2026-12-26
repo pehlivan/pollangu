@@ -1,5 +1,7 @@
 "use client";
 
+import { arayuzDili, tx } from "@/lib/arayuz/dil";
+import { guncelle } from "./depo";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -26,33 +28,60 @@ export function Karsilama({ onBasla, onMisafir }: { onBasla: () => void; onMisaf
     return () => clearInterval(t);
   }, []);
   const [en, tr] = ORNEKLER[n]!;
+  const ingilizce = arayuzDili() === "en";
   return (
     <section className="krs">
       <div className="krs-metin">
-        <span className="krs-etiket">hoş geldin · ücretsiz</span>
+        {/* Ana dili İngilizce olan Türkçe öğrenir: arayüz İngilizceye döner (dil ekranında da seçilebilir). */}
+        <button
+          type="button"
+          className="krs-dil"
+          lang={ingilizce ? "tr" : "en"}
+          onClick={() => guncelle((k) => ({ ...k, native: ingilizce ? "tr" : "en" }))}
+        >
+          {ingilizce ? "🇹🇷 Türkçe" : "🇬🇧 English · learn Turkish"}
+        </button>
+        <span className="krs-etiket">{tx("hoş geldin · ücretsiz")}</span>
         <h1>
-          en güzel ormanımız <em>seninle büyüyor.</em>
+          {tx("en güzel ormanımız")} <em>{tx("seninle büyüyor.")}</em>
         </h1>
-        <p>Bir cümle kalıbı, sekiz yeni kullanım. Çiçek Yöntemi ile dili ezberlemeden, kullanarak öğren.</p>
+        <p>{tx("Bir cümle kalıbı, sekiz yeni kullanım. Çiçek Yöntemi ile dili ezberlemeden, kullanarak öğren.")}</p>
         <div className="krs-dugmeler">
           <button className="btn" onClick={onBasla}>
-            Hemen başla
+            {tx("Hemen başla")}
           </button>
           <button className="btn ghost cerceve" onClick={onMisafir}>
-            Misafir olarak keşfet
+            {tx("Misafir olarak keşfet")}
           </button>
         </div>
-        <p className="krs-alt">A1 → C1 · 5 seviye · dinle, oku, yaz, konuş</p>
+        <p className="krs-alt">{tx("A1 → C1 · 5 seviye · dinle, oku, yaz, konuş")}</p>
       </div>
 
       <div className="krs-sahne" aria-hidden>
         <div className="krs-isik" />
         <Image className="krs-ust" src="/img/scene-top.webp" alt="" width={800} height={403} priority />
         <div className="krs-kagit">
-          <Image className="krs-cicek" src="/img/pp.webp" alt="" width={120} height={120} priority />
+          <Image
+            className="krs-cicek"
+            src="/img/cicek-maskot.svg"
+            unoptimized
+            alt=""
+            width={120}
+            height={120}
+            priority
+          />
           <div className="krs-cumle" key={n}>
-            <b lang="en">{en}</b>
-            <small>{tr}</small>
+            {ingilizce ? (
+              <>
+                <b lang="tr">{tr}</b>
+                <small lang="en">{en}</small>
+              </>
+            ) : (
+              <>
+                <b lang="en">{en}</b>
+                <small>{tr}</small>
+              </>
+            )}
           </div>
           <div className="krs-noktalar">
             {ORNEKLER.map((_, k) => (
@@ -133,7 +162,7 @@ export function Tanitim({ i, onAdim, onBitir }: { i: number; onAdim: (i: number)
           {i + 1} / {ADIMLAR.length}
         </span>
         <button className="tnt-atla" onClick={onBitir}>
-          Atla
+          {tx("Atla")}
         </button>
       </div>
       <div
@@ -157,20 +186,20 @@ export function Tanitim({ i, onAdim, onBitir }: { i: number; onAdim: (i: number)
         </div>
         <div className="tnt-metin">
           <span className="tnt-no">0{i + 1}</span>
-          <h1>{a.baslik}</h1>
-          <p>{a.metin}</p>
+          <h1>{tx(a.baslik)}</h1>
+          <p>{tx(a.metin)}</p>
           <ul className="tnt-cipler">
             {a.cipler.map((c) => (
-              <li key={c}>{c}</li>
+              <li key={c}>{tx(c)}</li>
             ))}
           </ul>
-          <div className="tnt-cubuklar" role="tablist" aria-label="Tanıtım adımları">
+          <div className="tnt-cubuklar" role="tablist" aria-label={tx("Tanıtım adımları")}>
             {ADIMLAR.map((x, k) => (
               <button
                 key={x.baslik}
                 role="tab"
                 aria-selected={k === i}
-                aria-label={`${k + 1}. adım: ${x.baslik}`}
+                aria-label={tx("{a}. adım: {baslik}", { a: k + 1, baslik: tx(x.baslik) })}
                 className={k < i ? "gecti" : k === i ? "on" : ""}
                 onClick={() => onAdim(k)}
               />
@@ -179,11 +208,11 @@ export function Tanitim({ i, onAdim, onBitir }: { i: number; onAdim: (i: number)
           <div className="tnt-dugmeler">
             {i > 0 && (
               <button className="btn ghost tnt-geri" onClick={geri}>
-                ← Geri
+                {tx("← Geri")}
               </button>
             )}
             <button className="btn" onClick={ileri}>
-              {son ? "Başla" : "Devam"}
+              {son ? tx("Başla") : tx("Devam")}
             </button>
           </div>
         </div>
@@ -196,44 +225,44 @@ export function Tanitim({ i, onAdim, onBitir }: { i: number; onAdim: (i: number)
 export function GirisSecimi({ onMisafir, onGeri }: { onMisafir: () => void; onGeri: () => void }) {
   return (
     <section className="gsc">
-      <span className="krs-etiket">son adım</span>
-      <h1>Nasıl devam edelim?</h1>
+      <span className="krs-etiket">{tx("son adım")}</span>
+      <h1>{tx("Nasıl devam edelim?")}</h1>
       <p className="gsc-aciklama">
-        İki yol da ücretsiz. Misafir başlasan da sonra hesap açıp ilerlemeni taşıyabilirsin.
+        {tx("İki yol da ücretsiz. Misafir başlasan da sonra hesap açıp ilerlemeni taşıyabilirsin.")}
       </p>
       <div className="gsc-kartlar">
         <div className="gsc-kart one">
-          <span className="gsc-rozet">Önerilen</span>
+          <span className="gsc-rozet">{tx("Önerilen")}</span>
           <div className="gsc-avatar">
-            <Image src="/img/pp.webp" alt="" width={120} height={120} />
+            <Image src="/img/cicek-maskot.svg" unoptimized alt="" width={120} height={120} />
           </div>
-          <h2>Hesapla devam et</h2>
+          <h2>{tx("Hesapla devam et")}</h2>
           <ul>
-            <li>İlerlemen her cihazda seninle</li>
-            <li>Serin ve XP&apos;n güvende</li>
-            <li>Ligde sıralamana gir</li>
+            <li>{tx("İlerlemen her cihazda seninle")}</li>
+            <li>{tx("Serin ve XP'n güvende")}</li>
+            <li>{tx("Ligde sıralamana gir")}</li>
           </ul>
           <Link className="btn" href="/giris?devam=/app">
-            Giriş yap
+            {tx("Giriş yap")}
           </Link>
         </div>
         <div className="gsc-kart cam">
           <div className="gsc-avatar">
             <Image src="/img/stage-sprout-2.webp" alt="" width={120} height={120} />
           </div>
-          <h2>Misafir olarak dene</h2>
+          <h2>{tx("Misafir olarak dene")}</h2>
           <ul>
-            <li>Kayıt yok, hemen başla</li>
-            <li>İlerlemen bu cihazda saklanır</li>
-            <li>İstediğin zaman hesap aç</li>
+            <li>{tx("Kayıt yok, hemen başla")}</li>
+            <li>{tx("İlerlemen bu cihazda saklanır")}</li>
+            <li>{tx("İstediğin zaman hesap aç")}</li>
           </ul>
           <button className="btn mint" onClick={onMisafir}>
-            Misafir olarak devam et
+            {tx("Misafir olarak devam et")}
           </button>
         </div>
       </div>
       <button className="btn ghost" onClick={onGeri}>
-        ← Tanıtıma dön
+        {tx("← Tanıtıma dön")}
       </button>
     </section>
   );
