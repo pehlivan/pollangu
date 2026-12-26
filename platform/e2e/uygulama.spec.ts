@@ -64,7 +64,6 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
   await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
 
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   const yaprak = await page.locator(".crown-pin, .ccard").count();
@@ -101,7 +100,6 @@ test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıd
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   const yaprak = await page.locator(".crown-pin, .ccard").count();
   await page.getByRole("tab", { name: "Yazma" }).click();
@@ -287,8 +285,10 @@ test("seviye testi: 15 soru kolaydan zora, 3 konuşma; doğru cevaplar Orman'ı 
   await expect(page.getByText("Test tamamlandı")).toBeVisible();
   await expect(page.locator(".sonuc-puan")).toHaveText("15/15");
   await expect(page.getByRole("heading", { name: "Orman seviyesindesin!" })).toBeVisible();
+  // Sonuçtan doğrudan seviyedeki (Orman) ilk açık çiçek açılır, Bahçe'ye uğramaz.
   await page.getByRole("button", { name: "Yolculuğuma başla →" }).click();
-  await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
+  await expect(page.getByTestId("seviyeler")).toHaveCount(0);
   const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
   expect(kayit.placementLevel).toBe(4);
   expect(kayit.placementScore).toBe(15);
@@ -941,7 +941,6 @@ test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviy
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trFr.seviyeler[0]!.kaliplar[0]!;
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   await expect(page.locator(".core-t")).toHaveAttribute("lang", "fr");
@@ -968,7 +967,6 @@ test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviy
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trIt.seviyeler[0]!.kaliplar[0]!;
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
   await expect(page.locator(".core-t")).toHaveAttribute("lang", "it");
@@ -995,7 +993,6 @@ test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında,
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
   await expect(page.locator(".core-t")).toHaveAttribute("lang", "ar");
   await expect(page.locator(".core-t")).toHaveCSS("direction", "rtl");
@@ -1027,7 +1024,6 @@ test("Arapça ekran klavyesi: tuşlarla ve bilgisayar klavyesiyle yazım, kapatm
   await page.getByRole("button", { name: /Arapça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trAr.seviyeler[0]!.kaliplar[0]!;
   // Göbekteki konu başlığı Türkçe (büyük harfte i → İ).
   await expect(page.locator(".core-s")).toHaveAttribute("lang", "tr");
@@ -1073,7 +1069,6 @@ test("Latin alfabeli dillerde ekran klavyesi yok", async ({ page }) => {
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   await page.getByRole("tab", { name: "Yazma" }).click();
   await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
   await expect(page.getByTestId("ekran-klavyesi")).toHaveCount(0);
@@ -1198,7 +1193,6 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
   await page.getByRole("button", { name: "Devam et" }).click();
   await expect(page.getByRole("button", { name: /Ormana gir/ })).toBeVisible();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
   const kalip = trRu.seviyeler[0]!.kaliplar[0]!;
   await expect(page.locator(".core-t")).toHaveAttribute("lang", "ru");
   await expect(page.locator(".core-t")).toHaveCSS("direction", "ltr");
@@ -1540,7 +1534,6 @@ async function tohumaGir(page: Page, dil: RegExp) {
   await page.getByRole("button", { name: dil }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
-  await page.getByRole("button", { name: "Başla" }).click();
 }
 
 test("tanışma: Rusça Flower 01 yapraklar dolu, okunuş önde; dokununca kart; 4'te Başla, 8/8'de Dinleme; tekrar girişte atlanır", async ({
@@ -2048,7 +2041,6 @@ test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural 
   // Türkçe kursunun da seviye testi var (İngilizce arayüzle "Into the forest").
   await expect(page.getByRole("button", { name: /Into the forest/ })).toBeVisible();
   await page.getByRole("button", { name: /Start as a seed/ }).click();
-  await page.getByRole("button", { name: "Start", exact: true }).click();
 
   // Kovan (YDS) İngilizce konuşana yok; menü İngilizce.
   await expect(page.getByTestId("nav-kovan")).toHaveCount(0);
@@ -2098,14 +2090,17 @@ test("orman: eski ilerlemesi olana Bahçe'de bir kez Ormana gir kartı; test bit
         "pollangu",
         JSON.stringify({ xp: 300, lang: "en", done: { "0|A|I will go": 1 }, guest: 1, seeded: 1 }),
       );
+    // Testi bitirmiş gibi işaretleme uygulama yüklenmeden yapılır (sayfa kapanırken uygulama kendi
+    // kaydını yazar; açıkken yapılan değişikliği ezebilir).
+    if (sessionStorage.getItem("orman-isaretle")) {
+      sessionStorage.removeItem("orman-isaretle");
+      const k = JSON.parse(localStorage.getItem("pollangu")!);
+      localStorage.setItem("pollangu", JSON.stringify({ ...k, orman: ["tr-en"] }));
+    }
   });
   await page.goto("/app");
   await expect(page.getByTestId("orman-karti")).toBeVisible();
-  // Testi baştan sona (hep yanlış/boş geçerek değil, kayıtla) bitirmiş gibi işaretle: kayıt alanı orman.
-  await page.evaluate(() => {
-    const k = JSON.parse(localStorage.getItem("pollangu")!);
-    localStorage.setItem("pollangu", JSON.stringify({ ...k, orman: ["tr-en"] }));
-  });
+  await page.evaluate(() => sessionStorage.setItem("orman-isaretle", "1"));
   await page.reload();
   await expect(page.getByRole("heading", { name: /Tohumlarını sulamaya/ })).toBeVisible();
   await expect(page.getByTestId("orman-karti")).toHaveCount(0);

@@ -31,12 +31,14 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
         const t = Object.fromEntries(satirlar.map((s) => [s.ad, s.toplam])) as Record<string, number>;
         const oran = (a: number, b: number) => (b ? `%${Math.round((a / b) * 100)}` : "—");
         const deger = (ad: string, d: string) =>
-          ad === "dil_secti" || ad.startsWith("ilk_cicek") || ad === "cicek_bitti" ? (DILLER[d]?.ad ?? d) : d;
+          ad.startsWith("dil_") || ad.startsWith("test_") || ad.startsWith("ilk_cicek") || ad === "cicek_bitti"
+            ? (DILLER[d]?.ad ?? d)
+            : d;
         return (
           <>
             <Ust
               baslik="Huni"
-              aciklama="Ziyaretçinin ilk adımlardan kayda ve ertesi gün dönüşe kadar yolu. Yalnız günlük toplamlar sayılır; kim olduğu, e-posta ya da cihaz kimliği saklanmaz. Yönetim sayfaları sayılmaz."
+              aciklama="Ziyaretçinin ilk adımlardan kayda ve ertesi gün dönüşe kadar yolu. Yalnız günlük toplamlar sayılır; kim olduğu, e-posta ya da cihaz kimliği saklanmaz. Yönetim sayfaları ve önizlemeler sayılmaz. 26 Aralık 2026'dan beri dil seçimi, seviye testi ve ilk çiçek cihaz + dil başına bir kez sayılır (öncesinde dil seçimi her seçişte, ilk çiçek cihaz başına bir kez)."
               sag={
                 <div className="adm-segmentli" role="group" aria-label="Tarih aralığı">
                   {ARALIKLAR.map((g) => (
@@ -49,6 +51,11 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
             />
             <div className="adm-izgara">
               <Stat etiket="Dil seçti" deger={sayi(t.dil_secti ?? 0)} />
+              <Stat
+                etiket="Seviye testine başladı"
+                deger={sayi(t.test_basladi ?? 0)}
+                not={`dil seçenlerin ${oran(t.test_basladi ?? 0, t.dil_secti ?? 0)} · bitiren ${sayi(t.test_bitti ?? 0)} (${oran(t.test_bitti ?? 0, t.test_basladi ?? 0)})`}
+              />
               <Stat
                 etiket="İlk çiçeğe başladı"
                 deger={sayi(t.ilk_cicek_basladi ?? 0)}
@@ -110,7 +117,7 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
             <div style={{ height: 14 }} />
             <Kart
               baslik="Bütün olaylar"
-              alt="Bir kez sayılanlar (ilk çiçek, D1, Kovan/YDS'ye ilk giriş) cihaz başına birdir. Kayıt satırındaki kaynak ilk ziyaretteki utm_source/utm_medium/utm_campaign'dir."
+              alt="Dil seçimi, seviye testi ve ilk çiçek cihaz + dil başına; D1 ve Kovan/YDS/TOEFL'e ilk giriş cihaz başına birdir. Profil'den dil değiştirme ayrı satırdır. Kayıt satırındaki kaynak ilk ziyaretteki utm_source/utm_medium/utm_campaign'dir."
             >
               <div className="adm-tablo-kap">
                 <table className="adm-tablo">

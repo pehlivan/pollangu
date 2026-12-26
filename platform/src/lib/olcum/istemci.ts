@@ -3,6 +3,7 @@
 import {
   calismaGunu,
   cicekSayisi,
+  dilBasinaBirKez,
   kaynakDegeri,
   trGunu,
   utmOku,
@@ -53,6 +54,13 @@ export function birKez(ad: OlayAdi, deger = "") {
   if (d.b?.includes(ad)) return;
   yaz({ ...d, b: [...(d.b ?? []), ad] });
   olayGonder(ad, deger);
+}
+
+/** Bu cihazda bu dil için yalnız bir kez gönderilir (değer = dil). */
+export function dilBasinaBir(ad: OlayAdi, dil: string) {
+  const { durum, gonder } = dilBasinaBirKez(oku(), ad, dil);
+  yaz(durum);
+  if (gonder) olayGonder(ad, dil);
 }
 
 /** Bugün çalışıldı (D1 dönüşü için). */
