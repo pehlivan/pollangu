@@ -1,0 +1,42 @@
+const { chromium } = require('playwright');
+const path=require('path');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await p.addInitScript(() => { localStorage.setItem("pl-yenilik-goruldu", "9999-12-31"); });
+  const ss = async (ad) => { await p.waitForTimeout(1000); await p.screenshot({ path: path.join(__dirname,'ham-en',`${ad}.png`) }); console.log(ad); };
+  const tik = async (re) => { const l = p.getByRole('button', { name: re }).first(); await l.click({ timeout: 5000 }).catch(e=>console.log('YOK', re)); await p.waitForTimeout(700); };
+  await p.goto('https://pollangu.com/app'); await p.waitForTimeout(2500);
+  await tik(/English · learn Turkish/);
+  await ss('0-karsilama');
+  await tik(/Explore as a guest/);
+  await ss('1-dil');
+  await tik(/^Continue$/);
+  await ss('2-yol');
+  await tik(/Start as a seed/);
+  await ss('3-tohum');
+  await tik(/^Start$/);
+  await p.waitForTimeout(1500);
+  await p.getByRole('tab', { name: /Reading/ }).click().catch(()=>console.log('YOK reading'));
+  const pins = p.locator('.crown-pin:not(.used), .ccard:not(.used)');
+  let dogru = 0;
+  for (let t = 0; t < 40 && dogru < 3; t++) {
+    const n = await pins.count(); if (!n) break;
+    await pins.nth(t % n).click({ force: true }); await p.waitForTimeout(650);
+    if (await p.locator('.fbox.ok').count()) dogru++;
+  }
+  await ss('4-okuma');
+  await p.getByRole('tab', { name: /Speaking/ }).click().catch(()=>console.log('YOK speaking'));
+  await ss('5-konusma');
+  await p.getByRole('tab', { name: /Listening/ }).click().catch(()=>console.log('YOK listening'));
+  await ss('6-dinleme');
+  await p.goto('https://pollangu.com/app'); await p.waitForTimeout(2000);
+  await ss('7-bahce');
+  await tik(/^Today$/);
+  await ss('8-bugun');
+  await tik(/^League$/);
+  await ss('9-lig');
+  await tik(/^Profile$/);
+  await ss('10-profil');
+  await b.close();
+})();
