@@ -3,7 +3,7 @@ import { FieldPath, FieldValue, Timestamp, type Firestore } from "firebase-admin
 import { trGunu, type OlcumGunu } from "@/lib/olcum/olcum";
 import { adminDb } from "@/lib/firebase/admin";
 import type { OturumKullanicisi } from "@/lib/oturum/kurallar";
-import { islemKaydiSiniri } from "../saklama";
+import { islemKaydiSiniri, profilKayitKimligi } from "../saklama";
 import type { Kampanya, KullaniciNotlari, Segment, IslemKaydi } from "../yonetimTipleri";
 
 /**
@@ -43,6 +43,29 @@ export async function islemKaydet(
       });
   } catch (e) {
     console.error("islemKaydet", e);
+  }
+}
+
+/**
+ * Profil görüntüleme kaydı: sayfa aynı istekte ya da form eyleminden sonra yeniden çizilince iki kez
+ * yazılmasın diye aynı yönetici + kişi için 10 dakikalık dilimde tek belge (sabit kimlik, `create`).
+ */
+export async function profilGoruntulemeKaydet(admin: OturumKullanicisi, uid: string, simdi = Date.now()) {
+  try {
+    await db()
+      .collection(KAYIT)
+      .doc(profilKayitKimligi(admin.uid, uid, simdi))
+      .create({
+        zaman: FieldValue.serverTimestamp(),
+        adminUid: admin.uid,
+        adminEposta: admin.eposta,
+        islem: "profil-goruntule",
+        hedef: uid,
+        ayrinti: null,
+      });
+  } catch (e) {
+    // Aynı dilimde zaten yazılmış (ALREADY_EXISTS, kod 6) beklenen durum.
+    if ((e as { code?: unknown }).code !== 6) console.error("profilGoruntulemeKaydet", e);
   }
 }
 

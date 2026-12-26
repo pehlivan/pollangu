@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { DURUM_ADI } from "@/lib/admin/filtre";
 import { aralikIstat, beceriOranlari } from "@/lib/admin/ozet";
-import { islemKaydet, notlariOku } from "@/lib/admin/sunucu/yonetim";
+import { notlariOku, profilGoruntulemeKaydet } from "@/lib/admin/sunucu/yonetim";
 import { gunEtiketi, bugunNo, haftaGunu, HAFTA_GUNLERI } from "@/lib/admin/zaman";
 import { BECERI_ADI, BECERI_SIRASI } from "@/lib/uygulama/beceri";
 import { HARF_BECERI } from "@/lib/uygulama/istat";
@@ -38,7 +38,7 @@ async function Icerik({ params }: { params: Promise<{ uid: string }> }) {
               </Bos>
             </div>
           );
-        const [notlar] = await Promise.all([notlariOku(uid), islemKaydet(admin, "profil-goruntule", uid)]);
+        const [notlar] = await Promise.all([notlariOku(uid), profilGoruntulemeKaydet(admin, uid)]);
         const bugun = bugunNo();
         const d = veri.dizin;
         const son30 = aralikIstat(u.istat, bugun - 29, bugun);
@@ -106,7 +106,7 @@ async function Icerik({ params }: { params: Promise<{ uid: string }> }) {
                 kucuk
                 not={`Bu seviyenin %${u.seviyeOrani}'i bitti${u.placementLevel !== null ? ` · Seviye testi: ${d.seviyeler[u.placementLevel]?.ad ?? "?"}` : ""}`}
               />
-              <Stat etiket="Toplam XP" deger={sayi(u.xp)} not={`Aşama: ${u.asama}`} />
+              <Stat etiket="Toplam XP" deger={sayi(u.xp)} />
               <Stat
                 etiket="Günlük seri"
                 deger={`${u.seri} 💧`}

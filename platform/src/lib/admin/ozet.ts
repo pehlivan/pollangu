@@ -1,10 +1,11 @@
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { grupBasligi, ilerlemeAnahtari, tamCumle } from "@/lib/icerik/yardimci";
-import { asama, SEVIYE_ACMA_ORANI } from "@/lib/ogrenme/ilerleme";
+import { SEVIYE_ACMA_ORANI } from "@/lib/ogrenme/ilerleme";
 import { sulamaGunu } from "@/lib/ogrenme/gunluk";
 import { HARF_BECERI, istatCoz, type Istat, type Sayaclar } from "@/lib/uygulama/istat";
 import type { Beceri } from "@/lib/uygulama/kayit";
 import { BECERI_SIRASI } from "@/lib/uygulama/beceri";
+import { katla } from "./yonetimTipleri";
 import { gunNoTz, gunTarihi } from "./zaman";
 
 /**
@@ -116,8 +117,6 @@ export type KullaniciOzeti = {
   seviye: number;
   cef: string;
   seviyeAdi: string;
-  /** XP'ye göre aşama (Tohum 0, Filiz 100, Çiçek 300, Ağaç 600, Orman 1000 XP). */
-  asama: string;
   xp: number;
   yaprak: number;
   cicek: number;
@@ -148,6 +147,14 @@ export type KullaniciOzeti = {
   /** Başlanmış çiçeklerde açılan yaprak sayısı (dizin numarası → yaprak). */
   cicekYapraklari: Record<number, number>;
 };
+
+/** İstatistiklere girmeyenler: yönetici/editör rolleri ve "test" etiketli hesaplar. */
+export const istatistikDisiMi = (k: { rol: string | null; etiketler: string[] }) =>
+  k.rol === "admin" || k.rol === "editor" || k.etiketler.some((e) => katla(e) === "test");
+
+/** İstatistik sayfalarında sayılan kullanıcılar (Kullanıcılar listesi herkesi gösterir). */
+export const sayilanKullanicilar = <T extends { rol: string | null; etiketler: string[] }>(liste: T[]) =>
+  liste.filter((k) => !istatistikDisiMi(k));
 
 /** Bir kullanıcı son 30 günde bir şey yaptıysa aktif sayılır. */
 export const AKTIF_GUN = 30;
@@ -250,7 +257,6 @@ export function ozetCikar(h: HamKullanici, dizin: IcerikDizini, simdi: number): 
     seviye,
     cef: sv.cef,
     seviyeAdi: sv.ad,
-    asama: asama(xp).ad,
     xp,
     yaprak,
     cicek: bitenCicekler.length,

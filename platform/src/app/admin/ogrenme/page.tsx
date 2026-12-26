@@ -3,7 +3,9 @@ import { Suspense } from "react";
 import { ogrenmeAnalizi } from "@/lib/admin/metrikler";
 import { bugunNo, HAFTA_GUNLERI } from "@/lib/admin/zaman";
 import { gunOnce, sayi, yuzde } from "../_ortak/bicim";
-import { AdminKapisi, Bos, Iskelet, Kart, OlcumYok, Stat, Ust, VeriZamani, Yatay } from "../_ortak/ortak";
+import { SORUNLU_ORAN } from "@/lib/admin/metrikler";
+import { sayilanKullanicilar } from "@/lib/admin/ozet";
+import { AdminKapisi, Bos, Iskelet, Kart, Stat, Ust, VeriZamani, Yatay } from "../_ortak/ortak";
 
 export const metadata = { title: "Öğrenme analitiği" };
 
@@ -27,6 +29,7 @@ function CicekTablosu({
     baslayan: number;
     biten: number;
     oran: number | null;
+    sorunlu: boolean;
   }[];
 }) {
   if (!satirlar.length) return <Bos>Henüz veri yok</Bos>;
@@ -45,6 +48,11 @@ function CicekTablosu({
           <tr key={c.id}>
             <td title={c.kalip}>
               {c.seviyeAdi} #{c.sira + 1} · {c.ad}
+              {c.sorunlu && (
+                <span className="adm-cip pembe" style={{ marginLeft: 6 }}>
+                  sorunlu
+                </span>
+              )}
               <div className="alt" lang="en">
                 {c.kalip}
               </div>
@@ -64,7 +72,7 @@ async function Icerik() {
     <AdminKapisi devam="/admin/ogrenme">
       {(_, veri) => {
         const bugun = bugunNo();
-        const a = ogrenmeAnalizi(veri.kullanicilar, veri.dizin, bugun);
+        const a = ogrenmeAnalizi(sayilanKullanicilar(veri.kullanicilar), veri.dizin, bugun);
         const enYogun = [...a.seviyeDagilimi].sort((x, y) => y.deger - x.deger)[0];
         const enAktifGun = a.haftaIstat.some(Boolean)
           ? HAFTA_GUNLERI[a.haftaIstat.indexOf(Math.max(...a.haftaIstat))]
@@ -86,21 +94,18 @@ async function Icerik() {
               />
               <Stat
                 etiket="Günlük ortalama öğrenen"
-                deger={a.gunlukOgrenen === null ? <OlcumYok /> : sayi(a.gunlukOgrenen, 1)}
+                deger={a.gunlukOgrenen === null ? "—" : sayi(a.gunlukOgrenen, 1)}
                 not={
                   a.istatGunSayisi
                     ? `Son 30 günün kayıtlı ${a.istatGunSayisi} gününden`
                     : "Beceri kaydı başlayınca dolar"
                 }
               />
-              <Stat
-                etiket="Günlük ortalama yaprak"
-                deger={a.gunlukYaprak === null ? <OlcumYok /> : sayi(a.gunlukYaprak, 1)}
-              />
+              <Stat etiket="Günlük ortalama yaprak" deger={a.gunlukYaprak === null ? "—" : sayi(a.gunlukYaprak, 1)} />
               <Stat
                 etiket="En aktif gün"
                 kucuk
-                deger={enAktifGun ?? <OlcumYok />}
+                deger={enAktifGun ?? "—"}
                 not="Beceri kaydındaki çalışma günlerine göre"
               />
               <Stat
@@ -110,24 +115,15 @@ async function Icerik() {
                   <Link href="/admin/kullanicilar?pasifGun=14&sirala=yaprak">Başlamış, 14+ gündür çalışmıyor →</Link>
                 }
               />
-              <Stat
-                etiket="En hızlı seviye atlayanlar"
-                kucuk
-                deger={<OlcumYok neden="Seviye açılma tarihleri kaydedilmiyor" />}
-                not="Seviye açılma tarihleri kaydedilmiyor"
-              />
             </div>
 
-            <h2 className="adm-bolum">Seviyeler ve aşamalar</h2>
+            <h2 className="adm-bolum">Seviyeler ve XP</h2>
             <div className="adm-izgara genis">
               <Kart baslik="Seviyelere göre kullanıcı" alt="Açık olan en yüksek seviye (testle ya da %70 kuralıyla)">
                 <Yatay veri={a.seviyeDagilimi} />
               </Kart>
               <Kart baslik="Seviyeler arası geçiş" alt="Her seviyeye ulaşmış kullanıcı sayısı">
                 <Yatay veri={a.seviyeDagilimi.map((s) => ({ etiket: s.etiket, deger: s.ulasan }))} renk="#5b5fc7" />
-              </Kart>
-              <Kart baslik="Öğrenme aşamaları" alt="XP'ye göre: Tohum 0, Filiz 100, Çiçek 300, Ağaç 600, Orman 1000">
-                <Yatay veri={a.asamaDagilimi} renk="#e0507a" />
               </Kart>
               <Kart baslik="XP dağılımı">
                 <Yatay veri={a.xpDagilimi} renk="#b97f00" />
@@ -136,14 +132,11 @@ async function Icerik() {
 
             <h2 className="adm-bolum">Çiçekler (dersler)</h2>
             <div className="adm-izgara genis">
-              <Kart baslik="En çok tamamlanan çiçekler">
-                <CicekTablosu satirlar={a.enCokBiten} />
-              </Kart>
-              <Kart baslik="En az tamamlanan çiçekler" alt="Başlanmış çiçekler arasında bitirme oranı en düşük olanlar">
-                <CicekTablosu satirlar={a.enAzBiten} />
-              </Kart>
-              <Kart baslik="Sorunlu çiçekler" alt="En az 3 kişinin başladığı, bitirme oranı en düşük çiçekler">
-                <CicekTablosu satirlar={a.sorunlu} />
+              <Kart
+                baslik="Çiçekler"
+                alt={`En çok başlanan 30 çiçek. "sorunlu": en az 3 kişi başlamış, bitirme oranı ${yuzde(SORUNLU_ORAN)}'un altında (${sayi(a.sorunluSayisi)} çiçek).`}
+              >
+                <CicekTablosu satirlar={a.cicekler} />
               </Kart>
               <Kart
                 baslik="Bırakma noktaları"
@@ -157,15 +150,12 @@ async function Icerik() {
 
             <h2 className="adm-bolum">Çalışma alışkanlıkları</h2>
             <div className="adm-izgara genis">
-              <Kart baslik="Haftanın günleri (kesin)" alt="Beceri kaydında çalışılan gün sayısı">
+              <Kart baslik="Haftanın günleri" alt="Beceri kaydında çalışılan gün sayısı">
                 {a.haftaIstat.some(Boolean) ? (
                   <Yatay veri={HAFTA_GUNLERI.map((h, i) => ({ etiket: h, deger: a.haftaIstat[i]! }))} />
                 ) : (
-                  <OlcumYok />
+                  <Bos>Henüz veri yok</Bos>
                 )}
-              </Kart>
-              <Kart baslik="Haftanın günleri (yaklaşık)" alt="Yaprakların son sulandığı güne göre">
-                <Yatay veri={HAFTA_GUNLERI.map((h, i) => ({ etiket: h, deger: a.haftaSulama[i]! }))} />
               </Kart>
               <Kart
                 baslik="İlerlemesi durmuş kullanıcılar"

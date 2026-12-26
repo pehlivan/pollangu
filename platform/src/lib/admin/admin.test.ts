@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import { hucre, kullanicilarCsv } from "./csv";
 import { filtreCoz, filtreParametreleri, filtrele, HAZIR_GRUPLAR, sayfala, sirala } from "./filtre";
-import { beceriAnalizi, genelBakis, ogrenmeAnalizi, siralamalar } from "./metrikler";
+import { beceriAnalizi, genelBakis, ogrenmeAnalizi, siralamaTablosu } from "./metrikler";
 import { baskinBeceri, beceriOranlari, icerikDizini, ozetCikar, type HamKullanici } from "./ozet";
 import { etiketleriCoz, KampanyaSema, kampanyaGorunenDurum, katla } from "./yonetimTipleri";
 import { aralikCoz, gunNoTz, gunTarihi, kovalar, tarihGun } from "./zaman";
@@ -118,7 +118,6 @@ describe("kullanıcı özeti", () => {
     expect(ayse.seviye).toBe(1); // Tohum'un %70'i bitti → Filiz açık
     expect(ayse.cef).toBe("A2");
     expect(ayse.seviyeOrani).toBe(25);
-    expect(ayse.asama).toBe("Çiçek");
     expect(ayse.seri).toBe(4);
     expect(ayse.sonOgrenmeGun).toBe(BUGUN);
     expect(ayse.durum).toBe("aktif");
@@ -216,7 +215,7 @@ describe("metrikler", () => {
       [2, 3],
       [1, 1],
     ]);
-    expect(a.enCokBiten[0]).toMatchObject({ baslayan: 2, biten: 1 });
+    expect(a.cicekler[0]).toMatchObject({ baslayan: 2, biten: 1 });
     expect(a.baslananCicekSayisi).toBe(3);
   });
 
@@ -232,12 +231,11 @@ describe("metrikler", () => {
   });
 
   it("sıralamalar", () => {
-    const s = siralamalar(liste, BUGUN, "7");
-    expect(s.xp.map((x) => x.o.uid)).toEqual(["ayse", "mehmet"]);
-    expect(s.donemXp[0]).toMatchObject({ deger: 70 });
-    expect(s.duzenli[0]).toMatchObject({ deger: 2 });
-    expect(s.beceri.writing[0]).toMatchObject({ deger: 3 });
-    expect(siralamalar(liste, BUGUN, "tum", 0).xp.map((x) => x.o.uid)).toEqual(["mehmet"]);
+    expect(siralamaTablosu(liste, BUGUN, "7", "xp").map((x) => x.o.uid)).toEqual(["ayse", "mehmet"]);
+    expect(siralamaTablosu(liste, BUGUN, "7", "donemXp")[0]).toMatchObject({ donemXp: 70 });
+    expect(siralamaTablosu(liste, BUGUN, "7", "gun")[0]).toMatchObject({ gun: 2 });
+    expect(siralamaTablosu(liste, BUGUN, "7", "writing")[0]!.beceri.writing.dogru).toBe(3);
+    expect(siralamaTablosu(liste, BUGUN, "tum", "xp", 0).map((x) => x.o.uid)).toEqual(["mehmet"]);
   });
 });
 

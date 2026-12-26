@@ -16,6 +16,25 @@ import {
 
 const DURUM = "pl-olcum";
 const KAYNAK = "pl-kaynak";
+/** Yönetim paneline giriş yapılan cihazda "1": bu cihazdan olay gönderilmez. */
+const KAPALI = "pl-olcum-kapali";
+
+/** Yönetim paneli açılınca çağrılır; bu cihaz bundan sonra huniye sayılmaz. */
+export function olcumuBuCihazdaKapat() {
+  try {
+    localStorage.setItem(KAPALI, "1");
+  } catch {
+    // depolama kapalı: yapacak bir şey yok
+  }
+}
+
+function olcumKapaliMi() {
+  try {
+    return localStorage.getItem(KAPALI) === "1";
+  } catch {
+    return false;
+  }
+}
 
 function oku(): OlcumDurumu {
   try {
@@ -34,6 +53,7 @@ function yaz(d: OlcumDurumu) {
 
 /** Olayı sunucuya gönderir (sayfa kapanırken de gitsin diye sendBeacon). Hata sessizce yutulur. */
 export function olayGonder(ad: OlayAdi, deger = "") {
+  if (olcumKapaliMi()) return;
   try {
     const govde = JSON.stringify({ ad, deger, k: kaynakAdi() });
     if (navigator.sendBeacon?.("/api/olay", new Blob([govde], { type: "application/json" }))) return;
