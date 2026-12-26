@@ -1,7 +1,15 @@
 "use client";
 
 import { tx } from "@/lib/arayuz/dil";
-import { EPOSTA_IZNI, IZIN_KOLEKSIYONU, izinCoz, izinYazimi } from "@/lib/eposta/izin";
+import {
+  EPOSTA_IZNI,
+  EPOSTA_IZNI_METNI,
+  EPOSTA_SORUSU_ANAHTARI,
+  IZIN_KOLEKSIYONU,
+  epostaSorusuGosterilsinMi,
+  izinCoz,
+  izinYazimi,
+} from "@/lib/eposta/izin";
 import { istemciBelirteci } from "@/app/giris/eylemler";
 import { useEffect, useState } from "react";
 
@@ -95,5 +103,108 @@ export function EpostaIzniKarti({ uid }: { uid: string }) {
         data-testid="eposta-izni-kutusu"
       />
     </label>
+  );
+}
+
+function soruldu(): boolean {
+  try {
+    return localStorage.getItem(EPOSTA_SORUSU_ANAHTARI) === "1";
+  } catch {
+    return true;
+  }
+}
+function sorulduIsaretle() {
+  try {
+    localStorage.setItem(EPOSTA_SORUSU_ANAHTARI, "1");
+  } catch {
+    // depolama kapalı
+  }
+}
+
+/**
+ * "Bugün"de bir kez: e-posta onayı sorusu (kutu işaretsiz gelir). Yalnız kutu işaretlenip "Kaydet"e
+ * basılırsa onay yazılır; işaretsiz "Kaydet" ya da "Şimdi değil" hiçbir şey yazmaz, yalnız bu cihazda
+ * bir daha sorulmaz.
+ */
+export function EpostaSorusu({ uid, cicekActi }: { uid: string | undefined; cicekActi: boolean }) {
+  const [goster, setGoster] = useState(false);
+  const [isaret, setIsaret] = useState(false);
+  const [durum, setDurum] = useState<"soru" | "bekle" | "tamam" | "olmadi">("soru");
+
+  useEffect(() => {
+    if (!uid || !cicekActi || soruldu()) return;
+    let iptal = false;
+    belge(uid)
+      .then(({ fs, ref }) => fs.getDoc(ref))
+      .then((a) => {
+        if (iptal) return;
+        const karar = izinCoz(a.exists() ? a.data() : null);
+        setGoster(epostaSorusuGosterilsinMi({ girisli: true, cicekActi, soruldu: soruldu(), karar }));
+      })
+      .catch(() => {});
+    return () => {
+      iptal = true;
+    };
+  }, [uid, cicekActi]);
+
+  if (!goster || !uid) return null;
+
+  const kaydet = async () => {
+    sorulduIsaretle();
+    if (!isaret) return setGoster(false);
+    setDurum("bekle");
+    try {
+      const { fs, ref } = await belge(uid);
+      await fs.setDoc(ref, izinYazimi(true, fs.serverTimestamp()), { merge: true });
+      setDurum("tamam");
+    } catch {
+      setDurum("olmadi");
+    }
+  };
+  const simdiDegil = () => {
+    sorulduIsaretle();
+    setGoster(false);
+  };
+
+  return (
+    <section className="bg-soz bg-eposta-sorusu" data-testid="eposta-sorusu" aria-label={tx("E-posta onayı")}>
+      <div className="bg-soz-ust">
+        <span className="bg-soz-ikon" aria-hidden>
+          ✉️
+        </span>
+        <div>
+          <small>{tx("E-MAIL")}</small>
+          {durum === "tamam" ? (
+            <b>{tx("Teşekkürler! Yenilikleri e-postayla da haber vereceğiz.")}</b>
+          ) : durum === "olmadi" ? (
+            <b>{tx("Kaydedilemedi. İstersen Profil'den tekrar dene.")}</b>
+          ) : (
+            <b>{tx("Yenilikleri e-postayla da haber verelim mi?")}</b>
+          )}
+        </div>
+      </div>
+      {(durum === "soru" || durum === "bekle") && (
+        <>
+          <label className="bg-eposta-secim">
+            <input
+              type="checkbox"
+              className="eposta-izni-kutu"
+              checked={isaret}
+              onChange={(e) => setIsaret(e.target.checked)}
+              data-testid="eposta-sorusu-kutu"
+            />
+            <span>{tx(EPOSTA_IZNI_METNI)}</span>
+          </label>
+          <div className="bg-bildirim-dugmeler">
+            <button className="btn sm" onClick={kaydet} disabled={durum === "bekle"} data-testid="eposta-sorusu-kaydet">
+              {durum === "bekle" ? tx("Bekleniyor…") : tx("Kaydet")}
+            </button>
+            <button className="btn sm ghost" onClick={simdiDegil} disabled={durum === "bekle"}>
+              {tx("Şimdi değil")}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }

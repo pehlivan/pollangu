@@ -707,6 +707,11 @@ export const EN: Record<string, string> = {
   "Tamam, artık yenilik ve kampanya e-postası göndermeyeceğiz.":
     "Done, we won't send you news or offer e-mails any more.",
   "Kaydedilemedi. Biraz sonra tekrar dene.": "Couldn't save. Please try again a little later.",
+  "E-posta onayı": "E-mail consent",
+  "Yenilikleri e-postayla da haber verelim mi?": "Shall we also tell you about new things by e-mail?",
+  "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim. İstediğin an Profil'den kapatabilirsin.":
+    "Let us e-mail you about new features and offers, at most a few times a month. You can turn this off in Profile at any time.",
+  "Kaydedilemedi. İstersen Profil'den tekrar dene.": "Couldn't save. You can try again from Profile.",
   "Bildirim önerisi": "Notification suggestion",
   HATIRLATMA: "REMINDER",
   "Tamam! Çalışmadığın akşamlar 19 sularında hatırlatacağım. 🌙":

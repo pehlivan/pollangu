@@ -149,5 +149,9 @@ export async function kampanyaSil(id: string) {
 export async function olcumGunleri(gun: number): Promise<OlcumGunu[]> {
   const bas = trGunu(new Date(Date.now() - (gun - 1) * 86_400_000));
   const s = await db().collection("olcum").where(FieldPath.documentId(), ">=", bas).get();
-  return s.docs.map((d) => ({ gun: d.id, s: (d.get("s") as Record<string, number> | undefined) ?? {} }));
+  return s.docs.map((d) => ({
+    gun: d.id,
+    s: (d.get("s") as Record<string, number> | undefined) ?? {},
+    k: (d.get("k") as Record<string, number> | undefined) ?? {},
+  }));
 }

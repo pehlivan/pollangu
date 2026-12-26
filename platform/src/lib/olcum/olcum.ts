@@ -5,8 +5,9 @@
  * Firestore kuralına göre bu koleksiyon istemciye kapalıdır; yalnız sunucu (firebase-admin) yazar.
  *
  * Bir kez sayılan adımlar (ilk çiçek, ertesi gün dönüş, Kovan/YDS'ye ilk giriş) cihazda
- * `pl-olcum` anahtarıyla hatırlanır. Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır ve
- * yalnız kayıt olayına eklenir.
+ * `pl-olcum` anahtarıyla hatırlanır. Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır; kayıt
+ * olayının değerine tamamı ("kaynak/ortam/kampanya") yazılır. Huni adımları (`KAYNAKLI_OLAYLAR`)
+ * ayrıca yalnız utm_source'a göre `k.{olay|kaynak}` sayacında da artırılır (kaynak yoksa "yok").
  */
 
 export const OLAYLAR = [
@@ -46,12 +47,31 @@ export function degerSuz(ham: unknown, enCok = 60): string {
     .slice(0, enCok);
 }
 
+/** Kaynağa göre de sayılan huni adımları (sırasıyla). */
+export const KAYNAKLI_OLAYLAR = [
+  "dil_secti",
+  "ilk_cicek_basladi",
+  "ilk_cicek_bitti",
+  "kayit_oldu",
+  "ertesi_gun_dondu",
+] as const satisfies readonly OlayAdi[];
+
+/** Kaynak (utm_source): `degerSuz` kuralı, en fazla 30 karakter, `/` yok; boşsa "yok". */
+export function kaynakSuz(ham: unknown): string {
+  return degerSuz(ham, 30).replace(/\//g, "_") || "yok";
+}
+
 /** Sunucuya gelen gövdeyi doğrular; bilinmeyen olay ya da bozuk gövde `null`. */
-export function olayCoz(govde: unknown): { ad: OlayAdi; deger: string } | null {
+export function olayCoz(govde: unknown): { ad: OlayAdi; deger: string; kaynak: string } | null {
   if (!govde || typeof govde !== "object") return null;
-  const { ad, deger } = govde as { ad?: unknown; deger?: unknown };
+  const { ad, deger, k } = govde as { ad?: unknown; deger?: unknown; k?: unknown };
   if (typeof ad !== "string" || !(OLAYLAR as readonly string[]).includes(ad)) return null;
-  return { ad: ad as OlayAdi, deger: degerSuz(deger) };
+  return { ad: ad as OlayAdi, deger: degerSuz(deger), kaynak: kaynakSuz(k) };
+}
+
+/** Kaynak sayacı anahtarı (`k` haritasında); huni adımı değilse `null`. */
+export function kaynakAnahtari(ad: OlayAdi, kaynak: string): string | null {
+  return (KAYNAKLI_OLAYLAR as readonly string[]).includes(ad) ? `${ad}|${kaynakSuz(kaynak)}` : null;
 }
 
 /** Sayaç anahtarı: "kayit_oldu|google/cpc/kis" ya da yalnız "giris_yapti". */
@@ -134,7 +154,7 @@ export function cicekSayisi(
   };
 }
 
-export type OlcumGunu = { gun: string; s: Record<string, number> };
+export type OlcumGunu = { gun: string; s: Record<string, number>; k?: Record<string, number> };
 export type HuniSatiri = { ad: OlayAdi; toplam: number; kirilim: { deger: string; sayi: number }[] };
 
 /** Günlük belgelerden olay başına toplam ve değer kırılımı (çoktan aza); huni sırasıyla. */
@@ -156,4 +176,31 @@ export function huniOzeti(gunler: OlcumGunu[]): HuniSatiri[] {
       .sort((a, b) => b.sayi - a.sayi || a.deger.localeCompare(b.deger));
     return { ad, toplam: [...m.values()].reduce((a, b) => a + b, 0), kirilim };
   });
+}
+
+export type KaynakSatiri = { kaynak: string; sayilar: Record<(typeof KAYNAKLI_OLAYLAR)[number], number> };
+
+/**
+ * Huni adımlarının kaynağa (utm_source) göre toplamı; en çok dil seçen kaynak başta. Kaynak sayacı
+ * 2026-12-26'da başladı, öncesindeki günlerde `k` yoktur.
+ */
+export function kaynakHunisi(gunler: OlcumGunu[]): KaynakSatiri[] {
+  const t = new Map<string, KaynakSatiri["sayilar"]>();
+  for (const g of gunler)
+    for (const [anahtar, n] of Object.entries(g.k ?? {})) {
+      if (typeof n !== "number") continue;
+      const { ad, deger } = anahtarCoz(anahtar);
+      if (!(KAYNAKLI_OLAYLAR as readonly string[]).includes(ad) || !deger) continue;
+      const m = t.get(deger) ?? (Object.fromEntries(KAYNAKLI_OLAYLAR.map((o) => [o, 0])) as KaynakSatiri["sayilar"]);
+      m[ad as keyof KaynakSatiri["sayilar"]] += n;
+      t.set(deger, m);
+    }
+  return [...t]
+    .map(([kaynak, sayilar]) => ({ kaynak, sayilar }))
+    .sort(
+      (a, b) =>
+        b.sayilar.dil_secti - a.sayilar.dil_secti ||
+        b.sayilar.ilk_cicek_basladi - a.sayilar.ilk_cicek_basladi ||
+        a.kaynak.localeCompare(b.kaynak),
+    );
 }

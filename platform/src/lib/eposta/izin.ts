@@ -8,6 +8,14 @@
 export const IZIN_KOLEKSIYONU = "izin";
 export const EPOSTA_IZNI = "eposta";
 
+/**
+ * Onay sorulan her yerde (kayıt, uygulama içi soru) aynı metin gösterilir. Metni değiştirirsen ispat için
+ * eski metni ve değiştiği günü `EPOSTA_IZNI_GECMISI`ne ekle.
+ */
+export const EPOSTA_IZNI_METNI =
+  "Yeni özellikleri ve kampanyaları ayda en fazla birkaç kez e-postayla haber verelim. İstediğin an Profil'den kapatabilirsin.";
+export const EPOSTA_IZNI_GECMISI: { metin: string; bas: string }[] = [{ metin: EPOSTA_IZNI_METNI, bas: "2026-12-26" }];
+
 export type EpostaIzni = { acik: boolean; onay: number | null; geriAlma: number | null };
 
 /** Firestore Timestamp, Date ya da milisaniye → milisaniye; tanınmazsa null. */
@@ -39,4 +47,22 @@ export function duyuruAlicilari(
   onaylilar: ReadonlySet<string>,
 ): string[] {
   return kullanicilar.filter((k) => k.eposta && k.dogrulandi && onaylilar.has(k.uid)).map((k) => k.eposta!);
+}
+
+/** Uygulama içi soru bir kez sorulur: cevaplanınca (ya da "Şimdi değil") bu cihazda işaretlenir. */
+export const EPOSTA_SORUSU_ANAHTARI = "pl-eposta-soruldu";
+
+/**
+ * "Yenilikleri e-postayla haber verelim mi?" kartı: girişli, en az bir çiçek açmış, bu cihazda daha önce
+ * sorulmamış ve hesapta henüz hiçbir karar (onay ya da geri alma) yoksa. Yeni kullanıcı ilk çiçekten sonra,
+ * mevcut kullanıcı bir sonraki açılışta görür.
+ */
+export function epostaSorusuGosterilsinMi(d: {
+  girisli: boolean;
+  cicekActi: boolean;
+  soruldu: boolean;
+  karar: EpostaIzni | null;
+}): boolean {
+  if (!d.girisli || !d.cicekActi || d.soruldu || !d.karar) return false;
+  return !d.karar.acik && d.karar.onay === null && d.karar.geriAlma === null;
 }

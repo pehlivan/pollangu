@@ -20,6 +20,7 @@ import {
 } from "firebase/auth";
 import { kaynakDegeriOku, olayGonder } from "@/lib/olcum/istemci";
 import { firebaseAuth } from "@/lib/firebase/istemci";
+import { EPOSTA_IZNI, EPOSTA_IZNI_METNI, IZIN_KOLEKSIYONU, izinYazimi } from "@/lib/eposta/izin";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
 import { chromeBaglantisi, uygulamaIciTarayici, type UygulamaIci } from "@/lib/oturum/tarayici";
 import { yerelGiris, yerelGirisIptalMi, yerelPlatform, yerelUygulamaMi } from "@/lib/yerel/yerel";
@@ -109,6 +110,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
   const [eposta, setEposta] = useState("");
   const [sifre, setSifre] = useState("");
   const [sifre2, setSifre2] = useState("");
+  const [epostaIzni, setEpostaIzni] = useState(false);
   const [hata, setHata] = useState<string | null>(null);
   const [oneri, setOneri] = useState<string | null>(null);
   const [bilgi, setBilgi] = useState<string | null>(null);
@@ -232,6 +234,20 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     calistir(() => signInWithPopup(auth(), googleSaglayici()), true);
   }
 
+  /** Kayıtta işaretlenen e-posta onayı (yeni hesap bu anda oturum açık). Yazılamazsa kayıt yine sürer. */
+  async function epostaIzniniKaydet(uid: string) {
+    try {
+      const [fs, { firebaseDb }] = await Promise.all([import("firebase/firestore"), import("@/lib/firebase/istemci")]);
+      await fs.setDoc(
+        fs.doc(firebaseDb(), "users", uid, IZIN_KOLEKSIYONU, EPOSTA_IZNI),
+        izinYazimi(true, fs.serverTimestamp()),
+        { merge: true },
+      );
+    } catch {
+      // Onay Profil'den sonra da verilebilir.
+    }
+  }
+
   /** Yeni hesap: kuralları denetle, hesabı aç, doğrulama e-postası gönder, oturumu kapat. */
   function kayitOl() {
     temizle();
@@ -248,6 +264,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
       try {
         const { user } = await createUserWithEmailAndPassword(auth(), e.eposta, sifre);
         olayGonder("kayit_oldu", kaynakDegeriOku());
+        if (epostaIzni) await epostaIzniniKaydet(user.uid);
         await sendEmailVerification(user, dogrulamaAyari());
         await signOut(auth());
         setKip("giris");
@@ -370,6 +387,17 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
               onChange={(e) => setSifre2(e.target.value)}
               className="rounded-2xl border-2 border-teal/15 bg-[#fffaf3] px-4 py-3 font-normal outline-none focus:border-pembe"
             />
+          </label>
+        )}
+        {kip === "kayit" && (
+          <label className="flex items-start gap-2 text-sm text-teal-koyu" data-testid="kayit-eposta-izni">
+            <input
+              type="checkbox"
+              checked={epostaIzni}
+              onChange={(e) => setEpostaIzni(e.target.checked)}
+              className="mt-1 size-4 accent-pembe"
+            />
+            <span>{EPOSTA_IZNI_METNI} (İsteğe bağlı)</span>
           </label>
         )}
         <button type="submit" disabled={bekliyor} className="marka-dugme mt-1 w-full">

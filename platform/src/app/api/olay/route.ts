@@ -1,9 +1,10 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
-import { olayCoz, sayacAnahtari, trGunu } from "@/lib/olcum/olcum";
+import { kaynakAnahtari, olayCoz, sayacAnahtari, trGunu } from "@/lib/olcum/olcum";
 
 /*
- * Huni sayacı: yalnız günlük toplamı artırır (`olcum/{gün}`), kim olduğunu yazmaz. Başka siteden
+ * Huni sayacı: yalnız günlük toplamı artırır (`olcum/{gün}`; huni adımlarında kaynağa göre de), kim
+ * olduğunu yazmaz. Başka siteden
  * gelen istek ve bilinmeyen olay sayılmaz. Firebase yönetici bilgisi yoksa (yerel, test) hiçbir şey
  * yapmaz.
  */
@@ -22,11 +23,18 @@ export async function POST(istek: Request): Promise<Response> {
   const olay = olayCoz(govde);
   const db = adminDb();
   if (!olay || !db) return bos;
+  const ka = kaynakAnahtari(olay.ad, olay.kaynak);
   try {
     await db
       .collection("olcum")
       .doc(trGunu(new Date()))
-      .set({ s: { [sayacAnahtari(olay.ad, olay.deger)]: FieldValue.increment(1) } }, { merge: true });
+      .set(
+        {
+          s: { [sayacAnahtari(olay.ad, olay.deger)]: FieldValue.increment(1) },
+          ...(ka ? { k: { [ka]: FieldValue.increment(1) } } : {}),
+        },
+        { merge: true },
+      );
   } catch (e) {
     console.error("olcum: yazılamadı", (e as Error).message);
   }
