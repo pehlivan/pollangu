@@ -3,7 +3,19 @@
 import { useActionState, useState } from "react";
 import { duyuruGonderEylem, type Sonuc } from "../eylemler";
 
-export function DuyuruFormu({ id, baslik, govde, aday }: { id: string; baslik: string; govde: string; aday: number }) {
+export function DuyuruFormu({
+  id,
+  baslik,
+  govde,
+  aday,
+  canli,
+}: {
+  id: string;
+  baslik: string;
+  govde: string;
+  aday: number;
+  canli: boolean;
+}) {
   const [durum, eylem, bekliyor] = useActionState<Sonuc, FormData>(duyuruGonderEylem, {});
   const [onay, setOnay] = useState(false);
   return (
@@ -22,9 +34,10 @@ export function DuyuruFormu({ id, baslik, govde, aday }: { id: string; baslik: s
         Eminim: {aday} kişiye şimdi bildirim gönderilecek (her kişiye bu duyuru için bir kez).
       </label>
       <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
-        <button className="adm-dugme" disabled={bekliyor || !onay || !aday}>
+        <button className="adm-dugme" disabled={bekliyor || !onay || !aday || !canli}>
           {bekliyor ? "Gönderiliyor…" : "Bildirimi gönder"}
         </button>
+        {!canli && <span className="adm-cip pembe">Önizlemede gönderim kapalı</span>}
         {durum.hata && <span className="adm-cip pembe">{durum.hata}</span>}
         {durum.tamam && <span className="adm-cip">{durum.tamam}</span>}
       </div>

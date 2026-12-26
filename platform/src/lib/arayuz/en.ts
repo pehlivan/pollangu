@@ -1096,4 +1096,18 @@ export const EN: Record<string, string> = {
     " Today is also {gun}: open a flower and {rozet} is yours too!",
   "Pollangu bildirimleri açık 🌸": "Pollangu notifications are on 🌸",
   "Hatırlatmalar bu cihaza böyle gelecek.": "This is how reminders will arrive on this device.",
+  "Tekrar hoş geldin! 🌷": "Welcome back! 🌷",
+  "{gun} gün ara verdin. Kaldığın yer aşağıda; bir yaprakla başla, gerisi gelir.":
+    "You took a {gun}-day break. Your spot is right below; start with one petal and the rest will follow.",
+  "İlk çiçeğin seni bekliyor 🌱": "Your first flower is waiting 🌱",
+  "Birkaç dakikada ilk çiçeğini aç; ilk yaprak en kolayı.":
+    "Open your first flower in a few minutes; the first petal is the easiest.",
+  "Kaldığın çiçek yerinde duruyor. Bir yaprakla devam et.":
+    "Your flower is right where you left it. Continue with one petal.",
+  "Çiçeklerin susadı 💧": "Your flowers are thirsty 💧",
+  "Bir haftadır ara verdin. Birkaç yaprak sula, kaldığın yerden devam et.":
+    "It's been a week. Water a few petals and pick up where you left off.",
+  "Kaldığın yer hâlâ burada 🌷": "Your spot is still here 🌷",
+  "Ara vermek sorun değil. Kısa bir turla kaldığın çiçekten yeniden başla.":
+    "Taking a break is fine. Start again from your flower with a short round.",
 };

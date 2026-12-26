@@ -16,6 +16,7 @@ import { EpostaSorusu } from "./EpostaIzniKarti";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
+import { geriDonusArasi } from "@/lib/ogrenme/geriDonus";
 
 /** "Kaldığın yer" kartında seviyenin yeni çizimi (Bahçe seviye kartlarıyla aynı, `public/img/seviye/`). */
 const SEVIYE_SVG = ["tohum", "filiz", "cicek", "agac", "orman"];
@@ -77,6 +78,8 @@ export function Bugun({
   const canlandirma = canlandirmaAcik ? canlandirmaDurumu(kayit.streak, kayit.xp, kayit.rozet?.h, bugunStr, gun) : null;
   const kurtarildi = canlandirmaAcik && !seriBugun && kayit.rozet?.h?.c === gun && kayit.streak?.last === dun;
   const ad = kayit.profile?.u;
+  // Ara verip dönene (3+ gün) kaldığı yer hatırlatılır; bugün çalışınca `streak.last` bugün olur, kart gider.
+  const donusArasi = seriBugun ? null : geriDonusArasi(kayit.streak?.last, bugunStr);
   // Halka: r=52 → çevre ≈ 326,7
   const cevre = 2 * Math.PI * 52;
 
@@ -196,6 +199,16 @@ export function Bugun({
           />
         </div>
 
+        {donusArasi !== null && (
+          <div className="bg-geri-donus" data-testid="geri-donus">
+            <b>{tx("Tekrar hoş geldin! 🌷")}</b>
+            <span>
+              {tx("{gun} gün ara verdin. Kaldığın yer aşağıda; bir yaprakla başla, gerisi gelir.", {
+                gun: donusArasi,
+              })}
+            </span>
+          </div>
+        )}
         <div className="bg-devam">
           <Image
             className="stg"

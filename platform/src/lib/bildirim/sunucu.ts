@@ -4,6 +4,7 @@ import { yenilikListesi } from "@/lib/yenilik/yenilikler";
 import { FieldValue, type DocumentReference } from "firebase-admin/firestore";
 import type { Message } from "firebase-admin/messaging";
 import { adminDb, adminMessaging } from "@/lib/firebase/admin";
+import { pushGidebilirMi } from "@/lib/admin/geriCagirma";
 import { gunNoTz, gunTarihi } from "@/lib/admin/zaman";
 import { kullaniciVerisi } from "@/lib/admin/sunucu/veri";
 import { haftaSirasi } from "@/lib/lig/lig";
@@ -40,7 +41,12 @@ export type Sonuc = { bugun: string; aday: number; gonderilen: number; basarisiz
 export const bugunTr = (ms = Date.now()) => gunTarihi(gunNoTz(ms));
 
 /** Saat (sn): hatırlatma gün bitince, özel gün bildirimi akşama kadar anlamını yitirir. */
-const OMUR: Record<Tur | "duyuru", number> = { aksam: 5 * 3600, sabah: 10 * 3600, duyuru: 3 * 86400 };
+const OMUR: Record<Tur | "duyuru" | "geri", number> = {
+  aksam: 5 * 3600,
+  sabah: 10 * 3600,
+  duyuru: 3 * 86400,
+  geri: 12 * 3600,
+};
 
 async function aboneler(ms = Date.now()): Promise<Abone[]> {
   const bugunNo = gunNoTz(ms);
@@ -80,7 +86,7 @@ async function aboneler(ms = Date.now()): Promise<Abone[]> {
 async function gonder(
   gonderimler: Gonderim[],
   aboneMap: Map<string, Abone>,
-  tur: Tur | "duyuru",
+  tur: Tur | "duyuru" | "geri",
   isaret: { alan: keyof BildirimDurumu; deger: string },
 ) {
   const db = adminDb();
@@ -255,4 +261,32 @@ export async function bildirimKayitlari(): Promise<Map<string, BildirimKaydi>> {
     m.set(sahip.id, k);
   }
   return m;
+}
+
+/**
+ * Yönetim paneli "Geri çağırma": seçilen kişilerden bildirimi açık, bugün akşam hatırlatması almamış
+ * ve 14 gün sınırı dolmuş olanlara bir mesaj; gönderilen gün `durum.g`'ye yazılır (akşam hatırlatması
+ * o gün o kişiye gitmez). İngilizce konuşana mesajın hazır İngilizcesi gider.
+ */
+export async function geriCagirmaGonder(uidler: string[], mesaj: Mesaj, en: Mesaj, ms = Date.now()) {
+  const bugun = bugunTr(ms);
+  const bugunNo = gunNoTz(ms);
+  const istenen = new Set(uidler);
+  const liste = (await aboneler(ms)).filter((a) => istenen.has(a.uid) && pushGidebilirMi(a.durum, bugunNo));
+  const gonderimler: Gonderim[] = liste.map((a) => ({ uid: a.uid, mesaj: a.dil === "en" ? en : mesaj }));
+  const s = gonderimler.length
+    ? await gonder(gonderimler, new Map(liste.map((a) => [a.uid, a])), "geri", { alan: "g", deger: bugun })
+    : { gonderilen: 0, basarisiz: 0, silinen: 0 };
+  return { aday: gonderimler.length, ...s };
+}
+
+/** E-posta geri çağırması yönetici tarafından gönderildi: alıcıların `durum.e` günü işaretlenir (14 gün sınırı). */
+export async function geriCagirmaEpostaIsaretle(uidler: string[], ms = Date.now()) {
+  const db = adminDb();
+  if (!db) throw new Error("servis-hesabi-yok");
+  const bugun = bugunTr(ms);
+  const yazici = db.bulkWriter();
+  for (const uid of uidler) void yazici.set(db.doc(`users/${uid}/bildirim/durum`), { e: bugun }, { merge: true });
+  await yazici.close();
+  return uidler.length;
 }
