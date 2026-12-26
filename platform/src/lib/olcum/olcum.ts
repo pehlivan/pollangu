@@ -4,13 +4,18 @@
  * `s.{olay|değer}` → sayı. Kullanıcı kimliği, e-posta, ad, IP ya da cihaz kimliği saklanmaz.
  * Firestore kuralına göre bu koleksiyon istemciye kapalıdır; yalnız sunucu (firebase-admin) yazar.
  *
- * Bir kez sayılan adımlar (ilk çiçek, ertesi gün dönüş, Kovan/YDS'ye ilk giriş) cihazda
- * `pl-olcum` anahtarıyla hatırlanır. Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır ve
- * yalnız kayıt olayına eklenir.
+ * Bir kez sayılan adımlar cihazda `pl-olcum` anahtarıyla hatırlanır: dil seçimi, seviye testi ve ilk
+ * çiçek cihaz + dil başına (`dilBasinaBirKez`), ertesi gün dönüş ve Kovan/YDS/TOEFL'e ilk giriş cihaz
+ * başına. Yalnız production yazar (önizleme sayaca karışmaz). Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır; kayıt
+ * olayının değerine tamamı ("kaynak/ortam/kampanya") yazılır. Huni adımları (`KAYNAKLI_OLAYLAR`)
+ * ayrıca yalnız utm_source'a göre `k.{olay|kaynak}` sayacında da artırılır (kaynak yoksa "yok").
  */
 
 export const OLAYLAR = [
   "dil_secti",
+  "dil_degistirdi",
+  "test_basladi",
+  "test_bitti",
   "ilk_cicek_basladi",
   "ilk_cicek_bitti",
   "cicek_bitti",
@@ -25,6 +30,9 @@ export type OlayAdi = (typeof OLAYLAR)[number];
 
 export const OLAY_ADI: Record<OlayAdi, string> = {
   dil_secti: "Dil seçti",
+  dil_degistirdi: "Profil'den dil değiştirdi",
+  test_basladi: "Seviye testine başladı",
+  test_bitti: "Seviye testini bitirdi",
   ilk_cicek_basladi: "İlk çiçeğe başladı",
   ilk_cicek_bitti: "İlk çiçeği bitirdi",
   cicek_bitti: "Çiçek bitirdi",
@@ -46,13 +54,37 @@ export function degerSuz(ham: unknown, enCok = 60): string {
     .slice(0, enCok);
 }
 
-/** Sunucuya gelen gövdeyi doğrular; bilinmeyen olay ya da bozuk gövde `null`. */
-export function olayCoz(govde: unknown): { ad: OlayAdi; deger: string } | null {
-  if (!govde || typeof govde !== "object") return null;
-  const { ad, deger } = govde as { ad?: unknown; deger?: unknown };
-  if (typeof ad !== "string" || !(OLAYLAR as readonly string[]).includes(ad)) return null;
-  return { ad: ad as OlayAdi, deger: degerSuz(deger) };
+/** Kaynağa göre de sayılan huni adımları (sırasıyla). */
+export const KAYNAKLI_OLAYLAR = [
+  "dil_secti",
+  "test_basladi",
+  "test_bitti",
+  "ilk_cicek_basladi",
+  "ilk_cicek_bitti",
+  "kayit_oldu",
+  "ertesi_gun_dondu",
+] as const satisfies readonly OlayAdi[];
+
+/** Kaynak (utm_source): `degerSuz` kuralı, en fazla 30 karakter, `/` yok; boşsa "yok". */
+export function kaynakSuz(ham: unknown): string {
+  return degerSuz(ham, 30).replace(/\//g, "_") || "yok";
 }
+
+/** Sunucuya gelen gövdeyi doğrular; bilinmeyen olay ya da bozuk gövde `null`. */
+export function olayCoz(govde: unknown): { ad: OlayAdi; deger: string; kaynak: string } | null {
+  if (!govde || typeof govde !== "object") return null;
+  const { ad, deger, k } = govde as { ad?: unknown; deger?: unknown; k?: unknown };
+  if (typeof ad !== "string" || !(OLAYLAR as readonly string[]).includes(ad)) return null;
+  return { ad: ad as OlayAdi, deger: degerSuz(deger), kaynak: kaynakSuz(k) };
+}
+
+/** Kaynak sayacı anahtarı (`k` haritasında); huni adımı değilse `null`. */
+export function kaynakAnahtari(ad: OlayAdi, kaynak: string): string | null {
+  return (KAYNAKLI_OLAYLAR as readonly string[]).includes(ad) ? `${ad}|${kaynakSuz(kaynak)}` : null;
+}
+
+/** Vercel'de yalnız production yazar; Vercel dışında (yerel, test) yönetici bilgisi varsa yazar. */
+export const olcumYazilsinMi = (vercelOrtami: string | undefined) => !vercelOrtami || vercelOrtami === "production";
 
 /** Sayaç anahtarı: "kayit_oldu|google/cpc/kis" ya da yalnız "giris_yapti". */
 export const sayacAnahtari = (ad: OlayAdi, deger: string) => (deger ? `${ad}|${deger}` : ad);
@@ -101,6 +133,26 @@ export type OlcumDurumu = {
   c?: Record<string, number>;
 };
 
+/** Cihaz + dil başına bir kez sayılan olayın `b` listesindeki adı: "ilk_cicek_basladi:es". */
+export const dilAnahtari = (ad: OlayAdi, dil: string) => `${ad}:${dil}`;
+
+/** Eskiden cihaz başına bir kez (dilsiz) sayılan olaylar; geçişte o anki dile aktarılır. */
+const DILSIZ_ESKI: readonly string[] = ["ilk_cicek_basladi", "ilk_cicek_bitti"];
+
+/**
+ * Cihaz + dil başına bir kez: bu dilde daha önce sayıldıysa `gonder: false`. Geçiş: eski sürümün dilsiz
+ * kaydı ("ilk_cicek_basladi") varsa, ilk gözlemde o anki dile sayılmış kabul edilir (yeniden gönderilmez)
+ * ve dilsiz kayıt kalkar; o kişi büyük olasılıkla aynı dilde başlamıştır. Öbür diller artık ayrıca sayılır.
+ */
+export function dilBasinaBirKez(d: OlcumDurumu, ad: OlayAdi, dil: string): { durum: OlcumDurumu; gonder: boolean } {
+  const b = d.b ?? [];
+  const anahtar = dilAnahtari(ad, dil);
+  if (b.includes(anahtar)) return { durum: d, gonder: false };
+  if (DILSIZ_ESKI.includes(ad) && b.includes(ad))
+    return { durum: { ...d, b: [...b.filter((x) => x !== ad), anahtar] }, gonder: false };
+  return { durum: { ...d, b: [...b, anahtar] }, gonder: true };
+}
+
 /**
  * Çalışılan günden ertesi gün dönüşü çıkarır: ilk gün kaydedilir; tam ertesi gün çalışılırsa
  * bir kez `ertesi_gun_dondu`.
@@ -114,8 +166,8 @@ export function calismaGunu(d: OlcumDurumu, gun: string): { durum: OlcumDurumu; 
 
 /**
  * Tamamlanan çiçek sayısı değişti: ilk gözlemde yalnız taban kaydedilir (eski kullanıcılar için
- * geçmiş sayılmaz); sonra artış kadar `cicek_bitti`, hiç çiçek bitirmemişken ilk bitişte bir de
- * `ilk_cicek_bitti`.
+ * geçmiş sayılmaz); sonra artış kadar `cicek_bitti`, o dilde hiç çiçek bitirmemişken ilk bitişte bir de
+ * `ilk_cicek_bitti` (dil başına bir kez; eski dilsiz kayıt bu dile aktarılır, bkz. `dilBasinaBirKez`).
  */
 export function cicekSayisi(
   d: OlcumDurumu,
@@ -126,15 +178,13 @@ export function cicekSayisi(
   const durum = { ...d, c: { ...d.c, [dil]: sayi } };
   if (onceki === undefined) return { durum, yeni: 0, ilk: false };
   if (sayi <= onceki) return { durum: sayi === onceki ? d : durum, yeni: 0, ilk: false };
-  const ilk = onceki === 0 && !d.b?.includes("ilk_cicek_bitti");
-  return {
-    durum: ilk ? { ...durum, b: [...(d.b ?? []), "ilk_cicek_bitti"] } : durum,
-    yeni: Math.min(sayi - onceki, 20),
-    ilk,
-  };
+  const yeni = Math.min(sayi - onceki, 20);
+  if (onceki !== 0) return { durum, yeni, ilk: false };
+  const bk = dilBasinaBirKez(durum, "ilk_cicek_bitti", dil);
+  return { durum: bk.durum, yeni, ilk: bk.gonder };
 }
 
-export type OlcumGunu = { gun: string; s: Record<string, number> };
+export type OlcumGunu = { gun: string; s: Record<string, number>; k?: Record<string, number> };
 export type HuniSatiri = { ad: OlayAdi; toplam: number; kirilim: { deger: string; sayi: number }[] };
 
 /** Günlük belgelerden olay başına toplam ve değer kırılımı (çoktan aza); huni sırasıyla. */
@@ -156,4 +206,31 @@ export function huniOzeti(gunler: OlcumGunu[]): HuniSatiri[] {
       .sort((a, b) => b.sayi - a.sayi || a.deger.localeCompare(b.deger));
     return { ad, toplam: [...m.values()].reduce((a, b) => a + b, 0), kirilim };
   });
+}
+
+export type KaynakSatiri = { kaynak: string; sayilar: Record<(typeof KAYNAKLI_OLAYLAR)[number], number> };
+
+/**
+ * Huni adımlarının kaynağa (utm_source) göre toplamı; en çok dil seçen kaynak başta. Kaynak sayacı
+ * 2026-12-26'da başladı, öncesindeki günlerde `k` yoktur.
+ */
+export function kaynakHunisi(gunler: OlcumGunu[]): KaynakSatiri[] {
+  const t = new Map<string, KaynakSatiri["sayilar"]>();
+  for (const g of gunler)
+    for (const [anahtar, n] of Object.entries(g.k ?? {})) {
+      if (typeof n !== "number") continue;
+      const { ad, deger } = anahtarCoz(anahtar);
+      if (!(KAYNAKLI_OLAYLAR as readonly string[]).includes(ad) || !deger) continue;
+      const m = t.get(deger) ?? (Object.fromEntries(KAYNAKLI_OLAYLAR.map((o) => [o, 0])) as KaynakSatiri["sayilar"]);
+      m[ad as keyof KaynakSatiri["sayilar"]] += n;
+      t.set(deger, m);
+    }
+  return [...t]
+    .map(([kaynak, sayilar]) => ({ kaynak, sayilar }))
+    .sort(
+      (a, b) =>
+        b.sayilar.dil_secti - a.sayilar.dil_secti ||
+        b.sayilar.ilk_cicek_basladi - a.sayilar.ilk_cicek_basladi ||
+        a.kaynak.localeCompare(b.kaynak),
+    );
 }

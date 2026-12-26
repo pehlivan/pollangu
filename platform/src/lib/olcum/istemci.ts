@@ -3,6 +3,7 @@
 import {
   calismaGunu,
   cicekSayisi,
+  dilBasinaBirKez,
   kaynakDegeri,
   trGunu,
   utmOku,
@@ -34,7 +35,7 @@ function yaz(d: OlcumDurumu) {
 /** Olayı sunucuya gönderir (sayfa kapanırken de gitsin diye sendBeacon). Hata sessizce yutulur. */
 export function olayGonder(ad: OlayAdi, deger = "") {
   try {
-    const govde = JSON.stringify({ ad, deger });
+    const govde = JSON.stringify({ ad, deger, k: kaynakAdi() });
     if (navigator.sendBeacon?.("/api/olay", new Blob([govde], { type: "application/json" }))) return;
     void fetch("/api/olay", {
       method: "POST",
@@ -53,6 +54,13 @@ export function birKez(ad: OlayAdi, deger = "") {
   if (d.b?.includes(ad)) return;
   yaz({ ...d, b: [...(d.b ?? []), ad] });
   olayGonder(ad, deger);
+}
+
+/** Bu cihazda bu dil için yalnız bir kez gönderilir (değer = dil). */
+export function dilBasinaBir(ad: OlayAdi, dil: string) {
+  const { durum, gonder } = dilBasinaBirKez(oku(), ad, dil);
+  yaz(durum);
+  if (gonder) olayGonder(ad, dil);
 }
 
 /** Bugün çalışıldı (D1 dönüşü için). */
@@ -79,6 +87,16 @@ export function kaynagiKaydet(adres: string) {
     if (k) localStorage.setItem(KAYNAK, JSON.stringify(k));
   } catch {
     // depolama kapalı
+  }
+}
+
+/** Huni kırılımı için yalnız utm_source; yoksa boş (sunucu "yok" sayar). */
+function kaynakAdi(): string {
+  try {
+    const ham = localStorage.getItem(KAYNAK);
+    return ham ? ((JSON.parse(ham) as Kaynak).s ?? "") : "";
+  } catch {
+    return "";
   }
 }
 

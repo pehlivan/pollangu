@@ -79,7 +79,7 @@ import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
 import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
-import { birKez, calistiBugun, cicekleriGor, olayGonder } from "@/lib/olcum/istemci";
+import { birKez, calistiBugun, cicekleriGor, dilBasinaBir, olayGonder } from "@/lib/olcum/istemci";
 import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 import {
   ToeflBahcesi,
@@ -118,9 +118,8 @@ type Ekran =
   | { ad: "karsilama" }
   | { ad: "tanitim"; i: number }
   | { ad: "girisSecimi" }
-  | { ad: "dil" }
+  | { ad: "dil"; profil?: boolean }
   | { ad: "dal" }
-  | { ad: "tohum" }
   | { ad: "testGiris" }
   | { ad: "test"; n: number; dogrular: boolean[] }
   | { ad: "testSonuc"; dogrular: boolean[] }
@@ -400,7 +399,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ekran: Ekran = secim ?? (kayit.guest || hesap ? girisSonrasi(kayit) : { ad: "karsilama" });
   const sv = svSecimi ?? (kayit.last && paket.seviyeler[kayit.last.lv] ? kayit.last.lv : 0);
   const git = (e: Ekran) => {
-    if (e.ad === "oyun") birKez("ilk_cicek_basladi", kayit.lang || "en");
+    if (e.ad === "oyun") dilBasinaBir("ilk_cicek_basladi", paket.hedefDil);
+    else if (e.ad === "test" && e.n === 0) dilBasinaBir("test_basladi", paket.hedefDil);
     else if (e.ad === "kovan") birKez("kovan_ilk");
     else if (e.ad === "yds") birKez("yds_ilk");
     else if (e.ad === "toefl") birKez("toefl_ilk");
@@ -429,6 +429,12 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const avaCik = () => {
     setTur((t) => t + 1);
     git({ ad: "ydsAv", tur: tur + 1 });
+  };
+  // "Tohum olarak başla": araya onay ekranı koymadan Tohum'un ilk çiçeği ("I will" varsa o) açılır.
+  const tohumdanBasla = () => {
+    setSv(0);
+    const k = paket.seviyeler[0]!.kaliplar.findIndex((p) => p.kalip === "I will");
+    oyna(k < 0 ? 0 : k, true);
   };
   const misafir = () => {
     guncelle((k) => ({ ...k, guest: 1 }));
@@ -461,6 +467,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         return (
           <DilSecimi
             kayit={kayit}
+            profil={!!ekran.profil}
             onDevam={() => {
               setSv(null);
               git(oncedenCalisti(kayit) ? { ad: "bahce" } : { ad: "dal" });
@@ -474,7 +481,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <div className="tag">{tx("Kendi yolunu seç")}</div>
             <h2>{tx("Ormana dalmaya hazır mısın?")}</h2>
             <div className="list">
-              <button className="opt" onClick={() => git({ ad: "tohum" })}>
+              <button className="opt" onClick={tohumdanBasla}>
                 <Image
                   className="stg stg-tohum"
                   src="/img/seviye/tohum.svg"
@@ -501,31 +508,6 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             <button className="btn ghost" onClick={() => git({ ad: "dil" })}>
               {tx("Geri")}
             </button>
-          </>
-        );
-      case "tohum":
-        return (
-          <>
-            <div className="bigcircle">
-              <Image src="/img/seviye/tohum.svg" alt="" width={180} height={180} unoptimized />
-            </div>
-            <h2>{tx("Tohum olarak başla")}</h2>
-            <p>{tx("İlk kez öğreniyorsan en baştan başlayalım.")}</p>
-            <div className="row">
-              <button className="btn sm pink" onClick={() => git({ ad: "dal" })}>
-                {tx("İptal")}
-              </button>
-              <button
-                className="btn sm mint"
-                onClick={() => {
-                  setSv(0);
-                  const k = paket.seviyeler[0]!.kaliplar.findIndex((p) => p.kalip === "I will");
-                  oyna(k < 0 ? 0 : k, true);
-                }}
-              >
-                {tx("Başla")}
-              </button>
-            </div>
           </>
         );
       case "testGiris":
@@ -621,6 +603,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                   placementLevel: Math.max(Number.isInteger(k.placementLevel) ? k.placementLevel! : 0, lv),
                   placementAt: new Date().toISOString(),
                 }));
+                dilBasinaBir("test_bitti", paket.hedefDil);
                 git({ ad: "testSonuc", dogrular });
               }
             }}
@@ -686,7 +669,16 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
                 )}
               </p>
               {!usta && <p className="sub sonuc-not">{tx("Sonraki seviyeyi çiçekleri açarak kazanırsın.")}</p>}
-              <button className="btn" onClick={() => git({ ad: "bahce" })}>
+              <button
+                className="btn"
+                onClick={() => {
+                  // Seviyesindeki ilk açık çiçek; (beklenmedik biçimde) hiçbiri açık değilse Bahçe.
+                  const k = paket.seviyeler[lv]?.kaliplar.findIndex((_, i) => kalipAcikMi(paket, kayit, lv, i)) ?? -1;
+                  if (k < 0) return git({ ad: "bahce" });
+                  setSv(lv);
+                  oyna(k);
+                }}
+              >
                 {tx("Yolculuğuma başla →")}
               </button>
             </div>
@@ -1022,7 +1014,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               git({ ad: "karsilama" });
             }}
             onDuzenle={() => git({ ad: "profilForm", duzenle: !!kayit.profile })}
-            onDil={() => git({ ad: "dil" })}
+            onDil={() => git({ ad: "dil", profil: true })}
             onSifirla={() => {
               sifirla();
               setSv(null);
@@ -1233,7 +1225,7 @@ function Bayrak({ k }: { k: string }) {
   );
 }
 
-function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
+function DilSecimi({ kayit, profil, onDevam }: { kayit: Kayit; profil: boolean; onDevam: () => void }) {
   const [ana, setAna] = useState(kayit.native ?? "tr");
   const [hedef, setHedef] = useState(kayit.lang || "en");
   const [acik, setAcik] = useState<"n" | "t" | null>(null);
@@ -1293,8 +1285,10 @@ function DilSecimi({ kayit, onDevam }: { kayit: Kayit; onDevam: () => void }) {
         disabled={!hazir}
         onClick={() => {
           // Dil değişince öbür dilin ilerlemesi saklanır, geri dönünce aynen gelir.
+          // Huni: ilk seçim cihaz + dil başına bir kez; Profil'den değiştirme ayrı sayılır (yalnız gerçekten değişince).
+          if (!profil) dilBasinaBir("dil_secti", hedef);
+          else if (hedef !== (kayit.lang || "en")) olayGonder("dil_degistirdi", hedef);
           guncelle((k) => ({ ...kursDegistir(k, hedef), native: ana }));
-          olayGonder("dil_secti", hedef);
           onDevam();
         }}
       >

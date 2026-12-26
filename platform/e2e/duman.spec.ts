@@ -62,6 +62,8 @@ test("giriş sayfası Google ve e-posta seçeneklerini gösterir", async ({ page
   await expect(page.getByLabel("Şifre")).toBeVisible();
   await page.getByRole("button", { name: "Hesabın yok mu? Kayıt ol" }).click();
   await expect(page.getByRole("button", { name: "Hesap oluştur" })).toBeVisible();
+  // E-posta duyuru onayı isteğe bağlı ve işaretsiz gelir.
+  await expect(page.getByTestId("kayit-eposta-izni").getByRole("checkbox")).not.toBeChecked();
   expect(hatalar).toEqual([]);
 });
 
@@ -69,12 +71,12 @@ test("kayıt formu hatalı e-posta ve zayıf şifreyi Firebase'e göndermeden re
   await page.goto("/giris");
   const uyari = page.getByRole("alert").filter({ hasText: /\S/ });
   await page.getByRole("button", { name: "Hesabın yok mu? Kayıt ol" }).click();
-  await page.getByLabel("E-posta").fill("in@gm.com");
+  await page.getByLabel("E-posta", { exact: true }).fill("in@gm.com");
   await page.getByLabel("Şifre", { exact: true }).fill("abc");
   await page.getByRole("button", { name: "Hesap oluştur" }).click();
   await expect(uyari).toContainText("in@gmail.com");
   await page.getByRole("button", { name: "in@gmail.com adresini kullan" }).click();
-  await expect(page.getByLabel("E-posta")).toHaveValue("in@gmail.com");
+  await expect(page.getByLabel("E-posta", { exact: true })).toHaveValue("in@gmail.com");
   await page.getByRole("button", { name: "Hesap oluştur" }).click();
   await expect(uyari).toContainText("en az 8 karakter");
   await page.getByLabel("Şifre", { exact: true }).fill("cicek2026");
