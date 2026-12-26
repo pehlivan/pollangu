@@ -721,6 +721,7 @@ export const EN: Record<string, string> = {
   "Serin bozulmasın: çalışmadığın akşamlar hatırlatayım mı?":
     "Keep your streak: shall I remind you on evenings you haven't studied?",
   "Bekleniyor…": "Waiting…",
+  "🔔 Hatırlatmaları aç": "🔔 Turn on reminders",
   "Evet, hatırlat": "Yes, remind me",
   "Şimdi değil": "Not now",
   "Tarayıcın izin isteyecek. İstediğin zaman Profil'den kapatabilirsin.":
