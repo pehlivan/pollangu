@@ -783,6 +783,11 @@ export const EN: Record<string, string> = {
   "TAMAMLANAN CÜMLE": "SENTENCES DONE",
   "{ay} özeti": "{ay} summary",
   "Haftanın özeti": "Your week",
+  "💧 {n} günlük serin bu gece bitiyor": "💧 Your {n}-day streak ends tonight",
+  "Gece yarısından önce bir yaprak sulaman yeter.": "Water just one leaf before midnight to keep it.",
+  "💧 {n} günlük serin seni bekliyor": "💧 Your {n}-day streak is waiting",
+  "Bu geceyi 🧊 seri dondurma kapatır, ama yarın da sulamazsan serin biter. Bugün bir yaprak yeter.":
+    "🧊 Streak freeze will cover tonight, but if you skip tomorrow too your streak ends. One leaf today is enough.",
   "Geçen haftanın birincisi sensin!": "You were last week's number one!",
   "Geçen hafta ikinci oldun!": "You came second last week!",
   "Geçen hafta üçüncü oldun!": "You came third last week!",

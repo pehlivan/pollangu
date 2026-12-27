@@ -43,6 +43,12 @@ export const OZELLIKLER = {
     katman: "herkes",
     aciklama: "Lig sekmesinde 'Geçen haftaki sen': bu haftanın XP'si ile geçen haftanın aynı gününe kadarki XP.",
   },
+  seriKoruma: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Serisi ≥3 gün olup bugün çalışmamış olana akşam bildirimi ve Bugün'de 18:00 sonrası kart: seri bu gece biter mi, dondurma kurtarır mı.",
+  },
   kademeliLig: {
     acik: true,
     katman: "herkes",

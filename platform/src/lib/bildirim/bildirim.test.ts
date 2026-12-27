@@ -119,12 +119,26 @@ describe("aksamGonderimleri", () => {
   });
   it("susayan çiçek varsa mesaj onları anar (serili ve serisiz)", () => {
     const g = aksamGonderimleri(
-      [abone("serili", { streak: { n: 4, last: "2026-12-15" }, susayan: 3 }), abone("yeni", { susayan: 1 })],
+      [abone("serili", { streak: { n: 2, last: "2026-12-15" }, susayan: 3 }), abone("yeni", { susayan: 1 })],
       BUGUN,
     );
-    expect(g[0]!.mesaj.baslik).toBe("💧 4 günlük serin ve 3 susamış çiçeğin var");
+    expect(g[0]!.mesaj.baslik).toBe("💧 2 günlük serin ve 3 susamış çiçeğin var");
     expect(g[1]!.mesaj.baslik + g[1]!.mesaj.govde).toMatch(/1 çiçe/);
     expect(g[1]!.mesaj.baslik + g[1]!.mesaj.govde).not.toContain("{");
+  });
+});
+
+describe("aksamGonderimleri: seri koruma (seri ≥3)", () => {
+  it("dondurma hazırsa bu geceyi kapattığını, değilse serinin bittiğini söyler", () => {
+    const g = aksamGonderimleri(
+      [
+        abone("hazir", { streak: { n: 7, last: "2026-12-15" }, susayan: 2 }),
+        abone("kullanmis", { streak: { n: 7, last: "2026-12-15", d: "2026-12-12" } }),
+      ],
+      BUGUN,
+    );
+    expect(g[0]!.mesaj.govde).toContain("dondurma kapatır");
+    expect(g[1]!.mesaj.baslik).toBe("💧 7 günlük serin bu gece bitiyor");
   });
 });
 

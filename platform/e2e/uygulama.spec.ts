@@ -1975,6 +1975,38 @@ test("gölge lig: Lig'de 'Geçen haftaki sen' bu haftayı geçen haftanın aynı
   expect(hatalar).toEqual([]);
 });
 
+test("seri koruma: akşam, bugün çalışılmadıysa Bugün'de seri kartı; dondurma kullanıldıysa 'bu gece bitiyor'", async ({
+  page,
+}) => {
+  const hatalar = hataTopla(page);
+  const aksam = new Date();
+  aksam.setHours(20, 0, 0, 0);
+  await page.clock.setFixedTime(aksam);
+  const gunSonra = (n: number) => {
+    const d = new Date(aksam);
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString("sv-SE");
+  };
+  await page.addInitScript(
+    (s) => {
+      if (!localStorage.getItem("pollangu"))
+        localStorage.setItem(
+          "pollangu",
+          JSON.stringify({ xp: 300, lang: "en", guest: 1, seeded: 1, done: {}, streak: s }),
+        );
+      localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+    },
+    { n: 6, last: gunSonra(-1), d: gunSonra(-3) },
+  );
+  await page.goto("/app");
+  await page.waitForTimeout(800);
+  const ozet = page.getByTestId("ozet-karti");
+  if (await ozet.isVisible()) await ozet.getByRole("button", { name: "Devam" }).click();
+  await page.getByRole("button", { name: "Bugün" }).last().click();
+  await expect(page.getByTestId("seri-koruma")).toContainText("6 günlük serin bu gece bitiyor");
+  expect(hatalar).toEqual([]);
+});
+
 test("podyum kartı: geçen haftanın ilk 3'üne Pollangu ekibinden tebrik (deneme adresi ?podyum=2)", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.addInitScript(() => {

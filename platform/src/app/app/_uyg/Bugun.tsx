@@ -14,6 +14,12 @@ import { dilBahcesi, tazeleOzeti } from "@/lib/kelime/bahce";
 import { BildirimOnerisi, HatirlatmaDugmesi } from "./BildirimOnerisi";
 import { EpostaSorusu } from "./EpostaIzniKarti";
 import { canlandirmaDurumu, gunesBakiyesi } from "@/lib/ogrenme/canlandirma";
+import {
+  seriKorumaKarti,
+  seriKorumaKartiGorunsunMu,
+  seriTehlikesi,
+  type SeriTehlikesi,
+} from "@/lib/ogrenme/seriKoruma";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { konusmaKullanilamaz } from "./ses";
 import { geriDonusArasi } from "@/lib/ogrenme/geriDonus";
@@ -76,6 +82,8 @@ export function Bugun({
   // Nazik canlandırma ve harcanabilir güneş (bkz. lib/ogrenme/canlandirma.ts).
   const canlandirmaAcik = ozellikAcik("nazikCanlandirma");
   const canlandirma = canlandirmaAcik ? canlandirmaDurumu(kayit.streak, kayit.xp, kayit.rozet?.h, bugunStr, gun) : null;
+  // Seri koruma: akşam (18:00 sonrası), bugün çalışılmadıysa ve seri ≥3 ise küçük uyarı kartı.
+  const tehlike = ozellikAcik("seriKoruma") ? seriTehlikesi(kayit.streak, bugunStr) : null;
   const kurtarildi = canlandirmaAcik && !seriBugun && kayit.rozet?.h?.c === gun && kayit.streak?.last === dun;
   const ad = kayit.profile?.u;
   // Ara verip dönene (3+ gün) kaldığı yer hatırlatılır; bugün çalışınca `streak.last` bugün olur, kart gider.
@@ -190,6 +198,7 @@ export function Bugun({
         <BildirimOnerisi uid={uid} cicekActi={cicekActi} gun={gun} geriDonus={donusArasi !== null} />
         <EpostaSorusu uid={uid} cicekActi={cicekActi} />
         {canlandirma && <CanlandirmaKarti durum={canlandirma} />}
+        {seriKorumaKartiGorunsunMu(tehlike, simdi.getHours()) && <SeriKorumaKarti tehlike={tehlike!} />}
         <div className="bg-ikili">
           {sozVar && <BahceSozuKarti kayit={kayit} gun={gun} />}
           <TazeleKarti
@@ -270,6 +279,21 @@ export function Bugun({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Seri koruma kartı: akşam bildirimiyle aynı cümle; bildirimi kapalı olana da ulaşır. */
+function SeriKorumaKarti({ tehlike }: { tehlike: SeriTehlikesi }) {
+  const m = seriKorumaKarti(tehlike);
+  return (
+    <div
+      className={`bg-seri-koruma${tehlike.dondurmaKurtarir ? " dondurma" : ""}`}
+      data-testid="seri-koruma"
+      role="status"
+    >
+      <b>{m.baslik}</b>
+      <p>{m.govde}</p>
     </div>
   );
 }
