@@ -4,14 +4,14 @@ Durum: **yalnız plan, kod yok.** Mustafa onaylamadan hiçbir parça uygulanmaz;
 
 ## Önerilen sıra
 
-| # | Parça | Neden bu sırada | Firestore kuralı | Büyüklük |
-|---|---|---|---|---|
-| 1 | Pazartesi kutlama kartı + haftalık özet | Var olan özet kartına (`lib/rozet/ozet.ts`) ve geçmiş hafta hesabına (`gecmisLigGetir`) eklenir; yeni veri yok | Gerekmez | Küçük |
-| 2 | Seri koruma hatırlatması | Akşam bildirimi zaten var; yalnız mesaj ve kural inceltilir | Gerekmez | Küçük |
-| 3 | Kurucu Bahçıvan rozeti | Rozet sistemi hazır; tek seferlik, sunucu denetimiyle verilir | Gerekmez (rozet kaydı mevcut) | Küçük |
-| 4 | Kademeli ligler (öncelik) | En büyük etki, ama yeni kalıcı veri ve sunucu işi ister; 1–3'ün verisini kullanır | **Gerekir** | Orta-büyük |
-| 5 | Haftalık ortak hedef | Lig sunucusunun toplamından tek sayı; 4'le aynı ekranda | Gerekmez | Küçük |
-| 6 | Ayın bahçıvanları | Kamuya açık ad gösterir → açık onay ister; en sona | **Gerekir** (onay alanı) | Orta |
+| #   | Parça                                   | Neden bu sırada                                                                                                | Firestore kuralı              | Büyüklük   |
+| --- | --------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------------- | ---------- |
+| 1   | Pazartesi kutlama kartı + haftalık özet | Var olan özet kartına (`lib/rozet/ozet.ts`) ve geçmiş hafta hesabına (`gecmisLigGetir`) eklenir; yeni veri yok | Gerekmez                      | Küçük      |
+| 2   | Seri koruma hatırlatması                | Akşam bildirimi zaten var; yalnız mesaj ve kural inceltilir                                                    | Gerekmez                      | Küçük      |
+| 3   | Kurucu Bahçıvan rozeti                  | Rozet sistemi hazır; tek seferlik, sunucu denetimiyle verilir                                                  | Gerekmez (rozet kaydı mevcut) | Küçük      |
+| 4   | Kademeli ligler (öncelik)               | En büyük etki, ama yeni kalıcı veri ve sunucu işi ister; 1–3'ün verisini kullanır                              | **Gerekir**                   | Orta-büyük |
+| 5   | Haftalık ortak hedef                    | Lig sunucusunun toplamından tek sayı; 4'le aynı ekranda                                                        | Gerekmez                      | Küçük      |
+| 6   | Ayın bahçıvanları                       | Kamuya açık ad gösterir → açık onay ister; en sona                                                             | **Gerekir** (onay alanı)      | Orta       |
 
 Öncelik kademeli liglerde. Yine de 4. sıraya koydum: 1–3 birkaç günde, risksiz çıkar ve ilk haftadan etki gösterir. Kademeli lig ise kuralın konsola yapıştırılmasını ve bir pazartesi geçişini ister. İstenirse 4 doğrudan başa alınabilir; diğerlerine bağımlı değil.
 
@@ -45,17 +45,20 @@ Durum: **yalnız plan, kod yok.** Mustafa onaylamadan hiçbir parça uygulanmaz;
 ## 4. Kademeli ligler (öncelik)
 
 **Kurgu**
+
 - Kademeler: Tohum → Filiz → Çiçek → Ağaç → Orman. Seviye adlarıyla karışmasın diye ekranda "Tohum Ligi" gibi yazılır.
 - Her hafta, o kademedeki aktif kişiler 10–15 kişilik gruplara bölünür. Gruplama kayıt sırasına göre yapılır, rastgele değildir; yeni gelenler en alt kademeye girer.
 - Pazar gecesi gruptaki ilk 3 bir üst kademeye çıkar, son 3 bir alt kademeye iner (Tohum'da inme, Orman'da çıkma yok).
 - O hafta hiç XP kazanmayan gruptan düşer, bir sonraki aktif haftasında kaldığı kademeye döner. Boş grup oluşmaz.
 
 **Az kullanıcı sorunu**
+
 - Bugün haftalık aktif kişi az. Bir kademede 6 kişiden azı kalırsa o kademe bir üsttekiyle birleşir.
 - Toplam aktif kişi 20'nin altındaysa tek grup olur; bugünkü görünüm sürer, yalnız kademe etiketi çıkar.
 - Böylece "21.808 XP ile 103 XP aynı listede" sorunu kullanıcı sayısı arttıkça kendiliğinden çözülür. Az kişiyle sahte rakip göstermez.
 
 **Veri**
+
 - Yeni belge `users/{uid}/lig/kademe` = `{ k: kademe, h: hafta başı, g: grup no }`. Yalnız sunucu (firebase-admin) yazar, sahibi okur.
 - Pazartesi denetimi (sabah cron'u, `/api/bildirim/sabah` içinde ya da ayrı uç nokta):
   1. Geçen haftanın gruplarını `istat`'tan yeniden kurar. Bunun hesabı (`haftaTablosu`) var.
@@ -64,18 +67,21 @@ Durum: **yalnız plan, kod yok.** Mustafa onaylamadan hiçbir parça uygulanmaz;
 - Grup listesi saklanmaz. Aynı hafta, aynı kademe ve aynı sıralama kuralıyla sunucu grubu her istekte yeniden kurar; lig sunucusunun 5 dk önbelleği yeter.
 
 **Firestore kuralı (gerekir)**
+
 - Bugün `match /lig/{belge}` yalnız `ayar` belgesini izinliyor; `kademe` için istemci okuma kuralı eklenmeli, yazma kapalı kalmalı:
   `allow read: if sahip(uid) && belge in ['ayar', 'kademe'];` (yazma kuralı yalnız `ayar` için kalır).
 - Kural testi (`firestore.rules` emülatör testleri) ve konsola yapıştırma şart. Yapıştırılmadan bu sürüm yayına girmemeli.
 - Hesap silme: `lig` alt koleksiyonu zaten özyinelemeli siliniyor; `SILINEN_ALT_KOLEKSIYONLAR` değişmez.
 
 **Ekran**
+
 - Lig > "Bu hafta" sekmesi kademe grubunu gösterir. Başlıkta "Filiz Ligi · 12 kişi"; çıkma ve inme çizgileri yeşil/kırmızı bölge olarak işaretlenir.
 - Seri ve Çiçek sekmeleri genel kalır.
 - Gölge lig kartı aynen kalır.
 - Lig rozetleri (Zirve, Podyum) grup içi sıraya göre verilir; ≥5 oyuncu kuralı grup için geçerli olur.
 
 **Bayrak ve geçiş**
+
 - Bayrak `kademeliLig`. Kapalıyken bugünkü genel lig.
 - İlk hafta herkes geçen haftanın genel sırasına göre kademelere dağıtılır (üst %20 Çiçek, orta Filiz, gerisi Tohum).
 
