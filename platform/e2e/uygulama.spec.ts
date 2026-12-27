@@ -1975,6 +1975,23 @@ test("gölge lig: Lig'de 'Geçen haftaki sen' bu haftayı geçen haftanın aynı
   expect(hatalar).toEqual([]);
 });
 
+test("podyum kartı: geçen haftanın ilk 3'üne Pollangu ekibinden tebrik (deneme adresi ?podyum=2)", async ({ page }) => {
+  const hatalar = hataTopla(page);
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("pollangu"))
+      localStorage.setItem("pollangu", JSON.stringify({ xp: 70, lang: "en", guest: 1, seeded: 1, done: {} }));
+    localStorage.setItem("pl-yenilik-goruldu", "9999-12-31");
+  });
+  await page.goto("/app?podyum=2");
+  const kart = page.getByTestId("podyum-karti");
+  await expect(kart).toContainText("POLLANGU EKİBİNDEN");
+  await expect(kart).toContainText("Geçen hafta ikinci oldun!");
+  await expect(page.getByTestId("podyum-metni")).toContainText("15 kişilik ligde 2. sıraya");
+  await kart.getByRole("button", { name: "Teşekkürler!" }).click();
+  await expect(kart).toHaveCount(0);
+  expect(hatalar).toEqual([]);
+});
+
 test("profil: misafirde gizlilik ve hesap silme bağlantısı var, silme düğmesi yok", async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem("pollangu"))

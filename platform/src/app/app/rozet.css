@@ -290,3 +290,17 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+/* Geçen haftanın ilk 3'üne tebrik */
+.pl-uyg .rz-podyum {
+  text-align: center;
+}
+.pl-uyg .rz-podyum-madalya {
+  font-size: 4rem;
+  line-height: 1;
+  margin: 6px 0 4px;
+}
+.pl-uyg .rz-podyum p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
