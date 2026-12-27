@@ -110,8 +110,11 @@ export function siralamaKur(girdiler: LigGirdisi[], haftaBasiGun: number, zaman:
 }
 
 export type Yerlesim = {
-  /** Kullanıcı eklenmiş ilk 10 (kullanıcı ilk 10'daysa içinde `ben: true` ile). */
-  ilk: (LigSatiri & { ben?: boolean })[];
+  /**
+   * Kullanıcı eklenmiş ilk 10 (kullanıcı ilk 10'daysa içinde `ben: true` ile). `no`: listede gösterilen
+   * sıra; kartla aynı kural (eşit değerdekiler aynı sırayı paylaşır: 1, 2, 2, 2, 5).
+   */
+  ilk: (LigSatiri & { ben?: boolean; no: number })[];
   /** Kullanıcının sırası; değeri 0 ise (henüz listede değil) `null`. */
   sira: number | null;
   toplam: number;
@@ -133,9 +136,12 @@ export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDe
     if (i >= 0) degerler.splice(i, 1);
   }
   const digerleri = tablo.ilk.filter((s) => s.uid !== ben.uid);
+  /** Sıra = kendinden büyük değer sayısı + 1 (kart ve liste aynı kuralı kullanır). */
+  const numarala = (satirlar: (LigSatiri & { ben?: boolean })[], tum: number[]) =>
+    satirlar.map((s) => ({ ...s, no: tum.filter((v) => v > s.deger).length + 1 }));
   if (ben.deger <= 0) {
     return {
-      ilk: digerleri.slice(0, ZIRVE_SAYISI),
+      ilk: numarala(digerleri.slice(0, ZIRVE_SAYISI), degerler),
       sira: null,
       toplam: degerler.length,
       ustSirayaFark: null,
@@ -144,14 +150,14 @@ export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDe
   }
   const ustte = degerler.filter((v) => v > ben.deger);
   const sira = ustte.length + 1;
-  // Eşitlikte diğerleri önde kalır (sıra numarası yine aynıdır).
-  const ilk: Yerlesim["ilk"] = [...digerleri];
-  const yer = ilk.findIndex((s) => s.deger < ben.deger);
+  // Eşit değerdekilerin önüne konur: aynı sırayı paylaşırlar, kullanıcı da kendini listede görür.
+  const ilk: (LigSatiri & { ben?: boolean })[] = [...digerleri];
+  const yer = ilk.findIndex((s) => s.deger <= ben.deger);
   ilk.splice(yer < 0 ? ilk.length : yer, 0, { ...ben, ben: true });
   const ustDeger = ustte.length ? Math.min(...ustte) : null;
   const onuncu = degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! : null;
   return {
-    ilk: ilk.slice(0, ZIRVE_SAYISI),
+    ilk: numarala(ilk.slice(0, ZIRVE_SAYISI), [...degerler, ben.deger]),
     sira,
     toplam: degerler.length + 1,
     ustSirayaFark: ustDeger === null ? null : ustDeger - ben.deger + 1,
