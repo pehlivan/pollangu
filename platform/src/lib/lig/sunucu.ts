@@ -18,7 +18,7 @@ import {
   type LigSatiri,
   type LigTablosu,
 } from "./lig";
-import { gorunenAd, haftaXp } from "./lig";
+import { gorunenAd, haftaKazananlari, haftaXp } from "./lig";
 import { VARSAYILAN_AVATAR } from "./avatarlar";
 import {
   grupDuzeniCoz,
@@ -48,6 +48,8 @@ type Lig = {
   veri: LigVerisi;
   kisi: Map<string, Record<LigTuru, number>>;
   gecmis: HaftaTablosu[];
+  /** Geçen haftanın ilk 3'ü (ad, avatar, o haftanın XP'si) ve oyuncu sayısı. */
+  gecenHafta: { kazananlar: LigSatiri[]; oyuncu: number } | null;
   /** Kademeli lig (bayrak kapalıysa ya da hesaplanamadıysa yok). */
   kademe?: { durum: KademeDurumu; satir: Map<string, LigSatiri> };
 };
@@ -150,7 +152,18 @@ async function topla(): Promise<Lig> {
       console.error("kademeli lig", (e as Error).message);
     }
   }
-  return { veri, kisi, gecmis, kademe };
+  const gecen = gecmis[0];
+  const kimlik = new Map(girdiler.map((g) => [g.uid, g]));
+  const gecenHafta = gecen
+    ? {
+        oyuncu: gecen.degerler.length,
+        kazananlar: haftaKazananlari(gecen).flatMap(({ uid, xp }) => {
+          const g = kimlik.get(uid);
+          return g ? [{ uid, ad: gorunenAd(g.ad, uid), avatar: g.ayar.a ?? VARSAYILAN_AVATAR, deger: xp }] : [];
+        }),
+      }
+    : null;
+  return { veri, kisi, gecmis, gecenHafta, kademe };
 }
 
 function lig(): Promise<Lig> {
@@ -188,6 +201,7 @@ export async function ligVerisi(uid: string | null) {
     veri: l.veri,
     benimSunucuDegerim: uid ? (l.kisi.get(uid) ?? null) : null,
     kademe: uid ? kademeBilgisi(l, uid) : null,
+    gecenHafta: l.gecenHafta,
   };
 }
 

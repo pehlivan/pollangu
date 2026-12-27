@@ -194,7 +194,7 @@ export function haftaXp(istat: Istat | undefined, bas: number): number {
 export type HaftaTablosu = { bas: number; xp: Map<string, number>; degerler: number[] };
 
 /** Kullanıcının geçmiş bir haftadaki yeri. Listede değilse (gizli ya da XP'siz) `sira: null`. */
-export type HaftaSirasi = { bas: number; sira: number | null; oyuncu: number };
+export type HaftaSirasi = { bas: number; sira: number | null; oyuncu: number; xp?: number };
 
 /** Biten haftanın tablosunu kurar. Gizli olanlar ve o hafta XP kazanmayanlar listeye girmez. */
 export function haftaTablosu(
@@ -214,7 +214,15 @@ export function haftaTablosu(
 export function haftaSirasi(t: HaftaTablosu, uid: string): HaftaSirasi {
   const ben = t.xp.get(uid);
   const sira = ben === undefined ? null : t.degerler.filter((v) => v > ben).length + 1;
-  return { bas: t.bas, sira, oyuncu: t.degerler.length };
+  return { bas: t.bas, sira, oyuncu: t.degerler.length, xp: ben ?? 0 };
+}
+
+/** Haftanın kazananları: en çok XP toplayan `n` kişi (eşitlikte uid sırası; sıra `haftaSirasi` ile aynı). */
+export function haftaKazananlari(t: HaftaTablosu, n = 3): { uid: string; xp: number; sira: number }[] {
+  return [...t.xp.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n)
+    .map(([uid, xp]) => ({ uid, xp, sira: t.degerler.filter((v) => v > xp).length + 1 }));
 }
 
 /** Bu haftadan önceki `GECMIS_HAFTA` haftanın pazartesileri, yeniden eskiye. */

@@ -43,6 +43,8 @@ import {
   haftalikDenetimBekliyor,
   haftalikRozetDenetle,
   ozetGorulduMu,
+  podyumGoruldu,
+  podyumGorulduMu,
   kayitYaz,
   kelimeleriEkle,
   sifirla,
@@ -50,7 +52,9 @@ import {
   type BulutDurumu,
 } from "./depo";
 import { KelimeBahcem, KelimeTekrar } from "./KelimeBahcem";
-import { AniSatiri, OzetKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
+import { AniSatiri, OzetKarti, PodyumKarti, RozetKutlama, Rozetler, RozetlerKarti } from "./Rozetler";
+import { podyumAnahtari, podyumKutlamasi, type Podyum } from "@/lib/lig/kutlama";
+import { haftaBasi } from "@/lib/lig/lig";
 import { gecmisLigGetir } from "./ligEylem";
 import { ozetDonemi, type DonemOzeti } from "@/lib/rozet/ozet";
 import { paketIskeletiYukle, sozlukYukle } from "./icerik";
@@ -321,6 +325,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   // Haftanın ilk açılışında geçen haftanın rozetleri (Tam Hafta; girişliyse lig rozetleri) denetlenir,
   // pazartesi ve ayın 1'inde özet kartı hazırlanır. Geçmiş lig sırası yalnız gerektiğinde istenir.
   const [ozet, setOzet] = useState<DonemOzeti | null>(null);
+  const [podyum, setPodyum] = useState<Podyum | null>(null);
   const yuklendi = !!kayit && !!paket;
   const hesapBelli = hesap !== undefined;
   useEffect(() => {
@@ -331,10 +336,22 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     const zorla = new URLSearchParams(location.search).get("ozet");
     const donem = ozetDonemi(simdi, zorla === "hafta" || zorla === "ay" ? zorla : undefined);
     const ozetGerek = !!donem && (!!zorla || !ozetGorulduMu(donem.anahtar));
-    const ligGerek = !!uid && (haftalikDenetimBekliyor() || ozetGerek);
+    // Geçen haftanın ilk 3'üne tebrik kartı (hafta başına bir kez). Deneme: /app?podyum=1, 2 ya da 3.
+    const bugun = gunNo(simdi);
+    const podyumDene = Number(new URLSearchParams(location.search).get("podyum"));
+    const podyumAnah = podyumAnahtari(haftaBasi(bugun) - 7);
+    const podyumGerek = !!uid && !podyumGorulduMu(podyumAnah);
+    const ligGerek = !!uid && (haftalikDenetimBekliyor() || ozetGerek || podyumGerek);
     (ligGerek ? gecmisLigGetir() : Promise.resolve([])).then((lig) => {
       if (iptal) return;
       haftalikRozetDenetle(lig);
+      if (podyumDene >= 1 && podyumDene <= 3) {
+        setPodyum({ bas: haftaBasi(bugun) - 7, sira: podyumDene as 1 | 2 | 3, xp: 1234, oyuncu: 15 });
+      } else if (podyumGerek && lig) {
+        const p = podyumKutlamasi(lig, bugun);
+        if (p) setPodyum(p);
+        else podyumGoruldu(podyumAnah);
+      }
       if (donem && ozetGerek)
         setOzet(donemOzetiHazirla(paket, simdi, donem, lig ?? undefined, { konusmaYok: konusmaKullanilamaz() }));
     });
@@ -1095,7 +1112,8 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
         </nav>
       )}
       <RozetKutlama />
-      {ozet && <OzetKarti ozet={ozet} onKapat={() => setOzet(null)} />}
+      {podyum && <PodyumKarti podyum={podyum} onKapat={() => setPodyum(null)} />}
+      {ozet && !podyum && <OzetKarti ozet={ozet} onKapat={() => setOzet(null)} />}
       {!ozet && yenilik && <YenilikKarti tumu={yenilik === "tumu"} onKapat={() => setYenilik(null)} />}
       {avatarSec && <AvatarSecici kayit={kayit} onKapat={() => setAvatarSec(false)} />}
       {yardim && (

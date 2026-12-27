@@ -783,6 +783,17 @@ export const EN: Record<string, string> = {
   "TAMAMLANAN CÜMLE": "SENTENCES DONE",
   "{ay} özeti": "{ay} summary",
   "Haftanın özeti": "Your week",
+  "Geçen haftanın birincisi sensin!": "You were last week's number one!",
+  "Geçen hafta ikinci oldun!": "You came second last week!",
+  "Geçen hafta üçüncü oldun!": "You came third last week!",
+  "Geçen hafta {xp} güneş topladın ve {oyuncu} kişilik ligde {sira}. sıraya yerleştin. Pollangu ekibi olarak emeğini gördük; seninle gurur duyuyoruz. 🌸":
+    "Last week you collected {xp} suns and finished #{sira} in a league of {oyuncu}. We at Pollangu saw your hard work, and we're proud of you. 🌸",
+  "Bu hafta da zirvede görüşmek üzere!": "See you at the top again this week!",
+  "POLLANGU EKİBİNDEN": "FROM THE POLLANGU TEAM",
+  "Teşekkürler!": "Thank you!",
+  "Geçen haftanın kazananları": "Last week's winners",
+  "{oyuncu} kişilik ligde zirveye çıktılar. Tebrikler, emeğinizi görüyoruz! 🌸":
+    "They reached the top in a league of {oyuncu}. Congratulations, we see your hard work! 🌸",
   'Pollangu\'da "{baslik}" rozetini kazandım! 🌸 Çiçek Yöntemi ile ücretsiz dil öğren: {adres}':
     'I earned the "{baslik}" badge on Pollangu! 🌸 Learn languages free with the Flower Method: {adres}',
   "Pollangu'da bu ay {cicek} çiçek açtım, {gunes} güneş topladım! 🌸 {adres}":

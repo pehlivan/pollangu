@@ -1,6 +1,6 @@
 "use client";
 
-import { tx } from "@/lib/arayuz/dil";
+import { tx, yerel } from "@/lib/arayuz/dil";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
@@ -21,6 +21,7 @@ import {
   type LigSatiri,
 } from "@/lib/lig/lig";
 import { KADEME_ADI, type Kademe } from "@/lib/lig/kademe";
+import { KUTLAMA_EN_AZ_OYUNCU, MADALYA_SIMGE } from "@/lib/lig/kutlama";
 import type { OturumOzeti } from "@/app/giris/eylemler";
 import { Avatar, AvatarGovde } from "./Avatar";
 import { ligAyarla } from "./depo";
@@ -232,9 +233,50 @@ export function Lig({
         </div>
       </div>
 
+      {cevap?.gecenHafta &&
+        cevap.gecenHafta.oyuncu >= KUTLAMA_EN_AZ_OYUNCU &&
+        cevap.gecenHafta.kazananlar.length > 0 && (
+          <GecenHaftaKazananlari
+            kazananlar={cevap.gecenHafta.kazananlar}
+            oyuncu={cevap.gecenHafta.oyuncu}
+            benimUid={hesap?.uid}
+          />
+        )}
       {cevap === null && <p className="lig-not">{tx("Sıralama şu an yüklenemedi; biraz sonra tekrar dene.")}</p>}
       {ozellikAcik("golgeLig") && <GolgeLig kayit={kayit} />}
     </div>
+  );
+}
+
+/** Geçen haftanın ilk 3'ü: bütün hafta Lig'de durur; kazananlar emeklerinin görüldüğünü bilsin. */
+function GecenHaftaKazananlari({
+  kazananlar,
+  oyuncu,
+  benimUid,
+}: {
+  kazananlar: LigSatiri[];
+  oyuncu: number;
+  benimUid?: string;
+}) {
+  return (
+    <section className="lig-kazanan" data-testid="lig-kazananlar" aria-label={tx("Geçen haftanın kazananları")}>
+      <h3>🏆 {tx("Geçen haftanın kazananları")}</h3>
+      <ol>
+        {kazananlar.map((k, i) => (
+          <li key={k.uid} className={k.uid === benimUid ? "ben" : ""}>
+            <span className="lig-kazanan-madalya" aria-hidden>
+              {MADALYA_SIMGE[i]}
+            </span>
+            <Avatar id={k.avatar} boyut={38} hareketli={false} />
+            <span className="ad">{k.uid === benimUid ? tx("{ad} (sen)", { ad: k.ad }) : k.ad}</span>
+            <b>
+              {k.deger.toLocaleString(yerel())} <small>XP</small>
+            </b>
+          </li>
+        ))}
+      </ol>
+      <p>{tx("{oyuncu} kişilik ligde zirveye çıktılar. Tebrikler, emeğinizi görüyoruz! 🌸", { oyuncu })}</p>
+    </section>
   );
 }
 

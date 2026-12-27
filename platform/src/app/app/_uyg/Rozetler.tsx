@@ -1,5 +1,6 @@
 "use client";
 
+import { MADALYA_SIMGE, podyumAnahtari, podyumMetni, type Podyum } from "@/lib/lig/kutlama";
 import { tx, yerel } from "@/lib/arayuz/dil";
 import { useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
@@ -8,7 +9,7 @@ import { kutlamaBasligi, rozetVerisi } from "@/lib/rozet/rozetKaydi";
 import { kazanilanSayisi, rozetVitrini, type VitrinOgesi } from "@/lib/rozet/vitrin";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import type { DonemOzeti } from "@/lib/rozet/ozet";
-import { kutlamaKapat, ozetGoruldu, useKutlamalar } from "./depo";
+import { kutlamaKapat, ozetGoruldu, podyumGoruldu, useKutlamalar } from "./depo";
 import { konusmaKullanilamaz } from "./ses";
 import { ozetKarti, rozetKarti } from "@/lib/paylasim/kart";
 import { PaylasDugmesi } from "./PaylasDugmesi";
@@ -189,6 +190,36 @@ export function RozetKutlama() {
         <PaylasDugmesi kart={() => rozetKarti(id)} />
         <button className="btn" onClick={kutlamaKapat} autoFocus>
           {sira.length > 1 ? tx("Sıradaki rozet") : tx("Devam")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Geçen haftanın ilk 3'üne kişisel tebrik ("Pollangu ekibinden"). Rozet kutlamaları bitince,
+ * özet kartından önce gösterilir; kapatılınca bu cihazda o hafta için bir daha çıkmaz.
+ */
+export function PodyumKarti({ podyum, onKapat }: { podyum: Podyum; onKapat: () => void }) {
+  const sira = useKutlamalar();
+  if (sira.length) return null;
+  const m = podyumMetni(podyum);
+  const kapat = () => {
+    podyumGoruldu(podyumAnahtari(podyum.bas));
+    onKapat();
+  };
+  return (
+    <div className="uyg-modal" onClick={(e) => e.target === e.currentTarget && kapat()} data-testid="podyum-karti">
+      <div className="mc rz-ozet rz-podyum" role="dialog" aria-modal="true" aria-label={m.baslik}>
+        <small className="rz-yeni">{tx("POLLANGU EKİBİNDEN")}</small>
+        <div className="rz-podyum-madalya" aria-hidden>
+          {MADALYA_SIMGE[podyum.sira - 1]}
+        </div>
+        <h2>{m.baslik}</h2>
+        <p data-testid="podyum-metni">{m.metin}</p>
+        <p className="rz-kademe">{m.alt}</p>
+        <button className="btn" onClick={kapat} autoFocus>
+          {tx("Teşekkürler!")}
         </button>
       </div>
     </div>

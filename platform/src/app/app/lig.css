@@ -483,3 +483,50 @@
     animation: none;
   }
 }
+
+/* Geçen haftanın kazananları */
+.pl-uyg .lig-kazanan {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff8dc, #fff);
+  box-shadow:
+    inset 0 0 0 2px #ffd23f,
+    0 6px 18px rgba(23, 63, 74, 0.08);
+  color: #173f4a;
+}
+.pl-uyg .lig-kazanan h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.pl-uyg .lig-kazanan ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.pl-uyg .lig-kazanan li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 14px;
+}
+.pl-uyg .lig-kazanan li.ben {
+  background: #fff3c4;
+}
+.pl-uyg .lig-kazanan li .ad {
+  flex: 1;
+  font-weight: 700;
+}
+.pl-uyg .lig-kazanan-madalya {
+  font-size: 1.4rem;
+  width: 28px;
+  text-align: center;
+}
+.pl-uyg .lig-kazanan p {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #46636c;
+}

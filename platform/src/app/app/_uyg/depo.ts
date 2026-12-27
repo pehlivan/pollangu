@@ -683,6 +683,23 @@ export function gorevOdulu(i: number, secenek: { konusmaYok?: boolean } = {}): {
 /** Haftalık denetim bu hafta yapılmadıysa `true` (geçmiş lig sırası gerekir). */
 export const haftalikDenetimBekliyor = () => oku().rozet?.w !== isoHafta(new Date());
 
+/* ---- Geçen haftanın ilk 3'üne kişisel tebrik kartı: bu cihazda hafta başına bir kez. ---- */
+const PODYUM_ANAHTARI = "pl-podyum-goruldu";
+export function podyumGorulduMu(anahtar: string): boolean {
+  try {
+    return localStorage.getItem(PODYUM_ANAHTARI) === anahtar;
+  } catch {
+    return true;
+  }
+}
+export function podyumGoruldu(anahtar: string) {
+  try {
+    localStorage.setItem(PODYUM_ANAHTARI, anahtar);
+  } catch {
+    /* gizli sekme: kart yine kapanır */
+  }
+}
+
 /* ---- Özet kartı: pazartesi geçen hafta, ayın 1'inde geçen ay; bu cihazda dönem başına bir kez. ---- */
 const OZET_ANAHTARI = "pl-ozet-goruldu";
 export function ozetGorulduMu(anahtar: string): boolean {

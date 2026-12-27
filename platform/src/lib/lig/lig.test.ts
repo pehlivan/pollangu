@@ -162,13 +162,13 @@ describe("geçmiş haftalar", () => {
 
   it("final sıra: eşit XP aynı sıra; gizliler ve XP'siz olanlar listede değil, oyuncu sayılmaz", () => {
     const t = haftaTablosu(girdiler, pzt);
-    expect(haftaSirasi(t, "a")).toEqual({ bas: pzt, sira: 1, oyuncu: 4 });
-    expect(haftaSirasi(t, "b")).toEqual({ bas: pzt, sira: 2, oyuncu: 4 });
+    expect(haftaSirasi(t, "a")).toMatchObject({ bas: pzt, sira: 1, oyuncu: 4 });
+    expect(haftaSirasi(t, "b")).toMatchObject({ bas: pzt, sira: 2, oyuncu: 4 });
     expect(haftaSirasi(t, "c").sira).toBe(2);
     expect(haftaSirasi(t, "d").sira).toBe(4);
     expect(haftaSirasi(t, "gizli").sira).toBeNull();
     expect(haftaSirasi(t, "gecen").sira).toBeNull();
-    expect(haftaSirasi(haftaTablosu(girdiler, pzt - 7), "gecen")).toEqual({ bas: pzt - 7, sira: 1, oyuncu: 1 });
+    expect(haftaSirasi(haftaTablosu(girdiler, pzt - 7), "gecen")).toMatchObject({ bas: pzt - 7, sira: 1, oyuncu: 1 });
   });
 
   it("bu haftadan önceki 6 haftanın pazartesileri", () => {
