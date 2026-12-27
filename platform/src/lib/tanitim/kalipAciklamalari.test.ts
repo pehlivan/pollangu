@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { KALIP_ADRESLERI, KALIP_SAYFALI_DILLER } from "./kalipAdresleri";
-import { kalipAnahtari } from "./kaliplar";
+import { kalipAnahtari, kalipSayfalari } from "./kaliplar";
 import {
   KALIP_ACIKLAMALARI,
   ONE_CIKAN_KALIPLAR,
@@ -76,11 +76,14 @@ describe("kalıp açıklamaları", () => {
     expect(oneCikanKaliplar("en", 4).map((k) => k.slug)).toEqual(["i-am", "there-is-a", "i-like", "i-want-to"]);
   });
 
-  it("zengin pilot: A1–A2'nin ilk 30 kalıbı eksiksiz, yarım zengin kalıp yok", () => {
-    const en = Object.entries(KALIP_ACIKLAMALARI.en!);
-    const zengin = en.filter(([, a]) => zenginMi(a)).map(([k]) => k);
-    expect(zengin).toEqual(en.slice(0, 30).map(([k]) => k));
-    for (const [k, a] of en) {
+  it("zengin sayfalar: Tohum A1'in bütün kalıpları ve A2'nin ilk 10'u; yarım zengin kalıp yok", () => {
+    const sayfalar = kalipSayfalari(PAKETLER["tr>en"]!, KALIP_ADRESLERI.en!);
+    const a1 = sayfalar.filter((s) => s.cicekler[0]!.cef === "A1").map((s) => s.anahtar);
+    expect(a1).toHaveLength(90);
+    for (const k of a1) expect(zenginMi(KALIP_ACIKLAMALARI.en![k]), k).toBe(true);
+    const zengin = Object.entries(KALIP_ACIKLAMALARI.en!).filter(([, a]) => zenginMi(a));
+    expect(zengin).toHaveLength(100);
+    for (const [k, a] of Object.entries(KALIP_ACIKLAMALARI.en!)) {
       const alanlar = [a.ozet, a.formul, a.zaman, a.alistirma].filter(Boolean).length;
       expect(alanlar === 0 || alanlar === 4, k).toBe(true);
     }
