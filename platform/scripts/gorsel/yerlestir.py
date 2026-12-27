@@ -9,7 +9,8 @@ import os, re, shutil, subprocess, sys, tempfile
 BURASI = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(BURASI, "..", "..", "public", "img")
 ROZETLER = ["ilk-isik", "ilk-cicek", "gunun-buketi", "ilk-damlalar", "yagmur-haftasi", "yedi-gunluk-hasat",
-            "bereketli-ay", "akan-nehir", "bitmeyen-kaynak", "yeniden-filizlen", "ilk-buket", "cicek-tarhi", "butun-bahce"]
+            "bereketli-ay", "akan-nehir", "bitmeyen-kaynak", "yeniden-filizlen", "ilk-buket", "cicek-tarhi", "butun-bahce",
+            "kurucu-bahcivan"]
 # Eski 120'lik rozetlerdeki kilit (translate 92 86) → 200'lük kutuda aynı yer ve oran.
 KILIT = ('<g transform="translate(153.3 143.3) scale(1.667)"><circle r="13" fill="#2f6f7d" stroke="#fff" stroke-width="2.5"/>'
          '<rect x="-5.5" y="-2" width="11" height="9" rx="2" fill="#fff"/>'

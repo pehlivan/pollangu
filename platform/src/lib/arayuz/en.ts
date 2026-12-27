@@ -946,6 +946,12 @@ export const EN: Record<string, string> = {
   "100 çiçek! Bahçende sıra sıra renkler var.": "100 flowers! Your garden has rows of colour.",
   "Toplam 100 açılan çiçek": "100 flowers bloomed in total",
   "Bütün Bahçe": "The Whole Garden",
+  Kurucular: "Founders",
+  "Kurucu Bahçıvan": "Founding Gardener",
+  "Pollangu'nun ilk bahçıvanlarındansın. Bu bahçeyi birlikte kurduk.":
+    "You're one of Pollangu's first gardeners. We built this garden together.",
+  "31 Ocak 2027'ye kadar en az 7 farklı günde ders bitirmek (bu tarihten sonra kazanılamaz)":
+    "Finish a lesson on at least 7 different days by 31 January 2027 (can't be earned after that date)",
   "450 çiçeğin hepsi açtı. Tohumdan ormana bütün bahçe senin.":
     "All 450 flowers have bloomed. From seed to forest, the whole garden is yours.",
   "450 çiçeğin hepsini açmak (5 seviye × 90)": "Bloom all 450 flowers (5 levels × 90)",
