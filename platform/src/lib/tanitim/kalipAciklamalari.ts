@@ -7,14 +7,26 @@ import { KALIP_ADRESLERI } from "./kalipAdresleri";
  * ne anlama gelir, ne zaman kullanılır, Türkçe konuşanların sık yaptığı hata, benzer kalıptan farkı.
  * Metinde `*…*` arası hedef dildedir (sayfada `lang` ile gösterilir, İ/I hatası olmasın diye).
  * Açıklaması olmayan kalıp sayfası yalnız paketteki cümleleri gösterir.
+ *
+ * Zengin sayfa (2026-12-27 pilotu, A1–A2'nin ilk 30 kalıbı): ek olarak `ozet` (meta açıklamasının ilk
+ * cümlesi), `formul` (yapı), `zaman` (hangi durumda, günlük/resmî) ve 3 `alistirma` (Türkçe → İngilizce,
+ * cevap `<details>` ile açılır). Bunlar varsa başlık "<Kalıp> ne demek? …" olur ve sitemap tarihi
+ * `SAYFA_TARIHLERI.kalipZengin`'den gelir.
  */
 
 const Metin = z.string().trim().min(40).max(420);
 const Aciklama = z.object({
+  ozet: z.string().trim().min(40).max(110).optional(),
   anlam: Metin,
+  formul: z.string().trim().min(5).max(90).optional(),
   kullanim: Metin,
+  zaman: Metin.optional(),
   hata: Metin,
   fark: z.object({ kalip: z.string().min(1), metin: Metin }),
+  alistirma: z
+    .array(z.object({ tr: z.string().trim().min(3).max(80), en: z.string().trim().min(3).max(80) }))
+    .length(3)
+    .optional(),
 });
 export type KalipAciklamasi = z.infer<typeof Aciklama>;
 
@@ -26,6 +38,21 @@ export const KALIP_ACIKLAMALARI: Record<string, Record<string, KalipAciklamasi>>
 
 export const kalipAciklamasi = (kod: string, anahtar: string): KalipAciklamasi | undefined =>
   KALIP_ACIKLAMALARI[kod]?.[anahtar];
+
+/** Zengin sayfa: özet, formül, "ne zaman" ve alıştırmaların hepsi yazılmış. */
+export type ZenginAciklama = KalipAciklamasi &
+  Required<Pick<KalipAciklamasi, "ozet" | "formul" | "zaman" | "alistirma">>;
+export const zenginMi = (a: KalipAciklamasi | undefined): a is ZenginAciklama =>
+  !!a && !!a.ozet && !!a.formul && !!a.zaman && !!a.alistirma;
+
+/** Zengin sayfanın başlığı ve meta açıklaması (anlam ilk cümlede). */
+export function zenginSayfaMetni(kalip: string, a: ZenginAciklama, cumleSayisi: number) {
+  const ek = ` Nasıl kurulur, Türklerin sık hatası, alıştırma ve ${cumleSayisi} örnek cümle.`;
+  return {
+    baslik: `${kalip} ne demek? Kullanımı ve örnek cümleler | Pollangu`,
+    aciklama: `${a.ozet}${ek}`.length <= 170 ? `${a.ozet}${ek}` : a.ozet,
+  };
+}
 
 /** `*…*` işaretli parçalar: hedef dil (true) ve Türkçe (false) sırayla. */
 export function vurguParcalari(metin: string): { metin: string; hedef: boolean }[] {

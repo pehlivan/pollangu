@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 import { PAKETLER } from "@/lib/icerik/paketler";
 import { KALIP_ADRESLERI, KALIP_SAYFALI_DILLER } from "./kalipAdresleri";
 import { kalipAnahtari } from "./kaliplar";
-import { KALIP_ACIKLAMALARI, ONE_CIKAN_KALIPLAR, oneCikanKaliplar, vurguParcalari } from "./kalipAciklamalari";
+import {
+  KALIP_ACIKLAMALARI,
+  ONE_CIKAN_KALIPLAR,
+  oneCikanKaliplar,
+  vurguParcalari,
+  zenginMi,
+  zenginSayfaMetni,
+} from "./kalipAciklamalari";
+import { tamCumle } from "@/lib/icerik/yardimci";
 
 const kaliplari = (kod: string) =>
   new Set(PAKETLER[`tr>${kod}`]!.seviyeler.flatMap((s) => s.kaliplar.map((k) => kalipAnahtari(k.kalip))));
@@ -30,7 +38,9 @@ describe("kalıp açıklamaları", () => {
     for (const dosya of Object.values(KALIP_ACIKLAMALARI)) {
       const gorulen = new Map<string, string>();
       for (const [anahtar, a] of Object.entries(dosya)) {
-        for (const metin of [a.anlam, a.kullanim, a.hata, a.fark.metin]) {
+        for (const metin of [a.anlam, a.kullanim, a.hata, a.fark.metin, a.zaman, a.ozet, a.formul].filter(
+          (m): m is string => !!m,
+        )) {
           expect(metin.split("*").length % 2, `${anahtar}: ${metin}`).toBe(1);
           for (const cumle of metin.split(/(?<=[.!?])\s+/)) {
             if (cumle.length < 30) continue;
@@ -64,5 +74,49 @@ describe("kalıp açıklamaları", () => {
       expect(oneCikanKaliplar(kod)).toHaveLength(liste.length);
     }
     expect(oneCikanKaliplar("en", 4).map((k) => k.slug)).toEqual(["i-am", "there-is-a", "i-like", "i-want-to"]);
+  });
+
+  it("zengin pilot: A1–A2'nin ilk 30 kalıbı eksiksiz, yarım zengin kalıp yok", () => {
+    const en = Object.entries(KALIP_ACIKLAMALARI.en!);
+    const zengin = en.filter(([, a]) => zenginMi(a)).map(([k]) => k);
+    expect(zengin).toEqual(en.slice(0, 30).map(([k]) => k));
+    for (const [k, a] of en) {
+      const alanlar = [a.ozet, a.formul, a.zaman, a.alistirma].filter(Boolean).length;
+      expect(alanlar === 0 || alanlar === 4, k).toBe(true);
+    }
+  });
+
+  it("alıştırmalar: sayfalar arasında ve paketteki cümlelerle tekrar etmez", () => {
+    const norm = (m: string) =>
+      m
+        .toLowerCase()
+        .replace(/[^a-z' ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    const paket = PAKETLER["tr>en"]!;
+    const paketteki = new Set(
+      paket.seviyeler.flatMap((s) => s.kaliplar.flatMap((k) => k.ogeler.map((y) => norm(tamCumle(k, y))))),
+    );
+    const gorulen = new Map<string, string>();
+    for (const [anahtar, a] of Object.entries(KALIP_ACIKLAMALARI.en!)) {
+      for (const al of a.alistirma ?? []) {
+        const n = norm(al.en);
+        expect(paketteki.has(n), `${anahtar}: "${al.en}" pakette var`).toBe(false);
+        expect(gorulen.get(n), `"${al.en}" hem ${gorulen.get(n)} hem ${anahtar}`).toBeUndefined();
+        gorulen.set(n, anahtar);
+        expect(al.tr).not.toContain("*");
+        expect(al.en).not.toContain("*");
+      }
+    }
+  });
+
+  it("zengin başlık ve meta: kalıp adıyla başlar, açıklama ≤170 harf ve özetle başlar", () => {
+    for (const [k, a] of Object.entries(KALIP_ACIKLAMALARI.en!)) {
+      if (!zenginMi(a)) continue;
+      const m = zenginSayfaMetni(k, a, 8);
+      expect(m.baslik).toBe(`${k} ne demek? Kullanımı ve örnek cümleler | Pollangu`);
+      expect(m.aciklama.startsWith(a.ozet)).toBe(true);
+      expect(m.aciklama.length).toBeLessThanOrEqual(170);
+    }
   });
 });

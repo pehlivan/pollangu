@@ -1411,6 +1411,27 @@ a.sinav-kart:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.kalip-formul {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.75rem;
+  background: #fff4d6;
+  font-weight: 700;
+  color: var(--color-murekkep) !important;
+}
+.kalip-alistirma details {
+  margin-top: 0.6rem;
+}
+.kalip-alistirma summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--p1);
+}
+.kalip-alistirma details p {
+  font-weight: 700;
+  color: var(--color-murekkep);
+  font-feature-settings: "locl" 0;
+}
 .kalip-ornek {
   font-style: normal;
   font-weight: 700;

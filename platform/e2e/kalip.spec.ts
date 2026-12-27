@@ -4,7 +4,16 @@ test("İngilizce kalıp sayfası: cümleler, lang, canonical, JSON-LD, komşular
   const hatalar: string[] = [];
   page.on("pageerror", (e) => hatalar.push(e.message));
   await page.goto("/ingilizce/kaliplar/i-am");
-  await expect(page).toHaveTitle("İngilizce “I am” kalıbı: örnek cümleler ve Türkçesi (A1) · Pollangu");
+  await expect(page).toHaveTitle("I am ne demek? Kullanımı ve örnek cümleler | Pollangu");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /^“I am”, Türkçedeki/);
+  for (const baslik of ["Nasıl kurulur?", "Ne zaman kullanılır?", "Sık yapılan hata", "Sen dene"])
+    await expect(page.getByRole("heading", { name: baslik })).toBeVisible();
+  // Alıştırma cevabı kapalı gelir, dokununca açılır (JavaScript'siz <details>).
+  const cevap = page.locator("#sen-dene details").first();
+  await expect(cevap.locator("p")).toBeHidden();
+  await cevap.locator("summary").click();
+  await expect(cevap.locator("p")).toHaveText("I am a nurse.");
+  await expect(cevap.locator("p")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("İngilizce “I am” kalıbı");
   const cumleler = page.locator(".ornek-yapraklar li");
   await expect(cumleler).toHaveCount(8);
@@ -25,6 +34,13 @@ test("İngilizce kalıp sayfası: cümleler, lang, canonical, JSON-LD, komşular
   // Next önceki sayfayı gizli tutar (Activity); yalnız görünenler sayılır.
   await expect(page.locator(".ornek-yapraklar li:visible")).toHaveCount(8);
   expect(hatalar).toEqual([]);
+});
+
+test("pilot dışındaki kalıp sayfası eski başlığı ve düzeni korur", async ({ page }) => {
+  await page.goto("/ingilizce/kaliplar/i-have-never");
+  await expect(page).toHaveTitle("İngilizce “I have never” kalıbı: örnek cümleler ve Türkçesi (B1) · Pollangu");
+  await expect(page.locator("#sen-dene")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Ne anlama gelir?" })).toBeVisible();
 });
 
 test("dil sayfasından kalıp listesine, listeden kalıba", async ({ page }) => {
