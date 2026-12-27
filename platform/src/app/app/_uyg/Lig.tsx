@@ -133,10 +133,10 @@ export function Lig({
         <Dag satirlar={y.ilk} birim={tx(t.birim)} yukleniyor={cevap === undefined} />
         <div className="lig-sag">
           <ol className="lig-liste" data-testid="lig-liste">
-            {y.ilk.map((s, i) => (
+            {y.ilk.map((s) => (
               <li key={s.uid} className={s.ben ? "ben" : ""}>
-                <span className="sira" style={i < 3 ? { background: MADALYA[i] } : undefined}>
-                  {i + 1}
+                <span className="sira" style={s.no <= 3 ? { background: MADALYA[s.no - 1] } : undefined}>
+                  {s.no}
                 </span>
                 <Avatar id={s.avatar} boyut={34} hareketli={false} />
                 <span className="ad">{s.ben ? tx("{ad} (sen)", { ad: s.ad }) : s.ad}</span>
@@ -248,7 +248,7 @@ function Dag({
   birim,
   yukleniyor,
 }: {
-  satirlar: (LigSatiri & { ben?: boolean })[];
+  satirlar: (LigSatiri & { ben?: boolean; no: number })[];
   birim: string;
   yukleniyor: boolean;
 }) {
@@ -336,9 +336,16 @@ function Dag({
                     <AvatarGovde id={s.avatar} />
                   </svg>
                 </g>
-                <circle cx={r - 3} cy={-r + 3} r="7.5" fill={MADALYA[i] ?? "#fff"} stroke="#fff" strokeWidth="1.5" />
+                <circle
+                  cx={r - 3}
+                  cy={-r + 3}
+                  r="7.5"
+                  fill={MADALYA[s.no - 1] ?? "#fff"}
+                  stroke="#fff"
+                  strokeWidth="1.5"
+                />
                 <text x={r - 3} y={-r + 6} textAnchor="middle" className="lig-no">
-                  {i + 1}
+                  {s.no}
                 </text>
               </>
             ) : (

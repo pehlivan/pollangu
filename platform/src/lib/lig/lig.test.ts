@@ -113,6 +113,29 @@ describe("sıralama", () => {
     expect(y.ilk).toHaveLength(10);
   });
 
+  it("eşit değerde kart ve liste aynı sırayı gösterir; kullanıcı eşitlerin önünde", () => {
+    const tablo = {
+      ilk: [
+        { uid: "a", ad: "A", avatar: "asci", deger: 9 },
+        { uid: "b", ad: "B", avatar: "asci", deger: 5 },
+        { uid: "c", ad: "C", avatar: "asci", deger: 5 },
+        { uid: "d", ad: "D", avatar: "asci", deger: 2 },
+      ],
+      degerler: [9, 5, 5, 2],
+    };
+    const y = kendiniYerlestir(tablo, { uid: "ben", ad: "Ben", avatar: "asci", deger: 5 });
+    expect(y.sira).toBe(2);
+    expect(y.toplam).toBe(5);
+    expect(y.ilk.map((s) => [s.uid, s.no])).toEqual([
+      ["a", 1],
+      ["ben", 2],
+      ["b", 2],
+      ["c", 2],
+      ["d", 5],
+    ]);
+    expect(y.ilk.find((s) => s.ben)!.no).toBe(y.sira);
+  });
+
   it("birinci", () => {
     const y = kendiniYerlestir(v.hafta, { uid: "u14", ad: "U14", avatar: "pollangu", deger: 200 }, 150);
     expect(y.sira).toBe(1);
