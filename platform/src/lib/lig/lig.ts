@@ -120,7 +120,7 @@ export type Yerlesim = {
   toplam: number;
   /** Bir üst sıraya çıkmak için gereken fark (birinciyse ya da listede değilse `null`). */
   ustSirayaFark: number | null;
-  /** İlk 10'a girmek için gereken fark (zaten içindeyse `null`). */
+  /** İlk 10'a girmek için gereken fark (zaten içindeyse ya da kademe grubundaysa `null`). */
   zirveyeFark: number | null;
 };
 
@@ -129,7 +129,13 @@ export type Yerlesim = {
  * eski olabilir; `sunucudakiDeger` verilirse o eski değer çıkarılıp yenisi konur. Misafir için de
  * çalışır: "giriş yapsan burada olurdun" gösterilir.
  */
-export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDeger?: number | null): Yerlesim {
+export function kendiniYerlestir(
+  tablo: LigTablosu,
+  ben: LigSatiri,
+  sunucudakiDeger?: number | null,
+  /** Listede gösterilecek kişi sayısı (genel ligde ilk 10; kademe grubunda grubun hepsi). */
+  sinir: number = ZIRVE_SAYISI,
+): Yerlesim {
   const degerler = [...tablo.degerler];
   if (sunucudakiDeger) {
     const i = degerler.indexOf(sunucudakiDeger);
@@ -141,11 +147,12 @@ export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDe
     satirlar.map((s) => ({ ...s, no: tum.filter((v) => v > s.deger).length + 1 }));
   if (ben.deger <= 0) {
     return {
-      ilk: numarala(digerleri.slice(0, ZIRVE_SAYISI), degerler),
+      ilk: numarala(digerleri.slice(0, sinir), degerler),
       sira: null,
       toplam: degerler.length,
       ustSirayaFark: null,
-      zirveyeFark: degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! + 1 : 1,
+      zirveyeFark:
+        sinir === ZIRVE_SAYISI ? (degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! + 1 : 1) : null,
     };
   }
   const ustte = degerler.filter((v) => v > ben.deger);
@@ -157,11 +164,11 @@ export function kendiniYerlestir(tablo: LigTablosu, ben: LigSatiri, sunucudakiDe
   const ustDeger = ustte.length ? Math.min(...ustte) : null;
   const onuncu = degerler.length >= ZIRVE_SAYISI ? degerler[ZIRVE_SAYISI - 1]! : null;
   return {
-    ilk: numarala(ilk.slice(0, ZIRVE_SAYISI), [...degerler, ben.deger]),
+    ilk: numarala(ilk.slice(0, sinir), [...degerler, ben.deger]),
     sira,
     toplam: degerler.length + 1,
     ustSirayaFark: ustDeger === null ? null : ustDeger - ben.deger + 1,
-    zirveyeFark: sira <= ZIRVE_SAYISI || onuncu === null ? null : onuncu - ben.deger + 1,
+    zirveyeFark: sinir !== ZIRVE_SAYISI || sira <= ZIRVE_SAYISI || onuncu === null ? null : onuncu - ben.deger + 1,
   };
 }
 

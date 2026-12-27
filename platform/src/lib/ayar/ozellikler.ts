@@ -43,6 +43,12 @@ export const OZELLIKLER = {
     katman: "herkes",
     aciklama: "Lig sekmesinde 'Geçen haftaki sen': bu haftanın XP'si ile geçen haftanın aynı gününe kadarki XP.",
   },
+  kademeliLig: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Lig › Bu hafta: herkes yerine kullanıcının 10–15 kişilik grubu; Papatya → Lale → Gül → Orkide → Lotus, haftalık yükselme/düşme. Az kişiyle tek lig.",
+  },
   celdiriciAvi: {
     acik: true,
     katman: "herkes",

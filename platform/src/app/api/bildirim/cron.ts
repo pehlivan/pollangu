@@ -1,6 +1,7 @@
 import { cronYetkili } from "@/lib/bildirim/bildirim";
 import { bildirimleriGonder, type Tur } from "@/lib/bildirim/sunucu";
 import { eskiIslemKayitlariniSil } from "@/lib/admin/sunucu/yonetim";
+import { kademeGecisiniYap } from "@/lib/lig/sunucu";
 
 /** Vercel Cron uç noktası: yalnız `CRON_SECRET` taşıyan istek gönderim yapar. */
 export function bildirimCronu(tur: Tur) {
@@ -15,6 +16,12 @@ export function bildirimCronu(tur: Tur) {
         if (silinen) console.log("islem kaydi silindi", silinen);
       } catch (e) {
         console.error("islem kaydi silme", (e as Error).message);
+      }
+      // Kademeli lig: haftanın geçişi kimse Lig'i açmasa da yazılsın (pazartesi ilk çalıştırmada).
+      try {
+        await kademeGecisiniYap();
+      } catch (e) {
+        console.error("kademe gecisi", (e as Error).message);
       }
     }
     try {

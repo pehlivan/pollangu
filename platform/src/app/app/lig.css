@@ -92,6 +92,35 @@
   font-size: 0.82rem;
   text-align: center;
 }
+/* Kademeli lig: başlık satırı ve listede yükselme/düşme çizgileri */
+.pl-uyg .lig-kademe {
+  margin: 0;
+  color: #173f4a;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.pl-uyg .lig-kademe-degisim {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #12b3ae;
+}
+.pl-uyg .lig-liste li.lig-cizgi {
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.pl-uyg .lig-liste li.lig-cizgi.yukari {
+  color: #12b3ae;
+  border-top: 2px dashed #27d6ce;
+}
+.pl-uyg .lig-liste li.lig-cizgi.asagi {
+  color: #d9507c;
+  border-bottom: 2px dashed #f498b6;
+}
 .pl-uyg .lig-govde {
   display: grid;
   gap: 12px;
