@@ -10,6 +10,8 @@
  * (Zirve, Podyum, Yükselen Filiz, Tam Hafta). İkisi aynı güne düşerse tek mesajda birleşir.
  */
 import { cevir, type ArayuzDili } from "@/lib/arayuz/dil";
+import { ozellikAcik } from "@/lib/ayar/ozellikler";
+import { seriKorumaMesaji, seriTehlikesi } from "@/lib/ogrenme/seriKoruma";
 import type { HaftaSirasi } from "@/lib/lig/lig";
 import { suregelenSeri as seriSuruyor } from "@/lib/ogrenme/ilerleme";
 import { ROZETLER, isoHafta, pencerede, rozetBul, rozetleriDenetle, type Rozet } from "@/lib/rozet/rozet";
@@ -59,6 +61,12 @@ export function suregelenSeri(streak: { n?: number; last?: string; d?: string } 
   // Dün kaçırıldıysa ve seri dondurma dünü kapatabiliyorsa seri hâlâ sürüyor (bkz. ilerleme.ts).
   return seriSuruyor({ n: streak.n, last: streak.last, d: typeof streak.d === "string" ? streak.d : undefined }, bugun);
 }
+
+/** Sunucudan gelen seri kaydını ilerleme biçimine indirir. */
+const temizSeri = (streak: { n?: number; last?: string; d?: string } | undefined) =>
+  streak?.last && typeof streak.n === "number"
+    ? { n: streak.n, last: streak.last, ...(typeof streak.d === "string" ? { d: streak.d } : {}) }
+    : undefined;
 
 /** O gün çalıştı mı (seri bugün sayıldı mı)? */
 export const bugunCalistiMi = (streak: { last?: string } | undefined, bugun: string) => streak?.last === bugun;
@@ -217,7 +225,7 @@ export type Abone = {
   uid: string;
   belirtecler: { cihaz: string; t: string }[];
   durum: BildirimDurumu;
-  streak?: { n?: number; last?: string };
+  streak?: { n?: number; last?: string; d?: string };
   /** Etkin dildeki susayan/solan çiçek sayısı (akşam hatırlatması için, sunucu doldurur). */
   susayan?: number;
   /** Pazartesi sabahı: geçen haftanın henüz alınmamış rozetleri (sunucu doldurur). */
@@ -237,10 +245,16 @@ export function aksamGonderimleri(aboneler: Abone[], bugun: string): Gonderim[] 
     .filter(
       (a) => a.belirtecler.length && a.durum.h !== bugun && a.durum.g !== bugun && !bugunCalistiMi(a.streak, bugun),
     )
-    .map((a) => ({
-      uid: a.uid,
-      mesaj: hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0, a.dil),
-    }));
+    .map((a) => {
+      // Seri ≥3 ise seri koruma metni: seri bu gece biter mi, dondurma kurtarır mı (bkz. seriKoruma.ts).
+      const tehlike = ozellikAcik("seriKoruma") ? seriTehlikesi(temizSeri(a.streak), bugun) : null;
+      return {
+        uid: a.uid,
+        mesaj: tehlike
+          ? seriKorumaMesaji(tehlike, a.dil)
+          : hatirlatmaMesaji(suregelenSeri(a.streak, bugun), bugun, a.susayan ?? 0, a.dil),
+      };
+    });
 }
 
 /**
