@@ -289,23 +289,23 @@ def badge_kurucu():
              '<circle cx="76" cy="11" r="4" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.5"/><circle cx="100" cy="5" r="4.5" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.5"/><circle cx="124" cy="11" r="4" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.5"/>'
              + mini(100, 35, 9) + '<circle cx="82" cy="35.5" r="3" fill="#27D6CE"/><circle cx="118" cy="35.5" r="3" fill="#27D6CE"/>'
              '<path d="M78 20 L82 28" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>')
-    ribbon = ('<path d="M30 150 L46 146 L46 172 L30 176 L38 163 Z" fill="#F4B6C9"/><path d="M170 150 L154 146 L154 172 L170 176 L162 163 Z" fill="#F4B6C9"/>'
-              '<path d="M46 146 L46 172 L54 168 Z M154 146 L154 172 L146 168 Z" fill="#D9507C" fill-opacity="0.45"/>'
-              '<path d="M44 144 Q100 132 156 144 L156 170 Q100 158 44 170 Z" fill="#FFF3F6" stroke="#F3AA25" stroke-width="2.5" stroke-linejoin="round"/>'
-              '<text x="100" y="163" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, Helvetica, sans-serif" font-weight="800" font-size="17" letter-spacing="1.2" fill="#D9507C">KURUCU</text>'
-              + sparkle(52, 157, 3, '#F3AA25') + sparkle(148, 157, 3, '#F3AA25'))
+    # Yazı yok (her dilde aynı): kurdelede üç altın yıldız, ortadaki büyük.
+    ribbon = ('<path d="M34 142 L50 139 L50 161 L34 164 L42 152 Z" fill="#F4B6C9"/><path d="M166 142 L150 139 L150 161 L166 164 L158 152 Z" fill="#F4B6C9"/>'
+              '<path d="M50 139 L50 161 L57 157 Z M150 139 L150 161 L143 157 Z" fill="#D9507C" fill-opacity="0.45"/>'
+              '<path d="M48 137 Q100 127 152 137 L152 159 Q100 149 48 159 Z" fill="#FFF3F6" stroke="#F3AA25" stroke-width="2.5" stroke-linejoin="round"/>'
+              + star5(76, 145, 6) + star5(100, 142.5, 8.5) + star5(124, 145, 6))
     inner = ('<circle cx="100" cy="100" r="53" fill="url(#hd)"/><circle cx="100" cy="100" r="53" fill="none" stroke="#E39A1C" stroke-width="2"/>'
              '<circle cx="100" cy="100" r="45" fill="url(#kd)"/>'
              + ''.join(f'<path d="M{100+15*math.cos(math.radians(a)):.1f} {70+15*math.sin(math.radians(a)):.1f} L{100+21*math.cos(math.radians(a)):.1f} {70+21*math.sin(math.radians(a)):.1f}" stroke="#F3AA25" stroke-width="2" stroke-linecap="round"/>' for a in (195, 235, 305, 345))
              + star5(100, 70, 11)
-             + '<path d="M100 112 V96" stroke="#E9A21F" stroke-width="3" stroke-linecap="round"/>'
-             '<ellipse cx="90" cy="95" rx="10" ry="5.5" transform="rotate(-28 90 95)" fill="url(#hd)" stroke="#E39A1C" stroke-width="1.2"/>'
-             '<ellipse cx="110" cy="93" rx="11" ry="6" transform="rotate(26 110 93)" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.2"/>'
-             '<path d="M80 110 H120 L115 136 H85 Z" fill="url(#hd)" stroke="#E39A1C" stroke-width="1.8" stroke-linejoin="round"/>'
-             '<rect x="77" y="106" width="46" height="9" rx="4.5" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.8"/>'
-             '<ellipse cx="100" cy="110" rx="18" ry="2.5" fill="#9C5E33"/>'
-             '<ellipse cx="88" cy="122" rx="3" ry="8" fill="#FFFFFF" fill-opacity="0.55"/>'
-             + sparkle(72, 88, 4, '#FFD23F') + sparkle(128, 80, 4.5, '#FFD23F') + sparkle(126, 116, 3, '#F498B6')
+             + '<path d="M100 107 V92" stroke="#E9A21F" stroke-width="3" stroke-linecap="round"/>'
+             '<ellipse cx="90" cy="90" rx="10" ry="5.5" transform="rotate(-28 90 90)" fill="url(#hd)" stroke="#E39A1C" stroke-width="1.2"/>'
+             '<ellipse cx="110" cy="88" rx="11" ry="6" transform="rotate(26 110 88)" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.2"/>'
+             '<path d="M81 105 H119 L114 128 H86 Z" fill="url(#hd)" stroke="#E39A1C" stroke-width="1.8" stroke-linejoin="round"/>'
+             '<rect x="77" y="101" width="46" height="9" rx="4.5" fill="url(#hl)" stroke="#E39A1C" stroke-width="1.8"/>'
+             '<ellipse cx="100" cy="105" rx="18" ry="2.5" fill="#9C5E33"/>'
+             '<ellipse cx="89" cy="116" rx="3" ry="7" fill="#FFFFFF" fill-opacity="0.55"/>'
+             + sparkle(72, 88, 4, '#FFD23F') + sparkle(128, 80, 4.5, '#FFD23F') + sparkle(127, 112, 3, '#F498B6')
              + '<ellipse cx="75" cy="106" rx="2.5" ry="4.5" transform="rotate(-30 75 106)" fill="#F498B6" fill-opacity="0.8"/>'
              + '<ellipse cx="129" cy="98" rx="2.5" ry="4.5" transform="rotate(35 129 98)" fill="#F498B6" fill-opacity="0.8"/>'
              + '<path d="M64 80 A42 42 0 0 1 90 58" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-opacity="0.7"/>')
