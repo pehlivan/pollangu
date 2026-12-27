@@ -8,6 +8,7 @@ const gunler = [
   SAYFA_TARIHLERI.yds,
   SAYFA_TARIHLERI.gizlilik,
   ...Object.values(SAYFA_TARIHLERI.kalipSayfalari),
+  ...Object.values(SAYFA_TARIHLERI.kalipZengin),
 ];
 
 describe("sayfa tarihleri (sitemap lastmod)", () => {

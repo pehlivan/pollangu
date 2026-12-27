@@ -1,273 +1,783 @@
 {
   "I am": {
+    "ozet": "“I am”, Türkçedeki “-im, -ım” ekinin karşılığıdır; kim, nereli ve nasıl olduğunu söyler.",
     "anlam": "Türkçedeki “-im, -ım” ekinin karşılığıdır. Kim olduğunu, nereli olduğunu, nerede olduğunu ve nasıl hissettiğini söyler: *I am a teacher* (öğretmenim), *I am hungry* (açım).",
+    "formul": "*I am* + isim / sıfat / yer (kısaltması *I'm*)",
     "kullanim": "Ardından isim (*a student*), sıfat (*tired*) ya da yer (*at home*, *from Turkey*) gelir. Konuşmada neredeyse her zaman *I'm* diye kısalır.",
+    "zaman": "Kendini tanıtırken, iş görüşmesinde ya da bir formda bilgi verirken kullanılır. Yazılı ve resmî metinlerde *I am* açık yazılır, sohbette *I'm* daha doğal durur.",
     "hata": "Türkçede “açım” tek kelime olduğu için *am* düşürülür: *I hungry* yanlış, *I am hungry* doğru. Bir de *I am agree* denir; *agree* fiildir, *am* almaz: *I agree*.",
     "fark": {
       "kalip": "I have",
       "metin": "Yaş ve beden durumu İngilizcede *am* ile söylenir: *I am 30*, *I am cold*. “Bir kedim var” gibi sahiplik ise *I have a cat* olur; *I have 30 years* denmez."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Hemşireyim.",
+        "en": "I am a nurse."
+      },
+      {
+        "tr": "Bugün çok mutluyum.",
+        "en": "I am very happy today."
+      },
+      {
+        "tr": "İstanbul'dayım.",
+        "en": "I am in Istanbul."
+      }
+    ]
   },
   "There is a": {
+    "ozet": "“There is a”, bir yerde tek bir şeyin var olduğunu söyler: “orada bir … var”.",
     "anlam": "“Bir yerde bir şey var” demenin yoludur: *There is a bank near here* (buraların yakınında bir banka var).",
+    "formul": "*There is a/an* + tekil isim + yer",
     "kullanim": "Tekil, sayılabilen isimle *a/an* kullanılır. Sayılamayan isimde *a* gelmez: *There is some milk*. Konuşmada *There's* diye kısalır; yerin adı çoğu zaman sonda durur.",
+    "zaman": "Bir yeri tarif ederken, yol sorarken ya da bir odada ne olduğunu anlatırken kullanılır. Hem sohbette hem yazıda geçer; resmî yazıda kısaltma yerine *There is* tercih edilir.",
     "hata": "Türkçedeki “var” yüzünden *It has a park here* ya da *Have a cafe on this street* kurulur. Bir yerde bir şeyin bulunduğunu söylerken özne *there*'dir: *There is a cafe on this street*.",
     "fark": {
       "kalip": "There are",
       "metin": "Birden fazla şey varsa *is* değil *are* gelir ve isim çoğul olur: *There are two rooms in my flat*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Kapıda bir adam var.",
+        "en": "There is a man at the door."
+      },
+      {
+        "tr": "Çantamda bir kalem var.",
+        "en": "There is a pen in my bag."
+      },
+      {
+        "tr": "Köşede bir eczane var.",
+        "en": "There is a pharmacy on the corner."
+      }
+    ]
   },
   "There are": {
+    "ozet": "“There are”, bir yerde birden fazla şeyin var olduğunu söyler: “orada … var” (çoğul).",
     "anlam": "Birden fazla şeyin var olduğunu söyler: *There are five people in my family* (ailemde beş kişi var).",
+    "formul": "*There are* + çoğul isim (+ yer)",
     "kullanim": "Ardından çoğul isim gelir; çoğu zaman bir sayı, *many*, *some* ya da *no* ile: *There are no buses today* (bugün otobüs yok). Olumsuzu *There aren't any* de olur.",
+    "zaman": "Sayı, miktar ya da bir yerdeki birden çok şeyi anlatırken kullanılır: sınıftaki öğrenciler, menüdeki yemekler gibi. Hem günlük konuşmada hem haber ve raporlarda sık görülür.",
     "hata": "Türkçede “beş kişi” derken çoğul eki kullanılmadığı için *There is five people* ya da *There are five person* yazılır. Doğrusu fiil de isim de çoğul: *There are five people*.",
     "fark": {
       "kalip": "Is there a",
       "metin": "Soru sorarken *there* ile *is/are* yer değiştirir: *Is there a bank?*, *Are there any shops?* Kısa cevap: *Yes, there is* / *No, there aren't*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Parkta çok ağaç var.",
+        "en": "There are many trees in the park."
+      },
+      {
+        "tr": "Sınıfımızda yirmi öğrenci var.",
+        "en": "There are twenty students in our class."
+      },
+      {
+        "tr": "Masada üç bardak var.",
+        "en": "There are three glasses on the table."
+      }
+    ]
   },
   "I like": {
+    "ozet": "“I like”, “severim, hoşuma gider” demektir; genel ve kalıcı bir beğeniyi anlatır.",
     "anlam": "Genel ve kalıcı bir beğeniyi anlatır: *I like coffee* (kahveyi severim), *I like my job* (işimi severim).",
+    "formul": "*I like* + isim / *-ing*'li fiil",
     "kullanim": "Ardından isim ya da *-ing*'li fiil gelir: *I like reading books*. Bir şeyi genel olarak seviyorsan *the* kullanmazsın: *I like cats*.",
+    "zaman": "Hobilerini, zevklerini ve alışkanlıklarını anlatırken kullanılır; tanışma sohbetlerinin vazgeçilmezidir. O an bir şeyi istemek için değil, genel beğeni için söylenir.",
     "hata": "Türkçedeki “seviyorum” şimdiki zaman gibi durduğu için *I am liking coffee* denir. *Like* bir durum fiilidir, bu anlamda *-ing* almaz. *I like the coffee* dersen de belli bir kahveyi kastetmiş olursun.",
     "fark": {
       "kalip": "I would like",
       "metin": "*I like coffee* “genel olarak kahve severim” demektir. Şu an kibarca bir şey isterken *I would like a coffee* (bir kahve rica ediyorum) kullanılır."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Müzik dinlemeyi severim.",
+        "en": "I like listening to music."
+      },
+      {
+        "tr": "Yağmuru severim.",
+        "en": "I like rain."
+      },
+      {
+        "tr": "Kışı severim.",
+        "en": "I like winter."
+      }
+    ]
   },
   "I want to": {
+    "ozet": "“I want to”, “-mek istiyorum” demektir; bir şeyi yapma isteğini söyler.",
     "anlam": "Bir şeyi yapmak istediğini söyler: *I want to go home* (eve gitmek istiyorum).",
+    "formul": "*I want to* + yalın fiil",
     "kullanim": "*to*'dan sonra fiil yalın gelir. İstenen bir eylem değil de bir şeyse *to* düşer: *I want a car*. Başkasının bir şey yapmasını isterken *I want you to come* denir.",
+    "zaman": "Arkadaşla ya da aileyle konuşurken isteğini doğrudan söylemek için kullanılır. Garsona ya da tanımadığın birine söylendiğinde sert durabilir; orada *I would like to* daha kibardır.",
     "hata": "Türkçedeki “gelmeni istiyorum” cümlesi *I want that you come* diye kurulur; İngilizcede doğrusu *I want you to come*. Bir de *to* unutulur: *I want go home* yanlış.",
     "fark": {
       "kalip": "I need to",
       "metin": "*Want* arzudur, *need* gereklilik: *I want to sleep* “canım uyumak istiyor”, *I need to sleep* “uyumam lazım” demektir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Uyumak istiyorum.",
+        "en": "I want to sleep."
+      },
+      {
+        "tr": "Japonca öğrenmek istiyorum.",
+        "en": "I want to learn Japanese."
+      },
+      {
+        "tr": "Seninle konuşmak istiyorum.",
+        "en": "I want to talk to you."
+      }
+    ]
   },
   "I need to": {
+    "ozet": "“I need to”, “-mem gerekiyor” demektir; yapman gereken bir işi söyler.",
     "anlam": "Bir şeyi yapman gerektiğini söyler: *I need to call my mother* (annemi aramam gerekiyor).",
+    "formul": "*I need to* + yalın fiil",
     "kullanim": "*to* + yalın fiil gelir. İhtiyacın bir eşyaysa *to* olmaz: *I need some bread*. Olumsuzu *I don't need to* “gerek yok” demektir.",
+    "zaman": "Kendi planın ya da ihtiyacın yüzünden yapılması gereken bir işi anlatırken kullanılır. Sohbetten iş e-postasına kadar her yerde doğal durur ve *have to* kadar katı değildir.",
     "hata": "*Need* bir fiil olduğu için *am* almaz: *I am need to go* yanlış, *I need to go* doğru. *to*'yu atlayıp *I need go* demek de sık görülür.",
     "fark": {
       "kalip": "I have to",
       "metin": "Kural ya da dış zorunluluk varsa *have to* daha doğaldır: *I have to wear a uniform*. *Need to* ise kendi ihtiyacını anlatır."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Biraz dinlenmem gerekiyor.",
+        "en": "I need to rest a little."
+      },
+      {
+        "tr": "Bu raporu bitirmem gerekiyor.",
+        "en": "I need to finish this report."
+      },
+      {
+        "tr": "Bankaya gitmem gerekiyor.",
+        "en": "I need to go to the bank."
+      }
+    ]
   },
   "I have": {
+    "ozet": "“I have”, “-im var” demektir; sahip olmayı, ağrıyı ya da randevuyu anlatır.",
     "anlam": "Sahip olmayı anlatır, Türkçedeki “-im var” yapısının karşılığıdır: *I have two brothers* (iki erkek kardeşim var). Ağrı ve hastalık için de kullanılır: *I have a headache* (başım ağrıyor).",
+    "formul": "*I have* + isim (*he/she/it* ile *has*)",
     "kullanim": "*he/she/it* ile *has* olur: *She has a cat*. Yemek için de kullanılır: *I have breakfast at eight* (sekizde kahvaltı yaparım).",
+    "zaman": "Aileni, eşyalarını, randevunu ya da bir rahatsızlığını anlatırken kullanılır. Resmî yazıda da aynen geçer; İngiliz İngilizcesindeki *I have got* sohbette sık duyulur.",
     "hata": "Olumsuz ve soruda *do* gerekir: *I haven't a car* ve *Have you a car?* eski ve resmî kalır. Gündelik doğrusu *I don't have a car* ve *Do you have a car?*",
     "fark": {
       "kalip": "There is a",
       "metin": "Bir şey bir kişiye aitse *have*, bir yerde bulunuyorsa *there is* kullanılır: *I have a cat* (kedim var), *There is a cat in the garden* (bahçede bir kedi var)."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bir planım var.",
+        "en": "I have a plan."
+      },
+      {
+        "tr": "Yarın bir toplantım var.",
+        "en": "I have a meeting tomorrow."
+      },
+      {
+        "tr": "Ateşim var.",
+        "en": "I have a fever."
+      }
+    ]
   },
   "I can": {
+    "ozet": "“I can”, “-ebilirim” demektir; yetenek, imkân ya da teklif bildirir.",
     "anlam": "Yetenek, imkân ya da teklif bildirir: *I can swim* (yüzebilirim), *I can help you* (sana yardım edebilirim).",
+    "formul": "*I can* + yalın fiil (*to* yok)",
     "kullanim": "*can*'den sonra *to*'suz yalın fiil gelir. Her kişiyle aynı kalır: *she can*. Olumsuzu *can't/cannot*, geçmişi *could*.",
+    "zaman": "Yeteneklerini anlatırken, yardım teklif ederken ya da bir şeyin mümkün olduğunu söylerken kullanılır. İzin isterken sohbette *Can I…?*, daha resmî ortamda *May I…?* tercih edilir.",
     "hata": "*I can to swim* ya da *She cans swim* yazmak sık görülür. *Can* hiç ek almaz ve arkasından *to* gelmez.",
     "fark": {
       "kalip": "Could you",
       "metin": "Bir şey rica ederken *Can you…?* de olur, ama *Could you…?* daha kibar duyulur: *Could you open the door?*"
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Piyano çalabilirim.",
+        "en": "I can play the piano."
+      },
+      {
+        "tr": "Seni yarın arayabilirim.",
+        "en": "I can call you tomorrow."
+      },
+      {
+        "tr": "Biraz Almanca konuşabilirim.",
+        "en": "I can speak a little German."
+      }
+    ]
   },
   "I will": {
+    "ozet": "“I will”, anlık karar, söz ve teklif için “-eceğim” demektir.",
     "anlam": "Konuşma anında verilen kararı, sözü ya da teklifi anlatır: *I will call you tonight* (bu akşam seni arayacağım).",
+    "formul": "*I will* + yalın fiil (kısaltması *I'll*)",
     "kullanim": "*will* + yalın fiil gelir. Kısaltması *I'll*, olumsuzu *won't*. Telefon çalınca *I'll get it* (ben bakarım) demek gibi anlık kararlarda en doğal seçimdir.",
+    "zaman": "Söz verirken, yardım teklif ederken ya da o an bir karar verdiğinde kullanılır. Resmî yazıda *I will* açık yazılır; sohbette neredeyse hep *I'll* diye söylenir.",
     "hata": "Türkçede bütün gelecek “-ecek” ile söylendiği için önceden planlanmış işlerde de *will* kullanılır. Ayrıca *I will can* olmaz; doğrusu *I will be able to*.",
     "fark": {
       "kalip": "I am going to",
       "metin": "Önceden karar verdiğin bir plan varsa *going to* daha doğaldır: *I am going to visit my parents this weekend*. *Will* daha çok o an verilen karardır."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Kapıyı ben açarım.",
+        "en": "I will open the door."
+      },
+      {
+        "tr": "Sana yarın bir e-posta göndereceğim.",
+        "en": "I will send you an email tomorrow."
+      },
+      {
+        "tr": "Seni asla unutmayacağım.",
+        "en": "I will never forget you."
+      }
+    ]
   },
   "I am going to": {
+    "ozet": "“I am going to”, önceden kararlaştırılmış bir plan için “-eceğim” demektir.",
     "anlam": "Önceden karar verilmiş bir planı ya da niyeti anlatır: *I am going to buy a new phone* (yeni bir telefon alacağım).",
+    "formul": "*am/is/are* + *going to* + yalın fiil",
     "kullanim": "*am/is/are* + *going to* + yalın fiil. Görünen bir işarete dayanan tahminde de kullanılır: *Look at the clouds, it is going to rain*. Konuşmada *gonna* diye duyulur ama yazıda kullanılmaz.",
+    "zaman": "Önceden düşünülmüş planları anlatırken kullanılır: tatil, taşınma, yeni bir iş. Konuşmada çok yaygındır; resmî yazıda da yerinde durur ama *gonna* yazılmaz.",
     "hata": "*be* fiili unutulur: *I going to buy* yanlış. Ya da *to* düşer: *I am going buy*. Üç parça da yerinde olmalı.",
     "fark": {
       "kalip": "Tomorrow I am",
       "metin": "Saati ve yeri ayarlanmış bir randevu için şimdiki zaman da kullanılır: *Tomorrow I am meeting my boss*. *Going to* ise niyeti öne çıkarır."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bu yaz İtalya'yı ziyaret edeceğim.",
+        "en": "I am going to visit Italy this summer."
+      },
+      {
+        "tr": "Yarın erken kalkacağım.",
+        "en": "I am going to get up early tomorrow."
+      },
+      {
+        "tr": "Ehliyet sınavına gireceğim.",
+        "en": "I am going to take my driving test."
+      }
+    ]
   },
   "You should": {
+    "ozet": "“You should”, “-melisin” demektir; tavsiye ya da öneri verir.",
     "anlam": "Tavsiye ya da öneri verir: *You should drink more water* (daha fazla su içmelisin).",
+    "formul": "*You should* + yalın fiil",
     "kullanim": "*should* + yalın fiil gelir. Olumsuzu *shouldn't*, soru biçimi *Should I…?* Bir zorunluluk değil, konuşanın fikridir.",
+    "zaman": "Arkadaşına öğüt verirken, bir film ya da kitap önerirken kullanılır. Kibar ve yumuşaktır; patronuna ya da öğretmenine de söylenebilir.",
     "hata": "Türkçedeki “-meli” hem tavsiye hem zorunluluk bildirdiği için yasal kurallarda da *should* kullanılır. Kural anlatırken *must* ya da *have to* gerekir. *You should to see* de yanlış.",
     "fark": {
       "kalip": "You had better",
       "metin": "*Had better* daha sert bir uyarıdır; yapmazsan kötü bir şey olacağını ima eder: *You had better leave now*. *Should* sakin bir öneridir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Ona bir mesaj atmalısın.",
+        "en": "You should send her a message."
+      },
+      {
+        "tr": "Biraz ara vermelisin.",
+        "en": "You should take a short break."
+      },
+      {
+        "tr": "Daha erken yatmalısın.",
+        "en": "You should go to bed earlier."
+      }
+    ]
   },
   "I have to": {
+    "ozet": "“I have to”, “-mek zorundayım” demektir; dışarıdan gelen bir zorunluluğu anlatır.",
     "anlam": "Dışarıdan gelen bir zorunluluğu anlatır: *I have to go to work* (işe gitmek zorundayım).",
+    "formul": "*have to / has to* + yalın fiil",
     "kullanim": "*have to* + yalın fiil gelir; *he/she* ile *has to* olur. Geçmişi *had to*: *I had to work late*. Soru biçimi *Do I have to…?*",
+    "zaman": "İş, okul ya da kurallar gibi senin seçmediğin zorunlulukları anlatırken kullanılır. Günlük konuşmada *must*'tan çok daha sık duyulur.",
     "hata": "Geçmişte zorunluluk anlatırken *must*'ı geçmişe çevirmeye çalışılır. *Must*'ın geçmişi yoktur; *dün geç saate kadar çalışmak zorunda kaldım* cümlesi *I had to work late* olur.",
     "fark": {
       "kalip": "You don't have to",
       "metin": "Olumsuzu “yasak” değil “gerek yok” demektir: *You don't have to come* (gelmen gerekmiyor, istersen gel)."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Saat altıda uyanmak zorundayım.",
+        "en": "I have to wake up at six."
+      },
+      {
+        "tr": "Bu formu doldurmak zorundayım.",
+        "en": "I have to fill in this form."
+      },
+      {
+        "tr": "Kardeşime bakmak zorundayım.",
+        "en": "I have to look after my brother."
+      }
+    ]
   },
   "You must": {
+    "ozet": "“You must”, “-malısın” demektir; kesin bir kural ya da güçlü bir zorunluluk bildirir.",
     "anlam": "Kesin bir kural ya da güçlü bir zorunluluk bildirir: *You must wear a seat belt* (emniyet kemeri takmalısın). Güçlü bir tahmin de olabilir: *You must be tired* (yorgun olmalısın).",
+    "formul": "*must* + yalın fiil (kişiye göre değişmez)",
     "kullanim": "*must* + yalın fiil gelir ve kişiye göre değişmez. Tabelalarda, resmî uyarılarda ve talimatlarda sık geçer.",
+    "zaman": "Kurallar, yasalar, uyarılar ve talimatlar için kullanılır; resmî bir tondur. Arkadaşa söylendiğinde coşkulu bir öneri olur: *You must try this cake!*",
     "hata": "Arkadaşa öneri verirken *must* sert duyulabilir; Türkçedeki “şunu mutlaka denemelisin” rahatlığı yoktur, orada *should* daha doğaldır. *You must to sign* de yanlış.",
     "fark": {
       "kalip": "You mustn't",
       "metin": "*Mustn't* “yapma, yasak” demektir: *You mustn't park here*. “Zorunda değilsin” anlamı için *don't have to* gerekir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Pasaportunu göstermelisin.",
+        "en": "You must show your passport."
+      },
+      {
+        "tr": "Burada sessiz olmalısınız.",
+        "en": "You must be quiet here."
+      },
+      {
+        "tr": "Bu ilacı yemekten sonra almalısın.",
+        "en": "You must take this medicine after meals."
+      }
+    ]
   },
   "I would like": {
+    "ozet": "“I would like”, kibarca “… istiyorum, … rica ediyorum” demektir.",
     "anlam": "Kibarca bir şey istemenin yoludur: *I would like a table for two* (iki kişilik bir masa istiyorum).",
+    "formul": "*I would like* + isim / *to* + yalın fiil (kısaltması *I'd like*)",
     "kullanim": "Ardından isim ya da *to* + fiil gelir: *I would like to book a room*. Kısaltması *I'd like*. Restoranda, otelde, mağazada *I want* yerine kullanılır.",
+    "zaman": "Sipariş verirken, rezervasyon yaparken, iş yazışmalarında ve tanımadığın biriyle konuşurken kullanılır. *I want*'ın kibar ve resmî karşılığıdır.",
     "hata": "Garsona *I want a coffee* demek kaba duyulabilir. Yapı hatası olarak da *I would like to a coffee* ya da *I would like having* görülür.",
     "fark": {
       "kalip": "Would you like",
       "metin": "Teklif ederken soru biçimi kullanılır: *Would you like some tea?* Cevabı *Yes, please* olur; *Yes, I like* denmez."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bir fincan çay istiyorum.",
+        "en": "I would like a cup of tea."
+      },
+      {
+        "tr": "Bir oda ayırtmak istiyorum.",
+        "en": "I would like to reserve a room."
+      },
+      {
+        "tr": "Bir bilet istiyorum.",
+        "en": "I would like a ticket."
+      }
+    ]
   },
   "Let's": {
+    "ozet": "“Let's”, “hadi …elim” demektir; kendini de katarak bir öneri yapar.",
     "anlam": "Kendini de katarak bir öneri yapar: *Let's take a break* (hadi mola verelim).",
+    "formul": "*Let's* + yalın fiil (olumsuzu *Let's not*)",
     "kullanim": "*Let's* + yalın fiil gelir; *let us*'ın kısaltmasıdır. Olumsuzu *Let's not*: *Let's not wait* (beklemeyelim). Kabul cevabı: *OK, let's do that*.",
+    "zaman": "Arkadaşlarla, ailede ya da ekip içinde birlikte bir şey yapmayı önerirken kullanılır. Sıcak ve samimidir; resmî yazışmada daha az görülür.",
     "hata": "Kesme işareti unutulup *Lets go* yazılır; *lets* “izin verir” demektir. *Let's to go* ya da *Let's going* de yanlış.",
     "fark": {
       "kalip": "Don't",
       "metin": "Emir kipi karşındakine söylenir ve seni katmaz: *Don't go* (gitme). *Let's not go* ise “gitmeyelim” demektir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Hadi yürüyüşe çıkalım.",
+        "en": "Let's go for a walk."
+      },
+      {
+        "tr": "Hadi pizza sipariş edelim.",
+        "en": "Let's order a pizza."
+      },
+      {
+        "tr": "Hadi yeniden başlayalım.",
+        "en": "Let's start again."
+      }
+    ]
   },
   "How much is": {
+    "ozet": "“How much is”, “… ne kadar?” demektir; bir şeyin fiyatını sorar.",
     "anlam": "Bir şeyin fiyatını sorar: *How much is this jacket?* (bu ceket ne kadar?).",
+    "formul": "*How much is* + tekil şey? / *How much are* + çoğul şey?",
     "kullanim": "Tekil şey için *is*, çoğul için *are* kullanılır: *How much are these shoes?* Cevap: *It's 20 lira* ya da *They're 50 euros*.",
+    "zaman": "Mağazada, pazarda, kafede ya da taksi ücretini sorarken kullanılır. Kibar olmak için başına *Excuse me* eklenir.",
     "hata": "Türkçe söz dizimi yüzünden *How much it is?* denir. Soruda *is* özneden önce gelir: *How much is it?* Ayrıca araya *money* koymak gereksizdir.",
     "fark": {
       "kalip": "How much",
       "metin": "*How much* tek başına miktar da sorar: *How much water do you drink?* *How much is…?* ise neredeyse her zaman fiyat sorusudur."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bu şapka ne kadar?",
+        "en": "How much is this hat?"
+      },
+      {
+        "tr": "Bu çanta ne kadar?",
+        "en": "How much is this bag?"
+      },
+      {
+        "tr": "Bir kahve ne kadar?",
+        "en": "How much is a coffee?"
+      }
+    ]
   },
   "Yesterday I": {
+    "ozet": "“Yesterday I”, “dün …dım” demektir; geçmişte bitmiş bir olayı anlatır.",
     "anlam": "Geçmişte bitmiş bir olayı anlatır: *Yesterday I watched a film* (dün film izledim).",
+    "formul": "*Yesterday I* + fiilin geçmiş hali (*-ed* ya da düzensiz)",
     "kullanim": "Düzenli fiiller *-ed* alır (*worked*, *visited*). Düzensiz fiiller ayrı ezberlenir: *went*, *ate*, *saw*. *Yesterday* cümlenin başında da sonunda da durabilir.",
+    "zaman": "Dün ne yaptığını anlatırken, günlük yazarken ya da bir olayı aktarırken kullanılır. Aynı yapı *last week*, *two days ago* gibi geçmiş zaman sözleriyle de kurulur.",
     "hata": "Zaman zarfı geçmişi gösteriyor diye fiil çekimsiz bırakılır: *Yesterday I go* yanlış. Düzensiz fiile *-ed* eklemek de sık görülür: *goed*, *eated*.",
     "fark": {
       "kalip": "I have already",
       "metin": "Zamanı belli geçmişte past simple kullanılır. Zaman söylenmiyor, önemli olan sonuçsa present perfect gelir: *I have already cleaned my room*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Dün parkta koştum.",
+        "en": "Yesterday I ran in the park."
+      },
+      {
+        "tr": "Dün eski bir arkadaşımla karşılaştım.",
+        "en": "Yesterday I met an old friend."
+      },
+      {
+        "tr": "Dün bir kek yaptım.",
+        "en": "Yesterday I made a cake."
+      }
+    ]
   },
   "I didn't": {
+    "ozet": "“I didn't”, “…medim” demektir; geçmişte bir şeyi yapmadığını söyler.",
     "anlam": "Geçmişte bir şeyi yapmadığını söyler: *I didn't see you* (seni görmedim).",
+    "formul": "*I didn't* + yalın fiil",
     "kullanim": "*didn't* + YALIN fiil gelir. Geçmiş bilgisi *didn't* üzerindedir, ana fiil değişmez: *I didn't go*.",
+    "zaman": "Geçmişte yapmadığın bir şeyi söylerken, bir suçlamayı reddederken ya da özür dilerken kullanılır. Resmî yazıda *did not* açık yazılır.",
     "hata": "Fiil iki kez geçmişe çekilir: *I didn't went*, *I didn't saw*. *Didn't*'ten sonra fiil her zaman yalın kalır.",
     "fark": {
       "kalip": "I was",
       "metin": "Cümlede fiil yoksa (sıfat ya da yer varsa) olumsuzu *wasn't* olur: *I wasn't at home*. Fiil varsa *didn't*: *I didn't go home*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Dün televizyon izlemedim.",
+        "en": "I didn't watch TV yesterday."
+      },
+      {
+        "tr": "Kahvaltı yapmadım.",
+        "en": "I didn't have breakfast."
+      },
+      {
+        "tr": "Seni duymadım.",
+        "en": "I didn't hear you."
+      }
+    ]
   },
   "I was": {
+    "ozet": "“I was”, “…dım” demektir; geçmişteki durumu, duyguyu ya da yeri anlatır.",
     "anlam": "*be* fiilinin geçmişidir; geçmişteki durumu, yeri ya da mesleği anlatır: *I was very tired* (çok yorgundum).",
+    "formul": "*I/he/she/it was*, *you/we/they were* + isim / sıfat / yer",
     "kullanim": "*I/he/she/it* ile *was*, *you/we/they* ile *were* gelir. Olumsuzu *wasn't*: *I wasn't at work*.",
+    "zaman": "Geçmişteki bir durumu, duyguyu ya da bulunduğun yeri anlatırken kullanılır. *Where were you?* sorusuna verilen en doğal cevaptır.",
     "hata": "*was* ile fiili yan yana koymak: *I was go to the cinema* yanlış. Ya *I went* (gittim) ya da *I was going* (gidiyordum) denir. *You was* de yanlış.",
     "fark": {
       "kalip": "I was cooking when",
       "metin": "*was* + *-ing* geçmişte süren bir eylemi anlatır: *I was cooking when you called* (sen aradığında yemek yapıyordum)."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Dün hastaydım.",
+        "en": "I was sick yesterday."
+      },
+      {
+        "tr": "Çocukken utangaçtım.",
+        "en": "I was shy as a child."
+      },
+      {
+        "tr": "Geçen hafta Ankara'daydım.",
+        "en": "I was in Ankara last week."
+      }
+    ]
   },
   "Did you": {
+    "ozet": "“Did you”, “…dın mı?” demektir; geçmişte bir şey yapıp yapmadığını sorar.",
     "anlam": "Geçmişte bir şey yapıp yapmadığını sorar: *Did you sleep well?* (iyi uyudun mu?).",
+    "formul": "*Did you* + yalın fiil …?",
     "kullanim": "*Did* + özne + yalın fiil gelir. Kısa cevap *Yes, I did* ya da *No, I didn't*.",
+    "zaman": "Birinin geçmişte bir şey yapıp yapmadığını sorarken kullanılır. Sohbeti başlatmak için de iyidir: *Did you have a nice weekend?*",
     "hata": "Fiil yine geçmişe çekilir: *Did you saw the match?* yanlış. Soruda geçmiş bilgisini *did* taşır, fiil yalın kalır.",
     "fark": {
       "kalip": "Were you",
       "metin": "Fiil yoksa soru *Were you* ile kurulur: *Were you at home?* Fiil varsa *Did you*: *Did you stay at home?*"
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Ödevini bitirdin mi?",
+        "en": "Did you finish your homework?"
+      },
+      {
+        "tr": "Mesajımı aldın mı?",
+        "en": "Did you get my message?"
+      },
+      {
+        "tr": "Işıkları kapattın mı?",
+        "en": "Did you turn off the lights?"
+      }
+    ]
   },
   "I used to": {
+    "ozet": "“I used to”, “eskiden …ırdım” demektir; artık olmayan bir alışkanlığı ya da durumu anlatır.",
     "anlam": "Eskiden olan ama artık olmayan bir alışkanlığı ya da durumu anlatır: *I used to smoke* (eskiden sigara içerdim).",
+    "formul": "*used to* + yalın fiil (olumsuzu *didn't use to*)",
     "kullanim": "*used to* + yalın fiil gelir. Olumsuzu *didn't use to*, sorusu *Did you use to…?*: bu ikisinde *d* yazılmaz.",
+    "zaman": "Çocukluğunu, eski alışkanlıklarını ya da bir yerin eski halini anlatırken kullanılır. Anılardan söz ederken sohbette çok doğal durur.",
     "hata": "Bugünkü alışkanlık için kullanılır: *I use to drink tea every morning* yanlış; bugün için *I usually drink tea*. Bu kalıp yalnız geçmişi anlatır.",
     "fark": {
       "kalip": "I am used to",
       "metin": "*I am used to* + isim ya da *-ing* “alışkınım” demektir: *I am used to working late*. *I used to work late* ise “eskiden geç saate kadar çalışırdım”."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Eskiden gözlük takardım.",
+        "en": "I used to wear glasses."
+      },
+      {
+        "tr": "Eskiden köyde yaşardım.",
+        "en": "I used to live in a village."
+      },
+      {
+        "tr": "Eskiden çok kitap okurdum.",
+        "en": "I used to read a lot of books."
+      }
+    ]
   },
   "Could you": {
+    "ozet": "“Could you”, kibarca “…ebilir misiniz?” demektir; bir rica yapar.",
     "anlam": "Kibar bir rica yapar: *Could you say that again?* (bunu tekrar söyleyebilir misiniz?).",
+    "formul": "*Could you* + yalın fiil (+ *please*)?",
     "kullanim": "*Could you* + yalın fiil gelir; *please* başta ya da sonda durabilir. Burada *could* geçmiş anlamı taşımaz. Cevap: *Sure*, *Of course* ya da *Sorry, I can't*.",
+    "zaman": "Tanımadığın birinden, iş yerinde ya da bir görevliden bir şey rica ederken kullanılır. *Can you…?*'dan daha kibardır; e-postalarda da sık geçer.",
     "hata": "Ricaya *Yes, I could* diye cevap verilir; bu “yapabilirdim” gibi duyulur. Rica cevabında *Sure* ya da *Yes, of course* denir.",
     "fark": {
       "kalip": "Would you mind",
       "metin": "Daha da kibarı *Would you mind* + *-ing*: *Would you mind opening the window?* Bunun cevabı tersine işler: *No, not at all* “sorun değil, açarım” demektir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Pencereyi açabilir misiniz?",
+        "en": "Could you open the window?"
+      },
+      {
+        "tr": "Bana yardım edebilir misin?",
+        "en": "Could you help me?"
+      },
+      {
+        "tr": "Daha yavaş konuşabilir misiniz?",
+        "en": "Could you speak more slowly?"
+      }
+    ]
   },
   "I was cooking when": {
+    "ozet": "“I was cooking when”, “… olduğunda …yordum” demektir; süren bir işin ortasında olan olayı anlatır.",
     "anlam": "Geçmişte süren bir işin ortasında başka bir şeyin olduğunu anlatır: *I was cooking when the phone rang* (telefon çaldığında yemek yapıyordum).",
+    "formul": "*was/were* + *-ing* … *when* + geçmiş zaman",
     "kullanim": "Uzun süren eylem *was/were* + *-ing*, araya giren kısa olay past simple olur. Sıra değişebilir: *When the phone rang, I was cooking*.",
+    "zaman": "Bir hikâye anlatırken ya da bir olayın hangi anda olduğunu söylerken kullanılır. Kaza, sürpriz ya da beklenmedik bir telefon gibi anıları aktarırken çok işe yarar.",
     "hata": "İki taraf da past simple yapılınca anlam değişir: *I cooked when you called* “sen arayınca yemek yaptım” demektir, yani olaylar art arda gelir.",
     "fark": {
       "kalip": "While I was driving",
       "metin": "*While* genellikle süren eylemin önüne gelir: *While I was driving, it started to rain*. *When* ise kısa olayın önüne."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Elektrik kesildiğinde ders çalışıyordum.",
+        "en": "I was studying when the power went out."
+      },
+      {
+        "tr": "Arkadaşım geldiğinde uyuyordum.",
+        "en": "I was sleeping when my friend arrived."
+      },
+      {
+        "tr": "Onu gördüğümde otobüs bekliyordum.",
+        "en": "I was waiting for the bus when I saw him."
+      }
+    ]
   },
   "My brother is older than": {
+    "ozet": "“older than”, “…den daha büyük” demektir; iki şeyi karşılaştıran yapı sıfat + -er + than ile kurulur.",
     "anlam": "İki şeyi karşılaştırır: *My brother is older than me* (erkek kardeşim benden büyük).",
+    "formul": "sıfat + *-er* + *than* (uzun sıfatta *more* + sıfat + *than*)",
     "kullanim": "Kısa sıfatlar *-er* alır (*older*, *taller*, *bigger*), ardından *than* gelir. *than*'dan sonra *me*, *him* ya da *I am* kullanılabilir.",
+    "zaman": "İnsanları, şehirleri, ürünleri ya da fiyatları karşılaştırırken kullanılır. Alışverişte, yol tarifinde ve gündelik sohbette çok sık geçer.",
     "hata": "Türkçedeki “-den” eki *from* diye çevrilir: *older from me* yanlış, *older than me* doğru. *more older* gibi çift karşılaştırma da hatalıdır.",
     "fark": {
       "kalip": "Life in the city is more expensive than",
       "metin": "Uzun sıfatlar *-er* almaz, önlerine *more* gelir: *more expensive than*, *more interesting than*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Kız kardeşim benden kısa.",
+        "en": "My sister is shorter than me."
+      },
+      {
+        "tr": "Bu araba benimkinden hızlı.",
+        "en": "This car is faster than mine."
+      },
+      {
+        "tr": "Bugün dünden daha soğuk.",
+        "en": "Today is colder than yesterday."
+      }
+    ]
   },
   "This is the best": {
+    "ozet": "“This is the best”, “bu, en iyi …” demektir; bir şeyin en iyisi olduğunu söyler.",
     "anlam": "Bir şeyin en iyisi olduğunu söyler: *This is the best day of my life* (bu, hayatımın en güzel günü).",
+    "formul": "*the* + *best* (ya da sıfat + *-est*) + isim",
     "kullanim": "*the* + *best* + isim gelir. Ardından *in* (*in town*), *of* (*of the year*) ya da *I have ever* gelebilir. *good → better → the best*.",
+    "zaman": "Övgü yaparken, bir yeri ya da ürünü önerirken ve deneyimini anlatırken kullanılır. Restoran yorumlarında ve reklamlarda çok sık görülür.",
     "hata": "*the* unutulur: *This is best coffee* yanlış. *the most good* ya da *the goodest* da yanlış; *good*'un üstünlük hâli düzensizdir.",
     "fark": {
       "kalip": "It was the worst",
       "metin": "*bad*'in üstünlük hâli de düzensizdir: *bad → worse → the worst*: *It was the worst day of my life*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bu, şehirdeki en iyi kafe.",
+        "en": "This is the best cafe in the city."
+      },
+      {
+        "tr": "Bu, okuduğum en iyi kitap.",
+        "en": "This is the best book I have ever read."
+      },
+      {
+        "tr": "Bu, en iyi fikir.",
+        "en": "This is the best idea."
+      }
+    ]
   },
   "He is not as tall as": {
+    "ozet": "“not as tall as”, “… kadar uzun değil” demektir; iki şeyin eşit olmadığını söyler.",
     "anlam": "İki şeyin eşit olmadığını söyler: *He is not as tall as his father* (o, babası kadar uzun değil).",
+    "formul": "*not as* + sıfat + *as*",
     "kullanim": "*not as* + sıfat + *as* gelir; sıfat yalın kalır. Olumlusu eşitlik bildirir: *He is as tall as me* (benim kadar uzun).",
+    "zaman": "İki şeyi kırıcı olmadan karşılaştırırken kullanılır; *shorter than* demekten daha nazik bir yoldur. Hem sohbette hem yazıda yaygındır.",
     "hata": "Sıfata *-er* eklenir ya da ikinci *as* yerine *than* gelir: *not as taller as*, *not as tall than*. İki tarafta da *as* olmalı.",
     "fark": {
       "kalip": "My brother is older than",
       "metin": "*He is shorter than his father* aynı bilgiyi verir. *not as tall as* daha yumuşak, kibar bir söyleyiştir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Bu oda diğeri kadar büyük değil.",
+        "en": "This room is not as big as the other one."
+      },
+      {
+        "tr": "Ben kardeşim kadar hızlı değilim.",
+        "en": "I am not as fast as my brother."
+      },
+      {
+        "tr": "Hava dün kadar sıcak değil.",
+        "en": "It is not as hot as yesterday."
+      }
+    ]
   },
   "This box is too heavy to": {
+    "ozet": "“too heavy to”, “…amayacak kadar ağır” demektir; fazlalık yüzünden yapılamayan bir işi anlatır.",
     "anlam": "Bir şeyin fazla olduğu için bir işin yapılamadığını söyler: *This box is too heavy to carry* (bu kutu taşınamayacak kadar ağır).",
+    "formul": "*too* + sıfat + *to* + yalın fiil",
     "kullanim": "*too* + sıfat + *to* + fiil gelir. Kişiyi eklemek için *for*: *too heavy for me to carry*.",
+    "zaman": "Bir işin neden yapılamadığını açıklarken kullanılır: çok pahalı, çok geç, çok yorgun. Şikâyet ederken ve bahane gösterirken sohbette sık duyulur.",
     "hata": "*too* “çok” sanılıp övgüde kullanılır: *This cake is too good* kulağa olumsuz gelir; övgü için *very good*. Bir de fiilden sonra *it* eklenir: *too heavy to carry it* yanlış.",
     "fark": {
       "kalip": "I am not old enough to",
       "metin": "*enough* yeterlilik bildirir ve sıfattan sonra gelir. Aynı durumu iki türlü söyleyebilirsin: *too young to drive* = *not old enough to drive*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Çay içilemeyecek kadar sıcak.",
+        "en": "The tea is too hot to drink."
+      },
+      {
+        "tr": "Dışarı çıkamayacak kadar yorgunum.",
+        "en": "I am too tired to go out."
+      },
+      {
+        "tr": "Bu ceket alınamayacak kadar pahalı.",
+        "en": "This jacket is too expensive to buy."
+      }
+    ]
   },
   "I am not old enough to": {
+    "ozet": "“not old enough to”, “…ecek yaşta değil” demektir; bir şey için yeterli olmadığını söyler.",
     "anlam": "Bir şey için yeterli olmadığını söyler: *I am not old enough to drive* (araba kullanacak yaşta değilim).",
+    "formul": "sıfat + *enough* + *to* + yalın fiil",
     "kullanim": "Sıfat + *enough* + *to* + fiil gelir; *enough* sıfattan SONRA durur. İsimle ise önce gelir: *enough money*.",
+    "zaman": "Yaş, boy, para ya da zaman gibi bir şeyin yetip yetmediğini söylerken kullanılır. Kurallar ve sınırlar konuşulurken sık geçer.",
     "hata": "Sıra karıştırılır: *I am not enough old* yanlış. “O yaşta değilim” cümlesi kelime kelime çevrilip *I am not in the age to* gibi yapılar kurulur.",
     "fark": {
       "kalip": "This box is too heavy to",
       "metin": "Fazlalığı anlatmak için *too* kullanılır: *I am too young to drive*. Anlam aynıdır, bakış açısı terstir."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Ehliyet alacak yaşta değilim.",
+        "en": "I am not old enough to get a driving licence."
+      },
+      {
+        "tr": "Rafa ulaşacak kadar uzun değilim.",
+        "en": "I am not tall enough to reach the shelf."
+      },
+      {
+        "tr": "O, bu işi yapacak kadar deneyimli.",
+        "en": "She is experienced enough to do this job."
+      }
+    ]
   },
   "If it rains tomorrow": {
+    "ozet": "“If it rains tomorrow”, “yarın yağmur yağarsa” gibi mümkün bir koşulu ve sonucunu anlatır.",
     "anlam": "Olması mümkün bir koşulu ve sonucunu anlatır: *If it rains tomorrow, we will stay at home* (yarın yağmur yağarsa evde kalacağız).",
+    "formul": "*If* + present simple, *will* + yalın fiil",
     "kullanim": "*if* tarafında present simple (*rains*), sonuç tarafında *will*, *can* ya da emir gelir. *if* başta ise iki taraf arasına virgül konur.",
+    "zaman": "Planları bir koşula bağlarken, uyarı yaparken ya da bir sonucu tahmin ederken kullanılır. Gündelik konuşmada ve iş planlarında en çok kullanılan koşul yapısıdır.",
     "hata": "Türkçedeki “yağacaksa” etkisiyle *if* tarafına *will* konur: *If it will rain tomorrow* yanlış. Gelecekten söz edilse de *if*'ten sonra present simple gelir.",
     "fark": {
       "kalip": "If I had more money I would",
       "metin": "Gerçek dışı ya da hayali bir durum için *if* + geçmiş zaman + *would*: *If I had more money, I would travel*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Erken gelirsen birlikte yürürüz.",
+        "en": "If you come early, we will walk together."
+      },
+      {
+        "tr": "Yarın hava güzel olursa denize gideceğiz.",
+        "en": "If the weather is nice tomorrow, we will go to the beach."
+      },
+      {
+        "tr": "Acele etmezsek treni kaçıracağız.",
+        "en": "If we don't hurry, we will miss the train."
+      }
+    ]
   },
   "I am good at": {
+    "ozet": "“I am good at”, “…de iyiyim” demektir; bir konuda becerikli olduğunu söyler.",
     "anlam": "Bir şeyde becerikli olduğunu söyler: *I am good at maths* (matematikte iyiyim).",
+    "formul": "*good at* + isim / *-ing*'li fiil",
     "kullanim": "*at* + isim ya da *-ing* gelir: *good at cooking*. Olumsuzu *not very good at*, kötüysen *bad at*.",
+    "zaman": "İş görüşmesinde, özgeçmişte ya da kendini tanıtırken güçlü yanlarını anlatmak için kullanılır. Başkasını övmek için de söylenir: *You are good at this!*",
     "hata": "Türkçedeki “-de” eki *in* diye çevrilir: *good in maths*. Ya da fiil yalın bırakılır: *good at cook*. Doğrusu *good at cooking*.",
     "fark": {
       "kalip": "I am interested in",
       "metin": "Beceri *at* ile, ilgi *in* ile söylenir: *good at drawing* ama *interested in art*."
-    }
+    },
+    "alistirma": [
+      {
+        "tr": "Şarkı söylemekte iyiyim.",
+        "en": "I am good at singing."
+      },
+      {
+        "tr": "Satrançta iyiyim.",
+        "en": "I am good at chess."
+      },
+      {
+        "tr": "İsimleri hatırlamakta iyi değilim.",
+        "en": "I am not good at remembering names."
+      }
+    ]
   },
   "I am interested in": {
     "anlam": "Bir konuyla ilgilendiğini söyler: *I am interested in history* (tarihle ilgileniyorum).",
