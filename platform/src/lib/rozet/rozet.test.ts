@@ -24,8 +24,8 @@ function rastgele(tohum: number) {
 }
 
 describe("rozet kuralları kitaplıkla birebir aynı", () => {
-  it("50 rozet, 5'i kademeli", () => {
-    expect(ROZETLER).toHaveLength(50);
+  it("51 rozet, 5'i kademeli", () => {
+    expect(ROZETLER).toHaveLength(51);
     expect(ROZETLER.filter((b) => b.stages)).toHaveLength(5);
   });
 
@@ -37,6 +37,8 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
       "2026-12-25",
       "2026-12-31",
       "2027-01-01",
+      "2027-01-31",
+      "2027-02-01",
       "2027-02-14",
       "2027-03-10",
       "2027-05-01",
@@ -61,7 +63,10 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
         monthActiveDays: n(31),
         monthXp: n(6000),
         monthFlowers: n(15),
-        activeDates: Array.from({ length: n(8) }, (_, j) => `${today.slice(0, 4)}-12-${25 + j}`),
+        activeDates: [
+          ...Array.from({ length: n(8) }, (_, j) => `${today.slice(0, 4)}-12-${25 + j}`),
+          ...Array.from({ length: n(9) }, (_, j) => `2027-01-${String(20 + j).padStart(2, "0")}`),
+        ],
         returnGapDays: n(10),
         weekRankFinal: n(8),
         weekPlayers: n(10),
@@ -72,6 +77,17 @@ describe("rozet kuralları kitaplıkla birebir aynı", () => {
       for (const ne of [undefined, "ders_sonu", "pazartesi"] as const)
         expect(rozetleriDenetle(v, ne)).toEqual(kitaplik.checkBadges(v, ne ? { when: ne } : undefined));
     }
+  });
+
+  it("Kurucu Bahçıvan: 31 Ocak 2027'ye kadar 7 farklı gün; tarih geçince kazanılamaz", () => {
+    const gunler = (n: number) => Array.from({ length: n }, (_, i) => `2027-01-${String(10 + i).padStart(2, "0")}`);
+    const k = (today: string, activeDates: string[]) =>
+      rozetleriDenetle({ today, activeDates }, "ders_sonu").includes("kurucu-bahcivan");
+    expect(k("2027-01-16", gunler(7))).toBe(true);
+    expect(k("2027-01-15", gunler(6))).toBe(false);
+    expect(k("2027-01-31", [...gunler(6), "2027-01-31"])).toBe(true);
+    expect(k("2027-02-01", [...gunler(6), "2027-02-01"])).toBe(false);
+    expect(k("2027-02-05", gunler(10))).toBe(false);
   });
 
   it("özel günler: 12 Aralık doğum günü, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos", () => {

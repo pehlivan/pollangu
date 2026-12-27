@@ -99,6 +99,11 @@ export function deger(r: Kural, v: RozetVerisi): number | undefined {
     const hi = `${y}-${r.to}`;
     return (v.activeDates ?? []).filter((d) => d >= lo && d <= hi).length;
   }
+  // Kurucu Bahçıvan: `to` (YYYY-AA-GG) gününe kadarki etkin günler; tarih geçince ölçülmez (kazanılamaz).
+  if (r.metric === "activeDaysUntil") {
+    if (!v.today || !r.to || v.today > r.to) return undefined;
+    return (v.activeDates ?? []).filter((d) => d <= r.to!).length;
+  }
   const x = (v as Record<string, unknown>)[r.metric];
   if (r.key) return (x as Record<string, number> | undefined)?.[r.key];
   return x as number | undefined;

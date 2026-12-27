@@ -261,12 +261,21 @@ BADGE_ICON['butun-bahce'] = ('h', '<clipPath id="d"><circle cx="100" cy="100" r=
     + '<path d="M50 132 H150 M58 124 V140 M74 124 V140 M90 124 V140 M106 124 V140 M122 124 V140 M138 124 V140" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>'
     + mini(98, 118, 9) + mini(150, 116, 8, 'h') + '</g>', '450')
 
+BADGE_ICON['kurucu-bahcivan'] = ('h', '<path d="M54 128 Q100 112 146 128 V140 H54 Z" fill="url(#soil)"/>'
+    + '<path d="M74 92 H112 L108 126 H78 Z" fill="url(#td)"/><path d="M112 98 L134 82" stroke="#12B3AE" stroke-width="6" stroke-linecap="round"/>'
+    + '<path d="M131 78 L140 74 L138 86 Z" fill="#12B3AE"/><path d="M76 98 Q62 104 70 116" stroke="#12B3AE" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="84" cy="106" rx="3" ry="8" fill="#FFFFFF" fill-opacity="0.5"/>'
+    + drop(142, 98, 0.2) + drop(136, 108, 0.16)
+    + stem_line(122, 128, 122, 110) + leaf(115, 118, 7, 3.5, -30) + mini(122, 104, 13)
+    + sparkle(66, 72, 6, '#FFD23F') + sparkle(136, 62, 5, '#EB668E'), 'KURUCU')
+
 BADGES = [  # anahtar, ad, bölüm
  ('ilk-isik', 'İlk Işık', 'İlk gün'), ('ilk-cicek', 'İlk Çiçek', 'İlk gün'), ('gunun-buketi', 'Günün Buketi', 'İlk gün'),
  ('ilk-damlalar', 'İlk Damlalar', 'Sulama serisi'), ('yagmur-haftasi', 'Yağmur Haftası', 'Sulama serisi'), ('yedi-gunluk-hasat', 'Yedi Günlük Hasat', 'Sulama serisi'),
  ('bereketli-ay', 'Bereketli Ay', 'Sulama serisi'), ('akan-nehir', 'Akan Nehir', 'Sulama serisi'), ('bitmeyen-kaynak', 'Bitmeyen Kaynak', 'Sulama serisi'),
  ('yeniden-filizlen', 'Yeniden Filizlen', 'Sulama serisi'),
  ('ilk-buket', 'İlk Buket', 'Açılan çiçek'), ('cicek-tarhi', 'Çiçek Tarhı', 'Açılan çiçek'), ('butun-bahce', 'Bütün Bahçe', 'Açılan çiçek'),
+ ('kurucu-bahcivan', 'Kurucu Bahçıvan', 'Kurucular'),
 ]
 def badge(key):
     col, icon, num = BADGE_ICON[key]

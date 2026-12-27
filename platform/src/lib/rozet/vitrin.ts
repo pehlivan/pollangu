@@ -24,7 +24,9 @@ export type VitrinOgesi = {
 export type VitrinGrubu = { ad: string; ogeler: VitrinOgesi[] };
 
 /** Rozet vitrinde görünür mü: tarihi belirlenmemiş doğum günü gizli; ay rozetleri yalnız o ay (ya da kazanıldıysa). */
-function gorunur(b: Rozet, ay: number, kazanildi: boolean): boolean {
+function gorunur(b: Rozet, ay: number, kazanildi: boolean, bugun: string): boolean {
+  // Süresi dolmuş tek seferlik rozet (Kurucu Bahçıvan) kazanılmadıysa gösterilmez.
+  if (b.rule.metric === "activeDaysUntil" && b.rule.to && bugun > b.rule.to && !kazanildi) return false;
   if (b.rule.window?.config && !ROZET_AYARI[b.rule.window.config]) return false;
   if (b.month && b.month !== ay && !kazanildi) return false;
   return true;
@@ -86,7 +88,7 @@ export function rozetVitrini(kayit: RozetKaydi | undefined, v: RozetVerisi, dil:
         ilerleme: sayilir && !tarih ? { simdi: Math.min(x, b.rule.value), hedef: b.rule.value } : undefined,
       };
     }
-    if (!gorunur(b, ay, oge.sayi > 0)) continue;
+    if (!gorunur(b, ay, oge.sayi > 0, v.today)) continue;
     const g = gruplar.get(b.group) ?? [];
     g.push(oge);
     gruplar.set(b.group, g);
