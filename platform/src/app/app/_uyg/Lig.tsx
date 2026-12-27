@@ -2,7 +2,7 @@
 
 import { tx } from "@/lib/arayuz/dil";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { PaketIskeleti } from "@/lib/icerik/sema";
 import type { Kayit } from "@/lib/uygulama/kayit";
 import { gunNo } from "@/lib/ogrenme/gunluk";
@@ -20,6 +20,7 @@ import {
   type LigTuru,
   type LigSatiri,
 } from "@/lib/lig/lig";
+import { KADEME_ADI, type Kademe } from "@/lib/lig/kademe";
 import type { OturumOzeti } from "@/app/giris/eylemler";
 import { Avatar, AvatarGovde } from "./Avatar";
 import { ligAyarla } from "./depo";
@@ -45,6 +46,7 @@ const DURAK: [number, number][] = [
   [294, 200],
 ];
 const MADALYA = ["#ffcc4d", "#cfd8dc", "#e9a46a"];
+const KADEME_SIMGE: Record<Kademe, string> = { papatya: "🌼", lale: "🌷", gul: "🌹", orkide: "🌺", lotus: "🪷" };
 
 /** Kullanıcının kendi (yerel, en güncel) değerleri. */
 export function benimDegerlerim(paket: PaketIskeleti, kayit: Kayit): Record<LigTuru, number> {
@@ -92,8 +94,11 @@ export function Lig({
     avatar: benimAvatarim(kayit),
     deger: gizli ? 0 : degerim,
   };
-  const tablo = cevap?.veri[tur] ?? { ilk: [], degerler: [] };
-  const y = kendiniYerlestir(tablo, ben, cevap?.ben?.deger?.[tur]);
+  // Kademeli lig: "Bu hafta" sekmesi kullanıcının grubunu gösterir (girişli ve görünürse).
+  const kademe = tur === "hafta" && !gizli ? (cevap?.kademe ?? null) : null;
+  const tablo = kademe ? kademe.grup : (cevap?.veri[tur] ?? { ilk: [], degerler: [] });
+  const y = kendiniYerlestir(tablo, ben, cevap?.ben?.deger?.[tur], kademe ? Infinity : undefined);
+  const yukselen = kademe?.yukselen ?? 0;
   const kalan = yenilenmeyeKalan(gunNo(new Date()));
 
   return (
@@ -121,6 +126,20 @@ export function Lig({
           </button>
         ))}
       </div>
+      {kademe && (
+        <p className="lig-kademe" data-testid="lig-kademe">
+          <b>
+            {KADEME_SIMGE[kademe.kademe]} {tx(KADEME_ADI[kademe.kademe])}
+          </b>{" "}
+          · {tx("{n} kişi", { n: y.toplam })}
+          {kademe.degisim === "yukseldi" && <span className="lig-kademe-degisim">{tx("Bu hafta yükseldin! 🎉")}</span>}
+          {kademe.degisim === "dustu" && (
+            <span className="lig-kademe-degisim">
+              {tx("Bu hafta bir alt lige indin; ilk sıralara girersen geri çıkarsın.")}
+            </span>
+          )}
+        </p>
+      )}
       <p className="lig-not">
         {tur === "hafta"
           ? tx("Her pazartesi sıfırlanır · yenilenmeye {kalan} gün", { kalan })
@@ -133,17 +152,29 @@ export function Lig({
         <Dag satirlar={y.ilk} birim={tx(t.birim)} yukleniyor={cevap === undefined} />
         <div className="lig-sag">
           <ol className="lig-liste" data-testid="lig-liste">
-            {y.ilk.map((s) => (
-              <li key={s.uid} className={s.ben ? "ben" : ""}>
-                <span className="sira" style={s.no <= 3 ? { background: MADALYA[s.no - 1] } : undefined}>
-                  {s.no}
-                </span>
-                <Avatar id={s.avatar} boyut={34} hareketli={false} />
-                <span className="ad">{s.ben ? tx("{ad} (sen)", { ad: s.ad }) : s.ad}</span>
-                <b>
-                  {s.deger} <small>{tx(t.birim)}</small>
-                </b>
-              </li>
+            {y.ilk.map((s, i) => (
+              <Fragment key={s.uid}>
+                {yukselen > 0 && i === y.ilk.length - yukselen && i >= yukselen && (
+                  <li className="lig-cizgi asagi" data-testid="lig-cizgi-asagi">
+                    {tx("↓ Son {n} kişi bir alt lige iner", { n: yukselen })}
+                  </li>
+                )}
+                <li className={s.ben ? "ben" : ""}>
+                  <span className="sira" style={s.no <= 3 ? { background: MADALYA[s.no - 1] } : undefined}>
+                    {s.no}
+                  </span>
+                  <Avatar id={s.avatar} boyut={34} hareketli={false} />
+                  <span className="ad">{s.ben ? tx("{ad} (sen)", { ad: s.ad }) : s.ad}</span>
+                  <b>
+                    {s.deger} <small>{tx(t.birim)}</small>
+                  </b>
+                </li>
+                {yukselen > 0 && i === yukselen - 1 && y.ilk.length > yukselen && (
+                  <li className="lig-cizgi yukari" data-testid="lig-cizgi-yukari">
+                    {tx("↑ İlk {n} kişi bir üst lige çıkar", { n: yukselen })}
+                  </li>
+                )}
+              </Fragment>
             ))}
             {!y.ilk.length && cevap !== undefined && <li className="bos">{tx("Henüz kimse yok. İlk sen ol!")}</li>}
           </ol>

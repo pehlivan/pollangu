@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "26 Aralık 2026";
+const GUNCELLEME = "27 Aralık 2026";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
 
@@ -103,7 +103,8 @@ export default function GizlilikSayfasi() {
             YDS ve TOEFL ilerlemen, TOEFL geri bildiriminden dönen tahmini bant aralığı ve günlük beceri sayaçların.
           </li>
           <li>
-            <b>Lig ayarların:</b> seçtiğin avatar ve sıralamada görünüp görünmeme tercihin.
+            <b>Lig ayarların:</b> seçtiğin avatar, sıralamada görünüp görünmeme tercihin ve haftalık lig kademen (ör.
+            Lale Ligi).
           </li>
           <li>
             <b>Bildirim kaydı (yalnız sitede bildirimleri açarsan):</b> tarayıcına bildirim gönderebilmek için cihaz
@@ -156,7 +157,9 @@ export default function GizlilikSayfasi() {
         <p>
           Lig&apos;de başka öğrenciler yalnız adını (ilk adın ve soyadının baş harfi), avatarını, haftalık XP&apos;ni,
           serini ve çiçek sayını görebilir. E-posta adresin hiçbir zaman gösterilmez. Hesap açtığında sıralamada
-          görünürsün; Lig ayarlarından istediğin an görünmemeyi seçebilirsin.
+          görünürsün; Lig ayarlarından istediğin an görünmemeyi seçebilirsin. Haftalık sıralamada seninle aynı ligdeki
+          bir grup öğrenci listelenir; grubun ilk sıraları her pazartesi bir üst lige çıkar, son sıraları bir alt lige
+          iner. Bunun için hangi ligde olduğun saklanır.
         </p>
 
         <h2>6. Yapay zekâ geri bildirimi (TOEFL Bahçesi)</h2>
