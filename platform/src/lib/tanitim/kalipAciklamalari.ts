@@ -8,7 +8,7 @@ import { KALIP_ADRESLERI } from "./kalipAdresleri";
  * Metinde `*…*` arası hedef dildedir (sayfada `lang` ile gösterilir, İ/I hatası olmasın diye).
  * Açıklaması olmayan kalıp sayfası yalnız paketteki cümleleri gösterir.
  *
- * Zengin sayfa (2026-12-27 pilotu, A1–A2'nin ilk 30 kalıbı): ek olarak `ozet` (meta açıklamasının ilk
+ * Zengin sayfa (2026-12-27: Tohum A1'in hepsi ve A2'nin ilk 10'u): ek olarak `ozet` (meta açıklamasının ilk
  * cümlesi), `formul` (yapı), `zaman` (hangi durumda, günlük/resmî) ve 3 `alistirma` (Türkçe → İngilizce,
  * cevap `<details>` ile açılır). Bunlar varsa başlık "<Kalıp> ne demek? …" olur ve sitemap tarihi
  * `SAYFA_TARIHLERI.kalipZengin`'den gelir.
