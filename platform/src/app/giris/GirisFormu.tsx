@@ -99,6 +99,12 @@ function uygulamaIciOku() {
 }
 const abonelikYok = () => () => {};
 
+/** Yerel eklenti hatasının iletisi, günlük için: e-posta biçimi maskelenir, en fazla 120 harf. */
+const yerelHataIletisi = (e: unknown) =>
+  String((e as { message?: string } | null)?.message ?? e ?? "")
+    .replace(/[^\s@]+@[^\s@]+/g, "[e-posta]")
+    .slice(0, 120);
+
 const bildir = (kod: string) => void girisHatasiBildir(kod, tarayiciTuru()).catch(() => {});
 
 /** Doğrulama bağlantısı tıklanınca kullanıcı giriş sayfasına döner. */
@@ -210,7 +216,10 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
           await signInWithRedirect(firebaseAuth(), googleSaglayici());
           return;
         }
-        if (kod !== "auth/popup-closed-by-user") bildir(kod);
+        // Uygulamadaki yerel Google girişi çoğu zaman kodsuz düşer: nedeni görebilmek için iletinin
+        // başı da yazılır (hesap/kişisel veri içermez; e-posta biçimi maskelenir).
+        if (google && yerelGiris()) bildir(`yerel:${kod}:${yerelHataIletisi(e)}`);
+        else if (kod !== "auth/popup-closed-by-user") bildir(kod);
         setHata(hataMetni(kod));
       }
     });

@@ -44,8 +44,9 @@ export async function oturumAc(idToken: string): Promise<EylemSonucu> {
  * nedenini görebilmek için. Yalnız hata kodu ve kaba tarayıcı türü yazılır.
  */
 export async function girisHatasiBildir(kod: string, tarayici: string): Promise<void> {
-  const temiz = (s: unknown, n: number) => (typeof s === "string" ? s.replace(/[^\w/.:() -]/g, "").slice(0, n) : "?");
-  console.warn("[giris] istemci hatası:", temiz(kod, 80), "|", temiz(tarayici, 40));
+  const temiz = (s: unknown, n: number) =>
+    typeof s === "string" ? s.replace(/[^\w/.:()[\] -]/g, "").slice(0, n) : "?";
+  console.warn("[giris] istemci hatası:", temiz(kod, 200), "|", temiz(tarayici, 40));
 }
 
 /** Çerezi siler ve kullanıcının tüm oturumlarını (diğer cihazlar dahil) iptal eder. */
