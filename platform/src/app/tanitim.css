@@ -1275,29 +1275,62 @@ a.dil-cip:not(.dil-cip-buyuk):hover {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 .sinav-kart {
-  display: grid;
-  gap: 0.4rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
   height: 100%;
+  overflow: hidden;
   border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
   background: var(--krm);
   padding: 1.4rem 1.5rem;
   color: var(--color-teal-koyu);
+  box-shadow: 0 4px 14px rgb(23 63 74 / 0.08);
   transition:
     transform 0.15s,
     box-shadow 0.15s;
 }
+.sinav-kart::after {
+  content: "";
+  position: absolute;
+  right: -2.5rem;
+  top: -2.5rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.45);
+  pointer-events: none;
+}
+.sinav-bal {
+  background: linear-gradient(160deg, #fff7d6 0%, #ffe680 100%);
+  border-top: 5px solid #ffd23f;
+}
+.sinav-turkuaz {
+  background: linear-gradient(160deg, #e9fbf8 0%, #b8f0ea 100%);
+  border-top: 5px solid #27d6ce;
+}
 a.sinav-kart:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgb(0 0 0 / 0.12);
+  box-shadow: 0 12px 26px rgb(23 63 74 / 0.16);
 }
 .sinav-kart.yakinda {
-  background: rgb(255 255 255 / 0.66);
-  color: #173f4a;
-  align-content: start;
+  background: rgb(255 255 255 / 0.5);
+  border: 2px dashed rgb(23 63 74 / 0.18);
+  box-shadow: none;
+  color: #46636c;
+  justify-content: flex-start;
+}
+.sinav-kart.yakinda::after {
+  display: none;
 }
 .bolum-acik .sinav-kart.yakinda {
-  background: #eef5f5;
-  color: rgb(53 84 106 / 0.75);
+  background: #f3f8f8;
+}
+.sinav-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 .sinav-ad {
   font-family: var(--font-marka);
@@ -1305,20 +1338,56 @@ a.sinav-kart:hover {
   line-height: 1;
   color: var(--color-teal);
 }
+.sinav-bal .sinav-ad {
+  color: #b8730f;
+}
 .sinav-kart.yakinda .sinav-ad {
   color: inherit;
+  opacity: 0.7;
+}
+.sinav-hazir {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-teal-koyu);
+}
+.sinav-hazir::before {
+  content: "● ";
+  color: #27d6ce;
+}
+.sinav-tam {
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.75;
 }
 .sinav-metin {
   font-size: 0.95rem;
 }
+.sinav-beceriler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.sinav-beceriler span {
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.75);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
 .sinav-git {
-  margin-top: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
   font-family: var(--font-marka);
   font-size: 1.2rem;
   color: var(--color-pembe);
 }
 .sinav-rozet {
-  justify-self: start;
+  align-self: flex-start;
   border-radius: 999px;
   border: 1px dashed currentColor;
   padding: 0.1rem 0.7rem;

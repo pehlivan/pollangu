@@ -46,7 +46,8 @@ export const DIL_TANITIMI: Record<string, DilTanitimi> = {
     ],
     sinavlar: [
       "YDS ve YÖKDİL (ÖSYM): Pollangu'da YDS için ayrı kalıp sayfaları var.",
-      "IELTS, TOEFL: Pollangu'da yakında.",
+      "TOEFL (ETS): Pollangu'da TOEFL Bahçesi var; okuma, dinleme, konuşma ve yazma çalışılır.",
+      "IELTS: Pollangu'da yakında.",
     ],
   },
   es: {

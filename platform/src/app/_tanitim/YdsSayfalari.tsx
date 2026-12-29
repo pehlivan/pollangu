@@ -17,6 +17,7 @@ import { Belir } from "./Belir";
 import { AltBilgi, Baslik, Cimen, UstBar } from "./Iskelet";
 import { Kahraman } from "./KalipSayfalari";
 import { ORTAK_OG } from "../paylasim";
+import toeflVerisi from "../../../icerik/toefl/parcalar.json";
 import { YaprakDugme } from "./YaprakDugme";
 import "../tanitim.css";
 
@@ -29,17 +30,37 @@ const YDS_BASLA = "/app?mod=kovan-yds";
 const sayi = (n: number) => n.toLocaleString("tr-TR");
 const EN = { lang: "en" } as const;
 
-type Sinav = { ad: string; href?: string; metin: string };
+type Sinav = {
+  ad: string;
+  tam?: string;
+  href?: string;
+  renk?: "bal" | "turkuaz";
+  metin?: string;
+  beceriler?: string[];
+};
 
-/** Sınavlar: YDS hazır, öbürleri yakında (sayfası yok, bağlantı verilmez). */
+const TOEFL_PARCALARI = toeflVerisi.parcalar;
+const TOEFL_FLOWER = TOEFL_PARCALARI.reduce((t, p) => t + p.flowers.length, 0);
+
+/** Sınavlar: YDS (tanıtım sayfası var) ve TOEFL (uygulamada) hazır; IELTS yakında (bağlantı verilmez). */
 const SINAVLAR: Sinav[] = [
   {
     ad: "YDS",
+    tam: "ÖSYM · Yabancı Dil Sınavı",
     href: "/yds",
+    renk: "bal",
     metin: `${YDS_OZETI.kalip} sınav kalıbı · ${YDS_OZETI.tur} soru türü · ${sayi(YDS_OZETI.soru)} soru · ${YDS_OZETI.kelime} kelime`,
+    beceriler: ["Kelime", "Dil bilgisi", "Okuma"],
   },
-  { ad: "IELTS", metin: "Yakında" },
-  { ad: "TOEFL", metin: "Yakında" },
+  {
+    ad: "TOEFL",
+    tam: "TOEFL iBT tarzı çalışma",
+    href: "/app?mod=kovan-toefl",
+    renk: "turkuaz",
+    metin: `${TOEFL_PARCALARI.length} Parça · ${TOEFL_FLOWER} Flower · akademik ve kampüs metinleri`,
+    beceriler: ["Okuma", "Dinleme", "Konuşma", "Yazma"],
+  },
+  { ad: "IELTS" },
 ];
 
 function SinavKartlari() {
@@ -48,15 +69,25 @@ function SinavKartlari() {
       {SINAVLAR.map((s) => (
         <li key={s.ad}>
           {s.href ? (
-            <Link href={s.href} className="sinav-kart">
-              <span className="sinav-ad">{s.ad}</span>
+            <Link href={s.href} className={`sinav-kart sinav-${s.renk}`}>
+              <span className="sinav-ust">
+                <span className="sinav-ad">{s.ad}</span>
+                <span className="sinav-hazir">Hazır</span>
+              </span>
+              <span className="sinav-tam">{s.tam}</span>
               <span className="sinav-metin">{s.metin}</span>
+              <span className="sinav-beceriler">
+                {s.beceriler?.map((b) => (
+                  <span key={b}>{b}</span>
+                ))}
+              </span>
               <span className="sinav-git">Hazırlan →</span>
             </Link>
           ) : (
             <div className="sinav-kart yakinda" aria-disabled>
               <span className="sinav-ad">{s.ad}</span>
               <span className="sinav-rozet">Yakında</span>
+              <span className="sinav-metin">Hazırlık sürüyor; açılınca burada olacak.</span>
             </div>
           )}
         </li>
@@ -97,8 +128,8 @@ function og(adres: string, baslik: string, aciklama: string): Metadata {
 }
 
 const SINAVLAR_METNI = {
-  baslik: "Sınavlara hazırlan: YDS, IELTS ve TOEFL",
-  aciklama: `Pollangu ile sınavlara kalıplarla hazırlan. YDS: ${YDS_OZETI.kalip} sınav kalıbı, ${YDS_OZETI.tur} soru türü, ${sayi(YDS_OZETI.soru)} soru. IELTS ve TOEFL yakında. Ücretsiz.`,
+  baslik: "Sınavlara hazırlan: YDS, TOEFL ve IELTS",
+  aciklama: `Pollangu ile sınavlara kalıplarla hazırlan. YDS: ${YDS_OZETI.kalip} sınav kalıbı, ${YDS_OZETI.tur} soru türü, ${sayi(YDS_OZETI.soru)} soru. TOEFL: ${TOEFL_PARCALARI.length} Parça, dört beceri. IELTS yakında. Ücretsiz.`,
 };
 
 export const sinavlarMetadata = (): Metadata => og("/sinavlar", SINAVLAR_METNI.baslik, SINAVLAR_METNI.aciklama);

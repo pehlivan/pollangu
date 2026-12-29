@@ -5,15 +5,15 @@
  */
 export const SAYFA_TARIHLERI = {
   /** Tanıtım ana sayfası (`app/page.tsx`). */
-  anaSayfa: "2026-12-26",
+  anaSayfa: "2026-12-29",
   /** 7 dil sayfası (/ingilizce …; `diller.ts`, `DilSayfasi.tsx`). */
-  dilSayfalari: "2026-12-23",
+  dilSayfalari: "2026-12-29",
   /** Kalıp listeleri ve kalıp sayfaları, dil başına (içerik aktarımı ya da sayfa şablonu). */
   kalipSayfalari: { en: "2026-12-23", es: "2026-12-23" } as Record<string, string>,
   /** Zengin kalıp sayfaları (formül, ne zaman, alıştırma; `kalipAciklamalari.ts` `zenginMi`), dil başına. */
   kalipZengin: { en: "2026-12-27" } as Record<string, string>,
   /** /sinavlar, /yds ve YDS kalıp sayfaları (`icerik/yds/`, `YdsSayfalari.tsx`). */
-  yds: "2026-12-24",
+  yds: "2026-12-29",
   /** /gizlilik. */
   gizlilik: "2026-12-27",
 } as const;
