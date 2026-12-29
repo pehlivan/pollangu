@@ -1,11 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("ana sayfa sınav bandı: YDS açık, IELTS ve TOEFL yakında", async ({ page }) => {
+test("ana sayfa sınav bandı: YDS ve TOEFL hazır, IELTS yakında", async ({ page }) => {
   await page.goto("/");
   const bant = page.locator("#sinavlar");
   await expect(bant.getByRole("heading", { name: "Sınavlara Pollangu ile hazırlan" })).toBeVisible();
   await expect(bant.locator('a[href="/yds"]')).toContainText("90 sınav kalıbı");
-  await expect(bant.locator(".sinav-kart.yakinda")).toHaveText([/IELTS\s*Yakında/, /TOEFL\s*Yakında/]);
+  const toefl = bant.locator('a[href="/app?mod=kovan-toefl"]');
+  await expect(toefl).toContainText("10 Parça");
+  await expect(toefl).toContainText("Hazır");
+  await expect(bant.locator(".sinav-kart.yakinda")).toHaveText([/IELTS\s*Yakında/]);
   await bant.getByRole("link", { name: "Tüm sınavlar →" }).click();
   await expect(page).toHaveURL(/\/sinavlar$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sınavlara Pollangu ile hazırlan");
