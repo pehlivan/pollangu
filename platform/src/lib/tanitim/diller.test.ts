@@ -71,6 +71,7 @@ describe("dil sayfası metinleri", () => {
       expect(m.baslik).toContain(d.ad);
       expect(m.baslik.length + " · Pollangu".length).toBeLessThanOrEqual(60);
       expect(m.aciklama).toContain("ücretsiz");
+      expect(m.aciklama.length).toBeGreaterThanOrEqual(150);
       expect(m.aciklama.length).toBeLessThanOrEqual(160);
       expect(m.h1).toBe(`Ücretsiz ${d.ad} öğren`);
       expect(m.sss.length).toBeGreaterThanOrEqual(3);

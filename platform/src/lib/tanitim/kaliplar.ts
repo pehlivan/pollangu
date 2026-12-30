@@ -188,6 +188,14 @@ export type KalipListesi = {
   bolumler: { ad: string; kaliplar: { slug: string; kalip: string }[] }[];
 }[];
 
+/** /<dil>/kaliplar başlığı ve meta açıklaması (açıklama 150–160 karakter hedefi). */
+export function kalipListesiMetni(ad: string, sayi: number) {
+  return {
+    baslik: `${ad} kalıpları: örnek cümleler ve Türkçesi`,
+    aciklama: `${sayi.toLocaleString("tr-TR")} ${ad} kalıbı, A1'den C1'e seviye seviye: her kalıp sekiz örnek cümle ve Türkçe çevirisiyle. Kalıbı seç, örnek cümleleri incele, ücretsiz alıştır.`,
+  };
+}
+
 export function kalipListesi(paket: DersPaketi, sayfalar: KalipSayfasi[]): KalipListesi {
   const slugu = new Map(sayfalar.map((s) => [s.anahtar, s.slug]));
   return paket.seviyeler.map((sv) => {
