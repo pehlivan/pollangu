@@ -7,6 +7,7 @@ import { KALIP_ADRESLERI, KALIP_SAYFALI_DILLER } from "@/lib/tanitim/kalipAdresl
 import {
   kalipKomsulari,
   kalipListesi,
+  kalipListesiMetni,
   kalipSayfalari,
   kalipSayfasiMetni,
   type KalipSayfasi,
@@ -73,16 +74,9 @@ export function kalipSitemap(kod: string, site: string) {
   ];
 }
 
-function listeMetni(ad: string, sayi: number) {
-  return {
-    baslik: `${ad} kalıpları: örnek cümleler ve Türkçesi`,
-    aciklama: `${sayi.toLocaleString("tr-TR")} ${ad} kalıbı, seviye seviye: her kalıp sekiz örnek cümle ve Türkçe çevirisiyle. Ücretsiz alıştır.`,
-  };
-}
-
 export function kalipListesiMetadata(kod: string): Metadata {
   const { dil, sayfalar, listeAdresi } = kalipVerisi(kod);
-  const m = listeMetni(dil.ad, sayfalar.length);
+  const m = kalipListesiMetni(dil.ad, sayfalar.length);
   return {
     title: m.baslik,
     description: m.aciklama,

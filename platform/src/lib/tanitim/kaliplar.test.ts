@@ -10,6 +10,7 @@ import {
   DIZIN_ESIGI,
   kalipKomsulari,
   kalipListesi,
+  kalipListesiMetni,
   kalipSayfalari,
   kalipSayfasiMetni,
   kisalt,
@@ -130,6 +131,19 @@ describe("yayındaki kalıp adresleri", () => {
     for (const paket of Object.values(PAKETLER).filter((p) => p.kaynakDil === "tr"))
       for (const s of kalipSayfalari(paket, KALIP_ADRESLERI[paket.hedefDil]!))
         expect(kalipSayfasiMetni({ ad: "X" }, s).dizinle, `${paket.hedefDil} ${s.slug}`).toBe(true);
+  });
+});
+
+describe("kalıp listesi metni", () => {
+  it("yayındaki her dilde açıklama 150–160 karakter", () => {
+    for (const kod of KALIP_SAYFALI_DILLER) {
+      const paket = PAKETLER[`tr>${kod}`]!;
+      const sayi = kalipSayfalari(paket, KALIP_ADRESLERI[kod]!).length;
+      const ad = ({ en: "İngilizce", es: "İspanyolca" } as Record<string, string>)[kod]!;
+      const m = kalipListesiMetni(ad, sayi);
+      expect(m.aciklama.length, kod).toBeGreaterThanOrEqual(150);
+      expect(m.aciklama.length, kod).toBeLessThanOrEqual(160);
+    }
   });
 });
 
