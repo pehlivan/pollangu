@@ -57,18 +57,22 @@ export function KovanEkrani({
     </div>
   );
 }
-/** Sınavlar ekranı: YDS açık; TOEFL `toeflBahcesi` anahtarı açıksa (ve veri sağlamsa) açık; IELTS yakında. */
+/** Sınavlar ekranı: YDS açık; TOEFL ve IELTS kendi anahtarları açıksa (ve veri sağlamsa) açık, değilse "Yakında". */
 export function SinavlarEkrani({
   onGeri,
   onYds,
   onToefl,
+  onIelts,
 }: {
   onGeri: () => void;
   onYds: () => void;
   /** Verilmezse (anahtar kapalı ya da veri bozuk) TOEFL satırı "Yakında" görünür. */
   onToefl?: () => void;
+  /** Verilmezse (anahtar kapalı ya da veri bozuk) IELTS satırı "Yakında" görünür. */
+  onIelts?: () => void;
 }) {
   const toefl = onToefl && ozellikAcik("toeflBahcesi");
+  const ielts = onIelts && ozellikAcik("ieltsBahcesi");
   return (
     <div className="sb-ekran kv-ekran" data-testid="sinavlar">
       <button className="gback" onClick={onGeri}>
@@ -92,10 +96,20 @@ export function SinavlarEkrani({
           </button>
         </li>
         <li>
-          <div className="sb-satir soluk" aria-disabled="true">
-            <span className="kv-sinav-ad">IELTS</span>
-            <small>Yakında</small>
-          </div>
+          {ielts ? (
+            <button className="sb-satir" onClick={onIelts} data-testid="sinav-ielts">
+              <span className="kv-sinav-ad">IELTS General Training</span>
+              <span className="sb-satir-ic">
+                <small>10 Sahne · dört beceri · B1 ve üstü için</small>
+              </span>
+              <b aria-hidden>›</b>
+            </button>
+          ) : (
+            <div className="sb-satir soluk" aria-disabled="true">
+              <span className="kv-sinav-ad">IELTS</span>
+              <small>Yakında</small>
+            </div>
+          )}
         </li>
         <li>
           {toefl ? (

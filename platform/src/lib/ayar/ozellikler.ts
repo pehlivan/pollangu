@@ -73,6 +73,18 @@ export const OZELLIKLER = {
     aciklama:
       "TOEFL Görev'de girişliye yapay zekâ geri bildirimi (Anthropic Claude Haiku, ANTHROPIC_API_KEY); günde 3 yazma + 3 konuşma. Kapalıysa düğme yok.",
   },
+  ieltsBahcesi: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Kovan › Sınavlar › IELTS General Training: 10 Sahne (Oku, 3 Flower, Dinle, Görev, Soru Turu); ilerleme ayrı (sinav.ielts).",
+  },
+  ieltsGeriBildirim: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "IELTS Görev'de girişliye yapay zekâ geri bildirimi (TOEFL'la aynı servis ve ortak günlük sınır: 3 yazma + 3 konuşma). Kapalıysa düğme yok.",
+  },
 } as const satisfies Record<string, Ozellik>;
 
 export type OzellikAdi = keyof typeof OZELLIKLER;
