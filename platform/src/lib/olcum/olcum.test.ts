@@ -6,6 +6,7 @@ import {
   dilBasinaBirKez,
   olcumYazilsinMi,
   degerSuz,
+  girisYontemi,
   huniOzeti,
   kaynakAnahtari,
   kaynakHunisi,
@@ -168,5 +169,16 @@ describe("cihaz + dil başına bir kez", () => {
     expect(olcumYazilsinMi("preview")).toBe(false);
     expect(olcumYazilsinMi("development")).toBe(false);
     expect(olcumYazilsinMi(undefined)).toBe(true);
+  });
+});
+
+describe("girisYontemi", () => {
+  it("sağlayıcıdan google / eposta, uygulamada _uygulama ekli", () => {
+    expect(girisYontemi("google.com", false)).toBe("google");
+    expect(girisYontemi("password", false)).toBe("eposta");
+    expect(girisYontemi("google.com", true)).toBe("google_uygulama");
+    expect(girisYontemi(undefined, false)).toBe("diger");
+    // Sayaç değeri olarak süzgeçten değişmeden geçer.
+    expect(degerSuz(girisYontemi("password", true))).toBe("eposta_uygulama");
   });
 });

@@ -20,6 +20,7 @@ export const OLAYLAR = [
   "ilk_cicek_bitti",
   "cicek_bitti",
   "kayit_oldu",
+  "kayit_yontemi",
   "giris_yapti",
   "ertesi_gun_dondu",
   "kovan_ilk",
@@ -37,12 +38,22 @@ export const OLAY_ADI: Record<OlayAdi, string> = {
   ilk_cicek_bitti: "İlk çiçeği bitirdi",
   cicek_bitti: "Çiçek bitirdi",
   kayit_oldu: "Kayıt oldu",
+  kayit_yontemi: "Kayıt yöntemi",
   giris_yapti: "Giriş yaptı",
   ertesi_gun_dondu: "Ertesi gün döndü (D1)",
   kovan_ilk: "Kovan'a ilk giriş",
   yds_ilk: "YDS Bahçesi'ne ilk giriş",
   toefl_ilk: "TOEFL Bahçesi'ne ilk giriş",
 };
+
+/**
+ * Giriş/kayıt yöntemi değeri (kişisel veri yok): "google" ya da "eposta", Android/iOS uygulamasında
+ * sonuna "_uygulama". Firebase sağlayıcı kimliğinden ("google.com", "password") çıkarılır.
+ */
+export function girisYontemi(saglayici: string | null | undefined, uygulama: boolean): string {
+  const y = saglayici === "google.com" ? "google" : saglayici === "password" ? "eposta" : "diger";
+  return uygulama ? `${y}_uygulama` : y;
+}
 
 /** Değer: küçük harf, rakam, `_`, `-`, `/`, `.` yok (Firestore alan yolu), en fazla 60 karakter. */
 export function degerSuz(ham: unknown, enCok = 60): string {
