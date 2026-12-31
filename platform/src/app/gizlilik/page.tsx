@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "27 Aralık 2026";
+const GUNCELLEME = "31 Aralık 2026";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
 
@@ -146,7 +146,7 @@ export default function GizlilikSayfasi() {
             ],
             [
               "Hizmeti iyileştirmek (toplu istatistik)",
-              "Sayfa görüntüleme ve adım sayaçları (siteye geldiğin bağlantının kaynağına göre de); kişiyi tanımlamaz",
+              "Sayfa görüntüleme ve adım sayaçları (siteye geldiğin bağlantının kaynağına ve giriş yöntemine göre de: Google ya da e-posta); kişiyi tanımlamaz",
               "Meşru menfaat (m. 5/2-f)",
             ],
             ["Taleplerini yanıtlamak", "Yazışmalar", "Hukuki yükümlülük ve hakkın tesisi (m. 5/2-ç, e)"],

@@ -19,6 +19,7 @@ import {
   type UserCredential,
 } from "firebase/auth";
 import { kaynakDegeriOku, olayGonder } from "@/lib/olcum/istemci";
+import { girisYontemi } from "@/lib/olcum/olcum";
 import { firebaseAuth } from "@/lib/firebase/istemci";
 import { EPOSTA_IZNI, EPOSTA_IZNI_METNI, IZIN_KOLEKSIYONU, izinYazimi } from "@/lib/eposta/izin";
 import { epostaKontrol, sifreKontrol } from "@/lib/dogrulama/dogrulama";
@@ -140,7 +141,10 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     basla(async () => {
       try {
         const sonuc = await getRedirectResult(firebaseAuth());
-        if (sonuc) return tamamla(sonuc.user, getAdditionalUserInfo(sonuc)?.isNewUser);
+        if (sonuc) {
+          const ek = getAdditionalUserInfo(sonuc);
+          return tamamla(sonuc.user, ek?.isNewUser, ek?.providerId);
+        }
         bildir("yonlendirme-sonucsuz");
         setHata(hataMetni("yonlendirme-sonucsuz"));
       } catch (e) {
@@ -160,7 +164,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
   }
 
   /** Firebase girişi olduktan sonra sunucu oturumunu açar ve uygulamaya geçer. */
-  async function tamamla(user: User, yeni?: boolean) {
+  async function tamamla(user: User, yeni?: boolean, saglayici?: string | null) {
     // Şifreyle açılan hesap, e-postası doğrulanmadan oturum açamaz (sunucu da ayrıca reddeder).
     if (user.providerData.some((p) => p.providerId === "password") && !user.emailVerified) {
       await signOut(firebaseAuth());
@@ -185,8 +189,12 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
       return;
     }
     // Huni sayacı (kişisel veri yok): Google ile ilk giriş kayıt sayılır, kaynağıyla.
-    if (yeni) olayGonder("kayit_oldu", kaynakDegeriOku());
-    else olayGonder("giris_yapti");
+    // Yöntem: bu girişin sağlayıcısı (Google / e-posta), uygulamadaysa "_uygulama" ekli.
+    const yontem = girisYontemi(saglayici ?? user.providerData[0]?.providerId, yerelUygulamaMi());
+    if (yeni) {
+      olayGonder("kayit_oldu", kaynakDegeriOku());
+      olayGonder("kayit_yontemi", yontem);
+    } else olayGonder("giris_yapti", yontem);
     router.replace(devam);
     router.refresh();
   }
@@ -197,7 +205,8 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
     basla(async () => {
       try {
         const sonuc = await giris();
-        await tamamla(sonuc.user, getAdditionalUserInfo(sonuc)?.isNewUser);
+        const ek = getAdditionalUserInfo(sonuc);
+        await tamamla(sonuc.user, ek?.isNewUser, ek?.providerId);
       } catch (e) {
         const kod = (e as FirebaseError).code ?? "bilinmeyen";
         setBilgi(null);
@@ -273,6 +282,7 @@ export function GirisFormu({ devam, kayitIle = false }: { devam: string; kayitIl
       try {
         const { user } = await createUserWithEmailAndPassword(auth(), e.eposta, sifre);
         olayGonder("kayit_oldu", kaynakDegeriOku());
+        olayGonder("kayit_yontemi", girisYontemi("password", yerelUygulamaMi()));
         if (epostaIzni) await epostaIzniniKaydet(user.uid);
         await sendEmailVerification(user, dogrulamaAyari());
         await signOut(auth());
