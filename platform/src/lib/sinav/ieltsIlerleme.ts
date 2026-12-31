@@ -4,11 +4,12 @@ import { zorlukBirlestir, zorlukCoz, zorlukSinirla, type ZorlukKaydi } from "./i
 import {
   IELTS_FLOWER_SAHNE_BASINA,
   IELTS_SAHNE_TURU_MADDE,
+  IELTS_YAPRAK_SAYISI,
   ieltsOranBandi,
   type IeltsSahne,
   type IeltsVerisi,
 } from "./ielts";
-import { cevaplanan } from "./toeflIlerleme";
+import { beceriDolu, cevaplanan } from "./toeflIlerleme";
 
 /*
  * IELTS Bahçesi ilerlemesi. YDS'den, TOEFL'dan ve dil kurslarından ayrıdır: seviyeyi, "Açılan çiçek" sayacını,
@@ -212,6 +213,23 @@ export const siradakiAdim = (durum: Record<IeltsAdimi, boolean>): IeltsAdimi | n
 /** Sıradaki Sahne: bitmemiş ilk Sahne; hepsi bittiyse `null`. */
 export const siradakiSahne = (s: IeltsIlerlemesi, v: Pick<IeltsVerisi, "sahneler">): IeltsSahne | null =>
   v.sahneler.find((p) => !s.g?.[p.no]?.t) ?? null;
+
+/** IELTS Flower'ının becerileri: dördü de (Dinleme, Okuma, Yazma, Konuşma), her birinde 8 yaprağın hepsi. */
+export const IELTS_FLOWER_BECERILERI = ["listening", "reading", "writing", "speaking"] as const;
+
+/**
+ * IELTS Flower'ı bitti: dört becerinin her birinde bütün yapraklar doğru. Konuşma tanıma bu cihazda çalışmıyorsa
+ * Konuşma aranmaz (`konusmaKullanilamaz` kuralı).
+ */
+export function ieltsFlowerBittiMi(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n = IELTS_YAPRAK_SAYISI,
+  konusmaYok = false,
+): boolean {
+  const d = beceriDolu(p, anahtar, n);
+  return IELTS_FLOWER_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= n);
+}
 
 /** Soru Turu dizisinin uzunluğu (Flower başına 3 soru). */
 export const IELTS_SORU_TURU_UZUNLUK = IELTS_FLOWER_SAHNE_BASINA * 3;

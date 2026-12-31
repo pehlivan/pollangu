@@ -128,3 +128,10 @@ describe("tamamlama denetimi", () => {
     expect(ieltsOranBandi(0.9)).toBe(7);
   });
 });
+
+describe("ieltsNorm rakam grupları", () => {
+  it("telefon numarasındaki boşluklar önemsiz", () => {
+    expect(sahneTuruDenetle("07700 900 418", "07700900418").durum).toBe("dogru");
+    expect(sahneTuruDenetle("14 Bridge Street", "14 bridge street").durum).toBe("dogru");
+  });
+});

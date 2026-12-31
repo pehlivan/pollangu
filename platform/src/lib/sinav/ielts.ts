@@ -320,7 +320,8 @@ const AYLAR = [
 /**
  * IELTS cevabını karşılaştırma biçimine getirir: büyük/küçük harf, baş/son ve art arda boşluk, sondaki nokta,
  * `£`, "pounds" yok sayılır; saatler "6:00am" biçimine (6 am = 6am = 6 a.m. = 6.00 am; 7.30 pm = 7:30 pm);
- * tarihler "22 february" biçimine (February 22, 22nd February, the 22nd of February); yazıyla sayılar rakama.
+ * tarihler "22 february" biçimine (February 22, 22nd February, the 22nd of February); yazıyla sayılar rakama;
+ * rakam grupları arasındaki boşluk atılır (telefon numarası).
  */
 export function ieltsNorm(ham: string): string {
   let s = ham
@@ -343,7 +344,11 @@ export function ieltsNorm(ham: string): string {
   s = s
     .replace(new RegExp(`\\b(?:the )?(\\d{1,2})(?:st|nd|rd|th)?(?: of)? (${ay})\\b`, "g"), "$1 $2")
     .replace(new RegExp(`\\b(${ay}) (?:the )?(\\d{1,2})(?:st|nd|rd|th)?\\b`, "g"), "$2 $1");
-  return s.replace(/\s+/g, " ").trim();
+  // Telefon gibi rakam grupları: "07700 900 418" = "07700900418"
+  return s
+    .replace(/(\d)\s+(?=\d)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** Normalleştirilmiş cevabın kelime sayısı; `sayi` açıksa rakamlar sayılmaz (IELTS: "AND/OR A NUMBER"). */

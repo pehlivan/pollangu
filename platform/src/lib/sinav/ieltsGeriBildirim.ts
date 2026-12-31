@@ -34,15 +34,25 @@ export const YAZMA_OLCUTLERI_2 = [
   "Lexical resource",
   "Grammatical range and accuracy",
 ] as const;
-export const KONUSMA_OLCUTLERI = ["Fluency and coherence", "Lexical resource", "Grammatical range and accuracy"] as const;
+export const KONUSMA_OLCUTLERI = [
+  "Fluency and coherence",
+  "Lexical resource",
+  "Grammatical range and accuracy",
+] as const;
 
 const band = z.number().min(0).max(9).multipleOf(0.5);
 const kisa = (n: number) => z.string().trim().min(1).max(n);
 
 export const IeltsSonucSema = z
   .object({
-    olcutler: z.array(z.object({ ad: kisa(60), band, not: kisa(400) })).min(3).max(4),
-    maddeler: z.array(z.object({ madde: kisa(200), karsilandi: z.boolean() })).max(4).optional(),
+    olcutler: z
+      .array(z.object({ ad: kisa(60), band, not: kisa(400) }))
+      .min(3)
+      .max(4),
+    maddeler: z
+      .array(z.object({ madde: kisa(200), karsilandi: z.boolean() }))
+      .max(4)
+      .optional(),
     ton_uygun: z.boolean().optional(),
     kaliplar: z
       .array(z.object({ kalip: kisa(80), kullanildi: z.boolean(), oneri: z.string().trim().max(200).optional() }))
@@ -58,8 +68,7 @@ export const IeltsSonucSema = z
 export type IeltsGeriBildirimSonucu = z.infer<typeof IeltsSonucSema>;
 
 export type IeltsGeriBildirimCevabi =
-  | { tamam: true; sonuc: IeltsGeriBildirimSonucu }
-  | { tamam: false; neden: "giris" | "limit" | "yok" | "gecersiz" };
+  { tamam: true; sonuc: IeltsGeriBildirimSonucu } | { tamam: false; neden: "giris" | "limit" | "yok" | "gecersiz" };
 
 /** Ölçüt adları: yazmada Task 1/2'ye göre ilk ölçüt değişir; konuşmada 3 ölçüt (telaffuz yok). */
 export const olcutAdlari = (s: IeltsSahne, gorev: "yaz" | "konus"): readonly string[] =>
@@ -213,7 +222,8 @@ export function ieltsSonucAyristir(ham: string, konus: boolean): IeltsAyristirma
     return { sonuc: null, neden: "json" };
   }
   const s = IeltsSonucSema.safeParse(ieltsSonucDuzelt(veri, konus));
-  if (!s.success) return { sonuc: null, neden: [...new Set(s.error.issues.map((x) => x.path.join(".") || "kok"))].join(",") };
+  if (!s.success)
+    return { sonuc: null, neden: [...new Set(s.error.issues.map((x) => x.path.join(".") || "kok"))].join(",") };
   return { sonuc: s.data };
 }
 

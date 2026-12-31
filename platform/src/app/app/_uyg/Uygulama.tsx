@@ -95,6 +95,17 @@ import {
   ToeflSoruTuru,
 } from "./ToeflBahcesi";
 import { toeflYukle } from "@/lib/sinav/toefl";
+import {
+  IeltsBahcesi,
+  IeltsDinle,
+  IeltsFlower,
+  IeltsGorev,
+  IeltsOku,
+  IeltsSahneEkrani,
+  IeltsSoruTuru,
+} from "./IeltsBahcesi";
+import { ieltsYukle } from "@/lib/sinav/ielts";
+import type { IeltsAdimi } from "@/lib/sinav/ieltsIlerleme";
 import type { ToeflAdimi } from "@/lib/sinav/toeflIlerleme";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -150,6 +161,10 @@ type Ekran =
   | { ad: "toeflParca"; no: number }
   | { ad: "toeflAdim"; no: number; adim: Exclude<ToeflAdimi, "flower">; tur: number }
   | { ad: "toeflFlower"; no: number; tur: number }
+  | { ad: "ielts" }
+  | { ad: "ieltsSahne"; no: number }
+  | { ad: "ieltsAdim"; no: number; adim: Exclude<IeltsAdimi, "flower">; tur: number }
+  | { ad: "ieltsFlower"; no: number; tur: number }
   | { ad: "defter" }
   | { ad: "zorlandiklarim" };
 
@@ -176,6 +191,10 @@ const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
   toeflParca: "kovan",
   toeflAdim: "kovan",
   toeflFlower: "kovan",
+  ielts: "kovan",
+  ieltsSahne: "kovan",
+  ieltsAdim: "kovan",
+  ieltsFlower: "kovan",
   defter: "kovan",
   zorlandiklarim: "kovan",
 };
@@ -243,16 +262,35 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
       iptal = true;
     };
   }, [sinavlarAcik]);
+  // IELTS verisi de Sınavlar ekranında doğrulanır (bozuksa "Yakında").
+  const [ieltsSaglam, setIeltsSaglam] = useState(false);
+  useEffect(() => {
+    if (!sinavlarAcik || !ozellikAcik("ieltsBahcesi")) return;
+    let iptal = false;
+    ieltsYukle().then(
+      () => !iptal && setIeltsSaglam(true),
+      (e) => console.error("IELTS verisi yüklenemedi:", e),
+    );
+    return () => {
+      iptal = true;
+    };
+  }, [sinavlarAcik]);
   // Derin bağlantı /app?mod=kovan-yds: uygulama doğrudan YDS ana ekranında açılır (Kovan › Sınavlar › YDS).
   // Kayıt hazır olunca bir kez işlenip adresten silinir.
   useEffect(() => {
     if (!kayit) return;
     const adres = new URL(location.href);
     const mod = adres.searchParams.get("mod");
-    if (mod !== "kovan-yds" && mod !== "kovan-toefl") return;
+    if (mod !== "kovan-yds" && mod !== "kovan-toefl" && mod !== "kovan-ielts") return;
     adres.searchParams.delete("mod");
     history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
     // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
+    if (mod === "kovan-ielts") {
+      // IELTS Bahçesi kapalıysa (anahtar) Sınavlar ekranı açılır.
+      if (ozellikAcik("ieltsBahcesi")) birKez("ielts_ilk");
+      void Promise.resolve().then(() => setEkran({ ad: ozellikAcik("ieltsBahcesi") ? "ielts" : "sinavlar" }));
+      return;
+    }
     if (mod === "kovan-toefl") {
       // TOEFL Bahçesi kapalıysa (anahtar) Sınavlar ekranı açılır.
       if (ozellikAcik("toeflBahcesi")) birKez("toefl_ilk");
@@ -421,6 +459,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     else if (e.ad === "kovan") birKez("kovan_ilk");
     else if (e.ad === "yds") birKez("yds_ilk");
     else if (e.ad === "toefl") birKez("toefl_ilk");
+    else if (e.ad === "ielts") birKez("ielts_ilk");
     setEkran(e);
     window.scrollTo(0, 0);
   };
@@ -441,6 +480,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const toeflFlower = (no: number) => {
     setTur((t) => t + 1);
     git({ ad: "toeflFlower", no, tur: tur + 1 });
+  };
+  // IELTS: TOEFL gibi, her adım ve Flower açılışı yeni bir tur.
+  const ieltsAdim = (no: number, adim: IeltsAdimi) => {
+    setTur((t) => t + 1);
+    if (adim !== "flower") git({ ad: "ieltsAdim", no, adim, tur: tur + 1 });
+  };
+  const ieltsFlower = (no: number) => {
+    setTur((t) => t + 1);
+    git({ ad: "ieltsFlower", no, tur: tur + 1 });
   };
   // Çeldirici Avı: her açılış yeni sorularla baştan kurulur.
   const avaCik = () => {
@@ -873,8 +921,60 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
             onGeri={() => git({ ad: "kovan" })}
             onYds={() => git({ ad: "yds" })}
             onToefl={toeflSaglam ? () => git({ ad: "toefl" }) : undefined}
+            onIelts={ieltsSaglam ? () => git({ ad: "ielts" }) : undefined}
           />
         );
+      case "ielts":
+        return (
+          <Suspense fallback={<p className="sub">IELTS Bahçesi hazırlanıyor…</p>}>
+            <IeltsBahcesi
+              kayit={kayit}
+              onGeri={() => git({ ad: "sinavlar" })}
+              onSahne={(no) => git({ ad: "ieltsSahne", no })}
+            />
+          </Suspense>
+        );
+      case "ieltsSahne":
+        return (
+          <Suspense fallback={<p className="sub">Sahne hazırlanıyor…</p>}>
+            <IeltsSahneEkrani
+              kayit={kayit}
+              no={ekran.no}
+              onGeri={() => git({ ad: "ielts" })}
+              onAdim={(a) => ieltsAdim(ekran.no, a)}
+              onFlower={ieltsFlower}
+            />
+          </Suspense>
+        );
+      case "ieltsFlower": {
+        const sahneNo = Math.ceil(ekran.no / 3);
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+            <IeltsFlower
+              kayit={kayit}
+              no={ekran.no}
+              onTekrar={() => ieltsFlower(ekran.no)}
+              onGeri={() => git({ ad: "ieltsSahne", no: sahneNo })}
+            />
+          </Suspense>
+        );
+      }
+      case "ieltsAdim": {
+        const sahneye = () => git({ ad: "ieltsSahne", no: ekran.no });
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Hazırlanıyor…</p>}>
+            {ekran.adim === "oku" ? (
+              <IeltsOku no={ekran.no} onGeri={sahneye} onSahne={sahneye} />
+            ) : ekran.adim === "dinle" ? (
+              <IeltsDinle no={ekran.no} onGeri={sahneye} onSahne={sahneye} />
+            ) : ekran.adim === "gorev" ? (
+              <IeltsGorev kayit={kayit} no={ekran.no} girisli={!!hesap} onGeri={sahneye} onSahne={sahneye} />
+            ) : (
+              <IeltsSoruTuru no={ekran.no} onGeri={sahneye} onBahce={() => git({ ad: "ielts" })} />
+            )}
+          </Suspense>
+        );
+      }
       case "toefl":
         return (
           <Suspense fallback={<p className="sub">TOEFL Bahçesi hazırlanıyor…</p>}>

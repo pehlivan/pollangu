@@ -46,7 +46,8 @@ export async function POST(istek: Request): Promise<Response> {
     return cevap({ tamam: false, neden: "gecersiz" }, 400);
   }
   const ielts = (govde as { sinav?: unknown } | null)?.sinav === "ielts";
-  if (!ozellikAcik(ielts ? "ieltsGeriBildirim" : "toeflGeriBildirim")) return cevap({ tamam: false, neden: "yok" }, 404);
+  if (!ozellikAcik(ielts ? "ieltsGeriBildirim" : "toeflGeriBildirim"))
+    return cevap({ tamam: false, neden: "yok" }, 404);
   let hazir: { gorev: "yaz" | "konus"; k: { sistem: string; kullanici: string }; ayristir: (m: string) => unknown };
   if (ielts) {
     const a = IeltsIstekSema.safeParse(govde);

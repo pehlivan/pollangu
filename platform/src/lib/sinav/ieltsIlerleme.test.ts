@@ -7,6 +7,7 @@ import {
   adimAcikMi,
   ieltsBirlestir,
   ieltsCoz,
+  ieltsFlowerBittiMi,
   ieltsTahmini,
   ieltsTurlarBittiMi,
   kalanGun,
@@ -72,5 +73,16 @@ describe("IELTS ilerlemesi", () => {
     expect(kalanGun("2027-01-11", "2027-01-01")).toBe(10);
     expect(kalanGun("2026-12-01", "2027-01-01")).toBeNull();
     expect(kalanGun(undefined, "2027-01-01")).toBeNull();
+  });
+});
+
+describe("ieltsFlowerBittiMi", () => {
+  it("dört becerinin 8 yaprağı gerekir; konuşma yoksa aranmaz", () => {
+    const tam = "22222222";
+    const bos = "00000000";
+    const p = { a: `${tam}.${tam}.${tam}.${bos}` };
+    expect(ieltsFlowerBittiMi(p, "a", 8)).toBe(false);
+    expect(ieltsFlowerBittiMi(p, "a", 8, true)).toBe(true);
+    expect(ieltsFlowerBittiMi({ a: `${tam}.${tam}.22222220.${tam}` }, "a", 8)).toBe(false);
   });
 });

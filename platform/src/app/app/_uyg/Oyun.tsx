@@ -141,6 +141,13 @@ export type SinavDersi = {
     bittiMi: (konusmaYok: boolean) => boolean;
     /** Bitiş ekranındaki dönüş düğmesi. */
     geriAdi: string;
+    /**
+     * Becerinin tamam sayılması için doğru yaprak sayısı (varsayılan 4; IELTS'te 8, ara ekran yok gibidir:
+     * eşik turun sonuna denk gelir). Verilirse bitiş metinleri de `metin` ile gelir.
+     */
+    esik?: number;
+    /** Bitiş ekranı metinleri (IELTS; Türkçe, yalnız Türkçe konuşana açık bölüm). */
+    metin?: { tamam: string; eksik: string };
   };
   /** Flower no (Yaz sırasının tohumu). */
   flowerNo: number;
@@ -400,7 +407,11 @@ function Oyun({
       let tb = 0;
       if (sinav) {
         // TOEFL: kayıttan önce bakılır (bu doğru, becerinin 4. dolu yaprağı mı).
-        beceriEsik = !!toefl && !beceriDevam && esikAsildiMi(ilerleme.puan, cicekAnahtari(sv, kalip), N, mod, i);
+        beceriEsik =
+          !!toefl &&
+          (toefl.esik ?? 0) < N &&
+          !beceriDevam &&
+          esikAsildiMi(ilerleme.puan, cicekAnahtari(sv, kalip), N, mod, i, toefl.esik);
         const kaydet = toefl?.kaydet ?? { dogru: sinavDogru, sonuc: sinavCicekSonucu };
         kaydet.dogru(ilerlemeAnahtari(sv, kalip, o));
         kaydet.sonuc(sv, kalip, i, mod, deneme === 0 ? 2 : 1);
@@ -757,7 +768,7 @@ function Oyun({
     // eksik beceri önerilir (önce bu beceriden sonrakiler). Ara ekranda "Devam et" bu becerinin kalanını açar.
     const tamam = toefl.bittiMi(konusmaYok);
     const d = beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N);
-    const esik = beceriEsigi(N);
+    const esik = toefl.esik ?? beceriEsigi(N);
     const eksikMi = (b: Beceri) => !(b === "speaking" && konusmaYok) && d[b] < esik;
     const sonrakiler = beceriAdimlari.slice(beceriAdimlari.indexOf(mod) + 1);
     const eksik = sonrakiler.find(eksikMi) ?? beceriAdimlari.find(eksikMi);
@@ -784,8 +795,11 @@ function Oyun({
             {tamam ? (
               <>
                 <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
-                {tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
+                {toefl.metin?.tamam ??
+                  tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
               </>
+            ) : toefl.metin ? (
+              toefl.metin.eksik
             ) : (
               tx("Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde {n} doğru cümle yeter.", {
                 n: esik,
@@ -1055,7 +1069,7 @@ function Oyun({
     tamam: adimDurumu
       ? adimDurumu[m as YdsAdimi]
       : toefl
-        ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= beceriEsigi(N)
+        ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= (toefl.esik ?? beceriEsigi(N))
         : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
     kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
   }));
