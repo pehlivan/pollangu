@@ -100,7 +100,8 @@ export default function GizlilikSayfasi() {
           <li>
             <b>Öğrenme ilerlemen:</b> XP, seri, çalıştığın diller ve seviyeler, açtığın cümleler ve çiçek puanların,
             seviye testi sonuçların, Kelime Bahçem koleksiyonun, Zorlandıklarım listen, rozetlerin ve anı mühürlerin,
-            YDS ve TOEFL ilerlemen, TOEFL geri bildiriminden dönen tahmini bant aralığı ve günlük beceri sayaçların.
+            YDS, TOEFL ve IELTS ilerlemen (IELTS&apos;te seçersen hedef bandın ve sınav tarihin), TOEFL ve IELTS geri
+            bildiriminden dönen tahmini bant aralığı ve günlük beceri sayaçların.
           </li>
           <li>
             <b>Lig ayarların:</b> seçtiğin avatar, sıralamada görünüp görünmeme tercihin ve haftalık lig kademen (ör.
@@ -129,7 +130,7 @@ export default function GizlilikSayfasi() {
             ],
             ["Lig sıralamasını kurmak", "Ad, avatar, haftalık XP, seri, çiçek sayısı", "Sözleşmenin ifası (m. 5/2-c)"],
             [
-              "TOEFL yapay zekâ geri bildirimi vermek",
+              "TOEFL ve IELTS yapay zekâ geri bildirimi vermek",
               "Yazdığın ya da söylediğin cevap",
               "Sözleşmenin ifası; düğmeye bastığında (m. 5/2-c)",
             ],
@@ -162,16 +163,17 @@ export default function GizlilikSayfasi() {
           iner. Bunun için hangi ligde olduğun saklanır.
         </p>
 
-        <h2>6. Yapay zekâ geri bildirimi (TOEFL Bahçesi)</h2>
+        <h2>6. Yapay zekâ geri bildirimi (TOEFL ve IELTS Bahçeleri)</h2>
         <p>
           Bu özellik bir yapay zekâ sistemidir; geri bildirimi bir insan değil, yapay zekâ yazar. Yalnız girişliyken ve
           &quot;Geri bildirim al&quot; düğmesine bastığında, yazdığın metin ya da konuşma tanımanın yazıya geçirdiği
           cevabın, görevin metniyle birlikte Anthropic&apos;in yapay zekâ modeline (Claude, Anthropic PBC, ABD)
           gönderilir. Adın, e-posta adresin ya da hesap kimliğin gönderilmez; ses kaydı gönderilmez. Biz metnini
           saklamayız ve kayıtlara yazmayız; yalnız günde kaç geri bildirim aldığını ve dönen tahmini bant aralığını
-          tutarız. Anthropic metni kendi ticari koşulları ve kötüye kullanım denetimleri çerçevesinde sınırlı süre
-          işleyebilir. Geri bildirim bir tahmindir, resmi puan değildir. Geri bildirimde uygunsuz bir şey görürsen
-          ekrandaki &quot;Bildir&quot; düğmesiyle bize iletebilirsin.
+          tutarız. TOEFL ve IELTS Bahçeleri aynı günlük hakkı paylaşır. Konuşma geri bildirimi yalnız yazıya geçen metne
+          bakar, telaffuzunu değerlendirmez. Anthropic metni kendi ticari koşulları ve kötüye kullanım denetimleri
+          çerçevesinde sınırlı süre işleyebilir. Geri bildirim bir tahmindir, resmi puan değildir. Geri bildirimde
+          uygunsuz bir şey görürsen ekrandaki &quot;Bildir&quot; düğmesiyle bize iletebilirsin.
         </p>
 
         <h2>7. Konuşma ve dinleme</h2>
@@ -213,7 +215,7 @@ export default function GizlilikSayfasi() {
               "Sitenin ve sunucu fonksiyonlarının barındırılması, ziyaret istatistikleri (çerezsiz, toplu)",
               "ABD",
             ],
-            ["Anthropic PBC", "TOEFL yapay zekâ geri bildirimi (yalnız 6. bölümdeki durumda)", "ABD"],
+            ["Anthropic PBC", "TOEFL ve IELTS yapay zekâ geri bildirimi (yalnız 6. bölümdeki durumda)", "ABD"],
             ["Cloudflare Inc.", "Alan adı, güvenlik ve trafiğin iletilmesi", "Dünya genelindeki sunucular"],
             [
               "Yandex 360 (sözleşme tarafı Air Smart Advertising Solutions FZ-LLC, BAE)",
