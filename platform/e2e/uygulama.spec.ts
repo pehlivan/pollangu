@@ -96,6 +96,8 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
 
 test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıda kural ve tarih", async ({ page }) => {
   const hatalar = hataTopla(page);
+  // Özel gün rozeti (ör. 31 Aralık'ta Yılbaşı Çiçeği) İlk Işık'ın önüne geçmesin: sıradan bir gün.
+  await page.clock.setFixedTime(new Date("2026-10-14T09:00:00Z"));
   await page.goto("/app");
   await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
