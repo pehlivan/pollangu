@@ -33,7 +33,12 @@ const SoruSema = z.discriminatedUnion("tip", [
     dogru: z.enum(["A", "B", "C", "D"]),
   }),
   z.object({ tip: z.literal("eslestirme"), ...ortak, secenekler_aciklama: metin, dogru: z.string().regex(/^[A-H]$/) }),
-  z.object({ tip: z.literal("baslik"), ...ortak, secenekler: z.array(metin).min(2), dogru: z.string().regex(/^[ivx]+$/) }),
+  z.object({
+    tip: z.literal("baslik"),
+    ...ortak,
+    secenekler: z.array(metin).min(2),
+    dogru: z.string().regex(/^[ivx]+$/),
+  }),
   z.object({
     tip: z.literal("tamamlama"),
     ...ortak,
@@ -202,7 +207,8 @@ export function ieltsDogrula(hamSahne: unknown, hamNot: unknown, hamProgram: unk
     if (!program[s.no - 1]?.ilk_surum) throw new Error(`${ad}: programda ilk sürümde değil`);
     for (const q of [...s.oku.sorular, ...s.dinle.sorular]) {
       const d = secmeliDogru(q);
-      if (d && !soruSecenekleri(q).some((x) => x.deger === d)) throw new Error(`${ad}: "${q.soru}" doğrusu seçeneklerde yok`);
+      if (d && !soruSecenekleri(q).some((x) => x.deger === d))
+        throw new Error(`${ad}: "${q.soru}" doğrusu seçeneklerde yok`);
     }
     s.flowers.forEach((f, j) => {
       if (f.no !== (s.no - 1) * IELTS_FLOWER_SAHNE_BASINA + j + 1) throw new Error(`${ad}: Flower no ${f.no}`);
@@ -271,13 +277,44 @@ export function ieltsSeviyesi(v: Pick<IeltsVerisi, "sahneler" | "notlar">): Sevi
 /* ---- Cevap kontrolü (IELTS'e özel) ---- */
 
 const SAYILAR: Record<string, string> = {
-  zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",
-  ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16",
-  seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50",
+  zero: "0",
+  one: "1",
+  two: "2",
+  three: "3",
+  four: "4",
+  five: "5",
+  six: "6",
+  seven: "7",
+  eight: "8",
+  nine: "9",
+  ten: "10",
+  eleven: "11",
+  twelve: "12",
+  thirteen: "13",
+  fourteen: "14",
+  fifteen: "15",
+  sixteen: "16",
+  seventeen: "17",
+  eighteen: "18",
+  nineteen: "19",
+  twenty: "20",
+  thirty: "30",
+  forty: "40",
+  fifty: "50",
 };
 const AYLAR = [
-  "january", "february", "march", "april", "may", "june",
-  "july", "august", "september", "october", "november", "december",
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
 ];
 
 /**
@@ -328,7 +365,10 @@ export type TamamlamaSonucu =
  * biçimine 1 harf uzaklıktaki cevap (4 harften kısa kelimede değil) yanlıştır ama "neredeyse" diye gösterilir.
  * Soruda boşluğun hemen ardından "am/pm" yazıyorsa cevaptaki am/pm de kabul edilir ("6am" → "6").
  */
-export function tamamlamaDenetle(q: Pick<IeltsTamamlama, "soru" | "kabul" | "dogru" | "kelime_siniri">, girilen: string): TamamlamaSonucu {
+export function tamamlamaDenetle(
+  q: Pick<IeltsTamamlama, "soru" | "kabul" | "dogru" | "kelime_siniri">,
+  girilen: string,
+): TamamlamaSonucu {
   const g = ieltsNorm(girilen);
   const kabul = [...new Set([...q.kabul, q.dogru].map(ieltsNorm))];
   const amSonra = /_+\s*(am|pm)\b/i.exec(q.soru)?.[1]?.toLowerCase();
@@ -358,7 +398,11 @@ export function soylenecekParcalar(soylenen: string): string[] {
 }
 
 /** Kalıbın baştaki/sondaki "..." işaretleri olmadan metni (vurgu ve kıyas için). */
-export const kalipCekirdegi = (k: string) => k.replace(/\s*(\.\.\.|…)\s*/g, " ").replace(/[,.]$/, "").trim();
+export const kalipCekirdegi = (k: string) =>
+  k
+    .replace(/\s*(\.\.\.|…)\s*/g, " ")
+    .replace(/[,.]$/, "")
+    .trim();
 
 /* ---- Tahmini band (0–9) ---- */
 

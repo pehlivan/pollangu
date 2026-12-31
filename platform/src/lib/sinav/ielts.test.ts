@@ -34,7 +34,7 @@ describe("IELTS verisi", () => {
     const sv = ieltsSeviyesi(v);
     expect(sv.kaliplar).toHaveLength(30);
     expect(sv.kaliplar[0]!.grup).toBe("Sahne 1");
-    expect(tamCumle(sv.kaliplar[0]!.kalip, sv.kaliplar[0]!.ogeler[0]!)).toBe(v.sahneler[0]!.flowers[0]!.yapraklar[0]!.tam);
+    expect(tamCumle(sv.kaliplar[0]!, sv.kaliplar[0]!.ogeler[0]!)).toBe(v.sahneler[0]!.flowers[0]!.yapraklar[0]!.tam);
     expect(sv.kaliplar[0]!.not).toBe(v.notlar.get(1)!.kural);
     expect(flowerSahnesi(1)).toBe(1);
     expect(flowerSahnesi(30)).toBe(10);

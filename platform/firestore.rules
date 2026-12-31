@@ -85,6 +85,23 @@ service cloud.firestore {
           && metin(request.resource.data, 't', 10);
       }
 
+      // IELTS Bahçesi ilerlemesi (src/lib/sinav/ieltsIlerleme.ts): TOEFL'daki alanlar ve sınırlar; g: Sahne no →
+      // adım durumu (en fazla 30 Sahne); h: hedef band, e: sınav tarihi (YYYY-AA-GG), i: ilk giriş geçildi.
+      match /sinav/ielts {
+        allow read, delete: if sahip(uid);
+        allow create, update: if sahip(uid)
+          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 't', 'z', 'g', 'h', 'e', 'i'])
+          && (yok(request.resource.data, 'p') || (request.resource.data.p is map && request.resource.data.p.size() <= 60))
+          && (yok(request.resource.data, 'd') || (request.resource.data.d is map && request.resource.data.d.size() <= 500))
+          && (yok(request.resource.data, 'b') || (request.resource.data.b is map && request.resource.data.b.size() <= 60))
+          && (yok(request.resource.data, 'z') || (request.resource.data.z is map && request.resource.data.z.size() <= 500))
+          && (yok(request.resource.data, 'g') || (request.resource.data.g is map && request.resource.data.g.size() <= 30))
+          && (yok(request.resource.data, 'h') || (request.resource.data.h is number && request.resource.data.h >= 5 && request.resource.data.h <= 9))
+          && (yok(request.resource.data, 'i') || request.resource.data.i == 1)
+          && metin(request.resource.data, 'e', 10)
+          && metin(request.resource.data, 't', 10);
+      }
+
       // Lig ayarı: seçilen çiçek avatarı (a) ve "Sıralamada görünme" (g). Yalnızca sahibi okur/yazar;
       // sıralama sunucuda (firebase-admin) kurulur, başkasının belgesi istemciden okunamaz.
       match /lig/{belge} {
