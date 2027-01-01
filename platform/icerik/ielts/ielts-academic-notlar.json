@@ -1,0 +1,275 @@
+{
+ "surum": 1,
+ "notlar": [
+  {
+   "no": 1,
+   "petek_id": "ia-f01",
+   "dosya": 1,
+   "kalip": "This can be attributed to ...",
+   "anlam": "Bu, ...e bağlanabilir",
+   "kural": "Bir sonucun nedenini resmi ve temkinli biçimde söyler. \"attributed to + isim\" kullanılır (to + fiil değil). \"can be\" kesinlik taşımaz; akademik yazıda \"because of\" yerine tercih edilir. Task 2 ve okuma metinlerinde sık geçer. Task 1’de kullanılmaz: grafik anlatırken neden uydurulmaz.",
+   "alternatif": "This is largely due to ... / This may be explained by ..."
+  },
+  {
+   "no": 2,
+   "petek_id": "ia-f02",
+   "dosya": 1,
+   "kalip": "There was a sharp rise in ...",
+   "anlam": "...de keskin bir artış oldu",
+   "kural": "Task 1’in temel cümlesi. \"a rise in + isim\" (rise of değil). Sıfat hızı söyler: sharp, steady, slight, gradual. Tersi: a sharp fall in. Aynı bilgi fiille de verilir: \"Passenger numbers rose sharply.\" İkisini değiştirmek Lexical resource puanını yükseltir.",
+   "alternatif": "... rose sharply / ... saw a dramatic increase"
+  },
+  {
+   "no": 3,
+   "petek_id": "ia-f03",
+   "dosya": 1,
+   "kalip": "I'd much rather ... than ...",
+   "anlam": "...mektense ...meyi çok daha çok isterim",
+   "kural": "İki şeyden birini tercih ettiğini doğal biçimde söyler. would rather + fiilin yalın hâli + than + fiilin yalın hâli (\"to\" yok). \"much\" tercihi güçlendirir. \"prefer\" ile karıştırma: I prefer trains to planes.",
+   "alternatif": "I'd prefer to ... rather than ... / Given the choice, I'd ..."
+  },
+  {
+   "no": 4,
+   "petek_id": "ia-f04",
+   "dosya": 2,
+   "kalip": "It could be argued that ...",
+   "anlam": "... olduğu söylenebilir",
+   "kural": "Bir görüşü temkinli sunar ya da karşı görüşü tanıtır: \"that + tam cümle\". Task 2’de karşı görüşü açmak için çok kullanışlıdır: \"It could be argued that ..., but ...\". \"It can be argued\" da olur; \"could\" daha temkinlidir.",
+   "alternatif": "Some people would argue that ... / One could say that ..."
+  },
+  {
+   "no": 5,
+   "petek_id": "ia-f05",
+   "dosya": 2,
+   "kalip": "I strongly believe that ...",
+   "anlam": "... olduğuna kesinlikle inanıyorum",
+   "kural": "Task 2 görüş denemesinde görüşünü net söyler: girişte bir kez, sonuçta başka sözcüklerle bir kez. \"believe that + tam cümle\"; \"strongly\" fiilden önce gelir (I believe strongly değil). Görüş baştan sona aynı kalmalı. Tekrar etmemek için: In my view, / I am convinced that ...",
+   "alternatif": "In my view, ... / I am convinced that ..."
+  },
+  {
+   "no": 6,
+   "petek_id": "ia-f06",
+   "dosya": 2,
+   "kalip": "What I like most about ... is ...",
+   "anlam": "... ile ilgili en çok sevdiğim şey ...",
+   "kural": "Part 1 ve Part 2’de bir şeyi anlatırken odağı verir. What I like most about + isim + is + isim, V-ing ya da \"that\" cümlesi. \"What I like the most\" da olur. Tersi: What I don't like about ... is ...",
+   "alternatif": "The best thing about ... is ... / I especially like ..."
+  },
+  {
+   "no": 7,
+   "petek_id": "ia-f07",
+   "dosya": 3,
+   "kalip": "... is collected and then ...",
+   "anlam": "... toplanır ve sonra ...",
+   "kural": "Süreç anlatırken edilgen yapı: is + fiilin üçüncü hâli (V3). Kimin yaptığı önemli değilse kullanılır. \"and then\" iki adımı bağlar; ikinci fiil de V3 olur: \"is collected and then stored\". Task 1 süreç şemasında ve okuma metinlerinde çok sık geçer.",
+   "alternatif": "... is gathered and then ... / Once ... has been collected, it is ..."
+  },
+  {
+   "no": 8,
+   "petek_id": "ia-f08",
+   "dosya": 3,
+   "kalip": "In the first stage, ...",
+   "anlam": "İlk aşamada, ...",
+   "kural": "Süreç şemasında sırayı verir. Sonraki aşamalar için: In the second stage / Next / After that / Finally. \"stage\" yerine \"step\" de olur. Kalıptan sonra virgül gelir. Her aşamada çoğu zaman edilgen yapı uygundur.",
+   "alternatif": "First, ... / The process begins with ..."
+  },
+  {
+   "no": 9,
+   "petek_id": "ia-f09",
+   "dosya": 3,
+   "kalip": "One thing I always do is ...",
+   "anlam": "Her zaman yaptığım bir şey ...",
+   "kural": "Part 1’de bir alışkanlığı anlatır. One thing I always do is + fiilin yalın hâli ya da to + fiil (\"is turn off\" ya da \"is to turn off\"; ikisi de doğru). Tersi: One thing I never do is ...",
+   "alternatif": "I always make sure I ... / I make a point of ..."
+  },
+  {
+   "no": 10,
+   "petek_id": "ia-f10",
+   "dosya": 4,
+   "kalip": "... is closely linked to ...",
+   "anlam": "... ile yakından bağlantılıdır",
+   "kural": "İki şey arasında ilişki olduğunu söyler ama kesin neden-sonuç iddia etmez; akademik yazının temkinli dilidir. \"linked to + isim ya da V-ing\". \"closely\" bağı güçlendirir; \"strongly linked to\" da olur. Task 2’de ve okuma metinlerinde sık geçer.",
+   "alternatif": "... is strongly associated with ... / There is a close connection between ... and ..."
+  },
+  {
+   "no": 11,
+   "petek_id": "ia-f11",
+   "dosya": 4,
+   "kalip": "One solution would be to ...",
+   "anlam": "Bir çözüm ... olabilir",
+   "kural": "Task 2 sorun-çözüm denemesinde çözüm önerir. would be to + fiilin yalın hâli. İkinci çözüm: Another solution would be to ... Daha temkinli: One solution could be to ... Her çözümden sonra nasıl işe yarayacağını bir cümleyle açıkla.",
+   "alternatif": "Another solution would be to ... / This problem could be tackled by ..."
+  },
+  {
+   "no": 12,
+   "petek_id": "ia-f12",
+   "dosya": 4,
+   "kalip": "It really annoys me when ...",
+   "anlam": "... beni gerçekten rahatsız ediyor",
+   "kural": "Part 1 ve Part 2’de bir duyguyu doğal biçimde söyler. when + tam cümle (çoğunlukla geniş zaman). Daha yumuşak: It bothers me when ... Resmi yazıda kullanılmaz; denemede \"is a source of frustration for many people\" gibi yaz.",
+   "alternatif": "It drives me mad when ... / I can't stand it when ..."
+  },
+  {
+   "no": 13,
+   "petek_id": "ia-f13",
+   "dosya": 5,
+   "kalip": "... tend to ...",
+   "anlam": "... eğilimindedir / genellikle ...",
+   "kural": "Her zaman olmayan ama çoğunlukla olanı söyler. tend to + fiilin yalın hâli. Akademik yazıda \"always\" ya da \"usually\" yerine temkinli bir seçenektir. Olumsuz: tend not to. Geçmiş eğilim: tended to.",
+   "alternatif": "... are likely to ... / ... generally ..."
+  },
+  {
+   "no": 14,
+   "petek_id": "ia-f14",
+   "dosya": 5,
+   "kalip": "The figure for ... was ...",
+   "anlam": "...nin rakamı ... idi",
+   "kural": "Task 1’de bir kategorinin değerini verir ve \"the number / the percentage\" tekrarını önler. The figure for + kategori + was + değer. Karşılaştırma için: compared with, whereas. Çoğulu: The figures for A and B were ...",
+   "alternatif": "... stood at ... / ... recorded ..."
+  },
+  {
+   "no": 15,
+   "petek_id": "ia-f15",
+   "dosya": 5,
+   "kalip": "These days, I usually ...",
+   "anlam": "Bugünlerde genellikle ...",
+   "kural": "Part 1’de şimdiki alışkanlığı anlatır; çoğu zaman geçmişle karşılaştırılır: \"I used to ..., but these days I usually ...\". These days + geniş zaman. Kalıp cümle başında ve virgülle.",
+   "alternatif": "Nowadays, I tend to ... / At the moment, I ..."
+  },
+  {
+   "no": 16,
+   "petek_id": "ia-f16",
+   "dosya": 6,
+   "kalip": "Supporters of ... claim that ...",
+   "anlam": "... savunucuları ... olduğunu iddia ediyor",
+   "kural": "Bir grubun görüşünü aktarır; yazarın kendi görüşü değildir. claim that + tam cümle. Karşı tarafı aktarmak için: Opponents of ... argue that ... \"claim\" biraz şüphe taşır; tarafsız kalmak için \"argue\" ya da \"believe\" kullan.",
+   "alternatif": "Those in favour of ... argue that ... / Advocates of ... say that ..."
+  },
+  {
+   "no": 17,
+   "petek_id": "ia-f17",
+   "dosya": 6,
+   "kalip": "Some people believe that ...",
+   "anlam": "Bazı insanlar ... olduğuna inanıyor",
+   "kural": "Task 2 \"Discuss both views\" sorusunda birinci görüşü tanıtır. İkinci görüş: Others, however, argue that ... Kendi görüşün ayrı bir paragrafta: In my opinion, ... Özne çoğul olduğu için \"believe\" (believes değil).",
+   "alternatif": "It is often said that ... / Many people feel that ..."
+  },
+  {
+   "no": 18,
+   "petek_id": "ia-f18",
+   "dosya": 6,
+   "kalip": "I used to ..., but now ...",
+   "anlam": "Eskiden ...rdım ama şimdi ...",
+   "kural": "Değişen bir alışkanlığı ya da düşünceyi anlatır. used to + fiilin yalın hâli (geçmişte olup artık olmayan); \"but now\" + geniş zaman. Soru ve olumsuzda \"use to\": Did you use to ...? I didn't use to ...",
+   "alternatif": "When I was younger, I ..., but these days I ..."
+  },
+  {
+   "no": 19,
+   "petek_id": "ia-f19",
+   "dosya": 7,
+   "kalip": "... is stored in ...",
+   "anlam": "... içinde saklanır",
+   "kural": "Edilgen yapı: is + V3 (store → stored). \"in\" kapalı bir yer için (in a tank, in a room); sıcaklık için \"at\" (at minus eighteen degrees). Süreç ve tablo anlatımında, okuma metinlerinde sık geçer.",
+   "alternatif": "... is kept in ... / ... is held in ..."
+  },
+  {
+   "no": 20,
+   "petek_id": "ia-f20",
+   "dosya": 7,
+   "kalip": "... accounted for ...",
+   "anlam": "...nin ...ını oluşturuyordu",
+   "kural": "Task 1’de bir parçanın bütündeki payını verir: \"X accounted for 40% of the total.\" Geçmiş yıllar için \"accounted for\", bugün için \"accounts for\". \"of\"tan sonra bütün gelir. Pasta grafik ve tablolarda çok kullanışlıdır.",
+   "alternatif": "... made up ... / ... represented ..."
+  },
+  {
+   "no": 21,
+   "petek_id": "ia-f21",
+   "dosya": 7,
+   "kalip": "The most interesting thing ... is ...",
+   "anlam": "En ilginç şey ...",
+   "kural": "Part 2 ve Part 3’te dikkat çeken noktayı öne çıkarır. The most interesting thing is that + tam cümle ya da The most interesting thing about X is + isim. \"interesting\" yerine \"surprising\", \"important\" da olur.",
+   "alternatif": "What surprised me most was ... / The best part was ..."
+  },
+  {
+   "no": 22,
+   "petek_id": "ia-f22",
+   "dosya": 8,
+   "kalip": "... depend on ... for ...",
+   "anlam": "... için ...e bağımlıdır",
+   "kural": "depend on + kaynak + for + ihtiyaç; \"on\" ve \"for\" birlikte kullanılır. Tekil öznede: depends on. İsim hâli: dependence on. Okuma metinlerinde ve Task 2’de sık geçer.",
+   "alternatif": "... rely on ... for ... / ... is dependent on ..."
+  },
+  {
+   "no": 23,
+   "petek_id": "ia-f23",
+   "dosya": 8,
+   "kalip": "The proportion of ... fell from ... to ...",
+   "anlam": "...nin oranı ...den ...e düştü",
+   "kural": "Pasta grafikte iki yılı karşılaştırır. proportion = bütün içindeki pay. fell from X to Y düşüşü, rose from X to Y artışı anlatır. Farkı \"by\" ile ver; iki yüzde arasındaki farka \"percentage points\" denir: fell by fifteen percentage points.",
+   "alternatif": "The share of ... dropped from ... to ... / ... declined from ... to ..."
+  },
+  {
+   "no": 24,
+   "petek_id": "ia-f24",
+   "dosya": 8,
+   "kalip": "I think the main reason is ...",
+   "anlam": "Bence asıl neden ...",
+   "kural": "Part 3’te bir durumun nedenini açıklar. I think the main reason is that + tam cümle ya da + isim. İkinci neden: Another reason is ... Nedenin arkasından kısa bir örnek ver.",
+   "alternatif": "The biggest reason, I'd say, is ... / Mainly because ..."
+  },
+  {
+   "no": 25,
+   "petek_id": "ia-f25",
+   "dosya": 9,
+   "kalip": "... has a significant effect on ...",
+   "anlam": "... üzerinde önemli bir etkisi vardır",
+   "kural": "\"effect\" isimdir, \"affect\" fiildir: has an effect on = affects. significant = önemli, kayda değer. Tersi: has little effect on. on + isim. Akademik yazıda \"changes a lot\" yerine kullanılır.",
+   "alternatif": "... strongly affects ... / ... has a major impact on ..."
+  },
+  {
+   "no": 26,
+   "petek_id": "ia-f26",
+   "dosya": 9,
+   "kalip": "The main advantage is that ...",
+   "anlam": "Asıl avantaj ... olmasıdır",
+   "kural": "Task 2 avantaj-dezavantaj denemesinde gövde paragrafını açar. Tersi: The main disadvantage is that ... Sonrakiler: Another advantage is that ... / A further drawback is ... \"that\" + tam cümle.",
+   "alternatif": "The biggest benefit is that ... / One clear advantage is ..."
+  },
+  {
+   "no": 27,
+   "petek_id": "ia-f27",
+   "dosya": 9,
+   "kalip": "To be honest, ...",
+   "anlam": "Açıkçası, ...",
+   "kural": "Part 1 ve Part 3’te samimi bir görüş ya da beklenmedik bir cevap vermeden önce kullanılır. Cümle başında, virgülle. Her cevapta kullanma; doğallığı kaybolur. Benzerleri: Actually, ... / Honestly, ...",
+   "alternatif": "Actually, ... / Honestly, ..."
+  },
+  {
+   "no": 28,
+   "petek_id": "ia-f28",
+   "dosya": 10,
+   "kalip": "... have adapted to ...",
+   "anlam": "... e uyum sağlamıştır",
+   "kural": "Bir canlının ya da kişinin yeni koşullara alıştığını söyler. adapt to + isim ya da V-ing. Süreç bugüne kadar sürdüğü için çoğu zaman present perfect: have adapted to (tekil: has adapted to).",
+   "alternatif": "... have got used to ... / ... have learned to live with ..."
+  },
+  {
+   "no": 29,
+   "petek_id": "ia-f29",
+   "dosya": 10,
+   "kalip": "There are several reasons why ...",
+   "anlam": "...nın birkaç nedeni var",
+   "kural": "Task 2 iki parçalı sorunun \"Why ...?\" kısmını açar. why + düz cümle (soru düzeni değil): \"why foxes come to cities\" (why do foxes come değil). Ardından nedenleri sırala: The main reason is ... A second reason is ... Finally, ...",
+   "alternatif": "This can be explained by several factors. / ... for a number of reasons."
+  },
+  {
+   "no": 30,
+   "petek_id": "ia-f30",
+   "dosya": 10,
+   "kalip": "I remember seeing ...",
+   "anlam": "... gördüğümü hatırlıyorum",
+   "kural": "Part 2’de bir anıyı başlatır. remember + V-ing = geçmişte yaptığın bir şeyi hatırlamak. remember + to + fiil farklıdır: yapman gerekeni unutmamak (Remember to lock the door).",
+   "alternatif": "I'll never forget seeing ... / I can still picture ..."
+  }
+ ]
+}
