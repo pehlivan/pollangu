@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 const kayit = (page: import("@playwright/test").Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!));
 
-test("toefl: Kovan › Sınavlar'da TOEFL açık, IELTS yakında; derin bağlantı ana ekranı açar", async ({ page }) => {
+test("toefl: Kovan › Sınavlar'da TOEFL ve IELTS açık; derin bağlantı ana ekranı açar", async ({ page }) => {
   await page.goto("/app?mod=kovan-toefl");
   await expect(page.getByTestId("toefl-bahcesi")).toBeVisible();
   await expect(page).toHaveURL(/\/app$/);

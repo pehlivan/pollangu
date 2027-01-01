@@ -21,6 +21,37 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2027-01-01",
+    baslik: "IELTS Bahçesi açıldı",
+    ozet: "Kovan › Sınavlar'da yeni IELTS Bahçesi: General Training, 10 Sahne, dört beceri 🐝",
+    maddeler: [
+      {
+        simge: "🏠",
+        baslik: "10 Sahne, günlük hayat ve iş",
+        metin:
+          "Taşınma ve ev, iş ve çalışma temalarında her Sahne'de bir metin okursun, 3 kalıbı Flower'larla okuma, yazma ve konuşmada çalışırsın, bir konuşma dinlersin, sonra mektup ya da deneme yazar ve konuşursun.",
+      },
+      {
+        simge: "🎯",
+        baslik: "Hedef band ve tahmin",
+        metin:
+          "İlk girişte hedef bandını ve sınav tarihini seçebilirsin. Birkaç Sahne çalışınca dört beceride tahmini bandını gösteririz; resmi puan değildir.",
+      },
+      {
+        simge: "🎧",
+        baslik: "Sınavdaki gibi dinleme",
+        metin:
+          "Önce sorulara bakarsın, kayıt bir kez çalar, konuşmacılar farklı seslerle okunur. Kontrolden sonra tekrar dinleyip metni ve tuzakları görürsün.",
+      },
+      {
+        simge: "✨",
+        baslik: "Yazma ve konuşmaya geri bildirim",
+        metin:
+          "Giriş yaptıysan IELTS ölçütlerine göre kısa bir yorum ve tahmini band alırsın. Hak TOEFL ile ortak: günde 3 yazma, 3 konuşma.",
+      },
+    ],
+  },
+  {
     id: "2026-12-26",
     baslik: "Pollangu artık Google Play'de",
     ozet: "Pollangu'nun Android uygulaması Google Play'de: aynı hesap, aynı bahçe, cebinde 📱",

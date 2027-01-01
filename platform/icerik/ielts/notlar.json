@@ -1,0 +1,245 @@
+{
+  "surum": 1,
+  "notlar": [
+    {
+      "no": 1,
+      "sahne": 1,
+      "kalip": "It is within walking distance of ...",
+      "anlam": "... yürüme mesafesinde",
+      "kural": "\"within walking distance of + yer\" bir yerin yürüyerek gidilecek kadar yakın olduğunu söyler. \"of\" kullanılır; \"distance to\" bu kalıpta yanlıştır. Olumsuzu: It is not within walking distance of ... Konuş Part 2'de evini ya da mahalleni anlatırken hazır bir cümledir.",
+      "alternatif": "It's only a short walk from the station."
+    },
+    {
+      "no": 2,
+      "sahne": 1,
+      "kalip": "I am writing to enquire about ...",
+      "anlam": "... hakkında bilgi almak için yazıyorum",
+      "kural": "Resmi mektubun ilk cümlesidir ve amacı hemen söyler. \"enquire about + isim\" ya da \"enquire whether ...\". İngiliz yazımı enquire, Amerikan yazımı inquire; mektup boyunca birini kullan. Samimi mektupta kullanılmaz.",
+      "alternatif": "I would like some information about the flat advertised on your website."
+    },
+    {
+      "no": 3,
+      "sahne": 1,
+      "kalip": "Would it be possible to ...?",
+      "anlam": "... mümkün olur mu?",
+      "kural": "Kibar bir istek; \"Can I ...?\" cümlesinden daha naziktir. \"Would it be possible to + fiilin yalın hâli\". Olumlu cevap: Yes, of course. Olumsuz: I'm afraid not. Konuşmada ve resmi mektupta işe yarar.",
+      "alternatif": "Could I possibly see the flat on Saturday?"
+    },
+    {
+      "no": 4,
+      "sahne": 2,
+      "kalip": "Residents are not permitted to ...",
+      "anlam": "Sakinlerin ... izni yoktur",
+      "kural": "\"be not permitted to + fiil\" resmi bir yasağı bildirir; duyurularda, kurallarda ve sözleşmelerde geçer. Günlük dildeki karşılığı \"You can't ...\" ya da \"You're not allowed to ...\". Özne değişebilir: Visitors / Students / Employees are not permitted to ... Okuma sorularında \"not permitted\" ifadesi çoğu zaman False cevabının ipucudur.",
+      "alternatif": "Residents are not allowed to smoke in the building."
+    },
+    {
+      "no": 5,
+      "sahne": 2,
+      "kalip": "In my view, ... because ...",
+      "anlam": "Bence ..., çünkü ...",
+      "kural": "Denemede görüşünü açıkça söylemenin en kısa yolu: \"In my view, + görüş + because + neden\". IELTS Task 2'de görüş girişte ve sonuçta net olmalı; bu kalıp ikisinde de işe yarar. \"In my view\" yerine \"In my opinion\" da olur; \"According to me\" yanlıştır.",
+      "alternatif": "In my opinion, renting is a better choice because it is more flexible."
+    },
+    {
+      "no": 6,
+      "sahne": 2,
+      "kalip": "As far as I know, ...",
+      "anlam": "Bildiğim kadarıyla ...",
+      "kural": "Emin olmadığın bir bilgiyi kibarca söyler. Cümlenin başında virgülle kullanılır. Konuşma Part 1 ve Part 3'te \"I don't know\" demek yerine bu kalıpla cevaba başlamak akıcılığı korur. Benzeri: As far as I can tell ... Dikkat: \"As long as\" farklı anlamdadır (... olduğu sürece).",
+      "alternatif": "As far as I can tell, the office closes at five."
+    },
+    {
+      "no": 7,
+      "sahne": 3,
+      "kalip": "I would be grateful if you could ...",
+      "anlam": "... yapabilirseniz minnettar olurum",
+      "kural": "Resmi ve yarı resmi mektupta kibar istek kalıbı: \"I would be grateful if you could + fiilin yalın hâli\". \"Please do ...\" demekten çok daha naziktir ve şikâyet mektubunu saldırgan göstermeden net bir istek yapar. Samimi mektupta yerine \"Could you ...?\" yeter.",
+      "alternatif": "Could you please speak to my neighbour?"
+    },
+    {
+      "no": 8,
+      "sahne": 3,
+      "kalip": "This has been going on since ...",
+      "anlam": "Bu ...den beri sürüyor",
+      "kural": "Hâlâ devam eden bir sorunun ne zaman başladığını söyler (present perfect continuous). \"since + başlangıç noktası\" (since March, since last week), \"for + süre\" (for six weeks). Şikâyet mektubunda sorunun ciddiyetini gösterir; telefon konuşmalarında (Dinle Bölüm 1) tarih sorusunun ipucudur.",
+      "alternatif": "This has been happening for six weeks."
+    },
+    {
+      "no": 9,
+      "sahne": 3,
+      "kalip": "I'm afraid that ...",
+      "anlam": "Maalesef ...",
+      "kural": "Kötü bir haberi ya da olumsuz bir cevabı kibarca verir; korku anlatmaz. \"I'm afraid that + cümle\" ya da kısaca \"I'm afraid not.\" Konuşma sınavında ve telefon diyaloglarında çok doğal durur.",
+      "alternatif": "Unfortunately, I haven't kept a diary."
+    },
+    {
+      "no": 10,
+      "sahne": 4,
+      "kalip": "There has been a rise in ...",
+      "anlam": "... sayısında / oranında bir artış oldu",
+      "kural": "Bir eğilimi, bir değişimi anlatır: \"There has been a rise / an increase / a fall in + isim\". Uzun okuma metinlerinde ve Task 2 denemelerinin girişinde çok geçer. Edat \"in\": a rise in prices (rise of değil). Karşıtı: There has been a fall in ...",
+      "alternatif": "The number of people sharing houses has increased."
+    },
+    {
+      "no": 11,
+      "sahne": 4,
+      "kalip": "On the one hand, ... On the other hand, ...",
+      "anlam": "Bir yandan ... Öte yandan ...",
+      "kural": "İki görüşü ya da bir şeyin iki yüzünü karşılaştırır. IELTS'teki \"Discuss both views\" denemelerinin omurgasıdır. İki parça birlikte kullanılır; yalnızca \"On the other hand\" de yeni bir karşıt fikri başlatabilir. \"In the other hand\" yanlıştır.",
+      "alternatif": "Sharing is cheap. However, it can be noisy."
+    },
+    {
+      "no": 12,
+      "sahne": 4,
+      "kalip": "It depends on whether ...",
+      "anlam": "... olup olmamasına bağlı",
+      "kural": "Kesin cevap veremediğin bir soruyu koşula bağlar: \"It depends on whether + cümle\". Konuşma Part 3'teki \"Is it better to ...?\" sorularına harika bir başlangıçtır; ardından iki durumu da açıklarsın. Benzeri: It depends on how much / what / who ...",
+      "alternatif": "It depends on how tidy your housemates are."
+    },
+    {
+      "no": 13,
+      "sahne": 5,
+      "kalip": "It is open from ... to ...",
+      "anlam": "... den ... e kadar açık",
+      "kural": "Çalışma saatlerini söyler: \"open from + başlangıç + to/until + bitiş\". Günler için: from Monday to Friday. Okuma ve dinleme sorularında saat ve gün tuzağı çok olur; hangi günün hangi saate ait olduğuna dikkat et. Saat yazımı: 9 am, 8.30 pm (İngiliz yazımında nokta).",
+      "alternatif": "It opens at 9 am and closes at 8 pm."
+    },
+    {
+      "no": 14,
+      "sahne": 5,
+      "kalip": "I've just moved to ...",
+      "anlam": "Az önce / yeni ...e taşındım",
+      "kural": "Samimi mektubun doğal bir açılışıdır: haberi hemen verir. \"have just + V3\" yakın zamanda olmuş, etkisi süren bir olayı anlatır. Yer: moved to a town / into a flat (bir binanın içine taşınmak: into). Resmi mektupta yerine \"I recently moved to ...\" yazılır.",
+      "alternatif": "I recently moved to a small town near the coast."
+    },
+    {
+      "no": 15,
+      "sahne": 5,
+      "kalip": "You'd love the ...",
+      "anlam": "... çok hoşuna giderdi / bayılırdın",
+      "kural": "Birine bir şeyi coşkuyla önerirken: \"You'd (you would) love the + isim\". Samimi mektupta ve konuşmada sıcak bir ton katar; Part 2'de bir yeri anlatırken kullanılabilir. Soru hâli: Would you like to ...? (davet).",
+      "alternatif": "I'm sure you'd really like the market."
+    },
+    {
+      "no": 16,
+      "sahne": 6,
+      "kalip": "Applicants must have ...",
+      "anlam": "Adayların ... olması gerekir",
+      "kural": "İş ilanlarında şartı bildirir: \"Applicants / Candidates must have + isim\" (deneyim, beceri, belge). \"must be + sıfat\" de olur: must be available at weekends. Okuma sorularında \"required\" ve \"must\" aynı anlama gelir; \"would be an advantage\" ise şart değildir, artıdır.",
+      "alternatif": "Candidates need at least one year's experience."
+    },
+    {
+      "no": 17,
+      "sahne": 6,
+      "kalip": "I would like to apply for ...",
+      "anlam": "... için başvurmak istiyorum",
+      "kural": "Başvuru mektubunun amacını söyleyen resmi cümle: \"apply for + iş / pozisyon\". Başvurulan kuruma \"apply to + şirket\" denir: apply to Greenfield Clinic for the receptionist position. İlk cümleyle birleştirilebilir: I am writing because I would like to apply for ...",
+      "alternatif": "I am interested in the position of receptionist."
+    },
+    {
+      "no": 18,
+      "sahne": 6,
+      "kalip": "I've got experience in ...",
+      "anlam": "... alanında deneyimim var",
+      "kural": "Konuşmada deneyimi anlatmanın doğal yolu: \"I've got (I have) experience in + isim / -ing\" (in customer service, in working with children). Resmi yazıda \"I have experience in ...\" ya da \"I have worked in ...\" tercih edilir. Ardından bir örnek vermek Part 1-2'de puanı artırır.",
+      "alternatif": "I have worked in customer service for two years."
+    },
+    {
+      "no": 19,
+      "sahne": 7,
+      "kalip": "All new staff are required to ...",
+      "anlam": "Tüm yeni çalışanların ... zorunludur",
+      "kural": "İş yeri belgelerinde zorunluluğu bildirir: \"be required to + fiil\". Edilgen yapıdır: The company requires new staff to ... → New staff are required to ... \"staff\" çoğul fiil alır (staff are). Okumada \"required\" = \"must\".",
+      "alternatif": "All new staff must bring photo ID."
+    },
+    {
+      "no": 20,
+      "sahne": 7,
+      "kalip": "One advantage of ... is that ...",
+      "anlam": "...nin bir avantajı ...dir",
+      "kural": "\"Advantages and disadvantages\" denemelerinin ana kalıbı: \"One advantage of + isim / -ing + is that + cümle\". Karşıtı: One disadvantage of ... is that ... Her paragrafa bir avantajla başlayıp örnekle desteklemek Coherence puanını artırır.",
+      "alternatif": "A key benefit of working from home is that people save time."
+    },
+    {
+      "no": 21,
+      "sahne": 7,
+      "kalip": "I usually start by ...",
+      "anlam": "Genellikle ... ile başlarım",
+      "kural": "Günlük rutini anlatır: \"start by + -ing\" (bir şeyi yaparak başlamak). Ardından \"then ...\" ve \"after that ...\" ile sıralamak Part 1'de akıcı bir cevap verir. Dikkat: start with + isim (start with a coffee), start by + -ing (start by checking emails).",
+      "alternatif": "The first thing I do is check my emails."
+    },
+    {
+      "no": 22,
+      "sahne": 8,
+      "kalip": "In the event of a fire, ...",
+      "anlam": "Yangın durumunda ...",
+      "kural": "Resmi talimatlarda \"if there is a ...\" yerine kullanılır: \"In the event of + isim\". Ardından genellikle emir cümlesi gelir. Kalıp \"fire\" ile sınırlı değildir: in the event of an emergency / a power cut / rain. Okumada bu ifadeyi gördüğün yerde bir prosedür başlar.",
+      "alternatif": "If there is a fire, leave by the nearest exit."
+    },
+    {
+      "no": 23,
+      "sahne": 8,
+      "kalip": "I would like to suggest that ...",
+      "anlam": "... önermek isterim",
+      "kural": "Yarı resmi mektupta öneri yapmanın kibar yolu: \"I would like to suggest that + özne + fiil\". Resmi İngilizcede fiil yalın kalabilir (suggest that the company provide ...) ya da \"should\" alır (the company should provide ...). İkisi de doğru; Pollangu'da \"should\"lu hâli öğretiyoruz.",
+      "alternatif": "May I suggest that the company puts up clearer signs?"
+    },
+    {
+      "no": 24,
+      "sahne": 8,
+      "kalip": "What should I do if ...?",
+      "anlam": "... olursa ne yapmalıyım?",
+      "kural": "Bir kuralı ya da prosedürü sormanın en doğal yolu: \"What should I do if + şimdiki zaman cümlesi?\" (if I feel ill, if the alarm goes off). \"if\"ten sonra will kullanılmaz. Dinle Bölüm 1 ve 3'te soru soran kişi çoğu zaman bu kalıbı kullanır; cevabı not etmen gereken bilgidir.",
+      "alternatif": "What do I need to do if the fire alarm goes off?"
+    },
+    {
+      "no": 25,
+      "sahne": 9,
+      "kalip": "Employees are entitled to ...",
+      "anlam": "Çalışanların ... hakkı vardır",
+      "kural": "Bir hakkı bildirir: \"be entitled to + isim\" (to 25 days of leave) ya da \"be entitled to + fiil\" (to take three days). İş sözleşmelerinde ve politika metinlerinde çok geçer. Günlük dildeki karşılığı: You get ... / You have the right to ...",
+      "alternatif": "Employees get 25 days of paid leave."
+    },
+    {
+      "no": 26,
+      "sahne": 9,
+      "kalip": "I am writing to request ...",
+      "anlam": "... talep etmek için yazıyorum",
+      "kural": "Resmi ve yarı resmi mektupta bir şey istemenin açılış cümlesi: \"I am writing to request + isim\" (request some time off) ya da \"to request that ...\". \"request for\" fiille kullanılmaz: request a day off (request for a day off yanlış); isim olarak \"a request for\" doğrudur.",
+      "alternatif": "I would like to ask for three days of annual leave."
+    },
+    {
+      "no": 27,
+      "sahne": 9,
+      "kalip": "Would you mind if I ...?",
+      "anlam": "... yapsam sakıncası olur mu?",
+      "kural": "İzin istemenin çok kibar yolu: \"Would you mind if I + geçmiş zaman (V2)?\" Fiil geçmiş zamanda olur ama anlam şimdiki/gelecektir: Would you mind if I left early? Cevap dikkat ister: \"No, not at all\" = sakıncası yok, izin verildi. \"Yes\" demek \"sakıncası var\" anlamına gelir.",
+      "alternatif": "Is it OK if I leave an hour early on Friday?"
+    },
+    {
+      "no": 28,
+      "sahne": 10,
+      "kalip": "Research suggests that ...",
+      "anlam": "Araştırmalar ... olduğunu gösteriyor",
+      "kural": "Bir bulguyu kesin olmadan aktarır: \"Research suggests / Studies show that + cümle\". \"research\" sayılamaz: Research suggests (researches yanlış). Denemede kendi görüşünü desteklemek için kullanılır, ama uydurma rakam eklenmez; IELTS kaynak istemez.",
+      "alternatif": "Studies show that shorter weeks reduce stress."
+    },
+    {
+      "no": 29,
+      "sahne": 10,
+      "kalip": "I strongly believe that ...",
+      "anlam": "... olduğuna kesinlikle inanıyorum",
+      "kural": "\"To what extent do you agree?\" sorusunda güçlü bir görüş bildirir. Görüşün kısmen ise: \"I partly agree that ...\". IELTS'te kesin ya da kısmi görüş fark etmez; önemli olan görüşün girişten sonuca kadar aynı kalmasıdır.",
+      "alternatif": "I am convinced that a four-day week would benefit most workers."
+    },
+    {
+      "no": 30,
+      "sahne": 10,
+      "kalip": "The main reason is that ...",
+      "anlam": "Asıl neden ...dir",
+      "kural": "Görüşünün nedenini açıkça verir: \"The main reason is that + cümle\". Konuşma Part 3'te bir görüş söyledikten hemen sonra kullanılırsa cevap düzenli görünür. \"The main reason is because\" konuşmada sık duyulur ama sınavda \"is that\" daha doğrudur.",
+      "alternatif": "This is mainly because people need more time with their families."
+    }
+  ]
+}

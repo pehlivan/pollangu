@@ -117,7 +117,7 @@ async function Icerik({ sp }: { sp: PageProps<"/admin/huni">["searchParams"] }) 
             <div style={{ height: 14 }} />
             <Kart
               baslik="Bütün olaylar"
-              alt="Dil seçimi, seviye testi ve ilk çiçek cihaz + dil başına; D1 ve Kovan/YDS/TOEFL'e ilk giriş cihaz başına birdir. Profil'den dil değiştirme ayrı satırdır. Kayıt satırındaki kaynak ilk ziyaretteki utm_source/utm_medium/utm_campaign'dir. Giriş ve kayıt yöntemi: google / eposta; Android/iOS uygulamasından olanlar “_uygulama” ekli (2026-12-31'den beri)."
+              alt="Dil seçimi, seviye testi ve ilk çiçek cihaz + dil başına; D1 ve Kovan/YDS/TOEFL/IELTS'e ilk giriş cihaz başına birdir. Profil'den dil değiştirme ayrı satırdır. Kayıt satırındaki kaynak ilk ziyaretteki utm_source/utm_medium/utm_campaign'dir. Giriş ve kayıt yöntemi: google / eposta; Android/iOS uygulamasından olanlar “_uygulama” ekli (2026-12-31'den beri)."
             >
               <div className="adm-tablo-kap">
                 <table className="adm-tablo">

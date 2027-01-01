@@ -141,6 +141,8 @@ export type SinavDersi = {
     bittiMi: (konusmaYok: boolean) => boolean;
     /** Bitiş ekranındaki dönüş düğmesi. */
     geriAdi: string;
+    /** Bitiş ekranı metinleri (IELTS; Türkçe, yalnız Türkçe konuşana açık bölüm). */
+    metin?: { tamam: string; eksik: string };
   };
   /** Flower no (Yaz sırasının tohumu). */
   flowerNo: number;
@@ -784,8 +786,11 @@ function Oyun({
             {tamam ? (
               <>
                 <b lang={dil}>{kalipGosterimi(kalip.kalip)}</b>{" "}
-                {tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
+                {toefl.metin?.tamam ??
+                  tx("kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Parça'da sıradaki adıma geçebilirsin.")}
               </>
+            ) : toefl.metin ? (
+              toefl.metin.eksik
             ) : (
               tx("Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde {n} doğru cümle yeter.", {
                 n: esik,

@@ -7,6 +7,7 @@ import { rozetKaydiCoz, type RozetKaydi } from "@/lib/rozet/rozetKaydi";
 import { ligAyarCoz, type LigAyari } from "@/lib/lig/lig";
 import { sinavCoz, type SinavIlerlemesi } from "@/lib/sinav/ilerleme";
 import { toeflCoz, type ToeflIlerlemesi } from "@/lib/sinav/toeflIlerleme";
+import { ieltsCoz, type IeltsIlerlemesi } from "@/lib/sinav/ieltsIlerleme";
 import { ormanBirlestir, ormanCoz } from "@/lib/uygulama/ormanTesti";
 
 /**
@@ -60,9 +61,10 @@ export type Kayit = Ilerleme & {
    * Sınav Bahçeleri ilerlemesi (bkz. `lib/sinav/ilerleme.ts`). Dil kurslarından ayrıdır: seviye,
    * "Açılan çiçek", sulama serisi, XP ve lig buna bakmaz. Ana belgeye yazılmaz; girişliyse ayrı
    * `users/{uid}/sinav/yds` belgesiyle eşitlenir. TOEFL Bahçesi de ayrı: `toefl`
-   * (bkz. `lib/sinav/toeflIlerleme.ts`), `users/{uid}/sinav/toefl` belgesiyle.
+   * (bkz. `lib/sinav/toeflIlerleme.ts`), `users/{uid}/sinav/toefl` belgesiyle; IELTS Bahçesi `ielts`
+   * (`lib/sinav/ieltsIlerleme.ts`), `users/{uid}/sinav/ielts` belgesiyle.
    */
-  sinav?: { yds?: SinavIlerlemesi; toefl?: ToeflIlerlemesi };
+  sinav?: { yds?: SinavIlerlemesi; toefl?: ToeflIlerlemesi; ielts?: IeltsIlerlemesi };
   /**
    * Şu an öğrenilmeyen dillerin ilerlemesi (dil kodu → o dilin kurs alanları). Üst düzeydeki
    * `done`, `last`, `placement*` her zaman etkin dilin (`lang`) kursudur; dil değişince
@@ -140,9 +142,11 @@ export function kayitCoz(ham: unknown): Kayit | null {
     const ham = k.sinav as Record<string, unknown> | null;
     const yds = sinavCoz(ham?.yds);
     const toefl = toeflCoz(ham?.toefl);
+    const ielts = ieltsCoz(ham?.ielts);
     const sinav: NonNullable<Kayit["sinav"]> = {};
     if (Object.keys(yds).length) sinav.yds = yds;
     if (Object.keys(toefl).length) sinav.toefl = toefl;
+    if (Object.keys(ielts).length) sinav.ielts = ielts;
     if (Object.keys(sinav).length) k.sinav = sinav;
     else delete k.sinav;
   }

@@ -70,6 +70,21 @@ export function sesSec(dil: string): SpeechSynthesisVoice | undefined {
   return sirala(tum.filter((v) => uyan(v) === kod))[0] ?? sirala(tum.filter((v) => uyan(v).split("-")[0] === kok))[0];
 }
 
+/** Konuşmacı başına ses tonu: aynı ses tek kalırsa kişiler perdeyle ayrışır. */
+const KONUSMACI_PERDE = [1, 0.8, 1.25, 0.9];
+
+/**
+ * Dinlemede `n`. konuşmacının sesi: dile uyan sesler arasından sırayla (yerel önce); tek ses varsa `undefined`
+ * (o zaman yalnız perde değişir).
+ */
+export function konusmaciSesi(dil: string, n: number): SpeechSynthesisVoice | undefined {
+  const kok = dil.toLowerCase().split(/[-_]/)[0]!;
+  const uyan = sesler()
+    .filter((v) => v.lang.toLowerCase().split(/[-_]/)[0] === kok)
+    .sort((a, b) => Number(b.localService) - Number(a.localService));
+  return uyan.length > 1 ? uyan[n % uyan.length] : undefined;
+}
+
 /**
  * Bu dilde okuma sesi var mı? Ses listesi henüz yüklenmediyse (ya da tarayıcı hiç listelemiyorsa)
  * `true` sayılır: tarayıcıya bırakılır.
@@ -141,10 +156,18 @@ export function sesiDurdur() {
  * Metni sesli okur; önceki okumayı keser, asla üst üste okumaz.
  * `bitince`: okuma bittiğinde (ya da kesildiğinde/okunamadığında) yalnız bir kez çağrılır.
  */
-export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HIZ): boolean {
+export function soyle(
+  metin: string,
+  dil: string,
+  bitince?: () => void,
+  hiz = HIZ,
+  /** Dinlemede konuşmacı sırası (0'dan): kişiler farklı ses ya da perdeyle okunur. Verilmezse varsayılan ses. */
+  konusmaci?: number,
+): boolean {
   sesiDurdur();
   const yo = yerelOkuma();
-  if (yo) return yerelSoyle(yo, metin, dil, bitince, hiz);
+  const perde = konusmaci === undefined ? undefined : KONUSMACI_PERDE[konusmaci % KONUSMACI_PERDE.length];
+  if (yo) return yerelSoyle(yo, metin, dil, bitince, hiz, perde);
   if (!sesVarMi(dil)) {
     bitince?.();
     return false;
@@ -177,12 +200,15 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
     const parcalar = yavas.length ? yavas : [temiz];
     // Ses açıkça seçilmezse bazı masaüstü tarayıcılar varsayılan (ör. İngilizce) sesle okur;
     // o ses Arap/Kiril harflerini okuyamaz ve hiç ses çıkmaz.
-    const v = sesSec(dil);
+    const ayri = konusmaci === undefined ? undefined : konusmaciSesi(dil, konusmaci);
+    const v = ayri ?? sesSec(dil);
     const sozler = parcalar.map((parca, i) => {
       const u = new SpeechSynthesisUtterance(seseUygun(parca, dil));
       u.lang = dil;
       if (v) u.voice = v;
       u.rate = hiz;
+      // Ayrı ses bulunamadıysa kişiler perdeyle ayrışır.
+      if (perde && !ayri) u.pitch = perde;
       u.onerror = bitir;
       if (i === parcalar.length - 1) u.onend = bitir;
       return u;
@@ -206,7 +232,14 @@ export function soyle(metin: string, dil: string, bitince?: () => void, hiz = HI
 }
 
 /** Uygulamada sesli okuma: parçalar sırayla okunur; `bitince` yalnız bir kez çağrılır. */
-function yerelSoyle(yo: YerelOkuma, metin: string, dil: string, bitince: (() => void) | undefined, hiz: number) {
+function yerelSoyle(
+  yo: YerelOkuma,
+  metin: string,
+  dil: string,
+  bitince: (() => void) | undefined,
+  hiz: number,
+  perde?: number,
+) {
   let bitti = false;
   const temiz = metin.replace(/\u0301/g, "");
   const yavas = hiz < HIZ ? yavasParcalar(temiz) : [];
@@ -226,7 +259,13 @@ function yerelSoyle(yo: YerelOkuma, metin: string, dil: string, bitince: (() => 
   void (async () => {
     for (const parca of parcalar) {
       if (bitti) return;
-      await yo.speak({ text: seseUygun(parca, dil), lang: dil, rate: hiz, category: "playback" });
+      await yo.speak({
+        text: seseUygun(parca, dil),
+        lang: dil,
+        rate: hiz,
+        ...(perde ? { pitch: perde } : {}),
+        category: "playback",
+      });
     }
   })()
     .catch(() => {})

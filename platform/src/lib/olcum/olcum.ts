@@ -5,7 +5,7 @@
  * Firestore kuralına göre bu koleksiyon istemciye kapalıdır; yalnız sunucu (firebase-admin) yazar.
  *
  * Bir kez sayılan adımlar cihazda `pl-olcum` anahtarıyla hatırlanır: dil seçimi, seviye testi ve ilk
- * çiçek cihaz + dil başına (`dilBasinaBirKez`), ertesi gün dönüş ve Kovan/YDS/TOEFL'e ilk giriş cihaz
+ * çiçek cihaz + dil başına (`dilBasinaBirKez`), ertesi gün dönüş ve Kovan/YDS/TOEFL/IELTS'e ilk giriş cihaz
  * başına. Yalnız production yazar (önizleme sayaca karışmaz). Kaynak (UTM) ilk ziyarette `pl-kaynak`ta saklanır; kayıt
  * olayının değerine tamamı ("kaynak/ortam/kampanya") yazılır. Huni adımları (`KAYNAKLI_OLAYLAR`)
  * ayrıca yalnız utm_source'a göre `k.{olay|kaynak}` sayacında da artırılır (kaynak yoksa "yok").
@@ -26,6 +26,7 @@ export const OLAYLAR = [
   "kovan_ilk",
   "yds_ilk",
   "toefl_ilk",
+  "ielts_ilk",
 ] as const;
 export type OlayAdi = (typeof OLAYLAR)[number];
 
@@ -44,6 +45,7 @@ export const OLAY_ADI: Record<OlayAdi, string> = {
   kovan_ilk: "Kovan'a ilk giriş",
   yds_ilk: "YDS Bahçesi'ne ilk giriş",
   toefl_ilk: "TOEFL Bahçesi'ne ilk giriş",
+  ielts_ilk: "IELTS Bahçesi'ne ilk giriş",
 };
 
 /**

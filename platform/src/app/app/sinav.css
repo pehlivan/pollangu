@@ -1457,3 +1457,161 @@
     text-align: center;
   }
 }
+
+/* IELTS Bahçesi (TOEFL ekranlarının sınıflarını kullanır; burada yalnız IELTS'e özgü olanlar) */
+.pl-uyg {
+  .ie-bant {
+    background: linear-gradient(135deg, #f498b6, #eb668e);
+  }
+  .ie-bant h2,
+  .ie-bant p {
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  }
+  .ie-vizi-soru {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 18px;
+    background: #fff6dc;
+  }
+  .ie-vizi-soru img {
+    flex: 0 0 auto;
+  }
+  .ie-vizi-soru p {
+    margin: 0;
+  }
+  .ie-vizi-soru .btn {
+    margin-top: 8px;
+  }
+  .ie-gt-not {
+    font-weight: 700;
+  }
+  .ie-hedefler {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .ie-hedefler .btn.on {
+    border-color: #eb668e;
+    background: #ffe9ef;
+  }
+  .ie-tarih {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #d8f7f3;
+    border-radius: 14px;
+    font: inherit;
+  }
+  .ie-ilk .btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .ie-geri-sayim {
+    font-weight: 800;
+    text-align: center;
+  }
+  .ie-blok h4 {
+    margin: 12px 0 4px;
+  }
+  .ie-talimat {
+    font-weight: 700;
+  }
+  .ie-sorular {
+    display: grid;
+    gap: 14px;
+    padding-left: 1.4em;
+  }
+  .ie-sorular > li.dogru::marker {
+    color: #12b3ae;
+  }
+  .ie-sorular > li.yanlis::marker {
+    color: #d9507c;
+  }
+  .ie-tur-etiketi {
+    display: block;
+    margin-bottom: 2px;
+    color: #46636c;
+    font-weight: 800;
+    text-transform: none;
+  }
+  .ie-secenekler {
+    display: grid;
+    gap: 6px;
+  }
+  .ie-secenekler.yan {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+  .ie-secenekler .sb-sik.secili {
+    border-color: #12b3ae;
+    background: #e9fbf9;
+  }
+  .ie-bosluk {
+    min-width: 8em;
+    margin: 0 4px;
+    padding: 4px 8px;
+    border: 0;
+    border-bottom: 2px solid #12b3ae;
+    background: #f3fdfc;
+    font: inherit;
+  }
+  .ie-bosluk.genis {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+  }
+  .ie-sinir {
+    color: #46636c;
+  }
+  .ie-neredeyse {
+    color: #b0742a;
+  }
+  .ie-oynatici {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .ie-ilerleme {
+    height: 8px;
+    border-radius: 999px;
+    background: #ffe9ef;
+    overflow: hidden;
+  }
+  .ie-ilerleme span {
+    display: block;
+    height: 100%;
+    background: #eb668e;
+    transition: width 0.4s;
+  }
+  .ie-onizleme {
+    margin: 10px 0;
+  }
+  .ie-tuzak {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-left: 4px solid #f3aa25;
+    border-radius: 10px;
+    background: #fff6dc;
+  }
+  .ie-tuzak h4 {
+    margin: 0 0 4px;
+  }
+  .ie-ton {
+    margin: 12px 0;
+  }
+  .ie-kart {
+    margin: 8px 0;
+    padding: 12px 14px;
+    border: 2px dashed #eb668e;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .ie-notlar {
+    white-space: pre-wrap;
+  }
+  .ie-olcutler small {
+    color: #46636c;
+  }
+}

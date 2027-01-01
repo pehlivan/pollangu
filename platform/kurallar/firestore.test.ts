@@ -413,6 +413,45 @@ describe("users/{uid}/sinav/toefl (TOEFL Bahçesi ilerlemesi)", () => {
   });
 });
 
+describe("users/{uid}/sinav/ielts (IELTS Bahçesi ilerlemesi)", () => {
+  const yol = "users/ayse/sinav/ielts";
+  const ielts = {
+    p: { "0|Sahne 1|It is within walking distance of ...": "22222222........" },
+    d: { "0|Sahne 1|It is within walking distance of the station.": 20444 },
+    b: { "1": 20444 },
+    t: "2027-01-01",
+    z: { "i-f01": { g: 20444, d: 0, k: "o" } },
+    g: { "1": { o: "110101", l: "111-01", k: 20444, y: 20444, s: "101110111", r: "11110", t: 20444, w: [5.5, 6] } },
+    h: 6.5,
+    e: "2027-05-20",
+    i: 1,
+  };
+
+  it("sahibi yazar, okur ve siler; TOEFL belgesi ayrı kalır", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), ielts));
+    await assertSucceeds(getDoc(doc(db("ayse"), yol)));
+    await assertFails(setDoc(doc(db("ayse"), "users/ayse/sinav/toefl"), { h: 6 }));
+    await assertSucceeds(deleteDoc(doc(db("ayse"), yol)));
+  });
+
+  it("başkası ve girişsiz kullanıcı okuyamaz, yazamaz", async () => {
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), ielts));
+    await assertFails(getDoc(doc(db("mehmet"), yol)));
+    await assertFails(setDoc(doc(db("mehmet"), yol), ielts));
+    await assertFails(getDoc(doc(db(), yol)));
+  });
+
+  it("bilinmeyen alan, yanlış hedef band, uzun tarih ve sınır aşımı reddedilir", async () => {
+    await assertFails(setDoc(doc(db("ayse"), yol), { ...ielts, xp: 10 }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { h: 10 }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { i: 2 }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { e: "2027-05-20T10:00" }));
+    const g: Record<string, unknown> = {};
+    for (let i = 1; i <= 31; i++) g[String(i)] = { t: 1 };
+    await assertFails(setDoc(doc(db("ayse"), yol), { g }));
+  });
+});
+
 describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {
   it("sahibi yazar, okur ve siler", async () => {
     await assertSucceeds(setDoc(doc(db("ayse"), "users/ayse/lig/ayar"), { a: "doktor", g: false }));
