@@ -653,7 +653,7 @@ function ieltsDersi(v: IeltsVerisi) {
 }
 export const IELTS_SEVIYESI = 0;
 
-/** IELTS Flower'ı: Öğren (kalıbın kuralı) + dört beceri, her birinde 8 yaprağın hepsi; yalnız IELTS ilerlemesine. */
+/** IELTS Flower'ı: TOEFL'daki gibi Öğren (kalıbın kuralı) + Okuma, Yazma, Konuşma; her beceride 4 doğru yeter, yalnız IELTS ilerlemesine. */
 export function IeltsFlower(p: { kayit: Kayit; no: number; onTekrar: () => void; onGeri: () => void }) {
   const v = use(ieltsYukle());
   const { seviye, paket } = ieltsDersi(v);
@@ -674,7 +674,7 @@ export function IeltsFlower(p: { kayit: Kayit; no: number; onTekrar: () => void;
       onCicek={yok}
       onSeviye={p.onGeri}
       onKelimeBahcem={yok}
-      adimlar={["ogren", "listening", "reading", "writing", "speaking"]}
+      adimlar={["ogren", "reading", "writing", "speaking"]}
       sinav={{
         etiket: `IELTS • Sahne ${sahneNo} • Flower ${((p.no - 1) % 3) + 1} / 3`,
         ilerleme: ilerlemesi(p.kayit),
@@ -706,11 +706,9 @@ export function IeltsFlower(p: { kayit: Kayit; no: number; onTekrar: () => void;
           onOgrenBitti: yok,
           bittiMi: (konusmaYok) => ieltsFlowerBittiMi(ilerlemesi(p.kayit).p, anahtar, n, konusmaYok),
           geriAdi: `Sahne ${sahneNo}'ye dön`,
-          esik: n,
           metin: {
-            tamam: "kalıbını dört beceriyle çalıştın. Sahne'de sıradaki adıma geçebilirsin.",
-            eksik:
-              "Flower'ın bitmesi için Dinleme, Okuma, Yazma ve Konuşma'da 8 cümlenin hepsini doğru yapman gerekir.",
+            tamam: "kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Sahne'de sıradaki adıma geçebilirsin.",
+            eksik: "Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde 4 doğru cümle yeter.",
           },
         },
       }}

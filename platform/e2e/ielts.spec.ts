@@ -116,7 +116,7 @@ test("ielts: kelime sınırı, neredeyse doğru ve TFNG ipucu", async ({ page })
   await expect(page.getByTestId("ielts-tfng-ipucu")).toContainText("Not Given, metinde hiç yoktur");
 });
 
-test("ielts: Flower Öğren ile açılır; dört beceri sekmesi", async ({ page }) => {
+test("ielts: Flower Öğren ile açılır; TOEFL gibi dinlemesiz sekmeler", async ({ page }) => {
   await baslangic(page, { g: { 1: { o: "111111" } } });
   await page.goto("/app?mod=kovan-ielts");
   await page.getByTestId("ielts-sahne-1").click();
@@ -124,9 +124,38 @@ test("ielts: Flower Öğren ile açılır; dört beceri sekmesi", async ({ page 
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
   await expect(page.getByTestId("ogren-cumle")).toHaveText(s1.flowers[0]!.yapraklar[0]!.tam);
   await expect(page.getByTestId("kalip-kurali")).toBeVisible();
-  await expect(page.locator(".segm button")).toHaveText(["Öğren", "Dinleme", "Okuma", "Yazma", "Konuşma"]);
+  await expect(page.locator(".segm button")).toHaveText(["Öğren", "Okuma", "Yazma", "Konuşma"]);
   const w = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(w).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("ielts: Okuma'da 4. doğrudan sonra ara ekran; sıradaki beceri Yazma", async ({ page }) => {
+  const f = s1.flowers[0]!;
+  // Okuma'da 3 yaprak dolu: bir doğru daha 4'e tamamlar.
+  await baslangic(page, {
+    p: { [`0|Sahne 1|${f.kalip}`]: "00000000.22200000.00000000.00000000" },
+    g: { 1: { o: "111111" } },
+  });
+  const cevap = new Map(f.yapraklar.map((y) => [y.turkce, y.kelime]));
+  const tumu = (x: string) => new RegExp(`^${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
+  await page.goto("/app?mod=kovan-ielts");
+  await page.getByTestId("ielts-sahne-1").click();
+  await page.getByTestId("ielts-flower-1").click();
+  await page.getByRole("tab", { name: "Okuma" }).click();
+  for (let i = 0; i < 8; i++) {
+    if (await page.getByTestId("toefl-ara").isVisible()) break;
+    const tr = (await page.getByTestId("hedef").textContent())!.trim();
+    await page
+      .locator(".crowns button:not([disabled]), .ccards button:not([disabled])")
+      .filter({ has: page.locator(".cw", { hasText: tumu(cevap.get(tr)!) }) })
+      .first()
+      .click();
+    await page.waitForTimeout(1900);
+  }
+  await expect(page.getByTestId("toefl-ara")).toContainText("Okuma: 4 doğru!");
+  await expect(page.getByTestId("toefl-sonraki-beceri")).toHaveText("Yazma adımına geç →");
+  await page.getByTestId("toefl-sonraki-beceri").click();
+  await expect(page.getByLabel(/Cümlenin devamını yaz/)).toBeVisible();
 });
 
 test("ielts: Dinle → Görev (ton, yazma, Part 1–3) → Soru Turu → Sahne Turu → tamam", async ({ page }) => {

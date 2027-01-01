@@ -29,7 +29,7 @@ export const YENILIKLER: readonly Yenilik[] = [
         simge: "🏠",
         baslik: "10 Sahne, günlük hayat ve iş",
         metin:
-          "Taşınma ve ev, iş ve çalışma temalarında her Sahne'de bir metin okursun, 3 kalıbı Flower'larla dört beceride çalışırsın, bir konuşma dinlersin, sonra mektup ya da deneme yazar ve konuşursun.",
+          "Taşınma ve ev, iş ve çalışma temalarında her Sahne'de bir metin okursun, 3 kalıbı Flower'larla okuma, yazma ve konuşmada çalışırsın, bir konuşma dinlersin, sonra mektup ya da deneme yazar ve konuşursun.",
       },
       {
         simge: "🎯",

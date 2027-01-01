@@ -249,12 +249,10 @@ export function esikAsildiMi(
   n: number,
   beceri: PuanBecerisi,
   i: number,
-  /** Eşik (varsayılan `beceriEsigi`; IELTS'te bütün yapraklar). */
-  esik = beceriEsigi(n),
 ): boolean {
   const once = beceriDolu(p, anahtar, n)[beceri];
   const sonra = once + (yaprakDoluMu(p, anahtar, n, beceri, i) ? 0 : 1);
-  return once < esik && sonra >= esik;
+  return once < beceriEsigi(n) && sonra >= beceriEsigi(n);
 }
 
 /**
