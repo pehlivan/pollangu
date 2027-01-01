@@ -760,10 +760,12 @@ export function AkademikFlower(p: { kayit: Kayit; no: number; onTekrar: () => vo
           kaydet: { dogru: akademikDogru, sonuc: akademikCicekSonucu },
           onOgrenBitti: yok,
           bittiMi: (konusmaYok) => ieltsFlowerBittiMi(akademisi(p.kayit).p, anahtar, n, konusmaYok),
+          sirali: true,
           geriAdi: `Dosya ${dosyaNo}'a dön`,
           metin: {
             tamam: "kalıbını Okuma, Yazma ve Konuşma ile çalıştın. Dosya'da sıradaki adıma geçebilirsin.",
-            eksik: "Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde 4 doğru cümle yeter.",
+            eksik:
+              "Flower'ın bitmesi için Okuma, Yazma ve Konuşma'nın her birinde 4 doğru cümle yeter. Beceriler sırayla açılır: 4 doğru cevap sıradakini açar.",
           },
         },
       }}

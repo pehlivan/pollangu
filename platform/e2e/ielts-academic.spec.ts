@@ -129,3 +129,30 @@ test("ielts academic: Kovan satırının alt yazısı iki türü anar", async ({
   await page.getByTestId("petek-sinavlar").click();
   await expect(page.getByTestId("sinav-ielts")).toContainText("General Training · Academic");
 });
+
+test("ielts academic: Flower becerileri sırayla açılır; 4 doğru sıradakini açar", async ({ page }) => {
+  const f = d1.flowers[0]!;
+  await baslangic(page, {
+    i: 1,
+    tur: "academic",
+    academic: { g: { 1: { o: "1111111" } }, p: { [`0|Dosya 1|${f.kalip}`]: "00000000.22200000.00000000.00000000" } },
+  });
+  await page.goto("/app?mod=kovan-ielts");
+  await page.getByTestId("ielts-dosya-1").click();
+  await page.getByTestId("ielts-flower-1").click();
+  await expect(page.getByTestId("flower-adim-reading")).toBeEnabled();
+  await expect(page.getByTestId("flower-adim-writing")).toBeDisabled();
+  await expect(page.getByTestId("flower-adim-speaking")).toBeDisabled();
+  // Okuma'da 4. dolu yaprak Yazma'yı açar (kayıt güncellenince sekme açılır).
+  await page.evaluate((k) => {
+    const x = JSON.parse(localStorage.getItem("pollangu")!);
+    x.sinav.ielts.academic.p[k] = "00000000.22220000.00000000.00000000";
+    localStorage.setItem("pollangu", JSON.stringify(x));
+  }, `0|Dosya 1|${f.kalip}`);
+  await page.goto("/app?mod=kovan-ielts");
+  await page.getByTestId("ielts-dosya-1").click();
+  await page.getByTestId("ielts-flower-1").click();
+  await expect(page.getByTestId("flower-adim-writing")).toBeEnabled();
+  await expect(page.getByTestId("flower-adim-speaking")).toBeDisabled();
+  await expect(page.getByTestId("flower-adim-writing")).toHaveAttribute("aria-selected", "true");
+});

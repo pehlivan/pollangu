@@ -269,6 +269,35 @@ export function toeflFlowerBittiMi(
   return TOEFL_FLOWER_BECERILERI.every((b) => (b === "speaking" && konusmaYok) || d[b] >= beceriEsigi(n));
 }
 
+/**
+ * Sıralı beceri kilidi (IELTS Academic Flower'ı, 2027-01 Mustafa): Okuma → Yazma → Konuşma; bir beceri,
+ * önceki becerilerin her birinde 4 doğru yaprak (eşik) olunca açılır. Dönen kümede kilitli beceriler var.
+ */
+export function siraliKilitliBeceriler(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  beceriler: readonly PuanBecerisi[] = TOEFL_FLOWER_BECERILERI,
+): Set<PuanBecerisi> {
+  const d = beceriDolu(p, anahtar, n);
+  const kilitli = new Set<PuanBecerisi>();
+  beceriler.forEach((b, i) => {
+    if (beceriler.slice(0, i).some((o) => d[o] < beceriEsigi(n))) kilitli.add(b);
+  });
+  return kilitli;
+}
+
+/** Sıralı kilitte açılışta seçilecek beceri: eşiğe ulaşmamış ilk beceri, hepsi tamamsa ilki. */
+export function siraliIlkBeceri(
+  p: CicekPuanlari | undefined,
+  anahtar: string,
+  n: number,
+  beceriler: readonly PuanBecerisi[] = TOEFL_FLOWER_BECERILERI,
+): PuanBecerisi {
+  const d = beceriDolu(p, anahtar, n);
+  return beceriler.find((b) => d[b] < beceriEsigi(n)) ?? beceriler[0]!;
+}
+
 /** Parça'nın 5 adımının durumu: tamam mı. */
 export function parcaAdimlari(s: ToeflIlerlemesi, parca: ToeflParca): Record<ToeflAdimi, boolean> {
   const g = s.g?.[parca.no] ?? {};
