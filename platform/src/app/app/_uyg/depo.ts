@@ -343,9 +343,17 @@ export const akademikCicekSonucu = (
 export const akademikDosya = (no: number, f: (p: SahneDurumu) => SahneDurumu) =>
   akademikGuncelle((s) => sahneGuncelle(s, no, f, bugunDizesi()));
 
-/** Academic Zorlandıklarım (Petek Defteri'nde gösterimi sonraki iş). */
+/** Academic Petek Defteri: Zorlandıklarım'a girer (`sinav.ielts.academic.z`). */
 export const akademikZorluk = (ids: string[], k: ZorlukNedeni) =>
   akademikGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
+
+/** Academic Zorlandıklarım tekrar kartı: "Hatırladım" / "Tekrar et". */
+export const akademikZorlukCevap = (id: string, hatirladi: boolean) =>
+  akademikGuncelle((s) => zorlukCevap(s, id, hatirladi, gunNo(new Date())));
+
+/** Academic: "Öğrendim" (Zorlandıklarım'dan elle çıkar). */
+export const akademikZorlukCikar = (id: string, k: ZorlukNedeni) =>
+  akademikGuncelle((s) => zorlukCikar(s, id, k, gunNo(new Date())));
 
 /** IELTS sekmesi (GT / Academic) seçimi; tür sorusunun cevabı da budur. */
 export const ieltsTurSec = (tur: IeltsTuru) => ieltsGuncelle((s) => (s.tur === tur ? s : { ...s, tur }));

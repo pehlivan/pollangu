@@ -33,6 +33,16 @@ import {
   type IeltsGirdisi,
 } from "@/lib/sinav/ieltsDefter";
 import type { IeltsIlerlemesi } from "@/lib/sinav/ieltsIlerleme";
+import { akademikYukle, type AkademikVerisi } from "@/lib/sinav/ieltsAcademic";
+import {
+  AKADEMIK_DEFTER_TURLERI,
+  akademikBasladiMi,
+  akademikDefterBoyu,
+  akademikGirdileri,
+  akademikIdMi,
+  akademikToplananlar,
+  akademikZorlandiklarim,
+} from "@/lib/sinav/ieltsAcademicDefter";
 import { toeflYukle, type ToeflVerisi } from "@/lib/sinav/toefl";
 import {
   TOEFL_DEFTER_TURLERI,
@@ -44,6 +54,9 @@ import {
 import type { ToeflIlerlemesi } from "@/lib/sinav/toeflIlerleme";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import {
+  akademikZorluk,
+  akademikZorlukCevap,
+  akademikZorlukCikar,
   ieltsZorluk,
   ieltsZorlukCevap,
   ieltsZorlukCikar,
@@ -59,7 +72,8 @@ import {
 /*
  * Petek Defteri (Kovan): YDS'de toplanan kelime, phrasal verb, kalıp ve bağlaçlar; TOEFL'a başlayana TOEFL
  * kalıp notları ve Parça kelimeleri (lib/sinav/toeflDefter.ts), IELTS'e başlayana IELTS kalıp notları,
- * kelimeler, Petek notları ve yazım hataları (lib/sinav/ieltsDefter.ts), üstte YDS / TOEFL / IELTS filtresiyle. Zorlandıklarım ve kısa tekrar sınav başına ayrıdır. Ne toplandığı
+ * kelimeler, Petek notları ve yazım hataları (lib/sinav/ieltsDefter.ts) ile Academic Dosyalarının kalıp, kelime,
+ * akademik dil, yazım ve Dosya Turu girdileri (lib/sinav/ieltsAcademicDefter.ts; aynı IELTS listesinde), üstte YDS / TOEFL / IELTS filtresiyle. Zorlandıklarım ve kısa tekrar sınav başına ayrıdır. Ne toplandığı
  * ilerlemeden hesaplanır (bkz. lib/sinav/defter.ts); XP, seri ve lig değişmez. Kelime Bahçem'den ayrıdır.
  */
 
@@ -82,8 +96,17 @@ const toeflDefterde = (kayit: Kayit) => ozellikAcik("toeflBahcesi") && toeflBasl
 let ieltsGuvenli: Promise<IeltsVerisi | null> | null = null;
 const ieltsVerisi = () => (ieltsGuvenli ??= ieltsYukle().catch(() => null));
 
-/** IELTS girdileri deftere girer mi (bayrak açık ve IELTS'e başlanmış). */
-const ieltsDefterde = (kayit: Kayit) => ozellikAcik("ieltsBahcesi") && ieltsBasladiMi(kayit.sinav?.ielts);
+/** Academic verisi (bozuksa null; IELTS defteri GT ile açılmaya devam eder). Bir kez yüklenir. */
+let akademikGuvenli: Promise<AkademikVerisi | null> | null = null;
+const akademikVerisi = () => (akademikGuvenli ??= akademikYukle().catch(() => null));
+
+/** Academic girdileri deftere girer mi (bayraklar açık ve Academic'e başlanmış). */
+const akademikDefterde = (kayit: Kayit) =>
+  ozellikAcik("ieltsBahcesi") && ozellikAcik("ieltsAcademic") && akademikBasladiMi(kayit.sinav?.ielts?.academic);
+
+/** IELTS girdileri deftere girer mi (bayrak açık ve GT'ye ya da Academic'e başlanmış). */
+const ieltsDefterde = (kayit: Kayit) =>
+  (ozellikAcik("ieltsBahcesi") && ieltsBasladiMi(kayit.sinav?.ielts)) || akademikDefterde(kayit);
 
 type Sayilar = { toplanan: number; zor: number };
 
@@ -97,6 +120,8 @@ function useDefterSayilari(kayit: Kayit): Sayilar | null | undefined {
   const yds = ydsBasladiMi(s);
   const ielts = ieltsDefterde(kayit);
   const toefl = toeflDefterde(kayit);
+  const akademik = akademikDefterde(kayit);
+  const [av, setAv] = useState<AkademikVerisi | null>(null);
   const [tv, setTv] = useState<ToeflVerisi | null>(null);
   const [veri, setVeri] = useState<{ v: YdsVerisi; d: Defter } | null>(null);
   const [iv, setIv] = useState<IeltsVerisi | null>(null);
@@ -120,6 +145,14 @@ function useDefterSayilari(kayit: Kayit): Sayilar | null | undefined {
     };
   }, [ielts, iv]);
   useEffect(() => {
+    if (!akademik || av) return;
+    let iptal = false;
+    void akademikVerisi().then((x) => !iptal && x && setAv(x));
+    return () => {
+      iptal = true;
+    };
+  }, [akademik, av]);
+  useEffect(() => {
     if (!toefl || tv) return;
     let iptal = false;
     void toeflVerisi().then((x) => !iptal && x && setTv(x));
@@ -142,13 +175,18 @@ function useDefterSayilari(kayit: Kayit): Sayilar | null | undefined {
       toplanan += t.length;
       zor += ieltsZorlandiklarim(ie, iv, t).length;
     }
+    if (akademik && av && ie?.academic) {
+      const t = akademikToplananlar(ie.academic, av);
+      toplanan += t.length;
+      zor += akademikZorlandiklarim(ie.academic, av, t).length;
+    }
     if (toefl && tv && to) {
       const t = toeflToplananlar(to, tv);
       toplanan += t.length;
       zor += toeflZorlandiklarim(to, tv, t).length;
     }
     return { toplanan, zor };
-  }, [yds, ielts, toefl, veri, iv, tv, s, ie, to]);
+  }, [yds, ielts, toefl, akademik, veri, iv, tv, av, s, ie, to]);
 }
 
 /** Kovan'daki Petek Defteri peteği. */
@@ -224,11 +262,13 @@ type DefterProps = {
   onSinav?: (s: DefterSinavi) => void;
   /** IELTS girdisinden Sahne'ye git. */
   onIeltsSahne?: (no: number) => void;
+  /** IELTS Academic girdisinden Dosya'ya git. */
+  onIeltsDosya?: (no: number) => void;
   /** TOEFL girdisinden Parça'ya git. */
   onToeflParca?: (no: number) => void;
 };
 
-type Girdi = DefterGirdisi & { sahne?: number; parca?: number };
+type Girdi = DefterGirdisi & { sahne?: number; parca?: number; dosya?: number };
 
 /** Defter gövdesinin sınava göre kaynağı (YDS ya da IELTS). */
 type Kaynak = {
@@ -242,12 +282,14 @@ type Kaynak = {
   cikar: (id: string, k: ZorlukNedeni) => void;
   git: (g: Girdi) => void;
   gitEtiketi: (g: Girdi) => string;
+  /** Kartta türün yanında ek etiket (IELTS'te "Academic"). */
+  ek?: (g: Girdi) => string | undefined;
   altBaslik: string;
   bos: string;
 };
 
 /** Yüklü sınav verileri (deftere girmeyen ya da bozuk sınav null). */
-type SinavVerileri = { tv: ToeflVerisi | null; iv: IeltsVerisi | null };
+type SinavVerileri = { tv: ToeflVerisi | null; iv: IeltsVerisi | null; av: AkademikVerisi | null };
 
 /**
  * Seçili sınav: verilen (verisi varsa), yoksa başlanmış ilk sınav (YDS, TOEFL, IELTS sırasıyla), hiçbiri
@@ -263,7 +305,8 @@ function seciliSinav(kayit: Kayit, x: SinavVerileri, sinav?: DefterSinavi): Deft
 function useSinavVerileri(kayit: Kayit): SinavVerileri {
   const tv = toeflDefterde(kayit) ? use(toeflVerisi()) : null;
   const iv = ieltsDefterde(kayit) ? use(ieltsVerisi()) : null;
-  return { tv, iv };
+  const av = iv && akademikDefterde(kayit) ? use(akademikVerisi()) : null;
+  return { tv, iv, av };
 }
 
 /** Petek Defteri ekranı (veri gelene kadar Suspense). */
@@ -273,7 +316,7 @@ export function PetekDefteri(p: DefterProps) {
   const x = useSinavVerileri(p.kayit);
   const sinav = seciliSinav(p.kayit, x, p.sinav);
   const filtre = x.tv || x.iv ? <SinavFiltresi secili={sinav} onSec={(s) => p.onSinav?.(s)} /> : null;
-  if (sinav === "ielts" && x.iv) return <IeltsDefteri {...p} iv={x.iv} filtre={filtre} />;
+  if (sinav === "ielts" && x.iv) return <IeltsDefteri {...p} iv={x.iv} av={x.av} filtre={filtre} />;
   if (sinav === "toefl" && x.tv) return <ToeflDefteri {...p} tv={x.tv} filtre={filtre} />;
   return <YdsDefteri {...p} v={v} d={d} filtre={filtre} />;
 }
@@ -378,29 +421,39 @@ function IeltsDefteri({
   onGeri,
   onZorlandiklarim,
   onIeltsSahne,
+  onIeltsDosya,
   iv,
+  av,
   filtre,
-}: DefterProps & { iv: IeltsVerisi; filtre: React.ReactNode }) {
+}: DefterProps & { iv: IeltsVerisi; av: AkademikVerisi | null; filtre: React.ReactNode }) {
   const s = kayit.sinav?.ielts ?? IELTS_BOS;
-  const toplanan = useMemo(() => ieltsToplananlar(s, iv), [s, iv]);
-  const zor = useMemo(() => ieltsZorlandiklarim(s, iv, toplanan), [s, iv, toplanan]);
+  const a = s.academic ?? IELTS_BOS;
+  const toplanan = useMemo<Girdi[]>(
+    () => [...ieltsToplananlar(s, iv), ...(av ? akademikToplananlar(a, av) : [])],
+    [s, a, iv, av],
+  );
+  const zor = useMemo(
+    () => [...ieltsZorlandiklarim(s, iv), ...(av ? akademikZorlandiklarim(a, av) : [])],
+    [s, a, iv, av],
+  );
   return (
     <DefterGovdesi
       onGeri={onGeri}
       onZorlandiklarim={onZorlandiklarim}
       filtre={filtre}
       k={{
-        turler: IELTS_DEFTER_TURLERI,
-        boy: ieltsDefterBoyu(iv),
+        turler: av ? { ...IELTS_DEFTER_TURLERI, ...AKADEMIK_DEFTER_TURLERI } : IELTS_DEFTER_TURLERI,
+        boy: ieltsDefterBoyu(iv) + (av ? akademikDefterBoyu(av) : 0),
         toplanan,
         zor,
         asamalar: null,
-        isaretle: (id) => ieltsZorluk([id], "m"),
-        cikar: ieltsZorlukCikar,
-        git: (g) => onIeltsSahne?.(g.sahne ?? 1),
-        gitEtiketi: (g) => `Sahne ${g.sahne} ›`,
+        isaretle: (id) => (akademikIdMi(id) ? akademikZorluk([id], "m") : ieltsZorluk([id], "m")),
+        cikar: (id, k) => (akademikIdMi(id) ? akademikZorlukCikar(id, k) : ieltsZorlukCikar(id, k)),
+        git: (g) => (g.dosya ? onIeltsDosya?.(g.dosya) : onIeltsSahne?.(g.sahne ?? 1)),
+        gitEtiketi: (g) => (g.dosya ? `Dosya ${g.dosya} ›` : `Sahne ${g.sahne} ›`),
+        ek: (g) => (g.dosya ? "Academic" : undefined),
         altBaslik: "Kovan · IELTS kalıp, kelime ve notların",
-        bos: "IELTS girdilerin henüz boş. Bir Sahne'nin Oku adımını bitirince kelimeleri ve notları, Flower'ına başlayınca kalıbı buraya eklenir.",
+        bos: "IELTS girdilerin henüz boş. Bir Sahne'nin ya da Academic Dosya'nın Oku adımını bitirince kelimeleri ve notları, Flower'ına başlayınca kalıbı buraya eklenir.",
       }}
     />
   );
@@ -517,6 +570,11 @@ function DefterGovdesi({
                     )}
                     {zorNeden.has(g.id) && <span className="pd-etiket zor">Zorlandım</span>}
                     <span className="pd-etiket">{turEtiketi(k, g.tur)}</span>
+                    {k.ek?.(g) && (
+                      <span className="pd-etiket" data-testid="defter-girdi-ek">
+                        {k.ek(g)}
+                      </span>
+                    )}
                     {g.sozcuk && <span className="pd-etiket sozcuk">{g.sozcuk}</span>}
                   </span>
                 </div>
@@ -572,7 +630,7 @@ export function Zorlandiklarim(p: ZorProps) {
   const d = use(defterYukle());
   const x = useSinavVerileri(p.kayit);
   const sinav = seciliSinav(p.kayit, x, p.sinav);
-  if (sinav === "ielts" && x.iv) return <IeltsZor {...p} iv={x.iv} />;
+  if (sinav === "ielts" && x.iv) return <IeltsZor {...p} iv={x.iv} av={x.av} />;
   if (sinav === "toefl" && x.tv) return <ToeflZor {...p} tv={x.tv} />;
   return <YdsZor {...p} v={v} d={d} />;
 }
@@ -616,19 +674,28 @@ function YdsZor({ kayit, onGeri, v, d }: ZorProps & { v: YdsVerisi; d: Defter })
   );
 }
 
-function IeltsZor({ kayit, onGeri, iv }: ZorProps & { iv: IeltsVerisi }) {
+function IeltsZor({ kayit, onGeri, iv, av }: ZorProps & { iv: IeltsVerisi; av: AkademikVerisi | null }) {
   const s = kayit.sinav?.ielts ?? IELTS_BOS;
-  const liste = useMemo(() => ieltsZorlandiklarim(s, iv), [s, iv]);
+  const a = s.academic ?? IELTS_BOS;
+  const liste = useMemo(
+    () => [...ieltsZorlandiklarim(s, iv), ...(av ? akademikZorlandiklarim(a, av) : [])],
+    [s, a, iv, av],
+  );
   return (
     <ZorEkrani
       onGeri={onGeri}
       k={{
         liste,
-        bul: (id) => ieltsGirdileri(iv).find((g: IeltsGirdisi) => g.id === id),
-        cevap: ieltsZorlukCevap,
-        cikar: ieltsZorlukCikar,
+        bul: (id): Girdi | undefined =>
+          akademikIdMi(id)
+            ? av
+              ? akademikGirdileri(av).find((g) => g.id === id)
+              : undefined
+            : ieltsGirdileri(iv).find((g: IeltsGirdisi) => g.id === id),
+        cevap: (id, h) => (akademikIdMi(id) ? akademikZorlukCevap(id, h) : ieltsZorlukCevap(id, h)),
+        cikar: (id, k) => (akademikIdMi(id) ? akademikZorlukCikar(id, k) : ieltsZorlukCikar(id, k)),
         bilgi:
-          'IELTS\'te Soru Turu\'nda yanlış yaptıkların, Oku\'da ilk denemede bilemediklerin, yazım hatası (neredeyse doğru) ya da kelime sınırı yüzünden yanlış sayılan cevapların ve "Zorlandım" dediklerin burada toplanır. Tekrarda üst üste 2 kez bilince ya da "Öğrendim" deyince listeden çıkar.',
+          "IELTS'te Soru Turu'nda yanlış yaptıkların, Oku'da ilk denemede bilemediklerin, yazım hatası (neredeyse doğru) ya da kelime sınırı yüzünden yanlış sayılan cevapların, Academic Dosya Turu'nda yanlış yaptıkların ve \"Zorlandım\" dediklerin burada toplanır. Tekrarda üst üste 2 kez bilince ya da \"Öğrendim\" deyince listeden çıkar.",
       }}
     />
   );
