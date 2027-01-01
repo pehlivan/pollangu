@@ -98,9 +98,13 @@ export function SinavlarEkrani({
         <li>
           {ielts ? (
             <button className="sb-satir" onClick={onIelts} data-testid="sinav-ielts">
-              <span className="kv-sinav-ad">IELTS General Training</span>
+              <span className="kv-sinav-ad">{ozellikAcik("ieltsAcademic") ? "IELTS" : "IELTS General Training"}</span>
               <span className="sb-satir-ic">
-                <small>10 Sahne · dört beceri · B1 ve üstü için</small>
+                <small>
+                  {ozellikAcik("ieltsAcademic")
+                    ? "General Training · Academic · dört beceri · B1 ve üstü için"
+                    : "10 Sahne · dört beceri · B1 ve üstü için"}
+                </small>
               </span>
               <b aria-hidden>›</b>
             </button>

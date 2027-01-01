@@ -104,8 +104,16 @@ import {
   IeltsSahneEkrani,
   IeltsSoruTuru,
 } from "./IeltsBahcesi";
+import {
+  AkademikDinle,
+  AkademikDosyaEkrani,
+  AkademikFlower,
+  AkademikGorev,
+  AkademikOku,
+  AkademikSoruTuru,
+} from "./IeltsAcademic";
 import { ieltsYukle } from "@/lib/sinav/ielts";
-import type { IeltsAdimi } from "@/lib/sinav/ieltsIlerleme";
+import type { IeltsAdimi, IeltsTuru } from "@/lib/sinav/ieltsIlerleme";
 import type { ToeflAdimi } from "@/lib/sinav/toeflIlerleme";
 
 /** Hazır dil çiftleri (kaynak>hedef). Yeni dil: paketi `lib/icerik/paketler.ts`'e ekle, buraya da yaz. */
@@ -161,7 +169,10 @@ type Ekran =
   | { ad: "toeflParca"; no: number }
   | { ad: "toeflAdim"; no: number; adim: Exclude<ToeflAdimi, "flower">; tur: number }
   | { ad: "toeflFlower"; no: number; tur: number }
-  | { ad: "ielts" }
+  | { ad: "ielts"; tur?: IeltsTuru }
+  | { ad: "akDosya"; no: number }
+  | { ad: "akAdim"; no: number; adim: Exclude<IeltsAdimi, "flower">; tur: number }
+  | { ad: "akFlower"; no: number; tur: number }
   | { ad: "ieltsSahne"; no: number }
   | { ad: "ieltsAdim"; no: number; adim: Exclude<IeltsAdimi, "flower">; tur: number }
   | { ad: "ieltsFlower"; no: number; tur: number }
@@ -287,8 +298,18 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     // Efekt içinde eşzamanlı setState yok: ekran bir sonraki adımda kurulur.
     if (mod === "kovan-ielts") {
       // IELTS Bahçesi kapalıysa (anahtar) Sınavlar ekranı açılır.
+      // `&tur=academic|gt`: IELTS türü (Academic yalnız `ieltsAcademic` açıkken).
+      const t = adres.searchParams.get("tur");
+      const ieltsTur: IeltsTuru | undefined =
+        t === "gt" || (t === "academic" && ozellikAcik("ieltsAcademic")) ? t : undefined;
+      if (t) {
+        adres.searchParams.delete("tur");
+        history.replaceState(history.state, "", adres.pathname + adres.search + adres.hash);
+      }
       if (ozellikAcik("ieltsBahcesi")) birKez("ielts_ilk");
-      void Promise.resolve().then(() => setEkran({ ad: ozellikAcik("ieltsBahcesi") ? "ielts" : "sinavlar" }));
+      void Promise.resolve().then(() =>
+        setEkran(ozellikAcik("ieltsBahcesi") ? { ad: "ielts", tur: ieltsTur } : { ad: "sinavlar" }),
+      );
       return;
     }
     if (mod === "kovan-toefl") {
@@ -489,6 +510,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const ieltsFlower = (no: number) => {
     setTur((t) => t + 1);
     git({ ad: "ieltsFlower", no, tur: tur + 1 });
+  };
+  // IELTS Academic: GT gibi, Dosya adımları ve Flower'lar her açılışta yeni tur.
+  const akAdim = (no: number, adim: IeltsAdimi) => {
+    setTur((t) => t + 1);
+    if (adim !== "flower") git({ ad: "akAdim", no, adim, tur: tur + 1 });
+  };
+  const akFlower = (no: number) => {
+    setTur((t) => t + 1);
+    git({ ad: "akFlower", no, tur: tur + 1 });
   };
   // Çeldirici Avı: her açılış yeni sorularla baştan kurulur.
   const avaCik = () => {
@@ -938,9 +968,58 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               kayit={kayit}
               onGeri={() => git({ ad: "sinavlar" })}
               onSahne={(no) => git({ ad: "ieltsSahne", no })}
+              onDosya={(no) => git({ ad: "akDosya", no })}
+              tur={ekran.tur}
             />
           </Suspense>
         );
+      case "akDosya":
+        return (
+          <Suspense fallback={<p className="sub">Dosya hazırlanıyor…</p>}>
+            <AkademikDosyaEkrani
+              kayit={kayit}
+              no={ekran.no}
+              onGeri={() => git({ ad: "ielts", tur: "academic" })}
+              onAdim={(a) => akAdim(ekran.no, a)}
+              onFlower={akFlower}
+            />
+          </Suspense>
+        );
+      case "akFlower": {
+        const dosyaNo = Math.ceil(ekran.no / 3);
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Flower hazırlanıyor…</p>}>
+            <AkademikFlower
+              kayit={kayit}
+              no={ekran.no}
+              onTekrar={() => akFlower(ekran.no)}
+              onGeri={() => git({ ad: "akDosya", no: dosyaNo })}
+            />
+          </Suspense>
+        );
+      }
+      case "akAdim": {
+        const dosyaya = () => git({ ad: "akDosya", no: ekran.no });
+        return (
+          <Suspense key={ekran.tur} fallback={<p className="sub">Hazırlanıyor…</p>}>
+            {ekran.adim === "oku" ? (
+              <AkademikOku no={ekran.no} onGeri={dosyaya} onDosya={dosyaya} />
+            ) : ekran.adim === "dinle" ? (
+              <AkademikDinle no={ekran.no} onGeri={dosyaya} onDosya={dosyaya} />
+            ) : ekran.adim === "gorev" ? (
+              <AkademikGorev kayit={kayit} no={ekran.no} girisli={!!hesap} onGeri={dosyaya} onDosya={dosyaya} />
+            ) : (
+              <AkademikSoruTuru
+                kayit={kayit}
+                no={ekran.no}
+                onGeri={dosyaya}
+                onBahce={() => git({ ad: "ielts", tur: "academic" })}
+                onDosya={(no) => git({ ad: "akDosya", no })}
+              />
+            )}
+          </Suspense>
+        );
+      }
       case "ieltsSahne":
         return (
           <Suspense fallback={<p className="sub">Sahne hazırlanıyor…</p>}>
