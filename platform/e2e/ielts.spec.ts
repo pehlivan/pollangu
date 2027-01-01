@@ -27,7 +27,8 @@ const kayit = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getIte
 const baslangic = (page: Page, ielts: object) =>
   page.addInitScript((i) => {
     const k = JSON.parse(localStorage.getItem("pollangu")!);
-    if (!k.sinav) localStorage.setItem("pollangu", JSON.stringify({ ...k, sinav: { ielts: { i: 1, ...i } } }));
+    if (!k.sinav)
+      localStorage.setItem("pollangu", JSON.stringify({ ...k, sinav: { ielts: { i: 1, tur: "gt", ...i } } }));
   }, ielts);
 
 async function dogruCevapla(page: Page, sorular: Soru[]) {
@@ -43,7 +44,7 @@ async function dogruCevapla(page: Page, sorular: Soru[]) {
 test("ielts: derin bağlantı ilk giriş ekranını açar; hedef band kaydedilir; Sınavlar'da IELTS açık", async ({
   page,
 }) => {
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await expect(page.getByTestId("ielts-bahcesi")).toBeVisible();
   await expect(page).toHaveURL(/\/app$/);
   const ilk = page.getByTestId("ielts-ilk-giris");
@@ -59,22 +60,24 @@ test("ielts: derin bağlantı ilk giriş ekranını açar; hedef band kaydedilir
   const k = await kayit(page);
   expect(k.sinav.ielts).toMatchObject({ i: 1, h: 6.5 });
   await page.getByText("‹ Sınavlar").click();
-  await expect(page.getByTestId("sinav-ielts")).toContainText("10 Sahne · dört beceri · B1 ve üstü için");
+  await expect(page.getByTestId("sinav-ielts")).toContainText(
+    "General Training · Academic · dört beceri · B1 ve üstü için",
+  );
   await page.getByTestId("sinav-ielts").click();
   await expect(page.getByTestId("ielts-ilk-giris")).toHaveCount(0);
 });
 
 test("ielts: 'Şimdi değil' hedefsiz geçer", async ({ page }) => {
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-simdi-degil").click();
   await expect(page.getByTestId("ielts-siradaki")).toContainText("Sahne 1");
   const k = await kayit(page);
-  expect(k.sinav.ielts).toEqual({ i: 1 });
+  expect(k.sinav.ielts).toEqual({ i: 1, tur: "gt" });
 });
 
 test("ielts: Oku hepsi doğru → kalıplar işaretlenir, sonuç yazılır, XP değişmez", async ({ page }) => {
   await baslangic(page, {});
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-devam").click();
   await expect(page.getByTestId("ielts-adim-dinle")).toBeDisabled();
   await page.getByTestId("ielts-adim-oku").click();
@@ -93,7 +96,7 @@ test("ielts: Oku hepsi doğru → kalıplar işaretlenir, sonuç yazılır, XP d
 
 test("ielts: kelime sınırı, neredeyse doğru ve TFNG ipucu", async ({ page }) => {
   await baslangic(page, {});
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-sahne-1").click();
   await page.getByTestId("ielts-adim-oku").click();
   const sorular = s1.oku.sorular as Soru[];
@@ -163,7 +166,7 @@ test("ielts: Petek Defteri'nde IELTS girdileri, YDS / TOEFL / IELTS filtresi ve 
 
 test("ielts: Flower Öğren ile açılır; TOEFL gibi dinlemesiz sekmeler", async ({ page }) => {
   await baslangic(page, { g: { 1: { o: "111111" } } });
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-sahne-1").click();
   await page.getByTestId("ielts-flower-1").click();
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
@@ -183,7 +186,7 @@ test("ielts: Okuma'da 4. doğrudan sonra ara ekran; sıradaki beceri Yazma", asy
   });
   const cevap = new Map(f.yapraklar.map((y) => [y.turkce, y.kelime]));
   const tumu = (x: string) => new RegExp(`^${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-sahne-1").click();
   await page.getByTestId("ielts-flower-1").click();
   await page.getByRole("tab", { name: "Okuma" }).click();
@@ -205,7 +208,7 @@ test("ielts: Okuma'da 4. doğrudan sonra ara ekran; sıradaki beceri Yazma", asy
 
 test("ielts: Dinle → Görev (ton, yazma, Part 1–3) → Soru Turu → Sahne Turu → tamam", async ({ page }) => {
   await baslangic(page, { b: { 1: 1, 2: 1, 3: 1 }, g: { 1: { o: "111111" } } });
-  await page.goto("/app?mod=kovan-ielts");
+  await page.goto("/app?mod=kovan-ielts&tur=gt");
   await page.getByTestId("ielts-sahne-1").click();
   await page.getByTestId("ielts-adim-dinle").click();
   await expect(page.getByTestId("ielts-dinle-metni")).toHaveCount(0);
