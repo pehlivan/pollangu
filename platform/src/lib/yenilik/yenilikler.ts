@@ -21,7 +21,7 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
-    id: "2026-12-31",
+    id: "2027-01-01",
     baslik: "IELTS Bahçesi açıldı",
     ozet: "Kovan › Sınavlar'da yeni IELTS Bahçesi: General Training, 10 Sahne, dört beceri 🐝",
     maddeler: [

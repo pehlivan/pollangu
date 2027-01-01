@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
-const GUNCELLEME = "31 Aralık 2026";
+const GUNCELLEME = "1 Ocak 2027";
 
 const baglanti = "font-semibold text-[#173f4a] underline";
 
