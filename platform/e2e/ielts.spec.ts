@@ -133,9 +133,8 @@ test("ielts: Petek Defteri'nde IELTS girdileri, YDS / TOEFL / IELTS filtresi ve 
   await page.getByTestId("nav-kovan").click();
   await expect(page.getByTestId("petek-defter-sayi")).toContainText("zorlandığın");
   await page.getByTestId("petek-defter").click();
-  // YDS'ye başlanmadığı için IELTS seçili açılır; TOEFL henüz yakında.
+  // YDS'ye ve TOEFL'a başlanmadığı için IELTS seçili açılır.
   await expect(page.getByTestId("defter-sinav-ielts")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByTestId("defter-sinav-toefl")).toBeDisabled();
   await expect(page.locator('[data-testid="defter-girdi"][data-id="i-f01"]')).toBeVisible();
   await expect(page.locator('[data-testid="defter-girdi"][data-id="i-w-furnished-unfurnished"]')).toBeVisible();
   await expect(page.locator('[data-testid="defter-girdi"][data-id="i-n-1-3"]')).toBeVisible();

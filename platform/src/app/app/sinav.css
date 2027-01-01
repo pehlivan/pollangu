@@ -810,12 +810,6 @@
     background: #ffd23f;
     color: #173f4a;
   }
-  .pd-cip:disabled {
-    border: 1px dashed rgba(23, 63, 74, 0.35);
-    background: rgba(255, 255, 255, 0.5);
-    color: #46636c;
-    cursor: default;
-  }
   .pd-yok,
   .pd-bilgi {
     margin: 0;

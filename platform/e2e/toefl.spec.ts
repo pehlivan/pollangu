@@ -207,3 +207,50 @@ test("toefl: Dinle → Görev (yazılı konuşma, misafire ipucu kartı) → Sor
   await page.getByTestId("toefl-siradaki-parca").click();
   await expect(page.getByTestId("toefl-siradaki")).toContainText(`Parça ${p2.no}`);
 });
+
+test("toefl: Petek Defteri'nde TOEFL girdileri, filtre ve Zorlandıklarım; Parça'ya gider", async ({ page }) => {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(e.message));
+  const okuBitti = "A".repeat(p1.oku.sorular.length);
+  await page.addInitScript((o) => {
+    const k = JSON.parse(localStorage.getItem("pollangu")!);
+    if (!k.sinav)
+      localStorage.setItem(
+        "pollangu",
+        JSON.stringify({
+          ...k,
+          sinav: {
+            toefl: { g: { 1: { o } }, b: { 1: 20000 }, z: { "t-f01": { g: 20000, d: 0, k: "s" } } },
+            ielts: { i: 1, g: { 1: { o: "111111" } } },
+          },
+        }),
+      );
+  }, okuBitti);
+  await page.goto("/app");
+  await page.getByTestId("nav-kovan").click();
+  await page.getByTestId("petek-defter").click();
+  // YDS'ye başlanmadığı için TOEFL (başlanmış ilk sınav) seçili açılır.
+  await expect(page.getByTestId("defter-sinav-toefl")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("petek-defteri")).toContainText("Kovan · TOEFL kalıp ve kelimelerin");
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="t-f01"]')).toContainText("Zorlandım");
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="t-w-swarm"]')).toBeVisible();
+  await expect(page.getByTestId("defter-girdi")).toHaveCount(1 + p1.petek_defteri.kelimeler.length);
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("1");
+  // "Zorlandım" yalnız TOEFL ilerlemesine yazılır.
+  await page.locator('[data-testid="defter-girdi"][data-id="t-w-swarm"]').getByTestId("defter-zorlandim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
+  const k = await kayit(page);
+  expect(k.sinav.toefl.z["t-w-swarm"].k).toBe("m");
+  expect(k.sinav.ielts.z).toBeUndefined();
+  // Zorlandıklarım TOEFL listesini gösterir.
+  await page.getByTestId("defter-zorlandiklarim").click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(2);
+  await page.getByText("‹ Petek Defteri").click();
+  // IELTS filtresine geçilir; sonra TOEFL girdisinden Parça'ya gidilir.
+  await page.getByTestId("defter-sinav-ielts").click();
+  await expect(page.getByTestId("petek-defteri")).toContainText("Kovan · IELTS");
+  await page.getByTestId("defter-sinav-toefl").click();
+  await page.locator('[data-testid="defter-girdi"][data-id="t-f01"]').getByTestId("defter-flower").click();
+  await expect(page.getByRole("heading", { name: p1.baslik })).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

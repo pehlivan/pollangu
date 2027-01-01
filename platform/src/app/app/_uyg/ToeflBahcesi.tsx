@@ -9,6 +9,7 @@ import { cicekAnahtari } from "@/lib/ogrenme/cicekPuani";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { SinavOyunu } from "./Oyun";
+import { toeflFlowerId } from "@/lib/sinav/toeflDefter";
 import { toeflCicekSonucu, toeflDogru, toeflGuncelle, toeflParca, toeflZorluk } from "./depo";
 import { dinle, konusmaKullanilamaz, sesiDurdur, sesVarMi, soyle, tanimaVarMi, YAVAS_HIZ } from "./ses";
 import {
@@ -521,7 +522,7 @@ export function ToeflFlower(p: {
           });
           return bitti;
         },
-        onOkuZor: () => toeflZorluk([`t-f${String(p.no).padStart(2, "0")}`], "o"),
+        onOkuZor: () => toeflZorluk([toeflFlowerId(p.no)], "o"),
         ogrenIle: p.ogren,
         not: v.notlar.get(p.no),
         onSoruTuru: p.onGeri,
@@ -1288,7 +1289,7 @@ export function ToeflSoruTuru(p: Gezinti & { kayit: Kayit; no: number; onBahce: 
     const yeni = [...sonuclar, dogru];
     setSonuclar(yeni);
     toeflParca(parca.no, (g) => ({ ...g, s: cevapDizisiYaz(g.s, SORU_TURU_UZUNLUK, i, dogru ? "1" : "0") }));
-    if (!dogru) toeflZorluk([`t-f${String(sorular[i]!.flower).padStart(2, "0")}`], "s");
+    if (!dogru) toeflZorluk([toeflFlowerId(sorular[i]!.flower)], "s");
   };
   const devam = () => {
     window.scrollTo(0, 0);

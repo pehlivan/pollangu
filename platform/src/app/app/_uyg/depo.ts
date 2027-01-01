@@ -265,6 +265,14 @@ export const toeflParca = (no: number, f: (p: ParcaDurumu) => ParcaDurumu) =>
 export const toeflZorluk = (ids: string[], k: ZorlukNedeni) =>
   toeflGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
 
+/** TOEFL Zorlandıklarım tekrar kartı: "Hatırladım" / "Tekrar et". */
+export const toeflZorlukCevap = (id: string, hatirladi: boolean) =>
+  toeflGuncelle((s) => zorlukCevap(s, id, hatirladi, gunNo(new Date())));
+
+/** TOEFL: "Öğrendim" (Zorlandıklarım'dan elle çıkar). */
+export const toeflZorlukCikar = (id: string, k: ZorlukNedeni) =>
+  toeflGuncelle((s) => zorlukCikar(s, id, k, gunNo(new Date())));
+
 /**
  * IELTS Bahçesi ilerlemesini değiştirir. Yalnız `sinav.ielts` alanına dokunur: YDS, TOEFL, XP, seri, seviye,
  * "Açılan çiçek", lig ve Kelime Bahçem değişmez.
