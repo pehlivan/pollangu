@@ -938,6 +938,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               onGeri={() => git({ ad: "kovan" })}
               onFlower={(no) => ydsGit("ydsFlower", no, true)}
               onIeltsSahne={(no) => git({ ad: "ieltsSahne", no })}
+              onToeflParca={(no) => git({ ad: "toeflParca", no })}
               onZorlandiklarim={() => git({ ad: "zorlandiklarim", sinav: ekran.sinav })}
             />
           </Suspense>
