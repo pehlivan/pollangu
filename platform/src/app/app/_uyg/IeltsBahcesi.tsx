@@ -53,6 +53,7 @@ import {
   siradakiSahne,
   type IeltsAdimi,
   type IeltsIlerlemesi,
+  type IeltsTuru,
 } from "@/lib/sinav/ieltsIlerleme";
 import { ieltsGeriBildirimIste, type IeltsGeriBildirimCevabi } from "./toeflGeriBildirim";
 import { ieltsBildirBaglantisi } from "@/lib/sinav/ieltsGeriBildirim";
@@ -64,17 +65,17 @@ import { ieltsBildirBaglantisi } from "@/lib/sinav/ieltsGeriBildirim";
  * Arayüz yalnız Türkçe (Kovan ana dili İngilizce olana gösterilmez).
  */
 
-const SES = SES_DILLERI.en ?? "en-US";
+export const SES = SES_DILLERI.en ?? "en-US";
 const ilerlemesi = (k: Kayit): IeltsIlerlemesi => k.sinav?.ielts ?? {};
 const bugunNo = () => gunNo(new Date());
 const fId = ieltsFlowerId;
-const bandMetni = (b: number) => (Number.isInteger(b) ? String(b) : b.toFixed(1).replace(".", ","));
+export const bandMetni = (b: number) => (Number.isInteger(b) ? String(b) : b.toFixed(1).replace(".", ","));
 
 type Gezinti = { onGeri: () => void };
 
 /* ------------------------------------------------------------------ İlk giriş */
 
-function IlkGiris({ onBitti }: { onBitti: () => void }) {
+export function IlkGiris({ onBitti, academic }: { onBitti: () => void; academic?: boolean }) {
   const [hedef, setHedef] = useState<number | null>(null);
   const [tarih, setTarih] = useState("");
   const bugun = trGunu(new Date());
@@ -95,9 +96,11 @@ function IlkGiris({ onBitti }: { onBitti: () => void }) {
           <b>Merhaba! Hedefin ne?</b> Hedef bandını ve sınav tarihini bilirsem tahminini ona göre gösteririm.
         </p>
       </div>
-      <p className="sb-kucuk ie-gt-not">
-        Bu bölüm General Training içindir: günlük hayat ve iş metinleri, mektup ve deneme.
-      </p>
+      {!academic && (
+        <p className="sb-kucuk ie-gt-not">
+          Bu bölüm General Training içindir: günlük hayat ve iş metinleri, mektup ve deneme.
+        </p>
+      )}
       <h3>Hedef band</h3>
       <div className="ie-hedefler" role="group" aria-label="Hedef band">
         {IELTS_HEDEFLER.map((h) => (
@@ -228,7 +231,7 @@ export function IeltsBahcesi(p: { kayit: Kayit; onGeri: () => void; onSahne: (no
   );
 }
 
-function AdimSeridi({ durum }: { durum: Record<IeltsAdimi, boolean> }) {
+export function AdimSeridi({ durum }: { durum: Record<IeltsAdimi, boolean> }) {
   return (
     <ol className="tf-adimlar" aria-label="Adımlar">
       {IELTS_ADIMLARI.map((a) => (
@@ -241,8 +244,8 @@ function AdimSeridi({ durum }: { durum: Record<IeltsAdimi, boolean> }) {
   );
 }
 
-function BandKarti({ s }: { s: IeltsIlerlemesi }) {
-  const t = ieltsTahmini(s);
+export function BandKarti({ s, tur = "gt" }: { s: IeltsIlerlemesi; tur?: IeltsTuru }) {
+  const t = ieltsTahmini(s, tur);
   const satirlar = [
     ["Okuma", t.okuma],
     ["Dinleme", t.dinleme],
@@ -270,12 +273,13 @@ function BandKarti({ s }: { s: IeltsIlerlemesi }) {
         </ul>
       ) : (
         <p className="sb-kucuk" data-testid="ielts-band-yok">
-          Birkaç Sahne çalışınca tahminini gösteririz.
+          Birkaç {tur === "academic" ? "Dosya" : "Sahne"} çalışınca tahminini gösteririz.
         </p>
       )}
       <p className="sb-kucuk">
         Pollangu tahminidir, resmi puan değildir. Okuma ve Dinleme&apos;de en az {IELTS_TAHMIN_OKUMA_ESIGI}&apos;şer
         cevap, Yazma ve Konuşma&apos;da en az {IELTS_TAHMIN_URETIM_ESIGI}&apos;şer geri bildirim gerekir.
+        {ozellikAcik("ieltsAcademic") && " Dinleme ve Konuşma General Training ile Academic'te ortaktır."}
       </p>
     </div>
   );
@@ -629,7 +633,7 @@ export function IeltsOku(p: Gezinti & { no: number; onSahne: () => void }) {
   );
 }
 
-function Vurgulu({ metin, vurgu }: { metin: string; vurgu?: string[] }) {
+export function Vurgulu({ metin, vurgu }: { metin: string; vurgu?: string[] }) {
   if (!vurgu) return <>{metin}</>;
   return (
     <>
@@ -731,8 +735,10 @@ const ON_IZLEME_SN = 30;
  * Sınavdaki gibi tek seferlik dinleme: satırlar konuşmacıya göre farklı sesle okunur, metin gösterilmez.
  * Duraklatılabilir (kaldığı satırdan sürer), geri sarılamaz.
  */
-function TekDinleme({ sahne, onBitti }: { sahne: IeltsSahne; onBitti: () => void }) {
-  const satirlar = sahne.dinle.metin;
+export type DinleKaydi = { metin: { konusmaci: string; satir: string }[]; konusmacilar: string[] };
+
+export function TekDinleme({ dinle: kayit, onBitti }: { dinle: DinleKaydi; onBitti: () => void }) {
+  const satirlar = kayit.metin;
   const [i, setI] = useState(0);
   const [caliyor, setCaliyor] = useState(false);
   const oturum = useRef(0);
@@ -755,7 +761,7 @@ function TekDinleme({ sahne, onBitti }: { sahne: IeltsSahne; onBitti: () => void
       }
       setI(k);
       const x = satirlar[k]!;
-      const kisi = Math.max(0, sahne.dinle.konusmacilar.indexOf(x.konusmaci));
+      const kisi = Math.max(0, kayit.konusmacilar.indexOf(x.konusmaci));
       soyle(x.satir, SES, () => adim(k + 1), 1, kisi);
     };
     setCaliyor(true);
@@ -836,7 +842,7 @@ export function IeltsDinle(p: Gezinti & { no: number; onSahne: () => void }) {
             </button>
           </div>
         )}
-        {asama !== "onizleme" && ses && dogru === null && <TekDinleme sahne={sahne} onBitti={() => undefined} />}
+        {asama !== "onizleme" && ses && dogru === null && <TekDinleme dinle={sahne.dinle} onBitti={() => undefined} />}
         {metin && (
           <div className="tf-metin" lang="en" data-testid="ielts-dinle-metni">
             {sahne.dinle.metin.map((x, i) => (
@@ -899,7 +905,15 @@ const OZ_DENETIM = [
   "Kelime sınırına ulaştın mı?",
 ];
 
-function GeriBildirimKarti({ c, konusma, baglam }: { c: IeltsGeriBildirimCevabi; konusma?: boolean; baglam: string }) {
+export function GeriBildirimKarti({
+  c,
+  konusma,
+  baglam,
+}: {
+  c: IeltsGeriBildirimCevabi;
+  konusma?: boolean;
+  baglam: string;
+}) {
   if (!c.tamam)
     return (
       <div className="sb-aciklama no" data-testid="ielts-geri-bildirim-yok" aria-live="polite">
@@ -1030,7 +1044,18 @@ export function IeltsGorev(p: Gezinti & { kayit: Kayit; no: number; girisli: boo
         <GorevYaz sahne={sahne} geriBildirim={geriBildirim} onBitti={() => setSekme("konus")} />
       </div>
       <div hidden={sekme !== "konus"}>
-        <GorevKonus sahne={sahne} geriBildirim={geriBildirim} aktif={sekme === "konus"} onBitti={p.onSahne} />
+        <GorevKonus
+          kb={{
+            konus: sahne.gorev.konus,
+            etiket: `Sahne ${sahne.no}`,
+            iste: (q) => ieltsGeriBildirimIste({ sahne: sahne.no, gorev: "konus", ...q }),
+            onBand: (v) => ieltsSahne(sahne.no, (g) => ({ ...g, v })),
+            onTamam: () => ieltsSahne(sahne.no, (g) => ({ ...g, k: g.k ?? bugunNo() })),
+          }}
+          geriBildirim={geriBildirim}
+          aktif={sekme === "konus"}
+          onBitti={p.onSahne}
+        />
       </div>
     </div>
   );
@@ -1194,8 +1219,24 @@ const HAZIRLIK_SN = 60;
 const PART2_SN = 120;
 const PART2_EN_AZ_SN = 60;
 
-function konusSorulari(s: IeltsSahne): KonusSorusu[] {
-  const k = s.gorev.konus;
+/** Konuş görevinin verisi ve kaydı (GT Sahne'si ya da Academic Dosyası). */
+export type KonusBaglami = {
+  konus: {
+    part1: string[];
+    part2: { konu: string; maddeler: string[]; son: string };
+    part3: string[];
+    ipucu: string;
+    /** Part 2 örnek konuşması (Academic); öğrenci konuştuktan sonra açılır. */
+    model?: string;
+  };
+  /** "Sahne 3" / "Dosya 3" (Bildir bağlantısında). */
+  etiket: string;
+  iste: (q: { part: 1 | 2 | 3; soru: number; metin: string }) => Promise<IeltsGeriBildirimCevabi>;
+  onBand: (b: [number, number]) => void;
+  onTamam: () => void;
+};
+
+function konusSorulari(k: KonusBaglami["konus"]): KonusSorusu[] {
   return [
     ...k.part1.map((m, i) => ({ part: 1 as const, soru: i, metin: m, sure: 30 })),
     { part: 2 as const, soru: 0, metin: k.part2.konu, sure: PART2_SN },
@@ -1203,23 +1244,23 @@ function konusSorulari(s: IeltsSahne): KonusSorusu[] {
   ];
 }
 
-function GorevKonus({
-  sahne,
+export function GorevKonus({
+  kb,
   geriBildirim,
   aktif,
   onBitti,
 }: {
-  sahne: IeltsSahne;
+  kb: KonusBaglami;
   geriBildirim: boolean;
   aktif: boolean;
   onBitti: () => void;
 }) {
-  const sorular = konusSorulari(sahne);
+  const sorular = konusSorulari(kb.konus);
   const [i, setI] = useState(0);
   const q = sorular[i]!;
   const sonraki = () => {
     if (i + 1 >= sorular.length) {
-      ieltsSahne(sahne.no, (g) => ({ ...g, k: g.k ?? bugunNo() }));
+      kb.onTamam();
       onBitti();
       return;
     }
@@ -1236,28 +1277,28 @@ function GorevKonus({
       </div>
       <KonusCevabi
         key={i}
-        sahne={sahne}
+        kb={kb}
         q={q}
         aktif={aktif}
         geriBildirim={geriBildirim}
         sonAd={i + 1 < sorular.length ? "Sonraki soru →" : "Görevi bitir →"}
         onSonraki={sonraki}
       />
-      <p className="sb-kucuk">💡 {sahne.gorev.konus.ipucu}</p>
+      <p className="sb-kucuk">💡 {kb.konus.ipucu}</p>
     </div>
   );
 }
 
 /** Tek konuşma cevabı: (Part 2'de 1 dk hazırlık) → süreli konuşma; tanıma yoksa yazılı. Ses gönderilmez. */
 function KonusCevabi({
-  sahne,
+  kb,
   q,
   aktif,
   geriBildirim,
   sonAd,
   onSonraki,
 }: {
-  sahne: IeltsSahne;
+  kb: KonusBaglami;
   q: KonusSorusu;
   aktif: boolean;
   geriBildirim: boolean;
@@ -1274,8 +1315,9 @@ function KonusCevabi({
   const [gecen, setGecen] = useState(0);
   const [cevap, setCevap] = useState<IeltsGeriBildirimCevabi | null>(null);
   const [bekliyor, setBekliyor] = useState(false);
+  const [ornek, setOrnek] = useState(false);
   const oturum = useRef(0);
-  const kart = sahne.gorev.konus.part2;
+  const kart = kb.konus.part2;
   useEffect(() => {
     if (!aktif) return;
     const o = oturum;
@@ -1337,10 +1379,10 @@ function KonusCevabi({
   };
   const iste = async () => {
     setBekliyor(true);
-    const c = await ieltsGeriBildirimIste({ sahne: sahne.no, gorev: "konus", part: q.part, soru: q.soru, metin });
+    const c = await kb.iste({ part: q.part, soru: q.soru, metin });
     setCevap(c);
     setBekliyor(false);
-    if (c.tamam) ieltsSahne(sahne.no, (g) => ({ ...g, v: [c.sonuc.band_alt, c.sonuc.band_ust] }));
+    if (c.tamam) kb.onBand([c.sonuc.band_alt, c.sonuc.band_ust]);
   };
   const kisa = part2 && asama === "bitti" && gecen < PART2_EN_AZ_SN && !ekSure;
   return (
@@ -1459,7 +1501,18 @@ function KonusCevabi({
               {bekliyor ? "Geri bildirim hazırlanıyor…" : "Geri bildirim al"}
             </button>
           )}
-          {cevap && <GeriBildirimKarti c={cevap} konusma baglam={`Sahne ${sahne.no} · Konuşma Part ${q.part}`} />}
+          {cevap && <GeriBildirimKarti c={cevap} konusma baglam={`${kb.etiket} · Konuşma Part ${q.part}`} />}
+          {part2 && kb.konus.model && !ornek && (
+            <button className="btn ghost" onClick={() => setOrnek(true)} data-testid="ielts-ornek-konusma-goster">
+              Örnek konuşmayı gör
+            </button>
+          )}
+          {ornek && (
+            <div className="tf-model" lang="en" data-testid="ielts-ornek-konusma">
+              <small>ÖRNEK KONUŞMA</small>
+              <p>{kb.konus.model}</p>
+            </div>
+          )}
           <button className="btn ghost" onClick={() => konusmayaBasla()}>
             Yeniden dene
           </button>
@@ -1568,7 +1621,7 @@ export function IeltsSoruTuru(p: Gezinti & { no: number; onBahce: () => void }) 
   );
 }
 
-function Sonuc({ dogru, onDevam, metin }: { dogru: boolean; onDevam: () => void; metin?: string }) {
+export function Sonuc({ dogru, onDevam, metin }: { dogru: boolean; onDevam: () => void; metin?: string }) {
   return (
     <div className={`sb-aciklama ${dogru ? "ok" : "no"}`} aria-live="polite">
       <b>{dogru ? "Doğru! 🌸" : "Bu sefer olmadı."}</b>
@@ -1580,7 +1633,7 @@ function Sonuc({ dogru, onDevam, metin }: { dogru: boolean; onDevam: () => void;
   );
 }
 
-function HarfSorusu(p: {
+export function HarfSorusu(p: {
   veri: { metin: string; cevaplar: string[] };
   onSonuc: (d: boolean) => void;
   onDevam: () => void;
@@ -1645,7 +1698,7 @@ function HarfSorusu(p: {
   );
 }
 
-function CumleSorusu(p: {
+export function CumleSorusu(p: {
   veri: { soru?: string; parcalar: string[]; cevap: string };
   onSonuc: (d: boolean) => void;
   onDevam: () => void;
@@ -1716,7 +1769,7 @@ function CumleSorusu(p: {
 
 const HARFLER = ["A", "B", "C", "D"] as const;
 
-function SecSorusu(p: {
+export function SecSorusu(p: {
   veri: { sesli: boolean; soru: string; secenekler: string[]; dogru: string };
   onSonuc: (d: boolean) => void;
   onDevam: () => void;
@@ -1752,7 +1805,7 @@ function SecSorusu(p: {
         </p>
       )}
       <ul className="sb-siklar">
-        {HARFLER.map((h, i) => {
+        {HARFLER.slice(0, p.veri.secenekler.length).map((h, i) => {
           const durum = !secim ? "" : h === p.veri.dogru ? " dogru" : h === secim ? " yanlis" : " soluk";
           return (
             <li key={h}>
