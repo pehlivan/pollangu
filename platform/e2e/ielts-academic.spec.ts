@@ -156,3 +156,47 @@ test("ielts academic: Flower becerileri sırayla açılır; 4 doğru sıradakini
   await expect(page.getByTestId("flower-adim-speaking")).toBeDisabled();
   await expect(page.getByTestId("flower-adim-writing")).toHaveAttribute("aria-selected", "true");
 });
+
+test("ielts academic: Petek Defteri'nde Academic girdileri; işaretler Academic ilerlemesine yazılır", async ({
+  page,
+}) => {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(e.message));
+  await baslangic(page, {
+    i: 1,
+    tur: "academic",
+    academic: { g: { 1: { o: "1111111" } }, b: { 1: 20000 }, z: { "ia-g-1-2": { g: 20000, d: 0, k: "s" } } },
+  });
+  await page.goto("/app");
+  await page.getByTestId("nav-kovan").click();
+  await expect(page.getByTestId("petek-defter-sayi")).toContainText("1 zorlandığın");
+  await page.getByTestId("petek-defter").click();
+  await expect(page.getByTestId("defter-sinav-ielts")).toHaveAttribute("aria-pressed", "true");
+  const girdi = (id: string) => page.locator(`[data-testid="defter-girdi"][data-id="${id}"]`);
+  await expect(girdi("ia-f01")).toContainText("Academic");
+  await expect(girdi("ia-w-bunk")).toBeVisible();
+  await expect(girdi("ia-d-1-1")).toContainText("Akademik dil");
+  await expect(girdi("ia-g-1-2")).toContainText("Zorlandım");
+  // Dosya 2'nin Oku'su bitmedi, Flower 2'ye başlanmadı.
+  await expect(girdi("ia-f02")).toHaveCount(0);
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("1");
+  await girdi("ia-f01").getByTestId("defter-zorlandim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
+  const ie = (await kayit(page)).sinav.ielts;
+  expect(ie.academic.z["ia-f01"].k).toBe("m");
+  expect(ie.z).toBeUndefined();
+  // Zorlandıklarım: Öğrendim Academic kaydından çıkarır.
+  await page.getByTestId("defter-zorlandiklarim").click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(2);
+  await page
+    .getByTestId("zor-girdi")
+    .filter({ hasText: d1.dosya_turu.maddeler[1]!.cumle })
+    .getByTestId("zor-ogrendim")
+    .click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(1);
+  await page.getByText("‹ Petek Defteri").click();
+  // "Dosya 1 ›" Academic Dosyasını açar.
+  await girdi("ia-f01").getByTestId("defter-flower").click();
+  await expect(page.getByTestId("ielts-dosya")).toBeVisible();
+  expect(hatalar).toEqual([]);
+});

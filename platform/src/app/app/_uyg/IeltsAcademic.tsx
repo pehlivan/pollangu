@@ -45,6 +45,7 @@ import {
 } from "@/lib/sinav/ieltsIlerleme";
 import { IELTS_PROGRAM_SAYISI } from "@/lib/sinav/ielts";
 import { SinavOyunu } from "./Oyun";
+import { akademikCevapId, akademikFlowerId, akademikTurId } from "@/lib/sinav/ieltsAcademicDefter";
 import { akademikCicekSonucu, akademikDogru, akademikDosya, akademikGuncelle, akademikZorluk } from "./depo";
 import { konusmaKullanilamaz, sesiDurdur, sesVarMi, sesYokMesaji, soyle } from "./ses";
 import { akademikGeriBildirimIste, type IeltsGeriBildirimCevabi } from "./toeflGeriBildirim";
@@ -71,8 +72,8 @@ import { IeltsGrafik } from "./IeltsGrafik";
 
 const akademisi = (k: Kayit): IeltsTemel => k.sinav?.ielts?.academic ?? {};
 const bugunNo = () => gunNo(new Date());
-const fId = (no: number) => `ia-f${String(no).padStart(2, "0")}`;
-const cevapId = (dosya: number, alan: "o" | "l", i: number) => `ia-c-${dosya}-${alan}${i + 1}`;
+const fId = akademikFlowerId;
+const cevapId = (dosya: number, alan: "o" | "l", i: number) => akademikCevapId(dosya, alan, i + 1);
 const soruSayisi = { oku: AKADEMIK_OKU_SORU, dinle: AKADEMIK_DINLE_SORU };
 
 type Gezinti = { onGeri: () => void };
@@ -1306,7 +1307,7 @@ function DosyaTuru({ d, onBitti }: { d: AkademikDosya; onBitti: (dogrular: boole
     const dogru = x === m.cevap;
     setDogrular((s) => [...s, dogru]);
     if (!dogru) {
-      akademikZorluk([`ia-g-${d.no}-${i + 1}`], "s");
+      akademikZorluk([akademikTurId(d.no, i + 1)], "s");
       const v = vurgulanacak(d, m.cumle);
       if (v) {
         setVurgu(v);
