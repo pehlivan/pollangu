@@ -10,6 +10,8 @@ import { bosluklar } from "./toefl";
  * Yalnız IELTS Bahçesi açılınca yüklenir. Sorular özgündür, "IELTS tarzı soru" diye anılır.
  */
 
+/** IELTS Flower'larının seviye numarası (çiçek anahtarında; yalnız IELTS ilerlemesinde). */
+export const IELTS_SEVIYESI = 0;
 export const IELTS_SAHNE_SAYISI = 10;
 export const IELTS_PROGRAM_SAYISI = 30;
 export const IELTS_FLOWER_SAHNE_BASINA = 3;

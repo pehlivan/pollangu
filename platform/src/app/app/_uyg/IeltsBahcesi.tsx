@@ -10,12 +10,14 @@ import { gunNo } from "@/lib/ogrenme/gunluk";
 import { trGunu } from "@/lib/olcum/olcum";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { SinavOyunu } from "./Oyun";
+import { ieltsCevapId, ieltsFlowerId } from "@/lib/sinav/ieltsDefter";
 import { ieltsCicekSonucu, ieltsDogru, ieltsGuncelle, ieltsSahne, ieltsZorluk } from "./depo";
 import { dinle, konusmaKullanilamaz, sesiDurdur, sesVarMi, sesYokMesaji, soyle, tanimaVarMi, YAVAS_HIZ } from "./ses";
 import { bosluklar, cumleDogruMu, harfDogruMu, kalipVurgula, kelimeSayisi } from "@/lib/sinav/toefl";
 import { cevapDizisiYaz, cevaplanan } from "@/lib/sinav/toeflIlerleme";
 import {
   IELTS_PROGRAM_SAYISI,
+  IELTS_SEVIYESI,
   IELTS_TONLAR,
   ieltsSeviyesi,
   ieltsYukle,
@@ -65,7 +67,7 @@ import { ieltsBildirBaglantisi } from "@/lib/sinav/ieltsGeriBildirim";
 const SES = SES_DILLERI.en ?? "en-US";
 const ilerlemesi = (k: Kayit): IeltsIlerlemesi => k.sinav?.ielts ?? {};
 const bugunNo = () => gunNo(new Date());
-const fId = (no: number) => `i-f${String(no).padStart(2, "0")}`;
+const fId = ieltsFlowerId;
 const bandMetni = (b: number) => (Number.isInteger(b) ? String(b) : b.toFixed(1).replace(".", ","));
 
 type Gezinti = { onGeri: () => void };
@@ -424,7 +426,12 @@ function SoruFormu({
       });
       return { ...g, [alan]: dizi };
     });
-    if (d.some((x) => x.tamamlama?.durum === "neredeyse")) ieltsZorluk([fId(sahne.flowers[0]!.no)], "o");
+    // Yazım hatası (neredeyse doğru) ve kelime sınırı: o cevabın doğru yazımı Petek Defteri'nde Zorlandıklarım'a.
+    for (const k of ["y", "k"] as const) {
+      const durum = k === "y" ? "neredeyse" : "sinir";
+      const ids = d.flatMap((x, i) => (x.tamamlama?.durum === durum ? [ieltsCevapId(sahne.no, alan, i)] : []));
+      if (ids.length) ieltsZorluk(ids, k);
+    }
     const tfngYanlis = sorular.some((q, i) => q.tip === "tfng" && !d[i]!.dogru);
     const n = tfngIpucuSayisi();
     if (tfngYanlis && n < TFNG_IPUCU_SINIR) {
@@ -651,7 +658,7 @@ function ieltsDersi(v: IeltsVerisi) {
   }
   return d;
 }
-export const IELTS_SEVIYESI = 0;
+export { IELTS_SEVIYESI };
 
 /** IELTS Flower'ı: TOEFL'daki gibi Öğren (kalıbın kuralı) + Okuma, Yazma, Konuşma; her beceride 4 doğru yeter, yalnız IELTS ilerlemesine. */
 export function IeltsFlower(p: { kayit: Kayit; no: number; onTekrar: () => void; onGeri: () => void }) {
@@ -1844,7 +1851,12 @@ function SahneTuru({ sahne, onBitti }: { sahne: IeltsSahne; onBitti: (dogrular: 
         <button
           className="btn"
           disabled={degerler.some((x) => !x.trim())}
-          onClick={() => setSonuc(maddeler.map((m, j) => sahneTuruDenetle(m.cevap, degerler[j]!)))}
+          onClick={() => {
+            const r = maddeler.map((m, j) => sahneTuruDenetle(m.cevap, degerler[j]!));
+            setSonuc(r);
+            const ids = r.flatMap((x, j) => (x.durum === "neredeyse" ? [ieltsCevapId(sahne.no, "t", j)] : []));
+            if (ids.length) ieltsZorluk(ids, "y");
+          }}
           data-testid="ielts-sahne-turu-kontrol"
         >
           Kontrol et

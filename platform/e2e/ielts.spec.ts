@@ -114,6 +114,51 @@ test("ielts: kelime sınırı, neredeyse doğru ve TFNG ipucu", async ({ page })
   if (tamamlamalar.length > 1)
     await expect(page.getByTestId("ielts-neredeyse").first()).toContainText("Sınavda yazım hatası yanlış sayılır.");
   await expect(page.getByTestId("ielts-tfng-ipucu")).toContainText("Not Given, metinde hiç yoktur");
+  // Kelime sınırı (k) ve yazım hatası (y) Petek Defteri'nde Zorlandıklarım'a girer.
+  const z = (await kayit(page)).sinav.ielts.z;
+  expect(z[`i-c-1-o${tamamlamalar[0]}`]?.k).toBe("k");
+  if (tamamlamalar.length > 1) expect(z[`i-c-1-o${tamamlamalar[1]}`]?.k).toBe("y");
+});
+
+test("ielts: Petek Defteri'nde IELTS girdileri, YDS / TOEFL / IELTS filtresi ve Zorlandıklarım", async ({ page }) => {
+  const hatalar: string[] = [];
+  page.on("pageerror", (e) => hatalar.push(e.message));
+  const ilk = (s1.oku.sorular as Soru[]).findIndex((q) => q.tip === "tamamlama");
+  await baslangic(page, {
+    g: { 1: { o: "111111" } },
+    b: { 1: 20000 },
+    z: { [`i-c-1-o${ilk}`]: { g: 20000, d: 0, k: "y" }, "i-f02": { g: 20000, d: 0, k: "s" } },
+  });
+  await page.goto("/app");
+  await page.getByTestId("nav-kovan").click();
+  await expect(page.getByTestId("petek-defter-sayi")).toContainText("zorlandığın");
+  await page.getByTestId("petek-defter").click();
+  // YDS'ye başlanmadığı için IELTS seçili açılır; TOEFL henüz yakında.
+  await expect(page.getByTestId("defter-sinav-ielts")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("defter-sinav-toefl")).toBeDisabled();
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="i-f01"]')).toBeVisible();
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="i-w-furnished-unfurnished"]')).toBeVisible();
+  await expect(page.locator('[data-testid="defter-girdi"][data-id="i-n-1-3"]')).toBeVisible();
+  await expect(page.locator(`[data-testid="defter-girdi"][data-id="i-c-1-o${ilk}"]`)).toContainText("Zorlandım");
+  // i-f02 toplanmadı (Flower 2'ye başlanmadı) → listede ve sayıda yok.
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("1");
+  // "Zorlandım" işareti IELTS ilerlemesine yazılır.
+  await page.locator('[data-testid="defter-girdi"][data-id="i-f01"]').getByTestId("defter-zorlandim").click();
+  await expect(page.getByTestId("defter-zor-sayi")).toHaveText("2");
+  expect((await kayit(page)).sinav.ielts.z["i-f01"].k).toBe("m");
+  expect((await kayit(page)).sinav.yds).toBeUndefined();
+  // Zorlandıklarım: yazım hatası nedeni görünür; Öğrendim çıkarır.
+  await page.getByTestId("defter-zorlandiklarim").click();
+  const yazim = page.getByTestId("zor-girdi").filter({ hasText: "Neredeyse doğru: yazım hatası" });
+  await expect(yazim).toHaveCount(1);
+  await yazim.getByTestId("zor-ogrendim").click();
+  await expect(page.getByTestId("zor-girdi")).toHaveCount(1);
+  await page.getByText("‹ Petek Defteri").click();
+  // YDS filtresi: YDS'ye başlanmadı → boş defter.
+  await page.getByTestId("defter-sinav-yds").click();
+  await expect(page.getByTestId("defter-bos")).toBeVisible();
+  await expect(page.getByTestId("petek-defteri")).toContainText("Kovan · YDS kelime ve kalıpların");
+  expect(hatalar).toEqual([]);
 });
 
 test("ielts: Flower Öğren ile açılır; TOEFL gibi dinlemesiz sekmeler", async ({ page }) => {

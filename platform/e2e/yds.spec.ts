@@ -322,10 +322,10 @@ test("yds: Yaz'da Oku'da zorlanılan cümle önce gelir; 'Hepsini yaz' 8'i bitir
   await expect(page.getByTestId("ogren-adimi")).toBeVisible();
 });
 
-test("yds: Petek Defteri YDS'ye başlamamışta 'YDS çalıştıkça dolar', Profil'de satır yok", async ({ page }) => {
+test("yds: Petek Defteri sınava başlamamışta 'Sınav çalıştıkça dolar', Profil'de satır yok", async ({ page }) => {
   await page.goto("/app");
   await page.getByTestId("nav-kovan").click();
-  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("YDS çalıştıkça dolar");
+  await expect(page.getByTestId("petek-defter-sayi")).toHaveText("Sınav çalıştıkça dolar");
   await page.getByTestId("petek-defter").click();
   await expect(page.getByTestId("defter-bos")).toBeVisible();
   await expect(page.getByTestId("defter-zor-sayi")).toHaveText("0");
