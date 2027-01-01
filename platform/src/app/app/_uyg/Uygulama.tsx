@@ -82,7 +82,7 @@ import { Avatar } from "./Avatar";
 import { Istatistik, IstatistikKarti } from "./Istatistik";
 import { AvatarSecici, benimAvatarim, Lig } from "./Lig";
 import { KovanEkrani, SinavlarEkrani } from "./Kovan";
-import { DefterProfilKarti, PetekDefteri, Zorlandiklarim } from "./PetekDefteri";
+import { DefterProfilKarti, PetekDefteri, Zorlandiklarim, type DefterSinavi } from "./PetekDefteri";
 import { birKez, calistiBugun, cicekleriGor, dilBasinaBir, olayGonder } from "@/lib/olcum/istemci";
 import { YdsBahcesi, YdsCeldiriciAvi, YdsFlower, YdsHasat, YdsSoruTuru } from "./SinavBahcesi";
 import {
@@ -165,8 +165,8 @@ type Ekran =
   | { ad: "ieltsSahne"; no: number }
   | { ad: "ieltsAdim"; no: number; adim: Exclude<IeltsAdimi, "flower">; tur: number }
   | { ad: "ieltsFlower"; no: number; tur: number }
-  | { ad: "defter" }
-  | { ad: "zorlandiklarim" };
+  | { ad: "defter"; sinav?: DefterSinavi }
+  | { ad: "zorlandiklarim"; sinav?: DefterSinavi };
 
 type Sekme = "kovan" | "bahce" | "bugun" | "lig" | "profil";
 const SEKMELER: Partial<Record<Ekran["ad"], Sekme>> = {
@@ -903,16 +903,23 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
           <Suspense fallback={<p className="sub">{tx("Petek Defteri hazırlanıyor…")}</p>}>
             <PetekDefteri
               kayit={kayit}
+              sinav={ekran.sinav}
+              onSinav={(sinav) => git({ ad: "defter", sinav })}
               onGeri={() => git({ ad: "kovan" })}
               onFlower={(no) => ydsGit("ydsFlower", no, true)}
-              onZorlandiklarim={() => git({ ad: "zorlandiklarim" })}
+              onIeltsSahne={(no) => git({ ad: "ieltsSahne", no })}
+              onZorlandiklarim={() => git({ ad: "zorlandiklarim", sinav: ekran.sinav })}
             />
           </Suspense>
         );
       case "zorlandiklarim":
         return (
           <Suspense fallback={<p className="sub">{tx("Zorlandıklarım hazırlanıyor…")}</p>}>
-            <Zorlandiklarim kayit={kayit} onGeri={() => git({ ad: "defter" })} />
+            <Zorlandiklarim
+              kayit={kayit}
+              sinav={ekran.sinav}
+              onGeri={() => git({ ad: "defter", sinav: ekran.sinav })}
+            />
           </Suspense>
         );
       case "sinavlar":

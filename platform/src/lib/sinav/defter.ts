@@ -135,6 +135,8 @@ export const NEDEN_METNI: Record<ZorlukNedeni, string> = {
   s: "Soru Turu'nda yanlış",
   o: "Oku'da 2. denemede",
   m: "Senin işaretin",
+  y: "Neredeyse doğru: yazım hatası",
+  k: "Kelime sınırını aştın",
 };
 
 /**
@@ -178,7 +180,12 @@ export function zorlukYeniHata<T extends Pick<SinavIlerlemesi, "z">>(
 }
 
 /** Tekrar kartında cevap: "Hatırladım" sayacı artırır, "Tekrar et" sıfırlar. */
-export function zorlukCevap(s: SinavIlerlemesi, id: string, hatirladi: boolean, gun: number): SinavIlerlemesi {
+export function zorlukCevap<T extends Pick<SinavIlerlemesi, "z">>(
+  s: T,
+  id: string,
+  hatirladi: boolean,
+  gun: number,
+): T {
   const x = s.z?.[id];
   if (!x) return s;
   return { ...s, z: { ...s.z, [id]: { ...x, g: gun, d: hatirladi ? Math.min(x.d + 1, ZORLUK_CIKIS) : 0 } } };
@@ -188,13 +195,13 @@ export function zorlukCevap(s: SinavIlerlemesi, id: string, hatirladi: boolean, 
  * "Öğrendim": girdiyi elle listeden çıkarır (art arda 2 "Hatırladım" ile aynı sonuç). Henüz z'ye
  * yazılmamış otomatik zorluk da kaydedilir ki aynı eski hata onu geri getirmesin.
  */
-export function zorlukCikar(s: SinavIlerlemesi, id: string, k: ZorlukNedeni, gun: number): SinavIlerlemesi {
+export function zorlukCikar<T extends Pick<SinavIlerlemesi, "z">>(s: T, id: string, k: ZorlukNedeni, gun: number): T {
   const x = s.z?.[id];
   return { ...s, z: zorlukSinirla({ ...s.z, [id]: { g: gun, d: ZORLUK_CIKIS, k: x?.k ?? k } }) };
 }
 
 /** Listede mi (kaydı var ve henüz 2 kez art arda hatırlanmadı). */
-export const zorlukta = (s: SinavIlerlemesi, id: string): boolean => {
+export const zorlukta = (s: Pick<SinavIlerlemesi, "z">, id: string): boolean => {
   const x = s.z?.[id];
   return !!x && x.d < ZORLUK_CIKIS;
 };

@@ -27,7 +27,8 @@ export type SinavIlerlemesi = {
 };
 
 /** Neden listede: Soru Turu'nda yanlış, Oku'da 2. denemede, elle işaret. */
-export type ZorlukNedeni = "s" | "o" | "m";
+/** s Soru Turu yanlışı, o Oku 2. deneme, m elle işaret; IELTS: y neredeyse doğru (yazım), k kelime sınırı. */
+export type ZorlukNedeni = "s" | "o" | "m" | "y" | "k";
 /** `z` kaydı: g = son değişiklik günü (gün no), d = art arda "Hatırladım", k = neden. */
 export type ZorlukKaydi = { g: number; d: number; k: ZorlukNedeni };
 
@@ -49,7 +50,7 @@ export function zorlukCoz(ham: unknown): Record<string, ZorlukKaydi> | undefined
       typeof d === "number" &&
       Number.isInteger(d) &&
       d >= 0 &&
-      (k === "s" || k === "o" || k === "m")
+      (k === "s" || k === "o" || k === "m" || k === "y" || k === "k")
     )
       o[id] = { g, d: Math.min(d, ZORLUK_CIKIS), k };
   }

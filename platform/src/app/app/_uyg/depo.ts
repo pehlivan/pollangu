@@ -297,6 +297,14 @@ export const ieltsSahne = (no: number, f: (p: SahneDurumu) => SahneDurumu) =>
 export const ieltsZorluk = (ids: string[], k: ZorlukNedeni) =>
   ieltsGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
 
+/** IELTS Zorlandıklarım tekrar kartı: "Hatırladım" / "Tekrar et". */
+export const ieltsZorlukCevap = (id: string, hatirladi: boolean) =>
+  ieltsGuncelle((s) => zorlukCevap(s, id, hatirladi, gunNo(new Date())));
+
+/** IELTS: "Öğrendim" (Zorlandıklarım'dan elle çıkar). */
+export const ieltsZorlukCikar = (id: string, k: ZorlukNedeni) =>
+  ieltsGuncelle((s) => zorlukCikar(s, id, k, gunNo(new Date())));
+
 /** Sınav Flower'ında doğru yaprak: yalnız sınav ilerlemesine yazılır (XP, seri, "Açılan çiçek" değişmez). */
 export const sinavDogru = (anahtar: string) =>
   sinavGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
