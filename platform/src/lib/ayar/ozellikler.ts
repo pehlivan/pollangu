@@ -85,6 +85,12 @@ export const OZELLIKLER = {
     aciklama:
       "IELTS Görev'de girişliye yapay zekâ geri bildirimi (TOEFL'la aynı servis ve ortak günlük sınır: 3 yazma + 3 konuşma). Kapalıysa düğme yok.",
   },
+  ieltsAcademic: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "IELTS Bahçesi'nde ikinci sekme Academic: 10 Dosya (makale, grafik, deneme); ilerleme ayrı (sinav.ielts.academic). Kapalıysa IELTS yalnız General Training.",
+  },
 } as const satisfies Record<string, Ozellik>;
 
 export type OzellikAdi = keyof typeof OZELLIKLER;

@@ -6,6 +6,8 @@ import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { toeflYukle } from "@/lib/sinav/toefl";
 import { ieltsYukle } from "@/lib/sinav/ielts";
 import { IeltsIstekSema, ieltsKomut, ieltsSonucAyristir } from "@/lib/sinav/ieltsGeriBildirim";
+import { akademikYukle } from "@/lib/sinav/ieltsAcademic";
+import { AkademikIstekSema, akademikKomut } from "@/lib/sinav/ieltsAcademicGeriBildirim";
 import {
   claudeIstegi,
   GUNLUK_SINIR,
@@ -25,6 +27,8 @@ import {
  *
  * IELTS Bahçesi de bu uç noktayı kullanır (gövdede `sinav: "ielts"`, anahtar `ieltsGeriBildirim`): aynı model,
  * aynı anahtar ve TOEFL'la ORTAK günlük sınır (sayaç aynı belge, sınav ayrımı yok); istem ve şema IELTS'e göre.
+ * IELTS Academic (`tur: "academic"`, bayrak `ieltsAcademic`) de aynı sınır ve şemayla; görev ve grafik verisi
+ * sunucuda `ielts-academic-dosyalar.json`'dan alınır.
  */
 
 const ZAMAN_ASIMI_MS = 20000;
@@ -49,7 +53,19 @@ export async function POST(istek: Request): Promise<Response> {
   if (!ozellikAcik(ielts ? "ieltsGeriBildirim" : "toeflGeriBildirim"))
     return cevap({ tamam: false, neden: "yok" }, 404);
   let hazir: { gorev: "yaz" | "konus"; k: { sistem: string; kullanici: string }; ayristir: (m: string) => unknown };
-  if (ielts) {
+  const akademik = ielts && (govde as { tur?: unknown }).tur === "academic";
+  if (akademik) {
+    if (!ozellikAcik("ieltsAcademic")) return cevap({ tamam: false, neden: "yok" }, 404);
+    const a = AkademikIstekSema.safeParse(govde);
+    if (!a.success) return cevap({ tamam: false, neden: "gecersiz" }, 400);
+    const dosya = (await akademikYukle().catch(() => null))?.dosyalar[a.data.dosya - 1];
+    if (!dosya) return cevap({ tamam: false, neden: "gecersiz" }, 400);
+    hazir = {
+      gorev: a.data.gorev,
+      k: akademikKomut(dosya, a.data),
+      ayristir: (m) => ieltsSonucAyristir(m, a.data.gorev === "konus"),
+    };
+  } else if (ielts) {
     const a = IeltsIstekSema.safeParse(govde);
     if (!a.success) return cevap({ tamam: false, neden: "gecersiz" }, 400);
     const sahne = (await ieltsYukle().catch(() => null))?.sahneler[a.data.sahne - 1];

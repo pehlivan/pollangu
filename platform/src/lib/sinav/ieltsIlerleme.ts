@@ -42,16 +42,30 @@ export type SahneDurumu = {
   v?: [number, number];
 };
 
-export type IeltsIlerlemesi = {
+/** Sahne (GT) ya da Dosya (Academic) ilerlemesinin ortak alanları. */
+export type IeltsTemel = {
   p?: CicekPuanlari;
   d?: Record<string, number>;
   b?: Record<string, number>;
   t?: string;
   z?: Record<string, ZorlukKaydi>;
   g?: Record<string, SahneDurumu>;
+};
+
+export const IELTS_TURLERI = ["gt", "academic"] as const;
+export type IeltsTuru = (typeof IELTS_TURLERI)[number];
+
+/**
+ * GT alanları üst düzeyde (geriye uyum); Academic'inki `academic` içinde aynı biçimle (g: Dosya no → durum; Dosya
+ * Turu sonucu `r`'de). Hedef band, sınav tarihi ve ilk giriş ortaktır. `tur`: son seçilen sekme; varsa tür sorusu
+ * cevaplanmıştır.
+ */
+export type IeltsIlerlemesi = IeltsTemel & {
   h?: number;
   e?: string;
   i?: number;
+  academic?: IeltsTemel;
+  tur?: IeltsTuru;
 };
 
 export const IELTS_HEDEFLER = [5.5, 6, 6.5, 7] as const;
@@ -95,11 +109,8 @@ const tamsayiHaritasi = (ham: unknown): Record<string, number> | undefined => {
   return Object.keys(o).length ? o : undefined;
 };
 
-/** Saklanan (yerel ya da bulut) ham veriyi süzer; bozuk alanlar atılır. */
-export function ieltsCoz(ham: unknown): IeltsIlerlemesi {
-  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return {};
-  const h = ham as Record<string, unknown>;
-  const o: IeltsIlerlemesi = {};
+function temelCoz(h: Record<string, unknown>): IeltsTemel {
+  const o: IeltsTemel = {};
   const p = puanlarCoz(h.p);
   if (p) o.p = p;
   const d = tamsayiHaritasi(h.d);
@@ -117,6 +128,19 @@ export function ieltsCoz(ham: unknown): IeltsIlerlemesi {
     }
     if (Object.keys(g).length) o.g = g;
   }
+  return o;
+}
+
+/** Saklanan (yerel ya da bulut) ham veriyi süzer; bozuk alanlar atılır. */
+export function ieltsCoz(ham: unknown): IeltsIlerlemesi {
+  if (!ham || typeof ham !== "object" || Array.isArray(ham)) return {};
+  const h = ham as Record<string, unknown>;
+  const o: IeltsIlerlemesi = temelCoz(h);
+  if (h.academic && typeof h.academic === "object" && !Array.isArray(h.academic)) {
+    const a = temelCoz(h.academic as Record<string, unknown>);
+    if (Object.keys(a).length) o.academic = a;
+  }
+  if ((IELTS_TURLERI as readonly unknown[]).includes(h.tur)) o.tur = h.tur as IeltsTuru;
   if (typeof h.h === "number" && (IELTS_HEDEFLER as readonly number[]).includes(h.h)) o.h = h.h;
   if (typeof h.e === "string" && TARIH.test(h.e)) o.e = h.e;
   if (h.i === 1) o.i = 1;
@@ -148,10 +172,8 @@ function sahneBirlestir(a: SahneDurumu | undefined, b: SahneDurumu | undefined):
   return o;
 }
 
-/** Bu cihazdaki ilerleme ile hesaptakini birleştirir (bu cihazınki önce). */
-export function ieltsBirlestir(yerel: IeltsIlerlemesi, bulut: IeltsIlerlemesi | null): IeltsIlerlemesi {
-  if (!bulut) return yerel;
-  const o: IeltsIlerlemesi = {};
+function temelBirlestir(yerel: IeltsTemel, bulut: IeltsTemel): IeltsTemel {
+  const o: IeltsTemel = {};
   const p = puanBirlestir(bulut.p, yerel.p);
   if (p) o.p = p;
   const d = doneBirlestir(bulut.d ?? {}, yerel.d ?? {}) as Record<string, number>;
@@ -168,6 +190,19 @@ export function ieltsBirlestir(yerel: IeltsIlerlemesi, bulut: IeltsIlerlemesi | 
     if (c) g[no] = c;
   }
   if (Object.keys(g).length) o.g = g;
+  return o;
+}
+
+/** Bu cihazdaki ilerleme ile hesaptakini birleştirir (bu cihazınki önce). */
+export function ieltsBirlestir(yerel: IeltsIlerlemesi, bulut: IeltsIlerlemesi | null): IeltsIlerlemesi {
+  if (!bulut) return yerel;
+  const o: IeltsIlerlemesi = temelBirlestir(yerel, bulut);
+  if (yerel.academic || bulut.academic) {
+    const a = temelBirlestir(yerel.academic ?? {}, bulut.academic ?? {});
+    if (Object.keys(a).length) o.academic = a;
+  }
+  const tur = yerel.tur ?? bulut.tur;
+  if (tur) o.tur = tur;
   const h = yerel.h ?? bulut.h;
   if (h) o.h = h;
   const e = yerel.e ?? bulut.e;
@@ -177,12 +212,12 @@ export function ieltsBirlestir(yerel: IeltsIlerlemesi, bulut: IeltsIlerlemesi | 
 }
 
 /** Bir Sahne'nin durumunu değiştirir. */
-export function sahneGuncelle(
-  s: IeltsIlerlemesi,
+export function sahneGuncelle<T extends IeltsTemel>(
+  s: T,
   no: number,
   f: (p: SahneDurumu) => SahneDurumu,
   bugun?: string,
-): IeltsIlerlemesi {
+): T {
   const p = f(s.g?.[no] ?? {});
   return { ...s, g: { ...s.g, [no]: p }, ...(bugun ? { t: bugun } : {}) };
 }
@@ -197,6 +232,22 @@ export function sahneAdimlari(s: IeltsIlerlemesi, sahne: IeltsSahne): Record<Iel
     oku: cevaplanan(g.o) >= sahne.oku.sorular.length,
     flower: sahne.flowers.every((f) => s.b?.[f.no] !== undefined),
     dinle: cevaplanan(g.l) >= sahne.dinle.sorular.length,
+    gorev: !!g.k && !!g.y,
+    tur: !!g.t,
+  };
+}
+
+/** Academic Dosyası'nın 5 adımı (GT'deki adlarla; `tur` = Soru Turu + Dosya Turu bitti). */
+export function dosyaAdimlari(
+  a: IeltsTemel | undefined,
+  dosya: { no: number; flowers: { no: number }[] },
+  soruSayisi: { oku: number; dinle: number },
+): Record<IeltsAdimi, boolean> {
+  const g = a?.g?.[dosya.no] ?? {};
+  return {
+    oku: cevaplanan(g.o) >= soruSayisi.oku,
+    flower: dosya.flowers.every((f) => a?.b?.[f.no] !== undefined),
+    dinle: cevaplanan(g.l) >= soruSayisi.dinle,
     gorev: !!g.k && !!g.y,
     tur: !!g.t,
   };
@@ -252,20 +303,23 @@ const yarimYuvarla = (x: number) => Math.round(x * 2) / 2;
 
 /**
  * Tahmini band (resmi puan değildir). Okuma ve Dinleme en az 20 cevapla doğru oranından; Yazma ve Konuşma en az
- * 2 geri bildirimle, band aralıklarının ortalamasından. Veri yoksa o beceri `null`.
+ * 2 geri bildirimle, band aralıklarının ortalamasından. Veri yoksa o beceri `null`. Okuma ve Yazma seçili türün
+ * (GT ya da Academic) kendi verisinden; Dinleme ve Konuşma iki türde aynı sınav bölümü olduğu için ortak veriden.
  */
-export function ieltsTahmini(s: IeltsIlerlemesi): IeltsTahmini {
+export function ieltsTahmini(s: IeltsIlerlemesi, tur: IeltsTuru = "gt"): IeltsTahmini {
+  const kendi = Object.values((tur === "academic" ? s.academic?.g : s.g) ?? {});
+  const ortak = [...Object.values(s.g ?? {}), ...Object.values(s.academic?.g ?? {})];
   const say = (alan: "o" | "l") => {
     let n = 0;
     let d = 0;
-    for (const g of Object.values(s.g ?? {})) {
+    for (const g of alan === "o" ? kendi : ortak) {
       n += cevaplanan(g[alan]);
       d += dogruSay(g[alan]);
     }
     return n < IELTS_TAHMIN_OKUMA_ESIGI ? null : { band: ieltsOranBandi(d / n), veri: n };
   };
   const uretim = (alan: "w" | "v") => {
-    const l = Object.values(s.g ?? {}).flatMap((g) => (g[alan] ? [g[alan]!] : []));
+    const l = (alan === "w" ? kendi : ortak).flatMap((g) => (g[alan] ? [g[alan]!] : []));
     if (l.length < IELTS_TAHMIN_URETIM_ESIGI) return null;
     return { band: yarimYuvarla(l.reduce((t, [a, u]) => t + (a + u) / 2, 0) / l.length), veri: l.length };
   };

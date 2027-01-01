@@ -1,5 +1,6 @@
 import type { GeriBildirimCevabi, GeriBildirimIstegi } from "@/lib/sinav/toeflGeriBildirim";
 import type { IeltsGeriBildirimCevabi, IeltsGeriBildirimIstegi } from "@/lib/sinav/ieltsGeriBildirim";
+import type { AkademikGeriBildirimIstegi } from "@/lib/sinav/ieltsAcademicGeriBildirim";
 
 export type { GeriBildirimCevabi, IeltsGeriBildirimCevabi };
 
@@ -29,3 +30,7 @@ export const geriBildirimIste = (istek: GeriBildirimIstegi) => gonder<GeriBildir
 /** IELTS Görev geri bildirimi (aynı uç nokta ve TOEFL'la ortak günlük sınır). */
 export const ieltsGeriBildirimIste = (istek: Omit<IeltsGeriBildirimIstegi, "sinav">) =>
   gonder<IeltsGeriBildirimCevabi>({ sinav: "ielts", ...istek });
+
+/** IELTS Academic Görev geri bildirimi (aynı uç nokta ve ortak günlük sınır). */
+export const akademikGeriBildirimIste = (istek: Omit<AkademikGeriBildirimIstegi, "sinav" | "tur">) =>
+  gonder<IeltsGeriBildirimCevabi>({ sinav: "ielts", tur: "academic", ...istek });

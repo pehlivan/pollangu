@@ -60,6 +60,21 @@ export const IeltsSonucSema = z
     dil: z.array(z.object({ yanlis: kisa(200), dogru: kisa(200) })).max(3),
     uzunluk: z.string().trim().max(300).optional(),
     sure_notu: z.string().trim().max(300).optional(),
+    /** Academic Task 1: genel bakış ("Overall, …") var mı. */
+    genel_bakis: z.object({ var: z.boolean(), not: kisa(300) }).optional(),
+    /** Academic Task 1: anlamca yanlış ya da grafikte olmayan veri ifadeleri. */
+    veri: z
+      .array(
+        z.object({
+          ifade: kisa(200),
+          durum: z.enum(["doğru", "yanlış", "grafikte yok"]),
+          dogrusu: z.string().trim().max(200).optional(),
+        }),
+      )
+      .max(4)
+      .optional(),
+    /** Academic Task 1: grafikte olmayan neden, tahmin ya da görüş yazılmış mı. */
+    yorum_var: z.boolean().optional(),
     band_alt: band,
     band_ust: band,
     sonraki_adim: kisa(400),
@@ -192,6 +207,18 @@ export function ieltsSonucDuzelt(ham: unknown, konus: boolean): unknown {
     .slice(0, 3);
   const uzunluk = konus ? undefined : metinDuzelt(o.uzunluk, 300);
   const sure = konus ? metinDuzelt(o.sure_notu, 300) : undefined;
+  const gb = nesne(o.genel_bakis);
+  const gbNot = metinDuzelt(gb.not, 300);
+  const veri = dizi(o.veri)
+    .map(nesne)
+    .map((v) => {
+      const ifade = metinDuzelt(v.ifade, 200);
+      const durum = ["doğru", "yanlış", "grafikte yok"].includes(String(v.durum)) ? String(v.durum) : null;
+      const dogrusu = metinDuzelt(v.dogrusu, 200);
+      return ifade && durum ? { ifade, durum, ...(dogrusu ? { dogrusu } : {}) } : null;
+    })
+    .filter((v) => v !== null)
+    .slice(0, 4);
   return {
     olcutler,
     ...(maddeler.length ? { maddeler } : {}),
@@ -202,6 +229,9 @@ export function ieltsSonucDuzelt(ham: unknown, konus: boolean): unknown {
     dil,
     ...(uzunluk ? { uzunluk } : {}),
     ...(sure ? { sure_notu: sure } : {}),
+    ...(!konus && "genel_bakis" in o && gbNot ? { genel_bakis: { var: evet(gb.var), not: gbNot } } : {}),
+    ...(!konus && Array.isArray(o.veri) ? { veri } : {}),
+    ...(!konus && "yorum_var" in o ? { yorum_var: evet(o.yorum_var) } : {}),
     band_alt: alt,
     band_ust: ust,
     sonraki_adim: metinDuzelt(o.sonraki_adim, 400),

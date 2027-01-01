@@ -47,7 +47,14 @@ import {
 } from "@/lib/sinav/ilerleme";
 import { gunNo } from "@/lib/ogrenme/gunluk";
 import { notParcalari, sinavIgnesi, type YdsNotu } from "@/lib/sinav/yds";
-import { beceriDolu, beceriEsigi, esikAsildiMi } from "@/lib/sinav/toeflIlerleme";
+import {
+  beceriDolu,
+  beceriEsigi,
+  esikAsildiMi,
+  siraliIlkBeceri,
+  siraliKilitliBeceriler,
+} from "@/lib/sinav/toeflIlerleme";
+import type { PuanBecerisi } from "@/lib/ogrenme/cicekPuani";
 import { ozellikAcik } from "@/lib/ayar/ozellikler";
 import { AZAMI_ADIM_SN } from "@/lib/uygulama/istat";
 import { odagiKoru } from "./klavye";
@@ -143,6 +150,11 @@ export type SinavDersi = {
     geriAdi: string;
     /** Bitiş ekranı metinleri (IELTS; Türkçe, yalnız Türkçe konuşana açık bölüm). */
     metin?: { tamam: string; eksik: string };
+    /**
+     * Sıralı beceri kilidi (IELTS Academic): Okuma → Yazma → Konuşma; önceki becerilerde 4 doğru yaprak
+     * olunca sıradaki açılır (`siraliKilitliBeceriler`). Yoksa beceriler serbest (TOEFL, IELTS GT).
+     */
+    sirali?: boolean;
   };
   /** Flower no (Yaz sırasının tohumu). */
   flowerNo: number;
@@ -235,6 +247,8 @@ function Oyun({
   const adimDurumu = ogrenVar && !toefl ? ydsAdimDurumu(ilerleme.puan, cicekAnahtari(sv, kalip), N) : null;
   const [mod, setMod] = useState<Beceri>(() => {
     if (adimDurumu) return beceriAdimlari.find((b) => !adimDurumu[b as YdsAdimi]) ?? beceriAdimlari[0]!;
+    if (toefl?.sirali)
+      return siraliIlkBeceri(ilerleme.puan, cicekAnahtari(sv, kalip), N, beceriAdimlari as PuanBecerisi[]);
     const m = onerilenBeceri(cicekDurumu(ilerleme.puan, sv, kalip, secenek)) ?? kayit.mode ?? ILK_BECERI;
     const b = m === "speaking" && konusmaYok ? "writing" : m;
     return beceriAdimlari.includes(b) ? b : beceriAdimlari[0]!;
@@ -1049,6 +1063,9 @@ function Oyun({
   }
 
   const durumSimdi = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
+  const siraliKilit = toefl?.sirali
+    ? siraliKilitliBeceriler(ilerleme.puan, cicekAnahtari(sv, kalip), N, beceriAdimlari as PuanBecerisi[])
+    : null;
   const sekmeler = adimlar.map((m, i) => ({
     m,
     ad: adimDurumu
@@ -1062,7 +1079,9 @@ function Oyun({
       : toefl
         ? m !== "ogren" && beceriDolu(ilerleme.puan, cicekAnahtari(sv, kalip), N)[m] >= beceriEsigi(N)
         : !!durumSimdi.beceriler.find((b) => b.beceri === m)?.tamam,
-    kilitli: !!adimDurumu && m !== "ogren" && !adimDurumu.ogren,
+    kilitli:
+      (!!adimDurumu && m !== "ogren" && !adimDurumu.ogren) ||
+      (!!siraliKilit && m !== "ogren" && siraliKilit.has(m as PuanBecerisi)),
   }));
   const adimSec = (m: Adim) => {
     if (m === "ogren") {
@@ -1212,7 +1231,14 @@ function Oyun({
                 role="tab"
                 aria-selected={on}
                 disabled={kilitli}
-                title={kilitli ? tx("Önce Öğren adımındaki 8 cümleyi gör") : undefined}
+                title={
+                  kilitli
+                    ? siraliKilit
+                      ? tx("Önceki beceride 4 doğru cevap bu adımı açar")
+                      : tx("Önce Öğren adımındaki 8 cümleyi gör")
+                    : undefined
+                }
+                data-testid={`flower-adim-${m}`}
                 onClick={() => adimSec(m)}
               >
                 {ad}

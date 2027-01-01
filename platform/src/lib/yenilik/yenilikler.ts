@@ -21,6 +21,31 @@ export type Yenilik = {
 
 export const YENILIKLER: readonly Yenilik[] = [
   {
+    id: "2027-01-02",
+    baslik: "IELTS Academic geldi",
+    ozet: "IELTS Bahçesi'nde yeni Academic sekmesi: 10 Dosya, makale, grafik yorumu ve deneme 📊",
+    maddeler: [
+      {
+        simge: "🎓",
+        baslik: "General Training ya da Academic",
+        metin:
+          "IELTS Bahçesi'ne girince Vızı hangi IELTS'e hazırlandığını sorar. Seçimini üstteki sekmeden istediğin an değiştirebilirsin.",
+      },
+      {
+        simge: "📊",
+        baslik: "10 Dosya: makale, grafik, deneme",
+        metin:
+          "Her Dosya'da akademik bir makale okur, 3 kalıbı Flower'larla çalışır, bir seminer ya da ders dinler, Task 1'de grafik yorumlar ya da Task 2'de deneme yazar ve konuşursun.",
+      },
+      {
+        simge: "🔢",
+        baslik: "Grafikte olmayan sayıya uyarı",
+        metin:
+          "Task 1'de yazdığın bir sayı grafikte yoksa Vızı sorar. Okuma ve yazma tahminin Academic'e göre, dinleme ve konuşma iki türde ortak.",
+      },
+    ],
+  },
+  {
     id: "2027-01-01",
     baslik: "IELTS Bahçesi açıldı",
     ozet: "Kovan › Sınavlar'da yeni IELTS Bahçesi: General Training, 10 Sahne, dört beceri 🐝",

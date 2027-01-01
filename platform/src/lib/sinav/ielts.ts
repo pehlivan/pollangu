@@ -303,6 +303,35 @@ const SAYILAR: Record<string, string> = {
   thirty: "30",
   forty: "40",
   fifty: "50",
+  sixty: "60",
+  seventy: "70",
+  eighty: "80",
+  ninety: "90",
+  hundred: "100",
+};
+/** Sıra sayıları (yazıyla): "nineteenth" = "19th" = "19". */
+const SIRA_SAYILARI: Record<string, string> = {
+  first: "1",
+  second: "2",
+  third: "3",
+  fourth: "4",
+  fifth: "5",
+  sixth: "6",
+  seventh: "7",
+  eighth: "8",
+  ninth: "9",
+  tenth: "10",
+  eleventh: "11",
+  twelfth: "12",
+  thirteenth: "13",
+  fourteenth: "14",
+  fifteenth: "15",
+  sixteenth: "16",
+  seventeenth: "17",
+  eighteenth: "18",
+  nineteenth: "19",
+  twentieth: "20",
+  thirtieth: "30",
 };
 const AYLAR = [
   "january",
@@ -322,8 +351,9 @@ const AYLAR = [
 /**
  * IELTS cevabını karşılaştırma biçimine getirir: büyük/küçük harf, baş/son ve art arda boşluk, sondaki nokta,
  * `£`, "pounds" yok sayılır; saatler "6:00am" biçimine (6 am = 6am = 6 a.m. = 6.00 am; 7.30 pm = 7:30 pm);
- * tarihler "22 february" biçimine (February 22, 22nd February, the 22nd of February); yazıyla sayılar rakama;
- * rakam grupları arasındaki boşluk atılır (telefon numarası).
+ * tarihler "22 february" biçimine (February 22, 22nd February, the 22nd of February); yazıyla sayılar ve sıra
+ * sayıları rakama (fifteen = 15, nineteenth = 19th = 19; twenty-first = 21); yüzde "35%" biçimine (35 percent,
+ * 35 per cent); rakam grupları arasındaki boşluk atılır (telefon numarası).
  */
 export function ieltsNorm(ham: string): string {
   let s = ham
@@ -336,7 +366,16 @@ export function ieltsNorm(ham: string): string {
     .trim();
   s = s.replace(/£\s*/g, "").replace(/\s*\bpounds?\b/g, "");
   s = s.replace(/\b(a)\.?\s?m\.?(?=\s|$)/g, "am").replace(/\b(p)\.?\s?m\.?(?=\s|$)/g, "pm");
-  s = s.replace(/\b([a-z]+)\b/g, (w) => SAYILAR[w] ?? w);
+  s = s.replace(/\bper\s?cent\b/g, "%");
+  s = s.replace(
+    /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ]([a-z]+)\b/g,
+    (w, o: string, b: string) => {
+      const x = SAYILAR[b] ?? SIRA_SAYILARI[b];
+      return x && Number(x) < 10 ? String(Number(SAYILAR[o]) + Number(x)) : w;
+    },
+  );
+  s = s.replace(/\b([a-z]+)\b/g, (w) => SAYILAR[w] ?? SIRA_SAYILARI[w] ?? w);
+  s = s.replace(/\b(\d+)(?:st|nd|rd|th)\b/g, "$1").replace(/(\d)\s+%/g, "$1%");
   // Saat: "6 am", "6am", "6.00 am", "6:00am" → "6:00am"
   s = s.replace(/\b(\d{1,2})(?:[.:](\d{2}))?\s?(am|pm)\b/g, (_, h: string, m: string | undefined, a: string) => {
     return `${Number(h)}:${m ?? "00"}${a}`;

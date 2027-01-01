@@ -10,6 +10,8 @@ import {
   cevaplanan,
   dogruSayisi,
   esikAsildiMi,
+  siraliIlkBeceri,
+  siraliKilitliBeceriler,
   oranBandi,
   parcaAdimlari,
   parcaGuncelle,
@@ -123,5 +125,15 @@ describe("TOEFL Flower bitişi", () => {
     // Eşik zaten aşılmışsa yeniden çıkmaz.
     expect(esikAsildiMi(p("00000000.22220000.00000000.00000000"), "a", 8, "reading", 6)).toBe(false);
     expect(esikAsildiMi(k, "a", 8, "writing", 0)).toBe(false);
+  });
+  it("sıralı kilit (IELTS Academic): Okuma → Yazma → Konuşma, 4 doğru sıradakini açar", () => {
+    const kil = (x: string) => [...siraliKilitliBeceriler(p(x), "a", 8)];
+    expect(kil("00000000.00000000.00000000.00000000")).toEqual(["writing", "speaking"]);
+    expect(kil("00000000.22200000.00000000.00000000")).toEqual(["writing", "speaking"]);
+    expect(kil("00000000.22220000.00000000.00000000")).toEqual(["speaking"]);
+    // İkinci denemedeki doğru (1) da sayılır.
+    expect(kil("00000000.22220000.11110000.00000000")).toEqual([]);
+    expect(siraliIlkBeceri(p("00000000.22220000.11100000.00000000"), "a", 8)).toBe("writing");
+    expect(siraliIlkBeceri(p("00000000.22220000.22220000.22220000"), "a", 8)).toBe("reading");
   });
 });

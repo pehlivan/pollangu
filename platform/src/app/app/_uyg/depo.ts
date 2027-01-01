@@ -47,6 +47,8 @@ import {
   ieltsCoz,
   sahneGuncelle,
   type IeltsIlerlemesi,
+  type IeltsTemel,
+  type IeltsTuru,
   type SahneDurumu,
 } from "@/lib/sinav/ieltsIlerleme";
 import {
@@ -312,6 +314,41 @@ export const ieltsZorlukCevap = (id: string, hatirladi: boolean) =>
 /** IELTS: "Öğrendim" (Zorlandıklarım'dan elle çıkar). */
 export const ieltsZorlukCikar = (id: string, k: ZorlukNedeni) =>
   ieltsGuncelle((s) => zorlukCikar(s, id, k, gunNo(new Date())));
+
+/**
+ * IELTS Academic ilerlemesi (`sinav.ielts.academic`): GT alanlarına, YDS'ye, TOEFL'a, XP'ye, seriye ve Kelime
+ * Bahçem'e dokunmaz.
+ */
+export const akademikGuncelle = (f: (a: IeltsTemel) => IeltsTemel) =>
+  ieltsGuncelle((s) => ({ ...s, academic: f(s.academic ?? {}) }));
+
+/** Academic Flower'ında doğru yaprak. */
+export const akademikDogru = (anahtar: string) =>
+  akademikGuncelle((s) => ({ ...s, d: { ...s.d, [anahtar]: gunNo(new Date()) }, t: bugunDizesi() }));
+
+/** Academic Flower'ında cümlenin beceri sonucu (çiçek puanı); XP verilmez. */
+export const akademikCicekSonucu = (
+  sv: number,
+  kalip: KalipIskeleti,
+  ogeIndeksi: number,
+  beceri: Beceri,
+  sonuc: CumleSonucu,
+) =>
+  akademikGuncelle((s) => {
+    const p = sonucYaz(s.p, sv, kalip, ogeIndeksi, beceri, sonuc);
+    return p === s.p ? s : { ...s, p };
+  });
+
+/** Academic Dosya durumu değişikliği (Oku/Dinle cevabı, görev, turlar). */
+export const akademikDosya = (no: number, f: (p: SahneDurumu) => SahneDurumu) =>
+  akademikGuncelle((s) => sahneGuncelle(s, no, f, bugunDizesi()));
+
+/** Academic Zorlandıklarım (Petek Defteri'nde gösterimi sonraki iş). */
+export const akademikZorluk = (ids: string[], k: ZorlukNedeni) =>
+  akademikGuncelle((s) => zorlukYeniHata(s, ids, k, gunNo(new Date())));
+
+/** IELTS sekmesi (GT / Academic) seçimi; tür sorusunun cevabı da budur. */
+export const ieltsTurSec = (tur: IeltsTuru) => ieltsGuncelle((s) => (s.tur === tur ? s : { ...s, tur }));
 
 /** Sınav Flower'ında doğru yaprak: yalnız sınav ilerlemesine yazılır (XP, seri, "Açılan çiçek" değişmez). */
 export const sinavDogru = (anahtar: string) =>

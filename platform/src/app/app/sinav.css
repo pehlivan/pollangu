@@ -1615,3 +1615,309 @@
     color: #46636c;
   }
 }
+
+/* IELTS Academic: tür sorusu, sekmeler, gruplu sorular, makale düzeni ve Task 1 grafikleri (kütüphanesiz SVG). */
+.pl-uyg {
+  .ia-tur-kart {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px 16px;
+    border: 2px solid #d8f7f3;
+    border-radius: 18px;
+    background: #fff;
+    color: #173f4a;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ia-tur-kart:hover,
+  .ia-tur-kart:focus-visible {
+    border-color: #eb668e;
+  }
+  .ia-tur-kart small {
+    color: #46636c;
+  }
+  .ia-sekmeler {
+    margin-bottom: 10px;
+  }
+  .ia-emin {
+    font-weight: 700;
+  }
+  .ia-etiket {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #fff6dc;
+    color: #173f4a;
+    font-weight: 800;
+  }
+  .ia-grup + .ia-grup {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed #c6f1e9;
+  }
+  .ia-ipucu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #e9fbf9;
+    font-weight: 700;
+  }
+  .ia-liste {
+    margin: 6px 0 10px;
+    padding-left: 0;
+    list-style: none;
+    font-size: 0.95em;
+  }
+  .ia-liste li {
+    padding: 2px 0;
+  }
+  .ia-liste .ia-ornek {
+    color: #46636c;
+    text-decoration: line-through;
+  }
+  .ia-ozet {
+    line-height: 2.1;
+  }
+  .ia-yerinde {
+    white-space: nowrap;
+  }
+  .ia-yerinde.dogru .ie-bosluk {
+    border-bottom-color: #12b3ae;
+    background: #e9fbf9;
+  }
+  .ia-yerinde.yanlis .ie-bosluk {
+    border-bottom-color: #d9507c;
+    background: #ffe9ef;
+  }
+  .ia-yerinde .ie-bosluk {
+    min-width: 6.5em;
+    max-width: 100%;
+  }
+  .ia-ozet-sonuc {
+    display: grid;
+    gap: 6px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .ia-sema {
+    display: grid;
+    gap: 22px;
+    padding: 0;
+    list-style: none;
+  }
+  .ia-sema li {
+    position: relative;
+    padding: 10px 12px;
+    border: 2px solid #c6f1e9;
+    border-radius: 14px;
+    background: #fff;
+    line-height: 2;
+  }
+  .ia-sema li + li::before {
+    content: "↓";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    color: #12b3ae;
+    font-weight: 800;
+    transform: translateX(-50%);
+  }
+  .ia-oku-duzen {
+    display: grid;
+    gap: 12px;
+  }
+  .ia-paragraf {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    gap: 6px;
+  }
+  .ia-harf {
+    color: #d9507c;
+  }
+  .ia-paragraf.sorulan .ia-harf {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: #ffe9ef;
+  }
+  .ia-panel-dugme {
+    width: 100%;
+  }
+  .ia-kapali {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .ia-oku .ia-oku-duzen {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    .ia-oku .ia-makale,
+    .ia-oku .ia-soru-panel {
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .ia-panel-dugme {
+      display: none;
+    }
+    .ia-kapali {
+      display: block;
+    }
+  }
+  .ia-sabit {
+    margin: 8px 0;
+    padding: 8px 10px;
+    border-left: 4px solid #eb668e;
+    border-radius: 10px;
+    background: #ffe9ef;
+    font-weight: 700;
+  }
+  .ia-plan ol {
+    display: grid;
+    gap: 8px;
+    margin: 6px 0;
+    padding-left: 1.3em;
+  }
+  .ia-plan-not {
+    min-height: 0;
+    margin-top: 4px;
+  }
+  .ia-tur-cumle {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .ig-grafik {
+    margin: 8px 0 12px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .ig-svg {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+  }
+  .ig-izgara {
+    stroke: #d8e6e8;
+    stroke-width: 1;
+  }
+  .ig-etiket {
+    fill: #46636c;
+    font-size: 10px;
+  }
+  .ig-deger {
+    fill: #173f4a;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .ig-svg .soluk,
+  .ig-aciklama .soluk {
+    opacity: 0.25;
+    transition: opacity 0.3s;
+  }
+  .ig-aciklama {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    justify-content: center;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85em;
+  }
+  .ig-aciklama li {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .ig-pastalar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px;
+  }
+  .ig-pasta figcaption {
+    text-align: center;
+    font-weight: 800;
+  }
+  .ig-tablo-kap {
+    overflow-x: auto;
+  }
+  .ig-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+  }
+  .ig-tablo th,
+  .ig-tablo td {
+    padding: 5px 6px;
+    border-bottom: 1px solid #e4eef0;
+    text-align: right;
+  }
+  .ig-tablo th[scope="row"],
+  .ig-tablo thead th:first-child {
+    text-align: left;
+  }
+  .ig-tablo tr.toplam {
+    font-weight: 800;
+  }
+  .ig-tablo tr.vurgu {
+    background: #fff6dc;
+  }
+  .ig-birim-alt {
+    color: #46636c;
+  }
+  .ig-surec ol {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ig-surec li {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    border: 2px solid #c6f1e9;
+    border-radius: 12px;
+  }
+  .ig-surec li + li::before {
+    content: "↓";
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    color: #12b3ae;
+    font-weight: 800;
+  }
+  .ig-no {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: #ffd23f;
+    font-weight: 800;
+  }
+  .ig-ek {
+    margin: 8px 0 0;
+    color: #46636c;
+    font-size: 0.9em;
+  }
+  .ig-tablo-dugme {
+    display: block;
+    margin: 6px auto 0;
+  }
+}

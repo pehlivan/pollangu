@@ -100,8 +100,9 @@ export default function GizlilikSayfasi() {
           <li>
             <b>Öğrenme ilerlemen:</b> XP, seri, çalıştığın diller ve seviyeler, açtığın cümleler ve çiçek puanların,
             seviye testi sonuçların, Kelime Bahçem koleksiyonun, Zorlandıklarım listen, rozetlerin ve anı mühürlerin,
-            YDS, TOEFL ve IELTS ilerlemen (IELTS&apos;te seçersen hedef bandın ve sınav tarihin), TOEFL ve IELTS geri
-            bildiriminden dönen tahmini bant aralığı ve günlük beceri sayaçların.
+            YDS, TOEFL ve IELTS ilerlemen (IELTS&apos;te hazırlandığın tür: General Training ya da Academic; seçersen
+            hedef bandın ve sınav tarihin), TOEFL ve IELTS geri bildiriminden dönen tahmini bant aralığı ve günlük
+            beceri sayaçların.
           </li>
           <li>
             <b>Lig ayarların:</b> seçtiğin avatar, sıralamada görünüp görünmeme tercihin ve haftalık lig kademen (ör.

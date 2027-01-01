@@ -399,6 +399,7 @@ export const EN: Record<string, string> = {
   Listen: "Dinle",
   "Yavaş dinle": "Listen slowly",
   "Önce Öğren adımındaki 8 cümleyi gör": "First see the 8 sentences in the Learn step",
+  "Önceki beceride 4 doğru cevap bu adımı açar": "4 correct answers in the previous skill unlock this step",
   "yaprak dolu": "leaves filled",
   "▶ Başla": "▶ Start",
   "↩ Dön": "↩ Back",
