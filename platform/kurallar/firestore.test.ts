@@ -450,6 +450,25 @@ describe("users/{uid}/sinav/ielts (IELTS Bahçesi ilerlemesi)", () => {
     for (let i = 1; i <= 31; i++) g[String(i)] = { t: 1 };
     await assertFails(setDoc(doc(db("ayse"), yol), { g }));
   });
+
+  it("Academic: academic alanı GT alanlarıyla aynı biçimde, tur gt/academic", async () => {
+    const academic = {
+      p: { "0|Dosya 1|This can be attributed to ...": "22222222........" },
+      b: { "1": 20444 },
+      t: "2027-01-02",
+      z: { "ia-f01": { g: 20444, d: 0, k: "s" } },
+      g: { "1": { o: "1101011", l: "110101", k: 20444, y: 20444, s: "101110111", r: "10110", t: 20444 } },
+    };
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), { ...ielts, academic, tur: "academic" }));
+    await assertSucceeds(setDoc(doc(db("ayse"), yol), { tur: "gt" }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { tur: "toefl" }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { academic: { ...academic, h: 6 } }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { academic: "x" }));
+    await assertFails(setDoc(doc(db("ayse"), yol), { academic: { t: "çok-uzun-bir-tarih" } }));
+    const g: Record<string, unknown> = {};
+    for (let i = 1; i <= 31; i++) g[String(i)] = { t: 1 };
+    await assertFails(setDoc(doc(db("ayse"), yol), { academic: { g } }));
+  });
 });
 
 describe("users/{uid}/lig/ayar (avatar ve sıralama görünürlüğü)", () => {

@@ -87,19 +87,20 @@ service cloud.firestore {
 
       // IELTS Bahçesi ilerlemesi (src/lib/sinav/ieltsIlerleme.ts): TOEFL'daki alanlar ve sınırlar; g: Sahne no →
       // adım durumu (en fazla 30 Sahne); h: hedef band, e: sınav tarihi (YYYY-AA-GG), i: ilk giriş geçildi.
+      // academic: Academic Dosyalarının ilerlemesi, GT alanlarıyla aynı biçim ve sınırlar (g: Dosya no → durum);
+      // tur: son seçilen sekme ('gt' ya da 'academic').
       match /sinav/ielts {
         allow read, delete: if sahip(uid);
         allow create, update: if sahip(uid)
-          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 't', 'z', 'g', 'h', 'e', 'i'])
-          && (yok(request.resource.data, 'p') || (request.resource.data.p is map && request.resource.data.p.size() <= 60))
-          && (yok(request.resource.data, 'd') || (request.resource.data.d is map && request.resource.data.d.size() <= 500))
-          && (yok(request.resource.data, 'b') || (request.resource.data.b is map && request.resource.data.b.size() <= 60))
-          && (yok(request.resource.data, 'z') || (request.resource.data.z is map && request.resource.data.z.size() <= 500))
-          && (yok(request.resource.data, 'g') || (request.resource.data.g is map && request.resource.data.g.size() <= 30))
+          && request.resource.data.keys().hasOnly(['p', 'd', 'b', 't', 'z', 'g', 'h', 'e', 'i', 'academic', 'tur'])
+          && ieltsTemel(request.resource.data)
+          && (yok(request.resource.data, 'academic') || (request.resource.data.academic is map
+            && request.resource.data.academic.keys().hasOnly(['p', 'd', 'b', 't', 'z', 'g'])
+            && ieltsTemel(request.resource.data.academic)))
+          && (yok(request.resource.data, 'tur') || request.resource.data.tur in ['gt', 'academic'])
           && (yok(request.resource.data, 'h') || (request.resource.data.h is number && request.resource.data.h >= 5 && request.resource.data.h <= 9))
           && (yok(request.resource.data, 'i') || request.resource.data.i == 1)
-          && metin(request.resource.data, 'e', 10)
-          && metin(request.resource.data, 't', 10);
+          && metin(request.resource.data, 'e', 10);
       }
 
       // Lig ayarı: seçilen çiçek avatarı (a) ve "Sıralamada görünme" (g). Yalnızca sahibi okur/yazar;
@@ -145,6 +146,16 @@ service cloud.firestore {
     return resource == null
       ? !(k in request.resource.data)
       : request.resource.data.get(k, null) == resource.data.get(k, null);
+  }
+
+  // IELTS GT ve Academic ilerlemesinin ortak alanları (p, d, b, z, g boyut sınırları; t son çalışma günü).
+  function ieltsTemel(d) {
+    return (yok(d, 'p') || (d.p is map && d.p.size() <= 60))
+      && (yok(d, 'd') || (d.d is map && d.d.size() <= 500))
+      && (yok(d, 'b') || (d.b is map && d.b.size() <= 60))
+      && (yok(d, 'z') || (d.z is map && d.z.size() <= 500))
+      && (yok(d, 'g') || (d.g is map && d.g.size() <= 30))
+      && metin(d, 't', 10);
   }
 
   function sahip(uid) {

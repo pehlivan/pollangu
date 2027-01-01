@@ -5,6 +5,7 @@ import program from "../../../icerik/ielts/program.json";
 import { ieltsDogrula } from "./ielts";
 import {
   adimAcikMi,
+  dosyaAdimlari,
   ieltsBirlestir,
   ieltsCoz,
   ieltsFlowerBittiMi,
@@ -85,5 +86,57 @@ describe("ieltsFlowerBittiMi", () => {
     expect(ieltsFlowerBittiMi({ a: `${bos}.${dort}.${dort}.${uc}` }, "a", 8)).toBe(false);
     expect(ieltsFlowerBittiMi({ a: `${bos}.${dort}.${dort}.${bos}` }, "a", 8, true)).toBe(true);
     expect(ieltsFlowerBittiMi({ a: `${bos}.${dort}.${uc}.${dort}` }, "a", 8)).toBe(false);
+  });
+});
+
+describe("IELTS Academic ilerlemesi", () => {
+  it("academic ve tur süzülür; bozuk tur atılır", () => {
+    expect(ieltsCoz({ academic: { b: { "1": 3 }, g: { "1": { o: "1101101" } }, x: 1 }, tur: "academic" })).toEqual({
+      academic: { b: { "1": 3 }, g: { "1": { o: "1101101" } } },
+      tur: "academic",
+    });
+    expect(ieltsCoz({ academic: [], tur: "toefl" })).toEqual({});
+  });
+
+  it("birleştirme: academic ayrı birleşir, tur bu cihazınki", () => {
+    const b = ieltsBirlestir(
+      { tur: "academic", academic: { g: { "1": { o: "1-" } } } },
+      { tur: "gt", academic: { g: { "1": { o: "-0" } }, b: { "2": 5 } }, g: { "3": { t: 4 } } },
+    );
+    expect(b.tur).toBe("academic");
+    expect(b.academic).toEqual({ g: { "1": { o: "10" } }, b: { "2": 5 } });
+    expect(b.g).toEqual({ "3": { t: 4 } });
+  });
+
+  it("Dosya adımları", () => {
+    const dosya = { no: 1, flowers: [{ no: 1 }, { no: 2 }, { no: 3 }] };
+    const n = { oku: 7, dinle: 6 };
+    expect(dosyaAdimlari(undefined, dosya, n)).toEqual({
+      oku: false,
+      flower: false,
+      dinle: false,
+      gorev: false,
+      tur: false,
+    });
+    const d = dosyaAdimlari({ g: { "1": { o: "1111100", k: 1, y: 1 } }, b: { "1": 1, "2": 1, "3": 1 } }, dosya, n);
+    expect(d).toEqual({ oku: true, flower: true, dinle: false, gorev: true, tur: false });
+  });
+
+  it("tahmin: Okuma/Yazma türe göre ayrı, Dinleme/Konuşma ortak", () => {
+    const on = (d: string) => ({ o: d, l: d });
+    const gt = Object.fromEntries(
+      [1, 2, 3, 4].map((i) => [String(i), { ...on("111111"), w: [6, 7] as [number, number] }]),
+    );
+    const ac = Object.fromEntries([1, 2, 3].map((i) => [String(i), { ...on("0000000") }]));
+    const s = { g: gt, academic: { g: ac } };
+    const tg = ieltsTahmini(s, "gt");
+    const ta = ieltsTahmini(s, "academic");
+    expect(tg.okuma?.veri).toBe(24);
+    expect(ta.okuma?.veri).toBe(21);
+    expect(ta.okuma!.band).toBeLessThan(tg.okuma!.band);
+    expect(tg.dinleme).toEqual(ta.dinleme);
+    expect(tg.dinleme?.veri).toBe(45);
+    expect(tg.yazma?.veri).toBe(4);
+    expect(ta.yazma).toBeNull();
   });
 });
