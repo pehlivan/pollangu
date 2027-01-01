@@ -27,6 +27,7 @@ export const OLAYLAR = [
   "yds_ilk",
   "toefl_ilk",
   "ielts_ilk",
+  "ielts_academic_ilk",
 ] as const;
 export type OlayAdi = (typeof OLAYLAR)[number];
 
@@ -46,6 +47,7 @@ export const OLAY_ADI: Record<OlayAdi, string> = {
   yds_ilk: "YDS Bahçesi'ne ilk giriş",
   toefl_ilk: "TOEFL Bahçesi'ne ilk giriş",
   ielts_ilk: "IELTS Bahçesi'ne ilk giriş",
+  ielts_academic_ilk: "IELTS Academic sekmesine ilk giriş",
 };
 
 /**
