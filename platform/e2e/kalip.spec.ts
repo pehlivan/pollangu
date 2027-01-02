@@ -37,8 +37,8 @@ test("İngilizce kalıp sayfası: cümleler, lang, canonical, JSON-LD, komşular
 });
 
 test("pilot dışındaki kalıp sayfası eski başlığı ve düzeni korur", async ({ page }) => {
-  await page.goto("/ingilizce/kaliplar/i-have-never");
-  await expect(page).toHaveTitle("İngilizce “I have never” kalıbı: örnek cümleler ve Türkçesi (B1) · Pollangu");
+  await page.goto("/ingilizce/kaliplar/unless-you-hurry");
+  await expect(page).toHaveTitle("İngilizce “Unless you hurry” kalıbı: örnek cümleler ve Türkçesi (B1) · Pollangu");
   await expect(page.locator("#sen-dene")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Ne anlama gelir?" })).toBeVisible();
 });

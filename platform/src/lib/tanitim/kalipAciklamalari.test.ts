@@ -76,16 +76,23 @@ describe("kalıp açıklamaları", () => {
     expect(oneCikanKaliplar("en", 4).map((k) => k.slug)).toEqual(["i-am", "there-is-a", "i-like", "i-want-to"]);
   });
 
-  it("zengin sayfalar: Tohum A1'in bütün kalıpları ve A2'nin ilk 10'u; yarım zengin kalıp yok", () => {
+  it("zengin sayfalar: Tohum A1'in bütün kalıpları ve sıradaki partiler; yarım zengin kalıp yok", () => {
     const sayfalar = kalipSayfalari(PAKETLER["tr>en"]!, KALIP_ADRESLERI.en!);
     const a1 = sayfalar.filter((s) => s.cicekler[0]!.cef === "A1").map((s) => s.anahtar);
     expect(a1).toHaveLength(90);
     for (const k of a1) expect(zenginMi(KALIP_ACIKLAMALARI.en![k]), k).toBe(true);
     const zengin = Object.entries(KALIP_ACIKLAMALARI.en!).filter(([, a]) => zenginMi(a));
-    expect(zengin).toHaveLength(100);
+    expect(zengin.length).toBeGreaterThanOrEqual(200);
+    // Partiler sırayla eklenir: zengin olmayan bir kalıptan sonra zengin kalıp gelmez.
+    const sira = sayfalar.map((s) => zenginMi(KALIP_ACIKLAMALARI.en![s.anahtar]));
+    expect(sira.indexOf(false) === -1 || !sira.slice(sira.indexOf(false)).includes(true)).toBe(true);
     for (const [k, a] of Object.entries(KALIP_ACIKLAMALARI.en!)) {
       const alanlar = [a.ozet, a.formul, a.zaman, a.alistirma].filter(Boolean).length;
       expect(alanlar === 0 || alanlar === 4, k).toBe(true);
+      if (a.tarih) {
+        expect(zenginMi(a), `${k}: tarih yalnız zengin açıklamada`).toBe(true);
+        expect(a.tarih <= new Date().toISOString().slice(0, 10), k).toBe(true);
+      }
     }
   });
 

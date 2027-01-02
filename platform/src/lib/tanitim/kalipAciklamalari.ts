@@ -11,7 +11,7 @@ import { KALIP_ADRESLERI } from "./kalipAdresleri";
  * Zengin sayfa (2026-12-27: Tohum A1'in hepsi ve A2'nin ilk 10'u): ek olarak `ozet` (meta açıklamasının ilk
  * cümlesi), `formul` (yapı), `zaman` (hangi durumda, günlük/resmî) ve 3 `alistirma` (Türkçe → İngilizce,
  * cevap `<details>` ile açılır). Bunlar varsa başlık "<Kalıp> ne demek? …" olur ve sitemap tarihi
- * `SAYFA_TARIHLERI.kalipZengin`'den gelir.
+ * açıklamanın `tarih` alanından (partiler halinde eklendiği gün), yoksa `SAYFA_TARIHLERI.kalipZengin`'den gelir.
  */
 
 const Metin = z.string().trim().min(40).max(420);
@@ -26,6 +26,11 @@ const Aciklama = z.object({
   alistirma: z
     .array(z.object({ tr: z.string().trim().min(3).max(80), en: z.string().trim().min(3).max(80) }))
     .length(3)
+    .optional(),
+  /** Zengin metnin yayına girdiği gün (sitemap lastmod); yoksa `SAYFA_TARIHLERI.kalipZengin`. */
+  tarih: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
 });
 export type KalipAciklamasi = z.infer<typeof Aciklama>;
