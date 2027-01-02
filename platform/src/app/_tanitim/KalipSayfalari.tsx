@@ -56,6 +56,14 @@ export function kalipParametreleri(kod: string): { kalip: string }[] {
   return kalipVerisi(kod).sayfalar.map((s) => ({ kalip: s.slug }));
 }
 
+/** Kalıp sayfasının lastmod'u: şablon/içerik günü ile zengin metnin (varsa kendi `tarih`i) geç olanı. */
+function kalipSonDegisim(a: KalipAciklamasi | undefined, zaman?: Date, zenginZaman?: Date): Date | undefined {
+  if (!zenginMi(a)) return zaman;
+  const z = sayfaTarihi(a.tarih) ?? zenginZaman;
+  if (!z || !zaman) return z ?? zaman;
+  return z > zaman ? z : zaman;
+}
+
 /** Dil başına kalıp sitemap'i (/ingilizce/kaliplar/sitemap.xml); robots.txt hepsini listeler. */
 export function kalipSitemap(kod: string, site: string) {
   const { sayfalar, listeAdresi, dil } = kalipVerisi(kod);
@@ -67,7 +75,7 @@ export function kalipSitemap(kod: string, site: string) {
       .filter((s) => kalipSayfasiMetni(dil, s).dizinle)
       .map((s) => ({
         url: `${site}${listeAdresi}/${s.slug}`,
-        lastModified: zenginMi(kalipAciklamasi(kod, s.anahtar)) ? zenginZaman : zaman,
+        lastModified: kalipSonDegisim(kalipAciklamasi(kod, s.anahtar), zaman, zenginZaman),
         changeFrequency: "monthly" as const,
         priority: 0.6,
       })),
