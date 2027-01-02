@@ -20,7 +20,16 @@ const ORNEKLER = [
 ] as const;
 
 /** Girişsiz kullanıcının ilk gördüğü ekran. */
-export function Karsilama({ onBasla, onMisafir }: { onBasla: () => void; onMisafir: () => void }) {
+export function Karsilama({
+  onBasla,
+  onMisafir,
+  hesabimVar,
+}: {
+  onBasla: () => void;
+  onMisafir: () => void;
+  /** İkincil düğme "Misafir olarak keşfet" yerine "Hesabım var" (giriş sayfası). */
+  hesabimVar?: boolean;
+}) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (hareketAzMi()) return;
@@ -50,9 +59,15 @@ export function Karsilama({ onBasla, onMisafir }: { onBasla: () => void; onMisaf
           <button className="btn" onClick={onBasla}>
             {tx("Hemen başla")}
           </button>
-          <button className="btn ghost cerceve" onClick={onMisafir}>
-            {tx("Misafir olarak keşfet")}
-          </button>
+          {hesabimVar ? (
+            <Link className="btn ghost cerceve" href="/giris?devam=/app" data-testid="hesabim-var">
+              {tx("Hesabım var")}
+            </Link>
+          ) : (
+            <button className="btn ghost cerceve" onClick={onMisafir}>
+              {tx("Misafir olarak keşfet")}
+            </button>
+          )}
         </div>
         <p className="krs-alt">{tx("A1 → C1 · 5 seviye · dinle, oku, yaz, konuş")}</p>
       </div>

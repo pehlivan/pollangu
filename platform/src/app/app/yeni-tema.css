@@ -488,3 +488,19 @@
   width: 54px;
   height: 54px;
 }
+
+/* İlk dakikalar: misafire "İlerlemeni kaydet" (ilk çiçek sonu, Ormana gir sonucu) ve ince ikincil düğme. */
+.pl-uyg .ilerleme-kaydet {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 4px;
+}
+.pl-uyg .ilerleme-kaydet .sub {
+  margin: 0;
+  font-size: 13px;
+}
+.pl-uyg .btn.ghost.ince {
+  min-height: 0;
+  padding-block: 8px;
+  font-size: 14px;
+}

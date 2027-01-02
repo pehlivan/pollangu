@@ -2,6 +2,7 @@
 
 import { arayuzDili, tx, yerel } from "@/lib/arayuz/dil";
 import Image from "next/image";
+import { IlerlemeKaydet } from "./IlerlemeKaydet";
 import { use, useEffect, useRef, useState, type DragEvent } from "react";
 import { grupBasligi, ilerlemeAnahtari, kalipGosterimi, tamCumle } from "@/lib/icerik/yardimci";
 import type { PaketIskeleti, Seviye } from "@/lib/icerik/sema";
@@ -179,6 +180,11 @@ type Props = {
   /** İlk (tohum) çiçeği: bitince tebrik ekranına geçilir. */
   ilk?: boolean;
   onIlkBitti: () => void;
+  /**
+   * İlk dakikalar (bayrak `ilkDakikalar`): verilirse ilk çiçeğin sonunda ayrı tebrik ekranına gidilmez; bitiş
+   * ekranı "Sen bir tohumsun" başlığıyla XP'yi, yeni kelimeleri ve "Sonraki çiçek"i gösterir.
+   */
+  ilkSon?: { misafir: boolean; onProfil: () => void; onBahce: () => void };
   onCicek: (k: number) => void;
   onSeviye: () => void;
   onKelimeBahcem: () => void;
@@ -214,6 +220,7 @@ function Oyun({
   k,
   ilk,
   onIlkBitti,
+  ilkSon,
   onCicek,
   onSeviye,
   onKelimeBahcem,
@@ -487,7 +494,8 @@ function Oyun({
         dersSonuRozetDenetle(paket, secenek, tam);
         if (ilk) {
           guncelle((x) => ({ ...x, seeded: 1 }));
-          onIlkBitti();
+          if (ilkSon) setBitti(true);
+          else onIlkBitti();
         } else setBitti(true);
       }, 1700);
   };
@@ -961,6 +969,59 @@ function Oyun({
             {tx("YDS Bahçesi'ne dön")}
           </button>
         </div>
+      </div>
+    );
+  }
+
+  if (bitti && ilk && ilkSon) {
+    const durum = cicekDurumu(ilerleme.puan, sv, kalip, secenek);
+    const sonraki = k + 1 < seviye.kaliplar.length && kalipAcikMi(paket, kayit, sv, k + 1, secenek);
+    const tamam = kalipBitenSayisi(ilerleme, sv, kalip) === N;
+    return (
+      <div className="gwrap kb-bitti" data-testid="ilk-tebrik">
+        <div className="scard">
+          <h2>{tx("Tebrikler!")}</h2>
+          <div className="bigcircle" style={{ margin: "0 auto 8px" }}>
+            <Image src="/img/seviye/tohum.svg" alt="" width={180} height={180} unoptimized />
+          </div>
+          <h2>{tx("Sen bir tohumsun")}</h2>
+          <div className="stats" style={{ gridTemplateColumns: "1fr 1fr" }}>
+            <div className="st t1">
+              <small>{tx("KAZANILAN XP")}</small>
+              <b data-testid="ilk-kazanc">{kazanc < 0 ? `−${-kazanc}` : `+${kazanc}`}</b>
+            </div>
+            <div className="st t2">
+              <small>{tx("TOPLAM XP")}</small>
+              <b>{kayit.xp}</b>
+            </div>
+          </div>
+          {sonraki ? (
+            <button className="btn" onClick={() => onCicek(k + 1)} data-testid="ilk-sonraki">
+              {tx("Sonraki çiçek →")}
+            </button>
+          ) : (
+            <button className="btn" onClick={() => onCicek(k)}>
+              {tx("Tekrar oyna")}
+            </button>
+          )}
+          {ilkSon.misafir && <IlerlemeKaydet />}
+          <button className="btn ghost ince" onClick={ilkSon.onProfil} data-testid="ilk-profil">
+            {tx("Profil oluştur")}
+          </button>
+          <button className="btn ghost" onClick={ilkSon.onBahce} data-testid="ilk-sonra">
+            {tx("Sonra")}
+          </button>
+        </div>
+        <CicekKelimeleri
+          paket={paket}
+          kayit={kayit}
+          seviye={seviye}
+          sv={sv}
+          k={k}
+          onceki={oncekiKelimeler}
+          gecti={durum.acti || tamam}
+          onKelimeBahcem={onKelimeBahcem}
+        />
       </div>
     );
   }

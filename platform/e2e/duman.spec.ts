@@ -17,7 +17,7 @@ test("tanıtım sayfası açılır ve uygulamaya geçilir", async ({ page }) => 
   await expect(page.getByRole("link", { name: "Pollangu ana sayfa" }).first()).toBeVisible();
   await page.getByRole("link", { name: "Hemen başla" }).first().click();
   await expect(page).toHaveURL(/\/app$/);
-  await expect(page.getByRole("button", { name: "Misafir olarak keşfet" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Hesabım var" })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
 
@@ -182,7 +182,7 @@ test("dil sayfası: başlık, kanonik adres, yapısal veri, örnek çiçek; 'Bu 
 
   await page.getByRole("link", { name: "Bu dille başla" }).first().click();
   await expect(page).toHaveURL(/\/app$/);
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await expect(page.getByRole("button", { name: /İspanyolca/ })).toBeVisible();
   expect(hatalar).toEqual([]);
 });
