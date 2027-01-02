@@ -82,7 +82,7 @@ describe("kalıp açıklamaları", () => {
     expect(a1).toHaveLength(90);
     for (const k of a1) expect(zenginMi(KALIP_ACIKLAMALARI.en![k]), k).toBe(true);
     const zengin = Object.entries(KALIP_ACIKLAMALARI.en!).filter(([, a]) => zenginMi(a));
-    expect(zengin.length).toBeGreaterThanOrEqual(300);
+    expect(zengin.length).toBeGreaterThanOrEqual(400);
     // Partiler sırayla eklenir: zengin olmayan bir kalıptan sonra zengin kalıp gelmez.
     const sira = sayfalar.map((s) => zenginMi(KALIP_ACIKLAMALARI.en![s.anahtar]));
     expect(sira.indexOf(false) === -1 || !sira.slice(sira.indexOf(false)).includes(true)).toBe(true);
