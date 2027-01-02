@@ -17,6 +17,12 @@ export type Ozellik = {
 };
 
 export const OZELLIKLER = {
+  ilkDakikalar: {
+    acik: true,
+    katman: "herkes",
+    aciklama:
+      "Yeni kullanıcının ilk dakikaları: 'Hemen başla' doğrudan dil seçimine; ilk çiçeğin sonunda XP, yeni kelimeler ve 'Sonraki çiçek'; misafire 'İlerlemeni kaydet' (ilk çiçek sonu ve Ormana gir sonucu).",
+  },
   petekOlgunlasma: {
     acik: true,
     katman: "herkes",

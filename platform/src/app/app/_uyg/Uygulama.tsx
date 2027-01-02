@@ -2,6 +2,7 @@
 
 import { arayuzDili, arayuzDiliAyarla, tx, yerel } from "@/lib/arayuz/dil";
 import { GirisSecimi, Karsilama, Tanitim } from "./Karsilama";
+import { IlerlemeKaydet } from "./IlerlemeKaydet";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -535,6 +536,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
     guncelle((k) => ({ ...k, guest: 1 }));
     git(girisSonrasi(kayit));
   };
+  const ilkDakikalar = ozellikAcik("ilkDakikalar");
   const sekme = SEKMELER[ekran.ad];
   const toplam = seviyeToplami(paket, sv);
   const seviye = paket.seviyeler[sv]!;
@@ -547,7 +549,13 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
   const icerik = (() => {
     switch (ekran.ad) {
       case "karsilama":
-        return <Karsilama onBasla={() => git({ ad: "tanitim", i: 0 })} onMisafir={misafir} />;
+        // İlk dakikalar: "Hemen başla" tanıtım ve giriş seçimini atlayıp misafir olarak dil seçimine gider
+        // (hesap önerisi ilk çiçekten sonra); Tanıtım ve Giriş seçimi bayrak kapalıyken aynen durur.
+        return ilkDakikalar ? (
+          <Karsilama onBasla={misafir} onMisafir={misafir} hesabimVar />
+        ) : (
+          <Karsilama onBasla={() => git({ ad: "tanitim", i: 0 })} onMisafir={misafir} />
+        );
       case "tanitim":
         return (
           <Tanitim
@@ -776,6 +784,7 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               >
                 {tx("Yolculuğuma başla →")}
               </button>
+              {ilkDakikalar && hesap === null && <IlerlemeKaydet />}
             </div>
           </div>
         );
@@ -914,6 +923,15 @@ export function Uygulama({ paket: varsayilan }: { paket: PaketIskeleti }) {
               k={ekran.k}
               ilk={ekran.ilk}
               onIlkBitti={() => git({ ad: "tebrik" })}
+              ilkSon={
+                ilkDakikalar
+                  ? {
+                      misafir: hesap === null,
+                      onProfil: () => git({ ad: "profilForm", duzenle: false }),
+                      onBahce: () => git({ ad: "bahce" }),
+                    }
+                  : undefined
+              }
               onCicek={(k) => oyna(k)}
               onSeviye={() => git({ ad: "seviye" })}
               onKelimeBahcem={() => git({ ad: "kelimeler" })}

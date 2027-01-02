@@ -1145,4 +1145,8 @@ export const EN: Record<string, string> = {
   "Kaldığın yer hâlâ burada 🌷": "Your spot is still here 🌷",
   "Ara vermek sorun değil. Kısa bir turla kaldığın çiçekten yeniden başla.":
     "Taking a break is fine. Start again from your flower with a short round.",
+  "Hesabım var": "I have an account",
+  "İlerlemeni kaydet": "Save your progress",
+  "İlerlemen şu an yalnız bu cihazda; hesap açarsan kaybolmaz.":
+    "Your progress is only on this device for now; create an account and it won't be lost.",
 };

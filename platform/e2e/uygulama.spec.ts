@@ -60,7 +60,7 @@ const cevaplar = new Map(
 test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
@@ -84,8 +84,17 @@ test("misafir: dil seç, tohum çiçeğini yazarak tamamla, ilerleme kalıcı", 
     // Yazma: yaprak başına 15 XP, arka arkaya her 3 doğruda +5 seri bonusu
     await expect(page.getByTestId("xp")).toHaveText(String((i + 1) * 15 + Math.floor((i + 1) / 3) * 5));
   }
-  await expect(page.getByRole("heading", { name: "Sen bir tohumsun" })).toBeVisible();
-  await page.getByRole("button", { name: "Sonra" }).click();
+  // İlk dakikalar: bitiş ekranı tebrikle birlikte XP'yi, yeni kelimeleri ve misafire hesap önerisini gösterir.
+  const tebrik = page.getByTestId("ilk-tebrik");
+  await expect(tebrik.getByRole("heading", { name: "Sen bir tohumsun" })).toBeVisible();
+  await expect(page.getByTestId("ilk-kazanc")).toHaveText(`+${yaprak * 15 + Math.floor(yaprak / 3) * 5}`);
+  await expect(page.getByTestId("ilerleme-kaydet").getByRole("link", { name: "İlerlemeni kaydet" })).toHaveAttribute(
+    "href",
+    "/giris?devam=/app&kayit=1",
+  );
+  await expect(page.getByText("İlerlemen şu an yalnız bu cihazda; hesap açarsan kaybolmaz.")).toBeVisible();
+  await expect(page.getByTestId("ilk-profil")).toBeVisible();
+  await page.getByTestId("ilk-sonra").click();
   await expect(page.getByTestId("seviyeler").getByRole("listitem")).toHaveCount(5);
 
   await page.reload();
@@ -99,7 +108,7 @@ test("rozet: ilk ders bitince İlk Işık kutlanır; profilde renkli, ayrıntıd
   // Özel gün rozeti (ör. 31 Aralık'ta Yılbaşı Çiçeği) İlk Işık'ın önüne geçmesin: sıradan bir gün.
   await page.clock.setFixedTime(new Date("2026-10-14T09:00:00Z"));
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
@@ -287,6 +296,11 @@ test("seviye testi: 15 soru kolaydan zora, 3 konuşma; doğru cevaplar Orman'ı 
   await expect(page.getByText("Test tamamlandı")).toBeVisible();
   await expect(page.locator(".sonuc-puan")).toHaveText("15/15");
   await expect(page.getByRole("heading", { name: "Orman seviyesindesin!" })).toBeVisible();
+  // Girişsiz misafire ikincil hesap önerisi.
+  await expect(page.getByTestId("ilerleme-kaydet").getByRole("link")).toHaveAttribute(
+    "href",
+    "/giris?devam=/app&kayit=1",
+  );
   // Sonuçtan doğrudan seviyedeki (Orman) ilk açık çiçek açılır, Bahçe'ye uğramaz.
   await page.getByRole("button", { name: "Yolculuğuma başla →" }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
@@ -620,27 +634,16 @@ test("Kelime Bahçem: tamamlanan çiçeğin kelimeleri profilde, kart, favori ve
   expect(hatalar).toEqual([]);
 });
 
-test("açılış: karşılama → Keşfet · Öğren · Yarat (tuş, geri, atla) → Nasıl devam edelim? → misafir", async ({
-  page,
-}) => {
+test("açılış: karşılama → Hemen başla doğrudan Dilini seç; ikincil düğme Hesabım var", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
   await expect(page.getByRole("heading", { name: /en güzel ormanımız/ })).toBeVisible();
+  await expect(page.getByTestId("hesabim-var")).toHaveAttribute("href", "/giris?devam=/app");
+  await expect(page.getByRole("button", { name: "Misafir olarak keşfet" })).toHaveCount(0);
   await page.getByRole("button", { name: "Hemen başla" }).click();
-  await expect(page.getByRole("heading", { name: "Keşfet" })).toBeVisible();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("heading", { name: "Öğren" })).toBeVisible();
-  await page.getByRole("button", { name: "← Geri" }).click();
-  await expect(page.getByRole("heading", { name: "Keşfet" })).toBeVisible();
-  await page.getByRole("tab", { name: /3\. adım/ }).click();
-  await expect(page.getByRole("heading", { name: "Yarat" })).toBeVisible();
-  await page.getByRole("button", { name: "Başla" }).click();
-  await expect(page.getByRole("heading", { name: "Nasıl devam edelim?" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Giriş yap" })).toHaveAttribute("href", "/giris?devam=/app");
-  await page.getByRole("button", { name: "← Tanıtıma dön" }).click();
-  await page.getByRole("button", { name: "Atla" }).click();
-  await page.getByRole("button", { name: "Misafir olarak devam et" }).click();
   await expect(page.getByRole("heading", { name: "Dilini seç" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nasıl devam edelim?" })).toHaveCount(0);
+  expect((await page.evaluate(() => JSON.parse(localStorage.getItem("pollangu")!))).guest).toBe(1);
   expect(hatalar).toEqual([]);
 });
 
@@ -870,7 +873,7 @@ test("İspanyolca: dil seç, İspanyolca çiçeği yaz; dil değişince İngiliz
 
 test("İspanyolca yeni öğrenci: seviye testi önerilir", async ({ page }) => {
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /İspanyolca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -937,7 +940,7 @@ test("Almanca: boşluklu kalıp (Ich … gern) çiçekte ve yazmada; yaprak par�
 test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Fransızca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -963,7 +966,7 @@ test("Fransızca: dil seç, Fransızca çiçeği yaz (aksansız da kabul), seviy
 test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /İtalyanca/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -989,7 +992,7 @@ test("İtalyanca: dil seç, İtalyanca çiçeği yaz (aksansız da kabul), seviy
 test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında, seviye testi önerilir", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Arapça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -1021,7 +1024,7 @@ test("Arapça: sağdan sola, harekesiz yazım kabul, okunuş cümlenin altında,
 test("Arapça ekran klavyesi: tuşlarla ve bilgisayar klavyesiyle yazım, kapatma tercihi saklanır", async ({ page }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Arapça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -1068,7 +1071,7 @@ test("Arapça ekran klavyesi: tuşlarla ve bilgisayar klavyesiyle yazım, kapatm
 
 test("Latin alfabeli dillerde ekran klavyesi yok", async ({ page }) => {
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await page.getByRole("tab", { name: "Yazma" }).click();
@@ -1189,7 +1192,7 @@ test("Rusça: Kiril ekran klavyesiyle vurgusuz yazım kabul, vurgu işaretleri e
 }) => {
   const hatalar = hataTopla(page);
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: /Rusça/ }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -1531,7 +1534,7 @@ test("ders kartı simgesi: seviyenin bitkisi, açılan yaprak sayısına göre a
 /** Misafir olarak bir dil seçip Tohum'un ilk çiçeğine girer. */
 async function tohumaGir(page: Page, dil: RegExp) {
   await page.goto("/app");
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: /İngilizce/ }).click();
   await page.getByRole("button", { name: dil }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
@@ -2083,8 +2086,8 @@ test("İngilizce → Türkçe: karşılamada English, arayüz İngilizce, kural 
   const hatalar = hataTopla(page);
   await page.goto("/app");
   await page.getByRole("button", { name: /English · learn Turkish/ }).click();
-  await expect(page.getByRole("button", { name: "Explore as a guest" })).toBeVisible();
-  await page.getByRole("button", { name: "Explore as a guest" }).click();
+  await expect(page.getByRole("link", { name: "I have an account" })).toBeVisible();
+  await page.getByRole("button", { name: "Start now" }).click();
   await expect(page.getByRole("heading", { name: "Choose your language" })).toBeVisible();
   await expect(page.getByRole("button", { name: /English/ }).first()).toBeVisible();
   await expect(page.getByRole("button", { name: /Turkish/ })).toBeVisible();

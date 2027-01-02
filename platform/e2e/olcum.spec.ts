@@ -33,7 +33,7 @@ test("ölçüm: ilk ziyaretin UTM'i saklanır; dil seçimi ve ilk çiçek bir ke
   await page.goto("/app");
   expect(await page.evaluate(() => localStorage.getItem("pl-kaynak"))).toContain("instagram");
 
-  await page.getByRole("button", { name: "Misafir olarak keşfet" }).click();
+  await page.getByRole("button", { name: "Hemen başla" }).click();
   await page.getByRole("button", { name: "Devam et" }).click();
   await page.getByRole("button", { name: /Tohum olarak başla/ }).click();
   await expect(page.getByRole("heading", { name: "Fill the flower" })).toBeVisible();
