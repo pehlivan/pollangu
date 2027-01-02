@@ -7998,5 +7998,2705 @@
       }
     ],
     "tarih": "2027-01-02"
+  },
+  "The salesman tried very hard to convince me that the product was": {
+    "ozet": "“… tried to convince me that”, “beni … olduğuna ikna etmeye çalıştı” demektir; bir ikna çabasını anlatır.",
+    "anlam": "“Satıcı ürünün … olduğuna beni ikna etmek için çok uğraştı” anlamındadır. *convince someone that* birini bir şeyin doğru olduğuna inandırmaya çalışmaktır.",
+    "formul": "*try to convince* + kişi + *that* + cümle",
+    "kullanim": "*convince* + kişi + *that* bir fikre inandırmaktır; bir işi yaptırmak için *convince / persuade* + kişi + *to* + fiil kullanılır. *tried very hard* çabanın büyüklüğünü vurgular.",
+    "zaman": "Alışveriş deneyimlerini, satış görüşmelerini ve birinin seni bir fikre inandırmaya çalıştığı durumları anlatırken kullanılır.",
+    "hata": "*convinced to me that* denir; *convince* kişiyi doğrudan alır: *convince me*. Bir de “ikna etmeye çalıştı” yüzünden *tried to convincing* yazılır; *try to* + yalın fiil gerekir.",
+    "fark": {
+      "kalip": "It took me a long time to persuade my parents to",
+      "metin": "*convince that* birini bir bilginin doğruluğuna inandırır. *persuade to* ise birine bir işi yaptırmaya ikna etmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Beni bu telefonun en iyisi olduğuna ikna etmeye çalıştı.",
+        "en": "He tried to convince me that this phone was the best."
+      },
+      {
+        "tr": "Satıcı beni arabanın kazasız olduğuna ikna etmeye çalıştı.",
+        "en": "The dealer tried to convince me that the car had no accidents."
+      },
+      {
+        "tr": "Beni planın işe yarayacağına ikna etmeye çalıştı.",
+        "en": "She tried to convince me that the plan would work."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The police still cannot prove that my client was": {
+    "ozet": "“… cannot prove that”, “… olduğunu kanıtlayamıyor” demektir; kanıt eksikliğini anlatır.",
+    "anlam": "“Polis müvekkilimin … olduğunu hâlâ kanıtlayamıyor” anlamındadır. *prove that* bir iddianın doğru olduğunu delille göstermektir.",
+    "formul": "*cannot prove that* + özne + fiil",
+    "kullanim": "*prove* arkasından *that* + cümle ya da isim alır: *prove his innocence*. *still* “hâlâ” anlamında olumsuz fiilden önce gelir: *still cannot*. Geçmişi *proved*, üçüncü hâli *proven / proved*.",
+    "zaman": "Hukuk ve haber dilinde, polisiye dizilerde ve bir iddianın delilsiz kaldığını anlatırken kullanılır.",
+    "hata": "*cannot prove my client was there* yerine *cannot prove that my client is there* denir; geçmiş bir olay için *was* gerekir. Bir de *still* cümle sonuna atılır; olumsuz fiilden önce gelmeli.",
+    "fark": {
+      "kalip": "He can't have done all this work by himself because he was",
+      "metin": "*cannot prove* delil eksikliğini anlatır. *can't have done* ise mantık yoluyla bir olasılığı reddeder."
+    },
+    "alistirma": [
+      {
+        "tr": "Polis onun evde olduğunu hâlâ kanıtlayamıyor.",
+        "en": "The police still cannot prove that he was at home."
+      },
+      {
+        "tr": "Avukat onun masum olduğunu kanıtlayamadı.",
+        "en": "The lawyer couldn't prove that she was innocent."
+      },
+      {
+        "tr": "Kimse arabayı onun sürdüğünü kanıtlayamıyor.",
+        "en": "Nobody can prove that he was driving the car."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "In front of the whole team, the manager accused me of": {
+    "ozet": "“… accused me of”, “beni …-mekle suçladı” demektir; bir suçlamayı anlatır.",
+    "anlam": "“Müdür bütün ekibin önünde beni …-mekle suçladı” anlamındadır. *accuse someone of* + *-ing* birini bir şeyle suçlamaktır.",
+    "formul": "*accuse* + kişi + *of* + isim / fiil*-ing*",
+    "kullanim": "*of*'tan sonra isim ya da *-ing* gelir: *accused me of stealing*. Edilgeni *I was accused of…* olur. *in front of* “önünde” demektir.",
+    "zaman": "İş yerindeki anlaşmazlıkları, haksızlığa uğradığın bir anı ya da hukuk haberlerini anlatırken kullanılır.",
+    "hata": "Türkçedeki “-mekle” yüzünden *accused me with lying* ya da *accused me for lying* denir; doğru edat *of*. Bir de *accused me to lie* yazılır; *of lying* gerekir.",
+    "fark": {
+      "kalip": "It wasn't your fault, so please don't blame yourself for",
+      "metin": "*accuse of* resmî ve ağır bir suçlamadır. *blame for* ise bir olumsuzluğun sorumlusu olarak görmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Beni onun cüzdanını almakla suçladı.",
+        "en": "She accused me of taking her wallet."
+      },
+      {
+        "tr": "Komşu bizi çok gürültü yapmakla suçladı.",
+        "en": "The neighbour accused us of making too much noise."
+      },
+      {
+        "tr": "Beni kopya çekmekle suçladılar.",
+        "en": "They accused me of cheating."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "It wasn't your fault, so please don't blame yourself for": {
+    "ozet": "“Don't blame yourself for”, “… için kendini suçlama” demektir; birini teselli eder.",
+    "anlam": "“Senin hatan değildi, o yüzden lütfen … için kendini suçlama” anlamındadır. *blame someone for* birini bir olumsuzluğun sorumlusu saymaktır.",
+    "formul": "*don't blame yourself for* + isim / fiil*-ing*",
+    "kullanim": "Edattan sonra isim ya da *-ing* kullanılır. Tersi yapı da vardır: *blame something on someone* (*They blamed the accident on the driver*). *fault* “kusur, hata” demektir.",
+    "zaman": "Üzgün bir arkadaşı teselli ederken, bir kaza ya da başarısızlıktan sonra destek olurken kullanılır.",
+    "hata": "*don't blame yourself about the accident* denir; doğru edat *for*. Bir de *It wasn't your mistake* yazılır; anlaşılır ama sorumluluk için *fault* daha doğal.",
+    "fark": {
+      "kalip": "In front of the whole team, the manager accused me of",
+      "metin": "*blame for* birini sorumlu tutmaktır ve günlük dilde yaygındır. *accuse of* ise doğrudan, ağır bir suçlamadır."
+    },
+    "alistirma": [
+      {
+        "tr": "Kendini sınav sonucu için suçlama.",
+        "en": "Don't blame yourself for the exam result."
+      },
+      {
+        "tr": "Kendini onun kararı için suçlama.",
+        "en": "Don't blame yourself for her decision."
+      },
+      {
+        "tr": "Senin hatan değildi, kendini suçlama.",
+        "en": "It wasn't your fault, so don't blame yourself."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Studies show that people who work very long hours tend to": {
+    "ozet": "“Studies show that … tend to”, “araştırmalar … eğiliminde olduğunu gösteriyor” demektir.",
+    "anlam": "“Araştırmalar çok uzun saatler çalışan insanların …-me eğiliminde olduğunu gösteriyor” anlamındadır. *tend to* bir şeyin genellikle olduğunu, bir eğilimi anlatır.",
+    "formul": "*Studies show that* + özne + *tend to* + fiilin yalın hâli",
+    "kullanim": "*tend to* + yalın fiil, kesin değil genel bir eğilimi söyler. *people who…* yapısı hangi insanlardan söz edildiğini tanımlar. Resmî yazıda *Research suggests that…* da kullanılır.",
+    "zaman": "Akademik yazılarda, haberlerde ve IELTS/TOEFL kompozisyonlarında bilimsel bir bulguyu tarafsız aktarırken kullanılır.",
+    "hata": "*tend to sleeping less* denir; *tend to* + yalın fiil gerekir. Bir de *Studies show that people who works* yazılır; *people* çoğuldur: *work*.",
+    "fark": {
+      "kalip": "It is widely believed that the new policy will",
+      "metin": "*Studies show that* araştırmaya dayanan bir bulguyu aktarır. *It is widely believed that* ise kanıtı belirsiz genel bir kanıyı."
+    },
+    "alistirma": [
+      {
+        "tr": "Araştırmalar çok kahve içenlerin daha az uyuduğunu gösteriyor.",
+        "en": "Studies show that people who drink a lot of coffee tend to sleep less."
+      },
+      {
+        "tr": "Gençler genellikle geç yatar.",
+        "en": "Teenagers tend to go to bed late."
+      },
+      {
+        "tr": "Araştırmalar okuyan çocukların daha çok kelime bildiğini gösteriyor.",
+        "en": "Studies show that children who read tend to know more words."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Since he started working from home, my husband has become prone to": {
+    "ozet": "“… has become prone to”, “…-e yatkın hâle geldi” demektir; artan bir eğilimi anlatır.",
+    "anlam": "“Evden çalışmaya başladığından beri kocam …-e yatkın hâle geldi” anlamındadır. *prone to* genelde olumsuz bir şeye eğilimli olmaktır: *prone to headaches*.",
+    "formul": "*since* + geçmiş zaman, özne + *has become prone to* + isim / fiil*-ing*",
+    "kullanim": "*since* + geçmiş zaman, ana cümlede *present perfect* ister: *has become*. *prone to* arkasından isim ya da *-ing* alır ve çoğu zaman hastalık, hata, kaza gibi olumsuz şeyler için kullanılır.",
+    "zaman": "Sağlık sorunlarını, alışkanlık değişimlerini ve bir yaşam değişikliğinin sonuçlarını anlatırken kullanılır; biraz resmî bir kelimedir.",
+    "hata": "*Since he started, my husband became prone to* denir; *since* ile ana cümle *has become* olmalı. Bir de *prone to gain weight* yazılır; burada *to* edattır: *prone to gaining weight*.",
+    "fark": {
+      "kalip": "Studies show that people who work very long hours tend to",
+      "metin": "*prone to* çoğunlukla olumsuz bir yatkınlıktır. *tend to* ise iyi ya da kötü, tarafsız bir eğilimdir."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu bölge depremlere yatkındır.",
+        "en": "This region is prone to earthquakes."
+      },
+      {
+        "tr": "Kışın soğuk algınlığına yatkın olurum.",
+        "en": "I am prone to colds in winter."
+      },
+      {
+        "tr": "Yorgunken hata yapmaya yatkın oluruz.",
+        "en": "We are prone to making mistakes when we are tired."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "With two small children and a full-time job, I hardly ever have time to": {
+    "ozet": "“I hardly ever have time to”, “neredeyse hiç …-meye vaktim olmuyor” demektir; yoğunluğu anlatır.",
+    "anlam": "“İki küçük çocuk ve tam zamanlı bir işle neredeyse hiç …-meye vaktim olmuyor” anlamındadır. *hardly ever* “neredeyse hiç” demektir.",
+    "formul": "*I hardly ever have time to* + fiilin yalın hâli",
+    "kullanim": "*hardly ever* sıklık zarfıdır, fiilden önce gelir ve olumsuz anlam taşır; cümleye *not* eklenmez. Başta *With…* yapısı sebebi kısaca verir.",
+    "zaman": "Yoğun iş ve aile hayatını anlatırken, bir daveti geri çevirirken ya da zaman yönetiminden yakınırken kullanılır.",
+    "hata": "Çift olumsuz kurulur: *I don't hardly ever have time* yanlış; *hardly ever* zaten olumsuzdur. Bir de *hardly* “zorlukla” sanılır; “neredeyse hiç” demektir.",
+    "fark": {
+      "kalip": "I never",
+      "metin": "*hardly ever* neredeyse hiç demektir, arada bir olabilir. *I never* ise hiçbir zaman olmadığını kesin söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Neredeyse hiç spor yapmaya vaktim olmuyor.",
+        "en": "I hardly ever have time to exercise."
+      },
+      {
+        "tr": "Neredeyse hiç televizyon izlemeye vaktimiz olmuyor.",
+        "en": "We hardly ever have time to watch TV."
+      },
+      {
+        "tr": "Yeni işimle neredeyse hiç dinlenmeye vaktim olmuyor.",
+        "en": "With my new job, I hardly ever have time to relax."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Ever since the new manager arrived, we no longer": {
+    "ozet": "“Ever since …, we no longer”, “… beri artık …-miyoruz” demektir; bir değişimi anlatır.",
+    "anlam": "“Yeni müdür geldiğinden beri artık …-miyoruz” anlamındadır. *no longer* “artık … değil” demektir ve bir durumun bittiğini söyler.",
+    "formul": "*Ever since* + geçmiş zaman, özne + *no longer* + fiil",
+    "kullanim": "*no longer* fiilden önce gelir ve olumlu fiille kullanılır: *we no longer work late*. Aynı anlam *not … any more* ile de verilir: *we don't work late any more*. *Ever since* *since*'in vurgulu hâlidir.",
+    "zaman": "İş yerindeki, evdeki ya da bir şehirdeki değişiklikleri önce-sonra karşılaştırarak anlatırken kullanılır.",
+    "hata": "*we don't no longer work* denir; *no longer* zaten olumsuzdur, *don't* eklenmez. Bir de *no more* kullanılır: *we no more work* doğal değil, *no longer* doğru.",
+    "fark": {
+      "kalip": "I didn't use to",
+      "metin": "*no longer* bir durumun artık sürmediğini söyler. *I didn't use to* ise geçmişte olmayan ama şimdi olan bir şeyi anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Taşındığımızdan beri artık araba kullanmıyoruz.",
+        "en": "Ever since we moved, we no longer use the car."
+      },
+      {
+        "tr": "Artık o mahallede yaşamıyorum.",
+        "en": "I no longer live in that neighbourhood."
+      },
+      {
+        "tr": "Bebek doğduğundan beri artık dışarıda yemiyoruz.",
+        "en": "Ever since the baby was born, we no longer eat out."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Every time I have to speak in front of a big audience, I get": {
+    "ozet": "“Every time I have to …, I get”, “ne zaman …-mem gerekse …-irim” demektir; tekrarlanan bir tepkiyi anlatır.",
+    "anlam": "“Ne zaman büyük bir kalabalığın önünde konuşmam gerekse …-irim” anlamındadır. *Every time* her seferinde olan bir durumu, *get* + sıfat ise bir duruma girmeyi anlatır.",
+    "formul": "*Every time* + özne + fiil, *I get* + sıfat",
+    "kullanim": "*get* + sıfat “…-leşmek, … olmak” demektir: *get nervous, get angry, get tired*. *Every time* yerine *Whenever* de kullanılır. *audience* “dinleyiciler” demektir.",
+    "zaman": "Sahne korkusunu, duygusal tepkilerini ve alışkanlıklarını anlatırken kullanılır; iş görüşmesinde zayıf yönünü söylerken de işe yarar.",
+    "hata": "*Every time I have to speak, I am getting nervous* denir; tekrarlanan bir tepki için geniş zaman gerekir: *I get*. Bir de *Every times* yazılır; *time* tekildir.",
+    "fark": {
+      "kalip": "Whenever I visit my grandmother",
+      "metin": "*Every time* ile *Whenever* aynı anlamdadır; *Every time* her seferi daha çok vurgular."
+    },
+    "alistirma": [
+      {
+        "tr": "Ne zaman uçağa binsem heyecanlanırım.",
+        "en": "Every time I get on a plane, I get excited."
+      },
+      {
+        "tr": "Ne zaman doktora gitsem gerilirim.",
+        "en": "Every time I go to the doctor, I get nervous."
+      },
+      {
+        "tr": "Ne zaman geç yatsam ertesi gün başım ağrır.",
+        "en": "Every time I go to bed late, I get a headache the next day."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "You should save your work regularly, otherwise you might": {
+    "ozet": "“…, otherwise you might”, “…, yoksa …-ebilirsin” demektir; bir uyarının sonucunu söyler.",
+    "anlam": "“Çalışmanı düzenli olarak kaydetmelisin, yoksa …-ebilirsin” anlamındadır. *otherwise* “yoksa, aksi hâlde” demektir ve tavsiyeye uyulmazsa olacak sonucu anlatır.",
+    "formul": "*You should* + fiil, *otherwise you might* + fiilin yalın hâli",
+    "kullanim": "*otherwise* genelde virgül ya da noktalı virgülden sonra gelir. *might* olasılığı yumuşatır; kesin sonuç için *will* kullanılır. Günlük dilde *or* da aynı işi görür: *Hurry, or you'll miss it*.",
+    "zaman": "Bilgisayar, güvenlik ve sağlıkla ilgili tavsiyeler verirken ve birini olası bir kötü sonuç hakkında uyarırken kullanılır.",
+    "hata": "*otherwise you might to lose* denir; *might*'tan sonra *to* gelmez. Bir de *otherwise* cümle başında virgülsüz bırakılır; iki cümleyi ayırmak için virgül gerekir.",
+    "fark": {
+      "kalip": "Unless you hurry",
+      "metin": "*otherwise* önce tavsiyeyi sonra sonucu söyler. *Unless you hurry* ise koşulu başa alır: acele etmezsen…"
+    },
+    "alistirma": [
+      {
+        "tr": "Şifreni değiştirmelisin, yoksa hesabın çalınabilir.",
+        "en": "You should change your password, otherwise your account might be stolen."
+      },
+      {
+        "tr": "Bir ceket al, yoksa üşüyebilirsin.",
+        "en": "Take a jacket, otherwise you might get cold."
+      },
+      {
+        "tr": "Bileti şimdi almalısın, yoksa tükenebilir.",
+        "en": "You should buy the ticket now, otherwise it might sell out."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "After months of hard work and many sleepless nights, we finally managed to": {
+    "ozet": "“We finally managed to”, “sonunda …-meyi başardık” demektir; zorlukla elde edilen başarıyı anlatır.",
+    "anlam": "“Aylarca süren sıkı çalışma ve uykusuz gecelerden sonra sonunda …-meyi başardık” anlamındadır. *manage to* zor bir işi başarmaktır.",
+    "formul": "*we finally managed to* + fiilin yalın hâli",
+    "kullanim": "*manage to* zorluğu ima eder; kolay bir iş için *could* ya da düz fiil yeterlidir. *finally* sonunda demektir ve fiilden önce gelir. *After months of…* süreci vurgular.",
+    "zaman": "Proje sonuçlarını, kişisel başarıları ve uzun bir çabanın sonunu anlatırken kullanılır; özgeçmiş ve iş görüşmesinde de işe yarar.",
+    "hata": "*we finally could finish* denir; geçmişteki tek bir başarı için *could* yerine *managed to* ya da *were able to* gerekir. Bir de *managed finishing* yazılır; *manage to* + yalın fiil.",
+    "fark": {
+      "kalip": "Despite all the problems we faced during the project, we",
+      "metin": "*managed to* başarıyı ve çabayı vurgular. *Despite all the problems* ise engele rağmen elde edilen sonucu öne çıkarır."
+    },
+    "alistirma": [
+      {
+        "tr": "Sonunda ehliyetimi almayı başardım.",
+        "en": "I finally managed to get my driving licence."
+      },
+      {
+        "tr": "Aylarca aradıktan sonra sonunda bir ev bulmayı başardık.",
+        "en": "After months of searching, we finally managed to find a house."
+      },
+      {
+        "tr": "Sonunda sigarayı bırakmayı başardı.",
+        "en": "He finally managed to stop smoking."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Many people think that the government has completely failed to": {
+    "ozet": "“… has completely failed to”, “…-mekte tamamen başarısız oldu” demektir; bir başarısızlığı eleştirir.",
+    "anlam": "“Birçok insan hükümetin …-mekte tamamen başarısız olduğunu düşünüyor” anlamındadır. *fail to* bir şeyi yapamamak, başaramamaktır.",
+    "formul": "özne + *has failed to* + fiilin yalın hâli",
+    "kullanim": "*fail to* + yalın fiil kullanılır. *fail* sınav için de kullanılır: *fail an exam*. *completely* başarısızlığı güçlendirir. *Many people think that* görüşü başkalarına bağlar.",
+    "zaman": "Siyaset ve ekonomi tartışmalarında, haber yorumlarında ve sınav kompozisyonlarında eleştirel bir görüş sunarken kullanılır.",
+    "hata": "*failed in solving* denir; duyulsa da *failed to solve* çok daha doğal. Bir de Türkçedeki “başarısız oldu” yüzünden *was unsuccessful to solve* yazılır; yanlış.",
+    "fark": {
+      "kalip": "After months of hard work and many sleepless nights, we finally managed to",
+      "metin": "*fail to* bir işi başaramamaktır. Tersi *manage to*'dur: zorluğa rağmen başarmak."
+    },
+    "alistirma": [
+      {
+        "tr": "Belediye yolları onarmakta başarısız oldu.",
+        "en": "The council has failed to repair the roads."
+      },
+      {
+        "tr": "Şirket hedeflerine ulaşmakta başarısız oldu.",
+        "en": "The company failed to reach its targets."
+      },
+      {
+        "tr": "Hükümet konut sorununu çözmekte tamamen başarısız oldu.",
+        "en": "The government has completely failed to solve the housing problem."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Doctors say that regular exercise and a healthy diet can help you prevent": {
+    "ozet": "“… can help you prevent”, “…-i önlemene yardımcı olabilir” demektir; korunma yolunu anlatır.",
+    "anlam": "“Doktorlar düzenli egzersiz ve sağlıklı beslenmenin …-i önlemene yardımcı olabileceğini söylüyor” anlamındadır. *prevent* bir şeyin olmasını önlemektir.",
+    "formul": "*can help you* + fiilin yalın hâli / *prevent* + isim",
+    "kullanim": "*help* arkasından *to*'lu ya da *to*'suz fiil alır: *help you prevent* / *help you to prevent*. Birinin bir şeyi yapmasını engellemek için *prevent someone from -ing* kullanılır.",
+    "zaman": "Sağlık haberlerinde, doktor tavsiyelerinde ve sağlıklı yaşam konulu yazılarda kullanılır.",
+    "hata": "*prevent to get sick* denir; *prevent* *to* almaz. Doğrusu *prevent illness* ya da *prevent you from getting sick*. Bir de *help you preventing* yazılır; *-ing* gelmez.",
+    "fark": {
+      "kalip": "I try to avoid",
+      "metin": "*prevent* bir şeyin olmasını engellemektir. *avoid* ise bir şeyden uzak durmaktır."
+    },
+    "alistirma": [
+      {
+        "tr": "Su içmek baş ağrısını önlemene yardımcı olabilir.",
+        "en": "Drinking water can help you prevent headaches."
+      },
+      {
+        "tr": "Aşılar birçok hastalığı önler.",
+        "en": "Vaccines prevent many diseases."
+      },
+      {
+        "tr": "Yağmur maça çıkmamızı engelledi.",
+        "en": "The rain prevented us from playing the match."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Our new advertising campaign has been designed to attract": {
+    "ozet": "“… has been designed to attract”, “…-i çekmek için tasarlandı” demektir; bir amacı edilgenle anlatır.",
+    "anlam": "“Yeni reklam kampanyamız …-i çekmek için tasarlandı” anlamındadır. *be designed to* bir şeyin belli bir amaçla hazırlandığını söyler; *attract* ilgi çekmektir.",
+    "formul": "özne + *has been designed to* + fiilin yalın hâli",
+    "kullanim": "*present perfect* edilgen (*has been designed*) sonucun şu an geçerli olduğunu vurgular. Amaç *to* + fiille verilir. Aynı yapı *is intended to*, *is aimed at -ing* ile de kurulur.",
+    "zaman": "Pazarlama sunumlarında, iş raporlarında ve bir ürünün ya da projenin amacını açıklarken kullanılır.",
+    "hata": "*has designed to attract* denir; kampanya tasarlamaz, tasarlanır: *has been designed*. Bir de *designed for attract* yazılır; amaç için *to attract*.",
+    "fark": {
+      "kalip": "The new hospital in our neighbourhood is expected to be opened",
+      "metin": "*has been designed to* tamamlanmış bir işin amacını söyler. *is expected to be opened* ise gelecekte beklenen bir olayı."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu uygulama çocuklara okumayı öğretmek için tasarlandı.",
+        "en": "This app has been designed to teach children to read."
+      },
+      {
+        "tr": "Yeni park aileleri çekmek için tasarlandı.",
+        "en": "The new park was designed to attract families."
+      },
+      {
+        "tr": "Kampanyamız yeni öğrenciler çekmek için tasarlandı.",
+        "en": "Our campaign has been designed to attract new students."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "It had been so many years since we last met that at first I didn't recognize": {
+    "ozet": "“It had been so many years since … that”, “o kadar yıl geçmişti ki …” demektir; uzun bir ayrılığı anlatır.",
+    "anlam": "“Son görüşmemizin üzerinden o kadar çok yıl geçmişti ki ilk başta … tanımadım” anlamındadır. *It had been* + süre + *since* geçmişteki bir ana kadar geçen süreyi verir.",
+    "formul": "*It had been so many years since* + geçmiş zaman + *that* + sonuç",
+    "kullanim": "*It had been* geçmişteki bir ana göre geriye bakar; bugüne göre *It has been* kullanılır. *so many … that* bir derece ve sonucunu bağlar. *at first* “ilk başta” demektir.",
+    "zaman": "Eski bir arkadaşla karşılaşmayı, bir yere yıllar sonra dönmeyi ve duygusal anıları anlatırken kullanılır.",
+    "hata": "*It was so many years since we last met* denir; geçmişteki bir ana kadar geçen süre için *had been* daha doğru. Bir de *at first* yerine *firstly* yazılır; *firstly* sıralama içindir.",
+    "fark": {
+      "kalip": "Oh my goodness, it has been ages since I last",
+      "metin": "*It had been* geçmişteki bir an için konuşur. *It has been ages since* ise bugüne kadar geçen süreyi anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "O kadar uzun zaman geçmişti ki sokağı tanımadım.",
+        "en": "It had been so long that I didn't recognize the street."
+      },
+      {
+        "tr": "Köye son gidişimin üzerinden on yıl geçmişti.",
+        "en": "It had been ten years since I last visited the village."
+      },
+      {
+        "tr": "O kadar çok yıl geçmişti ki ilk başta sesini tanımadım.",
+        "en": "It had been so many years that at first I didn't know his voice."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The twins look so similar that it is almost impossible to distinguish": {
+    "ozet": "“… so similar that it is impossible to distinguish”, “o kadar benziyor ki ayırt etmek imkânsız” demektir.",
+    "anlam": "“İkizler o kadar benziyor ki … ayırt etmek neredeyse imkânsız” anlamındadır. *distinguish* iki şey arasındaki farkı görmek, ayırt etmektir.",
+    "formul": "*so* + sıfat + *that it is almost impossible to distinguish* + nesne",
+    "kullanim": "*distinguish A from B* (A'yı B'den ayırt etmek) ya da *distinguish between A and B* kalıplarıyla kullanılır. *tell apart* da aynı anlamdadır: *I can't tell them apart*.",
+    "zaman": "Benzer kişileri, ürünleri ya da renkleri karşılaştırırken, betimleme yazılarında ve sınav sorularında kullanılır.",
+    "hata": "*distinguish one to the other* denir; doğrusu *one from the other*. Bir de *look so similar as* yazılır; sonuç için *that* gerekir.",
+    "fark": {
+      "kalip": "I was so tired that",
+      "metin": "İkisi de *so … that* ile sonuç kurar. Bu kalıp ayırt etmenin zorluğunu, *I was so tired that* kişisel bir durumun sonucunu anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu iki renk o kadar benziyor ki ayırt etmek zor.",
+        "en": "These two colours are so similar that they are hard to distinguish."
+      },
+      {
+        "tr": "İkiz kardeşleri birbirinden ayıramıyorum.",
+        "en": "I can't tell the twin brothers apart."
+      },
+      {
+        "tr": "Köpek kurttan nasıl ayırt edilir?",
+        "en": "How do you distinguish a dog from a wolf?"
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The decision to close the factory will seriously affect": {
+    "ozet": "“The decision to … will seriously affect”, “… kararı …-i ciddi şekilde etkileyecek” demektir.",
+    "anlam": "“Fabrikayı kapatma kararı …-i ciddi şekilde etkileyecek” anlamındadır. *affect* bir şeyi etkilemek, üzerinde değişiklik yaratmaktır.",
+    "formul": "*The decision to* + fiil + *will seriously affect* + nesne",
+    "kullanim": "*affect* fiildir: *affect the economy*. İsim hâli *effect*'tir: *have an effect on*. *decision to* + fiil bir kararın içeriğini verir.",
+    "zaman": "Haberlerde, ekonomi yorumlarında ve bir kararın sonuçlarını tartışırken kullanılır.",
+    "hata": "*affect* ile *effect* karıştırılır: *will effect the families* yanlış, fiil *affect*'tir. Bir de *affect on* yazılır; *affect* edat almaz.",
+    "fark": {
+      "kalip": "Experts warn that spending too much time in front of screens can have a negative effect on",
+      "metin": "*affect* fiildir ve nesneyi doğrudan alır. *have an effect on* ise isim yapısıyla aynı anlamı verir."
+    },
+    "alistirma": [
+      {
+        "tr": "Yeni vergi küçük işletmeleri etkileyecek.",
+        "en": "The new tax will affect small businesses."
+      },
+      {
+        "tr": "Soğuk hava hasadı ciddi şekilde etkiledi.",
+        "en": "The cold weather seriously affected the harvest."
+      },
+      {
+        "tr": "Okulu kapatma kararı birçok aileyi etkileyecek.",
+        "en": "The decision to close the school will affect many families."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I would like to thank everyone in this room who contributed to": {
+    "ozet": "“… thank everyone who contributed to”, “…-e katkıda bulunan herkese teşekkür etmek isterim” demektir.",
+    "anlam": "“…-e katkıda bulunan bu odadaki herkese teşekkür etmek istiyorum” anlamındadır. *contribute to* bir şeye katkıda bulunmaktır.",
+    "formul": "*I would like to thank* + kişi + *who contributed to* + isim",
+    "kullanim": "*contribute to* arkasından isim ya da *-ing* gelir: *contributed to making it possible*. *would like to* *want to*'nun kibar hâlidir. *who* teşekkür edilen kişileri tanımlar.",
+    "zaman": "Resmî konuşmalarda, ödül törenlerinde, proje kapanışlarında ve teşekkür e-postalarında kullanılır.",
+    "hata": "*contributed for our success* denir; doğru edat *to*. Bir de *I would like to thank to everyone* yazılır; *thank* kişiyi doğrudan alır.",
+    "fark": {
+      "kalip": "Thank you for",
+      "metin": "*Thank you for* gündelik bir teşekkürdür. *I would like to thank everyone who…* resmî bir konuşmada bir grubu anmaktır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu kitaba katkıda bulunan herkese teşekkür etmek istiyorum.",
+        "en": "I would like to thank everyone who contributed to this book."
+      },
+      {
+        "tr": "Herkes bu başarıya katkıda bulundu.",
+        "en": "Everyone contributed to this success."
+      },
+      {
+        "tr": "Festivale katkıda bulunan gönüllülere teşekkür etmek istiyorum.",
+        "en": "I would like to thank the volunteers who contributed to the festival."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Whether we go by car or by train this weekend will depend on": {
+    "ozet": "“Whether … or … will depend on”, “… mı … mı, …-e bağlı olacak” demektir; bir seçimin koşulunu söyler.",
+    "anlam": "“Bu hafta sonu arabayla mı trenle mi gideceğimiz …-e bağlı olacak” anlamındadır. *Whether A or B* cümlenin öznesi olur ve seçimin neye bağlı olduğunu söyler.",
+    "formul": "*Whether* + özne + fiil + *or* + seçenek + *will depend on* + isim",
+    "kullanim": "*Whether …* kısmı bütün olarak öznedir, fiil tekil olur: *depends / will depend*. *by car, by train* ulaşım aracını verir; *a* ya da *the* almaz.",
+    "zaman": "Tatil ve yolculuk planı yaparken, kararı bir koşula bağlarken kullanılır; resmî ve gündelik dilde geçer.",
+    "hata": "*If we go by car or by train will depend on* denir; cümle başında özne olarak *whether* gerekir. Bir de *by the car* yazılır; ulaşımda artikel yok: *by car*.",
+    "fark": {
+      "kalip": "The price depends on",
+      "metin": "İkisi de *depend on* kullanır. Bu kalıp bir seçimin neye bağlı olduğunu, *The price depends on* ise bir değerin neye göre değiştiğini söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Dışarıda mı içeride mi yiyeceğimiz havaya bağlı.",
+        "en": "Whether we eat inside or outside depends on the weather."
+      },
+      {
+        "tr": "Gelip gelmemesi işine bağlı.",
+        "en": "Whether she comes or not depends on her work."
+      },
+      {
+        "tr": "Otobüsle mi metroyla mı gideceğimiz saate bağlı olacak.",
+        "en": "Whether we take the bus or the metro will depend on the time."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Experts warn that spending too much time in front of screens can have a negative effect on": {
+    "ozet": "“… can have a negative effect on”, “… üzerinde olumsuz bir etkisi olabilir” demektir; bir riski anlatır.",
+    "anlam": "“Uzmanlar ekran başında çok fazla zaman geçirmenin … üzerinde olumsuz bir etkisi olabileceği konusunda uyarıyor” anlamındadır. *have an effect on* bir şeyi etkilemektir.",
+    "formul": "*-ing* özne + *can have a negative effect on* + isim",
+    "kullanim": "*effect* isimdir, *on* edatıyla kullanılır. *spending too much time…* gibi *-ing* yapısı cümlenin öznesi olabilir ve tekil fiil alır. *warn that* bir tehlikeye dikkat çeker.",
+    "zaman": "Sağlık ve teknoloji haberlerinde, akademik yazılarda ve sınav kompozisyonlarında bir riski tarafsız anlatırken kullanılır.",
+    "hata": "*have a negative affect on* denir; isim *effect*'tir. Bir de *effect to children* yazılır; edat *on*. Bir de *Spend too much time… can* diye özne yalın fiille kurulur; *-ing* gerekir.",
+    "fark": {
+      "kalip": "The decision to close the factory will seriously affect",
+      "metin": "*have an effect on* isim yapısıdır ve *positive / negative* ile nitelenebilir. *affect* ise fiildir ve nesneyi doğrudan alır."
+    },
+    "alistirma": [
+      {
+        "tr": "Gürültünün uyku üzerinde olumsuz bir etkisi olabilir.",
+        "en": "Noise can have a negative effect on sleep."
+      },
+      {
+        "tr": "Müziğin ruh hâlimiz üzerinde olumlu bir etkisi var.",
+        "en": "Music has a positive effect on our mood."
+      },
+      {
+        "tr": "Geç yatmanın notların üzerinde kötü bir etkisi olabilir.",
+        "en": "Going to bed late can have a bad effect on your grades."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Over the last two years, our small company has benefited a lot from": {
+    "ozet": "“… has benefited a lot from”, “…-den çok faydalandı” demektir; bir kazancı anlatır.",
+    "anlam": "“Son iki yılda küçük şirketimiz …-den çok faydalandı” anlamındadır. *benefit from* bir şeyden yarar sağlamaktır.",
+    "formul": "*Over the last* + süre, özne + *has benefited from* + isim",
+    "kullanim": "*Over the last two years* gibi bugüne uzanan süreler *present perfect* ister: *has benefited*. *benefit* isim de olur: *the benefits of exercise*. İngiliz yazımında *benefited* ya da *benefitted*.",
+    "zaman": "İş raporlarında, şirket sunumlarında ve bir değişikliğin olumlu sonuçlarını anlatırken kullanılır.",
+    "hata": "Türkçedeki “-den” doğru çevrilir ama *benefited of* gibi yanlış edat kullanılır; doğrusu *from*. Bir de *Over the last two years, our company benefited* yazılır; bugüne uzanan süre için *has benefited*.",
+    "fark": {
+      "kalip": "The decision to close the factory will seriously affect",
+      "metin": "*benefit from* olumlu bir kazancı anlatır. *affect* ise olumlu ya da olumsuz her türlü etkiyi."
+    },
+    "alistirma": [
+      {
+        "tr": "Son üç yılda turizmden çok faydalandık.",
+        "en": "Over the last three years, we have benefited a lot from tourism."
+      },
+      {
+        "tr": "Öğrenciler yeni kütüphaneden faydalanıyor.",
+        "en": "Students benefit from the new library."
+      },
+      {
+        "tr": "Tavsiyelerinden çok faydalandım.",
+        "en": "I have benefited a lot from your advice."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "In my opinion, the state should provide every family with": {
+    "ozet": "“The state should provide every family with”, “devlet her aileye … sağlamalı” demektir; bir görüş bildirir.",
+    "anlam": "“Bence devlet her aileye … sağlamalı” anlamındadır. *provide someone with something* birine bir şey sağlamaktır.",
+    "formul": "*provide* + kişi + *with* + isim",
+    "kullanim": "İki yapı vardır: *provide someone with something* ya da *provide something for / to someone*. *In my opinion* kişisel görüşü açıkça belirtir. *should* öneri ve beklenti anlatır.",
+    "zaman": "Tartışma kompozisyonlarında, toplumsal konularda görüş bildirirken ve münazaralarda kullanılır.",
+    "hata": "*provide every family free healthcare* denir; kişiden sonra *with* gerekir. Bir de *In my opinion, I think* yazılır; ikisi aynı anlamdadır, biri yeter.",
+    "fark": {
+      "kalip": "From my point of view, the biggest problem in this city is",
+      "metin": "*In my opinion* bir görüş bildirir. *From my point of view* ise kendi konumundan bakıldığını vurgular; ikisi de görüş açıklar."
+    },
+    "alistirma": [
+      {
+        "tr": "Okul her öğrenciye bir tablet sağlamalı.",
+        "en": "The school should provide every student with a tablet."
+      },
+      {
+        "tr": "Otel bize havlu sağladı.",
+        "en": "The hotel provided us with towels."
+      },
+      {
+        "tr": "Bence şirket çalışanlara öğle yemeği sağlamalı.",
+        "en": "In my opinion, the company should provide workers with lunch."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Whatever you decide to do with your life in the future, I will always": {
+    "ozet": "“Whatever you decide to do, I will always”, “ne yapmaya karar verirsen ver her zaman …” demektir.",
+    "anlam": "“Gelecekte hayatınla ne yapmaya karar verirsen ver her zaman …” anlamındadır. *Whatever* her türlü seçimi kapsar ve sözün değişmeyeceğini vurgular.",
+    "formul": "*Whatever you decide to do,* + *I will always* + fiilin yalın hâli",
+    "kullanim": "*Whatever* kısmı geniş zamandadır (*decide*), *will* almaz. *always* *will* ile fiil arasına girer: *I will always support you*.",
+    "zaman": "Ebeveynlerin çocuklarına, arkadaşların birbirine destek sözü verirken ve duygusal konuşmalarda kullanılır.",
+    "hata": "*Whatever you will decide* denir; bu kısımda *will* gerekmez. Bir de *I will support always you* yazılır; *always* fiilden önce gelir.",
+    "fark": {
+      "kalip": "Whatever happens",
+      "metin": "*Whatever you decide* karşındakinin seçimine vurgu yapar. *Whatever happens* ise olabilecek her olayı kapsar."
+    },
+    "alistirma": [
+      {
+        "tr": "Ne karar verirsen ver, seni her zaman seveceğim.",
+        "en": "Whatever you decide, I will always love you."
+      },
+      {
+        "tr": "Ne iş yaparsan yap, her zaman yanında olacağız.",
+        "en": "Whatever job you do, we will always be there for you."
+      },
+      {
+        "tr": "Ne okumaya karar verirsen ver, seni destekleyeceğiz.",
+        "en": "Whatever you decide to study, we will support you."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Even if they offered me twice the salary, I would never": {
+    "ozet": "“Even if they offered me…, I would never”, “… teklif etseler bile asla …-mezdim” demektir.",
+    "anlam": "“Bana iki katı maaş teklif etseler bile asla …-mezdim” anlamındadır. *Even if* + geçmiş zaman hayalî bir koşulun bile sonucu değiştirmeyeceğini söyler.",
+    "formul": "*Even if* + özne + geçmiş zaman, *I would never* + fiilin yalın hâli",
+    "kullanim": "İkinci tip koşulun *even if* hâlidir: *if* kısmı geçmiş, sonuç *would*. *twice the salary* “iki katı maaş” demektir; *twice* artikelden önce gelir.",
+    "zaman": "Kararlılığını, değerlerini ve bir teklifi kesinlikle reddettiğini vurgularken kullanılır.",
+    "hata": "*Even if they would offer me* denir; *if* kısmında *would* kullanılmaz. Bir de *the twice salary* yazılır; doğrusu *twice the salary*.",
+    "fark": {
+      "kalip": "Even though I was tired",
+      "metin": "*Even if* hayalî ya da olası bir koşuldur: teklif etseler bile. *Even though* ise gerçek bir durumdur: yorgun olmama rağmen."
+    },
+    "alistirma": [
+      {
+        "tr": "Bana bir milyon verseler bile evimi satmazdım.",
+        "en": "Even if they gave me a million, I wouldn't sell my house."
+      },
+      {
+        "tr": "Yağmur yağsa bile maçı kaçırmazdım.",
+        "en": "Even if it rained, I wouldn't miss the match."
+      },
+      {
+        "tr": "Bana iki katı maaş teklif etseler bile o şirkete geçmezdim.",
+        "en": "Even if they offered me twice the salary, I wouldn't join that company."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "To be perfectly honest with you, I don't think it's worth": {
+    "ozet": "“To be honest, I don't think it's worth”, “dürüst olmak gerekirse bence …-e değmez” demektir.",
+    "anlam": "“Sana tamamen dürüst olmak gerekirse bence …-e değmez” anlamındadır. *To be honest* açık bir görüşten önce yumuşatma yapar; *worth* değmek demektir.",
+    "formul": "*To be perfectly honest (with you),* + *I don't think it's worth* + isim / fiil*-ing*",
+    "kullanim": "*worth* arkasından isim ya da *-ing* alır: *worth the money*, *worth waiting*. Olumsuz görüşte İngilizce *think*'i olumsuz yapar: *I don't think it's worth* (*I think it isn't worth* değil).",
+    "zaman": "Birine samimi ama olumsuz bir fikir verirken, alışveriş ve yatırım kararlarında tavsiye verirken kullanılır.",
+    "hata": "*I think it's not worth* denir; duyulur ama *I don't think it's worth* çok daha doğal. Bir de *worth to try* yazılır; *worth trying* doğru.",
+    "fark": {
+      "kalip": "This book is worth",
+      "metin": "*This book is worth reading* olumlu bir değerlendirmedir. *To be honest, I don't think it's worth* ise kibar ama olumsuz bir görüştür."
+    },
+    "alistirma": [
+      {
+        "tr": "Dürüst olmak gerekirse bence beklemeye değmez.",
+        "en": "To be honest, I don't think it's worth waiting."
+      },
+      {
+        "tr": "Açıkçası bence bu yolculuk uzun sürüşe değmez.",
+        "en": "Honestly, I don't think the trip is worth the long drive."
+      },
+      {
+        "tr": "Dürüst olmak gerekirse bence onu tamir etmeye değmez.",
+        "en": "To be perfectly honest, I don't think it's worth repairing."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I have known him for over twenty years, so I can tell you that he is": {
+    "ozet": "“I have known him for …”, “onu …-dır tanıyorum” demektir; uzun bir tanışıklığa dayanarak kefil olur.",
+    "anlam": "“Onu yirmi yıldan fazladır tanıyorum, o yüzden sana onun … olduğunu söyleyebilirim” anlamındadır. *have known* + *for* geçmişte başlayıp süren bir tanışıklığı anlatır.",
+    "formul": "*I have known* + kişi + *for* + süre, *so I can tell you that* + cümle",
+    "kullanim": "*know* süreklilik bildiren bir fiil olduğu için *-ing* almaz: *I have known*, *I have been knowing* değil. Süre *for* ile, başlangıç *since* ile verilir: *since 2005*.",
+    "zaman": "Birine referans verirken, bir arkadaşının karakterine kefil olurken ve tavsiye mektuplarında kullanılır.",
+    "hata": "Türkçedeki şimdiki zaman yüzünden *I know him for twenty years* denir; doğrusu *I have known him for twenty years*. Bir de *since twenty years* yazılır; süre için *for*.",
+    "fark": {
+      "kalip": "I have been waiting for",
+      "metin": "*I have known* durum bildiren bir fiille kurulur ve *-ing* almaz. Süren bir eylem için *I have been waiting for an hour* gibi *-ing* kullanılır."
+    },
+    "alistirma": [
+      {
+        "tr": "Onu çocukluğumuzdan beri tanıyorum.",
+        "en": "I have known her since we were children."
+      },
+      {
+        "tr": "Onu on yıldır tanıyorum, çok çalışkandır.",
+        "en": "I have known him for ten years, and he is very hard-working."
+      },
+      {
+        "tr": "Birbirimizi ne kadar zamandır tanıyoruz?",
+        "en": "How long have we known each other?"
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I am writing to inform you that your application for the position has been": {
+    "ozet": "“I am writing to inform you that”, “… bildirmek için yazıyorum” demektir; resmî bir mektubun girişidir.",
+    "anlam": "“Pozisyon için yaptığınız başvurunun …-ildiğini bildirmek için yazıyorum” anlamındadır. *I am writing to inform you* resmî yazışmada amacı baştan söyler.",
+    "formul": "*I am writing to inform you that* + özne + *has been* + fiilin üçüncü hâli",
+    "kullanim": "Resmî mektupta şimdiki zaman (*I am writing*) yaygındır. Sonuç genelde edilgen *present perfect* ile verilir: *has been accepted*. Benzer girişler: *I am writing to ask…*, *to apply for…*",
+    "zaman": "İş başvurusu cevaplarında, resmî kurum yazışmalarında ve IELTS General Training mektup görevinde kullanılır.",
+    "hata": "*I write to inform you* denir; resmî mektupta *I am writing* kalıplaşmıştır. Bir de *your application has accepted* yazılır; başvuru kabul edilir: *has been accepted*.",
+    "fark": {
+      "kalip": "Don't worry, all the documents for the meeting have already been",
+      "metin": "İkisi de *have/has been* + üçüncü hâl kullanır. Bu kalıp resmî bir mektup girişidir; öbürü gündelik bir bilgilendirmedir."
+    },
+    "alistirma": [
+      {
+        "tr": "Siparişinizin gönderildiğini bildirmek için yazıyorum.",
+        "en": "I am writing to inform you that your order has been sent."
+      },
+      {
+        "tr": "Toplantının ertelendiğini bildirmek için yazıyorum.",
+        "en": "I am writing to inform you that the meeting has been postponed."
+      },
+      {
+        "tr": "Bursunuzun onaylandığını bildirmek için yazıyorum.",
+        "en": "I am writing to inform you that your scholarship has been approved."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Before tomorrow's meeting, could you please send me the latest version of the": {
+    "ozet": "“Could you send me the latest version of”, “… son hâlini gönderir misiniz?” demektir.",
+    "anlam": "“Yarınki toplantıdan önce bana …-in son hâlini gönderebilir misiniz lütfen?” anlamındadır. *the latest version* bir belgenin en güncel hâlidir.",
+    "formul": "*Could you please send me* + *the latest version of the* + isim?",
+    "kullanim": "*Could you please…?* kibar bir istektir; *please* *you*'dan sonra gelir. *send* iki nesne alır: *send me the file* ya da *send the file to me*. *tomorrow's meeting* iyelik *'s* ile kurulur.",
+    "zaman": "İş e-postalarında, ekip yazışmalarında ve toplantı hazırlıklarında belge isterken kullanılır.",
+    "hata": "*Could you send to me the report* denir; iki nesneli yapıda *send me the report* ya da *send the report to me* doğru. Bir de *the last version* yazılır; en güncel için *latest*.",
+    "fark": {
+      "kalip": "Could you",
+      "metin": "*Could you…?* her türlü kibar istek için kullanılır. Bu kalıp ise bir belgenin en güncel hâlini istemeye özeldir."
+    },
+    "alistirma": [
+      {
+        "tr": "Bana sunumun son hâlini gönderebilir misin?",
+        "en": "Could you send me the latest version of the presentation?"
+      },
+      {
+        "tr": "Cumadan önce bana bütçenin son hâlini gönderebilir misiniz lütfen?",
+        "en": "Could you please send me the latest version of the budget before Friday?"
+      },
+      {
+        "tr": "Uygulamanın son sürümünü indirdim.",
+        "en": "I downloaded the latest version of the app."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "We need to come up with a better solution before": {
+    "ozet": "“We need to come up with”, “… bulmamız gerekiyor” demektir; yeni bir fikir ya da çözüm üretmeyi anlatır.",
+    "anlam": "“…-den önce daha iyi bir çözüm bulmamız gerekiyor” anlamındadır. *come up with* bir fikir, plan ya da çözüm üretmektir.",
+    "formul": "*We need to come up with* + isim + *before* + zaman / cümle",
+    "kullanim": "*come up with* üç parçalı bir deyimdir; nesne sona gelir: *come up with an idea*. *before*'dan sonra cümle gelirse geniş zaman kullanılır: *before the boss arrives*.",
+    "zaman": "İş toplantılarında, proje planlamasında ve beyin fırtınasında kullanılır.",
+    "hata": "“Çözüm bulmak” yüzünden *find a solution* de doğrudur, ama yeni fikir üretmek için *come up with* daha doğal. Bir de *before the boss will arrive* yazılır; *will* gerekmez.",
+    "fark": {
+      "kalip": "I can't figure out",
+      "metin": "*come up with* yeni bir fikir üretmektir. *figure out* ise var olan bir sorunu anlamak ya da çözmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Yeni bir isim bulmamız gerekiyor.",
+        "en": "We need to come up with a new name."
+      },
+      {
+        "tr": "Harika bir fikir buldu.",
+        "en": "She came up with a great idea."
+      },
+      {
+        "tr": "Müşteri aramadan önce bir plan bulmamız gerekiyor.",
+        "en": "We need to come up with a plan before the client calls."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "According to the new rules, it is essential that every employee": {
+    "ozet": "“It is essential that every employee”, “her çalışanın … şart” demektir; resmî bir zorunluluğu anlatır.",
+    "anlam": "“Yeni kurallara göre her çalışanın …-mesi şart” anlamındadır. *It is essential that* bir şeyin mutlaka yapılması gerektiğini resmî dille söyler.",
+    "formul": "*According to* + kaynak, *it is essential that* + özne + fiil",
+    "kullanim": "Amerikan İngilizcesinde ve resmî dilde *that*'ten sonra yalın fiil (*subjunctive*) gelir: *that every employee attend*. İngiliz İngilizcesinde *attends* ya da *should attend* de kullanılır. *According to* bilginin kaynağını verir.",
+    "zaman": "Şirket yönetmeliklerinde, resmî duyurularda ve akademik yazılarda bir kuralı vurgularken kullanılır.",
+    "hata": "*According to me* denir; kendi görüşün için *In my opinion* gerekir, *according to* başka bir kaynak içindir. Bir de *it is essential to every employee attend* yazılır; yapı *that* ile kurulur.",
+    "fark": {
+      "kalip": "At work we are not allowed to",
+      "metin": "*It is essential that* yapılması zorunlu bir şeyi söyler. *We are not allowed to* ise yasak olanı."
+    },
+    "alistirma": [
+      {
+        "tr": "Her öğrencinin kimlik kartı taşıması şart.",
+        "en": "It is essential that every student carries an ID card."
+      },
+      {
+        "tr": "Hava durumuna göre yarın kar yağacak.",
+        "en": "According to the weather forecast, it will snow tomorrow."
+      },
+      {
+        "tr": "Yeni kurallara göre her ziyaretçinin kayıt olması şart.",
+        "en": "According to the new rules, it is essential that every visitor signs in."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "After a long discussion, we realized that the main reason why we lost the contract was": {
+    "ozet": "“The main reason why … was”, “…-in asıl nedeni … idi” demektir; bir sonucun sebebini açıklar.",
+    "anlam": "“Uzun bir tartışmadan sonra sözleşmeyi kaybetmemizin asıl nedeninin … olduğunu fark ettik” anlamındadır. *the reason why* + cümle bir olayın sebebini tanımlar.",
+    "formul": "*the main reason why* + özne + fiil + *was* + isim",
+    "kullanim": "*the reason why* yerine *the reason that* ya da yalnız *the reason* da kullanılır. Cümlenin asıl fiili *was*'dır: *The reason why we lost was the price*.",
+    "zaman": "İş değerlendirmelerinde, bir başarısızlığın analizinde ve kompozisyonlarda sebep-sonuç anlatırken kullanılır.",
+    "hata": "*The reason why we lost was because of the price* denir; *reason* zaten sebep demektir, *because* gereksiz. Doğrusu *was the price*. Bir de *the reason of* yazılır; doğrusu *the reason for*.",
+    "fark": {
+      "kalip": "Due to the heavy rain last night, many",
+      "metin": "*the main reason why … was* sebebi sona bırakıp vurgular. *Due to* ise sebebi başta isimle verir."
+    },
+    "alistirma": [
+      {
+        "tr": "Geç kalmamın asıl nedeni trafikti.",
+        "en": "The main reason why I was late was the traffic."
+      },
+      {
+        "tr": "Bu kadar sessiz olmasının sebebi bu.",
+        "en": "That's the reason why she is so quiet."
+      },
+      {
+        "tr": "Taşınmamızın asıl nedeni kiraydı.",
+        "en": "The main reason why we moved was the rent."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "If our sales keep falling like this, we will have no choice but to": {
+    "ozet": "“We will have no choice but to”, “…-mekten başka seçeneğimiz kalmayacak” demektir; zorunlu bir adımı anlatır.",
+    "anlam": "“Satışlarımız böyle düşmeye devam ederse …-mekten başka seçeneğimiz kalmayacak” anlamındadır. *have no choice but to* tek bir yol kaldığını söyler.",
+    "formul": "*If* + özne + *keep* + fiil*-ing*, *we will have no choice but to* + fiil",
+    "kullanim": "*no choice but to* + yalın fiil kullanılır. *keep -ing* bir şeyin sürmesini anlatır: *keep falling*. Birinci tip koşulda *if* kısmı geniş zamandır.",
+    "zaman": "İş kararlarını, zor durumları ve istemeden atılacak adımları açıklarken kullanılır; biraz resmî bir tondur.",
+    "hata": "*no choice but cutting costs* denir; *but to* + yalın fiil gerekir. Bir de *If our sales will keep falling* yazılır; koşul kısmında *will* kullanılmaz.",
+    "fark": {
+      "kalip": "You had better",
+      "metin": "*have no choice but to* başka yol kalmadığını söyler. *You had better* ise birine bir tavsiye ve uyarı verir."
+    },
+    "alistirma": [
+      {
+        "tr": "Otobüs gelmezse yürümekten başka seçeneğimiz kalmayacak.",
+        "en": "If the bus doesn't come, we will have no choice but to walk."
+      },
+      {
+        "tr": "Fiyatlar artmaya devam ederse evi satmaktan başka seçeneğimiz kalmayacak.",
+        "en": "If prices keep rising, we will have no choice but to sell the house."
+      },
+      {
+        "tr": "Beklemekten başka seçeneğimiz yoktu.",
+        "en": "We had no choice but to wait."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "In order to meet the deadline, the whole team had to": {
+    "ozet": "“In order to meet the deadline, … had to”, “son tarihe yetişmek için … zorunda kaldı” demektir.",
+    "anlam": "“Son teslim tarihine yetişmek için bütün ekip …-mek zorunda kaldı” anlamındadır. *meet the deadline* bir işi son tarihte bitirmektir; *had to* geçmişteki zorunluluktur.",
+    "formul": "*In order to meet the deadline,* + özne + *had to* + fiilin yalın hâli",
+    "kullanim": "*meet* burada “karşılamak, yetişmek” demektir: *meet a deadline, meet a target*. Yetişemezsen *miss the deadline* denir. *must*'ın geçmişi *had to*'dur.",
+    "zaman": "İş yerinde yoğun dönemleri, proje teslimlerini ve fazla mesaiyi anlatırken kullanılır.",
+    "hata": "“Son tarihe yetişmek” yüzünden *catch the deadline* denir; doğrusu *meet the deadline*. Bir de *the whole team must work* yazılır; geçmişte *had to*.",
+    "fark": {
+      "kalip": "I went to London in order to",
+      "metin": "İkisi de *in order to* ile amaç bildirir. Bu kalıp bir zorunluluğun amacını, öbürü bir yolculuğun amacını anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Son tarihe yetişmek için hafta sonu çalışmak zorunda kaldım.",
+        "en": "In order to meet the deadline, I had to work at the weekend."
+      },
+      {
+        "tr": "Son tarihi kaçırdık.",
+        "en": "We missed the deadline."
+      },
+      {
+        "tr": "Siparişi yetiştirmek için bütün ekip gece kalmak zorunda kaldı.",
+        "en": "To finish the order, the whole team had to stay late."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "As far as I know, the conference that was planned for next week has been": {
+    "ozet": "“As far as I know, … has been”, “bildiğim kadarıyla … -ildi” demektir; emin olmadan bilgi verir.",
+    "anlam": "“Bildiğim kadarıyla gelecek hafta için planlanan konferans …-ildi” anlamındadır. *As far as I know* bilginin kesin olmadığını, kendi bildiğinle sınırlı olduğunu söyler.",
+    "formul": "*As far as I know,* + özne + *has been* + fiilin üçüncü hâli",
+    "kullanim": "*As far as I know* cümle başında virgülle ayrılır. *that was planned* konferansı tanımlar. Sonuç edilgen *present perfect*'tir: *has been postponed*.",
+    "zaman": "Duyulan bir bilgiyi aktarırken, emin olmadığın bir konuda yanıt verirken ve iş sohbetlerinde kullanılır.",
+    "hata": "*As far as I know it* denir; *it* gereksiz. Bir de *As long as I know* yazılır; *as long as* şart bildirir, bilgi sınırı için *as far as*.",
+    "fark": {
+      "kalip": "It's hard to say for sure, but I would guess that",
+      "metin": "*As far as I know* bildiğin bir bilgiyi çekinceyle verir. *I would guess that* ise bir tahmini söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Bildiğim kadarıyla dükkan pazar günleri kapalı.",
+        "en": "As far as I know, the shop is closed on Sundays."
+      },
+      {
+        "tr": "Bildiğim kadarıyla maç iptal edildi.",
+        "en": "As far as I know, the match has been cancelled."
+      },
+      {
+        "tr": "Bildiğim kadarıyla henüz kimse aramadı.",
+        "en": "As far as I know, nobody has called yet."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "From my point of view, the biggest problem in this city is": {
+    "ozet": "“From my point of view, the biggest problem … is”, “bana göre en büyük sorun …” demektir.",
+    "anlam": "“Bana göre bu şehirdeki en büyük sorun …” anlamındadır. *From my point of view* bir görüşün kişisel bakış açısından geldiğini söyler.",
+    "formul": "*From my point of view,* + *the biggest problem in* + yer + *is* + isim",
+    "kullanim": "*the biggest* en üstünlük derecesidir; *the* ile kullanılır. *From my point of view* yerine *In my view*, *In my opinion* da olur. Sorunun sebebi *because* ile eklenebilir.",
+    "zaman": "Tartışmalarda, şehir ve toplum konularında görüş bildirirken ve IELTS/TOEFL konuşma sorularında kullanılır.",
+    "hata": "*According to my point of view* denir; doğal değil, *From my point of view* doğru. Bir de *the most big problem* yazılır; doğrusu *the biggest*.",
+    "fark": {
+      "kalip": "In my opinion, the state should provide every family with",
+      "metin": "*From my point of view* bakış açısını vurgular. *In my opinion* daha genel ve yaygın bir görüş bildirme yoludur."
+    },
+    "alistirma": [
+      {
+        "tr": "Bana göre bu okuldaki en büyük sorun kalabalık sınıflar.",
+        "en": "From my point of view, the biggest problem in this school is crowded classes."
+      },
+      {
+        "tr": "Bana göre bu planın bir eksiği yok.",
+        "en": "From my point of view, this plan has no weaknesses."
+      },
+      {
+        "tr": "Bana göre bu mahalledeki en büyük sorun park yeri.",
+        "en": "From my point of view, the biggest problem in this area is parking."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The thing that surprised me most about living abroad was": {
+    "ozet": "“The thing that surprised me most was”, “beni en çok şaşırtan şey … oldu” demektir; bir izlenimi vurgular.",
+    "anlam": "“Yurt dışında yaşamakla ilgili beni en çok şaşırtan şey …-di” anlamındadır. *The thing that* + cümle bir bilgiyi öne çıkarıp sona saklar.",
+    "formul": "*The thing that surprised me most about* + isim / fiil*-ing* + *was* + isim",
+    "kullanim": "*most* fiilden sonra gelir: *surprised me most*. *about*'tan sonra *-ing* gelir: *about living abroad*. Aynı yapıyı *What surprised me most was…* da verir.",
+    "zaman": "Yurt dışı deneyimlerini, yeni bir işi ya da şehri anlatırken ve konuşma sınavlarında deneyim sorularına cevap verirken kullanılır.",
+    "hata": "*The thing that surprised me the most it was* denir; *it* gereksiz. Bir de *surprised most me* yazılır; *most* nesneden sonra gelir.",
+    "fark": {
+      "kalip": "What I like most about my job is",
+      "metin": "İkisi de bir bilgiyi sona saklayıp vurgular. *The thing that surprised me* bir şaşkınlığı, *What I like most* bir beğeniyi anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Japonya'da beni en çok şaşırtan şey temizlikti.",
+        "en": "The thing that surprised me most in Japan was how clean it was."
+      },
+      {
+        "tr": "Yeni işimle ilgili beni en çok şaşırtan şey kısa toplantılardı.",
+        "en": "The thing that surprised me most about my new job was the short meetings."
+      },
+      {
+        "tr": "Beni en çok şaşırtan şey insanların nezaketiydi.",
+        "en": "What surprised me most was how polite people were."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I see what you mean, but I still believe that": {
+    "ozet": "“I see what you mean, but I still believe”, “anlıyorum ama hâlâ … inanıyorum” demektir.",
+    "anlam": "“Ne demek istediğini anlıyorum ama hâlâ …-e inanıyorum” anlamındadır. Karşındakini anladığını gösterip kendi görüşünü kibarca korur.",
+    "formul": "*I see what you mean, but I still believe that* + cümle",
+    "kullanim": "*I see what you mean* “anlıyorum” demektir, “görüyorum” değil. *still* görüşün değişmediğini vurgular ve fiilden önce gelir. Benzer ifade: *I understand, but…*",
+    "zaman": "Tartışmalarda, iş toplantılarında ve münazaralarda karşı görüşe saygı gösterip itiraz ederken kullanılır.",
+    "hata": "*I see what do you mean* denir; dolaylı soruda düz sıra gerekir: *what you mean*. Bir de *I still believe in that* yazılır; cümle gelirken *believe that*.",
+    "fark": {
+      "kalip": "I completely agree with you that before making a final decision we should",
+      "metin": "*I see what you mean, but…* kibarca itiraz eder. *I completely agree with you* ise tam katılımı söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Ne demek istediğini anlıyorum ama hâlâ çok pahalı olduğunu düşünüyorum.",
+        "en": "I see what you mean, but I still think it's too expensive."
+      },
+      {
+        "tr": "Anlıyorum ama hâlâ beklememiz gerektiğine inanıyorum.",
+        "en": "I understand, but I still believe that we should wait."
+      },
+      {
+        "tr": "Ne demek istediğini anlıyorum ama o fikre katılmıyorum.",
+        "en": "I see what you mean, but I don't agree with that idea."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "It's hard to say for sure, but I would guess that": {
+    "ozet": "“It's hard to say for sure, but I would guess that”, “kesin söylemek zor ama tahminimce …” demektir.",
+    "anlam": "“Kesin bir şey söylemek zor ama tahminimce …” anlamındadır. Emin olmadığın bir konuda tahminini çekinceyle söyler.",
+    "formul": "*It's hard to say for sure, but I would guess that* + cümle",
+    "kullanim": "*I would guess* *I guess*'ten daha çekingendir. *for sure* “kesin olarak” demektir. Sayı ve yaş tahmininde *about* ya da *around* eklenir: *about forty*.",
+    "zaman": "Bir fiyatı, yaşı, süreyi ya da sonucu tahmin ederken ve konuşma sınavlarında belirsiz sorulara cevap verirken kullanılır.",
+    "hata": "*It's difficult to say sure* denir; doğrusu *for sure*. Bir de *I would guess that he will be about forty* yazılır; şimdiki yaş için *he is*.",
+    "fark": {
+      "kalip": "As far as I know, the conference that was planned for next week has been",
+      "metin": "*I would guess that* bir tahmini söyler. *As far as I know* ise bildiğin ama emin olmadığın bir bilgiyi aktarır."
+    },
+    "alistirma": [
+      {
+        "tr": "Kesin söylemek zor ama tahminimce iki saat sürer.",
+        "en": "It's hard to say for sure, but I would guess it takes two hours."
+      },
+      {
+        "tr": "Tahminimce bu ev eski.",
+        "en": "I would guess that this house is old."
+      },
+      {
+        "tr": "Kesin söylemek zor ama tahminimce yüz kişi gelecek.",
+        "en": "It's hard to say, but I would guess about a hundred people will come."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "What really annoys me about some people at work is": {
+    "ozet": "“What really annoys me is”, “beni asıl rahatsız eden şey …” demektir; bir şikâyeti vurgular.",
+    "anlam": "“İş yerindeki bazı insanlarla ilgili beni asıl rahatsız eden şey …” anlamındadır. *What annoys me is* can sıkan şeyi sona bırakarak vurgular.",
+    "formul": "*What really annoys me about* + isim + *is* + isim / fiil*-ing*",
+    "kullanim": "*What* ile başlayan kısım öznedir, fiil tekil olur: *is*. Sonunda isim (*their gossip*) ya da *-ing* (*being late*) gelebilir. *annoy* “sinirlendirmek, rahatsız etmek” demektir.",
+    "zaman": "İş yeri, komşular ya da toplu taşımadaki can sıkıcı davranışlardan yakınırken kullanılır.",
+    "hata": "*What really annoys me it is* denir; *it* gereksiz. Bir de *What really annoying me is* yazılır; fiil çekimli olmalı: *annoys*.",
+    "fark": {
+      "kalip": "I can't stand",
+      "metin": "*What really annoys me is…* can sıkan şeyi vurgulayarak anlatır. *I can't stand* ise doğrudan ve güçlü bir tahammülsüzlük bildirir."
+    },
+    "alistirma": [
+      {
+        "tr": "Beni asıl rahatsız eden şey geç kalmaları.",
+        "en": "What really annoys me is when people are late."
+      },
+      {
+        "tr": "Bu şehirde beni asıl rahatsız eden şey korna sesleri.",
+        "en": "What really annoys me about this city is the noise of car horns."
+      },
+      {
+        "tr": "Beni asıl rahatsız eden şey yalan söylemesi.",
+        "en": "What really annoys me is that he lies."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The more I think about your offer, the more": {
+    "ozet": "“The more I think about…, the more”, “… ne kadar düşünürsem o kadar …” demektir; artan bir duyguyu anlatır.",
+    "anlam": "“Teklifini ne kadar çok düşünürsem o kadar çok …” anlamındadır. *The more … the more* iki şeyin birlikte arttığını söyler.",
+    "formul": "*The more I think about* + isim, *the more* + özne + fiil",
+    "kullanim": "İkinci kısım *the more* + cümle (*the more I like it*) ya da *the* + karşılaştırma sıfatı (*the better it sounds*) olabilir. İki kısım da *the* ile başlar.",
+    "zaman": "Bir teklifi, kararı ya da fikri değerlendirirken duyguların nasıl değiştiğini anlatırken kullanılır.",
+    "hata": "*More I think, more I like it* denir; iki kısımda da *the* şart. Bir de *the more I like it more* yazılır; *the more* başa gelir.",
+    "fark": {
+      "kalip": "The more you practise the",
+      "metin": "İki kalıp aynı yapıdadır. *The more you practise* genel bir kuralı, *The more I think about your offer* kişisel bir duygunun değişimini anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu şehri ne kadar çok görürsem o kadar çok seviyorum.",
+        "en": "The more I see this city, the more I love it."
+      },
+      {
+        "tr": "Planını ne kadar düşünürsem o kadar mantıklı geliyor.",
+        "en": "The more I think about your plan, the more sense it makes."
+      },
+      {
+        "tr": "Ne kadar çok beklersek o kadar gerginleşiyorum.",
+        "en": "The longer we wait, the more nervous I get."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I completely agree with you that before making a final decision we should": {
+    "ozet": "“I completely agree with you that we should”, “…-memiz gerektiğine tamamen katılıyorum” demektir.",
+    "anlam": "“Son bir karar vermeden önce …-memiz gerektiği konusunda sana tamamen katılıyorum” anlamındadır. *agree with someone that* birinin görüşüne katıldığını söyler.",
+    "formul": "*I completely agree with you that* + *before -ing* + *we should* + fiil",
+    "kullanim": "*agree with* + kişi, *agree on / about* + konu kullanılır. *before*'dan sonra fiil gelirse *-ing* olur: *before making*. *completely* katılımı güçlendirir.",
+    "zaman": "Toplantılarda, tartışmalarda ve ortak karar verirken bir öneriye destek olurken kullanılır.",
+    "hata": "Türkçedeki “katılıyorum” yüzünden *I am agree with you* denir; *agree* fiildir: *I agree*. Bir de *before make a decision* yazılır; *before making*.",
+    "fark": {
+      "kalip": "I see what you mean, but I still believe that",
+      "metin": "*I completely agree with you* tam katılım bildirir. *I see what you mean, but…* ise anlayış gösterip farklı düşündüğünü söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Karar vermeden önce fiyatları karşılaştırmalıyız, katılıyorum.",
+        "en": "I agree with you that we should compare prices before deciding."
+      },
+      {
+        "tr": "Bu konuda sana tamamen katılıyorum.",
+        "en": "I completely agree with you on this."
+      },
+      {
+        "tr": "Tarih konusunda anlaştık.",
+        "en": "We agreed on the date."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Ever since I was a little child, my parents have always encouraged me to": {
+    "ozet": "“My parents have always encouraged me to”, “ailem beni her zaman …-meye teşvik etti” demektir.",
+    "anlam": "“Küçük bir çocukluğumdan beri ailem beni her zaman …-meye teşvik etti” anlamındadır. *encourage someone to* birini bir şeyi yapmaya özendirmektir.",
+    "formul": "*Ever since* + geçmiş zaman, özne + *have always encouraged* + kişi + *to* + fiil",
+    "kullanim": "*encourage* + kişi + *to* + yalın fiil kullanılır. *Ever since* ile bugüne uzanan süreçte ana cümle *present perfect* olur: *have always encouraged*. Tersi *discourage someone from -ing*'dir.",
+    "zaman": "Kişisel geçmişini, ailenin etkisini anlatırken, özgeçmiş ve motivasyon mektuplarında kullanılır.",
+    "hata": "*encouraged me for reading* denir; doğrusu *encouraged me to read*. Bir de *Ever since I was a child, my parents always encouraged me* yazılır; bugüne uzanan süre için *have always encouraged*.",
+    "fark": {
+      "kalip": "Don't let a few small mistakes discourage you from",
+      "metin": "*encourage to* birini bir şeye özendirmektir. Tersi *discourage from -ing*: birini bir şeyden soğutmak."
+    },
+    "alistirma": [
+      {
+        "tr": "Öğretmenim beni her zaman şarkı söylemeye teşvik etti.",
+        "en": "My teacher has always encouraged me to sing."
+      },
+      {
+        "tr": "Ailem beni spor yapmaya teşvik etti.",
+        "en": "My parents encouraged me to do sports."
+      },
+      {
+        "tr": "Çocuklarımızı soru sormaya teşvik ediyoruz.",
+        "en": "We encourage our children to ask questions."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Don't let a few small mistakes discourage you from": {
+    "ozet": "“Don't let … discourage you from”, “…-in seni …-mekten vazgeçirmesine izin verme” demektir.",
+    "anlam": "“Birkaç küçük hatanın seni …-mekten vazgeçirmesine izin verme” anlamındadır. *discourage someone from -ing* birini bir şeyden soğutmaktır.",
+    "formul": "*Don't let* + isim + *discourage you from* + fiil*-ing*",
+    "kullanim": "*let* + nesne + yalın fiil kullanılır: *let mistakes discourage you*. *discourage from* arkasından *-ing* alır. *a few* “birkaç” demektir, olumlu bir azlık anlatır.",
+    "zaman": "Dil öğrenenlere, öğrencilere ve yeni bir işe başlayanlara moral verirken kullanılır.",
+    "hata": "*Don't let mistakes to discourage you* denir; *let*'ten sonra *to* gelmez. Bir de *discourage you to try* yazılır; doğrusu *discourage you from trying*.",
+    "fark": {
+      "kalip": "Never give up on",
+      "metin": "*Don't let … discourage you* bir engelin seni durdurmasına karşı uyarır. *Never give up on* ise bir hedeften vazgeçmemeyi öğütler."
+    },
+    "alistirma": [
+      {
+        "tr": "Kötü havanın seni yürüyüşten vazgeçirmesine izin verme.",
+        "en": "Don't let the bad weather discourage you from walking."
+      },
+      {
+        "tr": "Fiyatlar beni tatilden soğuttu.",
+        "en": "The prices discouraged me from going on holiday."
+      },
+      {
+        "tr": "Bir kötü notun seni okumaktan vazgeçirmesine izin verme.",
+        "en": "Don't let one bad grade discourage you from studying."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I know you are very busy these days, but I would really appreciate it if you could": {
+    "ozet": "“I would really appreciate it if you could”, “… -ebilirsen çok memnun olurum” demektir; çok kibar bir ricadır.",
+    "anlam": "“Bu günlerde çok meşgul olduğunu biliyorum ama …-ebilirsen çok memnun olurum” anlamındadır. *I would appreciate it if you could* resmî ve kibar bir ricadır.",
+    "formul": "*I would really appreciate it if you could* + fiilin yalın hâli",
+    "kullanim": "*appreciate* nesne ister; bu yüzden *it* gerekir: *appreciate it if…* *could* ricayı yumuşatır. Girişteki *I know you are busy* karşındakinin durumunu kabul eder.",
+    "zaman": "İş e-postalarında, resmî yazışmalarda ve meşgul birinden yardım isterken kullanılır.",
+    "hata": "*I would appreciate if you could* denir; *it* düşmemeli: *appreciate it if*. Bir de *if you can* yazılır; kibar ricada *could* daha uygundur.",
+    "fark": {
+      "kalip": "Could you",
+      "metin": "*Could you…?* kısa ve doğrudan bir ricadır. *I would really appreciate it if you could* daha resmî ve daha kibardır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bana bu akşam yazarsan çok memnun olurum.",
+        "en": "I would really appreciate it if you could text me tonight."
+      },
+      {
+        "tr": "Formu yarına kadar doldurabilirseniz memnun olurum.",
+        "en": "I would appreciate it if you could fill in the form by tomorrow."
+      },
+      {
+        "tr": "Yardımın için çok minnettarım.",
+        "en": "I really appreciate your help."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Oh my goodness, it has been ages since I last": {
+    "ozet": "“It has been ages since I last”, “en son …-eli çok uzun zaman olmuş” demektir; özlem ya da şaşkınlık anlatır.",
+    "anlam": "“Aman Tanrım, en son …-eli çok uzun zaman olmuş” anlamındadır. *It has been ages since* + geçmiş zaman bir şeyin üzerinden uzun süre geçtiğini söyler.",
+    "formul": "*It has been ages since I last* + fiilin geçmiş hâli",
+    "kullanim": "*since*'ten sonra düz geçmiş gelir: *since I last saw you*. *ages* “çok uzun zaman” demektir, gündeliktir. *last* “en son” anlamında fiilden önce gelir.",
+    "zaman": "Eski bir arkadaşla karşılaşınca, uzun süredir yapmadığın bir şeyi fark ettiğinde ve samimi sohbetlerde kullanılır.",
+    "hata": "*It has been ages since I have seen you* denir; *since*'ten sonra düz geçmiş gerekir: *since I saw you*. Bir de *It is ages* yazılır; İngiliz İngilizcesinde duyulur ama *It has been* daha yaygın.",
+    "fark": {
+      "kalip": "It had been so many years since we last met that at first I didn't recognize",
+      "metin": "*It has been ages since* bugüne göre konuşur. *It had been so many years* ise geçmişteki bir ana göre."
+    },
+    "alistirma": [
+      {
+        "tr": "En son sinemaya gideli çok uzun zaman olmuş.",
+        "en": "It has been ages since I last went to the cinema."
+      },
+      {
+        "tr": "En son seninle konuşalı çok uzun zaman oldu.",
+        "en": "It has been ages since we last talked."
+      },
+      {
+        "tr": "Aman Tanrım, en son kar görmeyeli yıllar oldu.",
+        "en": "Oh my goodness, it has been years since I last saw snow."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "If you happen to see Ali at the party tonight, please": {
+    "ozet": "“If you happen to see …, please”, “… görürsen lütfen …” demektir; tesadüfe bağlı bir rica bildirir.",
+    "anlam": "“Bu akşam partide Ali'yi görürsen lütfen …” anlamındadır. *happen to* + fiil bir şeyin tesadüfen olmasını anlatır.",
+    "formul": "*If you happen to* + fiil, *please* + fiilin yalın hâli",
+    "kullanim": "*happen to* koşulu daha az kesin ve daha kibar yapar. Soru olarak da kullanılır: *Do you happen to know…?* (Acaba biliyor musun?). *say hello to* selam söylemektir.",
+    "zaman": "Arkadaşından bir ricada bulunurken, kibarca bilgi sorarken ve gündelik planlarda kullanılır.",
+    "hata": "*If you will happen to see Ali* denir; koşul kısmında *will* gerekmez. Bir de *say hello for me to him* gibi karışık sıralar kurulur; doğal hâli *say hello to him for me*.",
+    "fark": {
+      "kalip": "Let me know if",
+      "metin": "*If you happen to* tesadüfi bir durumu kibarca varsayar. *Let me know if* ise bir durum olursa haber istemeye odaklanır."
+    },
+    "alistirma": [
+      {
+        "tr": "Markette süt görürsen lütfen bir tane al.",
+        "en": "If you happen to see milk at the shop, please buy some."
+      },
+      {
+        "tr": "Acaba saatin kaç olduğunu biliyor musunuz?",
+        "en": "Do you happen to know what time it is?"
+      },
+      {
+        "tr": "Ayşe'yi görürsen lütfen ona benden selam söyle.",
+        "en": "If you happen to see Ayşe, please say hello to her for me."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "He speaks English so fluently that most people think he": {
+    "ozet": "“He speaks English so fluently that”, “o kadar akıcı İngilizce konuşuyor ki …” demektir.",
+    "anlam": "“O kadar akıcı İngilizce konuşuyor ki çoğu insan onun … olduğunu düşünüyor” anlamındadır. *so* + zarf + *that* bir becerinin derecesini ve sonucunu anlatır.",
+    "formul": "*He speaks English so* + zarf + *that* + sonuç cümlesi",
+    "kullanim": "Fiili niteleyen zarf kullanılır: *fluently, well, fast*. Sıfat *fluent* isimle gelir: *He is fluent in English*. *most people* genel bir çoğunluğu anlatır, *the* almaz.",
+    "zaman": "Birinin dil becerisini, yeteneğini övmek ve bir izlenimi anlatmak için kullanılır.",
+    "hata": "*He speaks so fluent English* denir; fiili niteleyen zarf gerekir: *speaks English so fluently*. Bir de *most of people* yazılır; doğrusu *most people* ya da *most of the people*.",
+    "fark": {
+      "kalip": "I was so tired that",
+      "metin": "İkisi de *so … that* yapısıdır. *so tired* sıfatla bir durumu, *so fluently* zarfla bir eylemin nasıl yapıldığını anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "O kadar iyi yemek yapıyor ki herkes onun aşçı olduğunu düşünüyor.",
+        "en": "She cooks so well that everyone thinks she is a chef."
+      },
+      {
+        "tr": "Akıcı bir şekilde Almanca konuşuyor.",
+        "en": "He speaks German fluently."
+      },
+      {
+        "tr": "O kadar hızlı konuşuyor ki onu anlayamıyorum.",
+        "en": "He speaks so fast that I can't understand him."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "As a five-star hotel, we simply can't afford to put up with this kind of": {
+    "ozet": "“We can't afford to put up with”, “…-e katlanmayı göze alamayız” demektir; kabul edilemez bir durumu reddeder.",
+    "anlam": "“Beş yıldızlı bir otel olarak bu tür bir …-e katlanmayı kesinlikle göze alamayız” anlamındadır. *can't afford to* bir şeyi göze alamamak, *put up with* katlanmaktır.",
+    "formul": "*As a* + rol, *we can't afford to put up with* + *this kind of* + isim",
+    "kullanim": "*can't afford* para için de kullanılır (*can't afford a car*), risk için de (*can't afford to lose*). *put up with* üç parçalı bir deyimdir ve nesne sona gelir. *As a* kimlik ya da rol bildirir.",
+    "zaman": "İş yerinde standartları vurgularken, bir yöneticinin kabul edilemez davranışlara tepki verirken kullanılır.",
+    "hata": "*As a five-star hotel, we can't afford put up with* denir; *afford to* + fiil gerekir. Bir de *put up this behaviour* yazılır; *with* düşmemeli.",
+    "fark": {
+      "kalip": "I can't stand",
+      "metin": "*put up with* bir şeye istemeden katlanmaktır. *I can't stand* ise o şeye hiç dayanamadığını söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu gürültüye nasıl katlanıyorsun?",
+        "en": "How do you put up with this noise?"
+      },
+      {
+        "tr": "Yeni bir araba almayı göze alamayız.",
+        "en": "We can't afford to buy a new car."
+      },
+      {
+        "tr": "Bir öğretmen olarak bu tür bir davranışa katlanamam.",
+        "en": "As a teacher, I can't put up with this kind of behaviour."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "To be honest, after three long years in this company, I am absolutely fed up with": {
+    "ozet": "“I am absolutely fed up with”, “…-den tamamen bıktım” demektir; güçlü bir bıkkınlığı anlatır.",
+    "anlam": "“Açıkçası bu şirkette geçen uzun üç yılın ardından …-den tamamen bıktım” anlamındadır. *fed up with* bir durumdan bıkıp usanmaktır.",
+    "formul": "*I am (absolutely) fed up with* + isim / fiil*-ing*",
+    "kullanim": "*with*'ten sonra isim ya da *-ing* gelir: *fed up with waiting*. *absolutely* bıkkınlığı güçlendirir. Gündelik ve duygusal bir ifadedir.",
+    "zaman": "İş, okul ya da ilişkilerdeki uzun süreli bir sıkıntıyı dile getirirken ve arkadaşlarla dertleşirken kullanılır.",
+    "hata": "*I am fed up of* İngiliz konuşmasında duyulur ama standart olan *fed up with*'tir. Bir de *I fed up with* yazılır; *am* gerekir.",
+    "fark": {
+      "kalip": "I am tired of",
+      "metin": "*fed up with* *tired of*'tan daha güçlü ve daha duygusal bir bıkkınlıktır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu soğuk havadan tamamen bıktım.",
+        "en": "I am absolutely fed up with this cold weather."
+      },
+      {
+        "tr": "Açıkçası her gün aynı yolu kullanmaktan bıktım.",
+        "en": "To be honest, I am fed up with taking the same road every day."
+      },
+      {
+        "tr": "Bahanelerinden bıktık.",
+        "en": "We are fed up with your excuses."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Everything changes so fast these days that it is not easy to keep up with": {
+    "ozet": "“It is not easy to keep up with”, “…-e ayak uydurmak kolay değil” demektir; hızlı değişimi anlatır.",
+    "anlam": "“Bugünlerde her şey o kadar hızlı değişiyor ki …-e ayak uydurmak kolay değil” anlamındadır. *keep up with* bir şeyin hızına yetişmektir.",
+    "formul": "*so fast that it is not easy to keep up with* + isim",
+    "kullanim": "*keep up with* üç parçalı bir deyimdir; nesne sona gelir. Birinin yürüyüşüne ya da sınıfa yetişmek için de kullanılır: *keep up with the class*. *these days* “bugünlerde” demektir.",
+    "zaman": "Teknoloji, moda ve haberlerdeki hızlı değişimden söz ederken ve sınav kompozisyonlarında kullanılır.",
+    "hata": "*keep up the news* denir; *with* düşmemeli (*keep up* tek başına “sürdürmek” demektir). Bir de *it is not easy keeping up* yazılır; *easy to keep up* daha doğal.",
+    "fark": {
+      "kalip": "Let's keep in touch with",
+      "metin": "*keep up with* bir hıza yetişmektir. *keep in touch with* ise biriyle iletişimi sürdürmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Ondan o kadar hızlı yürüyor ki ona yetişemiyorum.",
+        "en": "She walks so fast that I can't keep up with her."
+      },
+      {
+        "tr": "Modaya ayak uydurmak kolay değil.",
+        "en": "It is not easy to keep up with fashion."
+      },
+      {
+        "tr": "Bütün bu e-postalara yetişemiyorum.",
+        "en": "I can't keep up with all these emails."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Before launching the product on the market, we had to carry out": {
+    "ozet": "“We had to carry out”, “… yapmak zorundaydık” demektir; resmî bir işi yürütmeyi anlatır.",
+    "anlam": "“Ürünü piyasaya sürmeden önce … yapmak zorundaydık” anlamındadır. *carry out* bir araştırma, test ya da görevi yürütmek, gerçekleştirmektir.",
+    "formul": "*Before* + fiil*-ing*, *we had to carry out* + isim",
+    "kullanim": "*carry out* resmî bir işle kullanılır: *carry out a survey / a test / an experiment / an order*. *Before*'dan sonra fiil gelirse *-ing* olur: *before launching*. *launch* ürünü piyasaya sürmektir.",
+    "zaman": "İş raporlarında, araştırma yazılarında ve proje sunumlarında yapılan çalışmaları anlatırken kullanılır.",
+    "hata": "“Anket yapmak” yüzünden *make a survey* denir; doğal olanı *carry out / do a survey*. Bir de *before to launch* yazılır; *before launching*.",
+    "fark": {
+      "kalip": "We need to come up with a better solution before",
+      "metin": "*carry out* planlanmış bir işi yürütmektir. *come up with* ise yeni bir fikir ya da çözüm üretmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Bilim insanları bir deney yaptı.",
+        "en": "The scientists carried out an experiment."
+      },
+      {
+        "tr": "Açılıştan önce bir güvenlik kontrolü yapmak zorundaydık.",
+        "en": "Before the opening, we had to carry out a safety check."
+      },
+      {
+        "tr": "Talimatlarını harfiyen uyguladık.",
+        "en": "We carried out your instructions exactly."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "When you meet my parents for the first time tonight, please don't bring up": {
+    "ozet": "“Please don't bring up”, “lütfen … konusunu açma” demektir; hassas bir konudan kaçınmayı ister.",
+    "anlam": "“Bu akşam ailemle ilk kez tanıştığında lütfen … konusunu açma” anlamındadır. *bring up* bir konuyu sohbette açmak, gündeme getirmektir.",
+    "formul": "*please don't bring up* + konu",
+    "kullanim": "*bring up* ayrılabilir bir deyimdir: *bring it up*. Başka bir anlamı “çocuk yetiştirmek”tir: *I was brought up in Izmir*. *When you meet…* kısmı geniş zamanla kurulur.",
+    "zaman": "Aile ziyaretlerinde, iş yemeklerinde ve hassas sohbetlerden önce birini uyarırken kullanılır.",
+    "hata": "*don't bring up it* denir; zamir araya girer: *don't bring it up*. Bir de *When you will meet my parents* yazılır; *when* kısmında *will* gerekmez.",
+    "fark": {
+      "kalip": "Let me know if",
+      "metin": "*bring up* bir konuyu sohbete açmaktır. Bir konuda haberdar edilmek için ise *Let me know if…* kullanılır."
+    },
+    "alistirma": [
+      {
+        "tr": "Toplantıda bu konuyu açmak istemedim.",
+        "en": "I didn't want to bring up this topic in the meeting."
+      },
+      {
+        "tr": "Lütfen onun eski işini açma.",
+        "en": "Please don't bring up her old job."
+      },
+      {
+        "tr": "Büyükannem tarafından yetiştirildim.",
+        "en": "I was brought up by my grandmother."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "I'm really sorry, but after thinking about it carefully, I have to turn down": {
+    "ozet": "“I have to turn down”, “… reddetmek zorundayım” demektir; bir teklifi kibarca geri çevirir.",
+    "anlam": "“Gerçekten üzgünüm ama dikkatlice düşündükten sonra …-i reddetmek zorundayım” anlamındadır. *turn down* bir teklifi, daveti ya da başvuruyu geri çevirmektir.",
+    "formul": "*I'm sorry, but I have to turn down* + teklif / davet",
+    "kullanim": "*turn down* ayrılabilir: *turn it down*. Sesi kısmak anlamı da vardır: *turn down the music*. *after thinking about it* gibi *-ing* yapısı kararın düşünülerek verildiğini gösterir.",
+    "zaman": "Bir iş teklifini, daveti ya da ricayı nazikçe reddederken kullanılır; resmî e-postalarda ve yüz yüze konuşmada yaygındır.",
+    "hata": "*turn down it* denir; zamir araya girer: *turn it down*. Bir de kibarlık için yalnız *No* denir; İngilizcede *I'm sorry, but…* ile yumuşatmak beklenir.",
+    "fark": {
+      "kalip": "I can't make up my mind about",
+      "metin": "*turn down* verilmiş bir kararla reddetmektir. *I can't make up my mind* ise henüz karar veremediğini söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Üzgünüm ama davetini geri çevirmek zorundayım.",
+        "en": "I'm sorry, but I have to turn down your invitation."
+      },
+      {
+        "tr": "İş teklifini neden reddettin?",
+        "en": "Why did you turn down the job offer?"
+      },
+      {
+        "tr": "Müziğin sesini kısar mısın?",
+        "en": "Could you turn the music down?"
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Looking at the latest figures, it is very likely that prices will": {
+    "ozet": "“It is very likely that … will”, “…-mesi çok olası” demektir; verilere dayalı bir tahmin yapar.",
+    "anlam": "“Son rakamlara bakınca fiyatların …-mesi çok olası” anlamındadır. *It is likely that* bir şeyin büyük ihtimalle olacağını söyler.",
+    "formul": "*Looking at* + isim, *it is very likely that* + özne + *will* + fiil",
+    "kullanim": "Aynı anlam özneyle de kurulur: *Prices are likely to rise*. Olasılığı azaltmak için *unlikely* kullanılır. *Looking at…* cümlenin dayanağını verir. *figures* burada “rakamlar” demektir.",
+    "zaman": "Ekonomi haberlerinde, iş raporlarında ve grafik yorumlarken (IELTS Task 1) tahmin yaparken kullanılır.",
+    "hata": "*It is very likely to prices will rise* denir; *that* ya da özneli yapı gerekir: *Prices are likely to rise*. Bir de *likely* zarf sanılıp *It will likely* resmî yazıda aşırı kullanılır.",
+    "fark": {
+      "kalip": "It's hard to say for sure, but I would guess that",
+      "metin": "*It is very likely that* verilere dayanan güçlü bir tahmindir. *I would guess that* ise kişisel ve çekingen bir tahmindir."
+    },
+    "alistirma": [
+      {
+        "tr": "Yarın yağmur yağması çok olası.",
+        "en": "It is very likely that it will rain tomorrow."
+      },
+      {
+        "tr": "Trenin gecikmesi muhtemel.",
+        "en": "The train is likely to be late."
+      },
+      {
+        "tr": "Grafiğe bakınca satışların artması olası.",
+        "en": "Looking at the chart, sales are likely to increase."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Now that I have finally finished university, I intend to": {
+    "ozet": "“Now that …, I intend to”, “artık …-diğime göre …-meyi düşünüyorum” demektir; yeni bir planı anlatır.",
+    "anlam": "“Artık üniversiteyi nihayet bitirdiğime göre …-meyi düşünüyorum” anlamındadır. *Now that* yeni bir durumu sebep olarak verir; *intend to* bir niyeti anlatır.",
+    "formul": "*Now that* + cümle, *I intend to* + fiilin yalın hâli",
+    "kullanim": "*intend to* *plan to*'dan biraz daha resmîdir. *Now that* “-diğine göre, madem” demektir ve cümle alır. *finally* uzun beklenen bir işin bittiğini vurgular.",
+    "zaman": "Mezuniyet, emeklilik ya da yeni bir dönemde gelecek planlarını anlatırken ve motivasyon mektuplarında kullanılır.",
+    "hata": "*I intend traveling* denir; doğrusu *intend to travel*. Bir de *Now I have finished* yazılır; anlam değişir, “madem” için *Now that* gerekir.",
+    "fark": {
+      "kalip": "I am thinking of",
+      "metin": "*I intend to* kararlı ve biraz resmî bir niyettir. *I am thinking of* ise henüz düşünme aşamasındadır."
+    },
+    "alistirma": [
+      {
+        "tr": "Artık emekli olduğuma göre bahçeyle ilgilenmeyi düşünüyorum.",
+        "en": "Now that I have retired, I intend to work in my garden."
+      },
+      {
+        "tr": "Artık yaz geldiğine göre daha çok yüzeceğim.",
+        "en": "Now that summer is here, I intend to swim more."
+      },
+      {
+        "tr": "Yıl sonuna kadar kitabı bitirmeyi planlıyorum.",
+        "en": "I intend to finish the book by the end of the year."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Apart from the high price, there was nothing wrong with the": {
+    "ozet": "“Apart from …, there was nothing wrong with”, “… dışında …-de hiçbir sorun yoktu” demektir.",
+    "anlam": "“Yüksek fiyatı dışında …-de hiçbir sorun yoktu” anlamındadır. *Apart from* bir istisnayı verir; *nothing wrong with* bir şeyin kusursuz olduğunu söyler.",
+    "formul": "*Apart from* + isim, *there was nothing wrong with* + isim",
+    "kullanim": "*Apart from* iki anlamda kullanılır: “hariç” (*except*) ve “ek olarak” (*besides*); bağlamdan anlaşılır. *nothing wrong with* olumlu bir değerlendirmedir: *There's nothing wrong with it*.",
+    "zaman": "Otel, ürün ve hizmet değerlendirmelerinde, yorum yazarken ve şikâyet mektuplarında kullanılır.",
+    "hata": "*Apart from the high price, there wasn't nothing wrong* denir; çift olumsuz yanlış: *there was nothing wrong*. Bir de *Apart of* yazılır; doğrusu *Apart from*.",
+    "fark": {
+      "kalip": "Despite all the problems we faced during the project, we",
+      "metin": "*Apart from* bir istisnayı ayırır. *Despite* ise bir engele rağmen elde edilen sonucu anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Gürültü dışında odada hiçbir sorun yoktu.",
+        "en": "Apart from the noise, there was nothing wrong with the room."
+      },
+      {
+        "tr": "Bu telefonda bir sorun yok.",
+        "en": "There is nothing wrong with this phone."
+      },
+      {
+        "tr": "Ali dışında herkes geldi.",
+        "en": "Apart from Ali, everyone came."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Last winter, the heavy snow prevented us from": {
+    "ozet": "“… prevented us from”, “… -memizi engelledi” demektir; bir engelin sonucunu anlatır.",
+    "anlam": "“Geçen kış yoğun kar …-memizi engelledi” anlamındadır. *prevent someone from -ing* birinin bir şeyi yapmasına engel olmaktır.",
+    "formul": "özne + *prevented* + kişi + *from* + fiil*-ing*",
+    "kullanim": "*from*'dan sonra *-ing* gelir. Benzer yapılar: *stop someone from -ing*, *keep someone from -ing*. *heavy snow / heavy rain* yoğun kar/yağmur için kalıplaşmıştır.",
+    "zaman": "Hava koşullarının, hastalığın ya da bir olayın planları bozduğunu anlatırken kullanılır.",
+    "hata": "*prevented us to leave* denir; doğrusu *prevented us from leaving*. Bir de “yoğun kar” için *strong snow* yazılır; doğal olanı *heavy snow*.",
+    "fark": {
+      "kalip": "Doctors say that regular exercise and a healthy diet can help you prevent",
+      "metin": "*prevent + isim* bir şeyin olmasını önler: *prevent illness*. *prevent someone from -ing* ise birinin bir şey yapmasını engeller."
+    },
+    "alistirma": [
+      {
+        "tr": "Sis uçağın inmesini engelledi.",
+        "en": "The fog prevented the plane from landing."
+      },
+      {
+        "tr": "Hastalığı onu sınava girmekten alıkoydu.",
+        "en": "Her illness prevented her from taking the exam."
+      },
+      {
+        "tr": "Gürültü uyumamı engelledi.",
+        "en": "The noise stopped me from sleeping."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Good morning, I am calling to let you know that your order": {
+    "ozet": "“I am calling to let you know that”, “… bildirmek için arıyorum” demektir; telefonda bilgi verir.",
+    "anlam": "“Günaydın, siparişinizin …-diğini bildirmek için arıyorum” anlamındadır. *I am calling to* telefon açmanın amacını, *let you know* bilgi vermeyi anlatır.",
+    "formul": "*I am calling to let you know that* + cümle",
+    "kullanim": "*let someone know* “haber vermek” demektir; *let* + kişi + yalın fiil. *I am calling to…* telefonda amacı baştan söylemenin kibar yoludur; yazıda karşılığı *I am writing to…*",
+    "zaman": "Müşteri hizmetlerinde, resmî telefon görüşmelerinde ve randevu ya da sipariş bilgisi verirken kullanılır.",
+    "hata": "*I call to let you know* denir; telefondaki amaç için şimdiki zaman kalıplaşmıştır: *I am calling*. Bir de *let you to know* yazılır; *let*'ten sonra *to* gelmez.",
+    "fark": {
+      "kalip": "I am writing to inform you that your application for the position has been",
+      "metin": "*I am calling to let you know* telefonda, *I am writing to inform you* ise resmî yazıda aynı işi görür."
+    },
+    "alistirma": [
+      {
+        "tr": "Randevunuzun değiştiğini bildirmek için arıyorum.",
+        "en": "I am calling to let you know that your appointment has changed."
+      },
+      {
+        "tr": "Vardığında bana haber ver.",
+        "en": "Let me know when you arrive."
+      },
+      {
+        "tr": "Arabanızın hazır olduğunu bildirmek için arıyorum.",
+        "en": "I am calling to let you know that your car is ready."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "It is about time the city council did something about": {
+    "ozet": "“It is about time … did”, “artık …-menin zamanı geldi” demektir; gecikmiş bir işe sitem eder.",
+    "anlam": "“Belediyenin artık … konusunda bir şeyler yapmasının zamanı geldi” anlamındadır. *It is about time* + geçmiş zaman bir şeyin çoktan yapılması gerektiğini söyler.",
+    "formul": "*It is about time* + özne + geçmiş zaman fiil",
+    "kullanim": "Anlam şimdiki olmasına rağmen fiil geçmiş zamandadır: *It's about time you went to bed*. Özne yoksa *It's about time to go* da denir. *high time* daha güçlüdür.",
+    "zaman": "Gecikmiş bir değişikliği eleştirirken, birine bir şeyi yapmasını sitemle hatırlatırken kullanılır.",
+    "hata": "*It is about time the council does something* denir; bu yapıda geçmiş zaman gerekir: *did*. Bir de *It is about time that they should* yazılır; *should* gereksiz.",
+    "fark": {
+      "kalip": "I think it's time to",
+      "metin": "*It is about time + geçmiş* gecikmeye sitem eder. *I think it's time to* ise daha tarafsız bir öneridir."
+    },
+    "alistirma": [
+      {
+        "tr": "Artık yatma zamanın geldi.",
+        "en": "It's about time you went to bed."
+      },
+      {
+        "tr": "Artık bir iş bulmasının zamanı geldi.",
+        "en": "It's about time he found a job."
+      },
+      {
+        "tr": "Artık okulun bu konuda bir şeyler yapmasının zamanı geldi.",
+        "en": "It's about time the school did something about this."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Welcome back! I am really looking forward to hearing all about your": {
+    "ozet": "“I am looking forward to hearing all about”, “… her şeyi dinlemeyi dört gözle bekliyorum” demektir.",
+    "anlam": "“Tekrar hoş geldin! …-inle ilgili her şeyi dinlemeyi dört gözle bekliyorum” anlamındadır. *look forward to* + *-ing* bir şeyi sabırsızlıkla beklemektir.",
+    "formul": "*I am looking forward to* + fiil*-ing* / isim",
+    "kullanim": "*to* burada edattır; fiil *-ing* alır: *looking forward to hearing*. Resmî mektup sonunda *I look forward to hearing from you* kalıplaşmıştır. *hear all about* bir olayı ayrıntısıyla dinlemektir.",
+    "zaman": "Yolculuktan dönen bir arkadaşı karşılarken, bir buluşmayı beklerken ve resmî e-postaların sonunda kullanılır.",
+    "hata": "*looking forward to hear* denir; *to* edat olduğu için *hearing* gerekir. Bir de *I am looking forward for* yazılır; doğru edat *to*.",
+    "fark": {
+      "kalip": "I am looking forward to",
+      "metin": "*I am looking forward to* genel bir beklentiyi anlatır. Bu kalıp ise dönen birinin anlatacaklarını merak ettiğini söyleyen bir karşılamadır."
+    },
+    "alistirma": [
+      {
+        "tr": "Yeni evini görmeyi dört gözle bekliyorum.",
+        "en": "I am looking forward to seeing your new flat."
+      },
+      {
+        "tr": "Yaz tatilini dört gözle bekliyoruz.",
+        "en": "We are looking forward to the summer holiday."
+      },
+      {
+        "tr": "Sizden haber almayı bekliyorum.",
+        "en": "I look forward to hearing from you."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Had I known how difficult this job would be, I would never have": {
+    "ozet": "“Had I known…, I would never have”, “bilseydim asla …-mezdim” demektir; devrik bir geçmiş koşuldur.",
+    "anlam": "“Bu işin ne kadar zor olacağını bilseydim asla …-mezdim” anlamındadır. *Had I known* = *If I had known*; *if* düşer, yardımcı fiil başa gelir.",
+    "formul": "*Had I known* + …, *I would never have* + fiilin üçüncü hâli",
+    "kullanim": "Üçüncü tip koşulun devrik hâlidir; resmî ve edebî dilde kullanılır. Olumsuzu *Had I not known…* olur (*Hadn't I known* değil). *how difficult this job would be* dolaylı sorudur.",
+    "zaman": "Resmî konuşmalarda, yazılarda ve C1 seviyesi sınavlarda pişmanlığı vurgulu anlatırken kullanılır.",
+    "hata": "*If had I known* denir; devrik yapıda *if* kullanılmaz. Bir de *Hadn't I known* yazılır; olumsuzu *Had I not known*.",
+    "fark": {
+      "kalip": "If I had known about the problem earlier, I would have",
+      "metin": "*Had I known* ve *If I had known* aynı anlamdadır. Devrik hâli daha resmî ve daha vurguludur."
+    },
+    "alistirma": [
+      {
+        "tr": "Geleceğini bilseydim yemek yapardım.",
+        "en": "Had I known you were coming, I would have cooked."
+      },
+      {
+        "tr": "Bu kadar pahalı olduğunu bilseydim asla almazdım.",
+        "en": "Had I known it was so expensive, I would never have bought it."
+      },
+      {
+        "tr": "Onun hasta olduğunu bilseydim onu ziyaret ederdim.",
+        "en": "Had I known she was ill, I would have visited her."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Not only did we lose the contract, but we also lost": {
+    "ozet": "“Not only did we …, but we also”, “sadece …-mekle kalmadık, … da” demektir; devrikle vurgu yapar.",
+    "anlam": "“Sadece sözleşmeyi kaybetmekle kalmadık, … da kaybettik” anlamındadır. *Not only* cümle başına gelince yardımcı fiil özneden önce gelir: *did we lose*.",
+    "formul": "*Not only* + yardımcı fiil + özne + fiil, *but* + özne + *also* + fiil",
+    "kullanim": "Devrik yapı yalnız ilk kısımdadır; *but* kısmı düz sıradadır. Geçmişte *did*, şimdide *do/does*, *be* ile *was/is* kullanılır: *Not only is he clever, but…*",
+    "zaman": "Resmî yazılarda, raporlarda, konuşmalarda ve C1 sınavlarında iki olumsuzluğu ya da iki başarıyı vurgulamak için kullanılır.",
+    "hata": "*Not only we lost the contract* denir; baştaki *not only*'den sonra devrik gerekir: *did we lose*. Bir de ikinci kısım da devrik yapılır: *but also did we lose* yanlış.",
+    "fark": {
+      "kalip": "Both my sister and I",
+      "metin": "*Not only … but also* ikinci bilgiyi daha çok vurgular. *Both … and* ise iki şeyi eşit biçimde birleştirir."
+    },
+    "alistirma": [
+      {
+        "tr": "Sadece geç kalmakla kalmadı, biletini de unuttu.",
+        "en": "Not only was he late, but he also forgot his ticket."
+      },
+      {
+        "tr": "Sadece yemek yapmakla kalmadı, bulaşıkları da yıkadı.",
+        "en": "Not only did she cook, but she also washed the dishes."
+      },
+      {
+        "tr": "Sadece maçı kaybetmekle kalmadık, kaptanımızı da kaybettik.",
+        "en": "Not only did we lose the game, but we also lost our captain."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Never in my entire life have I seen such a": {
+    "ozet": "“Never in my life have I seen such a”, “hayatımda hiç böyle bir … görmedim” demektir.",
+    "anlam": "“Hayatım boyunca hiç bu kadar … bir … görmedim” anlamındadır. *Never* cümle başına gelince yardımcı fiil özneden önce gelir: *have I seen*.",
+    "formul": "*Never (in my life)* + *have I* + fiilin üçüncü hâli + *such a* + sıfat + isim",
+    "kullanim": "Düz hâli *I have never seen such a…*'dır. Devrik hâli daha duygusal ve edebîdir. *such a* + sıfat + tekil isim kullanılır.",
+    "zaman": "Çok etkileyici ya da şaşırtıcı bir deneyimi vurgulu anlatırken, yazılı anlatımda ve C1 sınavlarında kullanılır.",
+    "hata": "*Never in my life I have seen* denir; baştaki *never*'dan sonra devrik gerekir: *have I seen*. Bir de *such beautiful sunset* yazılır; *a* düşmemeli.",
+    "fark": {
+      "kalip": "It was such a",
+      "metin": "*Never have I seen such a…* yaşam boyu en etkileyici deneyimi vurgular. *It was such a…* ise tek bir anı betimler."
+    },
+    "alistirma": [
+      {
+        "tr": "Hayatımda hiç böyle bir kalabalık görmedim.",
+        "en": "Never in my life have I seen such a crowd."
+      },
+      {
+        "tr": "Hiç bu kadar güzel bir şarkı duymadım.",
+        "en": "Never have I heard such a beautiful song."
+      },
+      {
+        "tr": "Hayatım boyunca hiç bu kadar lezzetli bir yemek yemedim.",
+        "en": "Never in my entire life have I eaten such a delicious meal."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "No sooner had we sat down at the table than": {
+    "ozet": "“No sooner had we … than”, “…-ir …-mez” demektir; iki olayın art arda olduğunu anlatır.",
+    "anlam": "“Masaya oturur oturmaz …” anlamındadır. *No sooner … than* ilk olayın hemen ardından ikincisinin geldiğini vurgular.",
+    "formul": "*No sooner had* + özne + fiilin üçüncü hâli + *than* + özne + geçmiş zaman",
+    "kullanim": "Devrik yapı ilk kısımdadır: *had we sat*. İkinci kısım *than* ile başlar, *when* ile değil. Düz hâli: *We had no sooner sat down than…*",
+    "zaman": "Hikâye anlatımında, resmî yazıda ve C1 sınavlarında beklenmedik bir olayın hemen ardından geldiğini vurgularken kullanılır.",
+    "hata": "*No sooner had we sat down when* denir; *no sooner* ile *than* kullanılır (*when* *hardly* ile gelir). Bir de *No sooner we had sat* yazılır; devrik gerekir.",
+    "fark": {
+      "kalip": "Hardly had I closed my eyes when",
+      "metin": "*No sooner … than* ve *Hardly … when* aynı anlamdadır; bağlaçları farklıdır: *than* / *when*."
+    },
+    "alistirma": [
+      {
+        "tr": "Eve varır varmaz yağmur başladı.",
+        "en": "No sooner had we got home than it started to rain."
+      },
+      {
+        "tr": "Ders başlar başlamaz yangın alarmı çaldı.",
+        "en": "No sooner had the lesson started than the fire alarm went off."
+      },
+      {
+        "tr": "Kapıyı açar açmaz kedi dışarı kaçtı.",
+        "en": "No sooner had I opened the door than the cat ran out."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Hardly had I closed my eyes when": {
+    "ozet": "“Hardly had I … when”, “…-ir …-mez” demektir; devrikle bir olayın hemen ardından geleni anlatır.",
+    "anlam": "“Gözlerimi kapatır kapatmaz …” anlamındadır. *Hardly … when* bir olay biter bitmez ikincisinin olduğunu vurgular.",
+    "formul": "*Hardly had* + özne + fiilin üçüncü hâli + *when* + özne + geçmiş zaman",
+    "kullanim": "*Hardly* başa gelince yardımcı fiil özneden önce gelir: *had I closed*. *Scarcely … when* de aynı anlamdadır. Düz hâli: *I had hardly closed my eyes when…*",
+    "zaman": "Hikâyelerde, anılarda ve resmî yazıda beklenmedik bir kesintiyi dramatik biçimde anlatırken kullanılır.",
+    "hata": "*Hardly had I closed my eyes than* denir; *hardly* ile *when* kullanılır. Bir de *Hardly I had closed* yazılır; devrik gerekir: *had I closed*.",
+    "fark": {
+      "kalip": "No sooner had we sat down at the table than",
+      "metin": "*Hardly … when* ile *No sooner … than* aynı anlamı taşır; *hardly* *when* ile, *no sooner* *than* ile kullanılır."
+    },
+    "alistirma": [
+      {
+        "tr": "Uyur uyumaz telefon çaldı.",
+        "en": "Hardly had I fallen asleep when the phone rang."
+      },
+      {
+        "tr": "Otobüse biner binmez bozuldu.",
+        "en": "Hardly had we got on the bus when it broke down."
+      },
+      {
+        "tr": "Evden çıkar çıkmaz kar yağmaya başladı.",
+        "en": "Hardly had I left the house when it began to snow."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Under no circumstances should you": {
+    "ozet": "“Under no circumstances should you”, “hiçbir koşulda …-memelisin” demektir; kesin bir yasak bildirir.",
+    "anlam": "“Hiçbir koşulda …-memelisin” anlamındadır. *Under no circumstances* başa gelince yardımcı fiil özneden önce gelir ve yasağı çok güçlü yapar.",
+    "formul": "*Under no circumstances* + *should* + özne + fiilin yalın hâli",
+    "kullanim": "Olumsuzluk *no*'dadır; fiil olumlu kalır: *should you share* (*shouldn't* değil). Benzer devrikler: *On no account*, *In no way*. Düz hâli: *You should not share it under any circumstances*.",
+    "zaman": "Güvenlik talimatlarında, resmî uyarılarda, sözleşmelerde ve ciddi tavsiyelerde kullanılır.",
+    "hata": "*Under no circumstances you should* denir; devrik gerekir: *should you*. Bir de *Under no circumstances shouldn't you* yazılır; çift olumsuz yanlış.",
+    "fark": {
+      "kalip": "In case of an emergency in the building, please",
+      "metin": "*Under no circumstances* kesin bir yasağı vurgular. *In case of an emergency, please…* ise acil durumda yapılacak şeyi söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Hiçbir koşulda kapıyı açmamalısın.",
+        "en": "Under no circumstances should you open the door."
+      },
+      {
+        "tr": "Hiçbir koşulda bu ilacı alkolle almamalısınız.",
+        "en": "Under no circumstances should you take this medicine with alcohol."
+      },
+      {
+        "tr": "Hiçbir koşulda çocukları yalnız bırakmamalıyız.",
+        "en": "Under no circumstances should we leave the children alone."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Little did they know that the man sitting next to them was": {
+    "ozet": "“Little did they know that”, “…-den hiç haberleri yoktu” demektir; devrikle sürpriz bir gerçeği anlatır.",
+    "anlam": "“Yanlarında oturan adamın … olduğundan hiç haberleri yoktu” anlamındadır. *Little did they know* birinin önemli bir gerçeği bilmediğini vurgular.",
+    "formul": "*Little did* + özne + *know that* + cümle",
+    "kullanim": "*Little* burada “hiç” anlamında olumsuzdur ve başa gelince devrik gerekir: *did they know*. Fiil yalın hâldedir: *know*. *sitting next to them* adamı tanımlar.",
+    "zaman": "Hikâye anlatımında, sürpriz sonlu anılarda ve edebî yazılarda gerilim yaratmak için kullanılır.",
+    "hata": "*Little they knew* denir; devrik gerekir: *Little did they know*. Bir de *Little did they knew* yazılır; *did*'den sonra yalın fiil: *know*.",
+    "fark": {
+      "kalip": "When I walked into the room, she looked at me as if I had",
+      "metin": "*Little did they know* kişilerin bilmediği bir gerçeği okura açıklar. *as if* ise bir izlenimi betimler."
+    },
+    "alistirma": [
+      {
+        "tr": "Hayatının değişmek üzere olduğundan hiç haberi yoktu.",
+        "en": "Little did she know that her life was about to change."
+      },
+      {
+        "tr": "Onları izlediğimizden hiç haberleri yoktu.",
+        "en": "Little did they know that we were watching them."
+      },
+      {
+        "tr": "Yanındaki kadının patronu olduğundan hiç haberi yoktu.",
+        "en": "Little did he know that the woman next to him was his boss."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Only after I had moved abroad did I realize how much I missed": {
+    "ozet": "“Only after … did I realize”, “ancak …-dikten sonra fark ettim” demektir; geç gelen bir farkındalığı anlatır.",
+    "anlam": "“Ancak yurt dışına taşındıktan sonra …-i ne kadar özlediğimi fark ettim” anlamındadır. *Only after* başa gelince ana cümle devrik olur: *did I realize*.",
+    "formul": "*Only after* + cümle + *did I realize how much I missed* + isim",
+    "kullanim": "Devrik yapı *only after* kısmında değil, ana cümlededir: *did I realize*. Benzerleri: *Only when…*, *Only then…* Düz hâli: *I only realized … after I had moved*.",
+    "zaman": "Yurt dışı deneyimlerini, özlemi ve hayatın bir döneminde gelen farkındalıkları anlatırken kullanılır.",
+    "hata": "*Only after I had moved abroad I realized* denir; ana cümle devrik olmalı: *did I realize*. Bir de devrik yanlış yere konur: *Only after had I moved* yanlış.",
+    "fark": {
+      "kalip": "It was only when I became a parent myself that I truly understood",
+      "metin": "*Only after … did I* devrikle vurgu yapar. *It was only when … that* ise yarık cümle (*cleft*) ile aynı vurguyu kurar."
+    },
+    "alistirma": [
+      {
+        "tr": "Ancak hastalandıktan sonra sağlığın değerini anladım.",
+        "en": "Only after I got ill did I understand the value of health."
+      },
+      {
+        "tr": "Ancak o gittikten sonra onu ne kadar sevdiğimi fark ettim.",
+        "en": "Only after she left did I realize how much I loved her."
+      },
+      {
+        "tr": "Ancak yurt dışına taşındıktan sonra Türk kahvesini ne kadar özlediğimi anladım.",
+        "en": "Only after moving abroad did I realize how much I missed Turkish coffee."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Were it not for your constant support, I would never have": {
+    "ozet": "“Were it not for your support”, “senin desteğin olmasaydı” demektir; devrik ve resmî bir teşekkürdür.",
+    "anlam": "“Senin sürekli desteğin olmasaydı asla …-emezdim” anlamındadır. *Were it not for* = *If it were not for*; bir şeyin ne kadar önemli olduğunu vurgular.",
+    "formul": "*Were it not for* + isim, *I would never have* + fiilin üçüncü hâli",
+    "kullanim": "Geçmiş sonuç için *would have* + üçüncü hâl, şimdiki sonuç için *would* + yalın fiil kullanılır. Geçmiş olay için *Had it not been for* daha doğrudur; *Were it not for* süren bir destekte de kullanılır.",
+    "zaman": "Resmî teşekkür konuşmalarında, tez ve kitap önsözlerinde ve ödül törenlerinde kullanılır.",
+    "hata": "*If it was not for* gündelik dilde duyulur ama devrik hâli *Were it not for*'dur; *Was it not for* yanlış. Bir de *Were not it for* yazılır; doğru sıra *Were it not for*.",
+    "fark": {
+      "kalip": "I would like to thank everyone in this room who contributed to",
+      "metin": "*Were it not for…* desteğin belirleyici olduğunu vurgular. *I would like to thank everyone who…* ise doğrudan bir teşekkürdür."
+    },
+    "alistirma": [
+      {
+        "tr": "Senin yardımın olmasaydı sınavı geçemezdim.",
+        "en": "Had it not been for your help, I wouldn't have passed the exam."
+      },
+      {
+        "tr": "Öğretmenlerim olmasaydı burada olmazdım.",
+        "en": "Were it not for my teachers, I wouldn't be here."
+      },
+      {
+        "tr": "Ailemin desteği olmasaydı asla bu şirketi kuramazdım.",
+        "en": "Were it not for my family's support, I would never have started this company."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Should you need any further information, please do not hesitate to": {
+    "ozet": "“Should you need any further information”, “daha fazla bilgi gerekirse” demektir; resmî bir kapanış.",
+    "anlam": "“Daha fazla bilgiye ihtiyaç duymanız hâlinde lütfen …-mekten çekinmeyin” anlamındadır. *Should you need* = *If you need*; devrik ve çok resmîdir.",
+    "formul": "*Should you need* + isim, *please do not hesitate to* + fiilin yalın hâli",
+    "kullanim": "Birinci tip koşulun resmî devrik hâlidir; *if* düşer, *should* başa gelir. *do not hesitate to* “çekinmeyin” demektir. *further* “ek, daha fazla” anlamındadır.",
+    "zaman": "Resmî e-postaların ve mektupların sonunda, müşteri yazışmalarında ve iş tekliflerinde kullanılır.",
+    "hata": "*If should you need* denir; devrik yapıda *if* kullanılmaz. Bir de *don't hesitate contacting* yazılır; *hesitate to contact*.",
+    "fark": {
+      "kalip": "Let me know if",
+      "metin": "*Should you need…* resmî yazışmada kullanılır. Gündelik dilde aynı anlamı *Let me know if you need anything* verir."
+    },
+    "alistirma": [
+      {
+        "tr": "Herhangi bir sorunuz olursa lütfen bizimle iletişime geçmekten çekinmeyin.",
+        "en": "Should you have any questions, please do not hesitate to contact us."
+      },
+      {
+        "tr": "Yardıma ihtiyacınız olursa resepsiyonu arayın.",
+        "en": "Should you need help, please call reception."
+      },
+      {
+        "tr": "Bana sormaktan çekinme.",
+        "en": "Don't hesitate to ask me."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "So beautiful was the view from the top of the mountain that we": {
+    "ozet": "“So beautiful was the view that we”, “manzara o kadar güzeldi ki …” demektir; devrikle vurgu yapar.",
+    "anlam": "“Dağın tepesinden manzara o kadar güzeldi ki …” anlamındadır. *So* + sıfat başa gelince fiil özneden önce gelir: *So beautiful was the view*.",
+    "formul": "*So* + sıfat + *was* + özne + *that* + sonuç cümlesi",
+    "kullanim": "Düz hâli *The view was so beautiful that…*'dır. Devrik hâli edebî ve vurguludur. *be* fiili doğrudan başa geçer; öbür fiillerde *did* kullanılır: *So fast did he run that…*",
+    "zaman": "Betimleyici yazılarda, gezi yazılarında ve edebî anlatımda etkileyici bir sahneyi vurgulamak için kullanılır.",
+    "hata": "*So beautiful the view was that* denir; devrik gerekir: *was the view*. Bir de *So beautiful was the view as* yazılır; sonuç için *that*.",
+    "fark": {
+      "kalip": "Such was the demand for tickets that the website",
+      "metin": "*So + sıfat + was* bir niteliği vurgular. *Such was + isim* ise bir miktarı ya da derecesi yüksek bir şeyi vurgular."
+    },
+    "alistirma": [
+      {
+        "tr": "Film o kadar heyecanlıydı ki kimse kıpırdamadı.",
+        "en": "So exciting was the film that nobody moved."
+      },
+      {
+        "tr": "Su o kadar soğuktu ki hemen çıktık.",
+        "en": "So cold was the water that we got out at once."
+      },
+      {
+        "tr": "Yemek o kadar lezzetliydi ki tabakları temizledik.",
+        "en": "So delicious was the food that we cleaned our plates."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Such was the demand for tickets that the website": {
+    "ozet": "“Such was the demand that”, “talep o kadar yüksekti ki …” demektir; devrikle bir derecenin sonucunu anlatır.",
+    "anlam": "“Biletlere talep o kadar yüksekti ki web sitesi …” anlamındadır. *Such was* + isim + *that* bir şeyin büyüklüğünü ve sonucunu vurgular.",
+    "formul": "*Such was* + isim + *that* + sonuç cümlesi",
+    "kullanim": "Düz hâli *The demand for tickets was such that…* ya da *There was so much demand that…*'tir. *demand for* bir şeye olan talebi anlatır; edat *for*.",
+    "zaman": "Haberlerde, resmî yazılarda ve edebî anlatımda bir olayın beklenmedik büyüklüğünü vurgulamak için kullanılır.",
+    "hata": "*Such the demand was that* denir; devrik gerekir: *Such was the demand*. Bir de *demand of tickets* yazılır; doğru edat *for*.",
+    "fark": {
+      "kalip": "So beautiful was the view from the top of the mountain that we",
+      "metin": "*Such was* isimle, *So … was* sıfatla kurulur: *Such was the demand*, *So high was the demand*."
+    },
+    "alistirma": [
+      {
+        "tr": "Kalabalık o kadar büyüktü ki kapılar kapatıldı.",
+        "en": "Such was the crowd that the doors were closed."
+      },
+      {
+        "tr": "Gürültü o kadar fazlaydı ki konuşamadık.",
+        "en": "Such was the noise that we couldn't talk."
+      },
+      {
+        "tr": "Yeni telefona talep o kadar yüksekti ki mağazalar boşaldı.",
+        "en": "Such was the demand for the new phone that the shops sold out."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Rarely do you meet someone who is so": {
+    "ozet": "“Rarely do you meet someone who is so”, “bu kadar … biriyle nadiren karşılaşırsınız” demektir.",
+    "anlam": "“Bu kadar … biriyle nadiren karşılaşırsınız” anlamındadır. *Rarely* başa gelince yardımcı fiil özneden önce gelir: *do you meet*.",
+    "formul": "*Rarely do you* + fiilin yalın hâli + *someone who is so* + sıfat",
+    "kullanim": "Burada *you* genel insanları anlatır. Benzer devrikler: *Seldom do…*, *Never do…* Düz hâli: *You rarely meet someone who is so kind*.",
+    "zaman": "Birini övmek, nadir bir niteliği vurgulamak için; konuşmalarda, tavsiye mektuplarında ve edebî yazılarda kullanılır.",
+    "hata": "*Rarely you meet someone* denir; baştaki *rarely*'den sonra devrik gerekir: *do you meet*. Bir de *someone who is such kind* yazılır; sıfatla *so*.",
+    "fark": {
+      "kalip": "I have known him for over twenty years, so I can tell you that he is",
+      "metin": "*Rarely do you meet…* bir niteliğin ne kadar nadir olduğunu vurgular. *I have known him for…* ise uzun tanışıklığa dayanarak kefil olur."
+    },
+    "alistirma": [
+      {
+        "tr": "Böyle bir fırsatı nadiren yakalarsınız.",
+        "en": "Rarely do you get such a chance."
+      },
+      {
+        "tr": "Bu kadar sabırlı bir öğretmenle nadiren karşılaşırsınız.",
+        "en": "Rarely do you meet a teacher who is so patient."
+      },
+      {
+        "tr": "Bu kadar sessiz bir şehir nadiren görülür.",
+        "en": "Rarely do you see a city that is so quiet."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "What I find most frustrating about this whole situation is": {
+    "ozet": "“What I find most frustrating is”, “beni en çok bezdiren şey …” demektir; bir hayal kırıklığını vurgular.",
+    "anlam": "“Bütün bu durumla ilgili beni en çok bezdiren şey …” anlamındadır. *find something frustrating* bir şeyi sinir bozucu ve bezdirici bulmaktır.",
+    "formul": "*What I find most frustrating about* + isim + *is* + isim / fiil*-ing*",
+    "kullanim": "*find* + nesne + sıfat bir değerlendirme kurar: *I find it frustrating*. *What…* kısmı öznedir ve tekil fiil alır. *frustrating* duruma, *frustrated* kişiye aittir.",
+    "zaman": "Bir sorunun en rahatsız edici yanını açıklarken, şikâyet mektuplarında ve tartışmalarda kullanılır.",
+    "hata": "*What I find most frustrated* denir; durumu anlatan sıfat *frustrating*'dir, *frustrated* kişinin hissidir. Bir de *What I find most frustrating it is* yazılır; *it* gereksiz.",
+    "fark": {
+      "kalip": "What really annoys me about some people at work is",
+      "metin": "*What I find most frustrating* bir durumun bezdiriciliğini resmî biçimde anlatır. *What really annoys me* ise daha gündelik bir can sıkıntısıdır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu işte beni en çok bezdiren şey belirsizlik.",
+        "en": "What I find most frustrating about this job is the uncertainty."
+      },
+      {
+        "tr": "Bu durumu çok sinir bozucu buluyorum.",
+        "en": "I find this situation very frustrating."
+      },
+      {
+        "tr": "Beni en çok bezdiren şey kimsenin cevap vermemesi.",
+        "en": "What I find most frustrating is that nobody answers."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "It was only when I became a parent myself that I truly understood": {
+    "ozet": "“It was only when … that I truly understood”, “ancak … olduğumda gerçekten anladım” demektir.",
+    "anlam": "“Ancak kendim ebeveyn olduğumda …-i gerçekten anladım” anlamındadır. *It was only when … that* yarık cümle (*cleft*) ile zamanı vurgular.",
+    "formul": "*It was only when* + cümle + *that* + özne + fiil",
+    "kullanim": "Bu yapı devrik gerektirmez; vurgu *It was … that* çerçevesiyle yapılır. *myself* “kendim” anlamında vurgu katar. Aynı anlamı devrikle *Only when I became a parent did I understand* verir.",
+    "zaman": "Hayat deneyimlerini, geç gelen farkındalıkları ve aile ilişkilerini anlatırken kullanılır; konuşma ve yazıda doğaldır.",
+    "hata": "*It was only when I became a parent did I understand* denir; *It was … that* yapısında devrik yok: *that I understood*. Bir de *that* düşürülür; resmî yazıda *that* gerekir.",
+    "fark": {
+      "kalip": "Only after I had moved abroad did I realize how much I missed",
+      "metin": "*It was only when … that* vurguyu devriksiz kurar. *Only after … did I* ise aynı vurguyu devrikle yapar."
+    },
+    "alistirma": [
+      {
+        "tr": "Ancak yurt dışına gittiğimde dilin önemini anladım.",
+        "en": "It was only when I went abroad that I understood the importance of language."
+      },
+      {
+        "tr": "Ancak o ayrıldığında ne kadar yalnız olduğumu fark ettim.",
+        "en": "It was only when she left that I realized how lonely I was."
+      },
+      {
+        "tr": "Ancak kendim öğretmen olduğumda öğretmenlerimi anladım.",
+        "en": "It was only when I became a teacher myself that I understood my teachers."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "After everything we have been through together, all I am asking for is a little": {
+    "ozet": "“All I am asking for is a little”, “tek istediğim biraz …” demektir; küçük ama önemli bir isteği vurgular.",
+    "anlam": "“Birlikte yaşadığımız her şeyden sonra tek istediğim biraz …” anlamındadır. *All I am asking for is* isteğin küçük olduğunu vurgulayarak onu güçlendirir.",
+    "formul": "*All I am asking for is* + *a little* + sayılamayan isim",
+    "kullanim": "*All I want / need / ask is…* yapısında *all* “tek şey” demektir ve tekil fiil alır. *a little* sayılamayan isimle kullanılır: *a little respect*. *go through* zor bir dönemi yaşamaktır.",
+    "zaman": "Duygusal konuşmalarda, ilişki ve aile tartışmalarında ve kırgınlık dile getirilirken kullanılır.",
+    "hata": "*All I am asking for are a little respect* denir; *all* burada tekil fiil alır: *is*. Bir de *a few respect* yazılır; sayılamayan isimle *a little*.",
+    "fark": {
+      "kalip": "I need you to",
+      "metin": "*All I am asking for is…* isteği küçük göstererek vurgular. *I need you to…* ise doğrudan bir ihtiyacı söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Tek istediğim biraz sessizlik.",
+        "en": "All I am asking for is a little quiet."
+      },
+      {
+        "tr": "Tek istediğimiz biraz anlayış.",
+        "en": "All we are asking for is a little understanding."
+      },
+      {
+        "tr": "Tek ihtiyacım biraz uyku.",
+        "en": "All I need is a little sleep."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The last thing I want to do after such a long and exhausting day is": {
+    "ozet": "“The last thing I want to do is”, “yapmak istediğim en son şey …” demektir; hiç istemediğin şeyi anlatır.",
+    "anlam": "“Bu kadar uzun ve yorucu bir günün ardından yapmak istediğim en son şey …” anlamındadır. *The last thing I want* “hiç istemediğim şey” demektir.",
+    "formul": "*The last thing I want to do is* + fiilin yalın hâli / *-ing*",
+    "kullanim": "*is*'ten sonra yalın fiil (*cook*) ya da *to*'lu fiil gelebilir; konuşmada yalın hâli yaygındır. *such a* + sıfat + isim: *such a long day*. *exhausting* yorucu, *exhausted* yorgun demektir.",
+    "zaman": "Yorgunluğu, isteksizliği ve bir teklifi geri çevirme sebebini esprili ya da vurgulu anlatırken kullanılır.",
+    "hata": "*The last thing I want to do is cooking* duyulur ama doğal olan *is cook* ya da *is to cook*. Bir de *exhausted day* yazılır; günü niteleyen sıfat *exhausting*.",
+    "fark": {
+      "kalip": "I can't stand",
+      "metin": "*The last thing I want* bir şeyi şu an istemediğini söyler. *I can't stand* ise ona genel olarak dayanamadığını."
+    },
+    "alistirma": [
+      {
+        "tr": "Şu an yapmak istediğim en son şey alışveriş.",
+        "en": "The last thing I want to do right now is go shopping."
+      },
+      {
+        "tr": "İstediğim en son şey seni üzmek.",
+        "en": "The last thing I want is to upset you."
+      },
+      {
+        "tr": "Böyle yorucu bir günden sonra istediğim en son şey bir toplantı.",
+        "en": "After such an exhausting day, the last thing I want is a meeting."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "What matters most at the end of the day is not how much you earn but how": {
+    "ozet": "“What matters most is not … but …”, “en önemli olan … değil, …” demektir; iki değeri karşılaştırır.",
+    "anlam": "“Günün sonunda en önemli olan ne kadar kazandığın değil, ne kadar …” anlamındadır. *not … but …* yanlış görüşü reddedip doğrusunu söyler.",
+    "formul": "*What matters most is not* + *how much* + cümle + *but how* + cümle",
+    "kullanim": "*what matters* “önemli olan” demektir; *matter* fiildir. *at the end of the day* “sonuçta, nihayetinde” anlamında bir deyimdir. *how much / how* dolaylı soru olduğu için düz sıra kullanılır: *how happy you are*.",
+    "zaman": "Hayat görüşünü, değerlerini anlatırken, motivasyon konuşmalarında ve kompozisyonlarda kullanılır.",
+    "hata": "*What matters most is not how much do you earn* denir; dolaylı soruda düz sıra gerekir: *how much you earn*. Bir de *What is important most* yazılır; doğal olan *What matters most*.",
+    "fark": {
+      "kalip": "It is important to",
+      "metin": "*What matters most is…* bir şeyi en önemli yere koyar ve karşılaştırır. *It is important to…* ise tek bir şeyin önemini söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Önemli olan kazanmak değil, katılmak.",
+        "en": "What matters is not winning but taking part."
+      },
+      {
+        "tr": "Sonuçta önemli olan ailen.",
+        "en": "At the end of the day, what matters is your family."
+      },
+      {
+        "tr": "En önemli olan ne kadar çalıştığın değil, ne öğrendiğin.",
+        "en": "What matters most is not how long you study but what you learn."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The real reason why I decided to leave the company had nothing to do with": {
+    "ozet": "“… had nothing to do with”, “…-in … ile hiçbir ilgisi yoktu” demektir; bir bağlantıyı reddeder.",
+    "anlam": "“Şirketten ayrılmaya karar vermemin asıl nedeninin … ile hiçbir ilgisi yoktu” anlamındadır. *have nothing to do with* iki şey arasında bağ olmadığını söyler.",
+    "formul": "özne + *had nothing to do with* + isim",
+    "kullanim": "Olumlu hâli *have something to do with* (bir ilgisi olmak), güçlü olumlusu *have a lot to do with*'tir. Bir işe karışmamak için de kullanılır: *I want nothing to do with it*.",
+    "zaman": "Yanlış anlaşılan bir sebebi düzeltirken, bir kararın arka planını açıklarken ve tartışmalarda kullanılır.",
+    "hata": "*had anything to do with* olumlu cümlede kullanılır; olumlu cümlede *nothing*, olumsuzda *anything*: *didn't have anything to do with*. Bir de *had nothing to do about* yazılır; edat *with*.",
+    "fark": {
+      "kalip": "After a long discussion, we realized that the main reason why we lost the contract was",
+      "metin": "*had nothing to do with* bir sebebi reddeder. *the main reason why … was* ise asıl sebebi ortaya koyar."
+    },
+    "alistirma": [
+      {
+        "tr": "Bunun seninle hiçbir ilgisi yok.",
+        "en": "This has nothing to do with you."
+      },
+      {
+        "tr": "Kaza hava koşullarıyla ilgiliydi.",
+        "en": "The accident had something to do with the weather."
+      },
+      {
+        "tr": "Taşınmamızın parayla hiçbir ilgisi yoktu.",
+        "en": "Our move had nothing to do with money."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "If I had accepted that job in New York ten years ago, I would probably be": {
+    "ozet": "“If I had accepted…, I would be”, “kabul etseydim şimdi … olurdum” demektir; karışık koşul kurar.",
+    "anlam": "“On yıl önce New York'taki o işi kabul etseydim muhtemelen şimdi … olurdum” anlamındadır. Geçmişteki bir koşulun bugünkü sonucunu anlatır (karışık koşul).",
+    "formul": "*If* + *had* + üçüncü hâl, *I would (probably) be* + sıfat / fiil*-ing*",
+    "kullanim": "*if* kısmı üçüncü tip (*had accepted*), sonuç ikinci tip (*would be*) olur çünkü sonuç bugündedir. *now*, *today* gibi kelimeler bunu belirtir. *probably* *would* ile *be* arasına girer.",
+    "zaman": "Hayat kararlarını, “ya öyle yapsaydım” düşüncelerini ve geçmişin bugüne etkisini anlatırken kullanılır; C1 sınavlarında sık sorulur.",
+    "hata": "*If I had accepted, I would have been rich now* denir; bugünkü sonuç için *would be* gerekir. Bir de *If I would have accepted* yazılır; *if* kısmında *would* yok.",
+    "fark": {
+      "kalip": "If I had known about the problem earlier, I would have",
+      "metin": "Üçüncü tip koşulun sonucu geçmiştedir: *would have called*. Karışık koşulun sonucu ise bugündedir: *would be rich now*."
+    },
+    "alistirma": [
+      {
+        "tr": "Tıp okusaydım şimdi doktor olurdum.",
+        "en": "If I had studied medicine, I would be a doctor now."
+      },
+      {
+        "tr": "Kahvaltı yapsaydım şimdi aç olmazdım.",
+        "en": "If I had eaten breakfast, I wouldn't be hungry now."
+      },
+      {
+        "tr": "O evi alsaydık şimdi deniz kenarında yaşıyor olurduk.",
+        "en": "If we had bought that house, we would be living by the sea now."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "If she weren't so incredibly stubborn, she would have": {
+    "ozet": "“If she weren't so stubborn, she would have”, “bu kadar inatçı olmasaydı …-irdi” demektir; karışık koşul.",
+    "anlam": "“O inanılmaz derecede inatçı olmasaydı …-irdi” anlamındadır. Bugün de süren bir kişilik özelliğinin geçmişteki sonucunu anlatır (karışık koşul).",
+    "formul": "*If* + özne + *weren't* + sıfat, *would have* + fiilin üçüncü hâli",
+    "kullanim": "*if* kısmı ikinci tip (*weren't*) çünkü özellik kalıcıdır; sonuç üçüncü tip (*would have apologized*) çünkü geçmiştedir. Resmî dilde her özneyle *were* kullanılır.",
+    "zaman": "Birinin karakterinin bir olayı nasıl etkilediğini anlatırken ve eleştirel yorumlarda kullanılır; C1 düzeyinde bir yapıdır.",
+    "hata": "*If she wasn't so stubborn* gündelik dilde duyulur ama resmî dilde *weren't* tercih edilir. Bir de *she would apologized* yazılır; *have* düşmemeli.",
+    "fark": {
+      "kalip": "If I had accepted that job in New York ten years ago, I would probably be",
+      "metin": "İki karışık koşul ters yöndedir: bu kalıp kalıcı bir özelliğin geçmiş sonucunu, öbürü geçmiş bir kararın bugünkü sonucunu anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu kadar utangaç olmasaydı sana sorardı.",
+        "en": "If he weren't so shy, he would have asked you."
+      },
+      {
+        "tr": "Bu kadar tembel olmasaydım o sınavı geçerdim.",
+        "en": "If I weren't so lazy, I would have passed that exam."
+      },
+      {
+        "tr": "Bu kadar meşgul olmasaydı partiye gelirdi.",
+        "en": "If she weren't so busy, she would have come to the party."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Suppose you suddenly lost everything you own tomorrow, what would you": {
+    "ozet": "“Suppose …, what would you”, “diyelim ki …, ne yapardın?” demektir; hayalî bir durumu sorar.",
+    "anlam": "“Diyelim ki yarın birdenbire sahip olduğun her şeyi kaybettin, ne …-ardın?” anlamındadır. *Suppose* bir varsayım kurar ve *if*'in yerini alır.",
+    "formul": "*Suppose* + özne + geçmiş zaman, *what would you* + fiil?",
+    "kullanim": "Hayalî durumda *Suppose* + geçmiş zaman kullanılır. Olası bir durumda geniş zaman da olur: *Suppose it rains, what will we do?* *Imagine* da benzer işlev görür.",
+    "zaman": "Düşündürücü sorular sorarken, sohbet başlatırken ve konuşma sınavlarında varsayımsal senaryolar kurarken kullanılır.",
+    "hata": "*Suppose you would lose everything* denir; varsayım kısmında *would* kullanılmaz. Bir de *Suppose that if you lost* yazılır; *suppose* ile *if* birlikte gereksiz.",
+    "fark": {
+      "kalip": "What would you do if",
+      "metin": "*Suppose…, what would you…?* varsayımı başa alır. *What would you do if…?* ise soruyu başa alır; anlam aynıdır."
+    },
+    "alistirma": [
+      {
+        "tr": "Diyelim ki uçağı kaçırdın, ne yapardın?",
+        "en": "Suppose you missed the plane, what would you do?"
+      },
+      {
+        "tr": "Diyelim ki bir dil seçebilsen, hangisini seçerdin?",
+        "en": "Suppose you could choose one language, which would you choose?"
+      },
+      {
+        "tr": "Diyelim ki yağmur yağıyor, nereye gideriz?",
+        "en": "Suppose it rains, where will we go?"
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Supposing the bank refuses our loan application, how will we": {
+    "ozet": "“Supposing …, how will we”, “…-diğini varsayalım, nasıl …?” demektir; olası bir sorunu tartar.",
+    "anlam": "“Bankanın kredi başvurumuzu reddettiğini varsayalım, nasıl …-eceğiz?” anlamındadır. *Supposing* olası bir durumu varsayıp sonucunu sorar.",
+    "formul": "*Supposing* + özne + geniş zaman, *how will we* + fiil?",
+    "kullanim": "Olası bir durumda *Supposing* + geniş zaman ve *will* kullanılır. Daha hayalî bir durumda geçmiş zaman ve *would*: *Supposing the bank refused, how would we…?* *Supposing* ile *Suppose* aynı anlamdadır.",
+    "zaman": "İş planlamasında, risk değerlendirmesinde ve “ya olmazsa?” sorusunu tartışırken kullanılır.",
+    "hata": "*Supposing the bank will refuse* denir; varsayım kısmında *will* kullanılmaz. Bir de *loan application* yerine *credit application* yazılır; İngilizcede kalıplaşmış hâli *loan application*.",
+    "fark": {
+      "kalip": "Suppose you suddenly lost everything you own tomorrow, what would you",
+      "metin": "*Supposing … will* olası, gerçekçi bir durumu tartar. *Suppose … would* ise hayalî bir durumu."
+    },
+    "alistirma": [
+      {
+        "tr": "Diyelim ki otobüs gelmedi, işe nasıl gideceğiz?",
+        "en": "Supposing the bus doesn't come, how will we get to work?"
+      },
+      {
+        "tr": "Diyelim ki fiyatlar yükseldi, ne yapacağız?",
+        "en": "Supposing prices go up, what will we do?"
+      },
+      {
+        "tr": "Müşteri hayır derse ne olacak?",
+        "en": "Supposing the client says no, what will happen?"
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Even if I had been given a second chance, I doubt I would have": {
+    "ozet": "“Even if I had been given…, I doubt I would have”, “… verilseydi bile …-eceğimden şüpheliyim” demektir.",
+    "anlam": "“Bana ikinci bir şans verilseydi bile …-eceğimden şüpheliyim” anlamındadır. *Even if* + üçüncü tip koşul, geçmişte farklı bir koşulun bile sonucu değiştirmeyeceğini söyler.",
+    "formul": "*Even if I had been given* + isim, *I doubt I would have* + fiilin üçüncü hâli",
+    "kullanim": "*had been given* edilgen geçmiş koşuldur (şans bana verilir). *I doubt (that)* bir şüpheyi yumuşak biçimde ifade eder. *differently* fiili niteleyen zarftır.",
+    "zaman": "Geçmiş kararları savunurken, pişmanlık duymadığını anlatırken ve derin düşünce gerektiren yazılarda kullanılır.",
+    "hata": "*Even if I was given a second chance* denir; geçmiş varsayım için *had been given* gerekir. Bir de *I doubt I would do* yazılır; geçmişe dair *would have done*.",
+    "fark": {
+      "kalip": "Even if they offered me twice the salary, I would never",
+      "metin": "*Even if they offered* bugüne ya da geleceğe dair hayalî bir koşuldur. *Even if I had been given* ise geçmişe dairdir."
+    },
+    "alistirma": [
+      {
+        "tr": "Daha fazla zamanım olsaydı bile bitireceğimden şüpheliyim.",
+        "en": "Even if I had had more time, I doubt I would have finished."
+      },
+      {
+        "tr": "Onun geleceğinden şüpheliyim.",
+        "en": "I doubt she will come."
+      },
+      {
+        "tr": "Bana izin verilseydi bile gideceğimden şüpheliyim.",
+        "en": "Even if I had been allowed, I doubt I would have gone."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Had it not been for the heavy traffic on the bridge, we would have": {
+    "ozet": "“Had it not been for…, we would have”, “… olmasaydı …-irdik” demektir; devrik bir geçmiş koşuldur.",
+    "anlam": "“Köprüdeki yoğun trafik olmasaydı …-irdik” anlamındadır. *Had it not been for* = *If it hadn't been for*; bir engelin sonucu değiştirdiğini söyler.",
+    "formul": "*Had it not been for* + isim, *we would have* + fiilin üçüncü hâli",
+    "kullanim": "Resmî ve devrik bir yapıdır; *if* düşer ve *had* başa gelir. Olumsuzluk *not* ile özneden sonra gelir: *Had it not been* (*Hadn't it been* değil). Gündelik dilde *If it hadn't been for* kullanılır.",
+    "zaman": "Gecikmeleri, kaçırılan fırsatları resmî biçimde açıklarken ve raporlarda kullanılır.",
+    "hata": "*Hadn't it been for the traffic* denir; devrik olumsuzda *Had it not been for*. Bir de *we would arrive* yazılır; geçmiş sonuç için *would have arrived*.",
+    "fark": {
+      "kalip": "Were it not for your constant support, I would never have",
+      "metin": "*Had it not been for* geçmişteki bir etkeni anlatır. *Were it not for* ise genellikle süren ya da genel bir etkeni."
+    },
+    "alistirma": [
+      {
+        "tr": "Yağmur olmasaydı piknik yapardık.",
+        "en": "Had it not been for the rain, we would have had a picnic."
+      },
+      {
+        "tr": "Senin yardımın olmasaydı kaybolurdum.",
+        "en": "If it hadn't been for your help, I would have got lost."
+      },
+      {
+        "tr": "Kaza olmasaydı zamanında varırdık.",
+        "en": "Had it not been for the accident, we would have arrived on time."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "The plan sounds good in theory; however, in practice it might turn out to be": {
+    "ozet": "“In theory …; however, in practice it might turn out to be”, “teoride … ama pratikte … çıkabilir” demektir.",
+    "anlam": "“Plan teoride kulağa hoş geliyor; ancak pratikte … olduğu ortaya çıkabilir” anlamındadır. *turn out to be* sonunda bir şeyin beklenenden farklı çıkmasıdır.",
+    "formul": "*in theory* …; *however, in practice it might turn out to be* + sıfat / isim",
+    "kullanim": "*however* iki bağımsız cümleyi bağlarken noktalı virgül ya da noktadan sonra gelir ve ardından virgül alır. *turn out to be* + sıfat: *turn out to be expensive*. *in theory / in practice* karşıtlık kurar.",
+    "zaman": "Projeleri değerlendirirken, fikirleri eleştirirken ve akademik yazılarda karşı görüş sunarken kullanılır.",
+    "hata": "*however* virgülle iki cümleyi bağlamak için kullanılır: *It sounds good, however it…*; noktalı virgül ya da nokta gerekir. Bir de *turn out being* yazılır; doğrusu *turn out to be*.",
+    "fark": {
+      "kalip": "On the one hand the new job pays well, but on the other hand it",
+      "metin": "*in theory … in practice* fikir ile uygulamayı karşılaştırır. *On the one hand … on the other hand* ise bir şeyin iki yönünü."
+    },
+    "alistirma": [
+      {
+        "tr": "Film sandığımdan daha iyi çıktı.",
+        "en": "The film turned out to be better than I thought."
+      },
+      {
+        "tr": "Yeni komşumuz bir öğretmen çıktı.",
+        "en": "Our new neighbour turned out to be a teacher."
+      },
+      {
+        "tr": "Teoride kolay; ancak pratikte çok zaman alabilir.",
+        "en": "In theory it's easy; however, in practice it might take a long time."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Whereas my brother loves the noise and energy of a big city, I would rather live": {
+    "ozet": "“Whereas …, I would rather”, “… -irken ben …-meyi tercih ederim” demektir; iki kişiyi karşılaştırır.",
+    "anlam": "“Erkek kardeşim büyük şehrin gürültüsünü ve enerjisini severken ben …-de yaşamayı tercih ederim” anlamındadır. *Whereas* iki durum arasında karşıtlık kurar.",
+    "formul": "*Whereas* + cümle, *I would rather* + fiilin yalın hâli",
+    "kullanim": "*Whereas* resmîdir; gündelik dilde *while* ya da *but* kullanılır. *would rather* arkasından yalın fiil alır: *would rather live*. *Whereas* kısmı başta ise virgül gerekir.",
+    "zaman": "İki kişinin ya da şeyin farklarını anlatırken, karşılaştırma kompozisyonlarında ve grafik yorumlarken kullanılır.",
+    "hata": "*I would rather to live* denir; *would rather* *to* almaz. Bir de *Whereas … but I* yazılır; *whereas* ile *but* birlikte kullanılmaz.",
+    "fark": {
+      "kalip": "I would rather",
+      "metin": "*I would rather* tek başına bir tercihi söyler. *Whereas …, I would rather* ise bu tercihi başka birinin tercihiyle karşılaştırır."
+    },
+    "alistirma": [
+      {
+        "tr": "Kız kardeşim çay severken ben kahveyi tercih ederim.",
+        "en": "Whereas my sister loves tea, I would rather drink coffee."
+      },
+      {
+        "tr": "Bazı insanlar sabahları çalışırken bazıları geceleri çalışır.",
+        "en": "Some people work in the morning, whereas others work at night."
+      },
+      {
+        "tr": "Arkadaşlarım plajı severken ben dağda kalmayı tercih ederim.",
+        "en": "Whereas my friends love the beach, I would rather stay in the mountains."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Our profits rose by twenty percent last year, thereby allowing us to": {
+    "ozet": "“…, thereby allowing us to”, “… ve böylece …-memizi sağladı” demektir; resmî dille sonuç bildirir.",
+    "anlam": "“Kârımız geçen yıl yüzde yirmi arttı ve böylece …-memizi sağladı” anlamındadır. *thereby* “böylece, bu sayede” demektir ve önceki olayın sonucunu bağlar.",
+    "formul": "cümle, *thereby* + fiil*-ing* + *us to* + fiilin yalın hâli",
+    "kullanim": "*thereby*'den sonra çoğu zaman *-ing* gelir: *thereby allowing*. Çok resmîdir; gündelik dilde *which meant we could…* denir. *rise by* artış miktarını verir: *rose by 20%*.",
+    "zaman": "Şirket raporlarında, akademik yazılarda ve IELTS Task 1 grafik yorumlarında bir değişikliğin sonucunu anlatırken kullanılır.",
+    "hata": "*rose with twenty percent* denir; artış miktarı için *by* gerekir. Bir de *thereby allowed us* yazılır; bu yapıda *-ing*: *thereby allowing*.",
+    "fark": {
+      "kalip": "Over the last two years, our small company has benefited a lot from",
+      "metin": "*thereby allowing* bir gelişmenin sonucunu resmî biçimde bağlar. *has benefited from* ise bir şeyden sağlanan yararı anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Satışlar yüzde on arttı.",
+        "en": "Sales rose by ten percent."
+      },
+      {
+        "tr": "Yeni yol açıldı ve böylece yolculuk süresi kısaldı.",
+        "en": "The new road opened, thereby reducing travel time."
+      },
+      {
+        "tr": "Maliyetler düştü ve böylece fiyatları indirebildik.",
+        "en": "Costs fell, thereby allowing us to lower our prices."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Bearing in mind the current economic situation, we should be very careful about": {
+    "ozet": "“Bearing in mind …, we should”, “…-i göz önünde bulundurarak …-meliyiz” demektir; bir etkeni hesaba katar.",
+    "anlam": "“Mevcut ekonomik durumu göz önünde bulundurarak … konusunda çok dikkatli olmalıyız” anlamındadır. *bear in mind* bir şeyi akılda tutmak, hesaba katmaktır.",
+    "formul": "*Bearing in mind* + isim, *we should be very careful about* + isim / fiil*-ing*",
+    "kullanim": "*Bearing in mind* resmî bir başlangıçtır; gündelik karşılığı *Keeping in mind* ya da *Considering*'dir. *careful about* + isim ya da *-ing* alır: *careful about spending*. Emir olarak: *Bear in mind that…*",
+    "zaman": "İş toplantılarında, finans kararlarında ve resmî raporlarda bir uyarıyı gerekçelendirirken kullanılır.",
+    "hata": "*Bearing on mind* denir; doğru edat *in*. Bir de *careful about spend money* yazılır; edattan sonra *-ing*: *spending*.",
+    "fark": {
+      "kalip": "Given that most of our clients live abroad, it would make sense to",
+      "metin": "*Bearing in mind* bir etkeni akılda tutmayı vurgular. *Given that* ise bir gerçeği baz alıp sonuç çıkarır."
+    },
+    "alistirma": [
+      {
+        "tr": "Hava durumunu göz önünde bulundurarak bir şemsiye alalım.",
+        "en": "Bearing in mind the weather, let's take an umbrella."
+      },
+      {
+        "tr": "Dükkanın altıda kapandığını aklında tut.",
+        "en": "Bear in mind that the shop closes at six."
+      },
+      {
+        "tr": "Fiyatları göz önünde bulundurarak harcamalarımıza dikkat etmeliyiz.",
+        "en": "Bearing in mind the prices, we should be careful about spending."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Notwithstanding the many difficulties we have faced this year, our team has": {
+    "ozet": "“Notwithstanding the difficulties”, “zorluklara rağmen” demektir; çok resmî bir zıtlık kurar.",
+    "anlam": "“Bu yıl karşılaştığımız birçok zorluğa rağmen ekibimiz …” anlamındadır. *Notwithstanding* *despite*'ın çok resmî karşılığıdır.",
+    "formul": "*Notwithstanding* + isim, özne + *has* + fiilin üçüncü hâli",
+    "kullanim": "*Notwithstanding* arkasından isim alır ve hukuk, iş ve resmî yazıda kullanılır. *this year* bitmemiş bir dönem olduğu için *present perfect* gelir: *has grown*.",
+    "zaman": "Yıllık raporlarda, resmî konuşmalarda, hukuk metinlerinde ve yönetim mektuplarında kullanılır.",
+    "hata": "Gündelik konuşmada *notwithstanding* kullanmak yapay durur; orada *despite* ya da *even though* daha doğal. Bir de *notwithstanding of* yazılır; edat almaz.",
+    "fark": {
+      "kalip": "Despite all the problems we faced during the project, we",
+      "metin": "*Notwithstanding* ile *Despite* aynı anlamdadır; *Notwithstanding* çok daha resmîdir ve günlük dilde nadiren kullanılır."
+    },
+    "alistirma": [
+      {
+        "tr": "Kötü havaya rağmen etkinlik devam etti.",
+        "en": "Notwithstanding the bad weather, the event went ahead."
+      },
+      {
+        "tr": "Bu yılki sorunlara rağmen şirketimiz büyüdü.",
+        "en": "Notwithstanding this year's problems, our company has grown."
+      },
+      {
+        "tr": "Yaşına rağmen hâlâ çok aktif.",
+        "en": "Despite her age, she is still very active."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "In spite of the fact that he had very little experience, he managed to": {
+    "ozet": "“In spite of the fact that …, he managed to”, “…-mesine rağmen …-meyi başardı” demektir.",
+    "anlam": "“Çok az deneyimi olmasına rağmen …-meyi başardı” anlamındadır. *In spite of the fact that* + cümle bir engele rağmen elde edilen başarıyı anlatır.",
+    "formul": "*In spite of the fact that* + cümle, özne + *managed to* + fiil",
+    "kullanim": "*In spite of* ve *despite* isim alır; cümle gelecekse *the fact that* eklenir. Aynı anlamı *although* daha kısa verir. *very little* sayılamayan isimle “çok az” demektir.",
+    "zaman": "Birinin başarısını övmek, özgeçmiş ve referans mektuplarında ve resmî yazılarda kullanılır.",
+    "hata": "*In spite of he had little experience* denir; cümle için *the fact that* gerekir. Bir de *In spite the fact* yazılır; *of* düşmemeli.",
+    "fark": {
+      "kalip": "Although it was raining",
+      "metin": "*In spite of the fact that* uzun ve resmîdir. *Although* aynı anlamı daha kısa ve gündelik biçimde verir."
+    },
+    "alistirma": [
+      {
+        "tr": "Hasta olmasına rağmen işe geldi.",
+        "en": "In spite of the fact that she was ill, she came to work."
+      },
+      {
+        "tr": "Yağmura rağmen maç oynandı.",
+        "en": "In spite of the rain, the match was played."
+      },
+      {
+        "tr": "Çok genç olmasına rağmen şirketi yönetmeyi başardı.",
+        "en": "In spite of the fact that he was very young, he managed to run the company."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Given that most of our clients live abroad, it would make sense to": {
+    "ozet": "“Given that …, it would make sense to”, “… düşünülürse …-mek mantıklı olur” demektir; gerekçeli öneri.",
+    "anlam": "“Müşterilerimizin çoğunun yurt dışında yaşadığı düşünülürse …-mek mantıklı olur” anlamındadır. *Given that* bir gerçeği baz alır; *make sense* mantıklı olmaktır.",
+    "formul": "*Given that* + cümle, *it would make sense to* + fiilin yalın hâli",
+    "kullanim": "*Given that* “…-diği düşünülürse, madem” demektir. İsimle *given* tek başına da kullanılır: *Given the cost, …* *it would make sense* öneriyi yumuşatır.",
+    "zaman": "İş önerilerinde, planlama toplantılarında ve akademik yazılarda bir kararı gerekçelendirirken kullanılır.",
+    "hata": "“Mantıklı olmak” yüzünden *it would be logic to* denir; doğal olan *it would make sense to*. Bir de *make sense to* kişi için kullanılır: *It doesn't make sense to me*; burada anlam farklıdır.",
+    "fark": {
+      "kalip": "Bearing in mind the current economic situation, we should be very careful about",
+      "metin": "*Given that* bir gerçekten sonuç çıkarır. *Bearing in mind* ise bir etkeni akılda tutmayı vurgular."
+    },
+    "alistirma": [
+      {
+        "tr": "Geç olduğu düşünülürse taksiye binmek mantıklı olur.",
+        "en": "Given that it's late, it would make sense to take a taxi."
+      },
+      {
+        "tr": "Bu bana hiç mantıklı gelmiyor.",
+        "en": "This doesn't make sense to me."
+      },
+      {
+        "tr": "Fiyat düşünülürse beklemek mantıklı.",
+        "en": "Given the price, it makes sense to wait."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Contrary to what most people believe, learning a new language as an adult is": {
+    "ozet": "“Contrary to what most people believe”, “çoğu insanın sandığının aksine” demektir.",
+    "anlam": "“Çoğu insanın inandığının aksine, yetişkinken yeni bir dil öğrenmek …” anlamındadır. *Contrary to* bir inanca ya da beklentiye ters düşen bir gerçeği sunar.",
+    "formul": "*Contrary to what most people believe,* + *-ing* özne + *is* + sıfat",
+    "kullanim": "*Contrary to* isim ya da *what* cümlesi alır: *contrary to popular belief*. *learning a new language* gibi *-ing* yapısı özne olur ve tekil fiil alır: *is*.",
+    "zaman": "Akademik yazılarda, kompozisyonlarda, makalelerde ve sunumlarda yaygın bir yanlış inancı çürütürken kullanılır.",
+    "hata": "*Contrary to what most people believe it* denir; *believe* burada nesnesiz kullanılır. Bir de *Learn a new language is possible* yazılır; özne olarak *-ing* gerekir: *Learning*.",
+    "fark": {
+      "kalip": "It is widely believed that the new policy will",
+      "metin": "*It is widely believed that* yaygın bir inancı aktarır. *Contrary to what most people believe* ise bu inancın yanlış olduğunu söyler."
+    },
+    "alistirma": [
+      {
+        "tr": "Çoğu insanın inandığının aksine köpekler renkleri görebilir.",
+        "en": "Contrary to what most people believe, dogs can see colours."
+      },
+      {
+        "tr": "Beklentilerin aksine yağmur yağmadı.",
+        "en": "Contrary to expectations, it didn't rain."
+      },
+      {
+        "tr": "Sanılanın aksine erken kalkmak zor değil.",
+        "en": "Contrary to popular belief, getting up early isn't hard."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "On the one hand the new job pays well, but on the other hand it": {
+    "ozet": "“On the one hand …, on the other hand …”, “bir yandan …, öte yandan …” demektir; iki yönü tartar.",
+    "anlam": "“Bir yandan yeni iş iyi para veriyor ama öte yandan …” anlamındadır. *On the one hand … on the other hand* bir konunun iki karşıt yönünü sunar.",
+    "formul": "*On the one hand* + cümle, *but on the other hand* + cümle",
+    "kullanim": "İlk kısımda *the one hand*, ikincisinde *the other hand* kullanılır. *On the other hand* tek başına da kullanılabilir: *On the other hand, it is far*. *pay well* iyi maaş vermektir.",
+    "zaman": "Avantaj-dezavantaj kompozisyonlarında, karar tartışmalarında ve konuşma sınavlarında iki yönü karşılaştırırken kullanılır.",
+    "hata": "*In one hand … in the other hand* denir; doğru edat *on*. Bir de *On the other side* yazılır; kalıp *on the other hand*.",
+    "fark": {
+      "kalip": "Whereas my brother loves the noise and energy of a big city, I would rather live",
+      "metin": "*On the one hand … on the other hand* tek bir konunun iki yönünü tartar. *Whereas* ise iki farklı kişiyi ya da şeyi karşılaştırır."
+    },
+    "alistirma": [
+      {
+        "tr": "Bir yandan şehir heyecanlı, öte yandan çok pahalı.",
+        "en": "On the one hand the city is exciting, on the other it's expensive."
+      },
+      {
+        "tr": "Öte yandan daha fazla boş vaktin olur.",
+        "en": "On the other hand, you will have more free time."
+      },
+      {
+        "tr": "Bir yandan araba rahat ama öte yandan çok benzin yakıyor.",
+        "en": "On the one hand the car is comfy, but on the other it uses a lot of fuel."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Be that as it may, the fact remains that we": {
+    "ozet": "“Be that as it may, the fact remains that”, “her ne olursa olsun … gerçeği değişmiyor” demektir.",
+    "anlam": "“Her ne olursa olsun, …-diğimiz gerçeği değişmiyor” anlamındadır. *Be that as it may* karşı tarafın sözünü kabul edip asıl noktaya döner; *the fact remains that* bir gerçeği vurgular.",
+    "formul": "*Be that as it may, the fact remains that* + özne + fiil",
+    "kullanim": "*Be that as it may* resmî ve kalıplaşmış bir deyimdir; “öyle olsa bile” demektir. Gündelik karşılığı *Even so* ya da *Still*'dir. *the fact remains that* arkasından tam cümle gelir.",
+    "zaman": "Tartışmalarda, resmî konuşmalarda ve yazılarda karşı bir argümanı kabul edip kendi noktanda ısrar ederken kullanılır.",
+    "hata": "*Be it as it may* denir; kalıp *Be that as it may*. Bir de *the fact remains we* diye *that* düşürülür; resmî yazıda *that* tutulur.",
+    "fark": {
+      "kalip": "I see what you mean, but I still believe that",
+      "metin": "*Be that as it may* resmî ve kalıplaşmıştır. *I see what you mean, but…* ise aynı tutumu daha gündelik ve kibar biçimde anlatır."
+    },
+    "alistirma": [
+      {
+        "tr": "Öyle olsa bile hâlâ özür dilemen gerekiyor.",
+        "en": "Be that as it may, you still need to apologize."
+      },
+      {
+        "tr": "Gerçek şu ki kimse bizi uyarmadı.",
+        "en": "The fact remains that nobody warned us."
+      },
+      {
+        "tr": "Her ne olursa olsun, işi zamanında bitirmemiz gerektiği gerçeği değişmiyor.",
+        "en": "Be that as it may, the fact remains that we must finish on time."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Despite numerous attempts to save the company, the board eventually decided to terminate": {
+    "ozet": "“… eventually decided to terminate”, “sonunda …-i feshetmeye karar verdi” demektir.",
+    "anlam": "“Şirketi kurtarmak için yapılan sayısız girişime rağmen yönetim kurulu sonunda …-i feshetmeye karar verdi” anlamındadır. *terminate* bir sözleşmeyi ya da işi resmî olarak sona erdirmektir.",
+    "formul": "*Despite* + isim, özne + *eventually decided to terminate* + isim",
+    "kullanim": "*terminate* resmîdir; gündelik karşılığı *end* ya da *cancel*'dır. *eventually* “sonunda, uzun bir süreçten sonra” demektir; Türkçedeki “eninde sonunda”ya yakındır. *numerous* *many*'nin resmî hâlidir.",
+    "zaman": "Hukuk ve iş haberlerinde, şirket duyurularında ve resmî raporlarda kullanılır.",
+    "hata": "*eventually* “muhtemelen” sanılır (*eventuell* gibi); İngilizcede “sonunda” demektir. Bir de *Despite of numerous attempts* yazılır; *despite* *of* almaz.",
+    "fark": {
+      "kalip": "They had to call off",
+      "metin": "*terminate* bir sözleşmeyi resmî olarak sona erdirmektir. *call off* ise planlanmış bir etkinliği iptal etmektir ve gündeliktir."
+    },
+    "alistirma": [
+      {
+        "tr": "Şirket sözleşmemi feshetti.",
+        "en": "The company terminated my contract."
+      },
+      {
+        "tr": "Uzun bir bekleyişten sonra sonunda otobüs geldi.",
+        "en": "After a long wait, the bus eventually arrived."
+      },
+      {
+        "tr": "Birçok denemeye rağmen sonunda projeyi durdurmaya karar verdiler.",
+        "en": "Despite many attempts, they eventually decided to stop the project."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "With a lot of patience and the support of my family, I eventually managed to overcome": {
+    "ozet": "“I eventually managed to overcome”, “sonunda …-in üstesinden gelmeyi başardım” demektir.",
+    "anlam": "“Çok sabırla ve ailemin desteğiyle sonunda …-in üstesinden gelmeyi başardım” anlamındadır. *overcome* bir zorluğu, korkuyu ya da engeli yenmektir.",
+    "formul": "*With* + isim, *I eventually managed to overcome* + isim",
+    "kullanim": "*overcome* düzensiz fiildir: *overcome – overcame – overcome*. Nesnesi genelde zorluk, korku, sorun ya da hastalıktır. *With…* kısmı başarının araçlarını verir.",
+    "zaman": "Kişisel başarı hikâyelerinde, motivasyon mektuplarında ve zor bir dönemi anlatırken kullanılır.",
+    "hata": "“Üstesinden gelmek” yüzünden *overcome with my fears* denir; *overcome* edat almaz: *overcome my fears*. Bir de *managed overcoming* yazılır; *managed to overcome*.",
+    "fark": {
+      "kalip": "After months of hard work and many sleepless nights, we finally managed to",
+      "metin": "*overcome* bir engeli yenmeyi anlatır. *finally managed to* ise genel olarak bir işi uzun çabayla başarmayı."
+    },
+    "alistirma": [
+      {
+        "tr": "Sonunda uçma korkumu yendim.",
+        "en": "I eventually overcame my fear of flying."
+      },
+      {
+        "tr": "Takım birçok zorluğun üstesinden geldi.",
+        "en": "The team overcame many difficulties."
+      },
+      {
+        "tr": "Öğretmenimin yardımıyla utangaçlığımı yenmeyi başardım.",
+        "en": "With my teacher's help, I managed to overcome my shyness."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "If we want to sustain this level of growth over the next few years, we will need": {
+    "ozet": "“If we want to sustain …, we will need”, “…-i sürdürmek istiyorsak …-e ihtiyacımız olacak” demektir.",
+    "anlam": "“Önümüzdeki birkaç yıl boyunca bu büyüme düzeyini sürdürmek istiyorsak …-e ihtiyacımız olacak” anlamındadır. *sustain* bir düzeyi uzun süre korumaktır.",
+    "formul": "*If we want to sustain* + isim, *we will need* + isim",
+    "kullanim": "*sustain* resmîdir; gündelik karşılığı *keep up* ya da *maintain*'dir. Birinci tip koşul: *if* kısmı geniş zaman, sonuç *will*. *over the next few years* geleceğe uzanan bir süre verir.",
+    "zaman": "İş stratejisi sunumlarında, yıllık planlarda ve ekonomi yazılarında kullanılır.",
+    "hata": "*If we will want to sustain* denir; koşul kısmında *will* gerekmez. Bir de *sustain* yerine “desteklemek” anlamında kullanılır; burada “sürdürmek” demektir.",
+    "fark": {
+      "kalip": "Everything changes so fast these days that it is not easy to keep up with",
+      "metin": "*sustain* bir düzeyi korumaktır. *keep up with* ise hızla değişen bir şeye yetişmektir."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu hızı sürdüremeyiz.",
+        "en": "We can't sustain this speed."
+      },
+      {
+        "tr": "Kaliteyi korumak istiyorsak daha fazla zamana ihtiyacımız olacak.",
+        "en": "If we want to maintain quality, we will need more time."
+      },
+      {
+        "tr": "Bu satışları sürdürmek istiyorsak yeni ürünlere ihtiyacımız olacak.",
+        "en": "If we want to sustain these sales, we will need new products."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Unless we take immediate action, serious problems are bound to arise in": {
+    "ozet": "“… are bound to arise”, “…-in ortaya çıkması kaçınılmaz” demektir; kesin bir sonucu uyarır.",
+    "anlam": "“Hemen harekete geçmezsek …-de ciddi sorunların ortaya çıkması kaçınılmaz” anlamındadır. *be bound to* bir şeyin neredeyse kesin olacağını söyler; *arise* ortaya çıkmaktır.",
+    "formul": "*Unless* + cümle, özne + *are bound to* + fiilin yalın hâli",
+    "kullanim": "*be bound to* + yalın fiil güçlü bir tahmindir. *arise* (*arose, arisen*) sorunlar, fırsatlar ve sorular için kullanılır. *take action* harekete geçmektir; *immediate* acil demektir.",
+    "zaman": "Resmî uyarılarda, risk raporlarında ve yönetim toplantılarında kullanılır.",
+    "hata": "*Unless we don't take action* denir; *unless* zaten olumsuzdur. Bir de *are bound to arising* yazılır; *bound to* + yalın fiil.",
+    "fark": {
+      "kalip": "Unless you hurry",
+      "metin": "*Unless you hurry* gündelik bir uyarıdır. Bu kalıp aynı *unless* yapısını resmî bir risk uyarısıyla birleştirir."
+    },
+    "alistirma": [
+      {
+        "tr": "Bu kadar çalışırsan başarılı olman kaçınılmaz.",
+        "en": "If you work this hard, you are bound to succeed."
+      },
+      {
+        "tr": "Toplantıda birkaç soru ortaya çıktı.",
+        "en": "A few questions arose in the meeting."
+      },
+      {
+        "tr": "Hemen harekete geçmezsek fiyatların artması kaçınılmaz.",
+        "en": "Unless we act now, prices are bound to rise."
+      }
+    ],
+    "tarih": "2027-01-02"
+  },
+  "Over the past decade, a number of interesting new trends have emerged in": {
+    "ozet": "“A number of new trends have emerged in”, “…-de bir dizi yeni eğilim ortaya çıktı” demektir.",
+    "anlam": "“Son on yılda …-de bir dizi ilginç yeni eğilim ortaya çıktı” anlamındadır. *emerge* yeni bir şeyin ortaya çıkmasıdır; *a number of* “birkaç, bir dizi” demektir.",
+    "formul": "*Over the past decade, a number of* + çoğul isim + *have emerged in* + alan",
+    "kullanim": "*a number of* çoğul fiil alır (*have emerged*); *the number of* ise tekil alır (*The number of trends has grown*). *Over the past decade* bugüne uzandığı için *present perfect* kullanılır.",
+    "zaman": "Akademik yazılarda, sektör raporlarında ve IELTS/TOEFL kompozisyonlarının girişinde kullanılır.",
+    "hata": "*a number of trends has emerged* denir; *a number of* çoğul fiil ister: *have*. Bir de *Over the past decade, trends emerged* yazılır; bugüne uzanan süre için *have emerged*.",
+    "fark": {
+      "kalip": "Studies show that people who work very long hours tend to",
+      "metin": "*new trends have emerged* yeni gelişmeleri anlatır. *Studies show that … tend to* ise araştırmaya dayalı bir eğilimi aktarır."
+    },
+    "alistirma": [
+      {
+        "tr": "Son yıllarda birçok yeni şirket ortaya çıktı.",
+        "en": "In recent years, a number of new companies have emerged."
+      },
+      {
+        "tr": "Yeni bir sorun ortaya çıktı.",
+        "en": "A new problem has emerged."
+      },
+      {
+        "tr": "Son on yılda turizmde ilginç eğilimler ortaya çıktı.",
+        "en": "Over the past decade, interesting trends have emerged in tourism."
+      }
+    ],
+    "tarih": "2027-01-02"
   }
 }
